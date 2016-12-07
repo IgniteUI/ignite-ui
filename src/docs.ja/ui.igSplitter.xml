@@ -132,17 +132,22 @@
     </option>
     <option name="panels" type="array" elementType="object" defValue="[]">
       <description>パネル設定を指定するオブジェクト オプションの配列。パネルの数は 2 以下です。設定は列挙体によって指定されます。</description>
-      <codeSamples><![CDATA[  
+      <codeSamples>
+        <![CDATA[  
             $("#splitter").igSplitter({
                 panels: [
                     {size: "50%", min: "40%", max: "55%", collapsed: true, collapsible: true},
                     {collapsible: true}
                 ]
             });
+
+            // Get
+            var panels = $(".selector").igSplitter("option", "panels");
+            panels[0].size;
       ]]></codeSamples>
       <children>
         <option name="collapsed" type="bool" defValue="false">
-          <description>パネルが最初に縮小状態にあるかどうかを取得または設定します。</description>
+          <description>Gets whether the panel is initially collapsed.</description>
           <codeSamples>
             <![CDATA[ 
             // Initialize
@@ -157,7 +162,7 @@
             panels[0].collapsed; ]]></codeSamples>
         </option>
         <option name="collapsible" type="bool" defValue="false">
-          <description>パネルを縮小できるかどうかを取得または設定します。</description>
+          <description>Gets whether the panel can be collapsed.</description>
           <codeSamples>
             <![CDATA[ 
             // Initialize
@@ -174,7 +179,7 @@
         <option name="max" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>パネルの最大サイズを取得または設定します。</description>
+          <description>Gets the maximum size that the panel can have.</description>
           <codeSamples>
             <![CDATA[
             // Initialize
@@ -191,7 +196,7 @@
         <option name="min" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>パネルの最小サイズを取得または設定します。</description>
+          <description>Gets the minimum size that the panel can have</description>
           <codeSamples>
             <![CDATA[ 
             // Initialize
@@ -206,7 +211,7 @@
             panels[0].min; ]]></codeSamples>
         </option>
         <option name="resizable" type="bool" defValue="false">
-          <description>パネルをサイズ変更できるかどうかを取得または設定します。</description>
+          <description>Gets whether the panel can be resized.</description>
           <codeSamples>
             <![CDATA[ 
             // Initialize
@@ -223,7 +228,7 @@
         <option name="size" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>パネル サイズを取得または設定します。</description>
+          <description>Gets the size of the panel</description>
           <codeSamples>
             <![CDATA[ 
             // Initialize
@@ -330,7 +335,7 @@
       ]]></codeSamples>
     </event>
     <event name="layoutRefreshing" cancel="true">
-      <description>ブラウザーのサイズ変更によって、パネルが更新される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
+      <description>Fired before the panels are refreshed because of browser"s resizing.<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
       <codeSamples><![CDATA[
         //Bind
         $(document).delegate(".selector", "igsplitterlayoutrefreshing", function (evt, ui) {
@@ -345,7 +350,7 @@
       ]]></codeSamples>
     </event>
     <event name="resizeEnded" cancel="false">
-      <description>スプリッター バーの移動が実行された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
+      <description>Fired before the panels are refreshed because of browser"s resizing. <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
       <codeSamples><![CDATA[  
         //Bind
         $(document).delegate(".selector", "igsplitterresizeended", function (evt, ui) {
