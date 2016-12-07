@@ -674,6 +674,56 @@
 					start();
 				}, 800);
 			});
+			//bug #229409 - When calling saveChanges on igHierarchicalGrid instantiated on div element the respective transaction is doubled
+			test("Test updating transaction on parent layout when grid is instantiated on div element", function () {
+				$('<div id="hGrid2"></div>').appendTo(document.body.children[0]).igHierarchicalGrid({
+					width: "800px",
+					height: "600px",
+					primaryKey: "ProductID",
+					dataSource: sourceData,
+					responseDataKey: "Products",
+					updateUrl: "http://someurl",
+					autoCommit: true,
+					autoGenerateColumns: false,
+					autoGenerateLayouts: false,
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Description", key: "ProductDescription", dataType: "string" },
+						{ headerText: "Price", key: "UnitPrice", dataType: "number" },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date", format: "dd/MM/yyyy" }
+					],
+					features: [
+						{
+							name: "Updating",
+							inherit: true
+						}
+					],
+					columnLayouts: [
+						{
+							key: "Suppliers",
+							primaryKey: "SupplierID",
+							foreignKey: "ProductID",
+							autoCommit: true,
+							autoGenerateColumns: false,
+							autoGenerateLayouts: false,
+							columns: [
+								{ headerText: "SupplierID", key: "SupplierID", dataType: "number", width: "30%" },
+								{ key: "ProductID", hidden: true, dataType: "number" },
+								{ headerText: "Capacity", key: "Capacity", dataType: "number" }
+							]
+						}
+					]
+				});
+				var hierarchicalGridRootWidget = $("#hGrid2").igHierarchicalGrid("rootWidget");
+				hierarchicalGridRootWidget.element.igGridUpdating("addRow");
+				$.ajaxSetup({
+					beforeSend: function (a, b) {
+						ok(JSON.parse(decodeURIComponent(b.data.substring(16))).length === 1, "The transaction should be only one");
+					}
+				});
+				$("#hGrid2").igHierarchicalGrid("saveChanges");
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../../testswarm/inject.js"></script>
