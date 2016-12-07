@@ -837,6 +837,7 @@
 			var bugTest_1 = "Test for bug #229385. Check if clicking the add row works.";
 			var bugTest_2 = "Test for bug #229046. Check if updating the PK cell with cell editing breaks the record.";
 			var bugTest_3 = "Test for bug #229384. Check if a grid that has bigger width than the sum of columns remains consistent after deleting a row.";
+			var bugTest_4 = "Test for bug #229046. Ensure cell navigation works after changing the PK cell.";
 			// Test for bug #229385
 			test(bugTest_1, 3, function () {
 				// we should try one with height, one without and one with virtualization so that we cover all rendering scenarios
@@ -943,6 +944,18 @@
 				widthAfter = grid.width();
 				equal(widthAfter, widthBefore, "The width after deleting should be the same as the one before.");
 				grid.igGrid("destroy").remove();
+			});
+			// Test for bug #229046
+			test(bugTest_4, 2, function () {
+				var grid = $("#grid1"), editor;
+				grid.igGridUpdating("option", "editMode", "cell");
+				grid.igGridUpdating("option", "columnSettings", []);
+				grid.igGridUpdating("startEdit", 2, "ProductID");
+				editor = grid.igGridUpdating("editorForKey", "ProductID");
+				editor.igNumericEditor("value", 1000);
+				emulateNavigation(editor, "tab", false);
+				ok(grid.igGridUpdating("isEditing"), "The grid doesn't end navigation when the PK cell is changed");
+				ok(grid.igGridUpdating("editorForKey", "UnitsInStock") !== null, "The correct editor is in edit mode.");
 			});
 
 			function compareLayout(rows, layout) {

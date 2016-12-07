@@ -4048,10 +4048,10 @@
 				wrap = this.options.wrapAround &&
 				!this.grid.options.virtualization &&
 				!this.grid.options.rowVirtualization;
+			curRow = this.grid.rowById(rowId);
 			if (!this._endEdit(evt, true, false, true)) {
 				return;
 			}
-			curRow = this.grid.rowById(rowId);
 			for (i = 0; i < cols.length; i++) {
 				if (cols[ i ].key === columnKey) {
 					break;
@@ -4121,10 +4121,10 @@
 				wrap = this.options.wrapAround &&
 				!this.grid.options.virtualization &&
 				!this.grid.options.rowVirtualization;
+			curRow = this.grid.rowById(rowId);
 			if (!this._endEdit(evt, true, false, true)) {
 				return;
 			}
-			curRow = this.grid.rowById(rowId);
 			for (i = 0; i < cols.length; i++) {
 				if (cols[ i ].key === columnKey) {
 					break;
@@ -4170,10 +4170,10 @@
 				wrap = this.options.wrapAround &&
 				!this.grid.options.virtualization &&
 				!this.grid.options.rowVirtualization;
+			curRow = this.grid.rowById(rowId);
 			if (!this._endEdit(evt, true, false, true)) {
 				return;
 			}
-			curRow = this.grid.rowById(rowId);
 			for (i = 0; i < cols.length; i++) {
 				if (cols[ i ].key === columnKey) {
 					break;
@@ -4286,10 +4286,10 @@
 				wrap = this.options.wrapAround &&
 				!this.grid.options.virtualization &&
 				!this.grid.options.rowVirtualization;
+			curRow = this.grid.rowById(rowId);
 			if (!this._endEdit(evt, true, false, true)) {
 				return;
 			}
-			curRow = this.grid.rowById(rowId);
 			for (i = 0; i < cols.length; i++) {
 				if (cols[ i ].key === columnKey) {
 					break;
@@ -5440,7 +5440,8 @@
 				if (fk && !addObj.hasOwnProperty(fk)) {
 					if (ds._origDs && ds._origDs.length && ds._origDs[ 0 ].hasOwnProperty(fk)) {
 						addObj[ fk ] = ds._origDs[ 0 ][ fk ];
-					} else if (this.grid.options.foreignKeyValue !== null && this.grid.options.foreignKey !== undefined) {
+					} else if (this.grid.options.foreignKeyValue !== null &&
+						this.grid.options.foreignKey !== undefined) {
 						addObj[ fk ] = this.grid.options.foreignKeyValue;
 					} else {
 						addObj[ fk ] = null;
