@@ -400,7 +400,7 @@
 			/* returns a flat list of all child grid elements (recursive)
 				returnType="object"
 			*/
-			return this.root().find(".ui-iggrid-table");
+			return this.root().find("table[data-childgrid='true']");
 		},
 		toggle: function (element, callback) {
 			/* expands or collapses (toggles) a parent row
@@ -1865,7 +1865,7 @@
 			}
 			delete self._dsLog;
 			self._addToLog(elem, taLog);
-			elem.find(".ui-iggrid-table").each(function () {
+			self.allChildren().each(function () {
 				self._addToLog($(this), taLog, true);
 			});
 			/* M.H. 17 Feb 2014 Fix for bug #153639: Add successCallback and errorCallback params to the igDataSource.saveChanges API */
