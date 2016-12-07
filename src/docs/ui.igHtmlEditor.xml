@@ -397,7 +397,7 @@
              ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>Event fired before the html editor widget is rendered.</description>
+      <description>Event fired after the html editor widget has been rendered.</description>
       <codeSamples><![CDATA[ 
                 //Initialize
                 $(".selector").igHtmlEditor({
@@ -415,7 +415,7 @@
              ]]></codeSamples>
     </event>
     <event name="rendering" cancel="false">
-      <description>Event fired after the html editor widget is rendered.</description>
+      <description>Event fired before the html editor widget is rendered.</description>
       <codeSamples><![CDATA[ 
                 //Initialize
                 $(".selector").igHtmlEditor({
@@ -524,7 +524,7 @@
              ]]></codeSamples>
     </event>
     <event name="workspaceResized" cancel="false">
-      <description>Event is fired after rezing of workspace.</description>
+      <description>Event is fired after the workspace has been resized.</description>
       <codeSamples><![CDATA[ 
                 //Initialize
                 $(".selector").igHtmlEditor({
