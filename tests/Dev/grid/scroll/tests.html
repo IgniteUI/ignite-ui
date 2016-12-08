@@ -313,6 +313,32 @@
 		    $.ig.util.isTouch = false;
 		});
 		
+		// Bug 229863
+		test("igScroll Bug Test #229863: test if exception is thrown initializing grid with fixed row virtualization only and no width is set", function () {
+			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), row, vScrollbarHeight, $grid;
+			$grid = table.igGrid({
+				autoGenerateColumns: false,
+				localSchemaTransform: true,
+                columns: [
+					{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "200px" },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+                    { headerText: "List Price", key: "ListPrice", dataType: "number", width: "200px" },
+                    { headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "200px" }
+                ],
+                dataSource: adventureWorks,
+				scrollbars: true,
+				primaryKey: "ProductID",
+				autoCommit: true,
+				height: '500px',
+				rowVirtualization: true,
+				virtualizationMode : "fixed"
+			});
+			
+			ok(true, "There are no errors");
+			table.remove();
+		});
+		
 	</script>
 </head>
 <body>
