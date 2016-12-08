@@ -5468,9 +5468,11 @@
 				/* Link igGrid virtual scrollbar */
 				div.igScroll("option", "scrollbarV", this._scrollContainer());
 				if (this.options.virtualizationMode === "fixed" &&
-					!this.options.columnVirtualization && !this.options.virtualization) {
+					!this.options.columnVirtualization &&
+					!this.options.virtualization &&
+					this._hscrollbarcontent().length) {
 					div.igScroll("option", "scrollbarH", this._hscrollbarcontent());
-				} else {
+				} else if (this._vhorizontalcontainer().length) {
 					div.igScroll("option", "scrollbarH", this._vhorizontalcontainer());
 				}
 
