@@ -8420,7 +8420,7 @@ var syncChannel = $(".selector").igDataChart("option", "syncChannel", "syncChart
 		$(".selector").igDataChart("option", "synchronizeVertically", false);
 	  ]]></codeSamples>
     </option>
-    <option name="syncrhonizeHorizontally" type="bool" defValue="false">
+    <option name="synchronizeHorizontally" type="bool" defValue="false">
       <description>Whether the chart should be synchronized horizontally.</description>
       <codeSamples><![CDATA[
 		//	Initialization
