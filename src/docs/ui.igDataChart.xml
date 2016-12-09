@@ -2510,6 +2510,21 @@ $(".selector").igDataChart("option", "series",
 		$(".selector").igDataChart("option", "horizontalZoomable", true);
 	  ]]></codeSamples>
     </option>
+	<option name="isPagePanningAllowed" type="bool" defValue="true">
+      <description>Gets or sets whether the series viewer can allow the page to pan if a control pan is not possible in the requested direction.</description>
+      <codeSamples><![CDATA[
+		//	Initialization
+		$(".selector").igDataChart({
+                isPagePanningAllowed: true
+            });
+		
+		//	Get
+		var opValue = $(".selector").igDataChart("option", "isPagePanningAllowed");
+		
+		//	Set
+		$(".selector").igDataChart("option", "isPagePanningAllowed", true);
+	  ]]></codeSamples>
+    </option>
     <option name="isSquare" type="bool" defValue="false">
       <description>Gets or sets whether to use a square aspect ratio for the chart. This is locked to true for polar and radial charts.</description>
       <codeSamples><![CDATA[
@@ -5287,7 +5302,7 @@ $(".selector").igDataChart("option", "series",
           ]]></codeSamples>
         </option>
         <option name="mouseOverEnabled" type="bool" defValue="false">
-          <description>Gets or sets the whether the chart reacts to mouse move events.</description>
+          <description>Gets or sets whether the chart reacts to mouse move events.</description>
           <codeSamples><![CDATA[
 //Initialization
 $(".selector").igDataChart({
@@ -5564,7 +5579,7 @@ $(".selector").igDataChart("option", "series",
           ]]></codeSamples>
         </option>
         <option name="progressiveLoad" type="bool" defValue="true">
-          <description>Gets or sets the whether to progressively load the data into the chart.</description>
+          <description>Gets or sets whether to progressively load the data into the chart.</description>
           <codeSamples><![CDATA[
 //Initialization
 $(".selector").igDataChart({
@@ -7489,7 +7504,7 @@ $(".selector").igDataChart("option", "series",
           ]]></codeSamples>
         </option>
         <option name="useBruteForce" type="bool" defValue="false">
-          <description>Gets or sets the whether to use use brute force mode.</description>
+          <description>Gets or sets whether to use use brute force mode.</description>
           <codeSamples><![CDATA[
 //Initialization
 $(".selector").igDataChart({
@@ -7778,7 +7793,7 @@ $(".selector").igDataChart("series",
           ]]></codeSamples>
         </option>
         <option name="useSquareCutoffStyle" type="bool" defValue="false">
-          <description>Gets or sets the whether to use squares when halting a render traversal rather than the shape of the coalesced area.</description>
+          <description>Gets or sets whether to use squares when halting a render traversal rather than the shape of the coalesced area.</description>
           <codeSamples><![CDATA[
 //Initialization
 $(".selector").igDataChart({
