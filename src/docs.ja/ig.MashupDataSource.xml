@@ -2240,9 +2240,17 @@
       <returns returnType="object">			.</returns>
     </method>
     <method name="dataBind">
-      <description>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>現在のデータソースへデータ バインド。</description>
+      <codeSamples>
+        <![CDATA[ 
+				var mashupSources = [
+					{ dataSource: jsArray, primaryKey: "ID" },
+					{ dataSource: xmlDoc, type: "xml", primaryKey: "ID" ,schema: xmlSchema }
+				];
+				var dsMashup = new $.ig.MashupDataSource({ dataSource: mashupSources });
+				dsMashup.dataBind();
+			 ]]>
+      </codeSamples>
     </method>
     <method name="dataSource" inherited="true">
       <description>dataSource 設定を取得または設定します。指定したパラメーターがない場合、settings.dataSource を返します。</description>

@@ -438,7 +438,7 @@
       ]]></codeSamples>
     </option>
     <option name="pageSizeDropDownLabel" type="string" defValue="">
-      <description>ページ サイズ ドロップダウンの前に描画されるラベル。</description>
+      <description><![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> が true の場合にページ サイズ ドロップダウンの前に描画されるラベル。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -506,7 +506,7 @@
       ]]></codeSamples>
     </option>
     <option name="pageSizeDropDownTrailingLabel" type="string" defValue="">
-      <description>ページ サイズ ドロップダウン用の後続ラベル。</description>
+      <description> <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]>の場合にページ サイズ ドロップダウンの後続ラベル。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -566,7 +566,7 @@
         ]]></codeSamples>
     </option>
     <option name="pageTooltipFormat" type="string" defValue="">
-      <description>特定のページに移動するボタンのツールチップのカスタム ローカライズされた書式文字列。書式文字列は以下の jQuery テンプレート スタイルおよび構文が必要です。pageCountLimit オプションも参照してください。</description>
+      <description>特定のページに移動するボタンのツールチップ テキスト テンプレート。書式文字列は <![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> スタイルおよび構文に従います。また <![CDATA[<a href="ui.iggridpaging#options:pageCountLimit" target="_blank">pageCountLimit</a>]]> オプションも参照してください。</description>
       <codeSamples><![CDATA[
         //Initialize
         $(".selector").igGrid({
@@ -776,7 +776,7 @@
       </codeSamples>
     </option>
     <option name="visiblePageCount" type="number" defValue="5">
-      <description>常に表示されているページ数。非表示のページの場合、前ボタンおよび次ボタンを使用します。</description>
+      <description>常に表示されている<![CDATA[<a href="ui.iggridpaging#options:currentPageIndex" target="_blank">アクティブ ページ</a>]]>に隣接および含むページ ボタン数。非表示のページの場合、前ボタンおよび次ボタンを使用します。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -1035,7 +1035,7 @@
         $(".selector").igGridPaging("pageSize", 16);
       ]]></codeSamples>
       <param name="size" type="number" optional="true">				ページ サイズ。</param>
-      <returns returnType="number">				パラメーターが指定していない場合、現在のページ サイズを返します。</returns>
+      <returns returnType="number">パラメーターが指定していない場合、現在のページ サイズを返します。</returns>
     </method>
   </methods>
 </widget>

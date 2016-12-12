@@ -302,7 +302,8 @@
         //Set
         $(".selector").igRadialGauge("option", "duplicateLabelOmissionStrategy", "omitLast"); ]]></codeSamples>
     </option>
-    <option name="font" type="object" defValue="null">
+    <option name="font" type="string" defValue="null">
+      <description>フォントを取得または設定します。</description>
       <codeSamples><![CDATA[ //Initialize
         $(".selector").igRadialGauge({
             font: "rgba(236, 237, 239, 1)"
@@ -800,6 +801,7 @@
         $(".selector").igRadialGauge("option", "needleStrokeThickness", "2"); ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
+      <description>スケール変換を適用するためにメイン キャンバスの描画コンテキストにより使用されるスケール値を取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 
 // Initialize

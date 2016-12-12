@@ -248,7 +248,7 @@
           <description>固定列は主グリッドの右端に描画されます。</description>
         </choice>
       </choices>
-      <description>固定領域がどちら側に描画されるかを構成します。</description>
+      <description>グリッドの固定列がどちら側に描画されるかを構成します。詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columnfixing-configuring#direction" target="_blank">グリッドでの固定列の配置の構成</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
        //Initialize
         $(".selector").igGrid({
@@ -265,7 +265,7 @@
             ]]></codeSamples>
     </option>
     <option name="fixNondataColumns" type="bool" defValue="true">
-      <description>fixingDirection が left の場合、(グリッドの左側で特定の rowSelectors 列などの) 非データ列の最初固定を指定します。</description>
+      <description>すべての非データ列の初期固定を指定します。非データ列は、行選択機能などの特定の機能で描画されるグリッドの列です。行数を含む列がその例です。このオプションは、<![CDATA[<a href="ui.iggridcolumnfixing#options:fixingDirection" target="_blank">fixingDirection</a>]]> が left に設定されているときに適用されます。列固定構成の概要は、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columnfixing-configuring#configuration-summary" target="_blank">列固定の構成の概要</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
        //Initialize
         $(".selector").igGrid({
@@ -324,7 +324,7 @@
           <description>幅を数字で設定できます。</description>
         </choice>
       </choices>
-      <description>固定されていない列の最小表示領域。たとえば、列を固定し、固定されていない列の表示領域の幅がこのオプションの値より小さい場合、固定操作をキャンセルします。</description>
+      <description>非固定列の最小表示領域。たとえば、列を固定し、固定されていない列の表示領域の幅がこのオプションの値より小さい場合、固定操作をキャンセルします。詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columnfixing-configuring#non-fixable-min-width" target="_blank">固定解除列領域の最小幅の構成</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
        //Initialize
         $(".selector").igGrid({
@@ -385,7 +385,7 @@
       <param name="clearRowsHeights" type="bool" optional="true">			すべての表示可能な行の高さをクリアします。</param>
     </method>
     <option name="syncRowHeights" type="bool" defValue="true">
-      <description>固定/固定解除された行の間での行の高さの同期を有効にするためのオプション。</description>
+      <description>固定/固定解除された行の間での行の高さの同期を有効にするためのオプション。行の配置に問題がある場合は、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-known-issues#misalignment-ie9" target="_blank">行の固定部分および固定解除部分の配置が正しくない</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
        //Initialize
         $(".selector").igGrid({
@@ -404,7 +404,7 @@
   </options>
   <events>
     <event name="columnFixed" cancel="false">
-      <description>列固定操作の終了時に発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。</description>
+      <description>列固定操作の終了時に発生されるイベント。<![CDATA[<br/>]]>関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridcolumnfixingcolumnfixed", function (evt, args) {

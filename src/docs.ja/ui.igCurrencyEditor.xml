@@ -597,14 +597,14 @@
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igCurrencyEditor({
-            revertIfNotValid : true
+            revertIfNotValid : false
         });
 
         //Get
         var revertIfNotValid = $(".selector").igCurrencyEditor("option", "revertIfNotValid");
 
         //Set
-        $(".selector").igCurrencyEditor("option", "revertIfNotValid", true);
+        $(".selector").igCurrencyEditor("option", "revertIfNotValid", false);
         ]]></codeSamples>
     </option>
     <option name="scientificFormat" type="enumeration" defValue="null" inherited="true">

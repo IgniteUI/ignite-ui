@@ -132,7 +132,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="autoAdjustHeight" type="bool" defValue="true">
-      <description>autoAdjustHeight を false に設定した場合、<![CDATA[<a href="ui.iggrid#options:height" target="_blank">height</a>]]> はスクロール コンテナーのみに設定されます。ページング フッター、フィルター行、ヘッダーなどのすべての他の UI 要素は高さを追加します。グリッドの合計高さはこの値より大きくなります。スクロール コンテナー (コンテンツ領域) の高さは動的に計算されません。このオプションを false に設定するとサイズの大きなデータ セット (1000 行を一度に描画、<![CDATA[<a href="ui.iggrid#options:virtualization" target="_blank">仮想化</a>]]>は無効) の初期描画パフォーマンスが向上します。これは offsetHeight などの DOM プロパティにアクセスするときにリフローがブラウザーで行われないためです。</description>
+      <description>autoAdjustHeight を false に設定した場合、<![CDATA[<a href="ui.iggrid#options:height" target="_blank">height</a>]]> はスクロール コンテナーのみに設定されます。ページング フッター、フィルター行、ヘッダーなどのすべての他の UI 要素は高さを追加します。グリッドの合計の高さはこの値より大きくなります。スクロール コンテナー (コンテンツ領域) の高さは動的に計算されません。このオプションを false に設定するとサイズの大きなデータ セット (1000 行を一度に描画、<![CDATA[<a href="ui.iggrid#options:virtualization" target="_blank">virtualization</a>]]>は無効) の初期描画パフォーマンスが向上します。これは offsetHeight などの DOM プロパティにアクセスするときにリフローがブラウザーで行われないためです。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -185,7 +185,7 @@
           <description>自動書式設定を無効にします。</description>
         </choice>
       </choices>
-      <description>数値列および日付列のセルの自動書式設定テキストを取得または設定します。数値および日付の書式パターンおよびルールは $.ig.regional.defaults オブジェクトで定義されます。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#column-formatting" target="_blank">列形式の詳細です。</a>]]>.</description>
+      <description>数値列および日付列のセルの自動書式設定テキストを取得または設定します。数値および日付の書式パターンおよびルールは $.ig.regional.defaults オブジェクトで定義されます。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#column-formatting" target="_blank">列形式の詳細</a>]]>です。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -196,7 +196,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="autoGenerateColumns" type="bool" defValue="true">
-      <description><![CDATA[<a href="ui.iggrid#options:columns" target="_blank">列</a>]]> コレクションが定義されていない場合、<![CDATA[<a href="ui.iggrid#options:columns" target="_blank">列</a>]]> は <![CDATA[<a href="ui.iggrid#events:dataRendering" target="_blank">dataRendering</a>]]> イベントが発生される前にデータソースからインファーされます。開発者は<![CDATA[<a href="ui.iggrid#events:dataRendering" target="_blank">dataRendering</a>]]> の編集で <![CDATA[<a href="ui.iggrid#options:columns" target="_blank">列</a>]]> コレクション使用できます。autoGenerateColumns が明示的に設定されていて、<![CDATA[<a href="ui.iggrid#options:columns" target="_blank">列</a>]]> に少なくとも 1 列定義されている場合、autoGenerateColumns は自動的に false に設定されます。<![CDATA[<br/>]]>				autoGenerateColumns が true で列が自動生成列に定義された列がある場合に明示的に定義したあとに描画します。<![CDATA[<br/>]]>			自動生成列に幅が定義されないため、<![CDATA[<a href="ui.iggrid#options:defaultColumnWidth" target="_blank">defaultColumnWidth</a>]]> の設定も検討してください。</description>
+      <description><![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> コレクションが定義されていない場合、<![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> は <![CDATA[<a href="ui.iggrid#events:dataRendering" target="_blank">dataRendering</a>]]> イベントが発生される前にデータソースからインファーされます。開発者は<![CDATA[<a href="ui.iggrid#events:dataRendering" target="_blank">dataRendering</a>]]> の編集で <![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> コレクション使用できます。autoGenerateColumns が明示的に設定されていて、<![CDATA[<a href="ui.iggrid#options:columns" target="_blank">列</a>]]> に少なくとも 1 列定義されている場合、autoGenerateColumns は自動的に false に設定されます。<![CDATA[<br/>]]>				autoGenerateColumns が true で列が自動生成列に定義された列がある場合に明示的に定義したあとに描画します。<![CDATA[<br/>]]>			自動生成列に幅が定義されないため、<![CDATA[<a href="ui.iggrid#options:defaultColumnWidth" target="_blank">defaultColumnWidth</a>]]> の設定も検討してください。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -216,7 +216,7 @@
           <description>平均列幅は数値 (25) として設定できます。</description>
         </choice>
       </choices>
-      <description><![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">固定モード</a>]]>で<![CDATA[<a href="ui.iggrid#options:columnVirtualization" target="_blank">列の仮想化</a>]]>に使用されます。これは列幅の平均値 (ピクセル単位) です。</description>
+      <description><![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">fixed モード</a>]]>で<![CDATA[<a href="ui.iggrid#options:columnVirtualization" target="_blank">columnVirtualization</a>]]>に使用されます。これは列幅の平均値 (ピクセル単位) です。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -235,7 +235,7 @@
           <description>行の平均幅は数値 (25) として設定できます。</description>
         </choice>
       </choices>
-      <description>使用されます。 <![CDATA[<a href="ui.iggrid#options:rowVirtualization" target="_blank">row virtualization</a>]]> - <![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">fixed mode</a>]]>.これは列幅の平均値 (デフォルトでピクセル単位) で、エンドユーザーがスクロールするときに何行描画するかを計算するために使用されます。また、すべての行の高さは自動的にこの値に設定されます。</description>
+      <description><![CDATA[<a href="ui.iggrid#options:rowVirtualization" target="_blank">rowVirtualization</a>]]> - <![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">fixed モード</a>]]>で使用されます。これは列幅の平均値 (デフォルトでピクセル単位) で、エンドユーザーがスクロールするときに何行描画するかを計算するために使用されます。また、すべての行の高さは自動的にこの値に設定されます。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -261,7 +261,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="columns" type="array" elementType="object" defValue="[]">
-      <description>列オブジェクトの配列。Checkout the <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#defining-columns" target="_blank">列とレイアウト</a>]]> topic for details on configuring the columns array.</description>
+      <description>列オブジェクトの配列。列配列の構成の詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#defining-columns" target="_blank">列とレイアウト</a>]]> トピックを参照してください。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -285,7 +285,7 @@
 			 ]]></codeSamples>
       <children>
         <option name="colSpan" type="number" defValue="1">
-          <description>複数行レイアウト構成でセルの colSpan を指定します。colSpan 0 はサポートされていないため、グリッドにより 1 に変更されます。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">ここで複数行レイアウト機能の詳細を参照できます。</a>]]>.</description>
+          <description>複数行レイアウト構成でセルの colSpan を指定します。colSpan 0 はサポートされていないため、グリッドにより 1 に変更されます。詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">複数行レイアウト</a>]]>を参照してください。</description>
           <codeSamples><![CDATA[ 
 						//Initialize
 						$(".selector").igGrid({
@@ -327,7 +327,7 @@
 					 ]]></codeSamples>
         </option>
         <option name="columnIndex" type="number" defValue="null">
-          <description>複数行レイアウト構成でセルの列インデックスを指定します。複数行レイアウト モードを有効にするには、すべての列にこのプロパティを設定する必要があります。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">ここで複数行レイアウト機能の詳細を参照できます。</a>]]>.</description>
+          <description>複数行レイアウト構成でセルの列インデックスを指定します。複数行レイアウト モードを有効にするには、すべての列にこのプロパティを設定する必要があります。 詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">複数行レイアウト機能</a>]]>を参照してください。</description>
           <codeSamples><![CDATA[ 
 						//Initialize
 						$(".selector").igGrid({
@@ -390,7 +390,7 @@
 					 ]]></codeSamples>
         </option>
         <option name="format" type="string" defValue="null">
-          <description>列のセルの書式タイプを取得または設定します。デフォルト値は null です。チェックアウト <![CDATA[<a href="http://jp.igniteui.com/help/formatting-dates-numbers-and-strings" target="_blank">日付、数値、および文字列の書式設定</a>]]> for details on the valid formatting specifiers.<![CDATA[<br/>]]><![CDATA[<br/>]]>						dataType が "date" の場合、次の書式がサポートされます。"date", "dateLong", "dateTime", "time", "timeLong", "MM/dd/yyyy", "MMM-d, yy, h:mm:ss tt", "dddd d MMM" など。<![CDATA[<br/>]]>						dataType が "number" の場合、次の書式がサポートされます。 "number", "currency", "percent", "int", "double", "0.00", "#.0####", "0", "#.#######", etc.<![CDATA[<br/>]]>						dataType が "double" の場合、次の書式がサポートされます。値は数値と類似しますが、10 進数の最大数があります。<![CDATA[<br/>]]>						数値および日付の書式パターンおよびルールは $.ig.regional.defaults オブジェクトで定義されます。<![CDATA[<br/>]]>						dataType が "string" または設定されていない場合、可能性のある書式は "{0}" フラグの代用で描画されます。たとえば、書式が Name: {0} に設定されていて、セル値が  Bob の場合、値は Name: Bob として表示されます。<![CDATA[<br/>]]>						値が checkbox に設定される場合、グリッドの renderCheckboxes オプションを無視し、チェックボックスが常に使用されます。列の dataType オプションが bool に設定される場合のみに影響します。</description>
+          <description>列のセルの書式タイプを取得または設定します。デフォルト値は null です。書式指定子の詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/formatting-dates-numbers-and-strings" target="_blank">日付、数値、および文字列の書式設定</a>]]> を参照してください。<![CDATA[<br/>]]><![CDATA[<br/>]]>						dataType が "date" の場合、次の書式がサポートされます。"date", "dateLong", "dateTime", "time", "timeLong", "MM/dd/yyyy", "MMM-d, yy, h:mm:ss tt", "dddd d MMM" など。<![CDATA[<br/>]]>						dataType が "number" の場合、次の書式がサポートされます。 "number", "currency", "percent", "int", "double", "0.00", "#.0####", "0", "#.#######" など。<![CDATA[<br/>]]>						dataType が "double" の場合、次の書式がサポートされます。値は数値と類似しますが、10 進数の最大数があります。<![CDATA[<br/>]]>						数値および日付の書式パターンおよびルールは $.ig.regional.defaults オブジェクトで定義されます。<![CDATA[<br/>]]>						dataType が "string" または設定されていない場合、可能性のある書式は "{0}" フラグの代用で描画されます。たとえば、書式が Name: {0} に設定されていて、セル値が  Bob の場合、値は Name: Bob として表示されます。<![CDATA[<br/>]]>						値が checkbox に設定される場合、グリッドの renderCheckboxes オプションを無視し、チェックボックスが常に使用されます。列の dataType オプションが bool に設定される場合のみに影響します。</description>
           <codeSamples><![CDATA[ 
 						// Initialize
 						$(".selector").igGrid({
@@ -415,7 +415,7 @@
               <description>セル値を書式設定するために使用される関数。関数は値を取得して、新しく書式設定された値を返します。</description>
             </choice>
           </choices>
-          <description>セル値を書式設定するために使用される関数 (文字列または関数) への参照。関数は値を取得して、新しく書式設定された値を返します。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#column-formatting" target="_blank">列形式の詳細です。</a>]]>.</description>
+          <description>セル値を書式設定するために使用される関数 (文字列または関数) への参照。関数は値を取得して、新しく書式設定された値を返します。 詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#column-formatting" target="_blank">列の書式設定</a>]]>を参照してください。</description>
           <codeSamples><![CDATA[ 
 						// Initialize
 						$(".selector").igGrid({
@@ -750,7 +750,7 @@
               <description>マッパー関数への参照。</description>
             </choice>
           </choices>
-          <description>このオプションは、<![CDATA[<a href="ui.iggrid#options:columns.dataType" target="_blank">dataType</a>]]> オブジェクトのある列のみ適用されます。戻り値がこのフィールドに関連するすべてのデータ操作で使用されるデータ レコードからの複合データ抽出のために使用される関数 (文字列または関数) への参照。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#defining-mapper" target="_blank">列マッパーを設定する方法の例</a>]]>.</description>
+          <description>このオプションは、<![CDATA[<a href="ui.iggrid#options:columns.dataType" target="_blank">dataType</a>]]> オブジェクトのある列のみ適用されます。戻り値がこのフィールドに関連するすべてのデータ操作で使用されるデータ レコードからの複合データ抽出のために使用される関数 (文字列または関数) への参照です。詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#defining-mapper" target="_blank">列マッパーを設定する方法の例</a>]]>を参照してください。</description>
           <codeSamples><![CDATA[ 
 						//Initialize
 						$(".selector").igGrid({
@@ -774,7 +774,7 @@
 					 ]]></codeSamples>
         </option>
         <option name="navigationIndex" type="number" defValue="null">
-          <description>複数行レイアウトを持つグリッドでセルが編集モードにある場合、TAB シーケンスでセルのナビゲーション インデックスを指定します。それ以外の場合に結果がありません。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">ここで複数行レイアウト機能の詳細を参照できます。</a>]]>.</description>
+          <description>複数行レイアウトを持つグリッドでセルが編集モードにある場合、TAB シーケンスでセルのナビゲーション インデックスを指定します。それ以外の場合に結果がありません。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">グリッドの複数行レイアウト</a>]]>を参照してください。</description>
           <codeSamples><![CDATA[ 
 					//Initialize
 					$(".selector").igGrid({
@@ -792,7 +792,7 @@
 					 ]]></codeSamples>
         </option>
         <option name="rowIndex" type="number" defValue="null">
-          <description>複数行レイアウト構成でセルの行インデックスを指定します。複数行レイアウト モードを有効にするには、すべての列にこのプロパティを設定する必要があります。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">ここで複数行レイアウト機能の詳細を参照できます。</a>]]>.</description>
+          <description>複数行レイアウト構成でセルの行インデックスを指定します。複数行レイアウト モードを有効にするには、すべての列にこのプロパティを設定する必要があります。 詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">グリッドの複数行レイアウト</a>]]>を参照してください。</description>
           <codeSamples><![CDATA[ 
 						//Initialize
 						$(".selector").igGrid({
@@ -815,7 +815,7 @@
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="rowSpan" type="number" defValue="1">
-          <description>複数行レイアウト構成でセルの rowSpan を指定します。rowSpan 0 はサポートされていないため、グリッドにより 1 に変更されます。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">ここで複数行レイアウト機能の詳細を参照できます。</a>]]>.複数行レイアウトが使用されていないが複数列ヘッダーを設定する場合、このオプションはヘッダー セルのスパンを変更するために使用されます。</description>
+          <description>複数行レイアウト構成でセルの rowSpan を指定します。rowSpan 0 はサポートされていないため、グリッドにより 1 に変更されます。 詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">複数行レイアウト機能</a>]]>を参照してください。複数行レイアウトが使用されていないが複数列ヘッダーを設定する場合、このオプションはヘッダー セルのスパンを変更するために使用されます。</description>
           <codeSamples><![CDATA[ 
 						//Initialize
 						$(".selector").igGrid({
@@ -1064,7 +1064,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="features" type="array" elementType="object" defValue="[]">
-      <description>並べ替え、ページングなどのグリッド機能の定義のリスト。各機能はそれぞれ別のオプションを使用します。オプションについては機能ごとに文書化されています。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-features-landing-page" target="_blank">すべての igGrid 機能の詳細はここを参照してください。</a>]]>.</description>
+      <description>並べ替え、ページングなどのグリッド機能の定義のリスト。各機能はそれぞれ別のオプションを使用します。オプションについては機能ごとに文書化されています。 詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-features-landing-page" target="_blank"> igGrid 機能の詳細</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -1139,7 +1139,7 @@
           <description>will stretch vertically to fit data.</description>
         </choice>
       </choices>
-      <description>これは、データ行のあるスクロール コンテナー、ヘッダー、フッター、フィルター行など (もしあれば)、すべての UI 要素を含むグリッドの合計の高さです。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">igGrid の高さの設定に関する詳細についてはここを参照してください。</a>]]>.</description>
+      <description>これは、データ行のあるスクロール コンテナー、ヘッダー、フッター、フィルター行など (もしあれば)、すべての UI 要素を含むグリッドの合計の高さです。 詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">igGrid の高さの設定</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -1176,7 +1176,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="mergeUnboundColumns" type="bool" defValue="false">
-      <description>データ ソースがリモートの場合、データソース内に非バインド列を結合します。True の場合、非バインド列はランタイムでサーバーのデータソースに結合されます。注: データ ソースは新しいデータで拡張されるため、データが大きい場合はパフォーマンスに影響がある場合があります。mergeUnboundColumns が false の場合、非バインド データが送信されてクライアントで結合されます。この要素は  によって使用されます。詳細は<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-developing-asp-net-mvc-applications-with-iggrid" target="_blank">igGrid MVC ヘルパー</a>]]><![CDATA[<br/>]]>および<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-unboundcolumns-populating-with-data-remotely" target="_blank">非バインド列をリモートに生成 (igGrid)</a>]]>を参照してください。</description>
+      <description>データ ソースがリモートの場合、データソース内に非バインド列を結合します。True の場合、非バインド列はランタイムでサーバーのデータソースに結合されます。注: データ ソースは新しいデータで拡張されるため、データが大きい場合はパフォーマンスに影響がある場合があります。mergeUnboundColumns が false の場合、非バインド データが送信されてクライアントで結合されます。この要素は  によって使用されます。詳細については<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-developing-asp-net-mvc-applications-with-iggrid" target="_blank">igGrid MVC ヘルパー</a>]]><![CDATA[<br/>]]>および<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-unboundcolumns-populating-with-data-remotely" target="_blank">非バインド列をリモートに生成 (igGrid)</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -1235,7 +1235,7 @@
       ]]></codeSamples>
     </option>
     <option name="responseContentType" type="string" defValue="application/json; charset=utf-8">
-      <description>応答のコンテンツ タイプ。See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</description>
+      <description>応答のコンテンツ タイプ。<![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]>で contentType セクションを参照してください。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -1792,13 +1792,13 @@
     <option name="templatingEngine" type="enumeration" defValue="infragistics">
       <choices>
         <choice name="infragistics" type="string">
-          <description>グリッドは Infragistics テンプレート エンジンを使用して<![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">列テンプレート</a>]]>および UI の特定部分を描画します。</description>
+          <description>グリッドは Infragistics テンプレート エンジンを使用して<![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">列 template</a>]]>および UI の特定部分を描画します。</description>
         </choice>
         <choice name="jsRender" type="string">
-          <description>グリッドは <![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">列テンプレート</a>]]> and specific parts of the UI.</description>
+          <description>グリッドは、<![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">列 template</a>]]> および特定の UI パーツを使用して描画します。</description>
         </choice>
       </choices>
-      <description>グリッド<![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">列テンプレート</a>]]>を描画するために使用されるテンプレート エンジン。<![CDATA[<a href="http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/05/30/using-different-template-engines-with-ignite-ui-controls.aspx" target="_blank">テンプレート エンジンを igTemplating および jsRender 以外で使用する方法</a>]]>を参照してください。</description>
+      <description>グリッド<![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">列 template</a>]]>を描画するために使用されるテンプレート エンジン。<![CDATA[<a href="http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/05/30/using-different-template-engines-with-ignite-ui-controls.aspx" target="_blank">テンプレート エンジンを igTemplating および jsRender 以外で使用する方法</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -1821,7 +1821,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="virtualization" type="bool" defValue="false">
-      <description>列および行の仮想化を同時に有効または無効にします。仮想化が描画のパフォーマンスを向上します。有効な場合、描画される行 (DOM 要素) の数は定数で、グリッドの表示可能なビューポートに関連します。エンド ユーザーがスクロールされると、新しいデータを描画するために DOM 要素を動的に更新されます。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-performance-guide" target="_blank">igGrid を使用する際のパフォーマンスのガイドラインについて</a>]]>参照してください。</description>
+      <description>列および行の仮想化を同時に有効または無効にします。仮想化が描画のパフォーマンスを向上します。有効な場合、描画される行 (DOM 要素) の数は定数で、グリッドの表示可能なビューポートに関連します。エンド ユーザーがスクロールされると、新しいデータを描画するために DOM 要素を動的に更新されます。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-performance-guide" target="_blank">igGrid を使用する際のパフォーマンス ガイド</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -1877,10 +1877,10 @@
           <description>ウィジェット幅はピクセルの数値で設定できます。値の例: 800、700。</description>
         </choice>
         <choice name="null" type="object">
-          <description>will stretch to fit the sum of the columns widths.</description>
+          <description>列幅の合計に合うように拡張します。</description>
         </choice>
       </choices>
-      <description>グリッドの幅をピクセル単位またはパーセントで定義します。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">igGrid の width の設定の詳細についてはここを参照してください。</a>]]>.</description>
+      <description>グリッドの幅をピクセル単位またはパーセントで定義します。 詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">igGrid の幅設定</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({

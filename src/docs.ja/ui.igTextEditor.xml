@@ -413,14 +413,14 @@
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igTextEditor({
-            revertIfNotValid : true
+            revertIfNotValid : false
         });
 
         //Get
         var revertIfNotValid = $(".selector").igTextEditor("option", "revertIfNotValid");
 
         //Set
-        $(".selector").igTextEditor("option", "revertIfNotValid", true);
+        $(".selector").igTextEditor("option", "revertIfNotValid", false);
         ]]></codeSamples>
     </option>
     <option name="selectionOnFocus" type="enumeration" defValue="selectAll">

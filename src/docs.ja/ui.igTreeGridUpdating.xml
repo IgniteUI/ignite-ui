@@ -208,7 +208,7 @@ $(".selector).igTreeGridUpdating("option", "addRowTooltip", "Add a row here");
       ]]></codeSamples>
     </option>
     <option name="cancelLabel" type="string" defValue="null" inherited="true">
-      <description>編集のキャンセルボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.cancelLabel が使用されます。</description>
+      <description>編集のキャンセル ボタンのラベルを指定します (<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみ適用可能)。設定されていない場合は、$ig.GridUpdating.locale.cancelLabel が使用されます。</description>
       <codeSamples><![CDATA[ 
       //Initialize
 $(".selector").igTreeGrid({
@@ -228,7 +228,7 @@ $(".selector").igTreeGridUpdating("option", "cancelLabel", "Click to cancel");
       ]]></codeSamples>
     </option>
     <option name="cancelTooltip" type="string" defValue="null" inherited="true">
-      <description>編集のキャンセルボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.cancelTooltip が使用されます。</description>
+      <description>編集のキャンセルボタンのタイトルを指定します(<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみ適用可能)。設定されていない場合は、$ig.GridUpdating.locale.cancelTooltip が使用されます。</description>
       <codeSamples><![CDATA[ 
       //Initialize
 $(".selector").igTreeGrid({
@@ -307,7 +307,7 @@ $(".selector").igTreeGridUpdating("option", "columnSettings", columnSettings);
           ]]></codeSamples>
         </option>
         <option name="defaultValue" type="object" defValue="null">
-          <description>新規追加行のセルのデフォルト値を取得または設定します。文字列、数値、日付、ブール値が使用できます。</description>
+          <description>新規行を追加行する際の列のデフォルト値を指定します。編集モードで新しい行を追加する場合、値が列エディターであらかじめ定義されます (列が読み取り専用の場合)。値は、グリッドの列コレクションの列に指定されたタイプです。</description>
           <codeSamples><![CDATA[ 
           //Initialize
 $(".selector").igTreeGrid({
@@ -363,7 +363,7 @@ $(".selector").igTreeGridUpdating("option", "columnSettings", columnSettings);
           ]]></codeSamples>
         </option>
         <option name="editorProvider" type="object" defValue="null">
-          <description>カスタム エディター プロバイダー インスタンスを取得または設定します。カスタム エディターの実装のエントリ ポイントです。<![CDATA[<br/>]]>					それは $.ig.EditorProviderDefault を拡張するか、またはそのすべてのメソッドの定義を持っている必要があります。<![CDATA[<br/>]]>					$.ig.EditorProviderDefault = $.ig.EditorProviderDefault || $.ig.EditorProvider.extend({<![CDATA[<br/>]]>						createEditor: function (updating, key, columnSetting, tabIndex, format, dataType, cellValue, element) {},<![CDATA[<br/>]]>						getValue: function () {},<![CDATA[<br/>]]>						setValue: function (val) {},<![CDATA[<br/>]]>						setSize: function (width, height) {},<![CDATA[<br/>]]>						setFocus: function () {},<![CDATA[<br/>]]>						removeFromParent: function () {},<![CDATA[<br/>]]>						destroy: function () {},<![CDATA[<br/>]]>						validator: function () {},<![CDATA[<br/>]]>						validate: function (noLabel) {},<![CDATA[<br/>]]>						isValid: function () {}<![CDATA[<br/>]]>					});.</description>
+          <description>カスタム エディター プロバイダー インスタンスを指定します。エディター プロバイダーの詳細については、詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/implementing-custom-editor-provider" target="_blank">カスタム エディター プロバイダーの実装</a>]]>および<![CDATA[<a href="http://jp.igniteui.com/help/working-with-combo-editor-provider" target="_blank">igCombo エディター プロバイダーの操作</a>]]>を参照してください。<![CDATA[<br/>]]>					$.ig.EditorProviderDefault を拡張または以下のメソッドの定義を持っている必要があります。<![CDATA[<br/>]]>				$.ig.EditorProvider = $.ig.EditorProvider|| $.ig.EditorProvider.extend({<![CDATA[<br/>]]>						createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {},<![CDATA[<br/>]]>						attachErrorEvents: function (errorShowing, errorShown, errorHidden) {},<![CDATA[<br/>]]>						getEditor: function () {},<![CDATA[<br/>]]>						refreshValue: function () {},<![CDATA[<br/>]]>						getValue: function () {},<![CDATA[<br/>]]>						setValue: function (val) {},<![CDATA[<br/>]]>						setSize: function (width, height) {},<![CDATA[<br/>]]>						setFocus: function () {},<![CDATA[<br/>]]>						removeFromParent: function () {},<![CDATA[<br/>]]>						destroy: function () {},<![CDATA[<br/>]]>						validator: function () {},<![CDATA[<br/>]]>						validate: function (noLabel) {},<![CDATA[<br/>]]>						isValid: function () {}<![CDATA[<br/>]]>					});</description>
           <codeSamples><![CDATA[ 
           // This editor provider demonstrates how to wrap HTML 5 number INPUT into editor provider for the igTreeGridUpdating
 $.ig.EditorProviderNumber = $.ig.EditorProviderNumber || $.ig.EditorProvider.extend({
@@ -491,7 +491,7 @@ $(".selector").igTreeGridUpdating("option", "columnSettings", columnSettings);
           ]]></codeSamples>
         </option>
         <option name="readOnly" type="bool" defValue="null">
-          <description>読み取り専用を取得または設定します。オプションが有効の場合、エディターは使用されずに列内のセルが編集から除外されます。</description>
+          <description>読み取り専用かどうかを指定します。'cell' および 'row' <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> の場合、読み取り専用列に作成されるエディターはありません。<![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.showReadonlyEditors" target="_blank">showReadonlyEditors</a>]]> を有効にした 'dialog' モードで無効なエディターを表示します。</description>
           <codeSamples><![CDATA[ 
           $(".selector").igTreeGrid({
 	features: [
@@ -607,7 +607,7 @@ $(".selector").igTreeGridUpdating("option", "deleteRowTooltip", "Delete this row
       ]]></codeSamples>
     </option>
     <option name="dialogWidget" type="string" defValue="igGridModalDialog" inherited="true">
-      <description>使用するダイアログ ウィジェットの名前。$.ui.igGridModalDialog から継承します。</description>
+      <description>使用するダイアログ ウィジェットの名前。$.ui.igGridModalDialog から継承します。このプロパティを使用する方法については、<![CDATA[<a href="http://jp.igniteui.com/help/extending-iggrid-modal-dialog" target="_blank">Extending igGrid Modal Dialog</a>]]>トピックを参照してください。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="doneLabel" type="string" defValue="null" inherited="true">
@@ -631,7 +631,7 @@ $(".selector").igTreeGridUpdating("option", "doneLabel", "Fine");
       ]]></codeSamples>
     </option>
     <option name="doneTooltip" type="string" defValue="null" inherited="true">
-      <description>編集の完了ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.doneTooltip が使用されます。</description>
+      <description>編集の完了ボタンのタイトルを指定します (<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションが有効な場合のみ適用可能)。設定されていない場合は、$ig.GridUpdating.locale.doneTooltip が使用されます。</description>
       <codeSamples><![CDATA[ 
       //Initialize
 $(".selector").igTreeGrid({
@@ -653,13 +653,13 @@ $(".selector").igTreeGridUpdating("option", "doneTooltip", "Fine");
     <option name="editMode" type="enumeration" defValue="row" inherited="true">
       <choices>
         <choice name="row" type="string">
-          <description>行内のすべてのセルでエディターを表示します。クリックしたセルのエディターがフォーカスを受けます。オプションで [OK] および [キャンセル] ボタンが表示されます。</description>
+          <description>行内のすべてのセルでエディターを表示します。クリックしたセルのエディターがフォーカスを受けます。<![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> オプションに基づいて [OK] および [キャンセル] ボタンが表示されます。</description>
         </choice>
         <choice name="cell" type="string">
           <description>クリックしたセルのみにエディターが表示されます。このモードで [OK] および [キャンセル] ボタンはサポートされません。</description>
         </choice>
         <choice name="dialog" type="string">
-          <description>すべてのセルのエディターはポップアップ ダイアログとして描画されます。</description>
+          <description><![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions" target="_blank">rowEditDialogOptions</a>]]> プロパティで利用可能な他の設定と一緒にポップアップ ダイアログが使用されます。</description>
         </choice>
         <choice name="none" type="string">
           <description>グリッド セルの編集は無効です。</description>
@@ -706,7 +706,7 @@ $(".selector").igTreeGridUpdating("option",	"enableAddChild",	false);
       ]]></codeSamples>
     </option>
     <option name="enableAddRow" type="bool" defValue="true" inherited="true">
-      <description>新しい行を追加する機能を取得または設定します。<![CDATA[<br/>]]>			注: igGrid に primaryKey がある場合、アプリケーションは generatePrimaryKeyValue イベントを処理し、セルの値を指定する必要があります。<![CDATA[<br/>]]>			また、readOnly:true を (columnSettings 内の) primaryKey を指定した列に設定するか、editorOptions:{readOnly:true} を使用することをお勧めします。<![CDATA[<br/>]]>			デフォルトでは、プライマリ キーのあるセルの値は自動的に生成され、その値はグリッドの行数プラス 1 に等しくなります。<![CDATA[<br/>]]>			値 true: ヘッダーに [行の追加] ボタンが表示され、そのボタンをクリックするとすべての列にエディターが表示され、新しい行が編集の最後に挿入されます。<![CDATA[<br/>]]>			値 false: 行の追加機能は無効です。</description>
+      <description>UI で新しい行の追加を有効にするかを指定します。エンドユーザーがボタンをクリックした場合、編集モードはダイアログまたは行の editMode (<![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> が 'row' または 'cell’ の場合) のルックアンドフィールを模倣して初期化します ( <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> が 'row’ または 'cell’ の場合)。</description>
       <codeSamples><![CDATA[ 
       //Initialize
 $(".selector").igTreeGrid({
@@ -726,7 +726,7 @@ $(".selector").igTreeGridUpdating("option", "enableAddRow", false);
       ]]></codeSamples>
     </option>
     <option name="enableDataDirtyException" type="bool" defValue="true" inherited="true">
-      <description>例外を有効または無効にする機能を設定または取得します。例外は、グリッドに保留中のトランザクションがあり、データを正しく描画できない可能性がある場合に発生します。</description>
+      <description>保留中のトランザクションがデータソースにある場合にグリッドのデータ ビューが変更する際に例外がスローされるかどうかを指定します。データソースが並べ替え、フィルタリング、グループ化、またはページング操作を実行するときにデータビューが変わります。また例外のスローが操作の完了を妨げます。データ ビュー操作が完了する前にすべての保留中のトランザクションをコミットする必要があります。トランザクションのコミットは、手動でグリッドの<![CDATA[<a href="ui.iggrid#methods:commit" target="_blank">commit</a>]]機能または自動的に <![CDATA[<a href="ui.iggrid#options:autoCommit" target="_blank">autoCommit</a>]]> を 'true’に設定して完了できます。</description>
       <codeSamples><![CDATA[ 
       //Initialize
 $(".selector").igTreeGrid({

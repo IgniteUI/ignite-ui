@@ -155,7 +155,7 @@
   </dependencies>
   <options>
     <option name="borderLayout" type="object" defValue="{}">
-      <description>左領域の幅を px またはパーセンテージで指定するオプション。</description>
+      <description>境界線レイアウトのオプション。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -362,8 +362,16 @@
       var cols = gridLayout.cols;
           ]]></codeSamples>
         </option>
-        <option name="columnHeight" type="object" defValue="null">
+        <option name="columnHeight" type="enumeration" defValue="null">
           <description>高さが px またはパーセンテージの数値または文字列を許可します。</description>
+          <choices>
+            <type name="string">
+              <description>列の高さは、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</description>
+            </type>
+            <type name="number">
+              <description>列の高さは数値で設定できます。</description>
+            </type>
+          </choices>
           <codeSamples>
             <![CDATA[
               //Initialize
@@ -382,7 +390,15 @@
               $('.selector').igLayoutManager('option', 'gridLayout', { columnWidth: 400, columnHeight: 500});
           ]]></codeSamples>
         </option>
-        <option name="columnWidth" type="object" defValue="null">
+        <option name="columnWidth" type="enumeration" defValue="null">
+          <choices>
+            <type name="string">
+              <description>列の幅は、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</description>
+            </type>
+            <type name="number">
+              <description>列幅は数値として設定できます。</description>
+            </type>
+          </choices>
           <description>幅が px またはパーセンテージの数値または文字列を許可します。</description>
           <codeSamples>
         <![CDATA[
@@ -493,7 +509,15 @@
         </option>
       </children>
     </option>
-    <option name="height" type="string" defValue="null">
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>デフォルトの高さは、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</description>
+        </type>
+        <type name="number">
+          <description>デフォルトの高さは数値で設定できます。</description>
+        </type>
+      </choices>
       <description>レイアウト コンテナーの高さを取得または設定します。</description>
       <codeSamples>
         <![CDATA[
@@ -614,7 +638,7 @@
           ]]></codeSamples>
         </option>
         <option name="height" type="string" defValue="null">
-          <description>px またはパーセンテージで特定の項目の高さ。</description>
+          <description>px またはパーセンテージで特定の項目の高さを取得または設定します。<![CDATA[<br/>]]>                        string デフォルトの高さは、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</description>
           <codeSamples><![CDATA[
       //Initialize
       $('.selector').igLayoutManager({
@@ -746,8 +770,23 @@
           <description>
           </description>
         </choice>
+        <choice name="column" type="object">
+          <description>
+          </description>
+        </choice>
+        <choice name="vertical" type="object">
+          <description>
+          </description>
+        </choice>
       </choices>
-      <description>レイアウト タイプを定義します。grid	、	border、	flow、	column、または vertical。</description>
+      <description>
+        レイアウト タイプを定義します。<![CDATA[<br/>]]>
+        grid - 列タイプはグリッド レイアウトで設定できます。<![CDATA[<br/>]]>
+        border - 列タイプは境界線レイアウトで設定できます。<![CDATA[<br/>]]>
+        flow - 列タイプはフロー レイアウトで設定できます。<![CDATA[<br/>]]>
+        column - 列タイプは列レイアウトで設定できます。<![CDATA[<br/>]]>
+        vertical - 列タイプは垂直レイアウトで設定できます。
+      </description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igLayoutManager({
@@ -758,7 +797,15 @@
       var layoutMode = $('.selector').igLayoutManager('option', 'layoutMode');
       ]]></codeSamples>
     </option>
-    <option name="width" type="string" defValue="null">
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>デフォルトの幅は、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</description>
+        </type>
+        <type name="number">
+          <description>デフォルトの幅は数値で設定できます。</description>
+        </type>
+      </choices>
       <description>レイアウト コンテナーの幅を取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 
@@ -917,7 +964,7 @@
       <codeSamples><![CDATA[
       $(".selector").igLayoutManager("reflow", forceReflow, event);
       ]]></codeSamples>
-      <param name="forceReflow" type="object" optional="true">再フローを実行する必要があるかどうかを示します。項目のサイズおよび位置が手動的に変更された場合に便利です。</param>
+      <param name="forceReflow" type="bool" optional="true">再フローを実行する必要があるかどうかを示します。項目のサイズおよび位置が手動的に変更された場合に便利です。</param>
       <param name="animationDuration" type="number" optional="true">このリフローのみに使用するアニメーション期間。グリッド レイアウト モードのみにサポートされます。</param>
       <param name="event" type="object" optional="true">このアクションを発生させたブラウザを示します (API 以外)。</param>
     </method>

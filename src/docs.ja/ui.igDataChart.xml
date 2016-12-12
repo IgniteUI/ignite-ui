@@ -2515,6 +2515,23 @@ $(".selector").igDataChart("option", "series",
 		$(".selector").igDataChart("option", "horizontalZoomable", true);
 	  ]]></codeSamples>
     </option>
+    <option name="isPagePanningAllowed" type="bool" defValue="true">
+      <description>シリーズ ビューアーは、コントロール パンニングが要求された方向で無効の場合、ページのパンニングを許可するかどうかを取得または設定します。</description>
+      <codeSamples>
+        <![CDATA[
+		//	Initialization
+		$(".selector").igDataChart({
+                isPagePanningAllowed: true
+            });
+		
+		//	Get
+		var opValue = $(".selector").igDataChart("option", "isPagePanningAllowed");
+		
+		//	Set
+		$(".selector").igDataChart("option", "isPagePanningAllowed", true);
+	  ]]>
+      </codeSamples>
+    </option>
     <option name="isSquare" type="bool" defValue="false">
       <description>チャートで四角の縦横比を使用するかどうかを取得または設定します。極座標およびラジアル チャートで true にロックされます。</description>
       <codeSamples><![CDATA[
@@ -4062,7 +4079,15 @@ $(".selector").igDataChart("series",
           ]]>
           </codeSamples>
         </option>
-        <option name="horizontalLineVisibility" type="bool" defValue="visible">
+        <option name="horizontalLineVisibility" type="enumeration" defValue="visible">
+          <choices>
+            <choice name="visible" type="string">
+              <description>レイヤーの水平十字ポインター部分が表示されます。</description>
+            </choice>
+            <choice name="collapsed" type="string">
+              <description>レイヤーの水平十字ポインター部分が非表示になります。</description>
+            </choice>
+          </choices>
           <description>レイヤーの水平十字ポインター部分が表示されるかどうかを取得または設定します。</description>
           <codeSamples><![CDATA[ 
           //Initialization
@@ -7900,7 +7925,15 @@ $(".selector").igDataChart("option", "series",
     );
           ]]></codeSamples>
         </option>
-        <option name="verticalLineVisibility" type="bool" defValue="visible">
+        <option name="verticalLineVisibility" type="enumeration" defValue="visible">
+          <choices>
+            <choice name="visible" type="string">
+              <description>レイヤーの垂直十字ポインター部分が表示されます。</description>
+            </choice>
+            <choice name="collapsed" type="string">
+              <description>レイヤーの垂直十字ポインター部分が非表示になります。</description>
+            </choice>
+          </choices>
           <description>レイヤーの垂直十字線の部分が表示されるかどうかを取得または設定します。</description>
           <codeSamples><![CDATA[ 
         //Initialization
@@ -8414,7 +8447,7 @@ var syncChannel = $(".selector").igDataChart("option", "syncChannel", "syncChart
 		$(".selector").igDataChart("option", "synchronizeVertically", false);
 	  ]]></codeSamples>
     </option>
-    <option name="syncrhonizeHorizontally" type="bool" defValue="false">
+    <option name="synchronizeHorizontally" type="bool" defValue="false">
       <description>チャートが水平に同期されるかどうか。</description>
       <codeSamples>
         <![CDATA[

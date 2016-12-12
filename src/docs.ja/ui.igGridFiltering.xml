@@ -87,7 +87,7 @@
   </dependencies>
   <options>
     <option name="advancedModeEditorsVisible" type="bool" defValue="false">
-      <description>詳細モードでエディターを表示/非表示にするかを定義します。false の場合、詳細モードではエディターは描画されません。</description>
+      <description>詳細<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">モード</a>]]>でエディターを描画するかどうかを定義します。false の場合、詳細<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">モード</a>]]>でエディターは描画されません。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -117,7 +117,7 @@
           </description>
         </choice>
       </choices>
-      <description>advancedModeEditorsVisible が False のとき (つまり、ボタンがヘッダーに描画されるとき) の詳細フィルタリング ボタンの場所。</description>
+      <description><![CDATA[<a href="ui.iggridfiltering#options:advancedModeEditorsVisible" target="_blank">advancedModeEditorsVisible</a>]]> が False の場合 (ボタンがヘッダーに描画される場合) の詳細フィルタリング ボタンの場所。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -383,7 +383,7 @@
           ]]></codeSamples>
         </option>
         <option name="conditionList" type="array" elementType="object" defValue="[]">
-          <description>この列に表示する条件を決定する文字列の配列。</description>
+          <description>この列に表示する <![CDATA[<a href="ui.iggridfiltering#options:columnSettings.condition" target="_blank">conditions</a>]]> を決定する文字列の配列。</description>
           <codeSamples>
             <![CDATA[ 
           //Initialize
@@ -448,7 +448,7 @@
             </codeSamples>
         </option>
         <option name="defaultExpressions" type="object" elementType="object" defValue="[]">
-          <description>最初のフィルタリング式。設定された場合、初期化で適用されます。</description>
+          <description>初期フィルタリング式 - 設定すると初期化で定義済み <![CDATA[<a href="ui.iggridfiltering#options:columnSettings.condition" target="_blank">condition</a>]]> と一緒に適用されます。</description>
           <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igGrid({
@@ -495,7 +495,7 @@
       </codeSamples>
     </option>
     <option name="featureChooserText" type="string" defValue="">
-      <description>フィルターが表示され、モードがシンプルである場合、フィルターの内容が表示されます。</description>
+      <description>フィルターが表示され、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> がシンプルである場合、フィルターの内容が表示されます。</description>
       <codeSamples><![CDATA[         
         //Initialize
         $(".selector").igGrid({
@@ -515,7 +515,7 @@
     ]]></codeSamples>
     </option>
     <option name="featureChooserTextAdvancedFilter" type="string" defValue="">
-      <description>フィルター モードが詳細である場合、フィルターの内容が表示されます。</description>
+      <description>フィルター <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が詳細である場合、フィルターの内容が表示されます。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -535,7 +535,7 @@
         ]]></codeSamples>
     </option>
     <option name="featureChooserTextHide" type="string" defValue="">
-      <description>フィルターが非表示で、モードがシンプルである場合、フィルターの内容は表示されません。</description>
+      <description>フィルターが非表示で、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> がシンプルである場合、フィルターの内容は表示されません。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -824,7 +824,7 @@
           <description>数値のダイアログ ウィンドウの高さ (350)。</description>
         </choice>
       </choices>
-      <description>デフォルト フィルター ダイアログの高さ (詳細フィルターで使用)。</description>
+      <description>デフォルト フィルター ダイアログの高さ (詳細フィルター<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]>)で使用)。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -900,7 +900,7 @@
           <description>数値のダイアログ ウィンドウの幅 (370)。</description>
         </choice>
       </choices>
-      <description>デフォルト フィルター ダイアログの幅 (詳細フィルターで使用)。</description>
+      <description>デフォルト フィルター ダイアログの幅 (詳細フィルター <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> で使用)。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -920,7 +920,7 @@
         ]]></codeSamples>
     </option>
     <option name="filterDropDownAnimationDuration" type="number" defValue="500">
-      <description>フィルター ドロップダウンのアニメーションの期間 (ミリ秒単位)。</description>
+      <description><![CDATA[<a href="ui.iggridfiltering#options:filterDropDownAnimations" target="_blank">filterDropDownAnimations</a>]]> の期間 (ミリ秒単位)。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -1110,7 +1110,7 @@
       ]]></codeSamples>
     </option>
     <option name="inherit" type="bool" defValue="false">
-      <description>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</description>
+      <description>子 <![CDATA[<a href="ui.ighierarchicalgrid#options:columnLayouts" target="_blank">layouts</a>]]> で機能継承を有効または無効にします。注: <![CDATA[<a href="ui.ighierarchicalgrid" target="_blank">igHierarchicalGrid</a>]]> のみに適用します。</description>
       <codeSamples>
         <![CDATA[ 
 			// Initialize
@@ -1136,14 +1136,14 @@
             features: [
                 {
                     name : "Filtering",
-			        labels: {
-				        advancedButtonLabel: "Advanced",
-				        after: "After",
-				        before: "Before",
-				        clear: "Clear Filter",
-				        contains: "Contains"
-				        //...
-			        }
+			              labels: {
+				              advancedButtonLabel: "Advanced",
+				              after: "After",
+				              before: "Before",
+				              clear: "Clear Filter",
+				              contains: "Contains"
+				              //...
+			              }
                 }
             ]
         });
@@ -1868,7 +1868,7 @@
           <description>ダイアログで複数のフィルターの設定を許可 - Excel スタイル。</description>
         </choice>
       </choices>
-      <description>デフォルトは、非仮想化グリッド用の「簡易」で、仮想化が有効になると「詳細」になります。</description>
+      <description>デフォルトは、非仮想化グリッド用の「簡易」で、<![CDATA[<a href="ui.iggrid#options:virtualization" target="_blank">virtualization</a>]]> が有効になると「詳細」になります。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -1895,14 +1895,14 @@
             features: [
                 {
                     name : "Filtering",
-			        nullTexts: {
-				        contains: "Contains...",
-				        doesNotContain: "Does not contain...",
-				        doesNotEqual: "Does not equal...",
-				        empty: "Empty",
-				        endsWith: "Ends with..."
-				        //...
-			        }
+			              nullTexts: {
+				              contains: "Contains...",
+				              doesNotContain: "Does not contain...",
+				              doesNotEqual: "Does not equal...",
+				              empty: "Empty",
+				              endsWith: "Ends with..."
+				              //...
+			              }
                 }
             ]
         });
@@ -2016,7 +2016,7 @@
       ]]></codeSamples>
     </option>
     <option name="renderFC" type="bool" defValue="true">
-      <description>機能チューザーで描画します。機能セレクターは、igGrid ですべての有効な機能 (並べ替え、フィルタリング、非表示など) をリストするダイアログです。</description>
+      <description><![CDATA[<a href="http://jp.igniteui.com/help/iggrid-feature-chooser" target="_blank">機能セレクター</a>]]>で描画します。機能セレクターは、igGrid ですべての有効な機能 (並べ替え、フィルタリング、非表示など) をリストするダイアログです。</description>
       <codeSamples><![CDATA[  
         //Initialize
         $(".selector").igGrid({
@@ -2128,7 +2128,7 @@
           </description>
         </choice>
       </choices>
-      <description>フィルタリングのタイプ。すべてのフィルタリング機能を $.ig.DataSource にデリゲートします。</description>
+      <description>フィルタリングのタイプ。すべてのフィルタリング機能を <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> にデリゲートします。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({

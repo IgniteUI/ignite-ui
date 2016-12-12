@@ -76,6 +76,10 @@
     <dependency>infragistics.categorychart.js</dependency>
   </dependencies>
   <options>
+    <option name="alignsGridLinesToPixels" type="bool" defValue="true">
+      <description>グリッドと目盛線がデバイス ピクセルに調整されるかどうかを示す値を取得または設定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="bottomMargin" type="number" defValue="0">
       <description>キャンバスでチャート コンテンツの周囲の下マージンを取得または設定します。</description>
       <codeSamples><![CDATA[ 
@@ -456,6 +460,9 @@ var brushes = $(".selector").igCategoryChart("option", "negativeBrushes");
 $(".selector").igCategoryChart("option", "negativeBrushes", [ "#ff0000", "#ffff00", "#00ffff" ]);
 ]]></codeSamples>
     </option>
+    <option name="negativeOutlines" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="outlines" type="object" defValue="null">
       <description>チャート シリーズのアウトラインに使用するブラシのパレットを取得または設定します。提供された値は、CSS 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</description>
       <codeSamples><![CDATA[ 
@@ -816,11 +823,7 @@ var margin = $(".selector").igCategoryChart("option", "titleTopMargin");
 $(".selector").igCategoryChart("option", "titleTopMargin", 10);
 ]]></codeSamples>
     </option>
-    <option name="toolTip" type="object" defValue="null">
-      <description>チャートのツールチップを取得または設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </option>
-    <option name="tooltipTemplate" type="object" defValue="null">
+    <option name="tooltipTemplate" type="string" defValue="null">
       <description>ツールチップに使用するテンプレート要素の ID、またはツールチップ テンプレートを表すマークアップを取得または設定します。</description>
       <codeSamples><![CDATA[ 
 // Given the following data...
@@ -881,7 +884,7 @@ $(".selector").igCategoryChart("option", "transitionDuration", 500);
 ]]></codeSamples>
     </option>
     <option name="transitionEasingFunction" type="object" defValue="null">
-      <description>データが変更されているときにシリーズ プロットのアニメーションに使用されるイージング関数を取得または設定します。</description>
+      <description>データが変更されているときにシリーズ プロットのアニメーションに使用されるイージング関数を取得または設定します。<![CDATA[<br/>]]>	既知の値である 「リニア」または「キュービック」の 1 つとして設定できます。または、単一の数値パラメーターを取得して数値を返すイージング関数に設定できます。</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igCategoryChart({
@@ -1150,6 +1153,9 @@ var unknownValuePlotting = $(".selector").igCategoryChart("option", "unknownValu
 $(".selector").igCategoryChart("option", "unknownValuePlotting", "linearInterpolate");
 ]]></codeSamples>
     </option>
+    <option name="widget" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="width" type="number" defValue="null" inherited="true">
       <description>チャートの幅。</description>
       <codeSamples><![CDATA[ 
@@ -1180,7 +1186,7 @@ var windowRect = $(".selector").igCategoryChart("option", "windowRect");
 $(".selector").igCategoryChart("option", "windowRect", { left: 0, top: 0, width: 0.5, height: 0.5 });
 ]]></codeSamples>
     </option>
-    <option name="xAxisExtent" type="number" defValue="0">
+    <option name="xAxisExtent" type="number" defValue="50">
       <description>X 軸およびチャートの下端の間の距離を取得または設定します。</description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -1213,7 +1219,7 @@ $(".selector").igCategoryChart({
 ]]></codeSamples>
     </option>
     <option name="xAxisGap" type="number" defValue="0">
-      <description>X 軸の隣接カテゴリ間のスペースの量を取得または設定します。<![CDATA[<br/>]]>	間隔は範囲 [0, inf] にサイレントで固定されるかどうかを取得または設定します。</description>
+      <description>X 軸の隣接カテゴリ間のスペースの量を取得または設定します。<![CDATA[<br/>]]>	間隔は範囲 [0, inf] にサイレントで固定されます。</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igCategoryChart({
@@ -1602,7 +1608,7 @@ var thickness = $(".selector").igCategoryChart("option", "xAxisStrokeThickness")
 $(".selector").igCategoryChart("option", "xAxisStrokeThickness", 5);
 ]]></codeSamples>
     </option>
-    <option name="xAxisTickLength" type="number" defValue="0">
+    <option name="xAxisTickLength" type="number" defValue="5">
       <description>X 軸に目盛の長さを取得または設定します。</description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -1827,7 +1833,7 @@ var margin = $(".selector").igCategoryChart("option", "xAxisTitleTopMargin");
 $(".selector").igCategoryChart("option", "xAxisTitleTopMargin", 10);
 ]]></codeSamples>
     </option>
-    <option name="yAxisExtent" type="number" defValue="0">
+    <option name="yAxisExtent" type="number" defValue="50">
       <description>Y 軸およびチャートの左端の間の距離を取得または設定します。</description>
       <codeSamples><![CDATA[ 
 // Initialize

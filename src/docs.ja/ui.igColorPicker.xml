@@ -46,10 +46,10 @@
     <dependency>infragistics.ui.shared.js</dependency>
   </dependencies>
   <options>
-    <option name="colors" type="array" elementType="array" defValue="[]">
+    <option name="colors" type="string" elementType="array" defValue="[]">
       <description>
         デフォルト色を取得または設定します。デフォルト色は、カラー ピッカーの上表に表示される色です。配列は、複数の次の行の色値を含む配列を含みます。
-      </description>
+    </description>
       <codeSamples>
         <![CDATA[
           // Initialize
@@ -89,7 +89,7 @@
   </options>
   <events>
     <event name="colorSelected" cancel="false">
-      <description>イベントは色が選択されたときに発生します。</description>
+      <description>イベントは色が選択されたときに発生します。関数には引数 evt および ui が必要です。ui.color を使用して、色オブジェクトへの参照を取得します。</description>
       <codeSamples>
         <![CDATA[
           // Initialize
@@ -108,7 +108,6 @@
   <classes>
     <class name="baseClass" value="ui-igcolorpicker">ウィジェット基本クラス css。</class>
     <class name="colorpickerColor" value="igcolorpicker-color">ウィジェットのカラー ピッカー クラス css。</class>
-    <class name="colorsCol" value="igcolorpicker-col">ウィジェットの色の列クラス css。</class>
     <class name="colorsRow" value="igcolorpicker-row">ウィジェットの色の行クラス css。</class>
     <class name="colorTable" value="igcolorpicker-table">ウィジェットのカラー テーブル クラス css。</class>
     <class name="customColors" value="igcolorpicker-customcolors">ウィジェットのカスタム カラー クラス css。</class>
@@ -118,33 +117,34 @@
   <methods>
     <method name="colorFromElement">
       <description>カラー ピッカーから要素の色を RGB 形式で取得します。</description>
-      <codeSamples><![CDATA[var elementColor = $(".selector").igColoricker("colorFromElement", $element); ]]></codeSamples>
+      <codeSamples><![CDATA[var elementColor = $(".selector").igColorPicker("colorFromElement", $element); ]]></codeSamples>
       <param name="$element" type="object" optional="false">色が取得されるカラー ピッカーの jQuery 要素。</param>
       <returns returnType="string">提供されている色要素の色を RGB 形式で返します。</returns>
     </method>
     <method name="colorTable">
       <description>カラー テーブルの div 要素への参照を取得します。</description>
-      <codeSamples><![CDATA[var colorTable = $(".selector").igColoricker("colorTable"); ]]></codeSamples>
+      <codeSamples><![CDATA[var colorTable = $(".selector").igColorPicker("colorTable"); ]]></codeSamples>
       <returns returnType="object">カラー テーブルを持つ div 要素を返します。</returns>
     </method>
     <method name="customColorTable">
       <description>デフォルトまたはカスタム カラー テーブルの div 要素への参照を取得します。</description>
-      <codeSamples><![CDATA[var customColorTable = $(".selector").igColoricker("customColorTable"); ]]></codeSamples>
+      <codeSamples><![CDATA[var customColorTable = $(".selector").igColorPicker("customColorTable"); ]]></codeSamples>
       <returns returnType="object">デフォルトまたはカスタム カラー テーブルを持つ div 要素を返します。</returns>
     </method>
     <method name="selectColor">
       <description>ウィジェットで色を選択します。</description>
-      <codeSamples><![CDATA[ $(".selector").igColoricker("selectColor", "#fac08f"); ]]></codeSamples>
+      <codeSamples><![CDATA[ $(".selector").igColorPicker("selectColor", "#fac08f"); ]]></codeSamples>
       <param name="color" type="string" optional="false">選択する色の #RGB 値。</param>
+      <returns returnType="object">igColorPicker への参照を返します。</returns>
     </method>
     <method name="selectedColor">
       <description>カラー ピッカーの選択されている色の 16 進数文字列を返します。色が選択されていない場合は null を返します。<![CDATA[<br/>]]>paramType="string" optional="false" 選択する色の #RGB 値。</description>
-      <codeSamples><![CDATA[var selectedColor = $(".selector").igColoricker("selectedColor"); ]]></codeSamples>
+      <codeSamples><![CDATA[var selectedColor = $(".selector").igColorPicker("selectedColor"); ]]></codeSamples>
       <returns returnType="enumeration">'string|null' 利用可能な場合、選択した色を返します。色が選択されていない場合は null。</returns>
     </method>
     <method name="standardColorsTable">
       <description>標準のカラー テーブルを持つ div 要素を返します。</description>
-      <codeSamples><![CDATA[var standardColorsTable = $(".selector").igColoricker("standardColorsTable"); ]]></codeSamples>
+      <codeSamples><![CDATA[var standardColorsTable = $(".selector").igColorPicker("standardColorsTable"); ]]></codeSamples>
       <returns returnType="object">標準のカラーを持つ div 要素を返します。</returns>
     </method>
   </methods>

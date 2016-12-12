@@ -965,7 +965,7 @@
         $(".selector").igTreeGridSorting("option", "type", "remote"); ]]></codeSamples>
     </option>
     <option name="unsortedColumnTooltip" type="string" defValue="" inherited="true">
-      <description>並べ替えされていない列の jQuery テンプレート化形式のカスタム ツールチップ。</description>
+      <description>並べ替えされていない列の <![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> 形式のカスタム ツールチップ。</description>
       <codeSamples>
         <![CDATA[ //Initialize
         $(".selector").igTreeGrid({

@@ -268,7 +268,7 @@
           <description>固定列は主グリッドの右端に描画されます。</description>
         </choice>
       </choices>
-      <description>固定領域がどちら側に描画されるかを構成します。</description>
+      <description>固定領域がどちら側に描画されるかを構成します。詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columnfixing-configuring#direction" target="_blank">グリッドでの固定列の配置の構成</a>]]>を参照してください。</description>
       <codeSamples>
         <![CDATA[ //Initialize
         $(".selector").igTreeGrid({
@@ -284,7 +284,7 @@
         var fixingDirection = $(".selector").igTreeGridColumnFixing("option", "fixingDirection"); ]]></codeSamples>
     </option>
     <option name="fixNondataColumns" type="bool" defValue="true" inherited="true">
-      <description>fixingDirection が left の場合、(グリッドの左側で特定の rowSelectors 列などの) 非データ列の最初固定を指定します。</description>
+      <description>fixingDirection が left の場合、(グリッドの左側で特定の rowSelectors 列などの) 非データ列の最初固定を指定します。このオプションは、<![CDATA[<a href="ui.iggridcolumnfixing#options:fixingDirection" target="_blank">fixingDirection</a>]]> が left に設定されているときに適用できます。詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columnfixing-configuring#configuration-summary" target="_blank">列固定の構成の概要</a>]]>を参照してください。</description>
       <codeSamples>
         <![CDATA[ //Initialize
         $(".selector").igTreeGrid({
@@ -340,7 +340,7 @@
           <description>幅を数字で設定できます。</description>
         </choice>
       </choices>
-      <description>固定されていない列の最小表示領域。たとえば、列を固定し、固定されていない列の表示領域の幅がこのオプションの値より小さい場合、固定操作をキャンセルします。</description>
+      <description>固定されていない列の最小表示領域。たとえば、列を固定し、固定されていない列の表示領域の幅がこのオプションの値より小さい場合、固定操作をキャンセルします。詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columnfixing-configuring#non-fixable-min-width" target="_blank">固定解除列領域の最小幅の構成</a>]]>を参照してください。</description>
       <codeSamples>
         <![CDATA[ //Initialize
         $(".selector").igTreeGrid({
@@ -404,7 +404,7 @@
         var showFixButtons = $(".selector").igTreeGridColumnFixing("option", "showFixButtons"); ]]></codeSamples>
     </option>
     <option name="syncRowHeights" type="bool" defValue="true" inherited="true">
-      <description>固定/固定解除された行の間での行の高さの同期を有効にするためのオプション。</description>
+      <description>固定/固定解除された行の間での行の高さの同期を有効にするためのオプション。行の配置に問題がある場合は、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-known-issues#misalignment-ie9" target="_blank">行の固定部分および固定解除部分の配置が正しくない</a>]]>を参照してください。</description>
       <codeSamples>
         <![CDATA[ //Initialize
         $(".selector").igTreeGrid({

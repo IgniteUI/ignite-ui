@@ -613,14 +613,14 @@
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igPercentEditor({
-            revertIfNotValid : true
+            revertIfNotValid : false
         });
 
         //Get
         var revertIfNotValid = $(".selector").igPercentEditor("option", "revertIfNotValid");
 
         //Set
-        $(".selector").igPercentEditor("option", "revertIfNotValid", true);
+        $(".selector").igPercentEditor("option", "revertIfNotValid", false);
         ]]></codeSamples>
     </option>
     <option name="scientificFormat" type="enumeration" defValue="null" inherited="true">

@@ -2870,7 +2870,7 @@
         <![CDATA[ 
       var record = $(".selector").igTreeGrid("findRecordByKey", "AR-5381");
       ]]></codeSamples>
-      <param name="key" type="string" optional="false">				レコードのプライマリ キー。</param>
+      <param name="key" type="object" optional="false">				レコードのプライマリ キー。</param>
       <returns returnType="object">				検索したレコードを指定する JavaScript オブジェクト。レコードが検索されていない場合は null。</returns>
     </method>
     <method name="fixedBodyContainer" inherited="true">

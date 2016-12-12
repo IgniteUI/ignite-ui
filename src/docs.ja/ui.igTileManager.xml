@@ -124,7 +124,7 @@
   </dependencies>
   <options>
     <option name="animationDuration" type="number" defValue="500">
-      <description>Gets/Sets the duration of the animations in the tile manager.</description>
+      <description>タイル マネージャーのアニメーションの期間を取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 
       //Initialize 
@@ -143,13 +143,13 @@
     <option name="cols" type="enumeration" defValue="null">
       <choices>
         <type name="number" type="number">
-          <description>The column count can be set as a number.</description>
+          <description>列数は数値として設定できます。</description>
         </type>
         <choice name="null" type="object">
-          <description>The column count will be automatically calculated.</description>
+          <description>列数が自動的に計算されます。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the columns count in the container.</description>
+      <description>コンテナーの列数を取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 
       //Initialize
@@ -168,16 +168,16 @@
     <option name="columnHeight" type="enumeration" defValue="null">
       <choices>
         <type name="string" type="string">
-          <description>The column height can be set in pixels (px) or percentage (%).</description>
+          <description>列高さをピクセル (px) またはパーセンテージ (%) に設定できます。</description>
         </type>
         <type name="number" type="number">
-          <description>The column height can be set as a number representing value in pixels.</description>
+          <description>列高さをピクセル単位を表す数字に設定できます。</description>
         </type>
         <choice name="null" type="object">
-          <description>The column height will be calculated based on the container height and the other options.</description>
+          <description>列の高さがコンテナーの高さおよびその他のオプションに基づいて計算されます。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the height of each column in the container.</description>
+      <description>コンテナーの各列の高さを取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -196,16 +196,16 @@
     <option name="columnWidth" type="enumeration" defValue="null">
       <choices>
         <type name="string" type="string">
-          <description>The column width can be set in pixels (px) or percentage (%).</description>
+          <description>列幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
         </type>
         <type name="number" type="number">
-          <description>The column width can be set as a number representing value in pixels.</description>
+          <description>列幅をピクセル単位を表す数字に設定できます。</description>
         </type>
         <choice name="null" type="object">
-          <description>The column width will be calculated based on the container width and the other options.</description>
+          <description>列幅がコンテナー幅およびその他のオプションに基づいて計算されます。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the width of each column in the container.</description>
+      <description>コンテナーの各列の幅を取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -222,7 +222,7 @@
       </codeSamples>
     </option>
     <option name="dataSource" type="object" defValue="null">
-      <description>Specifies any valid data source accepted by <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>, or an instance of an <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> itself.</description>
+      <description><![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> が受け入れる有効なデータ ソース、または <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> 自体のインスタンスを指定します。</description>
       <codeSamples>
         <![CDATA[  
       //Initialize 
@@ -240,7 +240,7 @@
       </codeSamples>
     </option>
     <option name="dataSourceType" type="string" defValue="null">
-      <description>Explicitly set data source type (such as "json"). Please refer to the documentation of <![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">$.ig.DataSource type</a>]]> and its type property.</description>
+      <description>データ ソースのタイプ ("json" など) を明示的に設定します。<![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">$.ig.DataSource 型</a>]]>とその type プロパティのドキュメントを参照してください。</description>
       <codeSamples>
         <![CDATA[
       //Initialize 
@@ -258,7 +258,7 @@
       </codeSamples>
     </option>
     <option name="dataSourceUrl" type="string" defValue="null">
-      <description>Specifies a remote URL accepted by <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> in order to request data from it.</description>
+      <description>$.ig.DataSource からデータを要求するには、<![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> により承諾されたリモート URL を指定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize 
@@ -278,16 +278,16 @@
     <option name="height" type="enumeration" defValue="null">
       <choices>
         <type name="string" type="string">
-          <description>The height width can be set in pixels (px) and percentage (%).</description>
+          <description>高さと幅はピクセル (px) およびパーセント (%) で設定できます。</description>
         </type>
         <type name="number" type="number">
-          <description>The height width can be set as a number in pixels.</description>
+          <description>高さと幅は数値としてピクセルで設定できます。</description>
         </type>
         <choice name="null" type="object">
-          <description>The height width can be set as a number in pixels.</description>
+          <description>高さと幅をピクセル単位の数字に設定できます。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the height of the container.</description>
+      <description>コンテナーの高さを取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize 
@@ -306,13 +306,13 @@
     <option name="items" type="enumeration" defValue="null">
       <choices>
         <type name="array" type="object">
-          <description>An array with colSpan, rowSpan, colIndex, rowIndex configurations for each tile.</description>
+          <description>各タイルの colSpan、rowSpan、colIndex、rowIndex 構成を持つ配列。</description>
         </type>
         <choice name="null" type="object">
-          <description>Default tile configurations of rowSpan: 1 and colSpan: 1 will be used.</description>
+          <description>rowSpan: 1 および colSpan: 1 のデフォルト タイル構成が使用されます。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the tiles configurations. Every tile is described by rowSpan, colSpan, rowIndex and colIndex.</description>
+      <description>タイルの構成を取得または設定します。各タイルは rowSpan、colSpan、rowIndex、および colIndex によって説明されます。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -339,10 +339,10 @@
     <option name="marginLeft" type="number" defValue="0">
       <choices>
         <type name="number" type="number">
-          <description>The horizontal spacing between tiles can be set as a number.</description>
+          <description>タイル間の水平スペースを数値として設定できます。</description>
         </type>
       </choices>
-      <description>Gets/Sets the horizontal spacing between tiles.</description>
+      <description>タイル間の水平スペースを取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 
       //Initialize 
@@ -361,10 +361,10 @@
     <option name="marginTop" type="number" defValue="0">
       <choices>
         <type name="number" type="number">
-          <description>The vertical spacing between tiles can be set as a number.</description>
+          <description>タイル間の垂直スペースを数値として設定できます。</description>
         </type>
       </choices>
-      <description>Gets/Sets the vertical spacing between tiles.</description>
+      <description>タイル間の垂直スペースを取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 
       //Initialize 
@@ -383,13 +383,13 @@
     <option name="maximizedState" type="enumeration" defValue="null">
       <choices>
         <type name="string" type="string">
-          <description>When initializing on html markup provide jQuery selector specifying which elements of the tile to be shown in maximized state. When initializing on data source provide igTemplate that will be rendered for the maximized state.</description>
+          <description>HTML マークアップで初期化する場合、最大状態で表示するタイルの要素を指定する jQuery セレクターを提供する必要があります。データ ソースで初期化する場合、最大状態のために描画される igTemplate を提供する必要があります。</description>
         </type>
         <choice name="null" type="object">
-          <description>The whole content of the tile will be visible in maximized state.</description>
+          <description>最大状態にタイルのコンテンツを全体表示します。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the content of the tiles in maximized state.</description>
+      <description>最大状態にタイルのコンテンツを取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -409,13 +409,13 @@
     <option name="maximizedTileIndex" type="enumeration" defValue="null">
       <choices>
         <type name="number" type="number">
-          <description>The maximizedTileindex can be set as a number.</description>
+          <description>maximizedTileIndex を数字で設定できます。</description>
         </type>
         <choice name="null" type="object">
-          <description>Option is ignored.</description>
+          <description>このオプションは無視されます。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the index of which items configuration will be used for positioning and sizing of the maximized tile.</description>
+      <description>最大タイルの配置とサイズ変更のために使用する項目構成のインデックスを取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -439,13 +439,13 @@
     <option name="minimizedState" type="enumeration" defValue="null">
       <choices>
         <type name="string" type="string">
-          <description>When initializing on html markup provide jQuery selector specifying which elements of the tile to be shown in maximized state. When initializing on data source provide igTemplate that will be rendered for the maximized state.</description>
+          <description>HTML マークアップで初期化する場合、最小状態で表示するタイルの要素を指定する jQuery セレクターを提供する必要があります。データ ソースで初期化する場合、最小状態のために描画される igTemplate を提供する必要があります。</description>
         </type>
         <choice name="null" type="object">
-          <description>The whole content of the tile will be visible in minimized state.</description>
+          <description>最小状態でタイルのコンテンツを全体表示します。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the content of the tiles in maximized state.</description>
+      <description>最小状態のタイルのコンテンツを取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -463,7 +463,7 @@
       </codeSamples>
     </option>
     <option name="preventMaximizingSelector" type="string" defValue="a, input">
-      <description>Gets/Sets JQuery selector that specifies which elements will not trigger maximizing when clicked on.</description>
+      <description>クリックしたときに最大化をトリガーしない要素を指定する jQuery セレクターを取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 
       //Initialize
@@ -481,7 +481,7 @@
       </codeSamples>
     </option>
     <option name="rearrangeItems" type="bool" defValue="true">
-      <description>Gets/Sets whether the items will rearrange when the container is resized.</description>
+      <description>コンテナーがサイズ変更されたときに項目を再配置するかどうかを取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize 
@@ -499,7 +499,7 @@
       </codeSamples>
     </option>
     <option name="requestType" type="string" defValue="GET">
-      <description>Specifies the HTTP request method.</description>
+      <description>HTTP 要求メソッドを指定します。</description>
       <codeSamples>
         <![CDATA[ 
       //Initialize 
@@ -517,7 +517,7 @@
       </codeSamples>
     </option>
     <option name="responseContentType" type="string" defValue="null">
-      <description>Gets/Sets the HTTP content type for the response object. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">Perform an asynchronous HTTP (Ajax) request</a>]]>.</description>
+      <description>応答オブジェクトの HTTP コンテンツ タイプを取得または設定します。「<![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">非同期 HTTP (Ajax) 要求の実行</a>]]>」を参照してください。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -537,13 +537,13 @@
     <option name="responseDataKey" type="enumeration" defValue="null">
       <choices>
         <type name="string" type="string">
-          <description>Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.</description>
+          <description>データ ソースのタイプ ("json" など) を明示的に設定します。$.ig.DataSource とその type プロパティのドキュメントを参照してください。</description>
         </type>
         <choice name="null" type="object">
-          <description>Option is ignored.</description>
+          <description>このオプションは無視されます。</description>
         </choice>
       </choices>
-      <description>Property in the response which specifies where the data records array will be held (if the response is wrapped). See <![CDATA[<a href="ig.datasource#options:settings.responseDataKey" target="_blank">$.ig.DataSource responseDataKey</a>]]>.</description>
+      <description>データ レコード配列を保持する場所を指定する応答内のプロパティ (応答がラップされる場合)。<![CDATA[<a href="ig.datasource#options:settings.responseDataKey" target="_blank">$.ig.DataSource の responseDataKey</a>]]> を参照してください。</description>
       <codeSamples>
         <![CDATA[  
       //Initialize 
@@ -561,7 +561,7 @@
       </codeSamples>
     </option>
     <option name="responseDataType" type="string" defValue="null">
-      <description>String Explicitly set data source type (such as "json"). Please refer to the documentation of <![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">$.ig.DataSource type</a>]]> and its type property.</description>
+      <description>データ ソースのタイプ ("json" など) を明示的に設定します。<![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">$.ig.DataSource 型</a>]]>とその type プロパティのドキュメントを参照してください。</description>
       <codeSamples>
         <![CDATA[ 
       //Initialize 
@@ -581,13 +581,13 @@
     <option name="rightPanelCols" type="enumeration" defValue="1">
       <choices>
         <type name="number" type="number">
-          <description>Set the number of right panel columns as a number. The minimum value is 1.</description>
+          <description>右パネルの列数を数値として設定します。最小値は 1 です。</description>
         </type>
         <choice name="null" type="object">
-          <description>Default of 1 column will be used.</description>
+          <description>デフォルトの 1 列が使用されます。</description>
         </choice>
       </choices>
-      <description>Gets/Sets how many columns to be displayed in the right panel when the tiles are minimized.</description>
+      <description>タイルが最小化された場合、右パネルに表示される列の数を取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 
       //Initialize
@@ -607,13 +607,13 @@
     <option name="rightPanelTilesHeight" type="enumeration" defValue="null">
       <choices>
         <type name="number" type="number">
-          <description>Set the height of the minimized tiles as a number.</description>
+          <description>最小化されたタイルの高さを数値として設定します。</description>
         </type>
         <choice name="null" type="object">
-          <description>Default value equal to the column height will be used.</description>
+          <description>列の高さに等しいデフォルト値が使用されます。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the height of the minimized tiles in the right panel.</description>
+      <description>右パネルの最小化されたタイルの高さを取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -633,13 +633,13 @@
     <option name="rightPanelTilesWidth" type="enumeration" defValue="null">
       <choices>
         <type name="number" type="number">
-          <description>Set the height of the minimized tiles as a number.</description>
+          <description>最小化されたタイルの高さを数値として設定します。</description>
         </type>
         <choice name="null" type="object">
-          <description>Default value equal to the column height will be used.</description>
+          <description>列の高さに等しいデフォルト値が使用されます。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the width of the minimized tiles in the right panel.</description>
+      <description>右パネルの最小化されたタイルの幅を取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -659,13 +659,13 @@
     <option name="rows" type="enumeration" defValue="null">
       <choices>
         <type name="number" type="number">
-          <description>The row count can be set as a number.</description>
+          <description>行数は数値として設定できます。</description>
         </type>
         <choice name="null" type="object">
-          <description>The row count will be automatically calculated.</description>
+          <description>行数が自動的に計算されます。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the rows count in the container.</description>
+      <description>コンテナーの行数を取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -683,7 +683,7 @@
       </codeSamples>
     </option>
     <option name="showRightPanelScroll" type="bool" defValue="true">
-      <description>Gets/Sets whether the right panel should show scrollbar when tiles are overflowing.</description>
+      <description>タイルがオーバーフローされる場合、右パネルにスクロールバーを表示するかどうかを取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -701,7 +701,7 @@
       </codeSamples>
     </option>
     <option name="splitterOptions" type="object" defValue="{}">
-      <description>Configure the container variable representation, which defines splitter functionality.</description>
+      <description>スプリッター機能を定義する container 変数の表現を構成します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -723,7 +723,7 @@
       </codeSamples>
       <children>
         <option name="collapsed" type="bool" defValue="false">
-          <description>Gets whether the splitter should be initially collapsed.</description>
+          <description>スプリッターが最初に縮小状態にあるかどうかを取得します。</description>
           <codeSamples>
             <![CDATA[
           //Initialize
@@ -740,7 +740,7 @@
           </codeSamples>
         </option>
         <option name="collapsible" type="bool" defValue="false">
-          <description>Gets whether the splitter can be collapsible.</description>
+          <description>スプリッターを縮小できるかどうかを取得します。</description>
           <codeSamples>
             <![CDATA[
           //Initialize
@@ -757,7 +757,7 @@
           </codeSamples>
         </option>
         <option name="enabled" type="bool" defValue="true">
-          <description>Gets/Sets whether the splitter should be enabled.</description>
+          <description>スプリッターを有効にするかどうかを取得または設定します。</description>
           <codeSamples>
             <![CDATA[
           //Initialize
@@ -778,7 +778,7 @@
           </codeSamples>
         </option>
         <option name="events" type="object" defValue="{}">
-          <description>Gets/Sets splitter events.</description>
+          <description>スプリッター イベントを取得または設定します。</description>
           <codeSamples>
             <![CDATA[
           //Initialize
@@ -891,16 +891,16 @@
     <option name="width" type="enumeration" defValue="null">
       <choices>
         <type name="string" type="string">
-          <description>The container width can be set in pixels (px) and percentage (%).</description>
+          <description>コンテナーの幅はピクセル (px) およびパーセント (%) で設定できます。</description>
         </type>
         <type name="number" type="number">
-          <description>The container width can be set as a number in pixels.</description>
+          <description>コンテナーの幅は数値としてピクセルで設定できます。</description>
         </type>
         <type name="null" type="object">
-          <description>The default container width will be used.</description>
+          <description>デフォルトのコンテナー幅が使用されます。</description>
         </type>
       </choices>
-      <description>Gets/Sets the width of the container.</description>
+      <description>コンテナーの幅を取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -1133,7 +1133,7 @@
   </classes>
   <methods>
     <method name="dataBind">
-      <description>Causes the TileManager to data bind to the data source (local or remote) , and re-render all of the data as well.</description>
+      <description>これによって、TileManager が (ローカルまたはリモートの) データ ソースにデータ バインドされ、すべてのデータが再描画されます。</description>
       <codeSamples>
         <![CDATA[
       $(".selector").igTileManager("dataBind");
@@ -1175,7 +1175,7 @@
       $(".selector").igTileManager( "maximizedTile");
       ]]>
       </codeSamples>
-      <returns returnType="object|null">Returns the maximized tile or null if such is not present.</returns>
+      <returns returnType="object|null">最大化されたタイルを返します。最大化されたタイルがない場合、null。</returns>
     </method>
     <method name="minimize">
       <description>最大化されたタイルを最小化します。最大化されたタイルがない場合、結果はありません。</description>
@@ -1194,7 +1194,7 @@
       $(".selector").igTileManager( "minimizedTiles");
       ]]>
       </codeSamples>
-      <returns returnType="object|null">Returns an array with the tiles in minimized state or null if such are not present.</returns>
+      <returns returnType="object|null">最小化されたタイルを含む配列を返します。最小化されたタイルがない場合、null。</returns>
     </method>
     <method name="reflow">
       <description>タイル マネージャーを再フローします。コンテナーに合わせてタイルを再配置します。</description>
@@ -1208,13 +1208,13 @@
       <param name="event" type="object" optional="true">このアクションを発生させたブラウザを示します (API 以外)。</param>
     </method>
     <method name="splitter">
-      <description>Returns the splitter associated with this tile manager or <![CDATA[<br/>]]>null if the tile manager was instantiated with maximizedTileIndex.</description>
+      <description>このタイル マネージャーと関連するスプリッターを返します。タイル マネージャーが maximizedTileIndex とインスタンス化された場合、null 値を返します。</description>
       <codeSamples>
         <![CDATA[
       $('.selector').igTileManager( "splitter");
       ]]>
       </codeSamples>
-      <returns returnType="object|null">Returns the splitter associated with this tile manager or <![CDATA[<br/>]]>null if the tile manager was instantiated with maximizedTileIndex.</returns>
+      <returns returnType="object|null">このタイル マネージャーと関連するスプリッターを返します。タイル マネージャーが maximizedTileIndex とインスタンス化された場合、null 値を返します。</returns>
     </method>
     <method name="widget">
       <description>このウィジェットを表す要素を返します。</description>

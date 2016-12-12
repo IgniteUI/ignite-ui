@@ -207,7 +207,7 @@
           ]]></codeSamples>
         </option>
         <option name="groupComparerFunction" type="function" defValue="null" deprecated="true">
-          <description>関数ごとにカスタム グループを指定します。これは列設定、比較する最初と 2 番目の値を受け入れ、ブールを返します。このオプションは非推奨です。'compareFunc' オプションを使用してください。</description>
+          <description>関数ごとにカスタム グループを指定します。これは列設定、比較する最初と 2 番目の値を受け入れ、ブールを返します。このオプションは非推奨です。<![CDATA[<a href="ui.iggridgroupby#options:columnSettings.compareFunc" target="_blank">compareFunc</a>]]> オプションを使用してください。</description>
           <codeSamples><![CDATA[             
           //Initialize
 			    $(".selector").igGrid({
@@ -318,7 +318,7 @@
               </choices>
               <description>
                 各グループで呼び出されるカスタム集計関数を指定します。カスタム集計結果を返します。次の定義があるオブジェクトを引数として受けます: {dataRecords: [], array: [], key: "", allGroupData: []}
-                dataRecords - <![CDATA[<a href="ig.datasource#methods:dataView" target="_blank">データ ビュー</a>]]>でグループ化されるデータ レコードの配列
+                dataRecords - <![CDATA[<a href="ig.datasource#methods:dataView" target="_blank">data view</a>]]> でグループ化されるデータ レコードの配列
                 array - 指定した列のセル値の配列
                 key - グループ化された列のキー
                 allGroupData - グループのデータ レコードの配列 (データ ビューだけでなく、データ ソース全体)。
@@ -455,7 +455,7 @@
       ]]></codeSamples>
     </option>
     <option name="dialogWidget" defValue="igGridModalDialog" type="string">
-      <description>使用するダイアログ ウィジェットの名前。 $.ui.igGridModalDialog から継承します。</description>
+      <description>使用するダイアログ ウィジェットの名前。 $.ui.igGridModalDialog から継承します。詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/extending-iggrid-modal-dialog" target="_blank">igGrid モーダル ダイアログの拡張</a>]]> トピックを参照してください。</description>
       <codeSamples>
         <![CDATA[ 
         //create dialog widget that inherits from $.ui.igGridModalDialog
@@ -476,7 +476,7 @@
       </codeSamples>
     </option>
     <option name="emptyGroupByAreaContent" type="string" defValue="">
-      <description>グループ化された列がない場合に GroupBy 領域に表示されるテキスト。</description>
+      <description><![CDATA[<a href="http://jp.igniteui.com/help/iggrid-group-by-dialog-overview" target="_blank">グループ化ダイアログ</a>]]> を開くリンク テキスト。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -635,7 +635,7 @@
 		]]></codeSamples>
     </option>
     <option name="groupByUrlKey" type="string" defValue="null">
-      <description>groupBy 式が URL 中でどのようにエンコードされるかを指定する URL パラメーター名。グリッドが OData サービスにバインドされる場合、並べ替えパラメーターの OData ルールが使用されます。たとえば、?groupby(col1)=asc。</description>
+      <description>GroupBy <![CDATA[<a href="ig.datasource#options:settings.sorting.expressions" target="_blank">expression</a>]]> を指定する URL param 名。groupByUrlKey, <![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKeyAscValue" target="_blank">groupByUrlKeyAscValue</a>]]> および <![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKeyDescValue" target="_blank">groupByUrlKeyDescValue</a>]]> を設定した場合、要求は?&amp;lt;groupByUrlKey&amp;gt;(&amp;lt;columnKey&amp;gt;)=&amp;lt;groupByUrlKeyAscValue/groupByUrlKeyDescValue&amp;gt; (例: ?groupby(col1)=asc)のようになります。そうでない場合、並べ替え params のための OData 変換が使用されます。</description>
       <codeSamples>
                     <![CDATA[ 
       //Initialize
@@ -658,7 +658,7 @@
       ]]></codeSamples>
     </option>
     <option name="groupByUrlKeyAscValue" type="string" defValue="null">
-      <description>昇順のグループ化用の URL パラメーター値です。グリッドが OData サービスにバインドされる場合、並べ替えパラメーターの OData ルールが使用されます。たとえば、?groupBy(col1)=asc。</description>
+      <description>昇順のグループ化を示す URL param 値です。<![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKey" target="_blank">groupByUrlKey</a>]]> の場合、<![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKey" target="_blank">groupByUrlKey</a>]]>, groupByUrlKeyAscValue および <![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKeyDescValue" target="_blank">groupByUrlKeyDescValue</a>]]> を設定すると要求は: ?&amp;lt;groupByUrlKey&amp;gt;(&amp;lt;columnKey&amp;gt;)=&amp;lt;groupByUrlKeyAscValue/groupByUrlKeyDescValue&amp;gt; (例: ?groupby(col1)=asc) のようになります。</description>
       <codeSamples>
                     <![CDATA[ 
       //Initialize
@@ -681,7 +681,7 @@
       ]]></codeSamples>
     </option>
     <option name="groupByUrlKeyDescValue" type="string" defValue="null">
-      <description>降順のグループ化用の URL パラメーター値です。グリッドが OData サービスにバインドされる場合、並べ替えパラメーターの OData ルールが使用されます。例: ?groupBy(col1)=desc。</description>
+      <description>降順のグループ化を示す URL param 値です。<![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKey" target="_blank">groupByUrlKey</a>]]> の場合、<![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKeyAscValue" target="_blank">groupByUrlKeyAscValue</a>]]> および groupByUrlKeyDescValue を設定すると ?&amp;lt;groupByUrlKey&amp;gt;(&amp;lt;columnKey&amp;gt;)=&amp;lt;groupByUrlKeyAscValue/groupByUrlKeyDescValue&amp;gt; (Example: ?groupby(col1)=asc) のようになります。</description>
       <codeSamples>
                     <![CDATA[ 
        //Initialize
@@ -727,7 +727,7 @@
 		  ]]></codeSamples>
       <children>
         <option name="col" type="object" defValue="null">
-          <description>グループ化された列の Column オブジェクト。</description>
+          <description>グループ化された列の <![CDATA[<a href="ui.iggrid#options:columns" target="_blank">column</a>]]> オブジェクト。</description>
           <codeSamples>
                 <![CDATA[
 			      //	Get
@@ -1225,7 +1225,7 @@
       ]]></codeSamples>
     </option>
     <option name="persist" type="bool" defValue="true">
-      <description>状態間でグループ化の永続化を有効/無効にします。</description>
+      <description>状態間でグループ化の永続化を有効/無効にします。詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-groupby-overview#groupBy-persistence" target="_blank">GroupBy の永続化</a>]]> を参照できます。</description>
       <codeSamples><![CDATA[
     //Initialize
     $(".selector").igGrid({
@@ -1325,7 +1325,7 @@
           ]]></codeSamples>
         </option>
         <option name="summaryFormat" type="string" defValue="#.00">
-          <description>デフォルトでは、小数位以下 2 桁が表示されます。</description>
+          <description>集計値の形式。デフォルトでは、小数位以下 2 桁が表示されます。有効な書式指定子については、<![CDATA[<a href="http://jp.igniteui.com/help/formatting-dates-numbers-and-strings" target="_blank">日付、数値、および文字列の書式設定</a>]]>を参照してください。</description>
           <codeSamples><![CDATA[
             //Initialize
             $(".selector").igGrid({
@@ -1381,7 +1381,7 @@
       ]]></codeSamples>
     </option>
     <option name="useGridColumnFormatter" type="bool" defValue="true">
-      <description>グループ化される列を書式設定するには、igGrid.columns[i].formatter に設定される書式を使用するか、igGrid 書式を使用します。</description>
+      <description><![CDATA[<a href="ui.iggrid#options:columns.formatter" target="_blank">igGrid.columns.formatter</a>]]> または <![CDATA[<a href="ui.iggrid#options:columns.format" target="_blank">igGrid.columns.format</a>]]> で設定したフォーマッターを使用したグループ化列の書式設定。</description>
       <codeSamples><![CDATA[
        //Initialize
 		    $(".selector").igGrid({

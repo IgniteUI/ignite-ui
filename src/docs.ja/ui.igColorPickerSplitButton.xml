@@ -87,7 +87,7 @@
 	  ]]></codeSamples>
     </option>
     <option name="defaultItemName" type="string" defValue="button1" inherited="true">
-      <description>デフォルトのボタン項目。</description>
+      <description>デフォルトのボタン項目名。</description>
       <codeSamples>
         <![CDATA[ 
         //Initialize
@@ -163,7 +163,7 @@
   <events>
     <event name="click" cancel="false" inherited="true">
       <description>
-        ボタンがクリックしたときにイベントは発生されます。
+        ボタンがクリックしたときにイベントは発生されます。関数には引数 evt および ui が必要です。ui.item を使用して、igSplitButton 要素への参照を取得します。
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -182,7 +182,7 @@
       ]]></codeSamples>    
     </event>
     <event name="collapsed" cancel="false" inherited="true">
-      <description>ボタンの縮小後に発生するイベント。</description>
+      <description>ボタンの縮小後に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用して igSplitButton への参照を取得します。</description>
       <codeSamples><![CDATA[ 
           //Initialize
           $(".selector").igColorPickerSplitButton({
@@ -199,7 +199,7 @@
       ]]></codeSamples> 
     </event>
     <event name="collapsing" cancel="true" inherited="true">
-      <description>ボタン項目が縮小される前に発生するイベント。</description>
+      <description>ボタン項目が縮小される前に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用して igSplitButton への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igColorPickerSplitButton({
@@ -216,7 +216,7 @@
       ]]></codeSamples>
     </event>
     <event name="expanded" cancel="false" inherited="true">
-      <description>ボタンの展開後に発生するイベント。</description>
+      <description>ボタンの展開後に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用して igSplitButton への参照を取得します。</description>
       <codeSamples><![CDATA[ 
           //Initialize
           $(".selector").igColorPickerSplitButton({
@@ -233,7 +233,7 @@
       ]]></codeSamples>
     </event>
     <event name="expanding" cancel="true" inherited="true">
-      <description>ボタン項目が展開される前に発生するイベント。</description>
+      <description>ボタン項目が展開される前に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用して igSplitButton への参照を取得します。</description>
       <codeSamples><![CDATA[ 
           //Initialize
           $(".selector").igColorPickerSplitButton({
@@ -251,19 +251,13 @@
     </event>
   </events>
   <classes>
-    <class name="active" value="ui-state-active">
-    </class>
-    <class name="arrow" value="ui-splitbutton-arrow">
-    </class>
-    <class name="conrnersLeft" value="ui-corner-left">
-    </class>
-    <class name="conrnersRight" value="ui-corner-right">
-    </class>
+    <class name="active" value="ui-state-active">ウィジェット基本要素のアクティブ状態の css。</class>
+    <class name="arrow" value="ui-splitbutton-arrow">ウィジェットの矢印 css。</class>
+    <class name="conrnersLeft" value="ui-corner-left">ウィジェットの左 div 要素 css。</class>
+    <class name="conrnersRight" value="ui-corner-right">ウィジェットの右 div 要素 css。</class>
     <class name="container" value="ui-splitbutton ui-widget ui-state-default">ウィジェット基本クラス css。</class>
-    <class name="focus" value="ui-state-focus">
-    </class>
-    <class name="hover" value="ui-splitbutton-hover">
-    </class>
+    <class name="focus" value="ui-state-focus">ウィジェット基本要素のフォーカス状態の css。</class>
+    <class name="hover" value="ui-splitbutton-hover">ウィジェット基本要素のホバー状態の css。</class>
   </classes>
   <methods>
     <method name="collapse">
@@ -273,12 +267,14 @@
       ]]></codeSamples>
       <param name="e" type="object" optional="false">
       </param>
+      <returns returnType="object">igColorPickerSplitButton への参照を返します。</returns>
     </method>
     <method name="destroy">
       <description>ウィジェットを破棄します。</description>
       <codeSamples><![CDATA[
 		$(".selector").igColorPickerSplitButton("destroy");
 	  ]]></codeSamples>
+      <returns returnType="object">エディターに初期化される要素への参照、または null 値、を返します。</returns>
     </method>
     <method name="expand">
       <description>ウィジェットを展開します。</description>
@@ -287,6 +283,7 @@
       ]]></codeSamples>
       <param name="e" type="object" optional="false">
       </param>
+      <returns returnType="object">igColorPickerSplitButton への参照を返します。</returns>
     </method>
     <method name="setColor">
       <description>分割ボタンの色を設定します。</description>
@@ -295,19 +292,24 @@
 		$(".selector").igColorPickerSplitButton("setColor", "#f12cf0);
 	  ]]></codeSamples>
       <param name="color" type="string" optional="false">設定する色値。</param>
+      <returns returnType="object">igColorPickerSplitButton への参照を返します。</returns>
     </method>
     <method name="switchToButton" inherited="true">
-      <description>指定したボタンに切り替えます。</description>
+      <description>指定した igToolbar ボタンに切り替えます。</description>
       <codeSamples><![CDATA[ 
       	$(".selector").igColorPickerSplitButton("switchToButton", jQueryObjButton);
       ]]></codeSamples>
-      <param name="button" type="object" optional="false">切り替え先のボタン。</param>
+      <param name="button" type="object" optional="false">ボタン jQuery 要素。</param>
     </method>
     <method name="toggle" inherited="true">
       <description>ウィジェット状態を縮小と展開の間で切り替えます。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <param name="e" type="object" optional="false">
-      </param>
+      <codeSamples>
+        <![CDATA[ 
+            $(".selector").igSplitButton( "toggle", e:object );
+             ]]>
+      </codeSamples>
+      <param name="e" type="object" optional="false">展開/縮小する igSplitButton。</param>
+      <returns returnType="object">現在の igSplitButton への参照を返します。</returns>
     </method>
     <method name="widget" inherited="true">
       <description>
