@@ -2309,6 +2309,35 @@
 					equal(errors, 0, "No errors should be thrown when the dialog opens.");
 				}, 300);
 			});
+
+			//bug 223840
+			test("Test default filtering expressions are preserved when setting new columns", function () {
+				$("#mappedGrid").igGrid("option", "columns", [
+					{ headerText: "", key: "ID", dataType: "number", width: "200px" },
+					{
+					headerText: "Description", key: "Description", dataType: "object", width: "200px", mapper: function (record) {
+						return record.Category.ID;
+					}
+					},
+					{
+					headerText: "Category", key: "Category", dataType: "object", width: "200px", mapper: function (record) {
+						var ticks = record.Category.Date.split("(")[1].split(")")[0];
+						return new Date( parseInt(ticks));
+					}
+					}
+				]);
+				equal($("#mappedGrid_headers tr[data-header-row] th[role='columnheader']").length,
+					3,
+					"There are 3 columns after the column setter is applied");
+				equal($("#mappedGrid_container span.ui-iggrid-results").text(),
+					"33 matching records",
+					"Check if filtering footer label text is correct.");
+				equal($("#mappedGrid_container td[aria-describedby='mappedGrid_Description']")
+					.find("span[data-filter-editor='true']").first().igNumericEditor("value"),
+					1,
+					"The value of the filtering editor should be correct");
+				equal($("#mappedGrid tbody tr").length, 33, "The data view is correct");
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
