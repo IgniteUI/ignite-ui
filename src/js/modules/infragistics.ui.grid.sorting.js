@@ -1566,7 +1566,12 @@
 			}
 			var $target = $(event.target),
 				id = $target.closest(".ui-iggrid").attr("id").replace("_container", ""),
-				colKey = $target.closest("th").attr("id").replace(this.grid.id() + "_", "");
+				colId = $target.closest("th").attr("id"),
+				colKey;
+			if (!colId) {
+				return;
+			}
+			colKey = colId.replace(this.grid.id() + "_", "");
 			/* M.H. 11 Jun 2013 Fix for bug #144395: When you fix a column, fixedHeaders is false and click "Add new row" clicking in the editor of the fixed column cancels the adding.
 			M.H. 19 Nov 2014 Fix for bug #185373: Clicked header is highlighted even when the column is not allowed to sort by setting allowSorting to false
 			D.K. 21 Mar 2016 Fix for bug #216360: Summaries icon gets white background when clicked */
