@@ -5287,7 +5287,7 @@
 				borderLeft = borderLeft ? parseInt(borderLeft, 10) : 0;
 				paddingRight = this.grid.element
 					.find("tbody > tr:first > :last-child").attr("data-vscr-padding-icrement");
-				paddingRight = paddingRight ? parseInt(paddingRight, 10) : 0;
+				paddingRight = paddingRight && !cell.is(":last-child") ? parseInt(paddingRight, 10) : 0;
 				ct = cellPosition.top + scrollContainer.scrollTop();
 				cl = cellPosition.left - borderLeft + scrollContainer.scrollLeft();
 				if (cellPosition.left < 0) {

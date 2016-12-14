@@ -1337,6 +1337,43 @@
 				grid.igGrid("destroy").remove();
 			});
 
+			//bug #230021
+			test("Test if tabbing in a grid without horizontal scrollbar results in horizontal scrolling of the scroll container.", 1, function () {
+				var grid = $("<table></table>").attr("id", "scr_grid").appendTo(document.body);
+				grid.igGrid({
+					dataSource: [
+						{ ProductID: 1, UnitsInStock: 385, ProductDescription: "hcupquwaf oh", UnitPrice: 358, DateAdded: "2004-06-20T00:00:00.000", InStock: true },
+						{ ProductID: 2, UnitsInStock: 602, ProductDescription: "eliyoqfqfei", UnitPrice: 140.28, DateAdded: "2000-02-21T00:00:00.000", InStock: true },
+						{ ProductID: 3, UnitsInStock: 608, ProductDescription: "vduejuievck", UnitPrice: 567.43, DateAdded: "2002-04-21T00:00:00.000", InStock: true },
+						{ ProductID: 4, UnitsInStock: 402, ProductDescription: "kdargy", UnitPrice: 785.99, DateAdded: "2001-03-27T00:00:00.000", InStock: true },
+						{ ProductID: 5, UnitsInStock: 338, ProductDescription: "wdilltsp", UnitPrice: 157.42, DateAdded: "2006-02-28T00:00:00.000", InStock: true },
+						{ ProductID: 6, UnitsInStock: 163, ProductDescription: "je uflu", UnitPrice: 178.17, DateAdded: "1996-10-24T06:51:53.93", InStock: true },
+						{ ProductID: 7, UnitsInStock: 754, ProductDescription: "stda", UnitPrice: 641.50, DateAdded: "1999-11-19T00:00:00.000", InStock: true },,
+					],
+					primaryKey: "ProductID",
+					width: "800px",
+					height: "200px",
+					autoGenerateColumns: false,
+					renderCheckboxes: true,
+					autoCommit: true,
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number", readOnly: true },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##" },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+						{ headerText: "In Stock", key: "InStock", dataType: "bool" }
+					],
+					features: [
+						{ name: "Updating", editMode: "cell" }
+					]
+				});
+				grid.igGridUpdating("startEdit", 1, "DateAdded");
+				emulateTab(false, false, grid.igGridUpdating("editorForKey", "DateAdded").find("input"));
+				strictEqual(grid.igGrid("scrollContainer").scrollLeft(), 0, "The TAB shouldn't cause scroll.");
+				grid.igGrid("destroy").remove();
+			});
+
 			function emulateTab(ctrl, shift, element) {
 				var keyDown = jQuery.Event("keydown"), keyUp = jQuery.Event("keyup");
 				element = $(element);
