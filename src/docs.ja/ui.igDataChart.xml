@@ -2516,7 +2516,7 @@ $(".selector").igDataChart("option", "series",
 	  ]]></codeSamples>
     </option>
     <option name="isPagePanningAllowed" type="bool" defValue="true">
-      <description>シリーズ ビューアーは、コントロール パンニングが要求された方向で無効の場合、ページのパンニングを許可するかどうかを取得または設定します。</description>
+      <description>要求された方向へコントロールをパンニングできない場合、シリーズ ビューアーがページのパンニングを許可するかどうかを取得または設定します。</description>
       <codeSamples>
         <![CDATA[
 		//	Initialization

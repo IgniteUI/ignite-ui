@@ -495,7 +495,7 @@
       </codeSamples>
     </option>
     <option name="featureChooserText" type="string" defValue="">
-      <description>フィルターが表示され、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> がシンプルである場合、フィルターの内容が表示されます。</description>
+      <description>フィルターが表示され、<![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> が簡易の場合の機能セレクター テキスト。</description>
       <codeSamples><![CDATA[         
         //Initialize
         $(".selector").igGrid({
@@ -2016,7 +2016,7 @@
       ]]></codeSamples>
     </option>
     <option name="renderFC" type="bool" defValue="true">
-      <description><![CDATA[<a href="http://jp.igniteui.com/help/iggrid-feature-chooser" target="_blank">機能セレクター</a>]]>で描画します。機能セレクターは、igGrid ですべての有効な機能 (並べ替え、フィルタリング、非表示など) をリストするダイアログです。</description>
+      <description><![CDATA[<a href="http://jp.igniteui.com/help/iggrid-feature-chooser" target="_blank">機能セレクター</a>]]>で描画します。</description>
       <codeSamples><![CDATA[  
         //Initialize
         $(".selector").igGrid({

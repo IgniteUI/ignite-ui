@@ -476,7 +476,7 @@
       </codeSamples>
     </option>
     <option name="emptyGroupByAreaContent" type="string" defValue="">
-      <description><![CDATA[<a href="http://jp.igniteui.com/help/iggrid-group-by-dialog-overview" target="_blank">グループ化ダイアログ</a>]]> を開くリンク テキスト。</description>
+      <description>グループ化された列がない場合に GroupBy 領域に表示されるリンクのテキスト。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -491,7 +491,8 @@
          ]]></codeSamples>
     </option>
     <option name="emptyGroupByAreaContentSelectColumns" type="string" defValue="">
-      <description>グループ化された列がない場合に GroupBy 領域に表示されるリンク (クリックするとグループ化/グループ化解除可能な列でモーダル ダイアログを表示) のテキスト。</description>
+      <description>
+        <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-group-by-dialog-overview" target="_blank">グループ化ダイアログ</a>]]>を開くリンク テキスト。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
