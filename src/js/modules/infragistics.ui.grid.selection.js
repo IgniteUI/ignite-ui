@@ -1240,7 +1240,7 @@
 		deselectCellById: function (id, colKey) {
 			/* deselects a cell by row id/column key
 			```
-				$(".selector").%%WidgetName%%("deselectCell", 1, "Name");
+				$(".selector").%%WidgetName%%("deselectCellById", 1, "Name");
 			```
 				paramType="number|string" Row Id
 				paramType="string" Column key
