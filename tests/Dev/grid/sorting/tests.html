@@ -991,6 +991,61 @@
 				});
 			});
 
+			//bug 230026, 229910
+			test("Test focusing a header cell that has no id (mch cell, row selector cell) when sorting is enabled.", function () {
+				var table = $(document.body).append("<table id='bug_230026'></table>");
+				stop();
+				$("#bug_230026").igGrid({
+					autoGenerateColumns: false,
+					dataSource: [
+						{ "ProductID": 1, "ProductGroup": "9001", "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+						{ "ProductID": 2, "ProductGroup": "9001", "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+						{ "ProductID": 3, "ProductGroup": "8010", "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" }
+					],
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "100px" },
+						{
+							headerText: "Information",
+							group: [
+								{ headerText: "ProductGroup", key: "ProductGroup", dataType: "string", width: "150px" },
+								{ headerText: "Name", key: "Name", dataType: "string", width: "150px" },
+								{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string", width: "150px" }
+							]
+						}
+						],
+					features: [
+						{
+							name: "Selection",
+							multipleSelection : true
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true
+						},
+						{
+							name: "Sorting"
+						},
+						{
+							name: 'MultiColumnHeaders'
+						}
+					]
+				});
+
+				setTimeout(function () {
+					start();
+					var errorCount = 0, errMessage;
+					try {
+						$("#bug_230026").find("th[data-role='rs']").find("span[data-role='checkbox']").focusin();
+						$("#bug_230026").find("th[data-mch-id='0']").focusin();
+					} catch (e) {
+						errMessage = e.message;
+						errorCount++;
+					}
+					equal(errorCount, 0, "An error was thrown. Error messages: " + errMessage);
+
+				}, 200);
+			});
+
 			/************** ComparerFunc  ***************/
 			module("igGridSorting - Setting a custom compare function via the columnSettings", {
 				setup: function () {
