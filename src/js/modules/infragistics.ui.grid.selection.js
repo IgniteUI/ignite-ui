@@ -1198,7 +1198,7 @@
 		selectCellById: function (id, colKey) {
 			/* selects a cell by row id/column key
 			```
-				$(".selector").%%WidgetName%%("selectCell", "DF-5678-FG", "ProductNumber");
+				$(".selector").%%WidgetName%%("selectCellById", "DF-5678-FG", "ProductNumber");
 			```
 				paramType="number|string" Row Id
 				paramType="string" Column key
