@@ -33,7 +33,7 @@
 (function ($) {
 	$.widget("ui.igGridAppendRowsOnDemand", {
 		options: {
-			/* type="remote|local"
+			/* type="remote|local" Defines local or remote type of appending rows on demand in igGrid
 			```
 				//Initialize
 				$(".selector").igGrid({
