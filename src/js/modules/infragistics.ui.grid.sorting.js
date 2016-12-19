@@ -445,7 +445,7 @@
 					features : [
 						{
 							name : "Sorting",
-							modalDialogWidth : true
+							modalDialogWidth : 400
 						}
 					]
 				});
