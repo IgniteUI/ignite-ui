@@ -718,13 +718,13 @@
 					string type="string" The name of the function as a string located in the global window object.
 					function type="function" Function which will be used for custom comparison.
 					The function accepts the following arguments:
-					val1 - the first value to compare
-					val2 - the second value to compare
-					recordsData (optional) - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare
+					val1 - the first value to compare,
+					val2 - the second value to compare,
+					recordsData (optional) - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare.
 					The function returns the following numeric value:
-					0 - indicating that values are equal
-					1 - indicating that val1 > val2
-					-1 - indicating that val1 < val2
+					0 - indicating that values are equal,
+					1 - indicating that val1 > val2,
+					-1 - indicating that val1 < val2.
 					*/
 					compareFunc: null
 				}
