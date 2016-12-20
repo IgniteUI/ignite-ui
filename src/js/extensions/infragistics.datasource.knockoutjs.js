@@ -52,6 +52,8 @@
 		},
 		/* overwrite setting the cell value (and committing the transaction , respectively */
 		setCellValue: function (rowId, colId, val, autoCommit) {
+		    /*Sets a cell value for the cell denoted by rowId and colId. Creates a transaction for the update operation and returns it.*/
+
 			//if (autoCommit) {
 			//	this._setCellValue(rowId, colId, val);
 			//}
@@ -93,6 +95,8 @@
 			}
 		},
 		deleteRow: function (rowId, autoCommit) {
+		    /*Deletes a row from the data source*/
+
 			//if (autoCommit) {
 			//	this._deleteRow(rowId);
 			//}
@@ -123,6 +127,8 @@
 			}
 		},
 		addRow: function (rowId, rowObject, autoCommit) {
+		    /*Adds a new row to the data source. Creates a transaction that can be committed / rolled back.*/
+
 			// add to the KO observable array
 			//if (autoCommit) {
 			//	this._addRow(rowId, rowObject);
@@ -163,6 +169,8 @@
 			}
 		},
 		updateRow: function (rowId, rowObject, autoCommit) {
+		    /*Updates a record in the datasource. Creates a transaction that can be committed / rolled back.*/
+
 			//if (autoCommit) {
 			//	this._updateRow(rowId, rowObject);
 			//}
