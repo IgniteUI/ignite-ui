@@ -171,11 +171,11 @@
 			```
 				//Initialize
 				$(".selector").igTreeGrid({
-					renderFirstDataCellFunction :  function myfunction() {
-						var html;
-						html = '<td class="colStyle">' +
-							'</td>';
-						return html;
+					renderFirstDataCellFunction : function(markup, rowData){
+						var idxStart, TDSmarkup;
+						idxStart = markup.indexOf("<td");
+						TDSmarkup = markup.substring(idxStart);
+						return TDSmarkup;
 					}
 				});
 
@@ -203,12 +203,18 @@
 			```
 				//Initialize
 				$(".selector").igTreeGrid({
-					renderExpansionCellFunction :  function myfunction() {
-						var html;
-						html = '<td data-expand-cell="1" data-skip="true">' +
-							'</td>';
-						return html;
-				}
+					renderExpansionCellFunction :  function(rowData) {
+							var html = '<td data-expand-cell="1" data-skip="true">', span = "";
+							if(rowData.hasExpandCell){
+								if(rowData.expand){
+									span = '<span data-expandcell-indicator="1" class="ui-igtreegrid-expansion-column-container" style="padding-left:30px;"><span data-expand-button class="ui-icon ui-igtreegrid-expansion-indicator ui-icon-minus" title="Click here to collapse the row" tabIndex="0"></span></span>';						
+								} else {
+									span = '<span data-expandcell-indicator="1" class="ui-igtreegrid-expansion-column-container" style="padding-left:30px;"><span data-expand-button class="ui-icon ui-igtreegrid-expansion-indicator ui-icon-plus" title="Click here to expand the row" tabIndex="0"></span></span>';
+								}
+								html += span;
+							html +=	'</td>';
+							return html;
+					}
 				});
 
 				//Get
