@@ -2206,7 +2206,9 @@
 			}
 			/* L.A. 21 January 2013 - Fixing bug #131005 */
 			/* Exception is thrown in the filtering module when jQuery 1.9.1. is used */
-			if (destroy && this._pageSizeDD && this._pageSizeDD.closest("body").length > 0) {
+			if (destroy && this._pageSizeDD &&
+				this._pageSizeDD.data("igNumericEditor") &&
+				this._pageSizeDD.closest("body").length > 0) {
 				this._pageSizeDD.igNumericEditor("destroy");
 				delete this._pageSizeDD;
 			}

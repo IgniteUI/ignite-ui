@@ -1323,6 +1323,13 @@
 				return;
 			}
 			var self = this, flatRenderColgroup = args.owner._renderColgroup, tmpid, $thDataSkip;
+			/* M.H. 19 Dec 2016 Fix for bug 229540: Opening the advanced filtering  for a child grid, changing the page size and opening it again for the same child throws error */
+			args.owner._cleanupTBody = function () {
+				var $tbody = this.element.children("tbody");
+				this._fireInternalEvent("_cleanupTBody");
+				$tbody.children("tr").remove();
+				return $tbody;
+			};
 			args.owner._renderRecord = $.proxy(this._hierarchicalRenderRecord, args.owner);
 
 			args.owner._getFirstVisibleTR = $.proxy(this._hierarchicalGetFirstVisibleTR, args.owner);
