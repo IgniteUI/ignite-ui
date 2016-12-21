@@ -1,9 +1,9 @@
 ==============================================================
-====              Ignite UI(R) 2016 Volume 1              ====
+====              Ignite UI(R) 2017 Volume 1              ====
 ==============================================================
 
 ==============================================================
-====  Distributed under Infragistics(R) Ultimate license     ====
+====  Distributed under Infragistics(R) Ultimate license  ====
 ====  agreement. You have to fully read, understand,      ====
 ====  and agree with the following license prior to       ====
 ====  using this copy of the Ignite UI product:           ====
