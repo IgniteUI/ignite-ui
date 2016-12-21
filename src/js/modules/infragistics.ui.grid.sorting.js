@@ -684,7 +684,7 @@
 					```
 					*/
 					allowSorting: true,
-					/* type="string|function" Reference to a function (string or function) used for custom comparison.\
+					/* type="string|function" Reference to a function (string or function) used for custom comparison.
 					```
 						var myCompareFunc = function (fields, schema, reverse, convertf) {
 							return function (val1, val2) {
