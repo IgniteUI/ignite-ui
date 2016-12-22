@@ -2338,6 +2338,37 @@
 					"The value of the filtering editor should be correct");
 				equal($("#mappedGrid tbody tr").length, 33, "The data view is correct");
 			});
+			//Test destroy of igGridFiltering(Test bug 229852: When igGridFiltering destroy method is called not all UI elements are destroyed.)
+			test("Test destroy", function () {
+				var id = "grid_test_destroy", $gridContainer;
+				$('<table id="' + id + '"></table>').appendTo(document.body).igGrid({
+					height: "340px",
+					width: "450px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ID", dataType: "number", width: "50px" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "125px" },
+						{ headerText: "Available", key: "Available", dataType: "bool", width: "75px" },
+						{ headerText: "Quantity", key: "Quantity", dataType: "number", width: "50px" },
+						{ headerText: "Expire Date", key: "ExpireDate", dataType: "date", width: "150px" }
+					],
+					features: [
+						{
+							name: 'Filtering',
+							type: "local",
+							mode: "simple"
+						}
+					],
+					dataSource: testData
+				});
+				$("#" + id).igGridFiltering("destroy");
+				$gridContainer = $("#" + id + "_container");
+				ok($gridContainer.find(".ui-iggrid-filterrow, .ui-iggrid-filterdd").length === 0 &&
+					$("#" + id).data("igGridFiltering") === undefined &&
+					!$("#" + id + "_dd_ID").length,
+					"Test count of rendered filter rows and dropdown after destroy is callsed");
+				
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>

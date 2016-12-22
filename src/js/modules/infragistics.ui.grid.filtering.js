@@ -1973,24 +1973,12 @@
 				$(".selector").%%WidgetName%%("destroy");
 			```
 			*/
-			var i, fc, cols = this.grid.options.columns,
-				gridId = this.grid.id(),
+			var fc, gridId = this.grid.id(),
 				block = this.grid._rootContainer().find("#" + gridId + "_container_block"),
 				dialog = this.grid._rootContainer().find("#" + gridId + "_container_dialog"),
 				gridContainer = this.grid._rootContainer();
-			/* remove the filter row, and it will take care of unbinding all events */
-			this.grid._rootContainer().find("#" + gridContainer[ 0 ].id + " .ui-iggrid-filterrow").remove();
-			/* also remove all filtering dropdowns */
-			this.grid._rootContainer().find("#" + gridContainer[ 0 ].id + " .ui-iggrid-filterdd").remove();
-			/* remove all filtering dropdowns */
-			for (i = 0; i < cols.length; i++) {
-				this.grid._rootContainer()
-					.find("#" + gridId + "_dd_" + cols[ i ].key)
-					.remove();
-				this.grid._rootContainer()
-					.find("#" + gridId + "_dd_" + cols[ i ].key + "_button")
-					.remove();
-			}
+			/* remove the filter row, and it will take care of unbinding all events, also remove all filtering dropdowns */
+			gridContainer.find(".ui-iggrid-filterrow, .ui-iggrid-filterdd").remove();
 			/* and the advanced filter dialog and block area, if present (if Advanced filtering is enabled) */
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			block.remove();
