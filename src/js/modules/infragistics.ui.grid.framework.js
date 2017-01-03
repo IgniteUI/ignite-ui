@@ -9710,9 +9710,9 @@
 					/* M.H. 7 Mar 2014 Fix for bug #147490: The "Search Result" span is
 					relocated when column is fixed and you filter the grid in Chrome. */
 					this._trigger("_heightChanging", null, { ch: ch, h: height });
+					this.scrollContainer().height((ch - height));
 					heightChanged = true;
 				}
-				this.scrollContainer().height(ch - height);
 				/* if there is virtualization, also adjust its containers accordingly */
 				if (this.options.virtualization || this.options.rowVirtualization) {
 					/* M.H. 19 Feb 2015 Fix for bug #187756: When row selectors and fixed
