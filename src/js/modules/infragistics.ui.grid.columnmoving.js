@@ -2287,7 +2287,7 @@
 			return !col.fixed;
 		},
 		_thRendered: function (th) {
-			var cid = this._getIdOfTh(th), cix = th.index("not[data-skip='true']");
+			var cid = this._getIdOfTh(th), cix = this.grid.getVisibleIndexByKey(cid, false);
 			if (this._isColumnMovable(cid, cix) === true) {
 				this._markForMoving(th);
 				if (this.options.addMovingDropdown === true) {
@@ -2455,10 +2455,8 @@
 			var i, cs;
 			for (i = 0; i < this.options.columnSettings.length; i++) {
 				cs = this.options.columnSettings[ i ];
-				if (cs.columnIndex) {
-					if (i === idx) {
+				if (cs.columnIndex !== undefined && cs.columnIndex !== null && cs.columnIndex === idx) {
 						return cs.allowMoving;
-					}
 				}
 				if (cs.columnKey) {
 					if (col === cs.columnKey) {
