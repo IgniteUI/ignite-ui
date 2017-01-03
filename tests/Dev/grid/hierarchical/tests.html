@@ -1910,6 +1910,61 @@
 				ok($container.find(".ui-dialog").length < 4 &&
 					$container.find(".ui-iggrid-filterdd").length === 1, "Test count of rendered filtering drop down containers");
 			});
+
+			//test for bug #230440
+			test("Verify child grid height does not change continuously when it's expanded for the first time.", function () {
+					var data = [
+					{
+						Name: "Food",
+						Products: [
+							{ Name: "Bread", Quantity: 3 }
+						]
+					},
+					{
+						Name: "Beverages",
+						Products: [
+							{ Name: "Milk", Quantity: 1 }
+						]
+					}
+				];
+				$("<table id='hGrid_230440'></table>").appendTo(document.body).igHierarchicalGrid({
+					dataSource: data,
+					height: "400px",
+					width: "300px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Name", key: "Name", width: "130px", dataType: "string" }
+					],
+					autoGenerateLayouts: false,
+					columnLayouts: [
+					{
+						key: "Products",
+						childrenDataProperty: "Products",
+						autoGenerateColumns: false,
+						height: "100%",
+						showHeader: false,
+						columns: [
+							{ key: "Name", headerText: "Product Name", width: "90px" },
+							{ key: "Quantity", headerText: "Quantity", dataType: "number", width: "55px" }
+						]
+					}
+				]
+				});
+				stop();
+				setTimeout(function () {
+					var parentGrid = $("#hGrid_230440").igHierarchicalGrid("rootWidget"),
+					rowDomElement = parentGrid.rowAt(0);
+					$("#hGrid_230440").igHierarchicalGrid("expand", rowDomElement, function () {
+						var childGrid= $(rowDomElement).next("tr").find("table").data("igGrid");
+						var containerHeight = childGrid.container().height();
+						setTimeout(function () {
+							start();
+							equal(containerHeight, childGrid.container().height(), "Height should not change.");
+						}, 600);
+					});
+				}, 200);
+
+			});
 		}
 
 		module("Basic HierarchicalGrid tests", {
