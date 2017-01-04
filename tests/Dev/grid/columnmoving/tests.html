@@ -19,11 +19,11 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.tree-en.js"></script>
-	<!-- 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid.resizing-en.js"></script>
-		<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid.columnmoving-en.js"></script>
-		<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid.multicolumnheaders-en.js"></script>
-		<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid.hiding-en.js"></script>
-		<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid.groupby-en.js"></script> -->
+<!-- 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid.resizing-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid.columnmoving-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid.multicolumnheaders-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid.hiding-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid.groupby-en.js"></script> -->
 
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
@@ -178,15 +178,15 @@
 						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
 						{
 							headerText: "Info 1", key: "X", group: [
-								{ headerText: "Product Name", key: "Name", dataType: "string" },
-								{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number" }
+							{ headerText: "Product Name", key: "Name", dataType: "string" },
+							{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number" }
 							]
 						},
 						{
 							headerText: "Info 2", key: "Y", group: [
-								{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
-								{ headerText: "Color", key: "Color", dataType: "string" },
-								{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" }
+							{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+							{ headerText: "Color", key: "Color", dataType: "string" },
+							{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" }
 							]
 						}
 					],
@@ -856,6 +856,37 @@
 				}, 200);
 			});
 
+			//bug #230401
+			test("Test disabling column moving by columnIndex.", function () {
+				 var products = [{ "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" }];
+				var grid = $("<table></table>").attr("id", "grid_230401").appendTo($("#container"));
+				grid.igGrid({
+					autoGenerateColumns: false,
+					columns: [
+								{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+								{ headerText: "Product Name", key: "Name", dataType: "string"},
+								{ headerText: "Product Number", key: "ProductNumber", dataType: "string" }],
+					features:[
+						{
+							name: "ColumnMoving",
+							columnSettings: [
+								{ columnIndex:1, allowMoving: false }
+							],
+						
+						}
+					],
+					width: "500px",
+					dataSource: products
+				});
+				stop();
+				setTimeout(function(){
+					start();
+					var column = $("#grid_230401_Name");
+					ok(!column.hasClass("ui-draggable"), "Column should not be draggable.");
+					equal(column.find("span.ui-iggrid-moving-indicator").length, 0, "There should be no moving indicator.");
+				}, 300);
+			});
+
 			function getColIndex(grid, key) {
 				return grid.closest(".ui-widget").find("#" + grid.attr("id") + "_" + key + ",th[data-mch-id='" + key + "']").index();
 			}
@@ -888,7 +919,7 @@
 		<h2 id="qunit-userAgent"></h2>
 		<ol id="qunit-tests"></ol>
 	</div>
-	<div style="float: left;">
+	<div style="float: left;" id="container">
 		<p>Flat Grid - Column Moving Immediate</p>
 		<table id="fgi"></table>
 		<p>Flat Grid - Column Moving Deferred</p>
