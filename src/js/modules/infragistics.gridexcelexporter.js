@@ -22,7 +22,7 @@
  *  infragistics.excel.js
  */
 
-/*global Class */
+/*global Class, saveAs */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -546,7 +546,8 @@
 					self._styleChildGridHeaders();
 				}
 
-				var noCancel = self._handleEventCallback(self.callbacks.exportEnding, { grid: self._gridWidget, workbook: self._workbook, worksheet: self._worksheet });
+				var noCancel = self._handleEventCallback(self.callbacks.exportEnding,
+                    { grid: self._gridWidget, workbook: self._workbook, worksheet: self._worksheet });
 
 				if (!noCancel) {
 					return;
@@ -829,7 +830,7 @@
 		    var xlRow, dataRow, rowIndex, noCancel,
                 wasRowExportingCancelled = false,
 				args = {};
-			this._exportedProps = [];
+		    this._exportedProps = [];
 			this._subGridHeaderRowsIndices = [];
 			this._colsIndices = [];
 
@@ -838,7 +839,7 @@
 				dataRow = this._dataToExport[ rowIndex ];
 
 				args = {
-					element: this._dataRows[rowIndex],
+					element: this._dataRows[ rowIndex ],
 					rowId: this._getGridRowId(dataRow, rowIndex),
 					xlRow: xlRow,
 					grid: this._gridWidget
@@ -963,11 +964,11 @@
 
 		_goThroughChildren: function (dataRow, xlRow, rowIndex, indent,
             args, parentDataRowProp, childRowIndex) {
-			var responseDataKey, dataRowObj, shouldContinue, prop, i, y;
+		    var responseDataKey, dataRowObj, shouldContinue, prop, i, y;
 
 			//export child grid headers
 			if (this._dataToExport.indexOf(dataRow) === -1 && this._gridType === "igHierarchicalGrid") {
-				this._exportChildGridHeaders(dataRow, xlRow, indent, parentDataRowProp);
+			    this._exportChildGridHeaders(dataRow, xlRow, indent, parentDataRowProp);
 			}
 
 			shouldContinue = true;
@@ -1041,12 +1042,13 @@
 		},
 
 		_exportChildGridHeaders: function (dataRow, xlRow, indent, parentDataRowProp) {
-			var columnLayout, gridColumn, i, y, columnIndex, prop,
+		    var columnLayout, gridColumn, i, y, columnIndex, propObj, prop,
 				subGridColumnIndex = 0,
 				layoutColumns = [],
 				keysCounter = 0,
 				counter = 0;
 			this._columnLayoutKeys = [];
+			this._shouldExportCurrentHeader = true;
 
 			for (i = 0; i < this._allColumnLayouts.length; i++) {
 			    if (this._isEqualColumnLayoutsAndDataRowProp(parentDataRowProp,
@@ -1063,8 +1065,10 @@
 				for (columnIndex = 0; columnIndex < layoutColumns.length; columnIndex++) {
 					gridColumn = layoutColumns[ columnIndex ];
 
-					if (this._exportedProps.indexOf(gridColumn.key) === -1) {
+				    // H.A. Fix bug #230402 - Child grid headers data is not exported if upper grid headers contain the same data
+					this._verifyExportedHeader(gridColumn.key, indent);
 
+					if (this._shouldExportCurrentHeader) {
 						if (counter === 0) {
 							this._worksheet.rows().insert(xlRow.index() - 1, 1);
 							xlRow = this._worksheet.rows(xlRow.index() - 2);
@@ -1078,7 +1082,9 @@
 						// H.A fix bug #222576 - Column key instead of headerText is exported for child band headers.
 						xlRow.setCellValue(columnIndex, gridColumn.headerText);
 
-						this._exportedProps.push(gridColumn.key);
+					    // H.A. Fix bug #230402 - Child grid headers data is not exported if upper grid headers contain the same data
+						propObj = { key: gridColumn.key, level: indent };
+						this._exportedProps.push(propObj);
 						if (this._subGridHeaderRowsIndices.indexOf(xlRow.index()) === -1) {
 							this._subGridHeaderRowsIndices.push(xlRow.index());
 						}
@@ -1105,8 +1111,10 @@
 						continue;
 					}
 
-					if (this._exportedProps.indexOf(prop) === -1 && prop !== "ig_pk") {
+				    // H.A. Fix bug #230402 - Child grid headers data is not exported if upper grid headers contain the same data
+					this._verifyExportedHeader(prop, indent);
 
+					if (prop !== "ig_pk" && this._shouldExportCurrentHeader) {
 						if (counter === 0) {
 							this._worksheet.rows().insert(xlRow.index() - 1, 1);
 							xlRow = this._worksheet.rows(xlRow.index() - 2);
@@ -1123,7 +1131,9 @@
 
 						xlRow.setCellValue(subGridColumnIndex - 1, prop);
 
-						this._exportedProps.push(prop);
+					    // H.A. Fix bug #230402 - Child grid headers data is not exported if upper grid headers contain the same data
+						propObj = { key: prop, level: indent };
+						this._exportedProps.push(propObj);
 						if (this._subGridHeaderRowsIndices.indexOf(xlRow.index()) === -1) {
 							this._subGridHeaderRowsIndices.push(xlRow.index());
 						}
@@ -1136,7 +1146,27 @@
 					}
 				}
 
-				}
+			}
+		},
+
+	    // H.A. Fix bug #230402 - Child grid headers data is not exported if upper grid headers contain the same data
+		_verifyExportedHeader: function (prop, indent) {
+		    var currProp, existingProp,
+                currPropValues = [],
+                existingPropValues = [];
+
+		    currProp = { key: prop, level: indent };
+		    currPropValues = $.ig.util.getArrayOfValues(currProp);
+
+		    for (var i = 0; i < this._exportedProps.length; i++) {
+		        existingProp = this._exportedProps[ i ];
+		        existingPropValues = $.ig.util.getArrayOfValues(existingProp);
+
+		        if ($.ig.util.areSetsEqual(currPropValues, existingPropValues)) {
+		            this._shouldExportCurrentHeader = false;
+		            break;
+		        }
+		    }
 		},
 
         // A.K. August 8th, 2016 Fixing Bug #223981 - igGridExcelExporter exports child grids' hidden columns always, even if hiding: "visibleColumnsOnly"
