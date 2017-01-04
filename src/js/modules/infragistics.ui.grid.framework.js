@@ -7664,18 +7664,13 @@
 				//if the grid has no height there is no vertical scrollbar
 				return;
 			}
-			if (!hasFixedHeaders && !hasFixedFooters) {
-				//if the grid doesn't hava fixed headers or footers the vertical scrollbar
-				//is across the whole table, including the header and the footer,
-				//and no padding adjustment is required
-				return;
-			}
 			if (this._gridInnerWidth === undefined || this._gridContentWidth === undefined) {
 				//if the grid's inner width or content width are undefined(not all columns have width in pixels)
 				//then the grid content fills the whole grid
 				emptySpace = 0;
 			} else {
-				emptySpace = this._gridInnerWidth - this._gridContentWidth;
+			    //emptySpace = this._gridInnerWidth - this._gridContentWidth;
+			    emptySpace = this.element.closest("div").width() - this.element.width();
 			}
 			if (this._hasVerticalScrollbar ||
 				((o.virtualization || o.rowVirtualization) &&
@@ -7684,13 +7679,16 @@
 			} else {
 				paddingIncrement = 0;
 			}
-			if (emptySpace >= 0) {
-				//if there is empty space it should be substracted from the padding
-				paddingIncrement -= emptySpace;
+			if (!hasFixedHeaders && !hasFixedFooters &&
+                !(emptySpace >= 0 && emptySpace < paddingIncrement)) {
+			    //if the grid doesn't hava fixed headers or footers the vertical scrollbar
+			    //is across the whole table, including the header and the footer,
+			    //and no padding adjustment is required
+			    return;
 			}
-			if (paddingIncrement < 0) {
-				paddingIncrement = 0;
-			}
+		    //if there is empty space it should be substracted from the padding
+			paddingIncrement -= emptySpace >= 0 ? emptySpace : 0;
+			paddingIncrement = (paddingIncrement < 0) ? 0 : paddingIncrement;
 			this._updateVScrollbarCellPaddingHelper(paddingIncrement, skipHeaderFooters);
 			return paddingIncrement;
 		},

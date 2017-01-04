@@ -2044,16 +2044,22 @@
 			return result;
 		},
 		_dataRendered: function () {
-			var grid = this.grid;
+			var grid = this.grid, padding;
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			if (this.options.disabled !== true && this._isSummariesRowsHidden === false) {
 				this.calculateSummaries();
 				/* M.H. 11 Mar 2016 Fix for bug 215731: Cannot scroll to the last row when fixed virtualization and Summaries are enabled */
-				if (!grid._initialized &&
-					this._isVirtualization() &&
-					grid.options.virtualizationMode === "fixed") {
-					grid._resetVirtualDom();
-					grid._renderVirtualRecordsFixed();
+				if (!grid._initialized) {
+				    if (!grid.options.fixedFooters) {
+				        padding = parseFloat(grid.element.find("tbody > tr:first > :last-child").css(grid._padding));
+				        if (padding) {
+				            grid._increaseLastCellVScrollbarPadding(grid.element, "tfoot", "td", padding);
+				        }
+				    }
+				    if (this._isVirtualization() && grid.options.virtualizationMode === "fixed") {
+				        grid._resetVirtualDom();
+				        grid._renderVirtualRecordsFixed();
+				    }
 				}
 			}
 		},

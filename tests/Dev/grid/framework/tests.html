@@ -207,7 +207,8 @@
 			// test bug 220890: Header is not fully visible when fixedHeaders option is set to false
 			test("Horizontal scrollbar should be visible when width of the content is less than view port", function () {
 				createGrid({
-					fixedHeaders: false,
+				    fixedHeaders: false,
+				    fixedFooters: false,
 					width: 450,
 					columns: [
 						{ headerText: "ProductID", key: "ProductID", width: "150px" },
@@ -219,8 +220,13 @@
 						{name: "Summaries"}
 					]
 				});
-				var pr = $("#grid").find(">thead>tr>th").last().css("padding-right");
-				ok(parseFloat(pr) >= 17, "Test padding-right of the last cell");
+				var $el = $("#grid"),
+                    paddingHead = parseFloat($el.find(">thead>tr:first>th:last").css("padding-right")),
+                    paddingFoot = parseFloat($el.find(">tfoot>tr:first>td:last").css("padding-right")),
+                    paddingBody = parseFloat($el.find(">tbody>tr:first>td:last").css("padding-right"));
+				ok(paddingHead >= 17 &&
+                    paddingHead === paddingFoot &&
+                    paddingHead === paddingBody, "Test padding-right of the last cell");
 			});
 			test("Width in pixels - enlarge/shrink grid width", function () {
 				var width = 1000;
@@ -3151,7 +3157,6 @@
 					}
 				}
 			});
-
 
 			//bug 217438
 			test("Change height runtime in grid with fixed virtualization where autoAdjustHeight=true", function () {
