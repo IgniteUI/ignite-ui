@@ -63,7 +63,7 @@
     <!--Grid Excel Exporter required libraries-->
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.documents.core.js"></script>
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.excel.js"></script>
-    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.gridexcelexporter.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.gridexcelexporter.js"></script>
 
     <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-mockjax/src/jquery.mockjax.js"></script>
     <script type="text/javascript" src="../common/data/AdventureWorks.js"></script>
@@ -1360,6 +1360,56 @@
                      { headerText: "Progress", key: "progress", width: "100px", dataType: "percent" }
                 ],
             });
+
+            $("#hierarchicalGrid230402").igHierarchicalGrid({
+                width: "400px",
+                dataSource: hierarchicalDS, //Array of objects defined above
+                autoGenerateColumns: true,
+                autoGenerateLayouts: true
+            });
+
+            $("#hierarchicalGrid230402-2").igHierarchicalGrid({
+                width: "400px",
+                dataSource: hierarchicalDS, //Array of objects defined above
+                autoGenerateColumns: false,
+                autoGenerateLayouts: false,
+                columns: [
+                    { key: "id", headerText: "id" },
+                    { key: "tasks", headerText: "tasks" },
+                    { key: "start", headerText: "start" },
+                    { key: "finish", headerText: "finish" },
+                    { key: "duration", headerText: "duration"  },
+                    { key: "progress", headerText: "progress" }
+                ],
+                columnLayouts: [
+                    {
+                        key: "products",
+                        autoGenerateColumns: false,
+                        columns: [
+                            { key: "id", headerText: "id" },
+                            { key: "tasks", headerText: "tasks" },
+                            { key: "start", headerText: "start" },
+                            { key: "finish", headerText: "finish" },
+                            { key: "duration", headerText: "duration" },
+                            { key: "progress", headerText: "progress" }
+                        ],
+                        columnLayouts: [
+                            {
+                                key: "products",
+                                autoGenerateColumns: false,
+                                columns: [
+                                    { key: "id", headerText: "id" },
+                                    { key: "tasks", headerText: "tasks" },
+                                    { key: "start", headerText: "start" },
+                                    { key: "finish", headerText: "finish" },
+                                    { key: "duration", headerText: "duration" },
+                                    { key: "progress", headerText: "progress" }
+                                ],
+                            }
+                        ]
+                    }
+                ]
+            });
         });
 
         $(window).load(function () {
@@ -2152,6 +2202,30 @@
                     return false;
                 }
             });
+            // *********
+            // testId_38 = "Bug-230402-Child grid headers data is not exported if upper grid headers contain the same data"
+            // *********
+            $.ig.GridExcelExporter.exportGrid($("#hierarchicalGrid230402"),
+            {
+            },
+            {
+                exportEnding: function (sender, args) {
+                    StartTests(sender, args, testId_38);
+                    return false;
+                }
+            });
+            // *********
+            // testId_39 = "Bug-230402-Child grid headers data is not exported if upper grid headers contain the same data"
+            // *********
+            $.ig.GridExcelExporter.exportGrid($("#hierarchicalGrid230402-2"),
+            {
+            },
+            {
+                exportEnding: function (sender, args) {
+                    StartTests(sender, args, testId_39);
+                    return false;
+                }
+            });
         };
 
         //event counter
@@ -2207,6 +2281,8 @@
         var testId_35 = "Bug-223981-igGridExcelExporter exports child grids' hidden columns always, even if hiding: \"visibleColumnsOnly\" // testId = 35";
         var testId_36 = "Bug-229183-igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null // testId = 36";
         var testId_37 = "Bug-227968-GridExcelExporter is giving console error when exporting a hidden column";
+        var testId_38 = "Bug-230402-Child grid headers data is not exported if upper grid headers contain the same data";
+        var testId_39 = "Bug-230402-Child grid headers data is not exported if upper grid headers contain the same data-2";
 
         function StartTests(sender, args, testId) {
             var xlColumns = sender._worksheet.columns(),
@@ -2575,6 +2651,38 @@
                         VerifyRowsColumnsNumber(xlRows, xlColumns, gridRows, gridColumns);
                     });
                     break;
+                case testId_38:
+                    test(testId_38, function () {
+                        var columns = sender._gridWidget.data().igGrid.options.columns;
+                        for (i = 0; i < xlColumns.count() ; i++) {
+                            equal(xlRows.item(0).getCellValue(i), columns[i].headerText, "Column header text should be " + columns[i].headerText);
+                            equal(xlRows.item(2).getCellValue(i), columns[i].headerText, "Column header text should be " + columns[i].headerText);
+                            equal(xlRows.item(8).getCellValue(i), columns[i].headerText, "Column header text should be " + columns[i].headerText);
+                        }
+                    });
+                    break;
+                case testId_39:
+                    test(testId_39, function () {
+                        var columns = sender._gridWidget.data().igGrid.options.columns;
+                        for (i = 0; i < xlColumns.count(); i++) {
+                            equal(xlRows.item(0).getCellValue(i), columns[i].headerText, "Column header text should be " + columns[i].headerText);
+                            equal(xlRows.item(2).getCellValue(i), columns[i].headerText, "Column header text should be " + columns[i].headerText);
+                            equal(xlRows.item(8).getCellValue(i), columns[i].headerText, "Column header text should be " + columns[i].headerText);
+                        }
+                        columns = sender._gridWidget.data().igHierarchicalGrid.options.columnLayouts[0].columns;
+                        for (i = 0; i < xlColumns.count(); i++) {
+                            equal(xlRows.item(0).getCellValue(i), columns[i].headerText, "Column header text should be " + columns[i].headerText);
+                            equal(xlRows.item(2).getCellValue(i), columns[i].headerText, "Column header text should be " + columns[i].headerText);
+                            equal(xlRows.item(8).getCellValue(i), columns[i].headerText, "Column header text should be " + columns[i].headerText);
+                        }
+                        columns = sender._gridWidget.data().igHierarchicalGrid.options.columnLayouts[0].columnLayouts[0].columns;
+                        for (i = 0; i < xlColumns.count(); i++) {
+                            equal(xlRows.item(0).getCellValue(i), columns[i].headerText, "Column header text should be " + columns[i].headerText);
+                            equal(xlRows.item(2).getCellValue(i), columns[i].headerText, "Column header text should be " + columns[i].headerText);
+                            equal(xlRows.item(8).getCellValue(i), columns[i].headerText, "Column header text should be " + columns[i].headerText);
+                        }
+                    });
+                    break;
             }
         }
     </script>
@@ -2643,5 +2751,9 @@
     <table id="grid229183"></table><br /><br />
     Bug-227968-GridExcelExporter is giving console error when exporting a hidden column
     <table id="treeGrid3"></table><br /><br />
+    Bug-230402-Child grid headers data is not exported if upper grid headers contain the same data
+    <table id="hierarchicalGrid230402"></table><br /><br />
+    Bug-230402-Child grid headers data is not exported if upper grid headers contain the same data
+    <table id="hierarchicalGrid230402-2"></table><br /><br />
 </body>
 </html>
