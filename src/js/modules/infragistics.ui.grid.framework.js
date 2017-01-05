@@ -4235,7 +4235,7 @@
 			```
 				paramType="string|number" optional="true" If specified, will commit only that transaction corresponding to the specified record key.
 			*/
-			var key = this._normalizedKey(rowId), row, idx;
+			var key = this._normalizedKey(rowId), row, idx, oldScrollTop = this._getIgScrollPositionTop();
 			/* commits all changes to the data source (delegates to igDataSource).
 			Note that there won't be anything to commit on the UI, since it is updated instantly !
 			in order to rollback the actual UI, a call to dataBind() is required ! */
@@ -4268,6 +4268,8 @@
 			} else {
 				this._renderData();
 			}
+			/* S.K. 5 Jan 2017 - Fix for bug 227168: There's empty space when deleting a row and scroll position is not persistent */
+			this._setIgScrollPositionTop(oldScrollTop);
 		},
 		rollback: function (rowId, updateUI) {
 			/* Clears the transaction log (delegates to igDataSource). Note that this does not update the UI. In case the UI must be updated, set the second parameter "updateUI" to true, which will trigger a call to dataBind() to re-render the contents.
@@ -5659,6 +5661,34 @@
 				vericalScrollContainer
 					.css("top", (-div.height()) + "px")
 					.css("left", div.width() - vericalScrollContainer.width() + "px");
+			}
+		},
+		/* S.K. 5 Jan 2017 - Fix for bug 227168: Scroll position is not persistent when deleting/adding row */
+		_getIgScrollPositionTop: function () {
+			var sl, scrollTop;
+			if (this.options.virtualization ||
+				this.options.rowVirtualization ||
+				this.options.columnVirtualization) {
+				scrollTop = this._scrollContainer().scrollTop();
+			} else {
+				sl = this.scrollContainer().data("igScroll");
+				scrollTop = sl ? sl.option("scrollTop") : this.scrollContainer().scrollTop();
+			}
+
+			return scrollTop;
+		},
+		_setIgScrollPositionTop: function (inScrollTop) {
+			var sl;
+			if (this.options.virtualization ||
+				this.options.rowVirtualization ||
+				this.options.columnVirtualization) {
+				sl = this._vdisplaycontainer().data("igScroll");
+			} else {
+				sl = this.scrollContainer().data("igScroll");
+			}
+
+			if (sl) {
+				sl.option("scrollTop", inScrollTop);
 			}
 		},
 		_touch: function () {

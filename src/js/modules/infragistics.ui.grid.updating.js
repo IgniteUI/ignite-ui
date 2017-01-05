@@ -5462,7 +5462,7 @@
 		/* internal notifications */
 		_notifyRowAdded: function (row) {
 			// refactor internalrowadded
-			var container,
+			var container, sl,
 				isVirtualGrid = false,
 				go = this.grid.options,
 				rs = this.grid.element.data("igGridRowSelectors"),
@@ -5486,17 +5486,21 @@
 				su._rowAdded(row);
 			}
 			/* S.K. 30 Nov 2016 Fix for bug 227171 */
-			if (container.data("igScroll")) {
+			sl = container.data("igScroll");
+			if (sl) {
 				if (isVirtualGrid) {
 					this.grid._enableVirtualTouchScrollbars();
 				} else {
 					this.grid._enableTouchScrollbars();
+					/* S.K. 5 Jan 2017 Fix for bug 227168 */
+					/* Make sure the igScroll has it's position correct. For example when adding a row it will scroll to the bottom. */
+					sl._scrollTop(this.element.height() - container.height());
 				}
 			}
 			this.grid._fireInternalEvent("_internalRowAdded", { row: row });
 		},
 		_notifyRowDeleted: function (rowId, element) {
-			var container,
+			var container, sl,
 				isVirtualGrid = false,
 				go = this.grid.options,
 				se = this.grid.element.data("igGridSelection"),
@@ -5518,11 +5522,15 @@
 				pa._rowDeleted(rowId, element);
 			}
 			/* S.K. 30 Nov 2016 Fix for bug 227171 */
-			if (container.data("igScroll")) {
+			sl = container.data("igScroll");
+			if (sl) {
 				if (isVirtualGrid) {
 					this.grid._enableVirtualTouchScrollbars();
 				} else {
 					this.grid._enableTouchScrollbars();
+					/* S.K. 5 Jan 2017 Fix for bug 227168 */
+					/* Make sure the igScroll will keep it's position correct. For example when on the bottom of the grid and row is deleted there should be no empty space. */
+					sl._scrollTop(sl._getContentPositionY());
 				}
 			}
 			this.grid._fireInternalEvent("_internalRowDeleted", { rowID: rowId, row: element });
