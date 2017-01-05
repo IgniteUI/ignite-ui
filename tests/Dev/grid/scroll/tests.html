@@ -62,6 +62,8 @@
 	</script>
 
 	<script type="text/javascript">
+		module('igGrid igScroll Integration bug automation');
+		
 		// Bug 227164
 		test("igScroll Bug Test #227164: test if vertical scrollbar is updated when summaries are hidden", function () {
 			$.ig.util.isTouch = true;
@@ -315,7 +317,7 @@
 		
 		// Bug 229863
 		test("igScroll Bug Test #229863: test if exception is thrown initializing grid with fixed row virtualization only and no width is set", function () {
-			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), row, vScrollbarHeight, $grid;
+			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), $grid;
 			$grid = table.igGrid({
 				autoGenerateColumns: false,
 				localSchemaTransform: true,
@@ -339,6 +341,87 @@
 			table.remove();
 		});
 		
+		// Bug 227168
+		test("igScroll Bug Test #227168: test if when scrolled to the bottom and row is deleted there is no empty space on touch", function () {
+			$.ig.util.isTouch = true;
+			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), $grid, scrollContainer;
+			$grid = table.igGrid({
+				autoGenerateColumns: false,
+				localSchemaTransform: true,
+                columns: [
+					{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "200px" },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+                    { headerText: "List Price", key: "ListPrice", dataType: "number", width: "200px" },
+                    { headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "200px" }
+                ],
+                dataSource: adventureWorks,
+				scrollbars: true,
+				primaryKey: "ProductID",
+				autoCommit: true,
+				height: '500px',
+				features: [
+					{
+						name: "Updating"
+					}
+				]
+			});
+			
+			//Pass to the igScroll that it is touch only device 
+			scrollContainer = $("#grid_summ_scroll");
+			scrollContainer.data("igScroll")._bMixedEnvironment = false;
+			
+			//Scroll to bottom and delete last row
+			scrollContainer.igScroll("option", "scrollTop", 100000);
+			$grid.igGridUpdating("deleteRow", 999);
+			
+			//Check maximum available scroll and actual scroll
+			equal(scrollContainer[0].scrollHeight - scrollContainer.height(), scrollContainer.igScroll("option", "scrollTop"), "There are no errors");
+			table.remove();
+			$.ig.util.isTouch = false;
+		});
+	
+		// Bug 227168
+		test("igScroll Bug Test #227168: test if when scrolled to the bottom and row is deleted there is no empty space on touch through datasource", function () {
+			$.ig.util.isTouch = true;
+			var table = $("<table></table>").attr("id", "grid_summ2").appendTo($("#gridsContainer")), $grid, scrollContainer;
+			$grid = table.igGrid({
+				autoGenerateColumns: false,
+				localSchemaTransform: true,
+                columns: [
+					{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "200px" },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+                    { headerText: "List Price", key: "ListPrice", dataType: "number", width: "200px" },
+                    { headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "200px" }
+                ],
+                dataSource: adventureWorks,
+				scrollbars: true,
+				primaryKey: "ProductID",
+				autoCommit: true,
+				height: '500px',
+				features: [
+					{
+						name: "Updating"
+					}
+				]
+			});
+			
+			//Pass to the igScroll that it is touch only device 
+			scrollContainer = $("#grid_summ2_scroll");
+			scrollContainer.data("igScroll")._bMixedEnvironment = false;
+			
+			//Scroll to bottom and delete last row
+			scrollContainer.igScroll("option", "scrollTop", 100000);
+			$grid.data("igGrid").dataSource.deleteRow(999);
+            $grid.data("igGrid").commit();
+			
+
+			//Check maximum available scroll and actual scroll
+			equal(scrollContainer[0].scrollHeight - scrollContainer.height(), scrollContainer.igScroll("option", "scrollTop"), "There are no errors");
+			table.remove();
+			$.ig.util.isTouch = false;
+		});
 	</script>
 </head>
 <body>
