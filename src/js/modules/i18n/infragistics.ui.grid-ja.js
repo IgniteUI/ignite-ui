@@ -234,7 +234,7 @@
 
 		    locale: {
 		        selectionNotLoaded: "igGridSelection は初期化されていません。選択をグリッドで有効にしてください。",
-		        columnVirtualizationEnabled: "RowSelectors に異なる仮想化設定を使用してください。rowVirtualization を使用し、virtualizationMode を continuous に設定してください。",
+		        columnVirtualizationEnabled: "RowSelectors に異なる仮想化設定を使用してください。rowVirtualization を使用、または virtualizationMode を continuous に設定してください。",
 		        selectedRecordsText: "${checked} レコードを選択しました。",
 		        deselectedRecordsText: "${unchecked} レコードを選択解除しました。",
 		        selectAllText: "${totalRecordsCount} レコードをすべて選択",
