@@ -1637,7 +1637,7 @@
 		_calculateColumnsSize: function () {
 
 			// H.A. 04 January 2016 Fix #211639 - Columns in excel file are collapsed when ExcelExporter exports grid which has no data records.
-			var i, col, colWidth, column, colElemId,
+		    var i, col, colWidth, column, colElemId,
 				gridTable = this._gridWidget.find("#" + this._gridWidget.attr("id") + "_table"),
 				gridFeatureOptions = this.settings.gridFeatureOptions;
 
@@ -1646,34 +1646,39 @@
 			}
 
 			for (i = 0; i < this._columnsToExport.length; i++) {
-				column = this._columnsToExport[ i ];
+			    colWidth = 0;
+			    column = this._columnsToExport[ i ];
 
-				if ((this._getFeature("Hiding") && gridFeatureOptions.hiding === "none") ||
+			    if ((this._getFeature("Hiding") && gridFeatureOptions.hiding === "none") ||
 					(column.fixed && !column.hidden)) {
-					col = this._worksheet.columns().item(i);
-					colWidth = column.width;
+			        col = this._worksheet.columns().item(i);
+			        colWidth = column.width;
 
-					if (colWidth && !column.hidden) {
-						if (!isNaN(colWidth)) {
-							col.setWidth(colWidth, $.ig.excel.WorksheetColumnWidthUnit.pixel);
-						} else if (isNaN(colWidth)) {
-							var widthSize = colWidth.match(/\d+/)[ 0 ];
-							if (colWidth.contains("px")) {
-								col.setWidth(widthSize, $.ig.excel.WorksheetColumnWidthUnit.pixel);
-							} else {
-								col.setWidth((widthSize / 100) * this._gridWidget.width(),
+			        if (colWidth && !column.hidden) {
+			            if (!isNaN(colWidth)) {
+			                col.setWidth(colWidth, $.ig.excel.WorksheetColumnWidthUnit.pixel);
+			            } else if (isNaN(colWidth)) {
+			                var widthSize = colWidth.match(/\d+/)[ 0 ];
+			                if (colWidth.contains("px")) {
+			                    col.setWidth(widthSize, $.ig.excel.WorksheetColumnWidthUnit.pixel);
+			                } else {
+			                    col.setWidth((widthSize / 100) * this._gridWidget.width(),
                                     $.ig.excel.WorksheetColumnWidthUnit.pixel);
-							}
-						}
-					}
-				} else {
-					col = this._worksheet.columns().item(i);
-					colElemId = (gridTable.attr("id") + "_" + column.key);
+			                }
+			            }
+			        }
+			    } else {
+			        col = this._worksheet.columns().item(i);
+			        colElemId = (gridTable.attr("id") + "_" + column.key);
 
-					// H.A. 04 January 2016 Fix #211639
-					colWidth = gridTable.find('[aria-describedby="' + colElemId + '"]').length > 0 ?
-                        gridTable.find('[aria-describedby="' + colElemId + '"]').width() :
-                        this._gridWidget.data("igGrid").headersTable().find('[id="' + colElemId + '"]').width();
+			        // H.A. 04 January 2016 Fix #230640 - Hidden columns are exported as visible columns when jQuery 3 is used
+			        // H.A. 04 January 2016 Fix #211639 - Columns in excel file are collapsed when ExcelExporter exports grid which has no data records.
+			        if (gridTable.find('[aria-describedby="' + colElemId + '"]').length > 0) {
+			            colWidth = gridTable.find('[aria-describedby="' + colElemId + '"]').width();
+			        } else if (this._gridWidget.data("igGrid").headersTable().find('[id="' + colElemId + '"]').length > 0) {
+			            colWidth = this._gridWidget.data("igGrid").headersTable().find('[id="' + colElemId + '"]').width();
+			        }
+
 					col.setWidth(colWidth, $.ig.excel.WorksheetColumnWidthUnit.pixel);
 				}
 			}
