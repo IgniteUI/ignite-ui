@@ -1968,22 +1968,22 @@
 			}
 		},
 		destroy: function () {
-			/* Destroys the filtering widget - remove fitler row, unbinds events, returns the grid to its previous state.
+		    /* Destroys the filtering widget - remove fitler row, unbinds events, returns the grid to its previous state.
 			```
 				$(".selector").%%WidgetName%%("destroy");
 			```
 			*/
 			var fc, gridId = this.grid.id(),
-				block = this.grid._rootContainer().find("#" + gridId + "_container_block"),
-				dialog = this.grid._rootContainer().find("#" + gridId + "_container_dialog"),
-				gridContainer = this.grid._rootContainer();
+				rootContainer = this.grid._rootContainer(),
+				block = rootContainer.find("#" + gridId + "_container_block"),
+				dialog = rootContainer.find("#" + gridId + "_container_dialog");
 			/* remove the filter row, and it will take care of unbinding all events, also remove all filtering dropdowns */
-			gridContainer.find(".ui-iggrid-filterrow, .ui-iggrid-filterdd").remove();
+			this.grid.container().find(".ui-iggrid-filterrow, .ui-iggrid-filterdd").remove();
 			/* and the advanced filter dialog and block area, if present (if Advanced filtering is enabled) */
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			block.remove();
 			dialog.remove();
-			gridContainer.unbind("keydown.focusChecker");
+			rootContainer.unbind("keydown.focusChecker");
 			this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
 			this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
 			this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
