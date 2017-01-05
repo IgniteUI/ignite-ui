@@ -204,7 +204,8 @@
 					//$("#grid").remove();
 				}
 			});
-			// test bug 220890: Header is not fully visible when fixedHeaders option is set to false
+		    // test bug 220890: Header is not fully visible when fixedHeaders option is set to false
+			// test bug 229818: Fixed column is trimmed when fixing direction is right
 			test("Horizontal scrollbar should be visible when width of the content is less than view port", function () {
 				createGrid({
 				    fixedHeaders: false,

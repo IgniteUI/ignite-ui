@@ -7686,7 +7686,7 @@
 			    //and no padding adjustment is required
 			    return;
 			}
-		    //if there is empty space it should be substracted from the padding
+		    /* if there is empty space it should be substracted from the padding */
 			paddingIncrement -= emptySpace >= 0 ? emptySpace : 0;
 			paddingIncrement = (paddingIncrement < 0) ? 0 : paddingIncrement;
 			this._updateVScrollbarCellPaddingHelper(paddingIncrement, skipHeaderFooters);

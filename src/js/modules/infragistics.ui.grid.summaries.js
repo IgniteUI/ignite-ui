@@ -2051,7 +2051,10 @@
 				/* M.H. 11 Mar 2016 Fix for bug 215731: Cannot scroll to the last row when fixed virtualization and Summaries are enabled */
 				if (!grid._initialized) {
 				    if (!grid.options.fixedFooters) {
-				        padding = parseFloat(grid.element.find("tbody > tr:first > :last-child").css(grid._padding));
+				        /* M.H. 4 Jan 2017 Fix for bug 229818: Fixed column is trimmed when fixing direction is right */
+				        padding = parseFloat(grid.element
+                                                    .find("tbody > tr:first > :last-child")
+                                                    .css(grid._padding));
 				        if (padding) {
 				            grid._increaseLastCellVScrollbarPadding(grid.element, "tfoot", "td", padding);
 				        }
