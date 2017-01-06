@@ -822,9 +822,9 @@
 				var ul = $('#grid1' + '_dd_ProductID').find('ul');
 				var ul2 = $('#grid1' + '_dd_ProductDescription').find('ul');
 
-				equal($(ul.children().get(1)).text(), "Equals", "The first column must be number filters");
+				equal($(ul.children().get(1)).text().trim(), "Equals", "The first column must be number filters");
 				// check third column Product Description - must be string filters
-				equal($(ul2.children().get(1)).text(), "Starts with", "The third column must be string filters");
+				equal($(ul2.children().get(1)).text().trim(), "Starts with", "The third column must be string filters");
 			});
 
 			// check if default initial filtering condition is set correctly when specified in the column settings
@@ -2337,6 +2337,190 @@
 					1,
 					"The value of the filtering editor should be correct");
 				equal($("#mappedGrid tbody tr").length, 33, "The data view is correct");
+			});
+
+			//bug 217009
+			test("Test simple filtering ARIA support and keyboard navigation.", function () {
+				var gridId = "grid_217009";
+				var $grid = $('<table id="' + gridId + '"></table>').appendTo($('#testbed'));
+				$grid.igGrid({
+					dataSource: namedData,
+					primaryKey: "ProductID",
+					width: "800px",
+					height: "300px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##" },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+						{ headerText: "In Stock", key: "InStock", dataType: "bool" }
+					],
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "simple",
+							filterDropDownAnimationDuration : 0,
+							columnSettings: [
+								{
+									columnKey: "ProductDescription",
+									condition: "startsWith"
+								}
+							]
+						}
+					]
+				});
+
+				stop();
+				setTimeout(function () {
+					//test opening the condition's drop-down
+					$("#grid_217009_dd_ProductID_button").mousedown();
+					setTimeout(function () {
+						start();
+						//verify the drop-down is visible
+						ok($("#grid_217009_dd_ProductID").is(":visible"), "Drop-down should be visible.");
+						//first element should be focused.
+						var btnElem = $("#grid_217009_dd_ProductID_button");
+
+						//keyboard navigation tests
+						//simulate keydown - arrow down, arrow up, Enter
+						var e = jQuery.Event("keydown");
+						e.which = $.ui.keyCode.DOWN;
+						e.keyCode = $.ui.keyCode.DOWN;
+						btnElem.trigger(e);
+						
+						var fElem = $("#grid_217009_dd_ProductID").find("ul > li:eq(0)");
+						ok(fElem.hasClass("ui-iggrid-filterddlistitemactive") && fElem[0] === document.activeElement, "First element should be active and focused.");
+
+
+						e = jQuery.Event("keydown");
+						e.which = $.ui.keyCode.UP;
+						e.keyCode = $.ui.keyCode.UP;
+						fElem.trigger(e);
+
+						var lastElem = $("#grid_217009_dd_ProductID").find("ul > li:last");
+						ok(lastElem.hasClass("ui-iggrid-filterddlistitemactive") && lastElem[0] === document.activeElement, "Last element should be active and focused.");
+
+						e = jQuery.Event("keydown");
+						e.which = $.ui.keyCode.ENTER;
+						e.keyCode = $.ui.keyCode.ENTER;
+						lastElem.trigger(e);
+
+						stop();
+
+						setTimeout(function () {
+							start();
+							//drop-down should close
+							ok(!$("#grid_217009_dd_ProductID").is(":visible"), "Drop-down should be hidden.");
+							//related editor should take focus
+							var editor = $("#grid_217009_dd_ProductID_button").closest("td").find("input.ui-igedit-input");
+							ok(editor[0] === document.activeElement, "Editor should have focus.");
+							equal(editor.attr("placeholder"), "Less than or equal to...", "The current null text should be applied.");
+							stop();
+							//open last column drop-down
+							$("#grid_217009_dd_InStock_button").mousedown();
+							setTimeout(function () {
+								start();
+								//verify the drop-down is visible
+								ok($("#grid_217009_dd_InStock").is(":visible"), "Drop-down should be visible.");
+								var btnElem = $("#grid_217009_dd_InStock_button");
+								//keyboard navigation tests
+								//simulate keydown - arrow down, arrow down, Enter
+								var e = jQuery.Event("keydown");
+								e.which = $.ui.keyCode.DOWN;
+								e.keyCode = $.ui.keyCode.DOWN;
+								btnElem.trigger(e);
+						
+								var fElem = $("#grid_217009_dd_InStock").find("ul > li:eq(0)");
+								ok(fElem.hasClass("ui-iggrid-filterddlistitemactive") && fElem[0] === document.activeElement, "First element should be active and focused.");
+
+								var e = jQuery.Event("keydown");
+								e.which = $.ui.keyCode.DOWN;
+								e.keyCode = $.ui.keyCode.DOWN;
+								fElem.trigger(e);
+
+								nextElem = $("#grid_217009_dd_InStock").find("ul > li:eq(1)");
+								ok(nextElem.hasClass("ui-iggrid-filterddlistitemactive") && nextElem[0] === document.activeElement, "Next element should be active and focused.");
+
+								var e = jQuery.Event("keydown");
+								e.which = $.ui.keyCode.DOWN;
+								e.keyCode = $.ui.keyCode.DOWN;
+								nextElem.trigger(e);
+
+								nextElem = $("#grid_217009_dd_InStock").find("ul > li:eq(2)");
+								ok(nextElem.hasClass("ui-iggrid-filterddlistitemactive") && nextElem[0] === document.activeElement, "Next element should be active and focused.");
+
+								e = jQuery.Event("keydown");
+								e.which = $.ui.keyCode.ENTER;
+								e.keyCode = $.ui.keyCode.ENTER;
+								nextElem.trigger(e);
+
+								stop();
+								setTimeout(function () {
+									start();
+									ok(!$("#grid_217009_dd_InStock").is(":visible"), "Drop-down should be hidden.");
+									//related editor should take focus
+									var hiddenEditor = $("#grid_217009_dd_InStock_button").closest("td").find("input[type='hidden']");
+									equal(hiddenEditor.val(), "False", "The selected condition text should be applied.");
+
+									//filtering should be applied
+									var expr = $("#grid_217009").data("igGrid").dataSource.settings.filtering.expressions;
+									equal(expr.length, 1, "There should be a single filtering expression applied.");
+									equal(expr[0].cond, "false", "Condition should be the seleted one.");
+
+									stop();
+									//open ProductDesc column drop-down
+									$("#grid_217009_dd_ProductDescription_button").mousedown();
+									setTimeout(function () {
+										//verify that when tab/shift+tab is hit the drop-down closes and focus moves to the next/prev focusable element.
+										var btnElem = $("#grid_217009_dd_ProductDescription_button");
+										
+										var e = jQuery.Event("keydown");
+										e.which = $.ui.keyCode.DOWN;
+										e.keyCode = $.ui.keyCode.DOWN;
+										btnElem.trigger(e);
+
+										var elem = $("#grid_217009_dd_ProductDescription").find("ul > li:eq(2)");
+										ok(elem.hasClass("ui-iggrid-filterddlistitemactive") && elem[0] === document.activeElement, "Drop-down element should be active and focused.");
+
+										e = jQuery.Event("keydown");
+										e.which = $.ui.keyCode.TAB;
+										e.keyCode = $.ui.keyCode.TAB;
+										elem.trigger(e);
+
+										setTimeout(function () {
+											var editor = $("#grid_217009_dd_ProductDescription_button").closest("td").find("input.ui-igedit-input");
+											ok(editor[0] === document.activeElement, "Editor should have focus.");
+											var btnElem = $("#grid_217009_dd_ProductID_button");
+											btnElem.mousedown();
+
+											setTimeout(function () {
+												start();
+												var e = jQuery.Event("keydown");
+												e.which = $.ui.keyCode.DOWN;
+												e.keyCode = $.ui.keyCode.DOWN;
+												btnElem.trigger(e);
+												var fElem = $("#grid_217009_dd_ProductID").find("ul > li:eq(0)");
+												ok(fElem.hasClass("ui-iggrid-filterddlistitemactive") && fElem[0] === document.activeElement, "First element should be active and focused.");
+												e = jQuery.Event("keydown");
+												e.which = $.ui.keyCode.TAB;
+												e.keyCode = $.ui.keyCode.TAB;
+												e.shiftKey = true;
+												fElem.trigger(e);
+
+												//previous focusable elem should be focused
+												equal( $("#grid_217009_headers").find("th").last()[0], document.activeElement, "Previous focusable elem should be focused.");
+											}, 100);
+										}, 100);
+									}, 100);
+								}, 100);
+							}, 100);
+						}, 100);
+					}, 100);
+				}, 100);
+			
 			});
 			//Test destroy of igGridFiltering(Test bug 229852: When igGridFiltering destroy method is called not all UI elements are destroyed.)
 			test("Test destroy", function () {
