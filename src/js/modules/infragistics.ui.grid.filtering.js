@@ -2537,7 +2537,7 @@
 								mousedown: $.proxy(this._toggleDropDown, this),
 								mouseup: cancelFunc,
 								click: cancelFunc,
-								blur: $.proxy(this._closeDropDown, this),
+								blur: $.proxy(this._deactivateButton, this),
 								keydown: $.proxy(this._toggleDropDownKeyboard, this),
 								mouseover: $.proxy(this._hoverButton, this),
 								mouseout: $.proxy(this._unhoverButton, this),
@@ -3241,7 +3241,7 @@
 				/*	M.W.H. Fix for bug #204763: When custom filter is set as default its text is not in the editor. */
 				condName = this._resolveConditionNameFromExpression(expressions[ i ]);
 				for (j = 0; j < items.length; j++) {
-					if ($(items[ j ]).data("cond") === condName) {
+					if ($(items[ j ]).attr("data-cond") === condName) {
 						 /* update selection */
 						/* L.A. 29 October 2012 - Fixing bug #124166 - Filter client API method doesn't rebind the grid */
 						this._selectDropDownItem({ currentTarget: items[ j ] }, null, expressions[ i ]);
@@ -3670,24 +3670,19 @@
 		},
 		_renderDropDown: function (type, id, colName) {
 			var ul = this._renderDropDownElement(id, colName), i, item, obj, conds,
-				cs = this.options.columnSettings, cols = this.grid.options.columns;
+				cs = this.options.columnSettings, cols = this.grid.options.columns,
+				self = this, liHtml = "";
 			conds = this._populateConditionsList(colName, this._getColType(colName));
 			if (this.options.filterDropDownItemIcons !== true && conds.length > 0 ) {
-				$("<a></a>").appendTo($("<li></li>")
-							.appendTo(ul)
-							.addClass(this.css.filterDropDownListItem)
-							.addClass(this.css.filterDropDownListItemClear))
-							.text(this.options.labels.clear)
-							.addClass("ui-corner-all");
+				liHtml += "<li tabindex='" + this.grid.options.tabIndex + "' class='" +
+				this.css.filterDropDownListItem + " " + this.css.filterDropDownListItemClear +
+					"'> <a  class='ui-corner-all'>" + this.options.labels.clear + "</a> </li>";
 				for (i = 0; i < conds.length; ++i) {
-					$("<a></a>")
-						.appendTo($("<li></li>")
-						.appendTo(ul)
-						.addClass(this.css.filterDropDownListItem)
-						.data("cond", conds[ i ].condition))
-						.text(conds[ i ].text)
-						.addClass("ui-corner-all");
+					liHtml += "<li tabindex='" + this.grid.options.tabIndex + "' class='" +
+					this.css.filterDropDownListItem + "' data-cond='" + conds[ i ].condition + "' >" +
+						"<a  class='ui-corner-all'>" + conds[ i ].text + "</a> </li>";
 				}
+				ul.append(liHtml);
 			} else if (this.options.filterDropDownItemIcons === true  && conds.length > 0) {
 				obj = {
 					itemClass: this.css.filterDropDownListItemWithIcons,
@@ -3696,10 +3691,23 @@
 				};
 				this._renderDropDownToList(obj, [{
 					text: this.options.labels.clear,
-					imgClass: this.css.filterItemIconClear
+					imgClass: this.css.filterItemIconClear,
+					itemClass: this.css.filterDropDownListItemClear
 				}], ul);
 				this._renderDropDownToList(obj, conds, ul);
 				}
+			ul.children().bind({
+				focus: function (evt) {
+					$(evt.target).parent().data("focussed", true);
+				},
+				blur: function (evt) {
+					$(evt.target).parent().data("focussed", false);
+					setTimeout(function () {
+						self._checkCloseDropDown(evt);
+					}, 10);
+				},
+				keydown: $.proxy(this._changeSelectionKeyboard, this)
+			});
 			/* if the mode is "Advanced", add the "Advanced" button */
 			if (this.options.mode === "advanced") {
 				this._renderAdvancedButton(ul);
@@ -4779,13 +4787,24 @@
 			}
 		},
 		_renderDropDownToList: function (obj, list, ul) {
-			var i, cond;
+			var i, cond, classes, liHtml = "";
 			/* the template is: "<li class='${itemClass}'><span class='${imgContainerClass}'><span class='${imgClass}'></span></span><span class='${textClass}'> ${text} </span></li>" */
 			for (i = 0; i < list.length; i++) {
-				cond = $("<li class='" + obj.itemClass + "'><span class='" + obj.imgContainerClass + "'>" +
+				classes = list[ i ].itemClass !== undefined ?
+					obj.itemClass + " " + list[ i ].itemClass : obj.itemClass;
+				cond = "<li class='" + classes + "' tabindex='" +
+					this.grid.options.tabIndex +
+					"' data-cond='" + list[ i ].condition +
+					"'><span class='" + obj.imgContainerClass + "'>" +
 					"<span class='" + this.css.filterItemIcon + " " + list[ i ].imgClass + "'></span></span>" +
-					"<span class='" + obj.textClass + "'> " + list[ i ].text + "</span></li>");
-				cond.appendTo(ul).data("cond", list[ i ].condition);
+					"<span class='" + obj.textClass + "'>" + list[ i ].text + "</span></li>";
+				liHtml += cond;
+			}
+				ul.append(liHtml);
+		},
+		_checkCloseDropDown: function (evt) {
+			if (!$(evt.target).closest("ul").data("focussed")) {
+				this._closeDropDown(evt);
 			}
 		},
 		/* append dropdowns as children of the grid container */
@@ -4838,7 +4857,11 @@
 			}
 		},
 		_activateButton: function (event) {
-			var $target = $(event.currentTarget).find("span");
+			var $target = $(event.currentTarget).find("span"),
+				id = $(event.currentTarget).attr("id"),
+				dd = this.grid._rootContainer()
+				.find("#" + id.substring(0, id.lastIndexOf("_button"))).find("ul");
+			dd.data("focussed", true);
 			if (this._dontApplyStyles) {
 				this._dontApplyStyles = false;
 				return;
@@ -4850,7 +4873,14 @@
 			}
 		},
 		_deactivateButton: function (event) {
-			var target = $(event.target).find("span");
+			var target = $(event.target).find("span"), self = this,
+			id = $(event.target).attr("id"),
+			dd = this.grid._rootContainer()
+			.find("#" + id.substring(0, id.lastIndexOf("_button"))).find("ul");
+			dd.data("focussed", false);
+			setTimeout(function () {
+				self._checkCloseDropDown({ target: dd, currentTarget: dd });
+			}, 10);
 			target.removeClass(this.css.filterButtonAdvancedActive);
 			target.removeClass(this.css.filterButtonActive);
 		},
@@ -4994,19 +5024,19 @@
 			/* we need to focus the button manually */
 			if (this._dontFocus !== true) {
 				this._dontApplyStyles = true;
-				this._openingTarget.focus();
 			}
 			this._animating = false;
 		},
 		_toggleDropDownKeyboard: function (event) {
-			var parent, selectedItem, $target = $(event.target), ddVisible;
+			var parent, selectedItem, $target = $(event.target), ddVisible,
+			 dd = this.grid._rootContainer()
+				.find("#" + $target.attr("id").substring(0, $target.attr("id")
+				.lastIndexOf("_button")))
+				.find("ul");
 			if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 				event.stopPropagation();
 				event.preventDefault();
-				parent = this.grid._rootContainer()
-					.find("#" + $target.attr("id").substring(0, $target.attr("id")
-					.lastIndexOf("_button")))
-					.find("ul");
+				parent = dd;
 				if (parent.data("selectedItem") ||
 					parent.data("selectedItem") === 0) {
 					selectedItem = parent.find("li:nth-child(" + (parent.data("selectedItem") + 1) + ")");
@@ -5026,32 +5056,71 @@
 				} else {
 					this._toggleDropDown(event);
 				}
-			} else if (event.keyCode === $.ui.keyCode.DOWN) {
+			} else if (event.keyCode === $.ui.keyCode.DOWN || event.keyCode === $.ui.keyCode.UP) {
+				this._handleKeyboardNavigation(event);
+			} else if ($.ui.keyCode.TAB) {
+				this._toggleDropDown(event, true);
+			}
+		},
+		_handleKeyboardNavigation: function (event) {
+				var $target = $(event.target), dd;
+				if ($target.is("a")) {
+					dd = this.grid._rootContainer()
+					.find("#" + $target.attr("id").substring(0, $target.attr("id")
+					.lastIndexOf("_button")))
+					.find("ul");
+					$target = dd.find("li.ui-iggrid-filterddlistitemactive").length > 0 ?
+						 dd.find("li.ui-iggrid-filterddlistitemactive") : dd;
+				}
 				event.stopPropagation();
 				event.preventDefault();
-				this._selectDropDownItem(event, "next");
-			} else if (event.keyCode === $.ui.keyCode.UP) {
+				if (event.keyCode === $.ui.keyCode.DOWN) {
+					this._selectDropDownItem({ currentTarget: $target }, "next");
+				} else if (event.keyCode === $.ui.keyCode.UP) {
+					this._selectDropDownItem({ currentTarget: $target }, "prev");
+				}
+		},
+		_changeSelectionKeyboard: function (event) {
+			var buttonId, $target, prevElem;
+			if (event.keyCode === $.ui.keyCode.DOWN || event.keyCode === $.ui.keyCode.UP) {
+				this._handleKeyboardNavigation(event);
+			} else if (event.keyCode === $.ui.keyCode.ENTER) {
 				event.stopPropagation();
 				event.preventDefault();
-				this._selectDropDownItem(event, "prev");
+				this._selectDropDownItem(event);
+			} else if (event.keyCode === $.ui.keyCode.TAB) {
+				event.stopPropagation();
+				event.preventDefault();
+				buttonId = $(event.target).closest("div").attr("id") + "_button";
+				$target = this.grid.container().find("#" + buttonId);
+				if (!event.shiftKey) {
+					//In all cases we can focus the input since even readOnly inputs are tabbable.
+					$target.closest("td").find("input:tabbable").focus();
+				} else {
+					prevElem = $target.closest("td").prev("td");
+					if (prevElem.length === 0) {
+						//if we're on the first td we should move to the prev tr
+						prevElem = $target.closest("tr").prev();
+					}
+					prevElem.find(":tabbable").last().focus();
+				}
 			}
 		},
 		_closeDropDown: function (event) {
-			var $target = $(event.currentTarget).find("span"),
-				$targetButton = $(event.currentTarget), dd;
+			var buttonId = $(event.target).closest("div").attr("id") + "_button",
+			$target = this.grid.container().find("#" + buttonId), dd;
 			if (this._openingTarget &&
 				event.target.id === this._openingTarget.attr("id") &&
 				this._openingAnimation === true) {
 				return;
 			}
-			dd = this.grid._rootContainer().find("#" + $targetButton.attr("id")
-						.substring(0, $targetButton.attr("id").lastIndexOf("_button")));
+			dd =  $(event.currentTarget).closest("ul");
 			if (dd && !dd.is(":visible")) {
 				/* remove focus styles */
 				$target.removeClass(this.css.filterButtonActive);
 				return; // no need to close the dropdown if it has been already closed
 			}
-			this._toggleDropDown(event, true, true);
+			this._toggleDropDown({ currentTarget: $target }, true, true);
 			if (this._dontApplyStyles) {
 				this._dontApplyStyles = false;
 				return;
@@ -5076,9 +5145,7 @@
 				return;
 			}
 			if (nav === "next" || nav === "prev") {
-				parent = this.grid._rootContainer().find("#" + $target.attr("id")
-							.substring(0, $target.attr("id").lastIndexOf("_button")))
-						.find("ul");
+				parent = $target.parent();
 			}
 			if (nav === "next") {
 				/* get the currently selected item */
@@ -5108,14 +5175,14 @@
 					}
 				}
 			}
-			filterCondition = $target.data("cond");
+			filterCondition = $target.attr("data-cond");
 			/* update tooltip */
 			/* M.H. 23 Mar 2015 Fix for bug 190769: Filter condition icon tooltip is misleading */
 			button = this.grid._rootContainer().find("#" + $target.closest("div").attr("id") + "_button");
 			button.attr("title",
 						this.options.tooltipTemplate
 							.replace("${condition}", this.options.labels.noFilter));
-			if ($target.data("cond") === undefined) {
+			if ($target.attr("data-cond") === undefined) {
 				button.attr("title",
 						this.options.tooltipTemplate
 							.replace("${condition}", this.options.labels.noFilter));
@@ -5137,6 +5204,10 @@
 			sel = targetParent.data("selectedItem");
 			type = this._getColType(this.grid.options.columns[ colIndex ].key);
 			requiresEntry = this.requiresFilteringExpression(filterCondition);
+			if ($target[ 0 ] !== document.activeElement) {
+					$target.parent().data("focussed", true);
+					$target.focus();
+			}
 			if (filterCondition !== undefined) {
 				/* change the editor condition */
 				this.options.columnSettings[ parseInt(colIndex, 10) ].condition = filterCondition;
@@ -5185,7 +5256,9 @@
 						.igGridFilterEditor("option", "placeHolder",
 							this.options.nullTexts[ this._getDefaultCondition(type) ]);
 				}
-			} else {
+			}
+
+			if ($target.hasClass("ui-iggrid-filterddlistitemclear")) {
 				/*Clear filter is selected */
 				if (sel !== undefined) {
 					targetParent
@@ -5216,6 +5289,7 @@
 					this._filterDataSourceClear(this.grid.options.columns[ colIndex ].key, colIndex);
 					/*close drop-down when Clear filter is selected. */
 					this._toggleDropDown({ currentTarget: button }, true);
+					button.focus();
 				} else {
 					/* determine if the condition requires entry */
 					/* M.H. 19 Jul 2013 Fix for bug #147233: cannot set default filtering expressions in ig.DataSource (they aren't taken into account , similar to sorting default expressions) */
@@ -5227,6 +5301,7 @@
 						/* M.H. 25 Jun 2013 Fix for bug #143295: Wrong data in ui.columnKey and ui.columnIndex for dataFiltering and dataFiltered events */
 						this._args = undefined;
 						this._filterInternal(colIndex, this.grid.options.columns[ colIndex ].key);
+						button.focus();
 						/*A.T. 14 Feb 2011 - Fix for bug #64465 */
 					} else if (this._editors[ colIndex ].value() !== "" &&
 								this._editors[ colIndex ].value() !== null) {
@@ -5246,6 +5321,8 @@
 					}
 				}
 			}
+				this._toggleDropDown({ currentTarget: button }, true);
+				$target.parent().data("focussed", false);
 			}
 		},
 		requiresFilteringExpression: function (filterCondition) {
