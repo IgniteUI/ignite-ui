@@ -33,7 +33,7 @@
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
-	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
 	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
 	<!--script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>-->
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
@@ -1289,41 +1289,41 @@
 				$("#grid2").igGrid('destroy');
 			});
 
-			//V.K Automating bug 215793
-			test("igGridSelection Bug Test #215793", 1, function () {
-				//generate a grid
-				$('<table id="vg_rowV"></table>').appendTo("#gridsContainer").igGrid({
-					virtualization: true,
-					virtualizationMode: "continuous",
-					avgRowHeight: 30,
-					rowVirtualization: true,
-					columnVirtualization: false,
-					columns: [
-						{ headerText: "ID", key: "ProductID", dataType: "number", width: "50px" },
-						{ headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
-						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "80px" },
-						{ headerText: "Sell Start Date", key: "SellStartDate", dataType: "date", width: "350px" },
-						{ headerText: "Price", key: "ListPrice", dataType: "number", width: "100px" }
-					],
-					autoGenerateColumns: false,
-					autofitLastColumn: false,
-					autoCommit: true,
-					dataSource: adventureWorks,
-					width: "600px",
-					height: "600px",
-					primaryKey: "ProductID",
-					features: [
-						{
-							name: "Selection",
-							multipleSelection: true
-						}
-					]
-				});
-				$("#vg_rowV").igGridSelection("selectRow", 503);
-				$("#vg_rowV").igGridSelection("deselectRow", 503);
-				ok($("vg_rowV").igGridSelection("selectedRows").length === 0, "There should be no selected rows in the grid.");
-				$("#vg_rowV").igGrid('destroy');
-			});
+		    //V.K Automating bug 215793
+		    test("igGridSelection Bug Test #215793", 1, function () {
+		        //generate a grid
+		        $('<table id="vg_rowV"></table>').appendTo("#gridsContainer").igGrid({
+		            virtualization: true,
+		            virtualizationMode: "continuous",
+		            avgRowHeight: 30,
+		            rowVirtualization: true,
+		            columnVirtualization: false,
+		            columns: [
+		                { headerText: "ID", key: "ProductID", dataType: "number", width: "50px" },
+		                { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+		                { headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "80px" },
+		                { headerText: "Sell Start Date", key: "SellStartDate", dataType: "date", width: "350px" },
+		                { headerText: "Price", key: "ListPrice", dataType: "number", width: "100px" }
+		            ],
+		            autoGenerateColumns: false,
+		            autofitLastColumn: false,
+		            autoCommit: true,
+		            dataSource: adventureWorks,
+		            width: "600px",
+		            height: "600px",
+		            primaryKey: "ProductID",
+		            features: [
+		                {
+		                    name: "Selection",
+		                    multipleSelection: true
+		                }
+		            ]
+		        });
+		        $("#vg_rowV").igGridSelection("selectRow", 503);
+		        $("#vg_rowV").igGridSelection("deselectRow", 503);
+		        ok($("vg_rowV").igGridSelection("selectedRows").length === 0, "There should be no selected rows in the grid.");
+		        $("#vg_rowV").igGrid('destroy');
+		    });
 
 			// bug 184143
 			test("igGridSelection Bug Test #184143", 3, function () {
@@ -1650,55 +1650,55 @@
 				$("#mcs").igGridSelection("selectCell", 0, 0);
 				var cell = $("#mcs").igGrid("cellAt", 5, 998);
 				emulateKeyDown('left', false, false, $("#mcs").igGrid("cellAt", 0, 0));
-					equal($("#mcs_hscroller").scrollLeft(), $("#mcs").width() - $("#mcs_hscroller").width(), "The horizontal scrollbar should be scrolled to the right end");
-					equal($("#mcs_scroll").scrollTop(), $("#mcs").height() - $("#mcs_scroll").height(), "The vertical scrollbar should be scrolled to the bottom end");
+                    equal($("#mcs_hscroller").scrollLeft(), $("#mcs").width() - $("#mcs_hscroller").width(), "The horizontal scrollbar should be scrolled to the right end");
+                    equal($("#mcs_scroll").scrollTop(), $("#mcs").height() - $("#mcs_scroll").height(), "The vertical scrollbar should be scrolled to the bottom end");
 					equal($(cell).hasClass("ui-iggrid-activecell"), true, "The last cell has 'ui-iggrid-activecell' class applied");
 					equal($(cell).hasClass("ui-iggrid-selectedcell"), true, "The last cell has 'ui-iggrid-selectedcell' class applied");
 			});
 
 			// bug 188821
 			asyncTest("igGridSelection Bug Test #188821", function () {
-				$("#vg_colV").igGrid({
-					virtualization: true,
-					columnVirtualization: true,
-					autoGenerateColumns: false,
-					width: "400px",
-					height: "200px",
-					defaultColumnWidth: "200px",
-					columns: [
-						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "200px" },
-						{ headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
-						{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number", width: "200px" },
-						{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
-						{ headerText: "Color", key: "Color", dataType: "string", width: "200px" },
-						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string", width: "200px" },
-					],
-					features: [
-						{
-							name: "Selection",
-							mode: "cell"
-						}
-					],
-					dataSource: adventureWorks,
-					responseDataKey: "ProductID"
+					$("#vg_colV").igGrid({
+						virtualization: true,
+						columnVirtualization: true,
+						autoGenerateColumns: false,
+						width: "400px",
+						height: "200px",
+						defaultColumnWidth: "200px",
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "200px" },
+							{ headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+							{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number", width: "200px" },
+							{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+							{ headerText: "Color", key: "Color", dataType: "string", width: "200px" },
+							{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string", width: "200px" },
+						],
+						features: [
+							{
+								name: "Selection",
+								mode: "cell"
+							}
+						],
+						dataSource: adventureWorks,
+						responseDataKey: "ProductID"
+					});
+						$("#vg_colV").igGridSelection("selectCell", 0, 0);
+						//scroll left
+						$("#vg_colV_horizontalScrollContainer").scrollLeft(10000);
+						setTimeout(function () {
+							//there should be no selected cell in the virtual dom
+							equal($("#vg_colV").find("td.ui-iggrid-selectedcell").length, 0, "There should be no selected cell in the currently loaded virtual dom");
+							//scroll right
+							$("#vg_colV_horizontalScrollContainer").scrollLeft(-10000);
+							setTimeout(function () {
+								start();
+								equal($("#vg_colV").find("td.ui-iggrid-selectedcell").length, 1, "There should be 1 selected cell in the currently loaded virtual dom");
+								ok($($("#vg_colV").igGrid("cellAt", 0, 0)).hasClass("ui-iggrid-selectedcell"), "The first cell should still be selected.");
+								var selectedCell = $("#vg_colV").igGridSelection("selectedCell");
+								ok(selectedCell.rowIndex === 0 && selectedCell.index === 0, "The selected cell API method should return the cell at index 0 and row index 0");
+							}, 100);
+						}, 100);
 				});
-				$("#vg_colV").igGridSelection("selectCell", 0, 0);
-				//scroll left
-				$("#vg_colV_horizontalScrollContainer").scrollLeft(10000);
-				setTimeout(function () {
-					//there should be no selected cell in the virtual dom
-					equal($("#vg_colV").find("td.ui-iggrid-selectedcell").length, 0, "There should be no selected cell in the currently loaded virtual dom");
-					//scroll right
-					$("#vg_colV_horizontalScrollContainer").scrollLeft(-10000);
-					setTimeout(function () {
-						start();
-						equal($("#vg_colV").find("td.ui-iggrid-selectedcell").length, 1, "There should be 1 selected cell in the currently loaded virtual dom");
-						ok($($("#vg_colV").igGrid("cellAt", 0, 0)).hasClass("ui-iggrid-selectedcell"), "The first cell should still be selected.");
-						var selectedCell = $("#vg_colV").igGridSelection("selectedCell");
-						ok(selectedCell.rowIndex === 0 && selectedCell.index === 0, "The selected cell API method should return the cell at index 0 and row index 0");
-					}, 100);
-				}, 100);
-			});
 
 			// bug 187441
 			test("igGridSelection Bug Test #187441", 20, function () {
@@ -1810,11 +1810,11 @@
 						{ key: "col3", headerText: "col3", dataType: "string", width: "200px" }
 					],
 					dataSource: [
-						{ id: 1, col1: 1, col2: new Date("2015/01/02"), col3: "test1" },
-						{ id: 2, col1: 2, col2: new Date("2015/01/03"), col3: "test2" },
-						{ id: 3, col1: 3, col2: new Date("2015/01/04"), col3: "test3" },
-						{ id: 4, col1: 4, col2: new Date("2015/01/05"), col3: "test4" },
-						{ id: 5, col1: 5, col2: new Date("2015/01/06"), col3: "test5" }
+					   { id: 1, col1: 1, col2: new Date("2015/01/02"), col3: "test1" },
+					   { id: 2, col1: 2, col2: new Date("2015/01/03"), col3: "test2" },
+					   { id: 3, col1: 3, col2: new Date("2015/01/04"), col3: "test3" },
+					   { id: 4, col1: 4, col2: new Date("2015/01/05"), col3: "test4" },
+					   { id: 5, col1: 5, col2: new Date("2015/01/06"), col3: "test5" }
 					],
 					features: [
 						{
@@ -2056,24 +2056,71 @@
 				}, 500);
 				//clickElement(c1);
 			});
-			function clickElement(element, ctrl, shift) {
-				var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
-				if (!(element instanceof jQuery)) {
-					element = $(element);
+			//bug 230725
+			test("Test if row index is correct after changing data source in grid with continuous virtualization", function () {
+				stop();
+				var ds = [];
+				for (var i = 0; i < 25; i++) {
+					ds.push({"Key": i, "Value": "Value" +i});
 				}
-				mouseDown.which = mouseUp.which = 1;
-				mouseDown.originalEvent = {};
-				mouseUp.originalEvent = {};
-				mouseUp.originalEvent.preventDefault = function () { };
-				mouseDown.originalEvent.preventDefault = function () { };
-				mouseDown.originalEvent.stopPropagation = function () { };
-				mouseUp.originalEvent.stopPropagation = function () { };
-				mouseDown.originalEvent.originalTarget = mouseUp.originalEvent.originalTarget = element;
-				mouseUp.ctrlKey = mouseDown.ctrlKey = ctrl === true;
-				mouseUp.shiftKey = mouseDown.shiftKey = shift === true;
-				element.trigger(mouseDown);
-				element.focus();
-				element.trigger(mouseUp);
+				var table = $("<table></table>").attr("id", "grid_230725").appendTo($("#gridsContainer"));
+				$("#grid_230725").igGrid({
+				width: '500px',
+				height: '200px',
+				virtualization: true,
+				virtualizationMode:'continuous',
+				dataSource: ds,
+				primaryKey: 'Key',
+				columns: [
+					{ headerText: "Key", key: "Key", dataType: "string" },
+					{ headerText: "Value", key: "Value", dataType: "string"},
+				],
+				features: [
+					{
+						name: 'Selection',
+						multipleSelection: true,
+						persist: false
+					}
+				]
+			});
+				setTimeout(function () {
+					//scroll to bottom
+					$("#grid_230725").igGrid("virtualScrollTo", 1000);
+					setTimeout(function () {
+						//change ds
+						$("#grid_230725").igGrid('option', 'dataSource', ds.slice(0, 3));
+						setTimeout(function () {
+							start();
+							//select row
+							cell = $("#grid_230725").igGrid("cellAt", 0, 0);
+							clickElement(cell);
+							//check selected rows
+							 var selectedRows = $("#grid_230725").igGridSelection('selectedRows');
+							equal(selectedRows[0].id, "0", "ID should be 0");
+							equal(selectedRows[0].index, 0, "Selected index should be 0.");
+						}, 100);
+					}, 100);
+				}, 100);
+			});
+
+			function clickElement(element, ctrl, shift) {
+			    var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
+			    if (!(element instanceof jQuery)) {
+			        element = $(element);
+			    }
+			    mouseDown.which = mouseUp.which = 1;
+			    mouseDown.originalEvent = {};
+			    mouseUp.originalEvent = {};
+			    mouseUp.originalEvent.preventDefault = function () { };
+			    mouseDown.originalEvent.preventDefault = function () { };
+			    mouseDown.originalEvent.stopPropagation = function () { };
+			    mouseUp.originalEvent.stopPropagation = function () { };
+			    mouseDown.originalEvent.originalTarget = mouseUp.originalEvent.originalTarget = element;
+			    mouseUp.ctrlKey = mouseDown.ctrlKey = ctrl === true;
+			    mouseUp.shiftKey = mouseDown.shiftKey = shift === true;
+			    element.trigger(mouseDown);
+			    element.focus();
+			    element.trigger(mouseUp);
 			}
 
 			function clickElementReal(element, ctrl, shift) {
@@ -2094,21 +2141,21 @@
 			}
 
 			function emulateKeyDown(direction, ctrl, shift, element) {
-				var keyDown = jQuery.Event("keydown"), keyUp = jQuery.Event("keyup");
-				element = $(element);
-				keyDown.ctrlKey = keyUp.ctrlKey = ctrl === true;
-				keyDown.shiftKey = keyUp.shiftKey = shift === true;
-				keyDown.originalEvent = {};
-				keyDown.originalEvent.preventDefault = function () { };
-				keyDown.originalEvent.originalTarget = keyDown.originalEvent.originalTarget = element;
-				switch (direction) {
-					case "up": keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.UP; break;
-					case "left": keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.LEFT; break;
-					case "right": keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.RIGHT; break;
-					case "down": keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.DOWN; break;
-				}
-				element.trigger(keyDown);
-				element.trigger(keyUp);
+			    var keyDown = jQuery.Event("keydown"), keyUp = jQuery.Event("keyup");
+			    element = $(element);
+			    keyDown.ctrlKey = keyUp.ctrlKey = ctrl === true;
+			    keyDown.shiftKey = keyUp.shiftKey = shift === true;
+			    keyDown.originalEvent = {};
+			    keyDown.originalEvent.preventDefault = function () { };
+			    keyDown.originalEvent.originalTarget = keyDown.originalEvent.originalTarget = element;
+			    switch (direction) {
+			        case "up": keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.UP; break;
+			        case "left": keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.LEFT; break;
+			        case "right": keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.RIGHT; break;
+			        case "down": keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.DOWN; break;
+			    }
+			    element.trigger(keyDown);
+			    element.trigger(keyUp);
 			}
 			function emulateMouseDrag(start, end, funcNextElem) {
 				var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup"), mouseMove = jQuery.Event("mousemove"),
