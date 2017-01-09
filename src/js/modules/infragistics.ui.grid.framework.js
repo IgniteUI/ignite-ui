@@ -12600,6 +12600,7 @@
 			/* M.K. Preserve scroll position after dataBind if persistVirtualScrollTop option is tr */
 			if (!this._persistVirtualScrollTop) {
 				this._scrollTo(0, true);
+				this._startRowIndex = 0;
 				this._renderRecords(this._virtualRowCount - 1);
 				oAvgRowHeight = this._avgRowHeight;
 				this._avgRowHeight = this._calculateAvgRowHeight();
