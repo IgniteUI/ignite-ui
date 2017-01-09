@@ -280,7 +280,7 @@
     <method name="widget">
       <description>
       </description>
-      <codeSamples><![CDATA[ Moved to GitHub ]]></codeSamples>
+      <codeSamples><![CDATA[ $(".selector").igSplitButton("widget"); ]]></codeSamples>
     </method>
   </methods>
 </widget>
