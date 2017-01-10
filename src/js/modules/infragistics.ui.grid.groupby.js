@@ -4473,6 +4473,7 @@
 				groupby._ensureLabelsOrder(copy, groupby._orderedGroupedCols,
 					groupby.grid.options); // ensure we don"t allow layouts to preceed higher level layouts or root ones
 				this.grid._loadingIndicator.show();
+				this._saveSortingExpressions();
 				this._rebindDataSource();
 				/* fire groupedColumnsChanged */
 				this._trigger(this.events.groupedColumnsChanged, null, eArgs);
