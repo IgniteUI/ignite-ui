@@ -3368,7 +3368,9 @@
 				}
 				this._editingForRowId = isAdding ? null : rowId;
 				this._originalValues = $.extend({}, allValues, this._originalValues);
-				this._selectionToggle(rowElement);
+				if (this._selectionMode() === "row" || isAdding) {
+					this._selectionToggle(rowElement);
+				}
 				/* null is a magic value for row adding since we don't have rowid there */
 			} else {
 				rowElement.children().removeClass(this.css.editingCell);
@@ -3437,7 +3439,8 @@
 			}
 			this.hideDeleteButton();
 			this._editingForRowId = rowId;
-			if (this.options.editMode === "cell" && !isAdding) {
+			if ((this.options.editMode === "cell" || (this._selectionMode() === "cell" && focus)) &&
+			 !isAdding) {
 				this._selectionToggle(element);
 			}
 			return true;
@@ -4477,6 +4480,13 @@
 			} else {
 				this._actElement.focus();
 			}
+		},
+		_selectionMode: function () {
+			var sel = this.grid.element.data("igGridSelection");
+			if (!sel) {
+				return null;
+			}
+			return this.grid.element.data("igGridSelection").options.mode;
 		},
 		_showDoneCancelButtons: function () {
 			var container = this._findElementInScrollContainer(".ui-iggrid-buttoncontainer:first");
