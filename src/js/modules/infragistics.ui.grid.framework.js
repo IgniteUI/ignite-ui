@@ -3410,7 +3410,9 @@
 			}
 			if (elem.is("td")) {
 				column = this.getColumnByTD(elem).column;
-				rowIndex = elem.parent("tr").index();
+				rowIndex = elem.parent("tr").index() +
+				/* add virtualization start */
+				(this._startRowIndex || 0);
 				recordIndex = parseInt(rowIndex / this._recordVerticalSize(), 10);
 				if (this.options.primaryKey) {
 					rowId = this.dataSource.getCellValue(
@@ -3419,7 +3421,9 @@
 					);
 				}
 			} else if (elem.is("tr")) {
-				rowIndex = elem.index();
+				rowIndex = elem.index() +
+				/* add virtualization start */
+				(this._startRowIndex || 0);
 				recordIndex = parseInt(rowIndex / this._recordVerticalSize(), 10);
 				if (this.options.primaryKey) {
 					rowId = this.dataSource.getCellValue(
