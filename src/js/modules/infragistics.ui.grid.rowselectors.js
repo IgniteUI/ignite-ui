@@ -104,7 +104,7 @@
 			```
 			*/
 			rowNumberingSeed: 0,
-			/* type="string|number|null"
+			/* type="string|number|null" defines width of the row selector`s column in pixels or percentage.
 			```
 				//Initialize
 				$(".selector").%%ParentWidgetName%%({
