@@ -1922,6 +1922,7 @@
 		},
 		_create: function () {
 			this._editors = [];
+			this._filteringRequestCount = 0;
 			if (!$.fn.fadeToggle) {
 				$.fn.fadeToggle = $.fn.toggle;
 			}
@@ -2122,7 +2123,7 @@
 				this._defaultExpressions = [];
 				this._updateFiltersUI(defExpr, false);
 				isInitiallyFiltered = true;
-				this._isFilteringRequest = true;
+				this._filteringRequestCount++;
 			}
 			if (this._shouldFireDataFiltered) {
 				exprs = this._getDataColumnFilteringExpressions(grid.dataSource.settings.filtering.expressions);
@@ -2138,7 +2139,7 @@
 				shouldInitHeights = true;
 			}
 			/* change filter summary */
-			if (this._isFilteringRequest === true) {
+			if (this._filteringRequestCount > 0) {
 				if (this.options.filterSummaryAlwaysVisible === true && summary.length === 0) {
 					/* we need to render a footer */
 					footer = $("<div></div>")
@@ -2171,8 +2172,8 @@
 					.attr("title", this.options.labels.filterSummaryTitleLabel);
 				summary.show();
 				isFiltering = true;
-				this._isFilteringRequest = false;
-			} else if (this._isFilteringRequest === false) {
+				this._filteringRequestCount--;
+			} else if (this._filteringRequestCount <= 0) {
 				/* M.H. 30 Jan 2014 Fix for bug #162407: Footer area remains after filter condition is removed */
 				/* if we have sorting + filtering in case we filter and then apply sorting twice we should check whether there are filtering expressions - and if there are we shouldn't hide footer/ footer info */
 				expr = grid.dataSource.settings.filtering.expressions || [];
@@ -2837,7 +2838,7 @@
 			var i, cond;
 			this._loadingIndicator.show();
 			if (expressions !== undefined && expressions.length > 0) {
-				this._isFilteringRequest = true;
+				this._filteringRequestCount++;
 			} else {
 				//clear filter condition if condition does not require expression
 				for (i = 0; i < this.options.columnSettings.length; i++) {
@@ -3018,7 +3019,7 @@
 						.find(".ui-iggrid-footer .ui-iggrid-results")
 						.data("overrideLabel", exprs.length);
 				}
-				this._isFilteringRequest = true;
+				this._filteringRequestCount++;
 				this._preserveSorting();
 				if (exprs.length === 0) {
 					/* A.T. 4 April 2011 - Fix for bug #66210 */
@@ -3028,11 +3029,11 @@
 					}
 					/* M.H. 15 Feb 2013 Fix for bug #132957 */
 					if (this.options.type === "remote") {
-						this._isFilteringRequest = false;
+						this._filteringRequestCount = 0;
 						this.grid.dataSource.dataBind();
 					} else {
 						this.grid.dataSource.settings.filtering.type = "local";
-						this._isFilteringRequest = false;
+						this._filteringRequestCount = 0;
 						this.grid.dataSource.clearLocalFilter();
 						this.grid._renderData();
 					}
@@ -3117,10 +3118,10 @@
 					if (this.options.type === "remote") {
 						if (exprs.length > 0) {
 							this._shouldFireDataFiltered = true;
-							this._isFilteringRequest = true;
+							this._filteringRequestCount++;
 						} else {
 							/* M.H. 13 Feb 2013 Fix for bug #131548 */
-							this._isFilteringRequest = false;
+							this._filteringRequestCount = 0;
 							this._shouldFireDataFiltered = true;
 						}
 						this.grid.dataSource.dataBind();
@@ -3133,10 +3134,10 @@
 								.data("overrideLabel", exprs.length);
 						}
 						if (exprs.length > 0) {
-							this._isFilteringRequest = true;
+							this._filteringRequestCount++;
 							this.grid.dataSource.filter(exprs);
 						} else {
-							this._isFilteringRequest = false;
+							this._filteringRequestCount = 0;
 							this.grid.dataSource.clearLocalFilter();
 						}
 						this.grid._renderData();
