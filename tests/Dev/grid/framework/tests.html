@@ -3608,6 +3608,42 @@
 					}, 200);
 				}, 300);
 			});
+
+			//bug 230855
+			test("Test getElementInfo when grid is virtualized.", function () {
+					var data = [];
+					for(var i = 0; i < 500; i++){
+						data.push({ProductID: i * 2, Name: "Name " + i});
+					}
+					var options = {
+						width: '1000px',
+						height: '800px',
+						dataSource: data,
+						primaryKey: 'ProductID',
+						virtualization: true,
+						virtualizationMode: 'continuous',
+						columns: [
+							{ headerText: 'ProductID (PrimaryKey)', key: 'ProductID', dataType: 'number', width: '200px' },
+							{ headerText: 'Name', key: 'Name', dataType: 'string', width: '300px' },
+						],
+					};
+
+				stop();
+				$("#grid-bug-automation").igGrid(options);
+				setTimeout(function () {
+					//scroll down
+					$("#grid-bug-automation").igGrid("virtualScrollTo", 1000);
+					setTimeout(function () {
+						start();
+						//check last tr info
+						var tr = $("#grid-bug-automation").find("tr:last");
+						var trInfo = $("#grid-bug-automation").igGrid('getElementInfo', tr);
+						equal(trInfo.rowIndex, data.length - 1, "Last row should have correct  row index.");
+						equal(trInfo.recordIndex, data.length - 1, "Last row should have correct record index.");
+						equal(trInfo.rowId, parseInt(tr.attr("data-id")), "Last row id should be correct.");
+					}, 200);
+				}, 300);
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
