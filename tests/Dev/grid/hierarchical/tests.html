@@ -21,7 +21,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>	
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.datasource-en.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.datasource.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datasource.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>	
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
@@ -1964,6 +1964,210 @@
 					});
 				}, 200);
 
+			});
+
+			//bug 229607
+			test("Test hierarchical grid with remote features.",function(){
+				var json =  [{
+					"CustomerID": "ALFKI",
+					"CompanyName": "Alfreds Futterkiste",
+					"ContactName": "Maria Anders",
+					"ContactTitle": "Sales Representative",
+					"Address": "Obere Str. 57",
+					"City": "Berlin",
+					"Region": null,
+					"PostalCode": "12209",
+					"Country": "Germany",
+					"Phone": "030-0074321",
+					"Fax": "030-0076545",
+					"Orders": {
+						"__count": "3",
+						"results": [{
+							"__metadata": {
+								"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10643)",
+								"type": "NorthwindModel.Order"
+							},
+							"OrderID": 10643,
+							"CustomerID": "ALFKI",
+							"EmployeeID": 6,
+							"OrderDate": "\/Date(872467200000)\/",
+							"RequiredDate": "\/Date(874886400000)\/",
+							"ShippedDate": "\/Date(873158400000)\/",
+							"ShipVia": 1,
+							"Freight": "29.4600",
+							"ShipName": "Alfreds Futterkiste",
+							"ShipAddress": "Obere Str. 57",
+							"ShipCity": "Berlin",
+							"ShipRegion": null,
+							"ShipPostalCode": "12209",
+							"ShipCountry": "Germany",
+							"Customer": {
+								"__deferred": {
+									"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10643)/Customer"
+								}
+							},
+							"Employee": {
+								"__deferred": {
+									"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10643)/Employee"
+								}
+							},
+							"Order_Details": {
+								"__deferred": {
+									"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10643)/Order_Details"
+								}
+							},
+							"Shipper": {
+								"__deferred": {
+									"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10643)/Shipper"
+								}
+							}
+						}, {
+							"__metadata": {
+								"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10692)",
+								"type": "NorthwindModel.Order"
+							},
+							"OrderID": 10692,
+							"CustomerID": "ALFKI",
+							"EmployeeID": 4,
+							"OrderDate": "\/Date(875836800000)\/",
+							"RequiredDate": "\/Date(878256000000)\/",
+							"ShippedDate": "\/Date(876700800000)\/",
+							"ShipVia": 2,
+							"Freight": "61.0200",
+							"ShipName": "Alfred's Futterkiste",
+							"ShipAddress": "Obere Str. 57",
+							"ShipCity": "Berlin",
+							"ShipRegion": null,
+							"ShipPostalCode": "12209",
+							"ShipCountry": "Germany",
+							"Customer": {
+								"__deferred": {
+									"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10692)/Customer"
+								}
+							},
+							"Employee": {
+								"__deferred": {
+									"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10692)/Employee"
+								}
+							},
+							"Order_Details": {
+								"__deferred": {
+									"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10692)/Order_Details"
+								}
+							},
+							"Shipper": {
+								"__deferred": {
+									"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10692)/Shipper"
+								}
+							}
+						}, {
+							"__metadata": {
+								"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10702)",
+								"type": "NorthwindModel.Order"
+							},
+							"OrderID": 10702,
+							"CustomerID": "ALFKI",
+							"EmployeeID": 4,
+							"OrderDate": "\/Date(876700800000)\/",
+							"RequiredDate": "\/Date(880329600000)\/",
+							"ShippedDate": "\/Date(877392000000)\/",
+							"ShipVia": 1,
+							"Freight": "23.9400",
+							"ShipName": "Alfred's Futterkiste",
+							"ShipAddress": "Obere Str. 57",
+							"ShipCity": "Berlin",
+							"ShipRegion": null,
+							"ShipPostalCode": "12209",
+							"ShipCountry": "Germany",
+							"Customer": {
+								"__deferred": {
+									"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10702)/Customer"
+								}
+							},
+							"Employee": {
+								"__deferred": {
+									"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10702)/Employee"
+								}
+							},
+							"Order_Details": {
+								"__deferred": {
+									"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10702)/Order_Details"
+								}
+							},
+							"Shipper": {
+								"__deferred": {
+									"uri": "http://services.odata.org/V2/Northwind/Northwind.svc/Orders(10702)/Shipper"
+								}
+							}
+						}]
+					}
+				}];
+				var fItem = json[0].Orders.results[0];
+				var data = { d: {results: [fItem], __count:3}};
+				$.mockjax({
+					url: '/Customers?$format=json',
+					responseTime: 750,
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: '{"d" : { "results": ' + JSON.stringify(json) + '}}'
+				});
+				$.mockjax({
+					url: "/Customers('ALFKI')/Orders?$format=json",
+					responseTime: 750,
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: JSON.stringify(data)
+				});
+				$("<table id='hGrid_229607'></table>").appendTo(document.body).igHierarchicalGrid({
+					autoGenerateColumns: false,
+					autogenerateLayouts: false,
+					odata: true,
+					dataSource: "/Customers?$format=json",
+					columns: [
+						{ headerText: "CustomerID", key: "CustomerID", dataType: "string", width: "15%" },
+						{ headerText: "CompanyName", key: "CompanyName", dataType: "string", width: "25%" },
+						{ headerText: "ContactTitle", key: "ContactTitle", dataType: "string", width: "25%" },
+						{ headerText: "Country", key: "Country", dataType: "string", width: "35%" }
+					],
+					primaryKey: "CustomerID",
+					responseDataKey: "d.results",
+					columnLayouts: [
+					{
+						key: "Orders",
+						responseDataKey: "results",
+						autoGenerateColumns: false,
+						primaryKey: "OrderID",
+						columns: [
+						{ key: "OrderID", headerText: "OrderID", width: "125px" },
+						{ key: "ShipName", headerText: "ShipName", width: "190px" },
+						{ key: "ShipAddress", headerText: "ShipAddress", width: "155px" }
+						],
+						features: [
+							{ name: "Paging", type: "remote", recordCountKey: "d.__count", pageIndexUrlKey: null, pageSizeUrlKey: null, pageSize: 3 }
+						]
+					}
+					]
+				});
+				stop();
+				setTimeout(function () {
+					$("#hGrid_229607 > tbody").find("tr:first").find("span.ui-iggrid-expandbutton").mousedown();
+					setTimeout(function () {
+						start();
+						//verify child data is correct
+						var childGrid = $("#hGrid_229607_ALFKI_Orders_child").data("igGrid");
+						var count = childGrid.allRows().length;
+						equal(count, 3, "There should be 3 rows rendered.");
+						stop();
+						//change page size 
+						$("#hGrid_229607_ALFKI_Orders_child").igGridPaging("pageSize", 1);
+						setTimeout(function () {
+							start();
+							childGrid = $("#hGrid_229607_ALFKI_Orders_child").data("igGrid");
+							var count = childGrid.allRows().length;
+							equal(count, 1, "There should be 1 rows rendered.");
+						}, 800);
+					}, 800);
+				}, 800);
 			});
 		}
 
