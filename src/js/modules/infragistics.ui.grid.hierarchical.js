@@ -708,11 +708,10 @@
 			// obtain the row id
 			var $td = $(event.target), parentrow = $td.closest("tr"), rowid = "", keyspath = "",
 				keyspathvar = "", pgridp, o, level = -1, sp = false, curpath = 0, restSettingsSet,
-				childds, created = parentrow.attr("c"), childrow, childgrids = [], ds, opts = [],
-				id, k, isHierarchical, tmpkey, pki, dsobj, dsString, key, pgInstance,
+				childds, created = parentrow.attr("c"), childrow, childgrids = [], childGrid, ds, opts = [],
+				id, k, isHierarchical, tmpkey, pki, key, pgInstance,
 				cs, popts, i, h, parentLevel = 0, tmpgrid, state = parentrow.attr("state"),
-				animatec, noCancel = true, noCancelChild = true, pid, instanceOfDs, eArgs,
-				mainUrl, queryStr; // parent options
+				animatec, noCancel = true, noCancelChild = true, pid, instanceOfDs, eArgs; // parent options
 
 			if (($td.is("td") && $td.attr("data-parent") !== "true") ||
 					$td.closest("td").attr("data-parent") !== "true") {
@@ -859,7 +858,14 @@
 							opts[ i ].dataSourceUrl = ds;
 						}
 						if (opts[ i ].dataSourceUrl && $.type(opts[ i ].dataSourceUrl) === "string") {
-							opts[ i ].dataSourceUrl = $.ig.util.appendToQueryString(opts[ i ].dataSourceUrl, this._hds._encodeUrlPath(rowid, opts[ i ].key));
+							if (!this.options.odata) {
+								opts[ i ].dataSourceUrl = $.ig.util.appendToQueryString(
+									opts[ i ].dataSourceUrl,
+									this._hds._encodeUrlPath(rowid, opts[ i ].key)
+									);
+							} else {
+								opts[ i ].dataSourceUrl = this._getOdataChildUrl(parentrow, keyspathvar, opts[ i ]);
+							}
 						}
 						/* we need to copy the ig_pk col, if present (that's given there are no primary keys defined).
 						in that case the grid is generating the primary keys itself, so that auto generation of layouts
@@ -889,6 +895,14 @@
 							h = $.proxy(this._childRendered, this);
 							childgrids[ i ].bind("iggridrendered.hierarchicalgrid", h);
 							childgrids[ i ].igGrid(opts[ i ]);
+							if (opts[ i ].dataSourceUrl && $.type(opts[ i ].dataSourceUrl) === "string" &&
+								this.options.odata) {
+								/*This is for scenario when initially the child data is expanded but there are remote features that need a remote url.
+								OData will always wrap the child response in d.results for the new request so the response data key for the child grid should be updated. */
+								childGrid = childgrids[ i ].data("igGrid");
+								childGrid.options.responseDataKey = this.options.responseDataKey;
+								childGrid.dataSource.schema().schema.searchField = this.options.responseDataKey;
+							}
 							if (isHierarchical) {
 								this._regToggleEvent(childgrids[ i ], this);
 							}
@@ -929,68 +943,10 @@
 								typeof ds._encodePkParams === "function";
 						/* can child layouts have dataSource themselves ? i.e. sth like mashup data source? */
 						if (this.options.odata) {
-							dsobj = instanceOfDs ? ds.settings.dataSource : ds;
-							dsString = (popts.dataSource &&
-									typeof popts.dataSource._xmlToArray === "function" &&
-									typeof popts.dataSource._encodePkParams === "function") ?
-										popts.dataSource.settings.dataSource :
-										popts.dataSource;
-							/* childds = this._hds.dataAt(rowid, keyspath + keyspathvar); */
-							childds = parentrow.closest("table").data("igGrid").dataSource.data();
-							tmpkey = parentrow.attr("data-id");
-							k = parentrow.closest("table").data("igGrid").options.primaryKey;
-							/* find the primary column type */
-							if (parentrow.closest("table").data("igGrid").columnByKey(k).dataType === "number") {
-								tmpkey = parseInt(tmpkey, 10);
-							}
-							for (pki = 0; pki < childds.length; pki++) {
-								if (childds[ pki ][ parentrow.closest("table")
-										.data("igGrid").options.primaryKey ] === tmpkey) {
-									childds = childds[ pki ][ opts[ i ].key ];
-									break;
-								}
-							}
-							if (!childds) {
-								// with webapi implementation we need to create the uri similarly to how rest is done
-								if (dsString.substr(dsString.length - 1) === "/") {
-									dsString = dsString.substring(0, dsString.length - 1);
-								}
-								pid = typeof tmpkey === "string" ? "'" + tmpkey + "'" : tmpkey;
-								if (keyspathvar.charAt(0) !== "/") {
-									keyspathvar = "/" + keyspathvar;
-								}
-								if ($.type(dsobj) === "string" && dsobj !== dsString) {
-									dsString = dsobj.substring(0, dsobj.lastIndexOf("/")) +
-										dsString.substring(dsString.lastIndexOf("/"));
-								}
-
-								//if there is a query string the pid should be appended to the main url not to the end of the url
-								opts[ i ].dataSource = $.ig.util.prependToQueryString(dsString, "(" + pid + ")");
-							} else {
-								// the OData spec specifies that all deferred content which hasn't been initially retrieved using $expand
-								// should be contained in a __deferred object.
-								if (childds.__deferred && childds.__deferred.uri) {
-									opts[ i ].dataSource = childds.__deferred.uri;
-									/* we need to handle the special case when JSONP protocol is used. For that a callback=? is necessary in the URL
-									if the original data source contains this fragment, we need to ensure we add it for all dynamically constructed URLs
-									for child data sources. The OData spec doesn't say anything about $expand and __deferred syntax having callback
-									i.e. it's not inherited from parent URLs.*/
-									if (dsobj.indexOf("$callback=?") !== -1) {
-										opts[ i ].dataSource = $.ig.util.appendToQueryString(dsobj, "$callback=?");
-									}
-									/* copy $format */
-									if (dsobj.indexOf("$format=") !== -1 && opts[ i ].dataSource.indexOf("$format=json") === -1) {
-										if (dsobj.indexOf("$format=json") !== -1) {
-											opts[ i ].dataSource = $.ig.util.appendToQueryString(opts[ i ].dataSource, "$format=json");
-										} else {
-											opts[ i ].dataSource = $.ig.util.appendToQueryString(opts[ i ].dataSource, "$format=atom");
-										}
-									}
-								}
-							}
+							opts[ i ].dataSource = this._getOdataChildUrl(parentrow, keyspathvar, opts[ i ]);
 							if (restSettingsSet === true) {
 								this._inheritRestSettings(null, parentrow.attr("data-id"),
-									keyspathvar.toLowerCase(), popts, opts[ i ]);
+								keyspathvar.toLowerCase(), popts, opts[ i ]);
 							}
 						} else if (this.options.rest === true) {
 							if (ds.substr(ds.length - 1) !== "/") {
@@ -1013,18 +969,27 @@
 							The problem is caused because dataSourceUrl is not used anymore. dataSource is used instead.
 							*/
 							if (opts[ i ].dataSource) {
-								opts[ i ].dataSource = $.ig.util.appendToQueryString(opts[ i ].dataSource, this._hds._encodeUrlPath(rowid, opts[ i ].key));
+								opts[ i ].dataSource = $.ig.util.appendToQueryString(
+									opts[ i ].dataSource,
+									this._hds._encodeUrlPath(rowid, opts[ i ].key)
+								);
 								opts[ i ].dataSourceType = "remoteUrl";
 							} else {
 								// 10 Oct. 2011 - Fix for bug #91254
 								if ($.type(ds) !== "string") {
 									// it is possible ds to be array - check bug 210760
 									if ($.type(opts[ i ].dataSource) === "string") {
-										opts[ i ].dataSource =  $.ig.util.appendToQueryString(opts[ i ].dataSource, this._hds._encodeUrlPath(rowid, opts[ i ].key));
+										opts[ i ].dataSource =  $.ig.util.appendToQueryString(
+											opts[ i ].dataSource,
+											this._hds._encodeUrlPath(rowid, opts[ i ].key)
+										);
 										opts[ i ].dataSourceType = "remoteUrl";
 									}
 								} else {
-									opts[ i ].dataSource = $.ig.util.appendToQueryString(ds ,this._hds._encodeUrlPath(rowid, opts[ i ].key));
+									opts[ i ].dataSource = $.ig.util.appendToQueryString(
+										ds,
+										this._hds._encodeUrlPath(rowid, opts[ i ].key)
+										);
 									/* this._hds.populate(rowid, $.proxy(this._populateComplete, this), params); */
 								}
 							}
@@ -1112,6 +1077,77 @@
 				this.indicator.hide();
 			}
 			parentrow.find(".ui-iggrid-expandbutton").css("visibility", "visible");
+		},
+		_getOdataChildUrl: function (parentrow, keyspathvar, childGridOpts) {
+			var popts = parentrow.closest("table").data("igGrid").options,
+				ds = this._hdsoptions().dataSource,
+				instanceOfDs = ds &&
+					typeof ds._xmlToArray === "function" &&
+					typeof ds._encodePkParams === "function",
+				dsobj = instanceOfDs ? ds.settings.dataSource : ds,
+				dsString = (popts.dataSource &&
+					typeof popts.dataSource._xmlToArray === "function" &&
+					typeof popts.dataSource._encodePkParams === "function") ?
+						popts.dataSource.settings.dataSource :
+						popts.dataSource,
+			childds = parentrow.closest("table").data("igGrid").dataSource.data(),
+			tmpkey = parentrow.attr("data-id"),
+			k = popts.primaryKey, dsURL, pki, pid;
+
+			/* find the primary column type */
+			if (parentrow.closest("table").data("igGrid").columnByKey(k).dataType === "number") {
+				tmpkey = parseInt(tmpkey, 10);
+			}
+			pid = typeof tmpkey === "string" ? "'" + tmpkey + "'" : tmpkey;
+			for (pki = 0; pki < childds.length; pki++) {
+				if (childds[ pki ][ parentrow.closest("table")
+						.data("igGrid").options.primaryKey ] === tmpkey) {
+					childds = childds[ pki ][ childGridOpts.key ];
+					break;
+				}
+			}
+			if (!childds) {
+				// with webapi implementation we need to create the uri similarly to how rest is done
+				if (dsString.substr(dsString.length - 1) === "/") {
+					dsString = dsString.substring(0, dsString.length - 1);
+				}
+				if (keyspathvar.charAt(0) !== "/") {
+					keyspathvar = "/" + keyspathvar;
+				}
+				if ($.type(dsobj) === "string" && dsobj !== dsString) {
+					dsString = dsobj.substring(0, dsobj.lastIndexOf("/")) +
+						dsString.substring(dsString.lastIndexOf("/"));
+				}
+
+				//if there is a query string the pid should be appended to the main url not to the end of the url
+				dsURL = $.ig.util.prependToQueryString(dsString, "(" + pid + ")");
+			} else {
+				// the OData spec specifies that all deferred content which hasn't been initially retrieved using $expand
+				// should be contained in a __deferred object.
+				if (childds.__deferred && childds.__deferred.uri) {
+					dsURL = childds.__deferred.uri;
+					/* we need to handle the special case when JSONP protocol is used. For that a callback=? is necessary in the URL
+					if the original data source contains this fragment, we need to ensure we add it for all dynamically constructed URLs
+					for child data sources. The OData spec doesn't say anything about $expand and __deferred syntax having callback
+					i.e. it's not inherited from parent URLs.*/
+					if (dsobj.indexOf("$callback=?") !== -1) {
+						dsURL = $.ig.util.appendToQueryString(dsobj, "$callback=?");
+					}
+					/* copy $format */
+					if (dsobj.indexOf("$format=") !== -1 && dsURL.indexOf("$format=json") === -1) {
+						if (dsobj.indexOf("$format=json") !== -1) {
+							dsURL = $.ig.util.appendToQueryString(dsURL, "$format=json");
+						} else {
+							dsURL = $.ig.util.appendToQueryString(dsURL, "$format=atom");
+						}
+					}
+				} else {
+					dsURL = $.ig.util.prependToQueryString(
+						childGridOpts.dataSourceUrl, "(" + pid + ")/" + keyspathvar
+						);
+				}
+			}
+			return dsURL;
 		},
 		/* parse the hierarchical layout definitions */
 		_layouts: function () {
