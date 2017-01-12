@@ -50,7 +50,7 @@
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
-	<!-- <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script> -->
+	<!--<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>--> 
 	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
 	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
 	<script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.js"></script>
@@ -58,13 +58,16 @@
 	<script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.filtering.js"></script>
 	<!--<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.sorting.js"></script>-->
 	<script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.sorting.js"></script>
-
+	<!--<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.tooltips.js"></script>-->
+	<script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.updating.js"></script>
+	<!--<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.updating.js"></script>-->
 
 	<script type="text/javascript" src="common.js"></script>
 
 	<script type="text/javascript">
 
-		$(document).ready(function() {
+		$(document).ready(function () {
 			var treegrid = $("#treegrid"),
 				initialized = false,
 				testId_11,
@@ -103,16 +106,17 @@
 				testId_228,
 				testId_229,
 				testId_230,
-				testId_231;
+				testId_231,
+				testId_232;
 
 			/*  igTreeGrid API  */
 			module("igTreeGrid API", {
-				setup: function() {
+				setup: function () {
 					stop();//start when treegrid is rendered
 					//create treegrid with the default options and flat data source
 					createTreeGrid({}, false);
 				},
-				teardown: function() {
+				teardown: function () {
 				}
 			});
 
@@ -124,20 +128,20 @@
 			testId_16 = "test 1.6: test treegrid destroy";
 
 			//initialization
-			test(testId_11, 2, function() {
+			test(testId_11, 2, function () {
 				notEqual(typeof treegrid.data("igTreeGrid"), "undefined", "treegrid initialized correctly");
 				equal(treegrid.attr("role"), "treegrid", "The treegrid has role attribute applied");
 			});
-			
+
 			//dataBind()
-			test(testId_12, 2, function() {
+			test(testId_12, 2, function () {
 				treegrid.igTreeGrid("dataBind");
 				notEqual(typeof treegrid.data("igTreeGrid"), "undefined", "treegrid instance is retained after data bind");
 				deepEqual(treegrid.igTreeGrid("option", "dataSource"), flatDS, "data source is the same");
 			});
-			
+
 			//toggleRow(id)
-			test(testId_13, 5, function() {
+			test(testId_13, 5, function () {
 				//initially all rows are expanded
 				//collapse and expand
 				treegrid.igTreeGrid("toggleRow", 0, function () {
@@ -188,15 +192,15 @@
 			});
 
 			//destroy
-			test(testId_16, 2, function() {
+			test(testId_16, 2, function () {
 				treegrid.igTreeGrid("destroy");
 				equal(typeof treegrid.data("igTreeGrid"), "undefined", "treegrid destroyed correctly");
 				ok($.isEmptyObject(treegrid.data()), "the data is removed");
 			});
-		
+
 			/*  igTreeGrid Options  */
 			module("igTreeGrid Options", {
-				setup: function() {
+				setup: function () {
 					//start when treegrid is rendered
 					//in this module the creation of the tree grid is in every test, because the options are different it is not possible to combine them
 				},
@@ -206,7 +210,7 @@
 					}
 				}
 			});
-			
+
 			testId_21 = "test 2.1: test treegrid indentation option";
 			testId_22 = "test 2.2: test treegrid showExpansionIndicator option";
 			testId_23 = "test 2.3: test treegrid expandTooltipText option";
@@ -238,12 +242,13 @@
 			testId_229 = "test 2.29: test initializing a treegrid on DIV";
 			testId_230 = "test 2.30: test treegrid column setter";
 			testId_231 = "test 2.31: test treegrid column setter with renderExpansionIndicatorColumn";
+			testId_232 = "test 2.32: test tooltip is correct for newly added child row";
 
 
 			//foreignKey, key, dataSourceLayout
-			test(testId_21, function() {
+			test(testId_21, function () {
 				stop();
-				createTreeGrid({indentation: 50}, false);
+				createTreeGrid({ indentation: 50 }, false);
 
 				var indentation = treegrid.igTreeGrid("option", "indentation");
 				//level * indentation == padding
@@ -251,15 +256,15 @@
 				//verify length of rows
 				equal(treegrid.find("tbody tr").length, flatDS.length, "All treegrid records are rendered");
 				treegrid.find("tbody tr").each(function (index, element) {
-					equal($(element).find("span.ui-igtreegrid-expandcell").css("padding-left"), 
+					equal($(element).find("span.ui-igtreegrid-expandcell").css("padding-left"),
 					$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
 				});
 			});
 
 			//hierarchicalDataSource
-			test(testId_22, function() {
+			test(testId_22, function () {
 				stop();
-				createTreeGrid({showExpansionIndicator: false}, true);
+				createTreeGrid({ showExpansionIndicator: false }, true);
 
 				//verify length of rows
 				equal(treegrid.find("tbody tr").length, 15, "All treegrid records are rendered");
@@ -267,7 +272,7 @@
 				ok(treegrid.find("span.ui-igtreegrid-expandbutton").length == 0, "expansion indicator is not rendered");
 			});
 
-			test(testId_23, function() {
+			test(testId_23, function () {
 				stop();
 				createTreeGrid({
 					expandTooltipText: "OPEN IT FROM HERE",
@@ -339,7 +344,7 @@
 			});
 
 			//bug #187672
-			test(testId_26, function() {
+			test(testId_26, function () {
 				stop();
 				createTreeGrid({
 					initialExpandDepth: 0
@@ -356,7 +361,7 @@
 				});
 			});
 
-			test(testId_27, function() {
+			test(testId_27, function () {
 				stop();
 				createTreeGrid({
 					foreignKeyRootValue: 4
@@ -372,7 +377,7 @@
 					delete element[treegrid.igTreeGrid("option", "dataSourceSettings").propertyDataLevel];
 				});
 
-				flatDS.forEach(function(element) {
+				flatDS.forEach(function (element) {
 					if (element.PID == treegrid.igTreeGrid("option", "foreignKeyRootValue")) {
 						elementsToRender.push(element);
 					}
@@ -383,21 +388,21 @@
 				equal(treegrid.find("tbody tr").length, elementsToRender.length)
 			});
 
-			test(testId_28, function() {
+			test(testId_28, function () {
 				stop();
 				createTreeGrid({
 					renderExpansionIndicatorColumn: true
 				}, false);
-				
+
 				equal(treegrid.find("td.ui-igtreegrid-expandercell").eq(0).text(), "", "Expand cell does not contain text");
 				equal(treegrid.find("tbody tr:first td").length, treegrid.igTreeGrid("option", "columns").length + 1, "there is a column for expand indicator");
 				//verify aria-owns attribute
-				ok(isAriaOwnsAttrCorrect("treegrid", "0", ["treegrid_4", "treegrid_5", "treegrid_6", "treegrid_7"]), 
+				ok(isAriaOwnsAttrCorrect("treegrid", "0", ["treegrid_4", "treegrid_5", "treegrid_6", "treegrid_7"]),
 					"The attribute aria-owns is correct for the row with id = 0");
 			});
 
 			//bugs #183852, #187586
-			test(testId_29, function() {
+			test(testId_29, function () {
 				stop();
 				createTreeGrid({
 					autoGenerateColumns: true,
@@ -407,7 +412,7 @@
 				var deepestRow = treegrid.find("tbody tr:last"),
 					rowLevelClass = $.ui.igTreeGrid.prototype.css.rowLevel;
 
-				
+
 				//all levels should be rendered(as the option is set to -1)
 				//the last row is on the deepest level 4 if it is rendered than it's all good
 				ok(deepestRow.hasClass(rowLevelClass + "4"), "The deepest record in hierarchy has the correct class");
@@ -420,8 +425,8 @@
 				ok(isAriaOwnsAttrCorrect("treegrid", "0", ["treegrid_4", "treegrid_5", "treegrid_6", "treegrid_7"]),
 					"The attribute aria-owns is correct for the row with id = 0");
 			});
-			
-			test(testId_210, function() {
+
+			test(testId_210, function () {
 				stop();
 				createTreeGrid({
 					autoGenerateColumns: true,
@@ -442,7 +447,7 @@
 				ok(treegrid.find("tbody tr[data-id='11']").hasClass(rowLevelClass + "2"), "Row with data-id 11 has the correct class");
 			});
 
-			test(testId_211, function() {
+			test(testId_211, function () {
 				stop();
 				createTreeGrid({
 					renderFirstDataCellFunction: renderFirstDataCellFunction
@@ -450,7 +455,7 @@
 
 				treegrid.find("tbody tr").each(function (index, element) {
 					ok($(element).find("span[data-expandcell-indicator]").hasClass("indicatorClass"), "Markup from custom render first cell function is correct");
-					if($(element).find("span[data-expandcell-indicator]>span").length > 0) {
+					if ($(element).find("span[data-expandcell-indicator]>span").length > 0) {
 						ok($(element).find("span[data-expand-button]").hasClass("collapseButtonClass"), "Custom class is applied to expand button");
 					}
 				});
@@ -459,7 +464,7 @@
 				equal(treegrid.find("tbody tr").length, flatDS.length, "All treegrid records are rendered");
 			});
 
-			test(testId_212, function() {
+			test(testId_212, function () {
 				stop();
 				createTreeGrid({
 					renderFirstDataCellFunction: renderFirstDataCellFunction,
@@ -468,13 +473,13 @@
 
 				treegrid.find("tbody tr").each(function (index, element) {
 					ok($(element).find("span[data-expandcell-indicator]").hasClass("indicatorClass"), "Markup from custom render first cell function is correct");
-					if($(element).find("span[data-expandcell-indicator]>span").length > 0) {
+					if ($(element).find("span[data-expandcell-indicator]>span").length > 0) {
 						ok($(element).find("span[data-expand-button]").hasClass("expandButtonClass"), "Custom class is applied to expand button");
 					}
 				});
 			});
 
-			test(testId_213, function() {
+			test(testId_213, function () {
 				stop();
 				createTreeGrid({
 					renderExpansionIndicatorColumn: true,
@@ -482,14 +487,14 @@
 				});
 
 				//find only rows which should have expand/collapse indicator
-				treegrid.find("tbody tr[aria-expanded]").each(function(index, element) {
+				treegrid.find("tbody tr[aria-expanded]").each(function (index, element) {
 					ok($(element).find("td:first").hasClass("MyClass"), "Expand cell contain correct class");
 				});
 				//verify all records are rendered
 				equal(treegrid.find("tbody tr").length, flatDS.length, "All treegrid records are rendered");
 			});
 
-			test(testId_214, function() {
+			test(testId_214, function () {
 				stop();
 				createTreeGrid({
 					renderExpansionIndicatorColumn: true,
@@ -504,7 +509,7 @@
 				equal(treegrid.find("tbody tr").length, flatDS.length, "All treegrid records are rendered");
 			});
 
-			test(testId_215, function() {
+			test(testId_215, function () {
 				stop();
 				createTreeGrid({
 					renderFirstDataCellFunction: "renderFirstDataCellFunction"
@@ -512,7 +517,7 @@
 
 				treegrid.find("tbody tr").each(function (index, element) {
 					ok($(element).find("span[data-expandcell-indicator]").hasClass("indicatorClass"), "Markup from custom render first cell function is correct");
-					if($(element).find("span[data-expandcell-indicator]>span").length > 0) {
+					if ($(element).find("span[data-expandcell-indicator]>span").length > 0) {
 						ok($(element).find("span[data-expand-button]").hasClass("collapseButtonClass"), "Custom class is applied to expand button");
 					}
 				});
@@ -522,7 +527,7 @@
 			});
 
 			//test filtering only over the first data level
-			test(testId_216, function() {
+			test(testId_216, function () {
 				stop();
 				createTreeGrid({
 					features: [
@@ -534,8 +539,8 @@
 					]
 				});
 
-				treegrid.igTreeGridFiltering("filter", ([{fieldName: "firstName", expr: "a", cond: "contains"}]));
-				
+				treegrid.igTreeGridFiltering("filter", ([{ fieldName: "firstName", expr: "a", cond: "contains" }]));
+
 				//verify all records are rendered
 				treegrid.find("tbody tr").each(function (index, element) {
 					equal($(element).attr("aria-level"), 0, "All filtered records are from the first level");
@@ -545,7 +550,7 @@
 			});
 
 			//test filtering only over the first and second data level
-			test(testId_217, function() {
+			test(testId_217, function () {
 				stop();
 				createTreeGrid({
 					features: [
@@ -557,11 +562,11 @@
 					]
 				});
 
-				treegrid.igTreeGridFiltering("filter", ([{fieldName: "firstName", expr: "t", cond: "doesNotContain"}]));
+				treegrid.igTreeGridFiltering("filter", ([{ fieldName: "firstName", expr: "t", cond: "doesNotContain" }]));
 
 				var treegridRows = treegrid.find("tbody tr");
 				//there should no word "t" in the firstName column
-				treegridRows.each(function(index, element) {
+				treegridRows.each(function (index, element) {
 					equal($(element).find("td:eq(1)").text().indexOf("t"), -1, "");
 				});
 
@@ -571,7 +576,7 @@
 			});
 
 			//default data source settings
-			test(testId_218, function() {
+			test(testId_218, function () {
 				stop();
 				createTreeGrid({
 					features: [
@@ -579,7 +584,7 @@
 					]
 				});
 
-				treegrid.igTreeGridFiltering("filter", ([{fieldName: "firstName", expr: "rob", cond: "contains"}]));
+				treegrid.igTreeGridFiltering("filter", ([{ fieldName: "firstName", expr: "rob", cond: "contains" }]));
 
 				equal(treegrid.find("tbody tr:last td:eq(1)").text(), "Robert", "The searched result is found");
 
@@ -589,7 +594,7 @@
 			});
 
 			//test default data source settings for sorting
-			test(testId_219, function() {
+			test(testId_219, function () {
 				stop();
 				createTreeGrid({
 					features: [
@@ -640,7 +645,7 @@
 			});
 
 			//test data source settings for sorting for one level
-			test(testId_220, function() {
+			test(testId_220, function () {
 				stop();
 				createTreeGrid({
 					dataSourceSettings: {
@@ -653,11 +658,11 @@
 						{ name: "Sorting" }
 					]
 				});
-				
+
 				var childrenOfFirstRow = [];
 
 				treegrid.igTreeGridSorting("sortColumn", "firstName", "desc");
-				
+
 				flatDS.forEach(function (element) {
 					if (element.PID == 0) {
 						childrenOfFirstRow.push(element.firstName);
@@ -677,11 +682,11 @@
 					result.push(child.find("td:eq(1)").text());
 					child = child.next();
 				}
-				
+
 				deepEqual(result, childrenOfFirstRow, "Second level child of row with id = 0 are sorted correctly");
 			});
 
-			test(testId_221, function() {
+			test(testId_221, function () {
 				stop();
 				createTreeGrid({
 					showHeader: false
@@ -692,7 +697,7 @@
 				ok(treegrid.find("th").length == 0, "No column headers are rendered");
 			});
 
-			test(testId_222, function() {
+			test(testId_222, function () {
 				stop();
 				createTreeGrid({
 					width: 300,
@@ -714,7 +719,7 @@
 				   "There is vertical scrollbar");
 			});
 
-			test(testId_223, function() {
+			test(testId_223, function () {
 				stop();
 				createTreeGrid({
 					showExpansionIndicator: false,
@@ -832,12 +837,12 @@
 				cols.pop();
 				treegrid.igTreeGrid("option", "columns", $.extend(true, [], cols));
 
-				$.each(treegrid.igTreeGrid("container").find("thead tr[data-header-row] th"), function(index) {
+				$.each(treegrid.igTreeGrid("container").find("thead tr[data-header-row] th"), function (index) {
 					equal($(this).text(), cols[index].headerText,
 						"Columns header texts are correct"
 					);
 				});
-				$.each(treegrid.find("tbody tr:first td"), function(index) {
+				$.each(treegrid.find("tbody tr:first td"), function (index) {
 					equal($(this).attr("aria-describedby"), treegrid.attr("id") + "_" + cols[index].key,
 						"The cells are aligned with their header cells");
 				});
@@ -863,20 +868,40 @@
 						"There is only one expand indicator column"
 					);
 
-				$.each(treegrid.igTreeGrid("container").find("thead tr[data-header-row] th:not([data-skip='true'])"), function(index) {
+				$.each(treegrid.igTreeGrid("container").find("thead tr[data-header-row] th:not([data-skip='true'])"), function (index) {
 					equal($(this).text(), cols[index].headerText,
 						"Columns header texts are correct"
 					);
 				});
-				$.each(treegrid.find("tbody tr:first td:not([data-skip='true'])"), function(index) {
+				$.each(treegrid.find("tbody tr:first td:not([data-skip='true'])"), function (index) {
 					equal($(this).attr("aria-describedby"), treegrid.attr("id") + "_" + cols[index].key,
 						"The cells are aligned with their header cells");
 				});
 			});
 
+			//Bug #229993 - Tooltip is incorrect for newly added child row in tree grid
+			test(testId_232, function () {
+				
+				createTreeGrid({ autoCommit: true, initialExpandDepth: 1, features: [{ name: "Tooltips", visibility: "always" }, { name: "Updating" }] }, false);
+				treegrid.igTreeGridUpdating("addChild", { employeeID: 22, firstName: "Tsanna", lastName: "Belcheva" }, 7);
 
-		
-		test("igTreeGrid with column with mapper", function () {
+				var showTimeOut = treegrid.igTreeGridTooltips("option", "showDelay");
+				var target = $('#treegrid tbody tr').eq(5).find('td').eq(1);
+				var event = jQuery.Event("mousemove");
+				event.pageX = target[0].offsetLeft + 3; 
+				event.pageY = target[0].offsetTop + 3; 
+				event.target = target;
+				treegrid.trigger("mouseenter");
+				$(target).trigger(event);
+				setTimeout(function () {
+					ok($('#treegrid_tooltips').children()[0].textContent === "Tsanna", "Tooltip value 'Tsanna' is correct!");
+					start();
+				}, showTimeOut);
+				stop();
+			});
+
+
+			test("igTreeGrid with column with mapper", function () {
 				stop();
 				$("#treegrid").remove();
 				$("#container").append("<div id='treegrid'></div>");
@@ -933,7 +958,7 @@
 				stop();
 				createTreeGrid({
 				}, false);
-				
+
 				//call renderNewChild
 				$("#treegrid").igTreeGrid("renderNewChild", { employeeID: 1000, firstName: "Test", lastName: "Test" }, 0)
 
@@ -951,9 +976,8 @@
 				}
 
 				equal(errorCount, 1, "One error should have been thrown.")
-				});
-
 			});
+		});
 	</script>
 
 </head>
