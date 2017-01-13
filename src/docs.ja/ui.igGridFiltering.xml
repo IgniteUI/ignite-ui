@@ -2147,7 +2147,7 @@
   </options>
   <events>
     <event name="dataFiltered" cancel="false">
-      <description>フィルタリングが実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して列のインデックスを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。<![CDATA[<br/>]]>			ui.expressions を使用してフィルター済みの式を取得します。</description>
+      <description>フィルタリングが実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して列のインデックスを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。<![CDATA[<br/>]]>			ui.expressions を使用してフィルター済みの式を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringdatafiltered", function (evt, ui) {
@@ -2175,7 +2175,7 @@
       ]]></codeSamples>
     </event>
     <event name="dataFiltering" cancel="true">
-      <description>フィルタリング操作 (リモートまたはローカル要求) が実行される前に発生するイベント。 <![CDATA[<br/>]]>			フィルタリング操作をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して列のインデックスを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。<![CDATA[<br/>]]>            ui.newExpressions を使用して、フィルタリング式を取得します。このイベント ハンドラーでフィルタリング式を変更し、その後にデータ バインディングを適用します。このように、ユーザーがデータ バインディングの前にフィルターを制御できます。</description>
+      <description>フィルタリング操作 (リモートまたはローカル要求) が実行される前に発生するイベント。 <![CDATA[<br/>]]>			フィルタリング操作をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して列のインデックスを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。<![CDATA[<br/>]]>            ui.newExpressions を使用して、フィルタリング式を取得します。このイベント ハンドラーでフィルタリング式を変更し、その後にデータ バインディングを適用します。このように、ユーザーがデータ バインディングの前にフィルターを制御できます。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringdatafiltering", function (evt, ui) {
@@ -2203,7 +2203,7 @@
       ]]></codeSamples>
     </event>
     <event name="dropDownClosed" cancel="false">
-      <description>フィルター列ドロップダウンが完全に閉じた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dropDown を使用して、ドロップダウン DOM 要素への参照を取得します。</description>
+      <description>フィルター列ドロップダウンが完全に閉じた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dropDown を使用して、ドロップダウン DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringdropdownclosed", function (evt, ui) {
@@ -2227,7 +2227,7 @@
       ]]></codeSamples>
     </event>
     <event name="dropDownClosing" cancel="true">
-      <description>フィルター ドロップダウンが閉じる前に発生するイベント。 <![CDATA[<br/>]]>            ドロップダウンのクローズをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dropDown を使用して、ドロップダウン DOM 要素への参照を取得します。</description>
+      <description>フィルター ドロップダウンが閉じる前に発生するイベント。 <![CDATA[<br/>]]>            ドロップダウンのクローズをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dropDown を使用して、ドロップダウン DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringdropdownclosing", function (evt, ui) {
@@ -2251,7 +2251,7 @@
       ]]></codeSamples>
     </event>
     <event name="dropDownOpened" cancel="false">
-      <description>特定の列のフィルター ドロップダウンが開いた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dropDown を使用して、ドロップダウン DOM 要素への参照を取得します。</description>
+      <description>特定の列のフィルター ドロップダウンが開いた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dropDown を使用して、ドロップダウン DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringdropdownopened", function (evt, ui) {
@@ -2275,7 +2275,7 @@
       ]]></codeSamples>
     </event>
     <event name="dropDownOpening" cancel="true">
-      <description>フィルター ドロップダウンが特定の列に開く前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンのオープンをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dropDown を使用して、ドロップダウン DOM 要素への参照を取得します。</description>
+      <description>フィルター ドロップダウンが特定の列に開く前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンのオープンをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dropDown を使用して、ドロップダウン DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringdropdownopening", function (evt, ui) {
@@ -2299,7 +2299,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDialogClosed" cancel="false">
-      <description>詳細フィルター ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。</description>
+      <description>詳細フィルター ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringfilterdialogclosed", function (evt, ui) {
@@ -2321,7 +2321,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDialogClosing" cancel="true">
-      <description>詳細フィルター ダイアログが閉じる前に発生するイベント。 <![CDATA[<br/>]]>			フィルタリング ダイアログのクローズをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。</description>
+      <description>詳細フィルター ダイアログが閉じる前に発生するイベント。 <![CDATA[<br/>]]>			フィルタリング ダイアログのクローズをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringfilterdialogclosing", function (evt, ui) {
@@ -2343,7 +2343,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDialogContentsRendered" cancel="false">
-      <description>詳細フィルター ダイアログのコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialogElement を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</description>
+      <description>詳細フィルター ダイアログのコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialogElement を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringfilterdialogcontentsrendered", function (evt, ui) {
@@ -2367,7 +2367,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDialogContentsRendering" cancel="true">
-      <description>詳細フィルター ダイアログのコンテンツが描画される前に発生するイベント。 <![CDATA[<br/>]]>			フィルタリング ダイアログの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialogElement を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</description>
+      <description>詳細フィルター ダイアログのコンテンツが描画される前に発生するイベント。 <![CDATA[<br/>]]>			フィルタリング ダイアログの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialogElement を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringfilterdialogcontentsrendering", function (evt, ui) {
@@ -2391,7 +2391,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDialogFilterAdded" cancel="false">
-      <description>フィルター行が詳細フィルター ダイアログに追加された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.filter を使用して、フィルター テーブルの DOM 要素への参照を取得します。</description>
+      <description>フィルター行が詳細フィルター ダイアログに追加された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.filter を使用して、フィルター テーブルの DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringfilterdialogfilteradded", function (evt, ui) {
@@ -2415,7 +2415,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDialogFilterAdding" cancel="true">
-      <description>フィルター行が詳細フィルター ダイアログに追加される前に発生するイベント。<![CDATA[<br/>]]>			フィルターが詳細フィルタリング ダイアログへ追加するのをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.filtersTableBody を使用して、フィルター テーブル本体の DOM 要素への参照を取得します。</description>
+      <description>フィルター行が詳細フィルター ダイアログに追加される前に発生するイベント。<![CDATA[<br/>]]>			フィルターが詳細フィルタリング ダイアログへ追加するのをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.filtersTableBody を使用して、フィルター テーブル本体の DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringfilterdialogfilteradding", function (evt, ui) {
@@ -2439,7 +2439,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDialogFiltering" cancel="true">
-      <description>詳細フィルター ダイアログの [OK] ボタンをクリックしたときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialog を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</description>
+      <description>詳細フィルター ダイアログの [OK] ボタンをクリックしたときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialog を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringfilterdialogfiltering", function (evt, ui) {
@@ -2463,7 +2463,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDialogMoving" cancel="true">
-      <description>詳細フィルター ダイアログの位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialog を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			グループ化ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>            グループ化ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</description>
+      <description>詳細フィルター ダイアログの位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialog を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			グループ化ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>            グループ化ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringfilterdialogmoving", function (evt, ui) {
@@ -2487,7 +2487,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDialogOpened" cancel="false">
-      <description>詳細フィルター ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialog を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</description>
+      <description>詳細フィルター ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialog を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[  
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringfilterdialogopened", function (evt, ui) {
@@ -2511,7 +2511,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDialogOpening" cancel="true">
-      <description>詳細フィルタリング ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			フィルター ダイアログの開くをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialog を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</description>
+      <description>詳細フィルタリング ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			フィルター ダイアログの開くをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialog を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[ 
 		//Delegate
 		$(document).delegate(".selector", "iggridfilteringfilterdialogopening", function (evt, ui) {

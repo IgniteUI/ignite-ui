@@ -2904,7 +2904,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="gridAreaRectChanged" cancel="false">
-      <description>現在の Map のグリッド領域の矩形が変わった直後に発生します。<![CDATA[<br/>]]>			マップをサイズ変更すると、グリッドの領域を変更する可能性があります。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			新しい高さ値を取得するには ui.newHeight を使用します。<![CDATA[<br/>]]>			新しい左値を取得するには ui.newLeft を使用します。<![CDATA[<br/>]]>			新しい上値を取得するには ui.newTop を使用します。<![CDATA[<br/>]]>			新しい幅値を取得するには ui.newWidth を使用します。<![CDATA[<br/>]]>			以前の高さ値を取得するには ui.oldHeight を使用します。<![CDATA[<br/>]]>			以前の左値を取得するには ui.oldLeft を使用します。<![CDATA[<br/>]]>			以前の上値を取得するには ui.oldTop を使用します。<![CDATA[<br/>]]>			以前の幅値を取得するには ui.oldWidth を使用します。</description>
+      <description>現在の Map のグリッド領域の矩形が変わった直後に発生します。<![CDATA[<br/>]]>			マップをサイズ変更すると、グリッドの領域を変更する可能性があります。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			新しい高さ値を取得するには ui.newHeight を使用します。<![CDATA[<br/>]]>			新しい左値を取得するには ui.newLeft を使用します。<![CDATA[<br/>]]>			新しい上値を取得するには ui.newTop を使用します。<![CDATA[<br/>]]>			新しい幅値を取得するには ui.newWidth を使用します。<![CDATA[<br/>]]>			以前の高さ値を取得するには ui.oldHeight を使用します。<![CDATA[<br/>]]>			以前の左値を取得するには ui.oldLeft を使用します。<![CDATA[<br/>]]>			以前の上値を取得するには ui.oldTop を使用します。<![CDATA[<br/>]]>			以前の幅値を取得するには ui.oldWidth を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapgridarearectchanged", function (evt, ui) {
@@ -2945,7 +2945,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="refreshCompleted" cancel="false">
-      <description>マップの更新処理が完了すると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。</description>
+      <description>マップの更新処理が完了すると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmaprefreshcompleted", function (evt, ui) {
@@ -2962,7 +2962,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="seriesCursorMouseMove" cancel="false">
-      <description>カーソルがこのマップのシリーズの上に移動したときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
+      <description>カーソルがこのマップのシリーズの上に移動したときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapseriescursormousemove", function (evt, ui) {
@@ -2997,7 +2997,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseEnter" cancel="false">
-      <description>マウス ポインターがこのマップの要素に入ったときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
+      <description>マウス ポインターがこのマップの要素に入ったときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapseriesmouseenter", function (evt, ui) {
@@ -3032,7 +3032,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseLeave" cancel="false">
-      <description>マウス ポインターがこのマップの要素から離れたときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
+      <description>マウス ポインターがこのマップの要素から離れたときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapseriesmouseleave", function (evt, ui) {
@@ -3067,7 +3067,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseLeftButtonDown" cancel="false">
-      <description>マウス ポインターがこのマップの要素の上にある間に左のマウス ボタンが押されると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
+      <description>マウス ポインターがこのマップの要素の上にある間に左のマウス ボタンが押されると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapseriesmouseleftbuttondown", function (evt, ui) {
@@ -3102,7 +3102,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseLeftButtonUp" cancel="false">
-      <description>マウス ポインターがこのマップの要素の上にある間に左のマウス ボタンが離されたと発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
+      <description>マウス ポインターがこのマップの要素の上にある間に左のマウス ボタンが離されたと発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapseriesmouseleftbuttonup", function (evt, ui) {
@@ -3137,7 +3137,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseMove" cancel="false">
-      <description>マウスのポインターがこのマップの要素の上にある間にマウス ポインターが移動すると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
+      <description>マウスのポインターがこのマップの要素の上にある間にマウス ポインターが移動すると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapseriesmousemove", function (evt, ui) {
@@ -3172,7 +3172,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="tooltipHidden" cancel="false">
-      <description>ツールチップが非表示になった後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
+      <description>ツールチップが非表示になった後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmaptooltiphidden", function (evt, ui) {
@@ -3204,7 +3204,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="tooltipHiding" cancel="true">
-      <description>マウスが系列から離れ、ツールチップが非表示になりそうなときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
+      <description>マウスが系列から離れ、ツールチップが非表示になりそうなときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmaptooltiphiding", function (evt, ui) {
@@ -3236,7 +3236,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="tooltipShowing" cancel="true">
-      <description>マウスがシリーズにホバーされ、ツールチップが表示されるときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
+      <description>マウスがシリーズにホバーされ、ツールチップが表示されるときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmaptooltipshowing", function (evt, ui) {
@@ -3268,7 +3268,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="tooltipShown" cancel="false">
-      <description>ツールチップが表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
+      <description>ツールチップが表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmaptooltipshown", function (evt, ui) {
@@ -3300,7 +3300,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="triangulationStatusChanged" cancel="false">
-      <description>実行している Triangulation の状態が変更されたときに発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			現在の状態を取得するには ui.currentStatus を使用します。</description>
+      <description>実行している Triangulation の状態が変更されたときに発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			現在の状態を取得するには ui.currentStatus を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmaptriangulationstatuschanged", function (evt, ui) {
@@ -3323,7 +3323,7 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="windowRectChanged" cancel="false">
-      <description>現在の Map のウィンドウ矩形が変わった直後に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			新しい高さ値を取得するには ui.newHeight を使用します。<![CDATA[<br/>]]>			新しい左値を取得するには ui.newLeft を使用します。<![CDATA[<br/>]]>			新しい上値を取得するには ui.newTop を使用します。<![CDATA[<br/>]]>			新しい幅値を取得するには ui.newWidth を使用します。<![CDATA[<br/>]]>			以前の高さ値を取得するには ui.oldHeight を使用します。<![CDATA[<br/>]]>			以前の左値を取得するには ui.oldLeft を使用します。<![CDATA[<br/>]]>			以前の上値を取得するには ui.oldTop を使用します。<![CDATA[<br/>]]>			以前の幅値を取得するには ui.oldWidth を使用します。</description>
+      <description>現在の Map のウィンドウ矩形が変わった直後に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			新しい高さ値を取得するには ui.newHeight を使用します。<![CDATA[<br/>]]>			新しい左値を取得するには ui.newLeft を使用します。<![CDATA[<br/>]]>			新しい上値を取得するには ui.newTop を使用します。<![CDATA[<br/>]]>			新しい幅値を取得するには ui.newWidth を使用します。<![CDATA[<br/>]]>			以前の高さ値を取得するには ui.oldHeight を使用します。<![CDATA[<br/>]]>			以前の左値を取得するには ui.oldLeft を使用します。<![CDATA[<br/>]]>			以前の上値を取得するには ui.oldTop を使用します。<![CDATA[<br/>]]>			以前の幅値を取得するには ui.oldWidth を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapwindowrectchanged", function (evt, ui) {

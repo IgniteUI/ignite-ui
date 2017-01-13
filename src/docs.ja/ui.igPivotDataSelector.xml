@@ -631,7 +631,7 @@
   </options>
   <events>
     <event name="dataSelectorRendered" cancel="false">
-      <description>データ セレクターが描画された後に発生します。データ ソース インスタンスを変更すると、データ セレクターが再描画されます。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                ui.owner を使用して、データ セレクターへの参照を取得します。</description>
+      <description>データ セレクターが描画された後に発生します。データ ソース インスタンスを変更すると、データ セレクターが再描画されます。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                ui.owner を使用して、データ セレクターへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectordataselectorrendered", function (evt, ui) {
@@ -646,7 +646,7 @@
       ]]></codeSamples>
     </event>
     <event name="dataSourceInitialized" cancel="false">
-      <description>データ ソースが初期化された後に発生します。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                ui.owner を使用して、データ セレクターへの参照を取得します。<![CDATA[<br/>]]>                ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>                ui.error を使用して、初期化中にエラーが発生したかどうかを確認します。<![CDATA[<br/>]]>                ui.metadataTreeRoot を使用して、データ ソース メタデータのルート項目への参照を取得します。</description>
+      <description>データ ソースが初期化された後に発生します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                ui.owner を使用して、データ セレクターへの参照を取得します。<![CDATA[<br/>]]>                ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>                ui.error を使用して、初期化中にエラーが発生したかどうかを確認します。<![CDATA[<br/>]]>                ui.metadataTreeRoot を使用して、データ ソース メタデータのルート項目への参照を取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectordatasourceinitialized", function (evt, ui) {
@@ -667,7 +667,7 @@
     ]]></codeSamples>
     </event>
     <event name="dataSourceUpdated" cancel="false">
-      <description>データ ソースが更新された後に発生します。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                ui.owner を使用して、データ セレクターへの参照を取得します。<![CDATA[<br/>]]>                ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>                ui.error を使用して、更新中にエラーが発生したかどうかを確認します。<![CDATA[<br/>]]>                ui.result を使用して、更新操作の結果を取得します。</description>
+      <description>データ ソースが更新された後に発生します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                ui.owner を使用して、データ セレクターへの参照を取得します。<![CDATA[<br/>]]>                ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>                ui.error を使用して、更新中にエラーが発生したかどうかを確認します。<![CDATA[<br/>]]>                ui.result を使用して、更新操作の結果を取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectordatasourceupdated", function (evt, ui) {
@@ -688,7 +688,7 @@
       ]]></codeSamples>
     </event>
     <event name="deferUpdateChanged" cancel="false">
-      <description>[更新を遅延する] チェックボックスの状態が変更されたときに発生します。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                ui.owner を使用して、データ セレクターへの参照を取得します。<![CDATA[<br/>]]>                更新遅延の値を取得するには、ui.deferUpdate を使用してください。</description>
+      <description>[更新を遅延する] チェックボックスの状態が変更されたときに発生します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                ui.owner を使用して、データ セレクターへの参照を取得します。<![CDATA[<br/>]]>                更新遅延の値を取得するには、ui.deferUpdate を使用してください。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectordeferupdatechanged", function (evt, ui) {

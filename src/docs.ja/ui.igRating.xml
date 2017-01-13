@@ -318,7 +318,7 @@
   </options>
   <events>
     <event name="hoverChange" cancel="true">
-      <description>ホバー値が変更される前に発生するイベント。<![CDATA[<br/>]]>				アプリケーションが False を返す場合、操作はキャンセルされ、ホバー値は変更されません。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.value を使用して、新しい値を取得します。<![CDATA[<br/>]]>				ui.oldValue を使用して、古い値を取得します。</description>
+      <description>ホバー値が変更される前に発生するイベント。<![CDATA[<br/>]]>				アプリケーションが False を返す場合、操作はキャンセルされ、ホバー値は変更されません。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.value を使用して、新しい値を取得します。<![CDATA[<br/>]]>				ui.oldValue を使用して、古い値を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
 		$(document).delegate(".selector", "igratinghoverchange", function (evt, ui) {
@@ -338,7 +338,7 @@
       ]]></codeSamples>
     </event>
     <event name="valueChange" cancel="true">
-      <description>(選択された) 値が変更される前に発生するイベント。<![CDATA[<br/>]]>				アプリケーションが false を返す場合、操作はキャンセルされ、値は変更されません。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.value を使用して、新しい値を取得します。<![CDATA[<br/>]]>				ui.oldValue を使用して、古い値を取得します。</description>
+      <description>(選択された) 値が変更される前に発生するイベント。<![CDATA[<br/>]]>				アプリケーションが false を返す場合、操作はキャンセルされ、値は変更されません。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.value を使用して、新しい値を取得します。<![CDATA[<br/>]]>				ui.oldValue を使用して、古い値を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
 		$(document).delegate(".selector", "igratingvaluechange", function (evt, ui) {

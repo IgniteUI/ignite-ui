@@ -312,7 +312,7 @@
           <description>rowSpan: 1 および colSpan: 1 のデフォルト タイル構成が使用されます。</description>
         </choice>
       </choices>
-      <description>タイルの構成を取得または設定します。各タイルは rowSpan、colSpan、rowIndex、および colIndex によって説明されます。</description>
+      <description>タイルの構成を取得または設定します。各タイルは rowSpan、colSpan、rowIndex、および colIndex によって記述されます。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -386,10 +386,10 @@
           <description>HTML マークアップで初期化する場合、最大状態で表示するタイルの要素を指定する jQuery セレクターを提供する必要があります。データ ソースで初期化する場合、最大状態のために描画される igTemplate を提供する必要があります。</description>
         </choice>
         <choice name="null" type="object">
-          <description>最大状態にタイルのコンテンツを全体表示します。</description>
+          <description>最大状態のタイルのコンテンツを全体表示します。</description>
         </choice>
       </choices>
-      <description>最大状態にタイルのコンテンツを取得または設定します。</description>
+      <description>最大状態のタイルのコンテンツを取得または設定します。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -537,13 +537,13 @@
     <option name="responseDataKey" type="enumeration" defValue="null">
       <choices>
         <choice name="string" type="string">
-          <description>データ ソースのタイプ ("json" など) を明示的に設定します。$.ig.DataSource とその type プロパティのドキュメントを参照してください。</description>
+          <description>応答がラップされた場合にデータ レコードが保持されるプロパティの名前を指定します。</description>
         </choice>
         <choice name="null" type="object">
           <description>このオプションは無視されます。</description>
         </choice>
       </choices>
-      <description>データ レコード配列を保持する場所を指定する応答内のプロパティ (応答がラップされる場合)。<![CDATA[<a href="ig.datasource#options:settings.responseDataKey" target="_blank">$.ig.DataSource の responseDataKey</a>]]> を参照してください。</description>
+      <description>データ レコード配列が保持される場所を指定する応答のプロパティ (応答がラップされる場合)。<![CDATA[<a href="ig.datasource#options:settings.responseDataKey" target="_blank">$.ig.DataSource の responseDataKey</a>]]> を参照してください。</description>
       <codeSamples>
         <![CDATA[  
       //Initialize 
@@ -633,10 +633,10 @@
     <option name="rightPanelTilesWidth" type="enumeration" defValue="null">
       <choices>
         <choice name="number" type="number">
-          <description>最小化されたタイルの高さを数値として設定します。</description>
+          <description>最小化されたタイルの幅を数値として設定します。</description>
         </choice>
         <choice name="null" type="object">
-          <description>列の高さに等しいデフォルト値が使用されます。</description>
+          <description>列の幅に等しいデフォルト値が使用されます。</description>
         </choice>
       </choices>
       <description>右パネルの最小化されたタイルの幅を取得または設定します。</description>
@@ -818,7 +818,7 @@
           <children>
             <option name="collapsed" type="function" defValue="null">
               <description>
-                縮小が実行された後に発生します。キャンセルできません。<![CDATA[<br/>]]>                        関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                        ui.owner を使用して、スプリッター インスタンスへの参照を取得します。<![CDATA[<br/>]]>                        ui.index を使用して、縮小されたパネルのインデックスを取得します。
+                縮小が実行された後に発生します。キャンセルできません。<![CDATA[<br/>]]>                        関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                        ui.owner を使用して、スプリッター インスタンスへの参照を取得します。<![CDATA[<br/>]]>                        ui.index を使用して、縮小されたパネルのインデックスを取得します。
               </description>
               <codeSamples>
                 <![CDATA[
@@ -852,7 +852,7 @@
             </option>
             <option name="expanded" type="function" defValue="null">
               <description>
-                展開が実行された後に発生します。キャンセルできません。<br />                        関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                        ui.owner を使用して、スプリッター インスタンスへの参照を取得します。<![CDATA[<br/>]]>                        ui.index を使用して、展開されたパネルのインデックスを取得します。
+                展開が実行された後に発生します。キャンセルできません。<br />                        関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                        ui.owner を使用して、スプリッター インスタンスへの参照を取得します。<![CDATA[<br/>]]>                        ui.index を使用して、展開されたパネルのインデックスを取得します。
               </description>
               <codeSamples>
                 <![CDATA[
@@ -919,7 +919,7 @@
   </options>
   <events>
     <event name="dataBinding" cancel="true">
-      <description>データバインドの実行前に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、データ バインディングを実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、タイル マネージャーにデータ バインドする $.ig.DataSource への参照を取得します。</description>
+      <description>データバインドの実行前に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、データ バインディングを実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、タイル マネージャーにデータ バインドする $.ig.DataSource への参照を取得します。</description>
       <codeSamples>
         <![CDATA[
       //Bind
@@ -938,7 +938,7 @@
       </codeSamples>
     </event>
     <event name="dataBound" cancel="false">
-      <description>データ バインディングが完了された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、データ バインディングを実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.dataView を使用して、タイル マネージャーにデータ バインドしているデータへの参照を取得します。<![CDATA[<br/>]]>				ui.success を使用して、データ バインディングが正しく実行されたかどうかを取得します。<![CDATA[<br/>]]>				ui.errorMessage を使用して、データ バインディングが失敗した場合のエラー メッセージを取得します。</description>
+      <description>データ バインディングが完了された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、データ バインディングを実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.dataView を使用して、タイル マネージャーにデータ バインドしているデータへの参照を取得します。<![CDATA[<br/>]]>				ui.success を使用して、データ バインディングが正しく実行されたかどうかを取得します。<![CDATA[<br/>]]>				ui.errorMessage を使用して、データ バインディングが失敗した場合のエラー メッセージを取得します。</description>
       <codeSamples>
         <![CDATA[
       //Bind
@@ -957,7 +957,7 @@
       </codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>タイル マネージャーの描画が完了された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、描画を実行するタイル マネージャーへの参照を取得します。</description>
+      <description>タイル マネージャーの描画が完了された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、描画を実行するタイル マネージャーへの参照を取得します。</description>
       <codeSamples>
         <![CDATA[
       //Bind
@@ -974,7 +974,7 @@
       </codeSamples>
     </event>
     <event name="rendering" cancel="true">
-      <description>タイル マネージャーの描画が開始される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、描画を実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.tiles を使用して、タイル マネージャーが描画するタイルへの参照を取得します。データ ソースを使用する場合、これは提供されたデータに参照します。<![CDATA[<br/>]]>				ui.items を使用して、タイル マネージャーの項目構成への参照を取得します。</description>
+      <description>タイル マネージャーの描画が開始される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、描画を実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.tiles を使用して、タイル マネージャーが描画するタイルへの参照を取得します。データ ソースを使用する場合、これは提供されたデータに参照します。<![CDATA[<br/>]]>				ui.items を使用して、タイル マネージャーの項目構成への参照を取得します。</description>
       <codeSamples>
         <![CDATA[
       //Bind
@@ -995,7 +995,7 @@
       </codeSamples>
     </event>
     <event name="tileMaximized" cancel="false">
-      <description>タイル マネージャーのタイルが最大化された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、最大化されたタイルに属するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.tile を使用して、最大化されたタイルの jQuery 要素を取得します。</description>
+      <description>タイル マネージャーのタイルが最大化された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、最大化されたタイルに属するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.tile を使用して、最大化されたタイルの jQuery 要素を取得します。</description>
       <codeSamples>
         <![CDATA[
       //Bind
@@ -1014,7 +1014,7 @@
       </codeSamples>
     </event>
     <event name="tileMaximizing" cancel="true">
-      <description>タイル マネージャーのタイルが最大化される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、タイルの最大化を実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.tile を使用して、最大化されているタイルの jQuery 要素を取得します。<![CDATA[<br/>]]>                ui.minimizingTile を使用して、同期に最小化されているタイルへの参照を取得します。タイルが最小化されていない場合、null。</description>
+      <description>タイル マネージャーのタイルが最大化される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、タイルの最大化を実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.tile を使用して、最大化されているタイルの jQuery 要素を取得します。<![CDATA[<br/>]]>                ui.minimizingTile を使用して、同期に最小化されているタイルへの参照を取得します。タイルが最小化されていない場合、null。</description>
       <codeSamples>
         <![CDATA[
       //Bind
@@ -1035,7 +1035,7 @@
       </codeSamples>
     </event>
     <event name="tileMinimized" cancel="false">
-      <description>タイル マネージャーのタイルが最小化された後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、最小化されたタイルに属するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.tile を使用して、最小化されたタイルの jQuery 要素を取得します。</description>
+      <description>タイル マネージャーのタイルが最小化された後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、最小化されたタイルに属するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.tile を使用して、最小化されたタイルの jQuery 要素を取得します。</description>
       <codeSamples>
         <![CDATA[
       //Bind
@@ -1054,7 +1054,7 @@
       </codeSamples>
     </event>
     <event name="tileMinimizing" cancel="true">
-      <description>タイル マネージャーのタイルが最小化される前に発生します。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                ui.owner を使用して、タイルの最小化を実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>                ui.tile を使用して、最小化されているタイルの jQuery 要素を取得します。<![CDATA[<br/>]]>                ui.maximizingTile を使用して、同期に最大化されているタイルへの参照を取得します。タイルが最大化されていない場合、null。</description>
+      <description>タイル マネージャーのタイルが最小化される前に発生します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                ui.owner を使用して、タイルの最小化を実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>                ui.tile を使用して、最小化されているタイルの jQuery 要素を取得します。<![CDATA[<br/>]]>                ui.maximizingTile を使用して、同期に最大化されているタイルへの参照を取得します。タイルが最大化されていない場合、null。</description>
       <codeSamples>
         <![CDATA[
       //Bind
@@ -1075,7 +1075,7 @@
       </codeSamples>
     </event>
     <event name="tileRendered" cancel="false">
-      <description>タイルがコンテナーに描画された後に発生したイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、描画を実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.tile を使用して、描画されたタイルへの参照を取得します。</description>
+      <description>タイルがコンテナーに描画された後に発生したイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、描画を実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>				ui.tile を使用して、描画されたタイルへの参照を取得します。</description>
       <codeSamples>
         <![CDATA[
       //Bind
@@ -1094,7 +1094,7 @@
       </codeSamples>
     </event>
     <event name="tileRendering" cancel="true">
-      <description>タイルがコンテナーに描画される前に発生したイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                ui.owner を使用して、描画を実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>                ui.tile を使用して、描画されているタイルへの参照を取得します。</description>
+      <description>タイルがコンテナーに描画される前に発生したイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                ui.owner を使用して、描画を実行するタイル マネージャーへの参照を取得します。<![CDATA[<br/>]]>                ui.tile を使用して、描画されているタイルへの参照を取得します。</description>
       <codeSamples>
         <![CDATA[
       //Bind
@@ -1141,7 +1141,7 @@
       </codeSamples>
     </method>
     <method name="destroy">
-      <description>ウィジェット インスタンス (クライアント オブジェクト) を削除します。 アクセスできなくなり、すべてのイベント ハンドラが機能しなくなります。 すべての子ウィジェットを破棄します。 ウィジェットの外にある自動生成された HTML コンテンツ (デタッチされたポップアップ、ドロップダウンなど) を削除します。</description>
+      <description>ウィジェット インスタンス (クライアント オブジェクト) を削除します。インスタンスへアクセスできなくなるため、すべてのイベント ハンドラーが機能しなくなり、すべての子ウィジェットが破棄されます。またウィジェットの外にある自動生成された HTML コンテンツ (デタッチされたポップアップ、ドロップダウンなど) を削除します。</description>
       <codeSamples>
         <![CDATA[
       $(".selector").igTileManager("destroy");

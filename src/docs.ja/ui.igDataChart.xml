@@ -8890,7 +8890,7 @@ $(".selector").igDataChart("option", "windowRectMinWidth", 0.5);
   </options>
   <events>
     <event name="assigningCategoryMarkerStyle" cancel="false">
-      <description>カテゴリ系列または財務系列での項目のマーカーのスタイル設定をオーバーライドするために発生するイベント。系列の allowCustomCategoryMarkerStyle を true に設定する場合のみに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			ui.startIndex を使用して、現在項目の開始インデックスを取得します。<![CDATA[<br/>]]>			ui.endIndex を使用して、現在項目の終了インデックスを取得します。<![CDATA[<br/>]]>			現在の項目のために、startIndex/endIndex の代わりに startDate および endDate を使用するかどうかを決定するには、ui.hasDateRange を使用します。<![CDATA[<br/>]]>			ui.hasDateRange が true の場合に ui.startDate を使用します。<![CDATA[<br/>]]>			ui.hasDateRange が true の場合に ui.endDate を使用します。<![CDATA[<br/>]]>			(必要に応じて) ui.getItems を使用して、イベントと関連するすべての項目を取得します。<![CDATA[<br/>]]>			ui.fill を使用して、現在項目で使用する塗りつぶしを取得または設定します。<![CDATA[<br/>]]>			ui.stroke を使用して、現在項目で使用するストロークを取得または設定します。<![CDATA[<br/>]]>			ui.opacity を使用して、現在項目で使用する不透明度を取得または設定します。<![CDATA[<br/>]]>			ui.highlightingHandled を使用して、このイベントで処理しているため、デフォルトの強調表示動作を実行しないことを設定します。<![CDATA[<br/>]]>			ui.maxAllSeriesHighlightingProgress を使用して、すべての系列で最大の強調表示の進行状況を取得します。<![CDATA[<br/>]]>			ui.sumAllSeriesHighlightingProgress を使用して、すべての系列で強調表示の進行状況の合計数を取得します。<![CDATA[<br/>]]>			ui.highlightingInfo.progress を使用して、highlightingInfo が null 以外の場合、現在項目の強調表示の進行状況を取得します。<![CDATA[<br/>]]>			ui.highlightingInfo.state を使用して、highlightingInfo が null 以外の場合、現在項目の強調表示が入っているか、出っているか、静的であるかどうかを取得します。</description>
+      <description>カテゴリ系列または財務系列での項目のマーカーのスタイル設定をオーバーライドするために発生するイベント。系列の allowCustomCategoryMarkerStyle を true に設定する場合のみに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			ui.startIndex を使用して、現在項目の開始インデックスを取得します。<![CDATA[<br/>]]>			ui.endIndex を使用して、現在項目の終了インデックスを取得します。<![CDATA[<br/>]]>			現在の項目のために、startIndex/endIndex の代わりに startDate および endDate を使用するかどうかを決定するには、ui.hasDateRange を使用します。<![CDATA[<br/>]]>			ui.hasDateRange が true の場合に ui.startDate を使用します。<![CDATA[<br/>]]>			ui.hasDateRange が true の場合に ui.endDate を使用します。<![CDATA[<br/>]]>			(必要に応じて) ui.getItems を使用して、イベントと関連するすべての項目を取得します。<![CDATA[<br/>]]>			ui.fill を使用して、現在項目で使用する塗りつぶしを取得または設定します。<![CDATA[<br/>]]>			ui.stroke を使用して、現在項目で使用するストロークを取得または設定します。<![CDATA[<br/>]]>			ui.opacity を使用して、現在項目で使用する不透明度を取得または設定します。<![CDATA[<br/>]]>			ui.highlightingHandled を使用して、このイベントで処理しているため、デフォルトの強調表示動作を実行しないことを設定します。<![CDATA[<br/>]]>			ui.maxAllSeriesHighlightingProgress を使用して、すべての系列で最大の強調表示の進行状況を取得します。<![CDATA[<br/>]]>			ui.sumAllSeriesHighlightingProgress を使用して、すべての系列で強調表示の進行状況の合計数を取得します。<![CDATA[<br/>]]>			ui.highlightingInfo.progress を使用して、highlightingInfo が null 以外の場合、現在項目の強調表示の進行状況を取得します。<![CDATA[<br/>]]>			ui.highlightingInfo.state を使用して、highlightingInfo が null 以外の場合、現在項目の強調表示が入っているか、出っているか、静的であるかどうかを取得します。</description>
       <codeSamples><![CDATA[ 
       // Delegate
      $(document).delegate(".selector", "igdatachartassigningCategoryMarkerStyle", function (evt, ui) {
@@ -8920,7 +8920,7 @@ $(".selector").igDataChart({
     ]]></codeSamples>
     </event>
     <event name="assigningCategoryStyle" cancel="false">
-      <description>カテゴリ系列または財務系列での項目のスタイル設定をオーバーライドするために発生するイベント。系列の allowCustomCategoryStyle を true に設定する場合のみに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			ui.startIndex を使用して、現在項目の開始インデックスを取得します。<![CDATA[<br/>]]>			ui.endIndex を使用して、現在項目の終了インデックスを取得します。<![CDATA[<br/>]]>			現在の項目のために、startIndex/endIndex の代わりに startDate および endDate を使用するかどうかを決定するには、ui.hasDateRange を使用します。<![CDATA[<br/>]]>			ui.hasDateRange が true の場合に ui.startDate を使用します。<![CDATA[<br/>]]>			ui.hasDateRange が true の場合に ui.endDate を使用します。<![CDATA[<br/>]]>			(必要に応じて) ui.getItems を使用して、イベントと関連するすべての項目を取得します。<![CDATA[<br/>]]>			ui.fill を使用して、現在項目で使用する塗りつぶしを取得または設定します。<![CDATA[<br/>]]>			ui.stroke を使用して、現在項目で使用するストロークを取得または設定します。<![CDATA[<br/>]]>			ui.opacity を使用して、現在項目で使用する不透明度を取得または設定します。<![CDATA[<br/>]]>			ui.highlightingHandled を使用して、このイベントで処理しているため、デフォルトの強調表示動作を実行しないことを設定します。<![CDATA[<br/>]]>			ui.maxAllSeriesHighlightingProgress を使用して、すべての系列で最大の強調表示の進行状況を取得します。<![CDATA[<br/>]]>			ui.sumAllSeriesHighlightingProgress を使用して、すべての系列で強調表示の進行状況の合計数を取得します。<![CDATA[<br/>]]>			ui.highlightingInfo.progress を使用して、highlightingInfo が null 以外の場合、現在項目の強調表示の進行状況を取得します。<![CDATA[<br/>]]>			ui.highlightingInfo.state を使用して、highlightingInfo が null 以外の場合、現在項目の強調表示が入っているか、出っているか、静的であるかどうかを取得します。</description>
+      <description>カテゴリ系列または財務系列での項目のスタイル設定をオーバーライドするために発生するイベント。系列の allowCustomCategoryStyle を true に設定する場合のみに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			ui.startIndex を使用して、現在項目の開始インデックスを取得します。<![CDATA[<br/>]]>			ui.endIndex を使用して、現在項目の終了インデックスを取得します。<![CDATA[<br/>]]>			現在の項目のために、startIndex/endIndex の代わりに startDate および endDate を使用するかどうかを決定するには、ui.hasDateRange を使用します。<![CDATA[<br/>]]>			ui.hasDateRange が true の場合に ui.startDate を使用します。<![CDATA[<br/>]]>			ui.hasDateRange が true の場合に ui.endDate を使用します。<![CDATA[<br/>]]>			(必要に応じて) ui.getItems を使用して、イベントと関連するすべての項目を取得します。<![CDATA[<br/>]]>			ui.fill を使用して、現在項目で使用する塗りつぶしを取得または設定します。<![CDATA[<br/>]]>			ui.stroke を使用して、現在項目で使用するストロークを取得または設定します。<![CDATA[<br/>]]>			ui.opacity を使用して、現在項目で使用する不透明度を取得または設定します。<![CDATA[<br/>]]>			ui.highlightingHandled を使用して、このイベントで処理しているため、デフォルトの強調表示動作を実行しないことを設定します。<![CDATA[<br/>]]>			ui.maxAllSeriesHighlightingProgress を使用して、すべての系列で最大の強調表示の進行状況を取得します。<![CDATA[<br/>]]>			ui.sumAllSeriesHighlightingProgress を使用して、すべての系列で強調表示の進行状況の合計数を取得します。<![CDATA[<br/>]]>			ui.highlightingInfo.progress を使用して、highlightingInfo が null 以外の場合、現在項目の強調表示の進行状況を取得します。<![CDATA[<br/>]]>			ui.highlightingInfo.state を使用して、highlightingInfo が null 以外の場合、現在項目の強調表示が入っているか、出っているか、静的であるかどうかを取得します。</description>
       <codeSamples><![CDATA[
       // Delegate
 $(document).delegate(".selector", "igdatachartassigningCategoryStyle", function (evt, ui) {
@@ -8975,7 +8975,7 @@ $(".selector").igDataChart({
 ]]></codeSamples>
     </event>
     <event name="axisRangeChanged" cancel="false">
-      <description>チャートの範囲および軸が変更した場合に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のチャート軸 オブジェクトへの参照を取得するには ui.axis を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			新しい最大値を取得するには ui.newMaximumValue を使用します。<![CDATA[<br/>]]>			新しい最小値を取得するには ui.newMinimumValue を使用します。<![CDATA[<br/>]]>			以前の最大値を取得するには ui.oldMaximumValue を使用します。<![CDATA[<br/>]]>			以前の最小値を取得するには ui.oldMinimumValue を使用します。</description>
+      <description>チャートの範囲および軸が変更した場合に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のチャート軸 オブジェクトへの参照を取得するには ui.axis を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			新しい最大値を取得するには ui.newMaximumValue を使用します。<![CDATA[<br/>]]>			新しい最小値を取得するには ui.newMinimumValue を使用します。<![CDATA[<br/>]]>			以前の最大値を取得するには ui.oldMaximumValue を使用します。<![CDATA[<br/>]]>			以前の最小値を取得するには ui.oldMinimumValue を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatachartaxisrangechanged", function (evt, ui) {
@@ -9024,7 +9024,7 @@ $(".selector").igDataChart({
     ]]></codeSamples>
     </event>
     <event name="gridAreaRectChanged" cancel="false">
-      <description>現在の Chart のグリッド領域の矩形が変わった直後に発生します。<![CDATA[<br/>]]>			(おそらく別のチャート内で) サイズ変更されているチャート、または<![CDATA[<br/>]]>			追加またはサイズ変更されている 軸の結果に従って、グリッド領域が変更することがあります。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			新しい高さ値を取得するには ui.newHeight を使用します。<![CDATA[<br/>]]>			新しい左値を取得するには ui.newLeft を使用します。<![CDATA[<br/>]]>			新しい上値を取得するには ui.newTop を使用します。<![CDATA[<br/>]]>			新しい幅値を取得するには ui.newWidth を使用します。<![CDATA[<br/>]]>			以前の高さ値を取得するには ui.oldHeight を使用します。<![CDATA[<br/>]]>			以前の左値を取得するには ui.oldLeft を使用します。<![CDATA[<br/>]]>			以前の上値を取得するには ui.oldTop を使用します。<![CDATA[<br/>]]>			以前の幅値を取得するには ui.oldWidth を使用します。</description>
+      <description>現在の Chart のグリッド領域の矩形が変わった直後に発生します。<![CDATA[<br/>]]>			(おそらく別のチャート内で) サイズ変更されているチャート、または<![CDATA[<br/>]]>			追加またはサイズ変更されている 軸の結果に従って、グリッド領域が変更することがあります。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			新しい高さ値を取得するには ui.newHeight を使用します。<![CDATA[<br/>]]>			新しい左値を取得するには ui.newLeft を使用します。<![CDATA[<br/>]]>			新しい上値を取得するには ui.newTop を使用します。<![CDATA[<br/>]]>			新しい幅値を取得するには ui.newWidth を使用します。<![CDATA[<br/>]]>			以前の高さ値を取得するには ui.oldHeight を使用します。<![CDATA[<br/>]]>			以前の左値を取得するには ui.oldLeft を使用します。<![CDATA[<br/>]]>			以前の上値を取得するには ui.oldTop を使用します。<![CDATA[<br/>]]>			以前の幅値を取得するには ui.oldWidth を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatachartgridarearectchanged", function (evt, ui) {
@@ -9066,7 +9066,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="progressiveLoadStatusChanged" cancel="false">
-      <description>シリーズの読み込んでいる状態が変更されたときに発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			現在の状態を取得するには ui.currentStatus を使用します。</description>
+      <description>シリーズの読み込んでいる状態が変更されたときに発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			現在の状態を取得するには ui.currentStatus を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igdatachartprogressiveloadstatuschanged", function (evt, ui) {
@@ -9089,7 +9089,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="refreshCompleted" cancel="false">
-      <description>チャートの更新処理が完了すると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</description>
+      <description>チャートの更新処理が完了すると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatachartrefreshcompleted", function (evt, ui) {
@@ -9107,7 +9107,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="seriesCursorMouseMove" cancel="false">
-      <description>カーソルがこのチャートのシリーズの上に移動したときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
+      <description>カーソルがこのチャートのシリーズの上に移動したときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatachartseriescursormousemove", function (evt, ui) {
@@ -9143,7 +9143,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseEnter" cancel="false">
-      <description>マウス ポインターがこのチャートの要素に入ったときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
+      <description>マウス ポインターがこのチャートの要素に入ったときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatachartseriesmouseenter", function (evt, ui) {
@@ -9178,7 +9178,7 @@ $(".selector").igDataChart({
 });      ]]></codeSamples>
     </event>
     <event name="seriesMouseLeave" cancel="false">
-      <description>マウス ポインターがこのチャートの要素から出たときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
+      <description>マウス ポインターがこのチャートの要素から出たときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatachartseriesmouseleave", function (evt, ui) {
@@ -9214,7 +9214,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseLeftButtonDown" cancel="false">
-      <description>マウス ポインターがこのチャートの要素の上にある間に左のマウス ボタンが押されると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
+      <description>マウス ポインターがこのチャートの要素の上にある間に左のマウス ボタンが押されると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatachartseriesmouseleftbuttondown", function (evt, ui) {
@@ -9250,7 +9250,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseLeftButtonUp" cancel="false">
-      <description>マウス ポインターがこのチャートの要素の上にある間に左のマウス ボタンが離されると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
+      <description>マウス ポインターがこのチャートの要素の上にある間に左のマウス ボタンが離されると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatachartseriesmouseleftbuttonup", function (evt, ui) {
@@ -9286,7 +9286,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseMove" cancel="false">
-      <description>マウスのポインターがこのチャートの要素の上にある間にマウス ポインターが移動すると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
+      <description>マウスのポインターがこのチャートの要素の上にある間にマウス ポインターが移動すると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatachartseriesmousemove", function (evt, ui) {
@@ -9322,7 +9322,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipHidden" cancel="false">
-      <description>ツールチップが非表示になった後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
+      <description>ツールチップが非表示になった後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatacharttooltiphidden", function (evt, ui) {
@@ -9355,7 +9355,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipHiding" cancel="true">
-      <description>マウスが系列から離れ、ツールチップが非表示になりそうなときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
+      <description>マウスが系列から離れ、ツールチップが非表示になりそうなときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatacharttooltiphiding", function (evt, ui) {
@@ -9388,7 +9388,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipShowing" cancel="true">
-      <description>マウスがシリーズにホバーされ、ツールチップが表示されるときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
+      <description>マウスがシリーズにホバーされ、ツールチップが表示されるときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatacharttooltipshowing", function (evt, ui) {
@@ -9421,7 +9421,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipShown" cancel="false">
-      <description>ツールチップが表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
+      <description>ツールチップが表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatacharttooltipshown", function (evt, ui) {
@@ -9454,7 +9454,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="typicalBasedOn" cancel="false">
-      <description>このイベントは、カスタム一般価格の基となる列を指定するために処理します。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			先頭から計算される位置の数を取得するには ui.count を使用します。<![CDATA[<br/>]]>			計算される開始位置を取得するには ui.position を使用します。<![CDATA[<br/>]]>			計算で使用する補助計算を取得するには ui.supportingCalculations を使用します。<![CDATA[<br/>]]>			計算で使用するデータを取得するには ui.dataSource を使用します。<![CDATA[<br/>]]>			どの列の変更でシリーズが無効になり再計算が発生するかを指定するために ui.basedOn を使用します。</description>
+      <description>このイベントは、カスタム一般価格の基となる列を指定するために処理します。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			先頭から計算される位置の数を取得するには ui.count を使用します。<![CDATA[<br/>]]>			計算される開始位置を取得するには ui.position を使用します。<![CDATA[<br/>]]>			計算で使用する補助計算を取得するには ui.supportingCalculations を使用します。<![CDATA[<br/>]]>			計算で使用するデータを取得するには ui.dataSource を使用します。<![CDATA[<br/>]]>			どの列の変更でシリーズが無効になり再計算が発生するかを指定するために ui.basedOn を使用します。</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igdatacharttypicalbasedon", function (evt, ui) {
@@ -9489,7 +9489,7 @@ $(".selector").igDataChart({
       ]]></codeSamples>
     </event>
     <event name="windowRectChanged" cancel="false">
-      <description>現在の Chart のウィンドウ矩形が変わった直後に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			新しい高さ値を取得するには ui.newHeight を使用します。<![CDATA[<br/>]]>			新しい左値を取得するには ui.newLeft を使用します。<![CDATA[<br/>]]>			新しい上値を取得するには ui.newTop を使用します。<![CDATA[<br/>]]>			新しい幅値を取得するには ui.newWidth を使用します。<![CDATA[<br/>]]>			以前の高さ値を取得するには ui.oldHeight を使用します。<![CDATA[<br/>]]>			以前の左値を取得するには ui.oldLeft を使用します。<![CDATA[<br/>]]>			以前の上値を取得するには ui.oldTop を使用します。<![CDATA[<br/>]]>			以前の幅値を取得するには ui.oldWidth を使用します。</description>
+      <description>現在の Chart のウィンドウ矩形が変わった直後に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			新しい高さ値を取得するには ui.newHeight を使用します。<![CDATA[<br/>]]>			新しい左値を取得するには ui.newLeft を使用します。<![CDATA[<br/>]]>			新しい上値を取得するには ui.newTop を使用します。<![CDATA[<br/>]]>			新しい幅値を取得するには ui.newWidth を使用します。<![CDATA[<br/>]]>			以前の高さ値を取得するには ui.oldHeight を使用します。<![CDATA[<br/>]]>			以前の左値を取得するには ui.oldLeft を使用します。<![CDATA[<br/>]]>			以前の上値を取得するには ui.oldTop を使用します。<![CDATA[<br/>]]>			以前の幅値を取得するには ui.oldWidth を使用します。</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igdatachartwindowrectchanged", function (evt, ui) {

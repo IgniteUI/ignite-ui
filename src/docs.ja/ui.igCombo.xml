@@ -1196,7 +1196,7 @@ var template = $(".selector").igCombo("option", "format");
   </options>
   <events>
     <event name="dataBinding" cancel="true">
-      <description>データ バインドが実行される前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、データバインドを実行する igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、コンボにデータ バインドする <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> への参照を取得します。</description>
+      <description>データ バインドが実行される前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、データバインドを実行する igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、コンボにデータ バインドする <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> への参照を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcombodatabinding", function (null, ui) {
            //use to obtain reference to igCombo
@@ -1214,7 +1214,7 @@ var template = $(".selector").igCombo("option", "format");
       ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false">
-      <description>データ バインドが完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、データ バインドを実行する igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、コンボにデータ バインドする <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> への参照を取得します。<![CDATA[<br/>]]>				ui.success を使用して、データ バインディングが正しく実行されたかどうかを取得します。<![CDATA[<br/>]]>				ui.errorMessage を使用して、データ バインディングが失敗した場合のエラー メッセージを取得します。</description>
+      <description>データ バインドが完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、データ バインドを実行する igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、コンボにデータ バインドする <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> への参照を取得します。<![CDATA[<br/>]]>				ui.success を使用して、データ バインディングが正しく実行されたかどうかを取得します。<![CDATA[<br/>]]>				ui.errorMessage を使用して、データ バインディングが失敗した場合のエラー メッセージを取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcombodatabound", function (null, ui) {
              //use to obtain reference to igCombo
@@ -1232,7 +1232,7 @@ var template = $(".selector").igCombo("option", "format");
       ]]></codeSamples>
     </event>
     <event name="dropDownClosed" cancel="false">
-      <description>ドロップダウン リストが閉じた後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.list 要素を使用して、ドロップ ダウン リストのコンテナーを表す jquery DOM 要素への参照を取得します。</description>
+      <description>ドロップダウン リストが閉じた後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.list 要素を使用して、ドロップ ダウン リストのコンテナーを表す jquery DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcombodropdownclosed", function (evt, ui) {
              //use to obtain reference to the event browser
@@ -1252,7 +1252,7 @@ var template = $(".selector").igCombo("option", "format");
       ]]></codeSamples>
     </event>
     <event name="dropDownClosing" cancel="true">
-      <description>ドロップダウン リストが閉じる前に発生するイベント。<![CDATA[<br/>]]>				非表示のアクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.list 要素を使用して、ドロップ ダウン リストのコンテナーを表す jquery DOM 要素への参照を取得します。</description>
+      <description>ドロップダウン リストが閉じる前に発生するイベント。<![CDATA[<br/>]]>				非表示のアクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.list 要素を使用して、ドロップ ダウン リストのコンテナーを表す jquery DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcombodropdownclosing", function (evt, ui) {
            //use to obtain reference to the event browser
@@ -1272,7 +1272,7 @@ var template = $(".selector").igCombo("option", "format");
       ]]></codeSamples>
     </event>
     <event name="dropDownOpened" cancel="false">
-      <description>ドロップダウン リストが開いた後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.list 要素を使用して、ドロップ ダウン リストのコンテナーを表す jquery DOM 要素への参照を取得します。</description>
+      <description>ドロップダウン リストが開いた後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.list 要素を使用して、ドロップ ダウン リストのコンテナーを表す jquery DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[
           $(document).delegate(".selector", "igcombodropdownopened", function (evt, ui) {
              //use to obtain reference to the event browser
@@ -1292,7 +1292,7 @@ var template = $(".selector").igCombo("option", "format");
       ]]></codeSamples>
     </event>
     <event name="dropDownOpening" cancel="true">
-      <description>ドロップダウン リストが開く前に発生するイベント。<![CDATA[<br/>]]>				ドロップダウン操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.list 要素を使用して、ドロップ ダウン リストのコンテナーを表す jquery DOM 要素への参照を取得します。</description>
+      <description>ドロップダウン リストが開く前に発生するイベント。<![CDATA[<br/>]]>				ドロップダウン操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.list 要素を使用して、ドロップ ダウン リストのコンテナーを表す jquery DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[
          $(document).delegate(".selector", "igcombodropdownopening", function (evt, ui) {
              //use to obtain reference to the event browser
@@ -1312,7 +1312,7 @@ var template = $(".selector").igCombo("option", "format");
        ]]></codeSamples>
     </event>
     <event name="filtered" cancel="false">
-      <description>フィルタリング後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。null にできます。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.elements を使用して描画済みフィルターされた要素への jquery 参照を取得します。</description>
+      <description>フィルタリング後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。null にできます。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.elements を使用して描画済みフィルターされた要素への jquery 参照を取得します。</description>
       <codeSamples><![CDATA[
          $(document).delegate(".selector", "igcombofiltered", function (evt, ui) {
              //use to obtain reference to the event browser
@@ -1332,7 +1332,7 @@ var template = $(".selector").igCombo("option", "format");
        ]]></codeSamples>
     </event>
     <event name="filtering" cancel="true">
-      <description>データ フィルタリングの前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.expression を使って、<![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> がサポートする式を含む配列への参照を取得します。<![CDATA[<br/>]]>				各式-項目には、次のメンバーが含まれます: fieldName (<![CDATA[<a href="ui.igcombo#options:textKey" target="_blank">textKey</a>]]>)、cond (<![CDATA[<a href="ui.igcombo#options:filteringCondition" target="_blank">filteringCondition</a>]]>)、expr (フィルターする値/文字列)。</description>
+      <description>データ フィルタリングの前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.expression を使って、<![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> がサポートする式を含む配列への参照を取得します。<![CDATA[<br/>]]>				各式-項目には、次のメンバーが含まれます: fieldName (<![CDATA[<a href="ui.igcombo#options:textKey" target="_blank">textKey</a>]]>)、cond (<![CDATA[<a href="ui.igcombo#options:filteringCondition" target="_blank">filteringCondition</a>]]>)、expr (フィルターする値/文字列)。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcombofiltering", function (evt, ui) {
            //use to obtain reference to the event browser
@@ -1352,7 +1352,7 @@ var template = $(".selector").igCombo("option", "format");
     ]]></codeSamples>
     </event>
     <event name="itemsRendered" cancel="false">
-      <description>コンボ項目の描画が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するコンボへの参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、コンボにデータ バインドする <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> への参照を取得します。</description>
+      <description>コンボ項目の描画が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するコンボへの参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、コンボにデータ バインドする <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         $(document).delegate(".selector", "igcomboitemsrendered", function (evt, ui) {
             //use to obtain reference to igCombo
@@ -1368,7 +1368,7 @@ var template = $(".selector").igCombo("option", "format");
       ]]></codeSamples>
     </event>
     <event name="itemsRendering" cancel="true">
-      <description>コンボ項目の描画が実行される前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するコンボへの参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、コンボにデータ バインドする <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> への参照を取得します。</description>
+      <description>コンボ項目の描画が実行される前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するコンボへの参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、コンボにデータ バインドする <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         $(document).delegate(".selector", "igcomboitemsrendering", function (evt, ui) {
             //use to get a reference to the combo performing rendering.
@@ -1384,7 +1384,7 @@ var template = $(".selector").igCombo("option", "format");
       ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>コンボの描画が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するコンボへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、メイン/一番上のコンボ要素への参照を取得します。</description>
+      <description>コンボの描画が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するコンボへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、メイン/一番上のコンボ要素への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         $(document).delegate(".selector", "igcomborendered", function (evt, ui) {
             //use to get a reference to the combo performing rendering.
@@ -1400,7 +1400,7 @@ var template = $(".selector").igCombo("option", "format");
       ]]></codeSamples>
     </event>
     <event name="selectionChanged" cancel="false">
-      <description>選択の変更後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.items を使用して、新しい選択項目の配列への参照を取得します。null にできます。<![CDATA[<br/>]]>				ui.oldItems を使用して、古い選択項目の配列への参照を取得します。null にできます。</description>
+      <description>選択の変更後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.items を使用して、新しい選択項目の配列への参照を取得します。null にできます。<![CDATA[<br/>]]>				ui.oldItems を使用して、古い選択項目の配列への参照を取得します。null にできます。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcomboselectionchanged", function (evt, ui) {
            //use to obtain reference to the event browser
@@ -1422,7 +1422,7 @@ var template = $(".selector").igCombo("option", "format");
        ]]></codeSamples>
     </event>
     <event name="selectionChanging" cancel="true">
-      <description>選択の変更前に発生するイベント。<![CDATA[<br/>]]>				変更をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				新しい選択が発生する前に選択項目の配列への参照を取得するために ui.currentItems を使用します。null にできます。<![CDATA[<br/>]]>				選択が終了した後に選択されるすべての項目の配列への参照を取得するために ui.items を使用します。null にできます。</description>
+      <description>選択の変更前に発生するイベント。<![CDATA[<br/>]]>				変更をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				新しい選択が発生する前に選択項目の配列への参照を取得するために ui.currentItems を使用します。null にできます。<![CDATA[<br/>]]>				選択が終了した後に選択されるすべての項目の配列への参照を取得するために ui.items を使用します。null にできます。</description>
       <codeSamples><![CDATA[
          $(document).delegate(".selector", "igcomboselectionchanging", function (evt, ui) {
            

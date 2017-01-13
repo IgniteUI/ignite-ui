@@ -589,8 +589,8 @@
       // Set item to be inactive
       $(".selector").igToolbar("activateItem", 0, false);
 	  ]]></codeSamples>
-      <param name="index" type="number|string" optional="false">.項目のインデックス。</param>
-      <param name="activated" type="bool|string" optional="false">.有効にされたプロパティ値。</param>
+      <param name="index" type="object" optional="false">項目のインデックス。</param>
+      <param name="activated" type="object" optional="false">有効にされたプロパティ値。</param>
     </method>
     <method name="addItem">
       <description>ウィジェット項目の配列に項目を追加します。</description>
@@ -615,7 +615,7 @@
 					}
 				});
       ]]></codeSamples>
-      <param name="item" type="object" optional="false">.追加される項目。</param>
+      <param name="item" type="object" optional="false">追加される項目。</param>
     </method>
     <method name="deactivateAll">
       <description>すべてのボタンを非アクティブ化します。</description>
@@ -639,15 +639,15 @@
       // Set item to be not disabled
       $('.selector').igToolbar('disableItem', 0, false);
 	  ]]></codeSamples>
-      <param name="index" type="number|string" optional="false">.項目のインデックス。</param>
-      <param name="disabled" type="bool|string" optional="false">.無効にされたプロパティ値。</param>
+      <param name="index" type="object" optional="false">項目のインデックス。</param>
+      <param name="disabled" type="object" optional="false">無効にされたプロパティ値。</param>
     </method>
     <method name="getItem">
       <description>提供したインデックスと一致する項目を取得します。</description>
       <codeSamples><![CDATA[
 			$(".selector").igToolbar("getItem", 0);
 	  ]]></codeSamples>
-      <param name="index" type="number|string" optional="false">.項目のインデックス。</param>
+      <param name="index" type="object" optional="false">項目のインデックス。</param>
       <returns returnType="object">指定したインデックスを持つ項目。</returns>
     </method>
     <method name="removeItem">
@@ -655,7 +655,7 @@
       <codeSamples><![CDATA[
 		$(".selector").igToolbar("removeItem", 0);
 	  ]]></codeSamples>
-      <param name="index" type="number|string" optional="false">.項目のインデックス。</param>
+      <param name="index" type="object" optional="false">項目のインデックス。</param>
       <returns returnType="object">指定したインデックスを持つ項目。</returns>
     </method>
     <method name="widget">

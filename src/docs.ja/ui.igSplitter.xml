@@ -245,7 +245,7 @@
       </children>
     </option>
     <option name="resizeOtherSplitters" type="bool" defValue="true">
-      <description>このスプリッターがサイズ変更するとき、ページのその他のスプリッターはサイズ変更されるかどうかを指定します。</description>
+      <description>このスプリッターがサイズ変更するとき、ページのその他のスプリッターがサイズ変更されるかどうかを指定します。</description>
       <codeSamples>
         <![CDATA[ 
         // Initialize
@@ -286,7 +286,7 @@
   </options>
   <events>
     <event name="collapsed" cancel="false">
-      <description>縮小が実行された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。<![CDATA[<br/>]]>				ui.index を使用して、縮小されたパネルのインデックスを取得します。</description>
+      <description>縮小が実行された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。<![CDATA[<br/>]]>				ui.index を使用して、縮小されたパネルのインデックスを取得します。</description>
       <codeSamples><![CDATA[  
         //Bind
         $(document).delegate(".selector", "igsplittercollapsed", function (evt, ui) {
@@ -303,7 +303,7 @@
       ]]></codeSamples>
     </event>
     <event name="expanded" cancel="false">
-      <description>展開が実行された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。<![CDATA[<br/>]]>				ui.index を使用して、展開されたパネルのインデックスを取得します。</description>
+      <description>展開が実行された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。<![CDATA[<br/>]]>				ui.index を使用して、展開されたパネルのインデックスを取得します。</description>
       <codeSamples><![CDATA[  
         //Bind
         $(document).delegate(".selector", "igsplitterexpanded", function (evt, ui) {
@@ -320,7 +320,7 @@
       ]]></codeSamples>
     </event>
     <event name="layoutRefreshed" cancel="false">
-      <description>ブラウザーのサイズ変更によって、パネルが更新された後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
+      <description>ブラウザーのサイズ変更によって、パネルが更新された後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
       <codeSamples><![CDATA[
         //Bind
         $(document).delegate(".selector", "igsplitterlayoutrefreshed", function (evt, ui) {
@@ -335,7 +335,7 @@
       ]]></codeSamples>
     </event>
     <event name="layoutRefreshing" cancel="true">
-      <description>ブラウザーのサイズ変更によって、パネルが更新される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
+      <description>ブラウザーのサイズ変更によって、パネルが更新される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
       <codeSamples><![CDATA[
         //Bind
         $(document).delegate(".selector", "igsplitterlayoutrefreshing", function (evt, ui) {
@@ -350,7 +350,7 @@
       ]]></codeSamples>
     </event>
     <event name="resizeEnded" cancel="false">
-      <description>ブラウザーのサイズ変更によって、パネルが更新された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
+      <description>ブラウザーのサイズ変更によって、パネルが更新された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
       <codeSamples><![CDATA[  
         //Bind
         $(document).delegate(".selector", "igsplitterresizeended", function (evt, ui) {
@@ -365,7 +365,7 @@
       ]]></codeSamples>
     </event>
     <event name="resizeStarted" cancel="false">
-      <description>スプリッター バーの移動が実行される前に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
+      <description>スプリッター バーの移動が実行される前に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
       <codeSamples><![CDATA[  
         //Bind
         $(document).delegate(".selector", "igsplitterresizestarted", function (evt, ui) {
@@ -380,7 +380,7 @@
       ]]></codeSamples>
     </event>
     <event name="resizing" cancel="true">
-      <description>スプリッター バーの移動が実行されているときに発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
+      <description>スプリッター バーの移動が実行されているときに発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
       <codeSamples><![CDATA[  
         //Bind
         $(document).delegate(".selector", "igsplitterresizing", function (evt, ui) {

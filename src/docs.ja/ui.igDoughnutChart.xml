@@ -1143,7 +1143,7 @@ $(".selector").igDoughnutChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipHidden" cancel="false">
-      <description>ツールチップが非表示になった後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
+      <description>ツールチップが非表示になった後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igdoughnutcharttooltiphidden", function (evt, ui) {
@@ -1167,7 +1167,7 @@ $(".selector").igDoughnutChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipHiding" cancel="true">
-      <description>マウスが系列から離れ、ツールチップが非表示になりそうなときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
+      <description>マウスが系列から離れ、ツールチップが非表示になりそうなときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igdoughnutcharttooltiphiding", function (evt, ui) {
@@ -1191,7 +1191,7 @@ $(".selector").igDoughnutChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipShowing" cancel="true">
-      <description>マウスがシリーズにホバーされ、ツールチップが表示されるときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
+      <description>マウスがシリーズにホバーされ、ツールチップが表示されるときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igdoughnutcharttooltipshowing", function (evt, ui) {
@@ -1215,7 +1215,7 @@ $(".selector").igDoughnutChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipShown" cancel="false">
-      <description>ツールチップが表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
+      <description>ツールチップが表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igdoughnutcharttooltipshown", function (evt, ui) {

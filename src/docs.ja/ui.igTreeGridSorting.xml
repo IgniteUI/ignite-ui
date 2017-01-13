@@ -986,7 +986,7 @@
   </options>
   <events>
     <event name="columnSorted" cancel="false" inherited="true">
-      <description>列が並べ替えられ、データが再描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSorting への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.direction を使用して、並べ替えの方向を取得します。<![CDATA[<br/>]]>			ui.expressions を使用して並べ替え済みの式を取得します。</description>
+      <description>列が並べ替えられ、データが再描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSorting への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.direction を使用して、並べ替えの方向を取得します。<![CDATA[<br/>]]>			ui.expressions を使用して並べ替え済みの式を取得します。</description>
       <codeSamples>
         <![CDATA[ //Delegate
 			$(document).delegate(".selector", "igtreegridsortingcolumnsorted", function (evt, ui) {
@@ -1010,7 +1010,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="columnSorting" cancel="true" inherited="true">
-      <description>ある列に対して並べ替えを呼び出す前に発生するイベント。<![CDATA[<br/>]]>			行の並べ替えをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSorting への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.direction を使用して、並べ替えの方向を取得します。<![CDATA[<br/>]]>			ui.expressions を使用して並べ替え式を取得します。</description>
+      <description>ある列に対して並べ替えを呼び出す前に発生するイベント。<![CDATA[<br/>]]>			行の並べ替えをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSorting への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.direction を使用して、並べ替えの方向を取得します。<![CDATA[<br/>]]>			ui.expressions を使用して並べ替え式を取得します。</description>
       <codeSamples>
         <![CDATA[ //Delegate
 			$(document).delegate(".selector", "igtreegridsortingcolumnsorting", function (evt, ui) {
@@ -1034,7 +1034,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="modalDialogButtonApplyClick" cancel="true" inherited="true">
-      <description>モーダル ダイアログの [適用] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			並べ替える列の配列を取得するには ui.columnsToSort を使用します。配列はオブジェクトおよび並べ替えの順序を含みます。順序は Asc または Desc です。オブジェクトは columnIdentifier です。</description>
+      <description>モーダル ダイアログの [適用] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			並べ替える列の配列を取得するには ui.columnsToSort を使用します。配列はオブジェクトおよび並べ替えの順序を含みます。順序は Asc または Desc です。オブジェクトは columnIdentifier です。</description>
       <codeSamples>
         <![CDATA[ //Delegate
 			$(document).delegate(".selector", "igtreegridsortingmodaldialogbuttonapplyclick", function (evt, ui) {
@@ -1061,7 +1061,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="modalDialogButtonResetClick" cancel="true" inherited="true">
-      <description>並べ替えをリセットするボタンをクリックしたときに発生するイベント。 <![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>並べ替えをリセットするボタンをクリックしたときに発生するイベント。 <![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ //Delegate
 			$(document).delegate(".selector", "igtreegridsortingmodaldialogbuttonresetclick", function (evt, ui) {
@@ -1086,7 +1086,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="modalDialogButtonUnsortClick" cancel="true" inherited="true">
-      <description>列の並べ替えをしないボタンをモーダル ダイアログでクリックした場合に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。</description>
+      <description>列の並べ替えをしないボタンをモーダル ダイアログでクリックした場合に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。</description>
       <codeSamples>
         <![CDATA[ //Delegate
 			$(document).delegate(".selector", "igtreegridsortingmodaldialogbuttonunsortclick", function (evt, ui) {
@@ -1114,7 +1114,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="modalDialogClosed" cancel="false" inherited="true">
-      <description>モーダル ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ // Delegate
 			$(document).delegate(".selector", "igtreegridsortingmodaldialogclosed", function (evt, ui) {
@@ -1139,7 +1139,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="modalDialogClosing" cancel="true" inherited="true">
-      <description>モーダル ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ // Delegate
 			$(document).delegate(".selector", "igtreegridsortingmodaldialogclosing", function (evt, ui) {
@@ -1164,7 +1164,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendered" cancel="false" inherited="true">
-      <description>モーダル ダイアログのコンテンツが描画された後に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログのコンテンツが描画された後に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ // Delegate
 	    // Delegate
@@ -1190,7 +1190,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendering" cancel="true" inherited="true">
-      <description>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ $(document).delegate(".selector", "igtreegridsortingmodaldialogcontentsrendering", function (evt, ui) {
 				
@@ -1214,7 +1214,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="modalDialogMoving" cancel="true" inherited="true">
-      <description>モーダル ダイアログの位置が変更するたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			モーダル ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>			モーダル ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</description>
+      <description>モーダル ダイアログの位置が変更するたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			モーダル ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>			モーダル ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</description>
       <codeSamples>
         <![CDATA[ // Delegate
 			$(document).delegate(".selector", "igtreegridsortingmodaldialogmoving", function (evt, ui) {
@@ -1245,7 +1245,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="modalDialogOpened" cancel="false" inherited="true">
-      <description>モーダル ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ // Delegate
 			$(document).delegate(".selector", "igtreegridsortingmodaldialogopened", function (evt, ui) {
@@ -1270,7 +1270,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="modalDialogOpening" cancel="true" inherited="true">
-      <description>モーダル ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.columnChooserElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.columnChooserElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ // Delegate
 			$(document).delegate(".selector", "igtreegridsortingmodaldialogopening", function (evt, ui) {
@@ -1295,7 +1295,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="modalDialogSortClick" cancel="true" inherited="true">
-      <description>並べ替えられていない列をクリックして、モーダル ダイアログで並べ替える場合に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。</description>
+      <description>並べ替えられていない列をクリックして、モーダル ダイアログで並べ替える場合に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。</description>
       <codeSamples>
         <![CDATA[ // Delegate
 			$(document).delegate(".selector", "igtreegridsortingmodaldialogsortclick", function (evt, ui) {
@@ -1323,7 +1323,7 @@
 			}); ]]></codeSamples>
     </event>
     <event name="modalDialogSortingChanged" cancel="true" inherited="true">
-      <description>列の並べ替えがモーダル ダイアログで変更された場合に発生するイベント。列を並べ替える必要があります。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。<![CDATA[<br/>]]>			列を昇順または降順に並べ替えるかどうかを決定するには ui.isAsc を使用します。True の場合は昇順順序です。</description>
+      <description>列の並べ替えがモーダル ダイアログで変更された場合に発生するイベント。列を並べ替える必要があります。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。<![CDATA[<br/>]]>			列を昇順または降順に並べ替えるかどうかを決定するには ui.isAsc を使用します。True の場合は昇順順序です。</description>
       <codeSamples>
         <![CDATA[ // Delegate
 			$(document).delegate(".selector", "igtreegridsortingmodaldialogsortingchanged", function (evt, ui) {

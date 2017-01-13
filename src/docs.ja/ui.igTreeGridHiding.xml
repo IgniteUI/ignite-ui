@@ -513,7 +513,7 @@
   </options>
   <events>
     <event name="columnChooserButtonApplyClick" cancel="false" inherited="true">
-      <description>列選択の [適用] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnsToShow を使用して表示する列識別子の配列を取得します。<![CDATA[<br/>]]>			ui.columnsToHide を使用して非表示にする列識別子の配列を取得します。</description>
+      <description>列選択の [適用] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnsToShow を使用して表示する列識別子の配列を取得します。<![CDATA[<br/>]]>			ui.columnsToHide を使用して非表示にする列識別子の配列を取得します。</description>
       <codeSamples>
         <![CDATA[//Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnchooserbuttonapplyclick", function (evt, ui) { 
@@ -547,7 +547,7 @@
         });  ]]></codeSamples>
     </event>
     <event name="columnChooserButtonResetClick" cancel="false" inherited="true">
-      <description>列セレクターの Reset ボタンをクリックすると、イベントが開始します<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <description>列セレクターの Reset ボタンをクリックすると、イベントが開始します<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[//Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnchooserbuttonresetclick", function (evt, ui) { 
@@ -575,7 +575,7 @@
         });  ]]></codeSamples>
     </event>
     <event name="columnChooserClosed" cancel="false" inherited="true">
-      <description>列選択が閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <description>列選択が閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ //Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnchooserclosed", function (evt, ui) { 
@@ -600,7 +600,7 @@
         }); ]]></codeSamples>
     </event>
     <event name="columnChooserClosing" cancel="true" inherited="true">
-      <description>列選択が閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <description>列選択が閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[  //Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnchooserclosing", function (evt, ui) { 
@@ -625,7 +625,7 @@
         }); ]]></codeSamples>
     </event>
     <event name="columnChooserContentsRendered" cancel="false" inherited="true">
-      <description>列選択のコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <description>列選択のコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ //Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnchoosercontentsrendered", function (evt, ui) { 
@@ -651,7 +651,7 @@
         }); ]]></codeSamples>
     </event>
     <event name="columnChooserContentsRendering" cancel="true" inherited="true">
-      <description>列選択のコンテンツが描画される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <description>列選択のコンテンツが描画される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[  //Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnchoosercontentsrendering", function (evt, ui) { 
@@ -677,7 +677,7 @@
         }); ]]></codeSamples>
     </event>
     <event name="columnChooserMoving" cancel="true" inherited="true">
-      <description>列選択の位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.originalPosition を使用して、ページを基準とした列の選択 DIV の元の位置を { top, left } として取得します。<![CDATA[<br/>]]>			ui.position を使用して、ページを基準とした列の選択 DIV の現在の位置を { top, left } として取得します。</description>
+      <description>列選択の位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.originalPosition を使用して、ページを基準とした列の選択 DIV の元の位置を { top, left } として取得します。<![CDATA[<br/>]]>			ui.position を使用して、ページを基準とした列の選択 DIV の現在の位置を { top, left } として取得します。</description>
       <codeSamples>
         <![CDATA[ //Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnchoosermoving", function (evt, ui) { 
@@ -709,7 +709,7 @@
         }); ]]></codeSamples>
     </event>
     <event name="columnChooserOpened" cancel="false" inherited="true">
-      <description>列選択が既に開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <description>列選択が既に開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[  //Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnchooseropened", function (evt, ui) { 
@@ -734,7 +734,7 @@
         }); ]]></codeSamples>
     </event>
     <event name="columnChooserOpening" cancel="true" inherited="true">
-      <description>列選択が開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <description>列選択が開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ //Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnchooseropening", function (evt, ui) { 
@@ -760,7 +760,7 @@
         }); ]]></codeSamples>
     </event>
     <event name="columnHidden" cancel="false" inherited="true">
-      <description>非表示が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
+      <description>非表示が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
       <codeSamples>
         <![CDATA[  //Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnhidden", function (evt, ui) { 
@@ -789,7 +789,7 @@
         }); ]]></codeSamples>
     </event>
     <event name="columnHiding" cancel="true" inherited="true">
-      <description>非表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
+      <description>非表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
       <codeSamples>
         <![CDATA[ //Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnhiding", function (evt, ui) { 
@@ -818,7 +818,7 @@
         }); ]]></codeSamples>
     </event>
     <event name="columnHidingRefused" cancel="false" inherited="true">
-      <description>固定または固定解除領域ですべての列を非表示するときに発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnKeys を使用して、列キーの配列を取得します。列のキーは文字列の場合のみに値があります。</description>
+      <description>固定または固定解除領域ですべての列を非表示するときに発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnKeys を使用して、列キーの配列を取得します。列のキーは文字列の場合のみに値があります。</description>
       <codeSamples>
         <![CDATA[//Bind after initialization		
         $(document).delegate(".selector", "igtreegridhidingcolumnhidingrefused", function (evt, ui) { 
@@ -847,7 +847,7 @@
         });  ]]></codeSamples>
     </event>
     <event name="columnShowing" cancel="true" inherited="true">
-      <description>表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。</description>
+      <description>表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。</description>
       <codeSamples>
         <![CDATA[//Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnshowing", function (evt, ui) { 
@@ -876,7 +876,7 @@
         });  ]]></codeSamples>
     </event>
     <event name="columnShowingRefused" cancel="false" inherited="true">
-      <description>固定領域に列を表示し、固定領域の幅はグリッドの幅より大きい場合に発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnKeys を使用して、列キーの配列を取得します。列のキーは文字列の場合のみに値があります。</description>
+      <description>固定領域に列を表示し、固定領域の幅はグリッドの幅より大きい場合に発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnKeys を使用して、列キーの配列を取得します。列のキーは文字列の場合のみに値があります。</description>
       <codeSamples>
         <![CDATA[//Bind after initialization		
         $(document).delegate(".selector", "igtreegridshowingcolumnhidingrefused", function (evt, ui) { 
@@ -905,7 +905,7 @@
         });  ]]></codeSamples>
     </event>
     <event name="columnShown" cancel="false" inherited="true">
-      <description>表示が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。</description>
+      <description>表示が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。</description>
       <codeSamples>
         <![CDATA[ //Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnshown", function (evt, ui) { 
@@ -934,7 +934,7 @@
         }); ]]></codeSamples>
     </event>
     <event name="multiColumnHiding" cancel="true" inherited="true">
-      <description>非表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			非表示される列キーの配列を取得するには ui.columnKeys を使用します。列選択で [リセット] ボタンをクリックする場合、これは列キーの配列です。</description>
+      <description>非表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			非表示される列キーの配列を取得するには ui.columnKeys を使用します。列選択で [リセット] ボタンをクリックする場合、これは列キーの配列です。</description>
       <codeSamples>
         <![CDATA[//Bind after initialization		
 		    $(document).delegate(".selector", "igtreegridhidingmulticolumnhiding", function (evt, ui) { 

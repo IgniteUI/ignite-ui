@@ -1274,7 +1274,7 @@ $(".selector").igTree("option", "width", "300px");       ]]></codeSamples>
   </options>
   <events>
     <event name="dataBinding" cancel="false">
-      <description>データバインディングが実行される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、データバインドを実行するツリーへの参照を取得します。</description>
+      <description>データバインディングが実行される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、データバインドを実行するツリーへの参照を取得します。</description>
       <codeSamples><![CDATA[
 		//Bind
 		$(document).delegate(".selector", "igtreedatabinding", function (evt, ui) {
@@ -1289,7 +1289,7 @@ $(".selector").igTree("option", "width", "300px");       ]]></codeSamples>
 	  ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false">
-      <description>データバインディングが完了した後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、データバインドを実行するツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.dataView を使用して、ツリーにバインドされたデータへの参照を取得します。</description>
+      <description>データバインディングが完了した後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、データバインドを実行するツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.dataView を使用して、ツリーにバインドされたデータへの参照を取得します。</description>
       <codeSamples><![CDATA[
 		//Bind
 		$(document).delegate(".selector", "igtreedatabound", function (evt, ui) {
@@ -1404,7 +1404,7 @@ $(".selector").igTree("option", "width", "300px");       ]]></codeSamples>
 	  ]]></codeSamples>
     </event>
     <event name="nodeCheckstateChanging" cancel="true">
-      <description>ノードのチェックボックス状態が変更される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.node を使用して、チェックボックスの操作が行われているノード オブジェクトへの参照を取得します。<![CDATA[<br/>]]>				ui.currentState を使用して、チェックボックスの現在の状態を取得します。<![CDATA[<br/>]]>				ui.newState を使用して、チェックボックスに適用する新しい状態を取得します。<![CDATA[<br/>]]>				ui.currentCheckedNodes を使用して、新しい状態が適用される前に完全チェック ノードのコレクションを取得します。</description>
+      <description>ノードのチェックボックス状態が変更される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.node を使用して、チェックボックスの操作が行われているノード オブジェクトへの参照を取得します。<![CDATA[<br/>]]>				ui.currentState を使用して、チェックボックスの現在の状態を取得します。<![CDATA[<br/>]]>				ui.newState を使用して、チェックボックスに適用する新しい状態を取得します。<![CDATA[<br/>]]>				ui.currentCheckedNodes を使用して、新しい状態が適用される前に完全チェック ノードのコレクションを取得します。</description>
       <codeSamples><![CDATA[
 		//Bind
 		$(document).delegate(".selector", "igtreenodecheckstatechanging", function (evt, ui) {
@@ -1624,7 +1624,7 @@ $(".selector").igTree("option", "width", "300px");       ]]></codeSamples>
 	  ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>ツリーのレンダリングが完了した後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。</description>
+      <description>ツリーのレンダリングが完了した後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。</description>
       <codeSamples><![CDATA[
 		//Bind
 		$(document).delegate(".selector", "igtreerendered", function (evt, ui) {
@@ -1638,7 +1638,7 @@ $(".selector").igTree("option", "width", "300px");       ]]></codeSamples>
 	  ]]></codeSamples>
     </event>
     <event name="rendering" cancel="false">
-      <description>ツリーのレンダリングが開始する前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.dataView を使用して、ツリーにレンダリングされるデータへの参照を取得します。</description>
+      <description>ツリーのレンダリングが開始する前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.dataView を使用して、ツリーにレンダリングされるデータへの参照を取得します。</description>
       <codeSamples><![CDATA[
 		//Bind
 		$(document).delegate(".selector", "igtreerendering", function (evt, ui) {
@@ -1654,7 +1654,7 @@ $(".selector").igTree("option", "width", "300px");       ]]></codeSamples>
 	  ]]></codeSamples>
     </event>
     <event name="selectionChanged" cancel="false">
-      <description>新しいノードが選択された後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.selectedNodes を使用して、選択されたノードへの参照を取得します。<![CDATA[<br/>]]>				ui.newNodes を使用して、新たに選択されたノードへの参照を取得します。</description>
+      <description>新しいノードが選択された後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.selectedNodes を使用して、選択されたノードへの参照を取得します。<![CDATA[<br/>]]>				ui.newNodes を使用して、新たに選択されたノードへの参照を取得します。</description>
       <codeSamples><![CDATA[
 		//Bind
 		$(document).delegate(".selector", "igtreeselectionchanged", function (evt, ui) {
@@ -1672,7 +1672,7 @@ $(".selector").igTree("option", "width", "300px");       ]]></codeSamples>
 	  ]]></codeSamples>
     </event>
     <event name="selectionChanging" cancel="true">
-      <description>新しいノードが選択される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.selectedNodes を使用して、現在選択されているノードへの参照を取得します。<![CDATA[<br/>]]>				ui.newNodes を使用して、新たに選択されたノードへの参照を取得します。</description>
+      <description>新しいノードが選択される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.selectedNodes を使用して、現在選択されているノードへの参照を取得します。<![CDATA[<br/>]]>				ui.newNodes を使用して、新たに選択されたノードへの参照を取得します。</description>
       <codeSamples><![CDATA[
 		//Bind
 		$(document).delegate(".selector", "igtreeselectionchanging", function (evt, ui) {

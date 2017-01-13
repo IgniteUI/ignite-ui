@@ -292,7 +292,7 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
   </options>
   <events>
     <event name="activeCellChanged" cancel="false">
-      <description>セルがアクティブになった後に発生するイベント (フォーカス スタイルが適用されます)。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して列のキーを取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。</description>
+      <description>セルがアクティブになった後に発生するイベント (フォーカス スタイルが適用されます)。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して列のキーを取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。</description>
       <codeSamples><![CDATA[  
             //Delegate
             $(document).delegate(".selector", "iggridselectionactivecellchanged", function (evt, ui) {
@@ -315,7 +315,7 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
       ]]></codeSamples>
     </event>
     <event name="activeCellChanging" cancel="true">
-      <description>セルがアクティブになる前に発生するイベント (フォーカス スタイルが適用され、キャンセル可能です)。<![CDATA[<br/>]]>			アクティブなセルの変更をキャンセルするには、false を返します。	<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して列のキーを取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。</description>
+      <description>セルがアクティブになる前に発生するイベント (フォーカス スタイルが適用され、キャンセル可能です)。<![CDATA[<br/>]]>			アクティブなセルの変更をキャンセルするには、false を返します。	<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して列のキーを取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。</description>
       <codeSamples><![CDATA[  
             //Delegate
             $(document).delegate(".selector", "iggridselectionactivecellchanging", function (evt, ui) {
@@ -338,7 +338,7 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
       ]]></codeSamples>
     </event>
     <event name="activeRowChanged" cancel="false">
-      <description>行がアクティブになった後に発生するイベント (フォーカス スタイルが適用されます)。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、アクティブな行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.row.id を使用して、プライマリ キーが定義されるか、永続化が有効な場合にアクティブ行 id を取得します。</description>
+      <description>行がアクティブになった後に発生するイベント (フォーカス スタイルが適用されます)。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、アクティブな行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.row.id を使用して、プライマリ キーが定義されるか、永続化が有効な場合にアクティブ行 id を取得します。</description>
       <codeSamples><![CDATA[  
             //Delegate
             $(document).delegate(".selector", "iggridselectionactiverowchanged", function (evt, ui) {
@@ -361,7 +361,7 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
       ]]></codeSamples>
     </event>
     <event name="activeRowChanging" cancel="true">
-      <description>行がアクティブになる前に発生するイベント (フォーカス スタイルが適用され、キャンセル可能です)。<![CDATA[<br/>]]>			アクティブな行の変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、アクティブな行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、アクティブな行のインデックスを取得します。<![CDATA[<br/>]]>			ui.row.id を使用して、プライマリ キーが定義されるか、永続化が有効な場合にアクティブ行 id を取得します。</description>
+      <description>行がアクティブになる前に発生するイベント (フォーカス スタイルが適用され、キャンセル可能です)。<![CDATA[<br/>]]>			アクティブな行の変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、アクティブな行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、アクティブな行のインデックスを取得します。<![CDATA[<br/>]]>			ui.row.id を使用して、プライマリ キーが定義されるか、永続化が有効な場合にアクティブ行 id を取得します。</description>
       <codeSamples><![CDATA[  
             //Delegate
             $(document).delegate(".selector", "iggridselectionactiverowchanging", function (evt, ui) {
@@ -384,7 +384,7 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
       ]]></codeSamples>
     </event>
     <event name="cellSelectionChanged" cancel="true">
-      <description>セルが選択された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して、列キーへの参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.selectedCells を使用して、選択したセルのオブジェクト配列への参照を取得します。</description>
+      <description>セルが選択された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して、列キーへの参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.selectedCells を使用して、選択したセルのオブジェクト配列への参照を取得します。</description>
       <codeSamples><![CDATA[  
             //Delegate
             $(document).delegate(".selector", "iggridselectioncellselectionchanged", function (evt, ui) {
@@ -409,7 +409,7 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
       ]]></codeSamples>
     </event>
     <event name="cellSelectionChanging" cancel="true">
-      <description>セルが選択される前に発生するイベント。キャンセル可能です。<![CDATA[<br/>]]>			セルの選択の変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して、列キーへの参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.selectedCells を使用して、選択したセルのオブジェクト配列への参照を取得します。<![CDATA[<br/>]]>			ui.firstColumnIndex を使用して、範囲選択で最初のセルの列インデックスを取得します。<![CDATA[<br/>]]>			ui.firstRowIndex を使用して、範囲選択で最初のセルの行インデックスを取得します。<![CDATA[<br/>]]>			ui.lastColumnIndex を使用して、範囲選択で最後のセルの列インデックスを取得します。<![CDATA[<br/>]]>			ui.lastRowIndex を使用して、範囲選択で最後のセルの行インデックスを取得します。</description>
+      <description>セルが選択される前に発生するイベント。キャンセル可能です。<![CDATA[<br/>]]>			セルの選択の変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して、列キーへの参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.selectedCells を使用して、選択したセルのオブジェクト配列への参照を取得します。<![CDATA[<br/>]]>			ui.firstColumnIndex を使用して、範囲選択で最初のセルの列インデックスを取得します。<![CDATA[<br/>]]>			ui.firstRowIndex を使用して、範囲選択で最初のセルの行インデックスを取得します。<![CDATA[<br/>]]>			ui.lastColumnIndex を使用して、範囲選択で最後のセルの列インデックスを取得します。<![CDATA[<br/>]]>			ui.lastRowIndex を使用して、範囲選択で最後のセルの行インデックスを取得します。</description>
       <codeSamples><![CDATA[  
             //Delegate
             $(document).delegate(".selector", "iggridselectioncellselectionchanging", function (evt, ui) {
@@ -434,7 +434,7 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
       ]]></codeSamples>
     </event>
     <event name="rowSelectionChanged" cancel="false">
-      <description>行が選択された後に発生するイベントです。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.row.id を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.selectedRows を使用して、行のオブジェクト配列への参照を取得します。</description>
+      <description>行が選択された後に発生するイベントです。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.row.id を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.selectedRows を使用して、行のオブジェクト配列への参照を取得します。</description>
       <codeSamples><![CDATA[  
             //Delegate
             $(document).delegate(".selector", "iggridselectionrowselectionchanged", function (evt, ui) {
@@ -465,7 +465,7 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
       ]]></codeSamples>
     </event>
     <event name="rowSelectionChanging" cancel="true">
-      <description>行が選択される前に発生するイベント。キャンセル可能です。<![CDATA[<br/>]]>			選択の変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.row.id を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.selectedRows を使用して、行のオブジェクト配列への参照を取得します。<![CDATA[<br/>]]>ui.startIndex を使用して、範囲行選択の開始インデックスを取得します。<![CDATA[<br/>]]>			ui.endIndex を使用して、範囲行選択の終了インデックスを取得します。</description>
+      <description>行が選択される前に発生するイベント。キャンセル可能です。<![CDATA[<br/>]]>			選択の変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.row.id を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.selectedRows を使用して、行のオブジェクト配列への参照を取得します。<![CDATA[<br/>]]>ui.startIndex を使用して、範囲行選択の開始インデックスを取得します。<![CDATA[<br/>]]>			ui.endIndex を使用して、範囲行選択の終了インデックスを取得します。</description>
       <codeSamples><![CDATA[ 
             //Delegate
             $(document).delegate(".selector", "iggridselectionrowselectionchanging", function (evt, ui) {

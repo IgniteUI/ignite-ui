@@ -3400,7 +3400,7 @@
       <param name="id" type="object" optional="true">			トランザクションを検索するレコード ID。ID が指定されていない場合、すべてのトランザクションをデータ ソースにロールバックします。</param>
     </method>
     <method name="saveChanges">
-      <description>変更を URL としてシリアル化することで、$.ajax を使用して restSettings へポストします。</description>
+      <description>変更を url パラメーターとしてシリアル化し、$.ajax を使用してrestSettings に url をポストします。</description>
       <codeSamples>
         <![CDATA[ 
 					var ds = new $.ig.RESTDataSource({

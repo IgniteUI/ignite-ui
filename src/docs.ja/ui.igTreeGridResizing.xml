@@ -269,7 +269,7 @@
   </options>
   <events>
     <event name="columnResized" cancel="false" inherited="true">
-      <description>サイズ変更が実行され結果が描画された後に発生するイベント。 <![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridResizing ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用してサイズ変更されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用してサイズ変更されている列キーを取得します。<![CDATA[<br/>]]>			ui.originalWidth を使用して元の列幅を取得します。<![CDATA[<br/>]]>			ui.newWidth を使用して、サイズ変更後の最終的な列幅を取得します。</description>
+      <description>サイズ変更が実行され結果が描画された後に発生するイベント。 <![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridResizing ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用してサイズ変更されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用してサイズ変更されている列キーを取得します。<![CDATA[<br/>]]>			ui.originalWidth を使用して元の列幅を取得します。<![CDATA[<br/>]]>			ui.newWidth を使用して、サイズ変更後の最終的な列幅を取得します。</description>
       <codeSamples>
         <![CDATA[
       //Bind after initialization		
@@ -305,7 +305,7 @@
         });]]></codeSamples>
     </event>
     <event name="columnResizing" cancel="true" inherited="true">
-      <description>サイズ変更操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridResizing ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用してサイズ変更されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用してサイズ変更されている列キーを取得します。<![CDATA[<br/>]]>			ui.desiredWidth を使用して、サイズ変更された列の必要な幅 (最小/最大を強制する前の) を取得します。</description>
+      <description>サイズ変更操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridResizing ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用してサイズ変更されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用してサイズ変更されている列キーを取得します。<![CDATA[<br/>]]>			ui.desiredWidth を使用して、サイズ変更された列の必要な幅 (最小/最大を強制する前の) を取得します。</description>
       <codeSamples>
         <![CDATA[ 
       //Bind after initialization		
@@ -338,7 +338,7 @@
         });]]></codeSamples>
     </event>
     <event name="columnResizingRefused" cancel="false" inherited="true">
-      <description>columnFixing が有効な場合、固定されていない領域の幅が minimalVisibleAreaWidth (columnFixing で定義されるオプション) より小さくなるために固定領域で列をサイズ変更するときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridResizing ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用してサイズ変更されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用してサイズ変更されている列キーを取得します。<![CDATA[<br/>]]>			ui.desiredWidth を使用して、サイズ変更された列の必要な幅 (最小/最大を強制する前の) を取得します。</description>
+      <description>columnFixing が有効な場合、固定されていない領域の幅が minimalVisibleAreaWidth (columnFixing で定義されるオプション) より小さくなるために固定領域で列をサイズ変更するときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridResizing ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用してサイズ変更されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用してサイズ変更されている列キーを取得します。<![CDATA[<br/>]]>			ui.desiredWidth を使用して、サイズ変更された列の必要な幅 (最小/最大を強制する前の) を取得します。</description>
       <codeSamples>
         <![CDATA[
       //Bind after initialization

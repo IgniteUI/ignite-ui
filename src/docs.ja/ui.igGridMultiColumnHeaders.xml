@@ -89,7 +89,7 @@
   </options>
   <events>
     <event name="groupCollapsed" cancel="false">
-      <description>グループの縮小が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、縮小されたグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、縮小されている列の jQuery オブジェクト (th) への参照を取得します。</description>
+      <description>グループの縮小が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、縮小されたグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、縮小されている列の jQuery オブジェクト (th) への参照を取得します。</description>
       <codeSamples>
         <![CDATA[
         //Bind after initialization
@@ -119,7 +119,7 @@
       ]]></codeSamples>
     </event>
     <event name="groupCollapsing" cancel="true">
-      <description>グループの縮小操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、縮小されているグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、縮小されている列の jQuery オブジェクト (th) への参照を取得します。</description>
+      <description>グループの縮小操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、縮小されているグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、縮小されている列の jQuery オブジェクト (th) への参照を取得します。</description>
       <codeSamples>
         <![CDATA[
         //Bind after initialization
@@ -149,7 +149,7 @@
       ]]></codeSamples>
     </event>
     <event name="groupExpanded" cancel="false">
-      <description>グループの展開が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、展開されたグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、展開されている列の jQuery オブジェクト (th) への参照を取得します。</description>
+      <description>グループの展開が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、展開されたグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、展開されている列の jQuery オブジェクト (th) への参照を取得します。</description>
       <codeSamples>
         <![CDATA[
                 //Bind after initialization
@@ -179,7 +179,7 @@
       ]]></codeSamples>
     </event>
     <event name="groupExpanding" cancel="true">
-      <description>グループの展開操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、展開されているグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、展開されている列の jQuery オブジェクト (th) への参照を取得します。</description>
+      <description>グループの展開操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、展開されているグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、展開されている列の jQuery オブジェクト (th) への参照を取得します。</description>
       <codeSamples>
         <![CDATA[
         //Bind after initialization

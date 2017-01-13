@@ -553,7 +553,7 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
   </options>
   <events>
     <event name="responsiveColumnHidden" cancel="false">
-      <description>列のコレクションに対して実行される非表示操作の後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
+      <description>列のコレクションに対して実行される非表示操作の後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
       <codeSamples><![CDATA[ 
 			//Delegate
 			$(document).delegate(".selector", "iggridresponsiveresponsivecolumnhidden", function (evt, ui) {
@@ -577,7 +577,7 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
       ]]></codeSamples>
     </event>
     <event name="responsiveColumnHiding" cancel="true">
-      <description>列のコレクションに対して実行される非表示操作の前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
+      <description>列のコレクションに対して実行される非表示操作の前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
       <codeSamples><![CDATA[ 
 			//Delegate
 			$(document).delegate(".selector", "iggridresponsiveresponsivecolumnhiding", function (evt, ui) {
@@ -601,7 +601,7 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
       ]]></codeSamples>
     </event>
     <event name="responsiveColumnShowing" cancel="true">
-      <description>列のコレクションに対して実行される表示操作の前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
+      <description>列のコレクションに対して実行される表示操作の前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
       <codeSamples><![CDATA[ 
 			//Delegate
 			$(document).delegate(".selector", "iggridresponsiveresponsivecolumnshowing", function (evt, ui) {
@@ -625,7 +625,7 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
       ]]></codeSamples>
     </event>
     <event name="responsiveColumnShown" cancel="false">
-      <description>列のコレクションに対して実行される表示操作の後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
+      <description>列のコレクションに対して実行される表示操作の後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
       <codeSamples><![CDATA[ 
 			//Delegate
 			$(document).delegate(".selector", "iggridresponsiveresponsivecolumnshown", function (evt, ui) {
@@ -649,7 +649,7 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
       ]]></codeSamples>
     </event>
     <event name="responsiveModeChanged" cancel="false">
-      <description>ウィジェットが環境の変化を検出するときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.previousMode を使用して、過去に採用されたモードを取得します。<![CDATA[<br/>]]>			ui.mode を使用して、新しく採用されたモードを取得します。</description>
+      <description>ウィジェットが環境の変化を検出するときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.previousMode を使用して、過去に採用されたモードを取得します。<![CDATA[<br/>]]>			ui.mode を使用して、新しく採用されたモードを取得します。</description>
       <codeSamples><![CDATA[ 
 			//Delegate
 			$(document).delegate(".selector", "iggridresponsiveresponsivemodechanged", function (evt, ui) {

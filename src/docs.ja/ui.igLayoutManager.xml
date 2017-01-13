@@ -860,7 +860,7 @@
       ]]></codeSamples>
     </event>
     <event name="itemRendered" cancel="false">
-      <description>項目がコンテナーに描画された後に発生したイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igLayoutManager への参照を取得します。<![CDATA[<br/>]]>				ui.itemData を使用して、colspan、rowspan などの項目の設定への参照を取得します。 <![CDATA[<br/>]]>				ui.index を使用して、レイアウトがフローまたは垂直の場合、項目のインデックスへの参照を取得します。<![CDATA[<br/>]]>                ui.item を使用して、描画項目への参照を取得します。</description>
+      <description>項目がコンテナーに描画された後に発生したイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igLayoutManager への参照を取得します。<![CDATA[<br/>]]>				ui.itemData を使用して、colspan、rowspan などの項目の設定への参照を取得します。 <![CDATA[<br/>]]>				ui.index を使用して、レイアウトがフローまたは垂直の場合、項目のインデックスへの参照を取得します。<![CDATA[<br/>]]>                ui.item を使用して、描画項目への参照を取得します。</description>
       <codeSamples><![CDATA[
       //Initialize
       $(".selector").igLayoutManager({
@@ -888,7 +888,7 @@
       ]]></codeSamples>
     </event>
     <event name="itemRendering" cancel="false">
-      <description>項目がコンテナーに描画される前に発生したイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igLayoutManager への参照を取得します。<![CDATA[<br/>]]>				ui.itemData を使用して、colspan、rowspan などの項目の設定への参照を取得します。 <![CDATA[<br/>]]>				ui.index を使用して、レイアウトがフローまたは垂直の場合、項目のインデックスへの参照を取得します。<![CDATA[<br/>]]>                ui.item を使用して、描画項目への参照を取得します。</description>
+      <description>項目がコンテナーに描画される前に発生したイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igLayoutManager への参照を取得します。<![CDATA[<br/>]]>				ui.itemData を使用して、colspan、rowspan などの項目の設定への参照を取得します。 <![CDATA[<br/>]]>				ui.index を使用して、レイアウトがフローまたは垂直の場合、項目のインデックスへの参照を取得します。<![CDATA[<br/>]]>                ui.item を使用して、描画項目への参照を取得します。</description>
       <codeSamples><![CDATA[
       //Initialize
       $(".selector").igLayoutManager({
@@ -916,7 +916,7 @@
       ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>すべての項目が描画された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igLayoutManager への参照を取得します。</description>
+      <description>すべての項目が描画された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igLayoutManager への参照を取得します。</description>
       <codeSamples><![CDATA[
       //Initialize
       $(".selector").igLayoutManager({

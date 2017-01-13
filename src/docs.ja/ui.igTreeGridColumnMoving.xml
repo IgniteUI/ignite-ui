@@ -857,7 +857,7 @@
           });]]></codeSamples>
     </event>
     <event name="movingDialogClosed" cancel="false" inherited="true">
-      <description>移動ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>移動ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ 
           //Bind after initialization    
@@ -886,7 +886,7 @@
           });]]></codeSamples>
     </event>
     <event name="movingDialogClosing" cancel="true" inherited="true">
-      <description>移動ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>移動ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ 
           //Bind after initialization    
@@ -915,7 +915,7 @@
           });]]></codeSamples>
     </event>
     <event name="movingDialogContentsRendered" cancel="false" inherited="true">
-      <description>モーダル ダイアログのコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログのコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ 
           //Bind after initialization    
@@ -944,7 +944,7 @@
           });]]></codeSamples>
     </event>
     <event name="movingDialogContentsRendering" cancel="true" inherited="true">
-      <description>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ 
           //Bind after initialization    
@@ -973,7 +973,7 @@
           });]]></codeSamples>
     </event>
     <event name="movingDialogDragColumnMoved" cancel="false" inherited="true">
-      <description>移動ダイアログのドラッグによって列移動が完了したときに発生されるイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</description>
+      <description>移動ダイアログのドラッグによって列移動が完了したときに発生されるイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</description>
       <codeSamples>
         <![CDATA[ 
           //Bind after initialization    
@@ -1011,7 +1011,7 @@
           });]]></codeSamples>
     </event>
     <event name="movingDialogDragColumnMoving" cancel="true" inherited="true">
-      <description>移動ダイアログのドラッグによって列移動が開始したときに発生されるイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</description>
+      <description>移動ダイアログのドラッグによって列移動が開始したときに発生されるイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</description>
       <codeSamples>
         <![CDATA[ 
           //Bind after initialization    
@@ -1049,7 +1049,7 @@
           });]]></codeSamples>
     </event>
     <event name="movingDialogDragged" cancel="false" inherited="true">
-      <description>移動ダイアログの位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>igGridMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>移動ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</description>
+      <description>移動ダイアログの位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>移動ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</description>
       <codeSamples>
         <![CDATA[ 
           //Bind after initialization    
@@ -1084,7 +1084,7 @@
           });]]></codeSamples>
     </event>
     <event name="movingDialogMoveDownButtonPressed" cancel="false" inherited="true">
-      <description>移動ダイアログで [下へ移動] ボタンが押したときに発生されるイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</description>
+      <description>移動ダイアログで [下へ移動] ボタンが押したときに発生されるイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</description>
       <codeSamples>
         <![CDATA[ 
           //Bind after initialization    
@@ -1122,7 +1122,7 @@
           });]]></codeSamples>
     </event>
     <event name="movingDialogMoveUpButtonPressed" cancel="false" inherited="true">
-      <description>移動ダイアログで [上へ移動] ボタンが押したときに発生されるイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</description>
+      <description>移動ダイアログで [上へ移動] ボタンが押したときに発生されるイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</description>
       <codeSamples>
         <![CDATA[ 
           //Bind after initialization    
@@ -1160,7 +1160,7 @@
           });]]></codeSamples>
     </event>
     <event name="movingDialogOpened" cancel="false" inherited="true">
-      <description>列選択が既に開いた後に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>列選択が既に開いた後に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ 
           //Bind after initialization    
@@ -1189,7 +1189,7 @@
           });]]></codeSamples>
     </event>
     <event name="movingDialogOpening" cancel="true" inherited="true">
-      <description>移動ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>移動ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples>
         <![CDATA[ 
         //Bind after initialization    

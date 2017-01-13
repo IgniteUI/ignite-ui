@@ -798,7 +798,7 @@
   </options>
   <events>
     <event name="pageIndexChanged" cancel="false">
-      <description>ページ インデックスが変更された後、ただしグリッド データの再バインドの前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.pageIndex を使用して、現在のページ インデックスを取得します。</description>
+      <description>ページ インデックスが変更された後、ただしグリッド データの再バインドの前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.pageIndex を使用して、現在のページ インデックスを取得します。</description>
       <codeSamples><![CDATA[
         //Bind after initialization
         $(document).delegate(".selector", "iggridpagingpageindexchanged", function (evt, ui) {
@@ -825,7 +825,7 @@
 	    ]]></codeSamples>
     </event>
     <event name="pageIndexChanging" cancel="true">
-      <description>ページ インデックスが変更される前に発生するイベント。<![CDATA[<br/>]]>			ページ インデックスの変更をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentPageIndex を使用して、現在のページ インデックスを取得します。<![CDATA[<br/>]]>			ui.newPageIndex を使用して、新しいページ インデックスを取得します。</description>
+      <description>ページ インデックスが変更される前に発生するイベント。<![CDATA[<br/>]]>			ページ インデックスの変更をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentPageIndex を使用して、現在のページ インデックスを取得します。<![CDATA[<br/>]]>			ui.newPageIndex を使用して、新しいページ インデックスを取得します。</description>
       <codeSamples><![CDATA[
         //Bind after initialization
         $(document).delegate(".selector", "iggridpagingpageindexchanging", function (evt, ui) {
@@ -855,7 +855,7 @@
       ]]></codeSamples>
     </event>
     <event name="pagerRendered" cancel="false">
-      <description>ページャーのフッターが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、グリッドのデータ ソースへの参照を取得します。</description>
+      <description>ページャーのフッターが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、グリッドのデータ ソースへの参照を取得します。</description>
       <codeSamples><![CDATA[
         //Bind after initialization
         $(document).delegate(".selector", "iggridpagingpagerrendered", function (evt, ui) {
@@ -882,7 +882,7 @@
       ]]></codeSamples>
     </event>
     <event name="pagerRendering" cancel="true">
-      <description>ページャー フッター (グリッド レコードの下の領域全体) が描画される前に発生するイベント。 <![CDATA[<br/>]]>			ページャーのフッターの描画をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、グリッドのデータ ソースへの参照を取得します。</description>
+      <description>ページャー フッター (グリッド レコードの下の領域全体) が描画される前に発生するイベント。 <![CDATA[<br/>]]>			ページャーのフッターの描画をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、グリッドのデータ ソースへの参照を取得します。</description>
       <codeSamples><![CDATA[
         //Bind after initialization
         $(document).delegate(".selector", "iggridpagingpagerrendering", function (evt, ui) {
@@ -909,7 +909,7 @@
       ]]></codeSamples>
     </event>
     <event name="pageSizeChanged" cancel="false">
-      <description>ページ サイズ ドロップダウンからページ サイズが変更された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.pageSize を使用して、現在のページ サイズを取得します。</description>
+      <description>ページ サイズ ドロップダウンからページ サイズが変更された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.pageSize を使用して、現在のページ サイズを取得します。</description>
       <codeSamples><![CDATA[
         //Bind after initialization
         $(document).delegate(".selector", "iggridpagingpagesizechanged", function (evt, ui) {
@@ -936,7 +936,7 @@
       ]]></codeSamples>
     </event>
     <event name="pageSizeChanging" cancel="true">
-      <description>ページ サイズ ドロップダウンからページ サイズが変更されようとしているときに発生するイベント。<![CDATA[<br/>]]>			ページ サイズの変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentPageSize を使用して、現在のページ サイズを取得します。<![CDATA[<br/>]]>			ui.newPageSize を使用して、新しいページ サイズを取得します。</description>
+      <description>ページ サイズ ドロップダウンからページ サイズが変更されようとしているときに発生するイベント。<![CDATA[<br/>]]>			ページ サイズの変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentPageSize を使用して、現在のページ サイズを取得します。<![CDATA[<br/>]]>			ui.newPageSize を使用して、新しいページ サイズを取得します。</description>
       <codeSamples><![CDATA[
         //Bind after initialization
         $(document).delegate(".selector", "iggridpagingpagesizechanging", function (evt, ui) {

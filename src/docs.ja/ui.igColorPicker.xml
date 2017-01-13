@@ -48,8 +48,8 @@
   <options>
     <option name="colors" type="string" elementType="array" defValue="[]">
       <description>
-        デフォルト色を取得または設定します。デフォルト色は、カラー ピッカーの上表に表示される色です。配列は、複数の次の行の色値を含む配列を含みます。
-    </description>
+        デフォルト色を取得または設定します。デフォルト色は、カラー ピッカーの上表に表示される色です。配列に、次の各行の色値を含む配列が含まれる必要があります。
+      </description>
       <codeSamples>
         <![CDATA[
           // Initialize
@@ -138,7 +138,7 @@
       <returns returnType="object">igColorPicker への参照を返します。</returns>
     </method>
     <method name="selectedColor">
-      <description>カラー ピッカーの選択されている色の 16 進数文字列を返します。色が選択されていない場合は null を返します。<![CDATA[<br/>]]>paramType="string" optional="false" 選択する色の #RGB 値。</description>
+      <description>カラー ピッカーの選択されている色の 16 進数文字列を返します。色が選択されていない場合は null を返します。</description>
       <codeSamples><![CDATA[var selectedColor = $(".selector").igColorPicker("selectedColor"); ]]></codeSamples>
       <returns returnType="enumeration">'string|null' 利用可能な場合、選択した色を返します。色が選択されていない場合は null。</returns>
     </method>

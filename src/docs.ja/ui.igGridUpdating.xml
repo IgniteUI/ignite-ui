@@ -1525,7 +1525,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
   </options>
   <events>
     <event name="dataDirty" cancel="true">
-      <description>グリッドの autoCommit が有効でなく、グリッドに正しく描画できない可能性がある保留中のトランザクションがある場合に発生するイベント。<![CDATA[<br/>]]>			アプリケーションはそのイベントを処理するはずで、グリッドのコミットをトリガーできます。<![CDATA[<br/>]]>			例外を防ぐには false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。</description>
+      <description>グリッドの autoCommit が有効でなく、グリッドに正しく描画できない可能性がある保留中のトランザクションがある場合に発生するイベント。<![CDATA[<br/>]]>			アプリケーションはそのイベントを処理するはずで、グリッドのコミットをトリガーできます。<![CDATA[<br/>]]>			例外を防ぐには false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。</description>
       <codeSamples><![CDATA[ 
       	//Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingdatadirty", function (evt, ui) { 
@@ -1549,7 +1549,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="editCellEnded" cancel="false">
-      <description>セルの編集が終了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.editor を使用して、igEditor への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、セルの値を取得します。<![CDATA[<br/>]]>			ui.oldValue を使用して、古い値を取得します。<![CDATA[<br/>]]>			ui.update を使用して、セルが変更されて、データ ソースが更新されるかどうかをチェックします。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
+      <description>セルの編集が終了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.editor を使用して、igEditor への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、セルの値を取得します。<![CDATA[<br/>]]>			ui.oldValue を使用して、古い値を取得します。<![CDATA[<br/>]]>			ui.update を使用して、セルが変更されて、データ ソースが更新されるかどうかをチェックします。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
       <codeSamples><![CDATA[       	
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingeditcellended", function (evt, ui) { 
@@ -1592,7 +1592,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
         }); ]]></codeSamples>
     </event>
     <event name="editCellEnding" cancel="true">
-      <description>セルの編集が終了する前に発生するイベント。<![CDATA[<br/>]]>			編集モードの終了を回避するために false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.editor を使用して、igEditor への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、セルまたはエディターの値を取得します。この値は変更できます。これを使用してデータ ソースを更新します。<![CDATA[<br/>]]>			ui.oldValue を使用して、古い値を取得します。<![CDATA[<br/>]]>			ui.update を使用して、値が変更されて、データ ソースが更新されるかどうかをチェックします。データ ソースの更新を回避するには、false に設定します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
+      <description>セルの編集が終了する前に発生するイベント。<![CDATA[<br/>]]>			編集モードの終了を回避するために false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.editor を使用して、igEditor への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、セルまたはエディターの値を取得します。この値は変更できます。これを使用してデータ ソースを更新します。<![CDATA[<br/>]]>			ui.oldValue を使用して、古い値を取得します。<![CDATA[<br/>]]>			ui.update を使用して、値が変更されて、データ ソースが更新されるかどうかをチェックします。データ ソースの更新を回避するには、false に設定します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
       <codeSamples><![CDATA[ 
               //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingeditcellending", function (evt, ui) { 
@@ -1639,7 +1639,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="editCellStarted" cancel="false">
-      <description>セルの編集を開始した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.editor を使用して、igEditor への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、エディターの値を取得します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
+      <description>セルの編集を開始した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.editor を使用して、igEditor への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、エディターの値を取得します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
 	  <codeSamples><![CDATA[		 //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingeditcellstarted", function (evt, ui) { 
             //return the triggered event
@@ -1678,7 +1678,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
         }); ]]></codeSamples>
     </event>
     <event name="editCellStarting" cancel="true">
-      <description>セルの編集を開始する前に発生するイベント。<![CDATA[<br/>]]>			編集の開始をキャンセルし、エディターを表示しないようにするために、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.editor を使用して、igEditor への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、エディターの値を取得または設定します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
+      <description>セルの編集を開始する前に発生するイベント。<![CDATA[<br/>]]>			編集の開始をキャンセルし、エディターを表示しないようにするために、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.editor を使用して、igEditor への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、エディターの値を取得または設定します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingeditcellstarting", function (evt, ui) { 
@@ -1719,7 +1719,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="editRowEnded" cancel="false">
-      <description>行の編集が終了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.update を使用して、値が変更されたセルがあり、データ ソースが更新されるかどうかをチェックします。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。<![CDATA[<br/>]]>			ui.values[key] を使用して、キーを含む列のセルの値を取得します。ui.update が true の場合のみ使用できます。<![CDATA[<br/>]]>			ui.oldValues[key] を使用して、キーを含む列のセルの古い値を取得します。ui.update が true の場合のみ使用できます。</description>
+      <description>行の編集が終了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.update を使用して、値が変更されたセルがあり、データ ソースが更新されるかどうかをチェックします。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。<![CDATA[<br/>]]>			ui.values[key] を使用して、キーを含む列のセルの値を取得します。ui.update が true の場合のみ使用できます。<![CDATA[<br/>]]>			ui.oldValues[key] を使用して、キーを含む列のセルの古い値を取得します。ui.update が true の場合のみ使用できます。</description>
       <codeSamples><![CDATA[         
           
         //Bind after initialization		
@@ -1757,7 +1757,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
         }); ]]></codeSamples>
     </event>
     <event name="editRowEnding" cancel="true">
-      <description>行の編集が終了する前に発生するイベント。<![CDATA[<br/>]]>			編集モードの終了を回避するために false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.update を使用して、値が変更されたセルがあり、データ ソースが更新されるかどうかをチェックします。 データ ソースの更新を回避するには、false に設定します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。<![CDATA[<br/>]]>			ui.values[key] を使用して、キーを含む列のセルの値を取得します。ui.update が true の場合のみ使用できます。<![CDATA[<br/>]]>			ui.oldValues[key] を使用して、キーを含む列のセルの古い値を取得します。ui.update が true の場合のみ使用できます。</description>
+      <description>行の編集が終了する前に発生するイベント。<![CDATA[<br/>]]>			編集モードの終了を回避するために false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.update を使用して、値が変更されたセルがあり、データ ソースが更新されるかどうかをチェックします。 データ ソースの更新を回避するには、false に設定します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。<![CDATA[<br/>]]>			ui.values[key] を使用して、キーを含む列のセルの値を取得します。ui.update が true の場合のみ使用できます。<![CDATA[<br/>]]>			ui.oldValues[key] を使用して、キーを含む列のセルの古い値を取得します。ui.update が true の場合のみ使用できます。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingeditrowending", function (evt, ui) { 
@@ -1795,7 +1795,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="editRowStarted" cancel="false">
-      <description>行の編集を開始した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
+      <description>行の編集を開始した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
       <codeSamples><![CDATA[ 
       //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingeditrowstarted", function (evt, ui) { 
@@ -1824,7 +1824,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="editRowStarting" cancel="true">
-      <description>行の編集を開始する前に発生するイベント。<![CDATA[<br/>]]>			編集をキャンセルし、行にエディターを表示しないようにするために、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
+      <description>行の編集を開始する前に発生するイベント。<![CDATA[<br/>]]>			編集をキャンセルし、行にエディターを表示しないようにするために、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingeditrowstarting", function (evt, ui) { 
@@ -1853,7 +1853,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="generatePrimaryKeyValue" cancel="false">
-      <description>primaryKey 列のセルの値を取得するため、新しい行を追加する前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、新しい行の一意のレコード キー ID を設定します。提案された値があらかじめ入力されています (データ ソースの列または行数の defaultValue)。</description>
+      <description>primaryKey 列のセルの値を取得するため、新しい行を追加する前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、新しい行の一意のレコード キー ID を設定します。提案された値があらかじめ入力されています (データ ソースの列または行数の defaultValue)。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatinggenerateprimarykeyvalue", function (evt, ui) { 
@@ -1880,7 +1880,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="rowAdded" cancel="false">
-      <description>新しい行を追加した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.values[key] を使用して、キーを含む列のセルの新しい値を取得します。<![CDATA[<br/>]]>			ui.oldValues[key] を使用して、キーを含む列のセルのデフォルト値 (編集前) を取得します。</description>
+      <description>新しい行を追加した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.values[key] を使用して、キーを含む列のセルの新しい値を取得します。<![CDATA[<br/>]]>			ui.oldValues[key] を使用して、キーを含む列のセルのデフォルト値 (編集前) を取得します。</description>
       <codeSamples><![CDATA[
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingrowadded", function (evt, ui) { 
@@ -1909,7 +1909,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
      ]]></codeSamples>
     </event>
     <event name="rowAdding" cancel="true">
-      <description>新しい行を追加する前に発生するイベント。<![CDATA[<br/>]]>			データ ソースに新しい行を追加するのをキャンセルするには、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.values[key] を使用して、キーを含む列のセルの新しい値を取得します。<![CDATA[<br/>]]>			ui.oldValues[key] を使用して、キーを含む列のセルのデフォルト値 (編集前) を取得します。</description>
+      <description>新しい行を追加する前に発生するイベント。<![CDATA[<br/>]]>			データ ソースに新しい行を追加するのをキャンセルするには、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.values[key] を使用して、キーを含む列のセルの新しい値を取得します。<![CDATA[<br/>]]>			ui.oldValues[key] を使用して、キーを含む列のセルのデフォルト値 (編集前) を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingrowadding", function (evt, ui) { 
@@ -1939,7 +1939,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="rowDeleted" cancel="false">
-      <description>行を削除した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.element を使用して、削除する行の TR を表す jquery オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.rowID を使用して、削除する行のキーまたはインデックスを取得します。</description>
+      <description>行を削除した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.element を使用して、削除する行の TR を表す jquery オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.rowID を使用して、削除する行のキーまたはインデックスを取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingrowdeleted", function (evt, ui) { 
@@ -1968,7 +1968,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="rowDeleting" cancel="true">
-      <description>行を削除する前に発生するイベント。<![CDATA[<br/>]]>			キャンセルするには、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.element を使用して、削除する行の TR を表す jquery オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.rowID を使用して、削除する行のキーまたはインデックスを取得します。</description>
+      <description>行を削除する前に発生するイベント。<![CDATA[<br/>]]>			キャンセルするには、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.element を使用して、削除する行の TR を表す jquery オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.rowID を使用して、削除する行のキーまたはインデックスを取得します。</description>
       <codeSamples><![CDATA[         
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingrowdeleting", function (evt, ui) { 
@@ -1996,7 +1996,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
         }); ]]></codeSamples>
     </event>
     <event name="rowEditDialogAfterClose" cancel="false">
-      <description>行編集ダイアログが閉じた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
+      <description>行編集ダイアログが閉じた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
       <codeSamples>
         <![CDATA[ 
             //Bind after initialization      
@@ -2021,7 +2021,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="rowEditDialogAfterOpen" cancel="false">
-      <description>行編集ダイアログが開く前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
+      <description>行編集ダイアログが開く前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
       <codeSamples>
         <![CDATA[ 
             //Bind after initialization      
@@ -2046,7 +2046,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="rowEditDialogBeforeClose" cancel="false">
-      <description>行編集ダイアログが閉じる前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
+      <description>行編集ダイアログが閉じる前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
       <codeSamples>
         <![CDATA[ 
             //Bind after initialization      
@@ -2071,7 +2071,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="rowEditDialogBeforeOpen" cancel="false">
-      <description>行編集ダイアログが開く前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
+      <description>行編集ダイアログが開く前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
       <codeSamples>
         <![CDATA[ 
             //Bind after initialization      
@@ -2095,7 +2095,7 @@ $("#grid").igGridUpdating("option", "wrapAround", false);	  ]]>
       ]]></codeSamples>
     </event>
     <event name="rowEditDialogContentsRendered" cancel="false">
-      <description>行編集ダイアログが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
+      <description>行編集ダイアログが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
       <codeSamples><![CDATA[ 
              //Bind after initialization		
 		$(document).delegate(".selector", "iggridupdatingroweditdialogcontentsrendered", function (evt, ui) { 

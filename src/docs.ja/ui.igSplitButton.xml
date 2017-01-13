@@ -166,7 +166,7 @@
     <event name="click" cancel="false">
       <description>
         ボタンがクリックされたときに発生されるイベント。
-        関数は引数 evt および ui を取得します。
+        関数は引数 evt および ui を受け取ります。
         ui.owner を使用して igSplitButton への参照を取得します。
       </description>
       <codeSamples>
@@ -188,7 +188,7 @@
     <event name="collapsed" cancel="false">
       <description>
         ボタンの縮小後に発生するイベント。
-        関数は引数 evt および ui を取得します。
+        関数は引数 evt および ui を受け取ります。
         ui.owner を使用して igSplitButton への参照を取得します。
       </description>
       <codeSamples>
@@ -210,7 +210,7 @@
     <event name="collapsing" cancel="true">
       <description>
         ボタン項目が縮小される前に発生するイベント。
-        関数は引数 evt および ui を取得します。
+        関数は引数 evt および ui を受け取ります。
         ui.owner を使用して igSplitButton への参照を取得します。
       </description>
       <codeSamples>
@@ -232,7 +232,7 @@
     <event name="expanded" cancel="false">
       <description>
         ボタンの展開後に発生するイベント。
-        関数は引数 evt および ui を取得します。
+        関数は引数 evt および ui を受け取ります。
         ui.owner を使用して igSplitButton への参照を取得します。
       </description>
       <codeSamples>
@@ -254,7 +254,7 @@
     <event name="expanding" cancel="true">
       <description>
         ボタン項目が展開される前に発生するイベント。
-        関数は引数 evt および ui を取得します。
+        関数は引数 evt および ui を受け取ります。
         ui.owner を使用して igSplitButton への参照を取得します。
       </description>
       <codeSamples>

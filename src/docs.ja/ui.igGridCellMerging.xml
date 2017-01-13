@@ -183,7 +183,7 @@
       ]]></codeSamples>
     </event>
     <event name="cellsMerging" cancel="true">
-      <description>新しく結合されたセル グループが作成される前に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.row を使用して、結合されたグループが開始する行への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、結合されたグループが開始する行のインデックスを取得します。<![CDATA[<br/>]]>			ui.rowKey を使用して、結合されたグループが開始する行のキーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して igGridCellMerging へを取得します。<![CDATA[<br/>]]>			ui.grid を使用して igGridCellMerging が初期化される igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用し、繰り返されるセル値を取得して結合グループを作成します。</description>
+      <description>新しく結合されたセル グループが作成される前に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.row を使用して、結合されたグループが開始する行への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、結合されたグループが開始する行のインデックスを取得します。<![CDATA[<br/>]]>			ui.rowKey を使用して、結合されたグループが開始する行のキーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して igGridCellMerging へを取得します。<![CDATA[<br/>]]>			ui.grid を使用して igGridCellMerging が初期化される igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用し、繰り返されるセル値を取得して結合グループを作成します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridcellmergingcellsmerging", function (evt, ui) { 

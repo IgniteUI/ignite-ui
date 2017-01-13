@@ -1054,7 +1054,7 @@
   </options>
   <events>
     <event name="dataSourceInitialized" cancel="false">
-      <description>データ ソースが初期化された後に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>            ui.error を使用して、初期化中にエラーが発生したかどうかを確認します。<![CDATA[<br/>]]>            ui.metadataTreeRoot を使用して、データ ソース メタデータのルート項目への参照を取得します。</description>
+      <description>データ ソースが初期化された後に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>            ui.error を使用して、初期化中にエラーが発生したかどうかを確認します。<![CDATA[<br/>]]>            ui.metadataTreeRoot を使用して、データ ソース メタデータのルート項目への参照を取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgriddatasourceinitialized", function (evt, ui) {
@@ -1075,7 +1075,7 @@
       ]]></codeSamples>
     </event>
     <event name="dataSourceUpdated" cancel="false">
-      <description>データ ソースが更新された後に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>            ui.error を使用して、更新中にエラーが発生したかどうかを確認します。<![CDATA[<br/>]]>            ui.result を使用して、更新操作の結果を取得します。</description>
+      <description>データ ソースが更新された後に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>            ui.error を使用して、更新中にエラーが発生したかどうかを確認します。<![CDATA[<br/>]]>            ui.result を使用して、更新操作の結果を取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgriddatasourceupdated", function (evt, ui) {
@@ -1259,7 +1259,7 @@
       ]]></codeSamples>
     </event>
     <event name="headersSorted" cancel="false">
-      <description>ヘッダーが並べ替えた後に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.levelSortDirections を使用して、レベル名および使用された並び替え方向の配列を取得します。<![CDATA[<br/>]]>            ui.appliedLevelSortDirections を使用して、テーブル ビューに実際に適用されたレベル名および並び替え方向の配列を取得します。</description>
+      <description>ヘッダーが並べ替えた後に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.levelSortDirections を使用して、レベル名および使用された並び替え方向の配列を取得します。<![CDATA[<br/>]]>            ui.appliedLevelSortDirections を使用して、テーブル ビューに実際に適用されたレベル名および並び替え方向の配列を取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridheaderssorted", function (evt, ui) {
@@ -1278,7 +1278,7 @@
       ]]></codeSamples>
     </event>
     <event name="headersSorting" cancel="true">
-      <description>ヘッダーを並べ替える前に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。false を返すと、並べ替え操作がキャンセルされます。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.levelSortDirections を使用して、レベル名および使用される並び替え方向の配列を取得します。</description>
+      <description>ヘッダーを並べ替える前に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。false を返すと、並べ替え操作がキャンセルされます。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.levelSortDirections を使用して、レベル名および使用される並び替え方向の配列を取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridheaderssorting", function (evt, ui) {
@@ -1381,7 +1381,7 @@
       ]]></codeSamples>
     </event>
     <event name="pivotGridHeadersRendered" cancel="false">
-      <description>ヘッダーが描画された後に発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.grid を使用して、ヘッダーを格納する igGrid widget への参照を取得します。<![CDATA[<br/>]]>            ui.table を使用して、ヘッダー テーブル DOM 要素への参照を取得します。</description>
+      <description>ヘッダーが描画された後に発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.grid を使用して、ヘッダーを格納する igGrid widget への参照を取得します。<![CDATA[<br/>]]>            ui.table を使用して、ヘッダー テーブル DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridpivotgridheadersrendered", function (evt, ui) {
@@ -1400,7 +1400,7 @@
       ]]></codeSamples>
     </event>
     <event name="pivotGridRendered" cancel="false">
-      <description>グリッド ウィジェット全体 (ヘッダー、フッターなどを含む) が描画された後に発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.grid を使用して、データを表す igGrid ウィジェットへの参照を取得します。</description>
+      <description>グリッド ウィジェット全体 (ヘッダー、フッターなどを含む) が描画された後に発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.grid を使用して、データを表す igGrid ウィジェットへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridpivotgridrendered", function (evt, ui) {
@@ -1417,7 +1417,7 @@
       ]]></codeSamples>
     </event>
     <event name="sorted" cancel="false">
-      <description>列が並べ替えた後に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.sortDirections を使用して、テーブル ビューに渡されたタプル インデックスおよび並び替え方向の配列を取得します。<![CDATA[<br/>]]>            ui.appliedSortDirections を使用して、テーブル ビューに実際に適用されたタプル インデックスおよび並び替え方向の配列を取得します。</description>
+      <description>列が並べ替えた後に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.sortDirections を使用して、テーブル ビューに渡されたタプル インデックスおよび並び替え方向の配列を取得します。<![CDATA[<br/>]]>            ui.appliedSortDirections を使用して、テーブル ビューに実際に適用されたタプル インデックスおよび並び替え方向の配列を取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridsorted", function (evt, ui) {
@@ -1436,7 +1436,7 @@
       ]]></codeSamples>
     </event>
     <event name="sorting" cancel="true">
-      <description>列を並べ替える前に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。false を返すと、並べ替え操作がキャンセルされます。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.sortDirections を使用して、タプル インデックスおよび使用される並び替え方向の配列を取得します。</description>
+      <description>列を並べ替える前に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。false を返すと、並べ替え操作がキャンセルされます。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.sortDirections を使用して、タプル インデックスおよび使用される並び替え方向の配列を取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridsorting", function (evt, ui) {
@@ -1453,7 +1453,7 @@
       ]]></codeSamples>
     </event>
     <event name="tupleMemberCollapsed" cancel="false">
-      <description>タプル メンバーが縮小した後に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>            ui.axisName を使用して、メンバーおよびタプルを格納する保持する軸の名前を取得します。<![CDATA[<br/>]]>            ui.tupleIndex を使用して、軸に含まれるタプルのインデックスを取得します。<![CDATA[<br/>]]>            ui.memberIndex を使用して、タプルに含まれるメンバーのインデックスを取得します。</description>
+      <description>タプル メンバーが縮小した後に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>            ui.axisName を使用して、メンバーおよびタプルを格納する保持する軸の名前を取得します。<![CDATA[<br/>]]>            ui.tupleIndex を使用して、軸に含まれるタプルのインデックスを取得します。<![CDATA[<br/>]]>            ui.memberIndex を使用して、タプルに含まれるメンバーのインデックスを取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridtuplemembercollapsed", function (evt, ui) {
@@ -1476,7 +1476,7 @@
       ]]></codeSamples>
     </event>
     <event name="tupleMemberCollapsing" cancel="true">
-      <description>タプル メンバーを縮小する前に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。false を返すと、縮小操作がキャンセルされます。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>            ui.axisName を使用して、メンバーおよびタプルを格納する保持する軸の名前を取得します。<![CDATA[<br/>]]>            ui.tupleIndex を使用して、軸に含まれるタプルのインデックスを取得します。<![CDATA[<br/>]]>            ui.memberIndex を使用して、タプルに含まれるメンバーのインデックスを取得します。</description>
+      <description>タプル メンバーを縮小する前に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。false を返すと、縮小操作がキャンセルされます。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>            ui.axisName を使用して、メンバーおよびタプルを格納する保持する軸の名前を取得します。<![CDATA[<br/>]]>            ui.tupleIndex を使用して、軸に含まれるタプルのインデックスを取得します。<![CDATA[<br/>]]>            ui.memberIndex を使用して、タプルに含まれるメンバーのインデックスを取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridtuplemembercollapsing", function (evt, ui) {
@@ -1499,7 +1499,7 @@
     ]]></codeSamples>
     </event>
     <event name="tupleMemberExpanded" cancel="false">
-      <description>タプル メンバーが展開した後に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>            ui.axisName を使用して、メンバーおよびタプルを格納する保持する軸の名前を取得します。<![CDATA[<br/>]]>            ui.tupleIndex を使用して、軸に含まれるタプルのインデックスを取得します。<![CDATA[<br/>]]>            ui.memberIndex を使用して、タプルに含まれるメンバーのインデックスを取得します。</description>
+      <description>タプル メンバーが展開した後に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>            ui.axisName を使用して、メンバーおよびタプルを格納する保持する軸の名前を取得します。<![CDATA[<br/>]]>            ui.tupleIndex を使用して、軸に含まれるタプルのインデックスを取得します。<![CDATA[<br/>]]>            ui.memberIndex を使用して、タプルに含まれるメンバーのインデックスを取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridtuplememberexpanded", function (evt, ui) {
@@ -1522,7 +1522,7 @@
       ]]></codeSamples>
     </event>
     <event name="tupleMemberExpanding" cancel="true">
-      <description>タプル メンバーを展開する前に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。false を返すと、展開操作がキャンセルされます。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>            ui.axisName を使用して、メンバーおよびタプルを格納する保持する軸の名前を取得します。<![CDATA[<br/>]]>            ui.tupleIndex を使用して、軸に含まれるタプルのインデックスを取得します。<![CDATA[<br/>]]>            ui.memberIndex を使用して、タプルに含まれるメンバーのインデックスを取得します。</description>
+      <description>タプル メンバーを展開する前に発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。false を返すと、展開操作がキャンセルされます。<![CDATA[<br/>]]>            ui.owner を使用して、ピボット グリッドへの参照を取得します。<![CDATA[<br/>]]>            ui.dataSource を使用して、データ ソースへの参照を取得します。<![CDATA[<br/>]]>            ui.axisName を使用して、メンバーおよびタプルを格納する保持する軸の名前を取得します。<![CDATA[<br/>]]>            ui.tupleIndex を使用して、軸に含まれるタプルのインデックスを取得します。<![CDATA[<br/>]]>            ui.memberIndex を使用して、タプルに含まれるメンバーのインデックスを取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridtuplememberexpanding", function (evt, ui) {

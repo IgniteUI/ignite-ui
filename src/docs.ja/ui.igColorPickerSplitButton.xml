@@ -163,7 +163,7 @@
   <events>
     <event name="click" cancel="false" inherited="true">
       <description>
-        ボタンがクリックしたときにイベントは発生されます。関数には引数 evt および ui が必要です。ui.item を使用して、igSplitButton 要素への参照を取得します。
+        イベントは、ボタンがクリックされると発生します。関数には引数 evt および ui が必要です。ui.item を使用して、igSplitButton 要素への参照を取得します。
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -182,7 +182,7 @@
       ]]></codeSamples>    
     </event>
     <event name="collapsed" cancel="false" inherited="true">
-      <description>ボタンの縮小後に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用して igSplitButton への参照を取得します。</description>
+      <description>ボタンの縮小後に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用して igSplitButton への参照を取得します。</description>
       <codeSamples><![CDATA[ 
           //Initialize
           $(".selector").igColorPickerSplitButton({
@@ -199,7 +199,7 @@
       ]]></codeSamples> 
     </event>
     <event name="collapsing" cancel="true" inherited="true">
-      <description>ボタン項目が縮小される前に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用して igSplitButton への参照を取得します。</description>
+      <description>ボタン項目が縮小される前に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用して igSplitButton への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igColorPickerSplitButton({
@@ -216,7 +216,7 @@
       ]]></codeSamples>
     </event>
     <event name="expanded" cancel="false" inherited="true">
-      <description>ボタンの展開後に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用して igSplitButton への参照を取得します。</description>
+      <description>ボタンの展開後に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用して igSplitButton への参照を取得します。</description>
       <codeSamples><![CDATA[ 
           //Initialize
           $(".selector").igColorPickerSplitButton({
@@ -233,7 +233,7 @@
       ]]></codeSamples>
     </event>
     <event name="expanding" cancel="true" inherited="true">
-      <description>ボタン項目が展開される前に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用して igSplitButton への参照を取得します。</description>
+      <description>ボタン項目が展開される前に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用して igSplitButton への参照を取得します。</description>
       <codeSamples><![CDATA[ 
           //Initialize
           $(".selector").igColorPickerSplitButton({

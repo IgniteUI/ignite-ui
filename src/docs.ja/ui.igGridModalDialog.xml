@@ -63,39 +63,39 @@
   </options>
   <events>
     <event name="buttonCancelClick" cancel="true">
-      <description>[キャンセル] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
+      <description>[キャンセル] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="buttonOKClick" cancel="true">
-      <description>[OK]/[適用] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
+      <description>[OK]/[適用] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogClosed" cancel="false">
-      <description>モーダル ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
+      <description>モーダル ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogClosing" cancel="true">
-      <description>モーダル ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
+      <description>モーダル ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendered" cancel="false">
-      <description>モーダル ダイアログのコンテンツが描画された後に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
+      <description>モーダル ダイアログのコンテンツが描画された後に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendering" cancel="true">
-      <description>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
+      <description>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogMoving" cancel="true">
-      <description>モーダル ダイアログの位置が変更するたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します<![CDATA[<br/>]]>			モーダル ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>			モーダル ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</description>
+      <description>モーダル ダイアログの位置が変更するたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します<![CDATA[<br/>]]>			モーダル ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>			モーダル ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogOpened" cancel="false">
-      <description>モーダル ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
+      <description>モーダル ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogOpening" cancel="true">
-      <description>モーダル ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。</description>
+      <description>モーダル ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
   </events>

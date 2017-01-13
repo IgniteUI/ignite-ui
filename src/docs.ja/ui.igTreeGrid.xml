@@ -2250,7 +2250,7 @@
   </options>
   <events>
     <event name="cellClick" cancel="false" inherited="true">
-      <description>セルをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.cellElement を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>            ui.rowKey を使用して、行キーを取得します。<![CDATA[<br/>]]>			ui.colIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>           ui.colKey を使用して列キーを取得します。<![CDATA[<br/>]]>			ui.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <description>セルをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.cellElement を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>            ui.rowKey を使用して、行キーを取得します。<![CDATA[<br/>]]>			ui.colIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>           ui.colKey を使用して列キーを取得します。<![CDATA[<br/>]]>			ui.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
         //Delegate
@@ -2276,7 +2276,7 @@
       ]]></codeSamples>
     </event>
     <event name="cellRightClick" cancel="false" inherited="true">
-      <description>セルを右クリックしたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.cellElement を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>            ui.rowKey を使用して、行キーを取得します。<![CDATA[<br/>]]>			ui.colIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>            ui.colKey を使用して列キーを取得します。<![CDATA[<br/>]]>			ui.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <description>セルを右クリックしたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.cellElement を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>            ui.rowKey を使用して、行キーを取得します。<![CDATA[<br/>]]>			ui.colIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>            ui.colKey を使用して列キーを取得します。<![CDATA[<br/>]]>			ui.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
       <codeSamples>
         <![CDATA[  
       //Delegate
@@ -2302,7 +2302,7 @@
       ]]></codeSamples>
     </event>
     <event name="columnsCollectionModified" cancel="false" inherited="true">
-      <description>列コレクションを修正した後に発生するイベント (たとえば、列を非表示にする) 。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <description>列コレクションを修正した後に発生するイベント (たとえば、列を非表示にする) 。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
       //Delegate
@@ -2329,7 +2329,7 @@
       ]]></codeSamples>
     </event>
     <event name="dataBinding" cancel="true" inherited="true">
-      <description>データ バインドの実行前に発生するイベント。<![CDATA[<br/>]]>			データ バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</description>
+      <description>データ バインドの実行前に発生するイベント。<![CDATA[<br/>]]>			データ バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
         //Delegate
@@ -2345,7 +2345,7 @@
       ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false" inherited="true">
-      <description>データ バインドが完了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</description>
+      <description>データ バインドが完了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
       //Delegate
@@ -2361,7 +2361,7 @@
       ]]></codeSamples>
     </event>
     <event name="dataRendered" cancel="false" inherited="true">
-      <description>グリッド テーブル本体内のすべてのデータ レコードが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <description>グリッド テーブル本体内のすべてのデータ レコードが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
        //Delegate
@@ -2377,7 +2377,7 @@
       ]]></codeSamples>
     </event>
     <event name="dataRendering" cancel="true" inherited="true">
-      <description>データ レコードを保持する TBODY が描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			データ レコードの再バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <description>データ レコードを保持する TBODY が描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			データ レコードの再バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
       <codeSamples>
         <![CDATA[
       //Delegate
@@ -2406,7 +2406,7 @@
       ]]></codeSamples>
     </event>
     <event name="footerRendered" cancel="false" inherited="true">
-      <description>フッターが描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.table を使用して、フッター テーブルの DOM 要素への参照を取得します。</description>
+      <description>フッターが描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.table を使用して、フッター テーブルの DOM 要素への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
        //Initialize
@@ -2421,7 +2421,7 @@
       ]]></codeSamples>
     </event>
     <event name="footerRendering" cancel="true" inherited="true">
-      <description>フッターが描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			フッターの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <description>フッターが描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			フッターの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
        //Initialize
@@ -2434,7 +2434,7 @@
       ]]></codeSamples>
     </event>
     <event name="headerCellRendered" cancel="false" inherited="true">
-      <description>グリッド ヘッダー内のすべての TH が描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.th を使用して、ヘッダー セルの DOM 要素への参照を取得します。</description>
+      <description>グリッド ヘッダー内のすべての TH が描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.th を使用して、ヘッダー セルの DOM 要素への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
        //Initialize
@@ -2451,7 +2451,7 @@
       ]]></codeSamples>
     </event>
     <event name="headerRendered" cancel="false" inherited="true">
-      <description>ヘッダーが描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.table を使用して、ヘッダー テーブルの DOM 要素への参照を取得します。</description>
+      <description>ヘッダーが描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.table を使用して、ヘッダー テーブルの DOM 要素への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
        //Initialize
@@ -2466,7 +2466,7 @@
       ]]></codeSamples>
     </event>
     <event name="headerRendering" cancel="true" inherited="true">
-      <description>ヘッダーの描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			ヘッダーの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <description>ヘッダーの描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			ヘッダーの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
       <codeSamples>
         <![CDATA[
        //Initialize
@@ -2479,7 +2479,7 @@
       ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false" inherited="true">
-      <description>グリッド ウィジェット全体 (ヘッダー、フッターなどを含む) が描画された後に発生するイベント。<![CDATA[<br/>]]>			このイベントは、グリッドが初期化しているときのみに発生します。 <![CDATA[<br/>]]>			グリッドがデータに再バインドされる場合に発生しません。 <![CDATA[<br/>]]>			(たとえば、dataBind() API メソッドを呼び出すか、 <![CDATA[<br/>]]>			ページ サイズを変更する (ページングが有効) などの場合 。)<![CDATA[<br/>]]><![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <description>グリッド ウィジェット全体 (ヘッダー、フッターなどを含む) が描画された後に発生するイベント。<![CDATA[<br/>]]>			このイベントは、グリッドが初期化しているときのみに発生します。 <![CDATA[<br/>]]>			グリッドがデータに再バインドされる場合に発生しません。 <![CDATA[<br/>]]>			(たとえば、dataBind() API メソッドを呼び出すか、 <![CDATA[<br/>]]>			ページ サイズを変更する (ページングが有効) などの場合 。)<![CDATA[<br/>]]><![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
        //Initialize
@@ -2492,7 +2492,7 @@
       ]]></codeSamples>
     </event>
     <event name="rendering" cancel="true" inherited="true">
-      <description>グリッドが (すべてのコンテンツの) 描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			このイベントは、グリッドが初期化しているときのみに発生します。 <![CDATA[<br/>]]>			グリッドがデータに再バインドされる場合に発生しません。 <![CDATA[<br/>]]>			(たとえば、dataBind() API メソッドを呼び出すか、 <![CDATA[<br/>]]>			ページ サイズを変更する (ページングが有効) などの場合 。)<![CDATA[<br/>]]><![CDATA[<br/>]]>			グリッドの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <description>グリッドが (すべてのコンテンツの) 描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			このイベントは、グリッドが初期化しているときのみに発生します。 <![CDATA[<br/>]]>			グリッドがデータに再バインドされる場合に発生しません。 <![CDATA[<br/>]]>			(たとえば、dataBind() API メソッドを呼び出すか、 <![CDATA[<br/>]]>			ページ サイズを変更する (ページングが有効) などの場合 。)<![CDATA[<br/>]]><![CDATA[<br/>]]>			グリッドの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
        //Delegate
@@ -2602,7 +2602,7 @@
       ]]></codeSamples>
     </event>
     <event name="rowsRendered" cancel="false" inherited="true">
-      <description>データ行が描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.tbody を使用して、グリッドのテーブル本体への参照を取得します。</description>
+      <description>データ行が描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.tbody を使用して、グリッドのテーブル本体への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
       //Delegate
@@ -2620,7 +2620,7 @@
       ]]></codeSamples>
     </event>
     <event name="rowsRendering" cancel="true" inherited="true">
-      <description>実際のデータ行 (TRs) が描画される前に発生するイベント。<![CDATA[<br/>]]>			行の描画をキャンセルするには、false を返します。	<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.tbody を使用して、グリッドのテーブル本体への参照を取得します。</description>
+      <description>実際のデータ行 (TRs) が描画される前に発生するイベント。<![CDATA[<br/>]]>			行の描画をキャンセルするには、false を返します。	<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.tbody を使用して、グリッドのテーブル本体への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
        //Delegate
@@ -2638,7 +2638,7 @@
       ]]></codeSamples>
     </event>
     <event name="schemaGenerated" cancel="false" inherited="true">
-      <description>修正する必要がある場合に、$.ig.DataSource スキーマが生成された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.schema を使用して、データ ソース スキーマへの参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、データ ソースへの参照を取得します。</description>
+      <description>修正する必要がある場合に、$.ig.DataSource スキーマが生成された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.schema を使用して、データ ソース スキーマへの参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、データ ソースへの参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
        //Delegate

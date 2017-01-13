@@ -1683,7 +1683,7 @@
   </options>
   <events>
     <event name="bannerClick" cancel="false">
-      <description>バナーがクリックされると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.bannerElement を使用して、DOM から banner HTML 要素を取得します。</description>
+      <description>バナーがクリックされると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.bannerElement を使用して、DOM から banner HTML 要素を取得します。</description>
       <codeSamples><![CDATA[
 		    //Delegate
 		    $(document).delegate(".selector", "igvideoplayerbannerclick", function (evt, ui) {
@@ -1698,7 +1698,7 @@
           ]]></codeSamples>
     </event>
     <event name="bannerHidden" cancel="false">
-      <description>バナーが非表示にされると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.index を使用して、banners 配列からバナー インデックスを取得します。<![CDATA[<br/>]]>			ui.banner を使用して、banners 配列からバナー オブジェクトを取得します。<![CDATA[<br/>]]>			ui.bannerElement を使用して、DOM から banner HTML 要素を取得します。</description>
+      <description>バナーが非表示にされると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.index を使用して、banners 配列からバナー インデックスを取得します。<![CDATA[<br/>]]>			ui.banner を使用して、banners 配列からバナー オブジェクトを取得します。<![CDATA[<br/>]]>			ui.bannerElement を使用して、DOM から banner HTML 要素を取得します。</description>
       <codeSamples><![CDATA[  
 		    //Delegate
 		    $(document).delegate(".selector", "igvideoplayerbannerhidden", function (evt, ui) {
@@ -1717,7 +1717,7 @@
       ]]></codeSamples>
     </event>
     <event name="bannerVisible" cancel="false">
-      <description>再生バナー表示イベントの名前を定義します。バナーが表示されるときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.index を使用して、banners 配列からバナー インデックスを取得します。<![CDATA[<br/>]]>			ui.banner を使用して、banners 配列からバナー オブジェクトを取得します。<![CDATA[<br/>]]>			ui.bannerElement を使用して、DOM から banner HTML 要素を取得します。</description>
+      <description>再生バナー表示イベントの名前を定義します。バナーが表示されるときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.index を使用して、banners 配列からバナー インデックスを取得します。<![CDATA[<br/>]]>			ui.banner を使用して、banners 配列からバナー オブジェクトを取得します。<![CDATA[<br/>]]>			ui.bannerElement を使用して、DOM から banner HTML 要素を取得します。</description>
       <codeSamples><![CDATA[  
 			//Delegate
 			$(document).delegate(".selector", "igvideoplayerbannervisible", function (evt, ui) {
@@ -1736,7 +1736,7 @@
       ]]></codeSamples>
     </event>
     <event name="bookmarkClick" cancel="false">
-      <description>ブックマークがクリックされると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.bookmark を使用して、bookmarks 配列からブックマーク オブジェクトを取得します。<![CDATA[<br/>]]>			ui.bookmarkElement を使用して、DOM から HTML 要素を取得します。</description>
+      <description>ブックマークがクリックされると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.bookmark を使用して、bookmarks 配列からブックマーク オブジェクトを取得します。<![CDATA[<br/>]]>			ui.bookmarkElement を使用して、DOM から HTML 要素を取得します。</description>
       <codeSamples><![CDATA[  
 			//Delegate
 			$(document).delegate(".selector", "igvideoplayerbookmarkclick", function (evt, ui) {
@@ -1753,7 +1753,7 @@
       ]]></codeSamples>
     </event>
     <event name="bookmarkHit" cancel="false">
-      <description>ブックマークがクリックされると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.bookmark を使用して、bookmarks 配列からブックマーク オブジェクトを取得します。<![CDATA[<br/>]]>			ui.bookmarkElement を使用して、DOM から HTML 要素を取得します。</description>
+      <description>ブックマークがクリックされると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.bookmark を使用して、bookmarks 配列からブックマーク オブジェクトを取得します。<![CDATA[<br/>]]>			ui.bookmarkElement を使用して、DOM から HTML 要素を取得します。</description>
       <codeSamples><![CDATA[  
 			//Delegate
 			$(document).delegate(".selector", "igvideoplayerbookmarkhit", function (evt, ui) {
@@ -1781,7 +1781,7 @@
       ]]></codeSamples>
     </event>
     <event name="buffering" cancel="false">
-      <description>データのチャンクがバッファーされたときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.buffered を使用して、バファリングのパーセンテージを取得します。</description>
+      <description>データのチャンクがバッファーされたときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.buffered を使用して、バファリングのパーセンテージを取得します。</description>
       <codeSamples><![CDATA[  
 			//Delegate
 			$(document).delegate(".selector", "igvideoplayerbuffering", function (evt, ui) {
@@ -1798,7 +1798,7 @@
       ]]></codeSamples>
     </event>
     <event name="ended" cancel="false">
-      <description>ビデオの終了時に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
+      <description>ビデオの終了時に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
       <codeSamples><![CDATA[  
 			//Delegate
 			$(document).delegate(".selector", "igvideoplayerended", function (evt, ui) {
@@ -1815,7 +1815,7 @@
       ]]></codeSamples>
     </event>
     <event name="enterFullScreen" cancel="true">
-      <description>igVideoPlayer が全画面表示モードに入るときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。</description>
+      <description>igVideoPlayer が全画面表示モードに入るときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。</description>
       <codeSamples><![CDATA[  
 			//Delegate
 			$(document).delegate(".selector", "igvideoplayerenterfullscreen", function (evt, ui) {
@@ -1830,7 +1830,7 @@
       ]]></codeSamples>
     </event>
     <event name="exitFullScreen" cancel="true">
-      <description>igVideoPlayer が全画面表示モードから終了するときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。</description>
+      <description>igVideoPlayer が全画面表示モードから終了するときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。</description>
       <codeSamples><![CDATA[  
 	        //Delegate
 	        $(document).delegate(".selector", "igvideoplayerexitfullscreen", function (evt, ui) {
@@ -1846,7 +1846,7 @@
       ]]></codeSamples>
     </event>
     <event name="paused" cancel="false">
-      <description>ビデオが一時停止されると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
+      <description>ビデオが一時停止されると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
       <codeSamples><![CDATA[  
 			//Delegate
 			$(document).delegate(".selector", "igvideoplayerpaused", function (evt, ui) {
@@ -1863,7 +1863,7 @@
       ]]></codeSamples>
     </event>
     <event name="playing" cancel="false">
-      <description>ビデオが再生するときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
+      <description>ビデオが再生するときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
       <codeSamples><![CDATA[  
 			//Delegate
 			$(document).delegate(".selector", "igvideoplayerplaying", function (evt, ui) {
@@ -1880,7 +1880,7 @@
       ]]></codeSamples>
     </event>
     <event name="progress" cancel="false">
-      <description>ビデオが再生位置に進むと発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.currentTime を使用して、イベントが発生したビデオの現在の位置を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
+      <description>ビデオが再生位置に進むと発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.currentTime を使用して、イベントが発生したビデオの現在の位置を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
       <codeSamples><![CDATA[  
 			//Delegate
 			$(document).delegate(".selector", "igvideoplayerprogress", function (evt, ui) {
@@ -1899,7 +1899,7 @@
       ]]></codeSamples>
     </event>
     <event name="relatedVideoClick" cancel="true">
-      <description>関連ビデオがクリックされたときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.relatedVideo  を使用して、relatedVideos 配列から relatedVideo オブジェクトを取得します。<![CDATA[<br/>]]>			ui.relatedVideoElement を使用して、DOM から relatedVideo HTML 要素を取得します。</description>
+      <description>関連ビデオがクリックされたときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.relatedVideo  を使用して、relatedVideos 配列から relatedVideo オブジェクトを取得します。<![CDATA[<br/>]]>			ui.relatedVideoElement を使用して、DOM から relatedVideo HTML 要素を取得します。</description>
       <codeSamples><![CDATA[  
 			//Delegate
 			$(document).delegate(".selector", "igvideoplayerrelatedvideoclick", function (evt, ui) {
@@ -1916,7 +1916,7 @@
       ]]></codeSamples>
     </event>
     <event name="waiting" cancel="false">
-      <description>igVideoPlayer がサーバーからのデータを待っているときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.currentTime を使用して、イベントが発生したビデオの現在の位置を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
+      <description>igVideoPlayer がサーバーからのデータを待っているときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.currentTime を使用して、イベントが発生したビデオの現在の位置を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
       <codeSamples><![CDATA[  
 			//Delegate
 			$(document).delegate(".selector", "igvideoplayerwaiting", function (evt, ui) {

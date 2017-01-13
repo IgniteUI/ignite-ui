@@ -616,7 +616,7 @@
   </options>
   <events>
     <event name="hidden" cancel="false" inherited="true">
-      <description>ポップオーバーが非表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで非表示される要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列としてポップオーバーで表示されるコンテンツを取得します。<![CDATA[<br/>]]>			ui.popover を使用すると、非表示されたポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</description>
+      <description>ポップオーバーが非表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで非表示される要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列としてポップオーバーで表示されるコンテンツを取得します。<![CDATA[<br/>]]>			ui.popover を使用すると、非表示されたポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</description>
       <codeSamples><![CDATA[ 
       ///EVENTS
       //Bind after initialization    
@@ -646,7 +646,7 @@
             ]]></codeSamples>
     </event>
     <event name="hiding" cancel="true" inherited="true">
-      <description>ポップオーバーが非表示する前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで非表示する要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列としてポップオーバーで表示されているコンテンツを取得します。<![CDATA[<br/>]]>			ui.popover を使用すると、非表示されているポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</description>
+      <description>ポップオーバーが非表示する前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで非表示する要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列としてポップオーバーで表示されているコンテンツを取得します。<![CDATA[<br/>]]>			ui.popover を使用すると、非表示されているポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</description>
       <codeSamples><![CDATA[ 
       //Bind after initialization    
       $(document).delegate(".selector", "ignotifierhiding", function (evt, ui) {
@@ -675,7 +675,7 @@
       ]]></codeSamples>
     </event>
     <event name="showing" cancel="true" inherited="true">
-      <description>ポップオーバーが表示する前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで表示する要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列として表示されるコンテンツを取得または設定します。<![CDATA[<br/>]]>			ui.popover を使用すると、表示されているポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</description>
+      <description>ポップオーバーが表示する前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで表示する要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列として表示されるコンテンツを取得または設定します。<![CDATA[<br/>]]>			ui.popover を使用すると、表示されているポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization    
         $(document).delegate(".selector", "ignotifiershowing", function (evt, ui) {
@@ -704,7 +704,7 @@
       ]]></codeSamples>
     </event>
     <event name="shown" cancel="false" inherited="true">
-      <description>ポップオーバーが表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで表示した要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列として表示されたコンテンツを取得します。<![CDATA[<br/>]]>			ui.popover を使用すると、表示されたポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</description>
+      <description>ポップオーバーが表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで表示した要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列として表示されたコンテンツを取得します。<![CDATA[<br/>]]>			ui.popover を使用すると、表示されたポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization    
         $(document).delegate(".selector", "ignotifiershown", function (evt, ui) {

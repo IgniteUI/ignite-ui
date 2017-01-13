@@ -696,7 +696,7 @@
         ]]></codeSamples>
     </event>
     <event name="invalidValue" cancel="false">
-      <description>エディターに無効な値が含まれている場合にフォーカスを失ったとき発生するイベント。このイベントは、デフォルトの &quot;text&quot; タイプのエディターに加えすべてのエディターで使用可能です。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.value を使用して、値の候補を取得します。<![CDATA[<br/>]]>				ui.value を設定して、値の候補を変更します。<![CDATA[<br/>]]>				エディターのタイプが数値、通貨、パーセント、日付、または datepicker の場合、ui.text にはユーザーが入力した実際のテキストが含まれています。<![CDATA[<br/>]]>				エディターのタイプが数値、通貨、またはパーセントの場合、ui.reason は、フラグ &quot;null&quot;、&quot;format&quot;、または &quot;limit&quot; を持つことが可能です。<![CDATA[<br/>]]>				エディターのタイプが日付または datepicker の場合、ui には以下の追加メンバーが含まれています。<![CDATA[<br/>]]>				ui.reason は、フラグ &quot;null&quot;、&quot;dayOfMonth&quot;、&quot;numberOfFields&quot;、&quot;limit&quot;、または &quot;invalid&quot; を持つこと可能です。<![CDATA[<br/>]]>				ui.year - 入力された日付の年。<![CDATA[<br/>]]>				ui.month - 入力された日付の月。<![CDATA[<br/>]]>				ui.day - 入力された日付の日。<![CDATA[<br/>]]>				ui.hours - 入力された日付の時。<![CDATA[<br/>]]>				ui.minutes - 入力された日付の分。<![CDATA[<br/>]]>				ui.seconds - 入力された日付の秒。<![CDATA[<br/>]]>				ui.milliseconds - 入力された日付のミリ秒。</description>
+      <description>エディターに無効な値が含まれている場合にフォーカスを失ったとき発生するイベント。このイベントは、デフォルトの &quot;text&quot; タイプのエディターに加えすべてのエディターで使用可能です。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.value を使用して、値の候補を取得します。<![CDATA[<br/>]]>				ui.value を設定して、値の候補を変更します。<![CDATA[<br/>]]>				エディターのタイプが数値、通貨、パーセント、日付、または datepicker の場合、ui.text にはユーザーが入力した実際のテキストが含まれています。<![CDATA[<br/>]]>				エディターのタイプが数値、通貨、またはパーセントの場合、ui.reason は、フラグ &quot;null&quot;、&quot;format&quot;、または &quot;limit&quot; を持つことが可能です。<![CDATA[<br/>]]>				エディターのタイプが日付または datepicker の場合、ui には以下の追加メンバーが含まれています。<![CDATA[<br/>]]>				ui.reason は、フラグ &quot;null&quot;、&quot;dayOfMonth&quot;、&quot;numberOfFields&quot;、&quot;limit&quot;、または &quot;invalid&quot; を持つこと可能です。<![CDATA[<br/>]]>				ui.year - 入力された日付の年。<![CDATA[<br/>]]>				ui.month - 入力された日付の月。<![CDATA[<br/>]]>				ui.day - 入力された日付の日。<![CDATA[<br/>]]>				ui.hours - 入力された日付の時。<![CDATA[<br/>]]>				ui.minutes - 入力された日付の分。<![CDATA[<br/>]]>				ui.seconds - 入力された日付の秒。<![CDATA[<br/>]]>				ui.milliseconds - 入力された日付のミリ秒。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igeditorinvalidvalue", function (evt, ui) {
           //return browser event
@@ -736,7 +736,7 @@
             ]]></codeSamples>
     </event>
     <event name="keydown" cancel="true">
-      <description>keydown イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
+      <description>keydown イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igeditorkeydown", function (evt, ui) {
             //return browser event
@@ -754,7 +754,7 @@
       ]]></codeSamples>
     </event>
     <event name="keypress" cancel="true">
-      <description>keypress イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。<![CDATA[<br/>]]>				ui.key を元のエントリを置き換える別の文字に設定します。</description>
+      <description>keypress イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。<![CDATA[<br/>]]>				ui.key を元のエントリを置き換える別の文字に設定します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igeditorkeypress", function (evt, ui) {
             //return browser event
@@ -775,7 +775,7 @@
         ]]></codeSamples>
     </event>
     <event name="keyup" cancel="false">
-      <description>keyup イベントに対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
+      <description>keyup イベントに対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igeditorkeyup", function (evt, ui) {
             //return browser event
@@ -795,7 +795,7 @@
         ]]></codeSamples>
     </event>
     <event name="listSelected" cancel="false">
-      <description>リスト項目が選択された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.index を使用して、新しい選択インデックスを取得します。<![CDATA[<br/>]]>				ui.oldIndex を使用して、古い選択インデックスを取得します。<![CDATA[<br/>]]>				ui.item を使用して、新しい選択インデックスへの参照を取得します。</description>
+      <description>リスト項目が選択された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.index を使用して、新しい選択インデックスを取得します。<![CDATA[<br/>]]>				ui.oldIndex を使用して、古い選択インデックスを取得します。<![CDATA[<br/>]]>				ui.item を使用して、新しい選択インデックスへの参照を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igeditorlistselected", function (evt, ui) {
 
@@ -818,7 +818,7 @@
         ]]></codeSamples>
     </event>
     <event name="listSelecting" cancel="true">
-      <description>リスト項目が選択される前に発生するイベント。<![CDATA[<br/>]]>				選択操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.index を使用して、新しい選択インデックスを取得します。<![CDATA[<br/>]]>				ui.oldIndex を使用して、古い選択インデックスを取得します。<![CDATA[<br/>]]>				ui.item を使用して、新しい選択インデックスへの参照を取得します。</description>
+      <description>リスト項目が選択される前に発生するイベント。<![CDATA[<br/>]]>				選択操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.index を使用して、新しい選択インデックスを取得します。<![CDATA[<br/>]]>				ui.oldIndex を使用して、古い選択インデックスを取得します。<![CDATA[<br/>]]>				ui.item を使用して、新しい選択インデックスへの参照を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igeditorlistselecting", function (evt, ui) {
 
@@ -841,7 +841,7 @@
         ]]></codeSamples>
     </event>
     <event name="mousedown" cancel="false">
-      <description>ドロップダウン リストを含むエディターの任意の部分での mousedown に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <description>ドロップダウン リストを含むエディターの任意の部分での mousedown に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igeditormousedown", function (evt, ui) {
             //return browser event
@@ -864,7 +864,7 @@
         ]]></codeSamples>
     </event>
     <event name="mouseleave" cancel="false">
-      <description>ドロップダウン リストを含むエディターの任意の部分での mouseleave に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <description>ドロップダウン リストを含むエディターの任意の部分での mouseleave に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igeditormouseleave", function (evt, ui) {
             //return browser event
@@ -886,7 +886,7 @@
         ]]></codeSamples>
     </event>
     <event name="mousemove" cancel="false">
-      <description>ドロップダウン リストを含むエディターの任意の部分での mousemove に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <description>ドロップダウン リストを含むエディターの任意の部分での mousemove に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igeditormousemove", function (evt, ui) {
             //return browser event
@@ -909,7 +909,7 @@
         ]]></codeSamples>
     </event>
     <event name="mouseover" cancel="false">
-      <description>ドロップダウン リストを含むエディターの任意の部分での mouseover に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <description>ドロップダウン リストを含むエディターの任意の部分での mouseover に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
       <codeSamples><![CDATA[
       $(document).delegate(".selector", "igeditormouseover", function (evt, ui) {
           //return browser event
@@ -931,7 +931,7 @@
       ]]></codeSamples>
     </event>
     <event name="mouseup" cancel="false">
-      <description>ドロップダウン リストを含むエディターの任意の部分での mouseup に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <description>ドロップダウン リストを含むエディターの任意の部分での mouseup に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
       <codeSamples><![CDATA[
       $(document).delegate(".selector", "igeditormouseup", function (evt, ui) {
           //return browser event
@@ -973,7 +973,7 @@
         ]]></codeSamples>
     </event>
     <event name="spin" cancel="true">
-      <description>スピン イベントに対して発生するイベント。<![CDATA[<br/>]]>				スピン操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.delta を使用して増減のデルタを取得します。<![CDATA[<br/>]]>				ui.value を使用して、スピン操作をする前のエディターの &quot;value&quot; を取得します。</description>
+      <description>スピン イベントに対して発生するイベント。<![CDATA[<br/>]]>				スピン操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.delta を使用して増減のデルタを取得します。<![CDATA[<br/>]]>				ui.value を使用して、スピン操作をする前のエディターの &quot;value&quot; を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igeditorspin", function (evt, ui) {
 
@@ -993,7 +993,7 @@
         ]]></codeSamples>
     </event>
     <event name="textChanged" cancel="false">
-      <description>エディター内のテキストが変更された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.text を使用して新しい値を取得し、ui.oldText を使用して古い値を取得します。</description>
+      <description>エディター内のテキストが変更された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.text を使用して新しい値を取得し、ui.oldText を使用して古い値を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igeditortextchanged", function (evt, ui) {
 
@@ -1013,7 +1013,7 @@
         ]]></codeSamples>
     </event>
     <event name="valueChanged" cancel="false">
-      <description>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.value を使用して新しい値を取得し、ui.oldValue を使用して古い値を取得します。</description>
+      <description>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.value を使用して新しい値を取得し、ui.oldValue を使用して古い値を取得します。</description>
       <codeSamples><![CDATA[ 
         $(document).delegate(".selector", "igeditorvaluechanged", function (evt, ui) {
 
@@ -1033,7 +1033,7 @@
       ]]></codeSamples>
     </event>
     <event name="valueChanging" cancel="true">
-      <description>エディター内の値が変更される前に発生するイベント。<![CDATA[<br/>]]>				変更をキャンセルするには、False を返します。<![CDATA[<br/>]]>				フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.value を使用して新しい値を取得し、ui.oldValue を使用して古い値を取得します。</description>
+      <description>エディター内の値が変更される前に発生するイベント。<![CDATA[<br/>]]>				変更をキャンセルするには、False を返します。<![CDATA[<br/>]]>				フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.value を使用して新しい値を取得し、ui.oldValue を使用して古い値を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igeditorvaluechanging", function (evt, ui) {
 

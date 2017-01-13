@@ -423,7 +423,7 @@ $(".selector").igZoombar({
   </options>
   <events>
     <event name="providerCreated" cancel="false">
-      <description>プロバイダーが options.provider 値に基づいて作成された後に発生するイベント。インスタンスがオプションの値として渡される場合、イベントは発生されません。<![CDATA[<br/>]]>			igZoombar が描画を初期化するときにプロバイダーの API が利用可能のために、ズームされたウィジェットのインスタンスなどのオプションを割り当てるためにカスタム プロバイダーを使用する場合、イベントを使用します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			作成されたプロバイダーへの参照を取得するには ui.provider を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <description>プロバイダーが options.provider 値に基づいて作成された後に発生するイベント。インスタンスがオプションの値として渡される場合、イベントは発生されません。<![CDATA[<br/>]]>			igZoombar が描画を初期化するときにプロバイダーの API が利用可能のために、ズームされたウィジェットのインスタンスなどのオプションを割り当てるためにカスタム プロバイダーを使用する場合、イベントを使用します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			作成されたプロバイダーへの参照を取得するには ui.provider を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
         //Bind after initialization
@@ -442,7 +442,7 @@ $(".selector").igZoombar({
       </codeSamples>
     </event>
     <event name="windowDragEnded" cancel="false">
-      <description>ユーザーがズーム ウィンドウのドラッグを中止するときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <description>ユーザーがズーム ウィンドウのドラッグを中止するときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "igzoombarwindowdragended", function (evt, ui) {
@@ -461,7 +461,7 @@ $(".selector").igZoombar({
             ]]></codeSamples>
     </event>
     <event name="windowDragEnding" cancel="true">
-      <description>ユーザーがズーム ウィンドウのドラッグを中止されようとするときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <description>ユーザーがズーム ウィンドウのドラッグを中止されようとするときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "igzoombarwindowdragending", function (evt, ui) {
@@ -480,7 +480,7 @@ $(".selector").igZoombar({
             ]]></codeSamples>
     </event>
     <event name="windowDragging" cancel="true">
-      <description>ユーザーがズーム ウィンドウをドラッグしているときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <description>ユーザーがズーム ウィンドウをドラッグしているときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "igzoombarwindowdragging", function (evt, ui) {
@@ -499,7 +499,7 @@ $(".selector").igZoombar({
             ]]></codeSamples>
     </event>
     <event name="windowDragStarted" cancel="false">
-      <description>ユーザーがズーム ウィンドウのドラッグを開始するときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <description>ユーザーがズーム ウィンドウのドラッグを開始するときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "igzoombarwindowdragstarted", function (evt, ui) {
@@ -518,7 +518,7 @@ $(".selector").igZoombar({
             ]]></codeSamples>
     </event>
     <event name="windowDragStarting" cancel="true">
-      <description>ユーザーがズーム ウィンドウをドラッグされようとするときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <description>ユーザーがズーム ウィンドウをドラッグされようとするときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "igzoombarwindowdragstarting", function (evt, ui) {
@@ -537,7 +537,7 @@ $(".selector").igZoombar({
             ]]></codeSamples>
     </event>
     <event name="windowResized" cancel="false">
-      <description>ユーザーがウィンドウ ハンドルを使用してズーム ウィンドウをサイズ変更した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <description>ユーザーがウィンドウ ハンドルを使用してズーム ウィンドウをサイズ変更した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "igzoombarwindowresized", function (evt, ui) {
@@ -556,7 +556,7 @@ $(".selector").igZoombar({
             ]]></codeSamples>
     </event>
     <event name="windowResizing" cancel="true">
-      <description>ユーザーがウィンドウ ハンドルを使用してズーム ウィンドウをサイズ変更するときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <description>ユーザーがウィンドウ ハンドルを使用してズーム ウィンドウをサイズ変更するときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "igzoombarwindowresizing", function (evt, ui) {
@@ -575,7 +575,7 @@ $(".selector").igZoombar({
             ]]></codeSamples>
     </event>
     <event name="zoomChanged" cancel="false">
-      <description>ズーム操作が適用された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.previousZoom.left を使用して、ターゲットの絶対幅の分数として以前のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.previousZoom.width を使用して、ターゲットの絶対幅の分数として以前のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.newZoom.left を使用して、ターゲットの絶対幅の分数として新しいズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.newZoom.width を使用して、ターゲットの絶対幅の分数として新しいズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <description>ズーム操作が適用された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.previousZoom.left を使用して、ターゲットの絶対幅の分数として以前のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.previousZoom.width を使用して、ターゲットの絶対幅の分数として以前のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.newZoom.left を使用して、ターゲットの絶対幅の分数として新しいズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.newZoom.width を使用して、ターゲットの絶対幅の分数として新しいズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "igzoombarzoomchanged", function (evt, ui) {
@@ -598,7 +598,7 @@ $(".selector").igZoombar({
             ]]></codeSamples>
     </event>
     <event name="zoomChanging" cancel="true">
-      <description>ズーム操作が適用される前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.previousZoom.left を使用して、ターゲットの絶対幅の分数として以前のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.previousZoom.width を使用して、ターゲットの絶対幅の分数として以前のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.newZoom.left を使用して、ターゲットの絶対幅の分数として新しいズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.newZoom.width を使用して、ターゲットの絶対幅の分数として新しいズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <description>ズーム操作が適用される前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.previousZoom.left を使用して、ターゲットの絶対幅の分数として以前のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.previousZoom.width を使用して、ターゲットの絶対幅の分数として以前のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.newZoom.left を使用して、ターゲットの絶対幅の分数として新しいズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.newZoom.width を使用して、ターゲットの絶対幅の分数として新しいズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "igzoombarzoomchanging", function (evt, ui) {

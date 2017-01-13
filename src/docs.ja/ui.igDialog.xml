@@ -681,7 +681,7 @@
   </options>
   <events>
     <event name="animationEnded" cancel="false">
-      <description>ダイアログが閉じていた、または開いていた時の、最後のアニメーションの後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。<![CDATA[<br/>]]>				ui.action を使用して、アニメーションを起動させたアクション名を取得します。<![CDATA[<br/>]]>				「open」- ダイアログが開きました<![CDATA[<br/>]]>				「close」- ダイアログが閉じました。</description>
+      <description>ダイアログが閉じていた、または開いていた時の、最後のアニメーションの後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。<![CDATA[<br/>]]>				ui.action を使用して、アニメーションを起動させたアクション名を取得します。<![CDATA[<br/>]]>				「open」- ダイアログが開きました<![CDATA[<br/>]]>				「close」- ダイアログが閉じました。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
 		$(document).delegate(".selector", "igdialoganimationended", function (evt, ui) {
@@ -704,7 +704,7 @@
       ]]></codeSamples>
     </event>
     <event name="blur" cancel="false">
-      <description>ダイアログまたはそのコンテンツがフォーカスを失ったとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt を使用してブラウザ イベントを取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。</description>
+      <description>ダイアログまたはそのコンテンツがフォーカスを失ったとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt を使用してブラウザ イベントを取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
 		$(document).delegate(".selector", "igdialogblur", function (evt, ui) {
@@ -722,7 +722,7 @@
       ]]></codeSamples>
     </event>
     <event name="focus" cancel="false">
-      <description>ダイアログまたはそのコンテンツがフォーカスを得たとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt を使用してブラウザ イベントを取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。</description>
+      <description>ダイアログまたはそのコンテンツがフォーカスを得たとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt を使用してブラウザ イベントを取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
 		$(document).delegate(".selector", "igdialogfocus", function (evt, ui) {
@@ -739,7 +739,7 @@
       ]]></codeSamples>
     </event>
     <event name="stateChanged" cancel="false">
-      <description>ダイアログの状態が変更された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt を使用してブラウザ イベントを取得します。状態がコードから修正された場合、このパラメーターは null になり得ます。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。<![CDATA[<br/>]]>				ui.button を使用して、イベントを発生させたボタン名を取得します。注: 状態がコードから修正された場合、「button」に下線が引かれます。<![CDATA[<br/>]]>				ui.oldState を使用して、ダイアログの古い状態を取得します。これは次のいずれかになり得ます: 「opened」、「minimized」、「maximized」、「closed」。<![CDATA[<br/>]]>				ui.oldPinned を使用して、ダイアログの古い固定状態のブール値を取得します。<![CDATA[<br/>]]>				ui.action を使用して、アクション名を取得します。これは以下の内のいずれかになり得ます。<![CDATA[<br/>]]>				「open」- ダイアログが開きました。注:  考えられる「openAnimation」の開始前にイベントが発生します。<![CDATA[<br/>]]>				「close」- ダイアログが閉じました。注:  考えられる「closeAnimation」の開始前にイベントが発生します。<![CDATA[<br/>]]>				「minimize」- ダイアログが最小化されました<![CDATA[<br/>]]>				「maximize」- ダイアログが最大化されました<![CDATA[<br/>]]>				「復元」 - 最小化または最大化の状態からダイアログが復元されました<![CDATA[<br/>]]>				「pin」- ダイアログが固定されました<![CDATA[<br/>]]>				「unpin」- ダイアログの固定が解除されました。</description>
+      <description>ダイアログの状態が変更された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt を使用してブラウザ イベントを取得します。状態がコードから修正された場合、このパラメーターは null になり得ます。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。<![CDATA[<br/>]]>				ui.button を使用して、イベントを発生させたボタン名を取得します。注: 状態がコードから修正された場合、「button」に下線が引かれます。<![CDATA[<br/>]]>				ui.oldState を使用して、ダイアログの古い状態を取得します。これは次のいずれかになり得ます: 「opened」、「minimized」、「maximized」、「closed」。<![CDATA[<br/>]]>				ui.oldPinned を使用して、ダイアログの古い固定状態のブール値を取得します。<![CDATA[<br/>]]>				ui.action を使用して、アクション名を取得します。これは以下の内のいずれかになり得ます。<![CDATA[<br/>]]>				「open」- ダイアログが開きました。注:  考えられる「openAnimation」の開始前にイベントが発生します。<![CDATA[<br/>]]>				「close」- ダイアログが閉じました。注:  考えられる「closeAnimation」の開始前にイベントが発生します。<![CDATA[<br/>]]>				「minimize」- ダイアログが最小化されました<![CDATA[<br/>]]>				「maximize」- ダイアログが最大化されました<![CDATA[<br/>]]>				「復元」 - 最小化または最大化の状態からダイアログが復元されました<![CDATA[<br/>]]>				「pin」- ダイアログが固定されました<![CDATA[<br/>]]>				「unpin」- ダイアログの固定が解除されました。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
 		$(document).delegate(".selector", "igdialogstatechanged", function (evt, ui) {
@@ -776,7 +776,7 @@
       ]]></codeSamples>
     </event>
     <event name="stateChanging" cancel="true">
-      <description>ダイアログの状態が変更される前に発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt を使用してブラウザ イベントを取得します。状態がコードから修正された場合、このパラメーターは null になり得ます。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。<![CDATA[<br/>]]>				ui.button を使用して、イベントを発生させたボタン名を取得します。注: 状態がコードから修正された場合、「button」に下線が引かれます。<![CDATA[<br/>]]>				ui.oldState を使用して、ダイアログの古い状態を取得します。これは次のいずれかになり得ます: 「opened」、「minimized」、「maximized」、「closed」。<![CDATA[<br/>]]>				ui.oldPinned を使用して、ダイアログの古い固定状態のブール値を取得します。<![CDATA[<br/>]]>				ui.action を使用して、アクション名を取得します。これは以下の内のいずれかになり得ます。<![CDATA[<br/>]]>				「open」 - ダイアログを開くリクエスト<![CDATA[<br/>]]>				「close」 - ダイアログを閉じるリクエスト<![CDATA[<br/>]]>				「minimize」 - ダイアログを最小化するリクエスト<![CDATA[<br/>]]>				「maximize」 - ダイアログを最大化するリクエスト<![CDATA[<br/>]]>				「復元」 - 最小化または最大化の状態からダイアログを復元するリクエスト<![CDATA[<br/>]]>				「pin」 - ダイアログを固定するリクエスト<![CDATA[<br/>]]>				「unpin」 - ダイアログの固定を解除するリクエスト</description>
+      <description>ダイアログの状態が変更される前に発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt を使用してブラウザ イベントを取得します。状態がコードから修正された場合、このパラメーターは null になり得ます。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。<![CDATA[<br/>]]>				ui.button を使用して、イベントを発生させたボタン名を取得します。注: 状態がコードから修正された場合、「button」に下線が引かれます。<![CDATA[<br/>]]>				ui.oldState を使用して、ダイアログの古い状態を取得します。これは次のいずれかになり得ます: 「opened」、「minimized」、「maximized」、「closed」。<![CDATA[<br/>]]>				ui.oldPinned を使用して、ダイアログの古い固定状態のブール値を取得します。<![CDATA[<br/>]]>				ui.action を使用して、アクション名を取得します。これは以下の内のいずれかになり得ます。<![CDATA[<br/>]]>				「open」 - ダイアログを開くリクエスト<![CDATA[<br/>]]>				「close」 - ダイアログを閉じるリクエスト<![CDATA[<br/>]]>				「minimize」 - ダイアログを最小化するリクエスト<![CDATA[<br/>]]>				「maximize」 - ダイアログを最大化するリクエスト<![CDATA[<br/>]]>				「復元」 - 最小化または最大化の状態からダイアログを復元するリクエスト<![CDATA[<br/>]]>				「pin」 - ダイアログを固定するリクエスト<![CDATA[<br/>]]>				「unpin」 - ダイアログの固定を解除するリクエスト</description>
       <codeSamples><![CDATA[        
         //Bind after initialization
 		$(document).delegate(".selector", "igdialogstatechanging", function (evt, ui) {

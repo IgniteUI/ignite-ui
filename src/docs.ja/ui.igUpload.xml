@@ -796,7 +796,7 @@
       ]]></codeSamples>
     </event>
     <event name="fileExtensionsValidating" cancel="true">
-      <description>ファイル拡張子を検証するときに発生されます。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.fileName を使用して、ファイル名の全体を取得します。<![CDATA[<br/>]]>			ui.fileExtension を使用して、ファイル拡張子を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
+      <description>ファイル拡張子を検証するときに発生されます。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.fileName を使用して、ファイル名の全体を取得します。<![CDATA[<br/>]]>			ui.fileExtension を使用して、ファイル拡張子を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[ 
        //Bind after initialization
       $(document).delegate(".selector", "iguploadfileextensionsvalidating", function (evt, ui) {
@@ -817,7 +817,7 @@
       ]]></codeSamples>
     </event>
     <event name="fileSelected" cancel="false">
-      <description>ファイル アップロード選択イベントの名前を定義します。ブラウザのダイアログからファイルを選択したときに発生します。 <![CDATA[<br/>]]>			ファイルのアップロードをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			アップロードされたファイルの名前を取得するには ui.filePath を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
+      <description>ファイル アップロード選択イベントの名前を定義します。ブラウザのダイアログからファイルを選択したときに発生します。 <![CDATA[<br/>]]>			ファイルのアップロードをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			アップロードされたファイルの名前を取得するには ui.filePath を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
 		$(document).delegate(".selector", "iguploadfileselected", function (evt, ui) {
@@ -856,7 +856,7 @@
       ]]></codeSamples>
     </event>
     <event name="fileUploadAborted" cancel="false">
-      <description>ファイル アップロード キャンセル イベントの名前を定義します。ファイルがキャンセルされたというサーバー応答があったときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			アップロードされたファイルの名前を取得するには ui.filePath を使用します。<![CDATA[<br/>]]>			アップロードされたファイルのファイル サイズを取得するには ui.totalSize を使用します。<![CDATA[<br/>]]>			アップロードされたバイトを取得するには ui.uploadedBytes を使用します。<![CDATA[<br/>]]>			現在のファイル状態を取得するには ui.fileStatus を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
+      <description>ファイル アップロード キャンセル イベントの名前を定義します。ファイルがキャンセルされたというサーバー応答があったときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			アップロードされたファイルの名前を取得するには ui.filePath を使用します。<![CDATA[<br/>]]>			アップロードされたファイルのファイル サイズを取得するには ui.totalSize を使用します。<![CDATA[<br/>]]>			アップロードされたバイトを取得するには ui.uploadedBytes を使用します。<![CDATA[<br/>]]>			現在のファイル状態を取得するには ui.fileStatus を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[         
         //Bind after initialization
 		$(document).delegate(".selector", "iguploadfileuploadaborted", function (evt, ui) {
@@ -885,7 +885,7 @@
 		}); ]]></codeSamples>
     </event>
     <event name="fileUploaded" cancel="false">
-      <description>アップロード イベントの名前を定義します。ファイルをアップロードするときに発生します。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			アップロードされたファイルの名前を取得するには ui.filePath を使用します。<![CDATA[<br/>]]>			アップロードされたファイルのファイル サイズを取得するには ui.totalSize を使用します。<![CDATA[<br/>]]>			ui.fileInfo を使用して、fileName、fileSize、(サーバー側からかえされた場合) serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
+      <description>アップロード イベントの名前を定義します。ファイルをアップロードするときに発生します。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			アップロードされたファイルの名前を取得するには ui.filePath を使用します。<![CDATA[<br/>]]>			アップロードされたファイルのファイル サイズを取得するには ui.totalSize を使用します。<![CDATA[<br/>]]>			ui.fileInfo を使用して、fileName、fileSize、(サーバー側からかえされた場合) serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples>
               <![CDATA[         
         //Bind after initialization
@@ -912,7 +912,7 @@
 		}); ]]></codeSamples>
     </event>
     <event name="fileUploading" cancel="true">
-      <description>ファイル アップロード中イベントの名前を定義します。ファイル アップローダーがアップロードの状態を取得するたびに発生します。 <![CDATA[<br/>]]>			ファイルのアップロードをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			アップロードされたファイルの名前を取得するには ui.filePath を使用します。<![CDATA[<br/>]]>			アップロードされたファイルのファイル サイズを取得するには ui.totalSize を使用します。<![CDATA[<br/>]]>			アップロードされたバイトを取得するには ui.uploadedBytes を使用します。<![CDATA[<br/>]]>			現在のファイル状態を取得するには ui.fileStatus を使用します。<![CDATA[<br/>]]>			ui.fileInfo を使用して、fileName、fileSize、(サーバー側からかえされた場合) serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
+      <description>ファイル アップロード中イベントの名前を定義します。ファイル アップローダーがアップロードの状態を取得するたびに発生します。 <![CDATA[<br/>]]>			ファイルのアップロードをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			アップロードされたファイルの名前を取得するには ui.filePath を使用します。<![CDATA[<br/>]]>			アップロードされたファイルのファイル サイズを取得するには ui.totalSize を使用します。<![CDATA[<br/>]]>			アップロードされたバイトを取得するには ui.uploadedBytes を使用します。<![CDATA[<br/>]]>			現在のファイル状態を取得するには ui.fileStatus を使用します。<![CDATA[<br/>]]>			ui.fileInfo を使用して、fileName、fileSize、(サーバー側からかえされた場合) serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples>
               <![CDATA[         
         //Bind after initialization
@@ -946,7 +946,7 @@
     ]]></codeSamples>
     </event>
     <event name="onError" cancel="false">
-      <description>ファイル アップロード エラー イベントの名前を定義します。エラーが発生したときに発生します。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在の errorCode を取得するには ui.errorCode を使用します。<![CDATA[<br/>]]>イベントが発生されるファイルの識別子を取得するために ui.fileId を使用します (その後 API 関数 getFileInfo で使用できます)。注: null になる場合もあります。モードが single のときに複数ファイルをドロップしてください。アップロード ファイル失敗の最大許容数またはファイル同時アップロード失敗の最大許容数を確認してください。<![CDATA[<br/>]]>			詳細なエラー説明を取得するには ui.errorMessage を使用します。<![CDATA[<br/>]]>			clientside または serverside のエラー タイプを取得するには ui.errorType を使用します。<![CDATA[<br/>]]>			errorType が serverside の場合、サーバーから返された特定のサーバー メッセージを取得するには ui.serverMessage を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
+      <description>ファイル アップロード エラー イベントの名前を定義します。エラーが発生したときに発生します。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在の errorCode を取得するには ui.errorCode を使用します。<![CDATA[<br/>]]>イベントが発生されるファイルの識別子を取得するために ui.fileId を使用します (その後 API 関数 getFileInfo で使用できます)。注: null になる場合もあります。モードが single のときに複数ファイルをドロップしてください。アップロード ファイル失敗の最大許容数またはファイル同時アップロード失敗の最大許容数を確認してください。<![CDATA[<br/>]]>			詳細なエラー説明を取得するには ui.errorMessage を使用します。<![CDATA[<br/>]]>			clientside または serverside のエラー タイプを取得するには ui.errorType を使用します。<![CDATA[<br/>]]>			errorType が serverside の場合、サーバーから返された特定のサーバー メッセージを取得するには ui.serverMessage を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
 		$(document).delegate(".selector", "iguploadonerror", function (evt, ui) {
@@ -972,7 +972,7 @@
 		}); ]]></codeSamples>
     </event>
     <event name="onFormDataSubmit" cancel="false">
-      <description>ファイル (またそれに関する追加のデータ) をサーバーにアップロードする前に発生されます。FormData オブジェクトに追加データ フィールドを追加するために使用できます。その場合ブラウザーが HTML5 ファイル API (最新の Chrome、Firefox、IE11+ など) をサポートする必要があります。ブラウザーが HTML5 ファイル API をサポートしない場合 (IE10 以下のバージョン)、このデータ フィールド (非表示の入力フィールドとして) がフォームに追加できます。公開関数の addDataFields を使用します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			ui.fileInfo を使用して、fileName、fileSize、serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.xhr を使用して、ブラウザーが HTML 5 ファイル API をサポートする場合、元の XMLHttpRequest オブジェクトへの参照を取得します。サポートしない場合、未定義です。<![CDATA[<br/>]]>			ui.formData を使用して、ブラウザーが HTML 5 ファイル API をサポートする場合、FormData オブジェクトへの参照、または &amp;lt;form&amp;gt; の jQuery 表現への参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
+      <description>ファイル (またそれに関する追加のデータ) をサーバーにアップロードする前に発生されます。FormData オブジェクトに追加データ フィールドを追加するために使用できます。その場合ブラウザーが HTML5 ファイル API (最新の Chrome、Firefox、IE11+ など) をサポートする必要があります。ブラウザーが HTML5 ファイル API をサポートしない場合 (IE10 以下のバージョン)、このデータ フィールド (非表示の入力フィールドとして) がフォームに追加できます。公開関数の addDataFields を使用します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			ui.fileInfo を使用して、fileName、fileSize、serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.xhr を使用して、ブラウザーが HTML 5 ファイル API をサポートする場合、元の XMLHttpRequest オブジェクトへの参照を取得します。サポートしない場合、未定義です。<![CDATA[<br/>]]>			ui.formData を使用して、ブラウザーが HTML 5 ファイル API をサポートする場合、FormData オブジェクトへの参照、または &amp;lt;form&amp;gt; の jQuery 表現への参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples>
         <![CDATA[ 
         //Bind after initialization
@@ -1002,7 +1002,7 @@
 		}); ]]></codeSamples>
     </event>
     <event name="onXHRLoad" cancel="false">
-      <description>XmlHttpRequest の onload イベントが発生されたときに発生されます。ブラウザーが HTML5 ファイル API をサポートする場合のみ、イベントが発生されます。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			ui.xhr を使用して、元の XMLHttpRequest オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.fileInfo を使用して、fileName、fileSize、(サーバー側からかえされた場合) serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
+      <description>XmlHttpRequest の onload イベントが発生されたときに発生されます。ブラウザーが HTML5 ファイル API をサポートする場合のみ、イベントが発生されます。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			ui.xhr を使用して、元の XMLHttpRequest オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.fileInfo を使用して、fileName、fileSize、(サーバー側からかえされた場合) serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples>
         <![CDATA[
         //Bind after initialization

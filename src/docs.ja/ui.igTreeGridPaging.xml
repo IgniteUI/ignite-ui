@@ -1044,7 +1044,7 @@
   </options>
   <events>
     <event name="contextRowRendered" cancel="false">
-      <description>コンテキスト行のコンテンツが描画されるときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igTreeGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.dataRow を使用して、最初のデータ行への参照を取得します。レコードがない場合は null 値。<![CDATA[<br/>]]>			ui.currentPageIndex を使用して、現在のページ インデックスを取得します。<![CDATA[<br/>]]>			ui.parentRows を使用して、ui.dataRow の親行の配列を取得します。dataRow が null、またはインスタンス フィルターが適用し、表示されるレコードがない場合、空の配列です。それ以外の場合、レベルによって並べ替えた現在の dataRow を含むすべての先祖を含みます。最初の項目はルート レベルで、最後の配列項目は現在の ui.dataRow です。<![CDATA[<br/>]]>			ui.contextRowMode を使用して、現在のコンテキスト行モードを取得します。</description>
+      <description>コンテキスト行のコンテンツが描画されるときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igTreeGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.dataRow を使用して、最初のデータ行への参照を取得します。レコードがない場合は null 値。<![CDATA[<br/>]]>			ui.currentPageIndex を使用して、現在のページ インデックスを取得します。<![CDATA[<br/>]]>			ui.parentRows を使用して、ui.dataRow の親行の配列を取得します。dataRow が null、またはインスタンス フィルターが適用し、表示されるレコードがない場合、空の配列です。それ以外の場合、レベルによって並べ替えた現在の dataRow を含むすべての先祖を含みます。最初の項目はルート レベルで、最後の配列項目は現在の ui.dataRow です。<![CDATA[<br/>]]>			ui.contextRowMode を使用して、現在のコンテキスト行モードを取得します。</description>
       <codeSamples>
         <![CDATA[
        //Bind after initialization
@@ -1079,7 +1079,7 @@
         }); ]]></codeSamples>
     </event>
     <event name="contextRowRendering" cancel="true">
-      <description>コンテキスト行のコンテンツを描画する前に発生するイベント。<![CDATA[<br/>]]>			このイベントをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igTreeGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.dataRow を使用して、最初のデータ行への参照を取得します。レコードがない場合は null 値。<![CDATA[<br/>]]>			ui.currentPageIndex を使用して、現在のページ インデックスを取得します。<![CDATA[<br/>]]>			ui.contextRowMode を使用して、現在のコンテキスト行モードを取得します。</description>
+      <description>コンテキスト行のコンテンツを描画する前に発生するイベント。<![CDATA[<br/>]]>			このイベントをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igTreeGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.dataRow を使用して、最初のデータ行への参照を取得します。レコードがない場合は null 値。<![CDATA[<br/>]]>			ui.currentPageIndex を使用して、現在のページ インデックスを取得します。<![CDATA[<br/>]]>			ui.contextRowMode を使用して、現在のコンテキスト行モードを取得します。</description>
       <codeSamples>
         <![CDATA[
       //Bind after initialization
@@ -1110,7 +1110,7 @@
         });]]></codeSamples>
     </event>
     <event name="pageIndexChanged" cancel="false" inherited="true">
-      <description>ページ インデックスが変更された後、ただしグリッド データの再バインドの前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.pageIndex を使用して、現在のページ インデックスを取得します。</description>
+      <description>ページ インデックスが変更された後、ただしグリッド データの再バインドの前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.pageIndex を使用して、現在のページ インデックスを取得します。</description>
       <codeSamples>
         <![CDATA[ 
        //Bind after initialization
@@ -1138,7 +1138,7 @@
       ]]></codeSamples>
     </event>
     <event name="pageIndexChanging" cancel="true" inherited="true">
-      <description>ページ インデックスが変更される前に発生するイベント。<![CDATA[<br/>]]>			ページ インデックスの変更をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentPageIndex を使用して、現在のページ インデックスを取得します。<![CDATA[<br/>]]>			ui.newPageIndex を使用して、新しいページ インデックスを取得します。</description>
+      <description>ページ インデックスが変更される前に発生するイベント。<![CDATA[<br/>]]>			ページ インデックスの変更をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentPageIndex を使用して、現在のページ インデックスを取得します。<![CDATA[<br/>]]>			ui.newPageIndex を使用して、新しいページ インデックスを取得します。</description>
       <codeSamples>
         <![CDATA[ 
       //Bind after initialization
@@ -1169,7 +1169,7 @@
       ]]></codeSamples>
     </event>
     <event name="pagerRendered" cancel="false" inherited="true">
-      <description>ページャーのフッターが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、グリッドのデータ ソースへの参照を取得します。</description>
+      <description>ページャーのフッターが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、グリッドのデータ ソースへの参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
        //Bind after initialization
@@ -1197,7 +1197,7 @@
       ]]></codeSamples>
     </event>
     <event name="pagerRendering" cancel="true" inherited="true">
-      <description>ページャー フッター (グリッド レコードの下の領域全体) が描画される前に発生するイベント。 <![CDATA[<br/>]]>			ページャーのフッターの描画をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、グリッドのデータ ソースへの参照を取得します。</description>
+      <description>ページャー フッター (グリッド レコードの下の領域全体) が描画される前に発生するイベント。 <![CDATA[<br/>]]>			ページャーのフッターの描画をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、グリッドのデータ ソースへの参照を取得します。</description>
       <codeSamples>
         <![CDATA[
        //Bind after initialization
@@ -1225,7 +1225,7 @@
       ]]></codeSamples>
     </event>
     <event name="pageSizeChanged" cancel="false" inherited="true">
-      <description>ページ サイズ ドロップダウンからページ サイズが変更された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.pageSize を使用して、現在のページ サイズを取得します。</description>
+      <description>ページ サイズ ドロップダウンからページ サイズが変更された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.pageSize を使用して、現在のページ サイズを取得します。</description>
       <codeSamples>
         <![CDATA[ 
        //Bind after initialization
@@ -1253,7 +1253,7 @@
       ]]></codeSamples>
     </event>
     <event name="pageSizeChanging" cancel="true" inherited="true">
-      <description>ページ サイズ ドロップダウンからページ サイズが変更されようとしているときに発生するイベント。<![CDATA[<br/>]]>			ページ サイズの変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentPageSize を使用して、現在のページ サイズを取得します。<![CDATA[<br/>]]>			ui.newPageSize を使用して、新しいページ サイズを取得します。</description>
+      <description>ページ サイズ ドロップダウンからページ サイズが変更されようとしているときに発生するイベント。<![CDATA[<br/>]]>			ページ サイズの変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentPageSize を使用して、現在のページ サイズを取得します。<![CDATA[<br/>]]>			ui.newPageSize を使用して、新しいページ サイズを取得します。</description>
       <codeSamples>
         <![CDATA[
        //Bind after initialization

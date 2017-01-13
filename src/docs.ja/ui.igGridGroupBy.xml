@@ -127,7 +127,7 @@
       ]]></codeSamples>
       <children>
         <option name="allowGrouping" type="bool" defValue="true">
-          <description>グループ化に参加する列を有効/無効にします。デフォルトでは、全ての列をグループ化できます。</description>
+          <description>グループ化に参加する列を有効/無効にします。デフォルトでは、すべての列をグループ化できます。</description>
           <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igGrid({
@@ -636,7 +636,7 @@
 		]]></codeSamples>
     </option>
     <option name="groupByUrlKey" type="string" defValue="null">
-      <description>GroupBy <![CDATA[<a href="ig.datasource#options:settings.sorting.expressions" target="_blank">expression</a>]]> を指定する URL param 名。groupByUrlKey, <![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKeyAscValue" target="_blank">groupByUrlKeyAscValue</a>]]> および <![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKeyDescValue" target="_blank">groupByUrlKeyDescValue</a>]]> を設定した場合、要求は?&amp;lt;groupByUrlKey&amp;gt;(&amp;lt;columnKey&amp;gt;)=&amp;lt;groupByUrlKeyAscValue/groupByUrlKeyDescValue&amp;gt; (例: ?groupby(col1)=asc)のようになります。そうでない場合、並べ替え params のための OData 変換が使用されます。</description>
+      <description>GroupBy <![CDATA[<a href="ig.datasource#options:settings.sorting.expressions" target="_blank">expression</a>]]> を指定する URL パラメーター名。groupByUrlKey, <![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKeyAscValue" target="_blank">groupByUrlKeyAscValue</a>]]> および <![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKeyDescValue" target="_blank">groupByUrlKeyDescValue</a>]]> を設定した場合、要求は次のようになります: ?&amp;lt;groupByUrlKey&amp;gt;(&amp;lt;columnKey&amp;gt;)=&amp;lt;groupByUrlKeyAscValue/groupByUrlKeyDescValue&amp;gt; (例: ?groupby(col1)=asc)。そうでない場合、並べ替えパラメーターのための OData 変換が使用されます。</description>
       <codeSamples>
                     <![CDATA[ 
       //Initialize
@@ -659,7 +659,7 @@
       ]]></codeSamples>
     </option>
     <option name="groupByUrlKeyAscValue" type="string" defValue="null">
-      <description>昇順のグループ化を示す URL param 値です。<![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKey" target="_blank">groupByUrlKey</a>]]> の場合、<![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKey" target="_blank">groupByUrlKey</a>]]>, groupByUrlKeyAscValue および <![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKeyDescValue" target="_blank">groupByUrlKeyDescValue</a>]]> を設定すると要求は: ?&amp;lt;groupByUrlKey&amp;gt;(&amp;lt;columnKey&amp;gt;)=&amp;lt;groupByUrlKeyAscValue/groupByUrlKeyDescValue&amp;gt; (例: ?groupby(col1)=asc) のようになります。</description>
+      <description>昇順のグループ化を示す URL パラメーター値です。<![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKey" target="_blank">groupByUrlKey</a>]]> の場合、<![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKey" target="_blank">groupByUrlKey</a>]]>, groupByUrlKeyAscValue および <![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKeyDescValue" target="_blank">groupByUrlKeyDescValue</a>]]> を設定すると要求は次のようになります: ?&amp;lt;groupByUrlKey&amp;gt;(&amp;lt;columnKey&amp;gt;)=&amp;lt;groupByUrlKeyAscValue/groupByUrlKeyDescValue&amp;gt; (例: ?groupby(col1)=asc)。</description>
       <codeSamples>
                     <![CDATA[ 
       //Initialize
@@ -682,7 +682,7 @@
       ]]></codeSamples>
     </option>
     <option name="groupByUrlKeyDescValue" type="string" defValue="null">
-      <description>降順のグループ化を示す URL param 値です。<![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKey" target="_blank">groupByUrlKey</a>]]> の場合、<![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKeyAscValue" target="_blank">groupByUrlKeyAscValue</a>]]> および groupByUrlKeyDescValue を設定すると ?&amp;lt;groupByUrlKey&amp;gt;(&amp;lt;columnKey&amp;gt;)=&amp;lt;groupByUrlKeyAscValue/groupByUrlKeyDescValue&amp;gt; (Example: ?groupby(col1)=asc) のようになります。</description>
+      <description>降順のグループ化を示す URL パラメーター値です。<![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKey" target="_blank">groupByUrlKey</a>]]> の場合、<![CDATA[<a href="ui.iggridgroupby#options:groupByUrlKeyAscValue" target="_blank">groupByUrlKeyAscValue</a>]]> および groupByUrlKeyDescValue を設定すると次のようになります: ?&amp;lt;groupByUrlKey&amp;gt;(&amp;lt;columnKey&amp;gt;)=&amp;lt;groupByUrlKeyAscValue/groupByUrlKeyDescValue&amp;gt; (Example: ?groupby(col1)=asc)。</description>
       <codeSamples>
                     <![CDATA[ 
        //Initialize
@@ -1476,7 +1476,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogButtonApplyClick" cancel="true">
-      <description>[適用] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>            グループ化される列の配列を取得するには ui.groupedColumns を使用します。<![CDATA[<br/>]]>            列レイアウトの配列を取得するには ui.groupedColumnLayouts を使用します。<![CDATA[<br/>]]>            並べ替えた列の配列を取得するには ui.sortingExpr を使用します。</description>
+      <description>[適用] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>            グループ化される列の配列を取得するには ui.groupedColumns を使用します。<![CDATA[<br/>]]>            列レイアウトの配列を取得するには ui.groupedColumnLayouts を使用します。<![CDATA[<br/>]]>            並べ替えた列の配列を取得するには ui.sortingExpr を使用します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialogbuttonapplyclick", function (evt, ui) {
@@ -1512,7 +1512,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogButtonResetClick" cancel="true">
-      <description>[リセット] ボタンがクリックされたときに発生されるイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>[リセット] ボタンがクリックされたときに発生されるイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialogbuttonresetclick", function (evt, ui) {
@@ -1539,7 +1539,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogClosed" cancel="false">
-      <description>モーダル ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialogclosed", function (evt, ui) {
@@ -1566,7 +1566,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogClosing" cancel="true">
-      <description>モーダル ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialogclosing", function (evt, ui) {
@@ -1593,7 +1593,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendered" cancel="false">
-      <description>モーダル ダイアログのコンテンツが描画された後に発生するイベント<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログのコンテンツが描画された後に発生するイベント<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialogcontentsrendered", function (evt, ui) {
@@ -1620,7 +1620,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendering" cancel="true">
-      <description>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialogcontentsrendering", function (evt, ui) {
@@ -1647,7 +1647,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogGroupColumn" cancel="false">
-      <description>モーダル ダイアログ内のグループ化される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            args.groupedColumns を使用して、現在の groupedColumns への参照を取得します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。</description>
+      <description>モーダル ダイアログ内のグループ化される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            args.groupedColumns を使用して、現在の groupedColumns への参照を取得します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialoggroupcolumn", function (evt, ui) {
@@ -1680,7 +1680,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogGroupingColumn" cancel="true">
-      <description>モーダル ダイアログ内のグループ化される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。</description>
+      <description>モーダル ダイアログ内のグループ化される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialoggroupingcolumn", function (evt, ui) {
@@ -1710,7 +1710,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogMoving" cancel="false">
-      <description>グループ化ダイアログの位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            列選択要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>            グループ化ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>            グループ化ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</description>
+      <description>グループ化ダイアログの位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            列選択要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>            グループ化ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>            グループ化ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialogmoving", function (evt, ui) {
@@ -1743,7 +1743,7 @@
         ]]></codeSamples>
     </event>
     <event name="modalDialogOpened" cancel="false">
-      <description>モーダル ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialogopened", function (evt, ui) {
@@ -1770,7 +1770,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogOpening" cancel="true">
-      <description>モーダル ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <description>モーダル ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialogopening", function (evt, ui) {
@@ -1797,7 +1797,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogSortGroupedColumn" cancel="true">
-      <description>モーダル ダイアログ内のグループ化を解除される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。<![CDATA[<br/>]]>            列を昇順または降順に並べ替えるかどうかを決定するには ui.isAsc を使用します。</description>
+      <description>モーダル ダイアログ内のグループ化を解除される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。<![CDATA[<br/>]]>            列を昇順または降順に並べ替えるかどうかを決定するには ui.isAsc を使用します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialogsortgroupecolumn", function (evt, ui) {
@@ -1833,7 +1833,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogUngroupColumn" cancel="false">
-      <description>モーダル ダイアログ内のグループ化を解除される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            args.groupedColumns を使用して、現在の groupedColumns への参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。</description>
+      <description>モーダル ダイアログ内のグループ化を解除される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            args.groupedColumns を使用して、現在の groupedColumns への参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialogungroupcolumn", function (evt, ui) {
@@ -1866,7 +1866,7 @@
       ]]></codeSamples>
     </event>
     <event name="modalDialogUngroupingColumn" cancel="true">
-      <description>モーダル ダイアログ内のグループ化を解除される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。</description>
+      <description>モーダル ダイアログ内のグループ化を解除される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。</description>
       <codeSamples><![CDATA[         
         //Bind after initialization
         $(document).delegate(".selector", "iggridgroupbymodaldialogungroupingcolumn", function (evt, ui) {

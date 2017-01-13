@@ -890,7 +890,7 @@
       ]]></codeSamples>
     </event>
     <event name="dropDownItemSelected" cancel="true" inherited="true">
-      <description>ドロップダウン リストが選択されるときに発生するイベント。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、編集可能な入力への参照を取得します。<![CDATA[<br/>]]>				ui.list を使用して、リスト コンテナーへの参照を取得します。 <![CDATA[<br/>]]>				ui.items を使用して、選択されたリスト項目への参照を取得します。</description>
+      <description>ドロップダウン リストが選択されるときに発生するイベント。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、編集可能な入力への参照を取得します。<![CDATA[<br/>]]>				ui.list を使用して、リスト コンテナーへの参照を取得します。 <![CDATA[<br/>]]>				ui.items を使用して、選択されたリスト項目への参照を取得します。</description>
       <codeSamples><![CDATA[
           $(document).delegate(".selector", "igcurrencyeditordropDownItemSelected", function (evt, ui) {
 
@@ -916,7 +916,7 @@
       ]]></codeSamples>
     </event>
     <event name="dropDownItemSelecting" cancel="true" inherited="true">
-      <description>ドロップダウン リストが選択されるときに発生するイベント。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、編集可能な入力への参照を取得します。<![CDATA[<br/>]]>				ui.list を使用して、リスト コンテナーへの参照を取得します。 <![CDATA[<br/>]]>				ui.item を使用して、選択されようとしているリスト項目への参照を取得します。</description>
+      <description>ドロップダウン リストが選択されるときに発生するイベント。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、編集可能な入力への参照を取得します。<![CDATA[<br/>]]>				ui.list を使用して、リスト コンテナーへの参照を取得します。 <![CDATA[<br/>]]>				ui.item を使用して、選択されようとしているリスト項目への参照を取得します。</description>
       <codeSamples><![CDATA[
           $(document).delegate(".selector", "igcurrencyeditordropDownItemSelecting", function (evt, ui) {
 
@@ -941,7 +941,7 @@
       ]]></codeSamples>
     </event>
     <event name="dropDownListClosed" cancel="false" inherited="true">
-      <description>ドロップダウン リストがすでに閉じているときに発生するイベント。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、編集可能な入力への参照を取得します。<![CDATA[<br/>]]>				ui.list を使用して、リスト コンテナーへの参照を取得します。</description>
+      <description>ドロップダウン リストがすでに閉じているときに発生するイベント。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、編集可能な入力への参照を取得します。<![CDATA[<br/>]]>				ui.list を使用して、リスト コンテナーへの参照を取得します。</description>
       <codeSamples><![CDATA[
              $(document).delegate(".selector", "igcurrencyeditordropDownListClosed", function (evt, ui) {                  
              
@@ -965,7 +965,7 @@
           ]]></codeSamples>
     </event>
     <event name="dropDownListClosing" cancel="true" inherited="true">
-      <description>ドロップダウン リストが閉じているときに発生するイベント。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、編集可能な入力への参照を取得します。<![CDATA[<br/>]]>				ui.list を使用して、リスト コンテナーへの参照を取得します。</description>
+      <description>ドロップダウン リストが閉じているときに発生するイベント。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、編集可能な入力への参照を取得します。<![CDATA[<br/>]]>				ui.list を使用して、リスト コンテナーへの参照を取得します。</description>
       <codeSamples><![CDATA[
              $(document).delegate(".selector", "igcurrencyeditordropDownListClosing", function (evt, ui) {                  
               
@@ -989,7 +989,7 @@
           ]]></codeSamples>
     </event>
     <event name="dropDownListOpened" cancel="false" inherited="true">
-      <description>ドロップダウン リストがすでに開いているときに発生するイベント。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、編集可能な入力への参照を取得します。<![CDATA[<br/>]]>				ui.list を使用して、リスト コンテナーへの参照を取得します。</description>
+      <description>ドロップダウン リストがすでに開いているときに発生するイベント。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、編集可能な入力への参照を取得します。<![CDATA[<br/>]]>				ui.list を使用して、リスト コンテナーへの参照を取得します。</description>
       <codeSamples><![CDATA[
              $(document).delegate(".selector", "igcurrencyeditordropDownListOpened", function (evt, ui) {                  
                 
@@ -1013,7 +1013,7 @@
           ]]></codeSamples>
     </event>
     <event name="dropDownListOpening" cancel="true" inherited="true">
-      <description>ドロップダウン リストが開いているときに発生するイベント。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、編集可能な入力への参照を取得します。<![CDATA[<br/>]]>				ui.list を使用して、リスト コンテナーへの参照を取得します。</description>
+      <description>ドロップダウン リストが開いているときに発生するイベント。 <![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、編集可能な入力への参照を取得します。<![CDATA[<br/>]]>				ui.list を使用して、リスト コンテナーへの参照を取得します。</description>
       <codeSamples><![CDATA[
              $(document).delegate(".selector", "igcurrencyeditordropDownListOpening", function (evt, ui) {                  
               
@@ -1054,7 +1054,7 @@
           ]]></codeSamples>
     </event>
     <event name="keydown" cancel="true" inherited="true">
-      <description>keydown イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
+      <description>keydown イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
       <codeSamples><![CDATA[
       $(document).delegate(".selector", "igcurrencyeditorkeydown", function (evt, ui) {
           //return browser event
@@ -1074,7 +1074,7 @@
       ]]></codeSamples>
     </event>
     <event name="keypress" cancel="true" inherited="true">
-      <description>keypress イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。<![CDATA[<br/>]]>				ui.key を元のエントリを置き換える別の文字に設定します。</description>
+      <description>keypress イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。<![CDATA[<br/>]]>				ui.key を元のエントリを置き換える別の文字に設定します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcurrencyeditorkeypress", function (evt, ui) {
             //return browser event
@@ -1096,7 +1096,7 @@
         ]]></codeSamples>
     </event>
     <event name="keyup" cancel="false" inherited="true">
-      <description>keyup イベントに対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
+      <description>keyup イベントに対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcurrencyeditorkeyup", function (evt, ui) {
             //return browser event
@@ -1118,7 +1118,7 @@
         ]]></codeSamples>
     </event>
     <event name="mousedown" cancel="false" inherited="true">
-      <description>ドロップダウン リストを含むエディターの任意の部分での mousedown に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <description>ドロップダウン リストを含むエディターの任意の部分での mousedown に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcurrencyeditormousedown", function (evt, ui) {
             //return browser event
@@ -1141,7 +1141,7 @@
         ]]></codeSamples>
     </event>
     <event name="mousemove" cancel="false" inherited="true">
-      <description>ドロップダウン リストを含むエディターの任意の部分での mousemove に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <description>ドロップダウン リストを含むエディターの任意の部分での mousemove に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcurrencyeditormousemove", function (evt, ui) {
             //return browser event
@@ -1164,7 +1164,7 @@
         ]]></codeSamples>
     </event>
     <event name="mouseout" cancel="false" inherited="true">
-      <description>ドロップダウン リストを含むエディターの任意の部分での mouseleave に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <description>ドロップダウン リストを含むエディターの任意の部分での mouseleave に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcurrencyeditormouseout", function (evt, ui) {
             //return browser event
@@ -1186,7 +1186,7 @@
         ]]></codeSamples>
     </event>
     <event name="mouseover" cancel="false" inherited="true">
-      <description>ドロップダウン リストを含むエディターの任意の部分での mouseover に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <description>ドロップダウン リストを含むエディターの任意の部分での mouseover に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
       <codeSamples><![CDATA[
       $(document).delegate(".selector", "igcurrencyeditormouseover", function (evt, ui) {
           //return browser event
@@ -1208,7 +1208,7 @@
       ]]></codeSamples>
     </event>
     <event name="mouseup" cancel="false" inherited="true">
-      <description>ドロップダウン リストを含むエディターの任意の部分での mouseup に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <description>ドロップダウン リストを含むエディターの任意の部分での mouseup に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
       <codeSamples><![CDATA[
       $(document).delegate(".selector", "igcurrencyeditormouseup", function (evt, ui) {
           //return browser event
@@ -1232,7 +1232,7 @@
         ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false" inherited="true">
-      <description>エディターの描画が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するエディターへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、エディター要素への参照を取得します。</description>
+      <description>エディターの描画が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するエディターへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、エディター要素への参照を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcurrencyeditorrendered", function (evt, ui) {
           
@@ -1247,7 +1247,7 @@
         ]]></codeSamples>
     </event>
     <event name="rendering" cancel="false" inherited="true">
-      <description>エディターの描画が完了する前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するエディターへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、エディター要素への参照を取得します。</description>
+      <description>エディターの描画が完了する前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するエディターへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、エディター要素への参照を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcurrencyeditorrendering", function (evt, ui) {
           
@@ -1262,7 +1262,7 @@
         ]]></codeSamples>
     </event>
     <event name="textChanged" cancel="false" inherited="true">
-      <description>エディター内のテキストが変更された後に発生するイベント。keyUp イベントが発生するときに発生できます。 <![CDATA[<br/>]]>				または、クリアボタンがクリックされたときまたはリストの項目がせんたくされたときに発生できます。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.text を使用して、新しいテキストを取得します。<![CDATA[<br/>]]>				古いテキストの取得に ui.oldText を使用します。</description>
+      <description>エディター内のテキストが変更された後に発生するイベント。keyUp イベントが発生するときに発生できます。 <![CDATA[<br/>]]>				または、クリアボタンがクリックされたときまたはリストの項目がせんたくされたときに発生できます。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.text を使用して、新しいテキストを取得します。<![CDATA[<br/>]]>				古いテキストの取得に ui.oldText を使用します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcurrencyeditortextChanged", function (evt, ui) {
           
@@ -1283,7 +1283,7 @@
         ]]></codeSamples>
     </event>
     <event name="valueChanged" cancel="false" inherited="true">
-      <description>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.originalValue を使用して、元の値を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</description>
+      <description>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.originalValue を使用して、元の値を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcurrencyeditorvaluechanged", function (evt, ui) {
 
@@ -1306,7 +1306,7 @@
         ]]></codeSamples>
     </event>
     <event name="valueChanging" cancel="true" inherited="true">
-      <description>エディター内の値が変更される前に発生するイベント。<![CDATA[<br/>]]>				変更をキャンセルするには、False を返します。<![CDATA[<br/>]]>				フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.originalValue を使用して、元の値を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</description>
+      <description>エディター内の値が変更される前に発生するイベント。<![CDATA[<br/>]]>				変更をキャンセルするには、False を返します。<![CDATA[<br/>]]>				フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.originalValue を使用して、元の値を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "igcurrencyeditorvaluechanging", function (evt, ui) {
 

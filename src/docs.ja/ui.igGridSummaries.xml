@@ -936,7 +936,7 @@ function CalculateOddSum (data) {
   </options>
   <events>
     <event name="dropDownCancelClicked" cancel="false">
-      <description>ドロップダウンで [キャンセル] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、[キャンセル] ボタンがクリックされた列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <description>ドロップダウンで [キャンセル] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、[キャンセル] ボタンがクリックされた列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridsummariesdropdowncancelclicked", function (evt, ui) { 
@@ -963,7 +963,7 @@ function CalculateOddSum (data) {
       ]]></codeSamples>
     </event>
     <event name="dropDownClosed" cancel="false">
-      <description>集計列のドロップダウンを閉じた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを閉じる列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <description>集計列のドロップダウンを閉じた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを閉じる列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridsummariesdropdownclosed", function (evt, ui) { 
@@ -990,7 +990,7 @@ function CalculateOddSum (data) {
 		 ]]></codeSamples>
     </event>
     <event name="dropDownClosing" cancel="true">
-      <description>集計列のドロップダウンが閉じ始める前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンを閉じるのをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを閉じる列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <description>集計列のドロップダウンが閉じ始める前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンを閉じるのをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを閉じる列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridsummariesdropdownclosing", function (evt, ui) { 
@@ -1017,7 +1017,7 @@ function CalculateOddSum (data) {
 	  ]]></codeSamples>
     </event>
     <event name="dropDownOKClicked" cancel="false">
-      <description>ドロップダウンで [OK] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、[OK] ボタンがクリックされた列キーを取得します。<![CDATA[<br/>]]>			ui.eventData を使用して、どの集計メソッドが選択されているか (いないか) のデータを取得します。イベント データの書式は {type = &quot;min&quot;; active: false}; です。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <description>ドロップダウンで [OK] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、[OK] ボタンがクリックされた列キーを取得します。<![CDATA[<br/>]]>			ui.eventData を使用して、どの集計メソッドが選択されているか (いないか) のデータを取得します。イベント データの書式は {type = &quot;min&quot;; active: false}; です。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridsummariesdropdownokclicked", function (evt, ui) { 
@@ -1047,7 +1047,7 @@ function CalculateOddSum (data) {
 	  ]]></codeSamples>
     </event>
     <event name="dropDownOpened" cancel="false">
-      <description>特定の列の集計ドロップダウンが開いた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを表示する列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <description>特定の列の集計ドロップダウンが開いた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを表示する列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridsummariesdropdownopened", function (evt, ui) { 
@@ -1074,7 +1074,7 @@ function CalculateOddSum (data) {
 	  ]]></codeSamples>
     </event>
     <event name="dropDownOpening" cancel="true">
-      <description>特定の列の集計に対してドロップダウンが開く前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンを開くのをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを閉じる列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <description>特定の列の集計に対してドロップダウンが開く前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンを開くのをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを閉じる列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridsummariesdropdownopening", function (evt, ui) { 
@@ -1101,7 +1101,7 @@ function CalculateOddSum (data) {
 	  ]]></codeSamples>
     </event>
     <event name="summariesCalculated" cancel="false">
-      <description>集計の計算が完了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.data を使用して、計算された集計値のデータを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <description>集計の計算が完了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.data を使用して、計算された集計値のデータを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridsummariessummariescalculated", function (evt, ui) { 
@@ -1128,7 +1128,7 @@ function CalculateOddSum (data) {
 	  ]]></codeSamples>
     </event>
     <event name="summariesCalculating" cancel="true">
-      <description>集計の計算が行われる前に発生するイベント。<![CDATA[<br/>]]>			集計の計算をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <description>集計の計算が行われる前に発生するイベント。<![CDATA[<br/>]]>			集計の計算をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridsummariessummariescalculating", function (evt, ui) { 
@@ -1152,7 +1152,7 @@ function CalculateOddSum (data) {
 	  ]]></codeSamples>
     </event>
     <event name="summariesMethodSelectionChanged" cancel="false">
-      <description>ユーザーがチェックボックスから集計メソッドを選択/選択解除するときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、集計メソッドの選択を変更した列の列キーを取得します。<![CDATA[<br/>]]>			ui.isSelected を使用して、メソッドを選択したかどうかを取得します。<![CDATA[<br/>]]>			ui.methodName を使用して、集計メソッドの名前を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <description>ユーザーがチェックボックスから集計メソッドを選択/選択解除するときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、集計メソッドの選択を変更した列の列キーを取得します。<![CDATA[<br/>]]>			ui.isSelected を使用して、メソッドを選択したかどうかを取得します。<![CDATA[<br/>]]>			ui.methodName を使用して、集計メソッドの名前を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridsummariessummariesmethodselectionchanged", function (evt, ui) { 
@@ -1185,7 +1185,7 @@ function CalculateOddSum (data) {
 	  ]]></codeSamples>
     </event>
     <event name="summariesToggled" cancel="false">
-      <description>集計行が切り替えられた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.isToShow を使用して、集計を表示したかどうかを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <description>集計行が切り替えられた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.isToShow を使用して、集計を表示したかどうかを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridsummariessummariestoggled", function (evt, ui) { 
@@ -1212,7 +1212,7 @@ function CalculateOddSum (data) {
 	  ]]></codeSamples>
     </event>
     <event name="summariesToggling" cancel="true">
-      <description>集計行の切り替えが開始する前に発生するイベント。 <![CDATA[<br/>]]>			集計の表示/非表示をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.isToShow を使用して、集計を表示したかどうかを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <description>集計行の切り替えが開始する前に発生するイベント。 <![CDATA[<br/>]]>			集計の表示/非表示をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.isToShow を使用して、集計を表示したかどうかを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
       <codeSamples><![CDATA[
         //Bind after initialization		
 		$(document).delegate(".selector", "iggridsummariessummariestoggling", function (evt, ui) { 

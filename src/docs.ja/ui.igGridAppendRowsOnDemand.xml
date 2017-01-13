@@ -240,7 +240,7 @@
   </options>
   <events>
     <event name="rowsRequested" cancel="false">
-      <description>要求された行がリモート エンドポイントから返された後で、グリッドがデータ バインドする前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridAppendRowsOnDemand への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.chunkIndex を使用して、現在の部分のインデックスを取得します。<![CDATA[<br/>]]>			ui.chunkSize を使用して、部分サイズを取得します。<![CDATA[<br/>]]>			ui.rows を使用して、要求された行を取得します。</description>
+      <description>要求された行がリモート エンドポイントから返された後で、グリッドがデータ バインドする前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridAppendRowsOnDemand への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.chunkIndex を使用して、現在の部分のインデックスを取得します。<![CDATA[<br/>]]>			ui.chunkSize を使用して、部分サイズを取得します。<![CDATA[<br/>]]>			ui.rows を使用して、要求された行を取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridappendrowsondemandrowsrequested", function (evt, ui) {
@@ -273,7 +273,7 @@
       ]]></codeSamples>
     </event>
     <event name="rowsRequesting" cancel="true">
-      <description>行がリモート エンドポイントから要求される前に発生するイベント。<![CDATA[<br/>]]>			行の要求をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridAppendRowsOnDemand への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.chunkIndex を使用して、次の部分のインデックスを取得します。<![CDATA[<br/>]]>			ui.chunkSize を使用して、部分サイズを取得します。</description>
+      <description>行がリモート エンドポイントから要求される前に発生するイベント。<![CDATA[<br/>]]>			行の要求をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridAppendRowsOnDemand への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.chunkIndex を使用して、次の部分のインデックスを取得します。<![CDATA[<br/>]]>			ui.chunkSize を使用して、部分サイズを取得します。</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
         $(document).delegate(".selector", "iggridappendrowsondemandrowsrequesting", function (evt, ui) {

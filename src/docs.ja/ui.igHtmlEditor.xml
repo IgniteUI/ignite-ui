@@ -395,7 +395,7 @@
       ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>HTML エディター ウィジェット全体がレンダリングされた後に発生するイベント。</description>
+      <description>HTML エディター ウィジェットが描画された後に発生するイベント。</description>
       <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igHtmlEditor({
@@ -413,7 +413,7 @@
       ]]></codeSamples>
     </event>
     <event name="rendering" cancel="false">
-      <description>HTML エディター ウィジェットのレンダリングが完了する前に発生するイベント。</description>
+      <description>HTML エディター ウィジェットが描画される前に発生するイベント。</description>
       <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igHtmlEditor({
@@ -522,7 +522,7 @@
       ]]></codeSamples>
     </event>
     <event name="workspaceResized" cancel="false">
-      <description>イベントは、ワークスペースのサイズ変更の後に発生されます。</description>
+      <description>ワークスペースのサイズ変更後に発生するイベント。</description>
       <codeSamples>
         <![CDATA[ 
             //Initialize

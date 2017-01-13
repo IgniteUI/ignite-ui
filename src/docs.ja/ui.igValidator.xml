@@ -533,7 +533,7 @@
   </options>
   <events>
     <event name="error" cancel="false">
-      <description>無効なフィールドの場合、値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。<![CDATA[<br/>]]>			ui.message を使用して、メッセージのテキストを取得します。<![CDATA[<br/>]]>                ui.rule は (ある場合) 検証を失敗したルールの名前に設定されます。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
+      <description>無効なフィールドの場合、値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。<![CDATA[<br/>]]>			ui.message を使用して、メッセージのテキストを取得します。<![CDATA[<br/>]]>                ui.rule は (ある場合) 検証を失敗したルールの名前に設定されます。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
       <codeSamples><![CDATA[ 
             $(document).delegate(".selector", "igvalidatorerror", function (evt, ui) {
  
@@ -561,7 +561,7 @@
       ]]></codeSamples>
     </event>
     <event name="errorHidden" cancel="false">
-      <description>エラー メッセージが非表示になった後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
+      <description>エラー メッセージが非表示になった後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
       <codeSamples><![CDATA[
       $(document).delegate(".selector", "igvalidatorerrorhidden", function (evt, ui) {
  
@@ -585,7 +585,7 @@
       ]]></codeSamples>
     </event>
     <event name="errorHiding" cancel="true">
-      <description>エラー メッセージが非表示になる前に発生するイベント。<![CDATA[<br/>]]>                エラー メッセージを表示し続けるには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
+      <description>エラー メッセージが非表示になる前に発生するイベント。<![CDATA[<br/>]]>                エラー メッセージを表示し続けるには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
       <codeSamples><![CDATA[ 
       $(document).delegate(".selector", "igvalidatorerrorhiding", function (evt, ui) {
  
@@ -609,7 +609,7 @@
       ]]></codeSamples>
     </event>
     <event name="errorShowing" cancel="true">
-      <description>エラー メッセージが表示される前に発生するイベント。<![CDATA[<br/>]]>                エラー メッセージが表示されないようにするには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
+      <description>エラー メッセージが表示される前に発生するイベント。<![CDATA[<br/>]]>                エラー メッセージが表示されないようにするには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
       <codeSamples><![CDATA[ 
       $(document).delegate(".selector", "igvalidatorerrorshowing", function (evt, ui) {
  
@@ -633,7 +633,7 @@
       ]]></codeSamples>
     </event>
     <event name="errorShown" cancel="false">
-      <description>エラー メッセージが表示された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
+      <description>エラー メッセージが表示された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
       <codeSamples><![CDATA[ 
       $(document).delegate(".selector", "igvalidatorerrorshown", function (evt, ui) {
  
@@ -657,7 +657,7 @@
       ]]></codeSamples>
     </event>
     <event name="formError" cancel="false">
-      <description>フォームの送信イベントで検証を失敗した後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。</description>
+      <description>フォームの送信イベントで検証を失敗した後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
             $(document).delegate(".selector", "igvalidatorformerror", function (evt, ui) {
  
@@ -677,7 +677,7 @@
       ]]></codeSamples>
     </event>
     <event name="formSuccess" cancel="false">
-      <description>フォームの送信イベントで検証を成功にした後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。</description>
+      <description>フォームの送信イベントで検証を成功にした後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
             $(document).delegate(".selector", "igvalidatorformsuccess", function (evt, ui) {
  
@@ -697,7 +697,7 @@
       ]]></codeSamples>
     </event>
     <event name="formValidated" cancel="false">
-      <description>フォームの送信イベントで検証後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。<![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。</description>
+      <description>フォームの送信イベントで検証後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。<![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。</description>
       <codeSamples><![CDATA[ 
             $(document).delegate(".selector", "igvalidatorformvalidated", function (evt, ui) {
  
@@ -719,7 +719,7 @@
       ]]></codeSamples>
     </event>
     <event name="formValidating" cancel="true">
-      <description>フォームの送信イベントを処理する前に Validator インスタンス レベルにトリガーされるイベント。 <![CDATA[<br/>]]>                検証をスキップし、その他の検証コントロールがエラーを返さない場合、送信を許可することを可能になるために false を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。</description>
+      <description>フォームの送信イベントを処理する前に Validator インスタンス レベルにトリガーされるイベント。 <![CDATA[<br/>]]>                検証をスキップし、その他の検証コントロールがエラーを返さない場合、送信を許可することを可能になるために false を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
             $(document).delegate(".selector", "igvalidatorformvalidating", function (evt, ui) {
  
@@ -739,7 +739,7 @@
       ]]></codeSamples>
     </event>
     <event name="success" cancel="false">
-      <description>有効なフィールドの場合、値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
+      <description>有効なフィールドの場合、値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
       <codeSamples><![CDATA[
             $(document).delegate(".selector", "igvalidatorsuccess", function (evt, ui) {
  
@@ -763,7 +763,7 @@
       ]]></codeSamples>
     </event>
     <event name="successHidden" cancel="false">
-      <description>成功メッセージが非表示になった後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
+      <description>成功メッセージが非表示になった後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
       <codeSamples><![CDATA[ 
             $(document).delegate(".selector", "igvalidatorsuccesshidden", function (evt, ui) {
  
@@ -787,7 +787,7 @@
       ]]></codeSamples>
     </event>
     <event name="successHiding" cancel="true">
-      <description>成功メッセージが非表示になる前に発生するイベント。<![CDATA[<br/>]]>                成功メッセージを表示し続けるには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
+      <description>成功メッセージが非表示になる前に発生するイベント。<![CDATA[<br/>]]>                成功メッセージを表示し続けるには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
       <codeSamples><![CDATA[ 
             $(document).delegate(".selector", "igvalidatorsuccesshiding", function (evt, ui) {
  
@@ -811,7 +811,7 @@
       ]]></codeSamples>
     </event>
     <event name="successShowing" cancel="true">
-      <description>成功メッセージが表示される前に発生するイベント。<![CDATA[<br/>]]>                成功メッセージが表示されないようにするには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
+      <description>成功メッセージが表示される前に発生するイベント。<![CDATA[<br/>]]>                成功メッセージが表示されないようにするには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
       <codeSamples><![CDATA[ 
             $(document).delegate(".selector", "igvalidatorsuccessshowing", function (evt, ui) {
  
@@ -835,7 +835,7 @@
       ]]></codeSamples>
     </event>
     <event name="successShown" cancel="false">
-      <description>成功メッセージが表示された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
+      <description>成功メッセージが表示された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
       <codeSamples><![CDATA[ 
             $(document).delegate(".selector", "igvalidatorsuccessshown", function (evt, ui) {
  
@@ -859,7 +859,7 @@
       ]]></codeSamples>
     </event>
     <event name="validated" cancel="false">
-      <description>値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。<![CDATA[<br/>]]>			ui.message を使用して、メッセージのテキストを取得します。<![CDATA[<br/>]]>                ui.rule は (ある場合) 検証を失敗したルールの名前に設定されます。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
+      <description>値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。<![CDATA[<br/>]]>			ui.message を使用して、メッセージのテキストを取得します。<![CDATA[<br/>]]>                ui.rule は (ある場合) 検証を失敗したルールの名前に設定されます。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
       <codeSamples><![CDATA[ 
             $(document).delegate(".selector", "igvalidatorvalidated", function (evt, ui) {
  
@@ -887,7 +887,7 @@
       ]]></codeSamples>
     </event>
     <event name="validating" cancel="true">
-      <description>検証時、デフォルトの検証ロジックが適用される前に発生するイベント。<![CDATA[<br/>]]>                イベントをキャンセルし、フィールドを有効として実行するために false を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
+      <description>検証時、デフォルトの検証ロジックが適用される前に発生するイベント。<![CDATA[<br/>]]>                イベントをキャンセルし、フィールドを有効として実行するために false を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</description>
       <codeSamples><![CDATA[ 
             $(document).delegate(".selector", "igvalidatorvalidating", function (evt, ui) {
  

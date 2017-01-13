@@ -884,7 +884,7 @@ $(".selector").igCategoryChart("option", "transitionDuration", 500);
 ]]></codeSamples>
     </option>
     <option name="transitionEasingFunction" type="object" defValue="null">
-      <description>データが変更されているときにシリーズ プロットのアニメーションに使用されるイージング関数を取得または設定します。<![CDATA[<br/>]]>	既知の値である 「リニア」または「キュービック」の 1 つとして設定できます。または、単一の数値パラメーターを取得して数値を返すイージング関数に設定できます。</description>
+      <description>データが変更されているときにシリーズ プロットのアニメーションに使用されるイージング関数を取得または設定します。<![CDATA[<br/>]]>	既知の値 linear または cubic のいずれかに設定することができます。または、単一の数値パラメーターを取り、数値を返すイージング関数に設定することもできます。</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igCategoryChart({

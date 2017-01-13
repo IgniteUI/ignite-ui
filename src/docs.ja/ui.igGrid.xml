@@ -144,7 +144,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="autoCommit" type="bool" defValue="false">
-      <description>行またはセルを編集するとトランザクションをクライアント データソースに自動的にコミットします。その場合も、<![CDATA[<a href="ui.iggrid#methods:saveChanges" target="_blank">saveChanges</a>]]> サーバーサイト データソースにトランザクションをコミットするために呼び出しを実行する必要があります。</description>
+      <description>行またはセルを編集するとトランザクションをクライアント データソースに自動的にコミットします。その場合も、トランザクションをサーバー側のデータソースにコミットするために、<![CDATA[<a href="ui.iggrid#methods:saveChanges" target="_blank">saveChanges</a>]]> 呼び出しを実行する必要があります。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -196,7 +196,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="autoGenerateColumns" type="bool" defValue="true">
-      <description><![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> コレクションが定義されていない場合、<![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> は <![CDATA[<a href="ui.iggrid#events:dataRendering" target="_blank">dataRendering</a>]]> イベントが発生される前にデータソースからインファーされます。開発者は<![CDATA[<a href="ui.iggrid#events:dataRendering" target="_blank">dataRendering</a>]]> の編集で <![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> コレクション使用できます。autoGenerateColumns が明示的に設定されていて、<![CDATA[<a href="ui.iggrid#options:columns" target="_blank">列</a>]]> に少なくとも 1 列定義されている場合、autoGenerateColumns は自動的に false に設定されます。<![CDATA[<br/>]]>				autoGenerateColumns が true で列が自動生成列に定義された列がある場合に明示的に定義したあとに描画します。<![CDATA[<br/>]]>			自動生成列に幅が定義されないため、<![CDATA[<a href="ui.iggrid#options:defaultColumnWidth" target="_blank">defaultColumnWidth</a>]]> の設定も検討してください。</description>
+      <description><![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> コレクションが定義されておらず、autoGenerateColumns が true に設定された場合、<![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> は <![CDATA[<a href="ui.iggrid#events:dataRendering" target="_blank">dataRendering</a>]]> イベントが発生される前にデータソースから暗示されます。暗示された <![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> コレクションは <![CDATA[<a href="ui.iggrid#events:dataRendering" target="_blank">dataRendering</a>]]> で変更できます。autoGenerateColumns が明示的に設定されておらず、<![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> に少なくとも 1 つの列が定義されている場合、autoGenerateColumns は自動的に false に設定されます。<![CDATA[<br/>]]> autoGenerateColumns が true で列が自動生成列に定義された列がある場合、明示的に定義した後に描画されます。<![CDATA[<br/>]]>			自動生成列に幅が定義されないため、<![CDATA[<a href="ui.iggrid#options:defaultColumnWidth" target="_blank">defaultColumnWidth</a>]]> の設定も検討してください。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -235,7 +235,7 @@
           <description>行の平均幅は数値 (25) として設定できます。</description>
         </choice>
       </choices>
-      <description><![CDATA[<a href="ui.iggrid#options:rowVirtualization" target="_blank">rowVirtualization</a>]]> - <![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">fixed モード</a>]]>で使用されます。これは列幅の平均値 (デフォルトでピクセル単位) で、エンドユーザーがスクロールするときに何行描画するかを計算するために使用されます。また、すべての行の高さは自動的にこの値に設定されます。</description>
+      <description><![CDATA[<a href="ui.iggrid#options:rowVirtualization" target="_blank">rowVirtualization</a>]]> - <![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">fixed モード</a>]]>で使用されます。これは、エンド ユーザーがスクロールするときに描画する行の数を計算するために使用されるピクセル単位 (デフォルト) の平均値です。また、すべての行の高さが自動的にこの値に設定されます。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -304,7 +304,7 @@
 					 ]]></codeSamples>
         </option>
         <option name="columnCssClass" type="string" defValue="null">
-          <description>この列のデータ セルに適用される CSS クラスのスペースで分割されたリスト。このクラスは、テンプレートにすべての &amp;lt;td&amp;gt; 定義を含む列<![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">テンプレート</a>]]>が定義されている列がある場合、適用されません。 </description>
+          <description>この列のデータ セルに適用される CSS クラスのスペースで分割されたリスト。このクラスは、テンプレートに完全な &amp;lt;td&amp;gt; 定義を含む列 <![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">template</a>]]> が定義されている列がある場合、適用されません。 </description>
           <codeSamples><![CDATA[ 
 						<style>
 							.colStyle {
@@ -390,7 +390,7 @@
 					 ]]></codeSamples>
         </option>
         <option name="format" type="string" defValue="null">
-          <description>列のセルの書式タイプを取得または設定します。デフォルト値は null です。書式指定子の詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/formatting-dates-numbers-and-strings" target="_blank">日付、数値、および文字列の書式設定</a>]]> を参照してください。<![CDATA[<br/>]]><![CDATA[<br/>]]>						dataType が "date" の場合、次の書式がサポートされます。"date", "dateLong", "dateTime", "time", "timeLong", "MM/dd/yyyy", "MMM-d, yy, h:mm:ss tt", "dddd d MMM" など。<![CDATA[<br/>]]>						dataType が "number" の場合、次の書式がサポートされます。 "number", "currency", "percent", "int", "double", "0.00", "#.0####", "0", "#.#######" など。<![CDATA[<br/>]]>						dataType が "double" の場合、次の書式がサポートされます。値は数値と類似しますが、10 進数の最大数があります。<![CDATA[<br/>]]>						数値および日付の書式パターンおよびルールは $.ig.regional.defaults オブジェクトで定義されます。<![CDATA[<br/>]]>						dataType が "string" または設定されていない場合、可能性のある書式は "{0}" フラグの代用で描画されます。たとえば、書式が Name: {0} に設定されていて、セル値が  Bob の場合、値は Name: Bob として表示されます。<![CDATA[<br/>]]>						値が checkbox に設定される場合、グリッドの renderCheckboxes オプションを無視し、チェックボックスが常に使用されます。列の dataType オプションが bool に設定される場合のみに影響します。</description>
+          <description>列のセルの書式タイプを取得または設定します。デフォルト値は null です。書式指定子の詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/formatting-dates-numbers-and-strings" target="_blank">日付、数値、および文字列の書式設定</a>]]> を参照してください。<![CDATA[<br/>]]><![CDATA[<br/>]]>						dataType が "date" の場合、次の書式がサポートされます。"date", "dateLong", "dateTime", "time", "timeLong", "MM/dd/yyyy", "MMM-d, yy, h:mm:ss tt", "dddd d MMM" など。<![CDATA[<br/>]]>						dataType が "number" の場合、次の書式がサポートされます。 "number", "currency", "percent", "int", "double", "0.00", "#.0####", "0", "#.#######" など。<![CDATA[<br/>]]>						"double" の値は "number" と同様ですが、小数点以下の桁数に制限はありません。<![CDATA[<br/>]]>						数値および日付の書式パターンおよびルールは $.ig.regional.defaults オブジェクトで定義されます。<![CDATA[<br/>]]>						dataType が "string" または設定されていない場合、可能性のある書式は "{0}" フラグの代用で描画されます。たとえば、書式が Name: {0} に設定されていて、セル値が  Bob の場合、値は Name: Bob として表示されます。<![CDATA[<br/>]]>						値が checkbox に設定される場合、グリッドの renderCheckboxes オプションを無視し、チェックボックスが常に使用されます。列の dataType オプションが bool に設定される場合のみに影響します。</description>
           <codeSamples><![CDATA[ 
 						// Initialize
 						$(".selector").igGrid({
@@ -438,7 +438,7 @@
               <description>JavaScript 関数への参照。</description>
             </choice>
           </choices>
-          <description>JavaScript への参照または同じ行の他のセルの値に基づいて現在のセルの値を計算する JavaScript 機能の名前。Used with <![CDATA[<a href="ui.iggrid#options:columns.unbound" target="_blank">unbound columns</a>]]>.</description>
+          <description>同じ行の他のセル値に基づいて現在のセルの値を計算するJavaScript関数への参照または名前。<![CDATA[<a href="ui.iggrid#options:columns.unbound" target="_blank">unbound columns</a>]]> で使用されます。</description>
           <codeSamples><![CDATA[ 
 						// Initialize
 						$(".selector").igGrid({
@@ -482,7 +482,7 @@
 					 ]]></codeSamples>
         </option>
         <option name="groupOptions" type="object" defValue="{}">
-          <description>縮小可能な列の構成に使用されるオプション。 <![CDATA[<a href="ui.iggrid#options:columns.group" target="_blank">groups</a>]]>.</description>
+          <description>縮小可能な列 <![CDATA[<a href="ui.iggrid#options:columns.group" target="_blank">groups</a>]]> の構成に使用されるオプション。</description>
           <codeSamples><![CDATA[ 
                         //Initialize
                         $(".selector").igGrid({
@@ -710,7 +710,7 @@
 					 ]]></codeSamples>
         </option>
         <option name="hidden" type="bool" defValue="false">
-          <description>列の初期表示状態 (表示/非表示)。非表示機能が有効ではなくても列を非表示にすることができますが、非表示にするための UI はありません。非表示機能のオプションで列を非表示として定義することもでき、これらの定義が優先されます。</description>
+          <description>列の初期表示状態 (表示/非表示)。非表示機能が有効ではなくても列を非表示にすることができますが、表示にするための UI はありません。非表示機能のオプションで列を非表示として定義することもでき、これらの定義が優先されます。</description>
           <codeSamples><![CDATA[ 
 						// Initialize
 						$('.selector').igGrid({
@@ -726,7 +726,7 @@
 					 ]]></codeSamples>
         </option>
         <option name="key" type="string" defValue="null">
-          <description>列がバインドされるデータ ソースのプロパティ。列の識別に使用されます。columnByKey などのAPI メソッドで特定の列を見つけます。 <![CDATA[<a href="ui.iggrid#methods:columnByKey" target="_blank">columnByKey</a>]]>.</description>
+          <description>列がバインドされるデータ ソースのプロパティ。また、<![CDATA[<a href="ui.iggrid#methods:columnByKey" target="_blank">columnByKey</a>]]> などの API メソッドを使用して列を識別し、特定の列を検索するために使用されます。</description>
           <codeSamples><![CDATA[ 
 						// Initialize
 						$(".selector").igGrid({
@@ -750,7 +750,7 @@
               <description>マッパー関数への参照。</description>
             </choice>
           </choices>
-          <description>このオプションは、<![CDATA[<a href="ui.iggrid#options:columns.dataType" target="_blank">dataType</a>]]> オブジェクトのある列のみ適用されます。戻り値がこのフィールドに関連するすべてのデータ操作で使用されるデータ レコードからの複合データ抽出のために使用される関数 (文字列または関数) への参照です。詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#defining-mapper" target="_blank">列マッパーを設定する方法の例</a>]]>を参照してください。</description>
+          <description>このオプションは、<![CDATA[<a href="ui.iggrid#options:columns.dataType" target="_blank">dataType</a>]]> オブジェクトのある列のみ適用されます。データレコードからの複雑なデータ抽出に使用される関数への参照、または関数の名前。戻り値はこの列に関連付けられたすべてのデータ操作に使用され、セル値として表示されます。詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#defining-mapper" target="_blank">列マッパーを設定する方法の例</a>]]>を参照してください。</description>
           <codeSamples><![CDATA[ 
 						//Initialize
 						$(".selector").igGrid({
@@ -905,7 +905,7 @@
         <option name="width" type="enumeration" defValue="null">
           <choices>
             <choice name="string" type="string">
-              <description>列幅は、セルおよびヘッダー コンテンツに基づいて自動サイズ調整するために pixels (px)、percentage (%)、または '*' で設定できます。</description>
+              <description>列幅は、ピクセル (px) およびパーセンテージ (％) で設定します。セルとヘッダーのコンテンツに基づいて自動サイズ調整するには、'*' を設定します。</description>
             </choice>
             <choice name="number" type="number">
               <description>列幅は数値として設定できます。</description>
@@ -928,7 +928,7 @@
       </children>
     </option>
     <option name="columnVirtualization" type="bool" defValue="false">
-      <description>行のみの可視化を有効にします。列仮想化が固定行仮想化のみで有効です。columnVirtualization を true に設定すると<![CDATA[<a href="ui.iggrid#options:virtualization" target="_blank">仮想化</a>]]> を自動的に true に設定して <![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">virtualizationMode</a>]]> は fixed に設定します。</description>
+      <description>列のみの可視化を有効にします。列の仮想化は、固定行仮想化でのみで有効です。columnVirtualization を true に設定すると<![CDATA[<a href="ui.iggrid#options:virtualization" target="_blank">virtualization</a>]]> が自動的に true に設定され <![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">virtualizationMode</a>]]> は fixed に設定されます。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -940,7 +940,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="dataSource" type="object" defValue="null">
-      <description>$.ig.DataSource <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> で受け取られる有効なデータ ソース、または $.ig.DataSource 自身のインスタンス。</description>
+      <description><![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> が受け取る任意の有効なデータソース、または $.ig.DataSource 自体のインスタンスにすることができます。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -1015,7 +1015,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="enableResizeContainerCheck" type="bool" defValue="true">
-      <description><![CDATA[<a href="ui.iggrid#options:width" target="_blank">幅</a>]]>および/または<![CDATA[<a href="ui.iggrid#options:height" target="_blank"高さ</a>]]>をパーセント (%) で設定した際にグリッドの親 DOM コンテナーがサイズ変更されるときのグリッドのディメンションの調整を有効または無効にします。</description>
+      <description><![CDATA[<a href="ui.iggrid#options:width" target="_blank">幅</a>]]>および/または<![CDATA[<a href="ui.iggrid#options:height" target="_blank">高さ</a>]]>をパーセント (%) で設定した際にグリッドの親 DOM コンテナーがサイズ変更されるときのグリッドのディメンションの調整を有効または無効にします。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -1116,7 +1116,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="fixedHeaders" type="bool" defValue="true">
-      <description>このオプションが True の場合、ヘッダーが固定されるので、グリッド データのみがスクロール可能です。もし <![CDATA[<a href="ui.iggrid#options:virtualization" target="_blank">仮想化</a>]]> 仮想化が有効な場合、fixedHeaders は、どの値が設定されていても常に True として機能します。</description>
+      <description>このオプションが True の場合、ヘッダーが固定されるので、グリッド データのみがスクロール可能です。もし <![CDATA[<a href="ui.iggrid#options:virtualization" target="_blank">仮想化</a>]]> が有効な場合、fixedHeaders は、どの値が設定されていても常に True として機能します。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -1130,13 +1130,13 @@
     <option name="height" type="enumeration" defValue="null">
       <choices>
         <choice name="string" type="string">
-          <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
+          <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます。</description>
         </choice>
         <choice name="number" type="number">
           <description>ウィジェットの高さは数値として設定できます。</description>
         </choice>
         <choice name="null" type="object">
-          <description>will stretch vertically to fit data.</description>
+          <description>データに合わせて垂直に拡張します。</description>
         </choice>
       </choices>
       <description>これは、データ行のあるスクロール コンテナー、ヘッダー、フッター、フィルター行など (もしあれば)、すべての UI 要素を含むグリッドの合計の高さです。 詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">igGrid の高さの設定</a>]]>を参照してください。</description>
@@ -1176,7 +1176,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="mergeUnboundColumns" type="bool" defValue="false">
-      <description>データ ソースがリモートの場合、データソース内に非バインド列を結合します。True の場合、非バインド列はランタイムでサーバーのデータソースに結合されます。注: データ ソースは新しいデータで拡張されるため、データが大きい場合はパフォーマンスに影響がある場合があります。mergeUnboundColumns が false の場合、非バインド データが送信されてクライアントで結合されます。この要素は  によって使用されます。詳細については<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-developing-asp-net-mvc-applications-with-iggrid" target="_blank">igGrid MVC ヘルパー</a>]]><![CDATA[<br/>]]>および<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-unboundcolumns-populating-with-data-remotely" target="_blank">非バインド列をリモートに生成 (igGrid)</a>]]>を参照してください。</description>
+      <description>データ ソースがリモートの場合、データソース内に非バインド列を結合します。True の場合、非バインド列はランタイムでサーバーのデータソースに結合されます。注: データ ソースは新しいデータで拡張されるため、データが大きい場合はパフォーマンスに影響がある場合があります。mergeUnboundColumns が false の場合、非バインド データが送信されてクライアントで結合されます。この要素は <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-developing-asp-net-mvc-applications-with-iggrid" target="_blank">igGrid MVC  ヘルパー</a>]]> によって使用されます。<![CDATA[<br/>]]> 詳細については<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-unboundcolumns-populating-with-data-remotely" target="_blank">非バインド列をリモートに生成 (igGrid)</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -1259,7 +1259,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="responseTotalRecCountKey" type="string" defValue="null">
-      <description>See <![CDATA[<a href="ig.datasource#options:settings.responseTotalRecCountKey" target="_blank">$.ig.DataSource responseTotalRecCountKey</a>]]>.サーバー上のレコード総数を指定する応答内のプロパティです。</description>
+      <description><![CDATA[<a href="ig.datasource#options:settings.responseTotalRecCountKey" target="_blank">$.ig.DataSource responseTotalRecCountKey</a>]]>を参照してください。サーバー上のレコード総数を指定する応答内のプロパティです。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -1296,7 +1296,7 @@
 			 ]]></codeSamples>
       <children>
         <option name="contentSerializer" type="function" defValue="null">
-          <description>サーバーに送信したコンテンツをシリアル化するカスタム関数を指定します。単一のオブジェクトまたはオブジェクトの配列を取得して文字列を返します。指定されていない場合、JSON.stringify() は使用されます。</description>
+          <description>サーバーに送信するコンテンツをシリアル化するカスタム関数を指定します。単一のオブジェクトまたはオブジェクトの配列を受け入れ文字列を返します。指定されていない場合、JSON.stringify() が使用されます。</description>
           <codeSamples><![CDATA[ 
 					//Initialize
 					$(".selector").igGrid({
@@ -1344,7 +1344,7 @@
 				 ]]></codeSamples>
           <children>
             <option name="batch" type="bool" defValue="false">
-              <description>作成要求がバッチで送信するかどうかを指定します。</description>
+              <description>作成要求がバッチで送信されるどうかを指定します。</description>
               <codeSamples><![CDATA[ 
 						//Initialize
 						$(".selector").igGrid({
@@ -1379,7 +1379,7 @@
 					 ]]></codeSamples>
             </option>
             <option name="url" type="string" defValue="null">
-              <description>作成要求に送信するリモート URL を指定します。バッチおよび非バッチのために使用されます。ただし、テンプレートも設定される場合、この URL はバッチ要求のみに使用されます。</description>
+              <description>作成要求を送信するリモート URL を指定します。バッチおよび非バッチの両方で使用されますが、テンプレートも設定されている場合、この URL はバッチ要求にのみ使用されます。</description>
               <codeSamples><![CDATA[ 
 						//Initialize
 						$(".selector").igGrid({
@@ -1432,7 +1432,7 @@
           ]]></codeSamples>
           <children>
             <option name="batch" type="bool" defValue="false">
-              <description>更新要求がバッチで送信するかどうかを指定します。</description>
+              <description>更新要求がバッチで送信されるかどうかを指定します。</description>
               <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -1467,7 +1467,7 @@
               ]]></codeSamples>
             </option>
             <option name="url" type="string" defValue="null">
-              <description>削除要求に送信するリモート URL を指定します。バッチおよび非バッチのために使用されます。ただし、テンプレートも設定される場合、この URL はバッチ要求のみに使用されます。</description>
+              <description>削除要求を送信するリモート URL を指定します。バッチおよび非バッチのために使用されますが、テンプレートも設定される場合、この URL はバッチ要求のみに使用されます。</description>
               <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -1505,7 +1505,7 @@
           ]]></codeSamples>
           <children>
             <option name="batch" type="bool" defValue="false">
-              <description>更新要求がバッチで送信するかどうかを指定します。</description>
+              <description>更新要求がバッチで送信されるかどうかを指定します。</description>
               <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -1540,7 +1540,7 @@
               ]]></codeSamples>
             </option>
             <option name="url" type="string" defValue="null">
-              <description>更新要求に送信するリモート URL を指定します。バッチおよび非バッチのために使用されます。ただし、テンプレートも設定される場合、この URL はバッチ要求のみに使用されます。</description>
+              <description>削除要求を送信するリモート URL を指定します。バッチおよび非バッチの両方で使用されますが、テンプレートも設定されている場合、この URL はバッチ要求にのみ使用されます。 </description>
               <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -1562,7 +1562,7 @@
       </children>
     </option>
     <option name="rowVirtualization" type="bool" defValue="false">
-      <description>行のみの可視化を有効にします。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-virtualization-overview" target="_blank">igGrid の行仮想化の設定</a>]]>を参照してください。</description>
+      <description>行のみの仮想化を有効にします。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-virtualization-overview" target="_blank">igGrid の行仮想化の設定</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -1700,7 +1700,7 @@
 				 ]]></codeSamples>
         </option>
         <option name="smoothingStep" type="number" defValue="1">
-          <description>マウス ホイールを一度使用した場合にスクロールするピクセルを決定する修飾子を取得または設定します。スムーズ スクロール動作のみで使用されます。 <![CDATA[<a href="ui.iggrid#options:scrollSettings.smoothing" target="_blank">smooth scrolling behavior</a>]]>.</description>
+          <description>マウス ホイールを一度使用した場合にスクロールするピクセルを決定する修飾子を取得または設定します。<![CDATA[<a href="ui.iggrid#options:scrollSettings.smoothing" target="_blank">スムーズ スクロール動作</a>]]>のみで使用されます。</description>
           <codeSamples><![CDATA[ 
 					//Initialize
 					$(".selector").igGrid({
@@ -1795,10 +1795,10 @@
           <description>グリッドは Infragistics テンプレート エンジンを使用して<![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">列 template</a>]]>および UI の特定部分を描画します。</description>
         </choice>
         <choice name="jsRender" type="string">
-          <description>グリッドは、<![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">列 template</a>]]> および特定の UI パーツを使用して描画します。</description>
+          <description>グリッドは jsRender を使用して、列<![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">template</a>]]> および特定の UI パーツを使用して描画します。</description>
         </choice>
       </choices>
-      <description>グリッド<![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">列 template</a>]]>を描画するために使用されるテンプレート エンジン。<![CDATA[<a href="http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/05/30/using-different-template-engines-with-ignite-ui-controls.aspx" target="_blank">テンプレート エンジンを igTemplating および jsRender 以外で使用する方法</a>]]>を参照してください。</description>
+      <description>グリッド<![CDATA[<a href="ui.iggrid#options:columns.template" target="_blank">列 template</a>]]>を描画するために使用されるテンプレート エンジン。igTemplating と jsRender 以外のテンプレート エンジンの使用方法は、<![CDATA[<a href="http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/05/30/using-different-template-engines-with-ignite-ui-controls.aspx" target="_blank">ここ</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -1809,7 +1809,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="updateUrl" type="string" defValue="null">
-      <description>更新リクエスト先の URL。</description>
+      <description>更新要求先の URL。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -1821,7 +1821,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="virtualization" type="bool" defValue="false">
-      <description>列および行の仮想化を同時に有効または無効にします。仮想化が描画のパフォーマンスを向上します。有効な場合、描画される行 (DOM 要素) の数は定数で、グリッドの表示可能なビューポートに関連します。エンド ユーザーがスクロールされると、新しいデータを描画するために DOM 要素を動的に更新されます。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-performance-guide" target="_blank">igGrid を使用する際のパフォーマンス ガイド</a>]]>を参照してください。</description>
+      <description>列および行の仮想化を同時に有効または無効にします。仮想化が描画のパフォーマンスを向上します。有効な場合、描画される行 (DOM 要素) の数は定数で、グリッドの表示可能なビューポートに関連します。エンド ユーザーがスクロールすると、新しいデータを描画するために DOM 要素を動的に更新します。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-performance-guide" target="_blank">igGrid を使用する際のパフォーマンス ガイド</a>]]>を参照してください。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -1838,7 +1838,7 @@
           <description>表示される行/列のみグリッドに描画されます。スクロールすると、同じ行/列がデータ ソースからの新しいデータで更新されます。固定仮想化のみ列仮想化と同時に動作します。固定仮想化がサポートされないグリッド機能 (サイズ変更、グループ化、レスポンシブ) があります。</description>
         </choice>
         <choice name="continuous" type="string">
-          <description>定義済みの行数がグリッドに描画されます。スクロールすると、連続仮想化は行の他の部分を読み込み、現在の行の部分を破棄します。</description>
+          <description>定義済みの行数がグリッドに描画されます。スクロールすると、連続仮想化は行の他のグループを読み込み、現在の行を破棄します。</description>
         </choice>
       </choices>
       <description>行仮想化モードを決定します。</description>
@@ -1854,7 +1854,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="virtualizationMouseWheelStep" type="number" defValue="null">
-      <description>仮想化が有効で、仮想グリッド領域上でマウス ホイールのスクロールを実行するときにグリッドの移動するピクセル数。 Null の場合、手順は<![CDATA[<a href="ui.iggrid#options:avgRowHeight" target="_blank">avgRowHeight</a>]]>と同じです。</description>
+      <description>仮想化が有効で、仮想グリッド領域上でマウス ホイールのスクロールを実行するときにグリッドの移動するピクセル数。 Null の場合、<![CDATA[<a href="ui.iggrid#options:avgRowHeight" target="_blank">avgRowHeight</a>]]> と等しいです。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
@@ -1895,7 +1895,7 @@
   </options>
   <events>
     <event name="cellClick" cancel="false">
-      <description>セルをクリックしたときに発生するイベント。関数は引数 evt および ui を取得します。ui.cellElement を使用して、セルの DOM 要素への参照を取得します。ui.rowIndex を使用して、行のインデックスを取得します。ui.rowKey を使用して、行キーを取得します。ui.colIndex を使用して DOM 要素の列インデックスを取得します。ui.colKey を使用して列キーを取得します。ui.owner を使用してグリッドへの参照を取得します。</description>
+      <description>セルをクリックしたときに発生するイベント。関数は引数 evt および ui を受け取ります。ui.cellElement を使用して、セルの DOM 要素への参照を取得します。ui.rowIndex を使用して、行のインデックスを取得します。ui.rowKey を使用して、行キーを取得します。ui.colIndex を使用して DOM 要素の列インデックスを取得します。ui.colKey を使用して列キーを取得します。ui.owner を使用してグリッドへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridcellclick", function (evt, ui) {
@@ -1920,7 +1920,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="cellRightClick" cancel="false">
-      <description>セルを右クリックしたときに発生するイベント。関数は引数 evt および ui を取得します。ui.cellElement を使用して、セルの DOM 要素への参照を取得します。ui.rowIndex を使用して、行のインデックスを取得します。ui.rowKey を使用して、行キーを取得します。ui.colIndex を使用して DOM 要素の列インデックスを取得します。ui.colKey を使用して列キーを取得します。ui.row を使用して、行の DOM 要素への参照を取得します。ui.owner を使用してグリッドへの参照を取得します。</description>
+      <description>セルを右クリックしたときに発生するイベント。関数は引数 evt および ui を受け取ります。ui.cellElement を使用して、セルの DOM 要素への参照を取得します。ui.rowIndex を使用して、行のインデックスを取得します。ui.rowKey を使用して、行キーを取得します。ui.colIndex を使用して DOM 要素の列インデックスを取得します。ui.colKey を使用して列キーを取得します。ui.row を使用して、行の DOM 要素への参照を取得します。ui.owner を使用してグリッドへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "iggridcellrightclick", function (evt, ui) {
 				//return cell html element in the DOM
@@ -1969,7 +1969,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="dataBinding" cancel="true">
-      <description>データ バインドの実行前に発生するイベント。データ バインディングをキャンセルするには、false を返します。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</description>
+      <description>データ バインドの実行前に発生するイベント。データ バインディングをキャンセルするには、false を返します。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggriddatabinding", function (evt, ui) {
@@ -1984,7 +1984,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false">
-      <description>データ バインドが完了した後に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</description>
+      <description>データ バインドが完了した後に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggriddatabound", function (evt, ui) {
@@ -1999,7 +1999,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="dataRendered" cancel="false">
-      <description>グリッド テーブル本体内のすべてのデータ レコードが描画された後に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。</description>
+      <description>グリッド テーブル本体内のすべてのデータ レコードが描画された後に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggriddatarendered", function (evt, ui) {
@@ -2014,7 +2014,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="dataRendering" cancel="true">
-      <description>データ レコードを保持する TBODY が描画を開始する前に発生するイベント。データ レコードの再バインディングをキャンセルするには、false を返します。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。</description>
+      <description>データ レコードを保持する TBODY が描画を開始する前に発生するイベント。データ レコードの再バインディングをキャンセルするには、false を返します。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggriddatarendering", function (evt, ui) {
@@ -2041,7 +2041,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="footerRendered" cancel="false">
-      <description>フッターが描画された後に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。ui.table を使用して、フッター テーブルの DOM 要素への参照を取得します。</description>
+      <description>フッターが描画された後に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。ui.table を使用して、フッター テーブルの DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -2055,7 +2055,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="footerRendering" cancel="true">
-      <description>フッターが描画を開始する前に発生するイベント。フッターの描画をキャンセルするには、false を返します。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。</description>
+      <description>フッターが描画を開始する前に発生するイベント。フッターの描画をキャンセルするには、false を返します。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -2067,7 +2067,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="headerCellRendered" cancel="false">
-      <description>グリッド ヘッダー内の各 TH が描画された後に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。ui.columnKey を使用して、列のキーを取得します。ui.th を使用して、ヘッダー セルの DOM 要素への参照を取得します。</description>
+      <description>グリッド ヘッダー内の各 TH が描画された後に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。ui.columnKey を使用して、列のキーを取得します。ui.th を使用して、ヘッダー セルの DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -2083,7 +2083,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="headerRendered" cancel="false">
-      <description>ヘッダーが描画された後に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。ui.table を使用して、ヘッダー テーブルの DOM 要素への参照を取得します。</description>
+      <description>ヘッダーが描画された後に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。ui.table を使用して、ヘッダー テーブルの DOM 要素への参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -2097,7 +2097,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="headerRendering" cancel="true">
-      <description>ヘッダーの描画を開始する前に発生するイベント。ヘッダーの描画をキャンセルするには、false を返します。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。</description>
+      <description>ヘッダーの描画を開始する前に発生するイベント。ヘッダーの描画をキャンセルするには、false を返します。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -2109,7 +2109,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>グリッド ウィジェット全体 (ヘッダー、フッターなどを含む) が描画された後に発生するイベント。このイベントは、グリッドが初期化しているときのみに発生します。グリッドがデータに再バインドされる場合に発生しません。たとえば、dataBind() API メソッドを呼び出すか、ページングが有効な場合にページ サイズを変更する場合など。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。</description>
+      <description>グリッド ウィジェット全体 (ヘッダー、フッターなどを含む) が描画された後に発生するイベント。このイベントは、グリッドが初期化しているときのみに発生します。グリッドがデータに再バインドされる場合に発生しません。たとえば、dataBind() API メソッドを呼び出すか、ページングが有効な場合にページ サイズを変更する場合など。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -2121,7 +2121,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="rendering" cancel="true">
-      <description>グリッドが (すべてのコンテンツの) 描画を開始する前に発生するイベント。このイベントは、グリッドが初期化しているときのみに発生します。グリッドがデータに再バインドされる場合に発生しません。たとえば、dataBind() API メソッドを呼び出すか、ページングが有効な場合にページ サイズを変更する場合など。グリッドの描画をキャンセルするには、false を返します。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。</description>
+      <description>グリッドが (すべてのコンテンツの) 描画を開始する前に発生するイベント。このイベントは、グリッドが初期化しているときのみに発生します。グリッドがデータに再バインドされる場合に発生しません。たとえば、dataBind() API メソッドを呼び出すか、ページングが有効な場合にページ サイズを変更する場合など。グリッドの描画をキャンセルするには、false を返します。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridrendering", function (evt, ui) {
@@ -2153,7 +2153,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="rowsRendered" cancel="false">
-      <description>データ行が描画された後に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。ui.tbody を使用して、グリッドのテーブル本体への参照を取得します。</description>
+      <description>データ行が描画された後に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。ui.tbody を使用して、グリッドのテーブル本体への参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridrowsrendered", function (evt, ui) {
@@ -2170,7 +2170,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowsRendering" cancel="true">
-      <description>実際のデータ行 (TRs) が描画される前に発生するイベント。行の描画をキャンセルするには、false を返します。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。ui.tbody を使用して、グリッドのテーブル本体への参照を取得します。</description>
+      <description>実際のデータ行 (TRs) が描画される前に発生するイベント。行の描画をキャンセルするには、false を返します。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。ui.tbody を使用して、グリッドのテーブル本体への参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridrowsrendering", function (evt, ui) {
@@ -2187,7 +2187,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="schemaGenerated" cancel="false">
-      <description>修正する必要がある場合に、$.ig.DataSource スキーマが生成された後に発生するイベント。関数は引数 evt および ui を取得します。ui.owner を使用してグリッドへの参照を取得します。ui.schema を使用して、データ ソース スキーマへの参照を取得します。ui.dataSource を使用して、データ ソースへの参照を取得します。</description>
+      <description>修正する必要がある場合に、$.ig.DataSource スキーマが生成された後に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。ui.schema を使用して、データ ソース スキーマへの参照を取得します。ui.dataSource を使用して、データ ソースへの参照を取得します。</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridschemagenerated", function (evt, ui) {

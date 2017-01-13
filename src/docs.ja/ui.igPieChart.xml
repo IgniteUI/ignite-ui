@@ -985,7 +985,7 @@ $(".selector").igPieChart({
       ]]></codeSamples>
     </event>
     <event name="labelClick" cancel="false">
-      <description>スライスのラベルがクリックされたときに発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            スライス オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>            ui.allowSliceClick を使用すると、ラベルのクリックがスライスの click イベントを発生するかどうかを決定します。</description>
+      <description>スライスのラベルがクリックされたときに発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            スライス オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>            ui.allowSliceClick を使用すると、ラベルのクリックがスライスの click イベントを発生するかどうかを決定します。</description>
       <codeSamples>
         <![CDATA[ 
 // Bind
@@ -1005,7 +1005,7 @@ $(".selector").igPieChart({
       </codeSamples>
     </event>
     <event name="selectedItemChanged" cancel="false">
-      <description>selectedItem オプションが変更したときに発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            ui.oldItem を使用して、以前選択されたデータ項目への参照を取得します。<![CDATA[<br/>]]>            ui.newItem を使用して、現在選択されたデータ項目への参照を取得します。</description>
+      <description>selectedItem オプションが変更したときに発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.oldItem を使用して、以前選択されたデータ項目への参照を取得します。<![CDATA[<br/>]]>            ui.newItem を使用して、現在選択されたデータ項目への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
 // Bind
@@ -1025,7 +1025,7 @@ $(".selector").igPieChart({
       </codeSamples>
     </event>
     <event name="selectedItemChanging" cancel="true">
-      <description>selectedItem オプションが変更するときに発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            ui.oldItem を使用して、現在選択されたデータ項目への参照を取得します。<![CDATA[<br/>]]>            ui.newItem を使用して、新しく選択されたデータ項目への参照を取得します。</description>
+      <description>selectedItem オプションが変更するときに発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.oldItem を使用して、現在選択されたデータ項目への参照を取得します。<![CDATA[<br/>]]>            ui.newItem を使用して、新しく選択されたデータ項目への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
 // Bind
@@ -1048,7 +1048,7 @@ $(".selector").igPieChart({
       </codeSamples>
     </event>
     <event name="selectedItemsChanged" cancel="false">
-      <description>selectedItems 配列が変更したときに発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            ui.oldItems を使用して、以前選択されたデータ項目への参照を取得します。<![CDATA[<br/>]]>            ui.newItems を使用して、現在選択されたデータ項目への参照を取得します。</description>
+      <description>selectedItems 配列が変更したときに発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.oldItems を使用して、以前選択されたデータ項目への参照を取得します。<![CDATA[<br/>]]>            ui.newItems を使用して、現在選択されたデータ項目への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
 // Bind
@@ -1068,7 +1068,7 @@ $(".selector").igPieChart({
       </codeSamples>
     </event>
     <event name="selectedItemsChanging" cancel="true">
-      <description>selectedItems 配列が変更するときに発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>            ui.oldItems を使用して、現在選択されたデータ項目への参照を取得します。<![CDATA[<br/>]]>            ui.newItems を使用して、新しく選択されたデータ項目への参照を取得します。</description>
+      <description>selectedItems 配列が変更するときに発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.oldItems を使用して、現在選択されたデータ項目への参照を取得します。<![CDATA[<br/>]]>            ui.newItems を使用して、新しく選択されたデータ項目への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
 // Bind
@@ -1091,7 +1091,7 @@ $(".selector").igPieChart({
       </codeSamples>
     </event>
     <event name="sliceClick" cancel="false">
-      <description>スライスがクリックされたときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			スライス オブジェクトへの参照を取得するには ui.slice を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.slice.item を使用します。<![CDATA[<br/>]]>			スライスが展開されるかどうかを決定するには ui.slice.isExploded を使用します。<![CDATA[<br/>]]>			スライスが選択されるかどうかを決定するには ui.slice.isSelected を使用します。</description>
+      <description>スライスがクリックされたときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			スライス オブジェクトへの参照を取得するには ui.slice を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.slice.item を使用します。<![CDATA[<br/>]]>			スライスが展開されるかどうかを決定するには ui.slice.isExploded を使用します。<![CDATA[<br/>]]>			スライスが選択されるかどうかを決定するには ui.slice.isSelected を使用します。</description>
       <codeSamples><![CDATA[
 //  Bind
 $(document).delegate(".selector", "igpiechartsliceclick", function (evt, ui) {      
@@ -1118,7 +1118,7 @@ $(".selector").igPieChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipHidden" cancel="false">
-      <description>ツールチップが非表示になった後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</description>
+      <description>ツールチップが非表示になった後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</description>
       <codeSamples><![CDATA[
 //  Bind
 $(document).delegate(".selector", "igpiecharttooltiphidden", function (evt, ui) {
@@ -1139,7 +1139,7 @@ $(".selector").igPieChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipHiding" cancel="true">
-      <description>マウスが要素から離れ、ツールチップが非表示になるときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</description>
+      <description>マウスが要素から離れ、ツールチップが非表示になるときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</description>
       <codeSamples><![CDATA[
 //  Bind
 $(document).delegate(".selector", "igpiecharttooltiphiding", function (evt, ui) {
@@ -1160,7 +1160,7 @@ $(".selector").igPieChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipShowing" cancel="true">
-      <description>ツールチップを表示するためにマウスが十分な期間要素上をホバーしたときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</description>
+      <description>ツールチップを表示するためにマウスが十分な期間要素上をホバーしたときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</description>
       <codeSamples><![CDATA[
 //  Bind
 $(document).delegate(".selector", "igpiecharttooltipshowing", function (evt, ui) {
@@ -1181,7 +1181,7 @@ $(".selector").igPieChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipShown" cancel="false">
-      <description>ツールチップが表示された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</description>
+      <description>ツールチップが表示された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</description>
       <codeSamples><![CDATA[
 //  Bind
 $(document).delegate(".selector", "igpiecharttooltipshown", function (evt, ui) {
