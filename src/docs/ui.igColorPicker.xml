@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igColorPicker" version="16.2.20162.2026">
+<widget name="ui.igColorPicker" version="16.2.20162.2060">
   <overview>
     <description>
     </description>
@@ -79,10 +79,7 @@
   </options>
   <events>
     <event name="colorSelected" cancel="false">
-      <description>The event is fired when a color is selected.
-            
-				Function takes arguments evt and ui.
-				Use ui.color to get a reference to the color object.</description>
+      <description>The event is fired when a color is selected.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.color to get a reference to the color object.</description>
       <codeSamples><![CDATA[ 
                 // Initialize
                 $(".selector").igCombo({
@@ -110,7 +107,7 @@
     <method name="colorFromElement">
       <description>Gets the color for an element from the color picker in RGB format.</description>
       <codeSamples><![CDATA[ 
-            var elementColor = $(".selector").igColoricker("colorFromElement", $element);
+            var elementColor = $(".selector").igColorPicker("colorFromElement", $element);
              ]]></codeSamples>
       <param name="$element" type="object" optional="false">				A jQuery element in the color picker from which the color will be retrieved.</param>
       <returns returnType="string">				Returns the color for the provided color element in RGB format.</returns>
@@ -118,21 +115,21 @@
     <method name="colorTable">
       <description>Gets a reference to the div element of the color table.</description>
       <codeSamples><![CDATA[ 
-                var colorTable = $(".selector").igColoricker("colorTable");
+                var colorTable = $(".selector").igColorPicker("colorTable");
              ]]></codeSamples>
       <returns returnType="object">				Returns the div element with the colors table.</returns>
     </method>
     <method name="customColorTable">
       <description>Gets a reference to the div element with the default or custom colors table.</description>
       <codeSamples><![CDATA[ 
-                var customColorTable = $(".selector").igColoricker("customColorTable");
+                var customColorTable = $(".selector").igColorPicker("customColorTable");
              ]]></codeSamples>
       <returns returnType="object">				Returns the div element with the default or custom colors table.</returns>
     </method>
     <method name="selectColor">
       <description>Select a color.</description>
       <codeSamples><![CDATA[ 
-            $(".selector").igColoricker("selectColor", "#fac08f");
+            $(".selector").igColorPicker("selectColor", "#fac08f");
              ]]></codeSamples>
       <param name="color" type="string" optional="false">				The #RGB value of the color to be selected.</param>
       <returns returnType="object">Returns reference to the igColorPicker.</returns>
@@ -140,14 +137,14 @@
     <method name="selectedColor">
       <description>Returns the hexademical string of the currently selected color in the color picker. Returns null if no color is selected.</description>
       <codeSamples><![CDATA[ 
-            var selectedColor = $(".selector").igColoricker("selectedColor");
+            var selectedColor = $(".selector").igColorPicker("selectedColor");
              ]]></codeSamples>
       <returns returnType="enumeration">Can return 'string|null'. Returns the selected color if available. Null if no color is selected.</returns>
     </method>
     <method name="standardColorsTable">
       <description>Returns the div element with the standard color table.</description>
       <codeSamples><![CDATA[ 
-                var standardColorsTable = $(".selector").igColoricker("standardColorsTable");
+                var standardColorsTable = $(".selector").igColorPicker("standardColorsTable");
              ]]></codeSamples>
       <returns returnType="object">Returns the div element with the standard colors.</returns>
     </method>

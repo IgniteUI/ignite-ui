@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igPieChart" version="16.2.20162.2026">
+<widget name="ui.igPieChart" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[
                 <p>The igPieChart control is a HTML 5 jQuery Chart. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
@@ -974,10 +974,7 @@ $(".selector").igPieChart({
       ]]></codeSamples>
     </event>
     <event name="labelClick" cancel="false">
-      <description>Raised when a slice's label is clicked.
-            Function takes arguments evt and ui.
-            Use ui.item to get reference to the slice object.
-            Use ui.allowSliceClick to determine whether or not the label click should fire slice click event.</description>
+      <description>Raised when a slice's label is clicked.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.item to get reference to the slice object.<![CDATA[<br/>]]>            Use ui.allowSliceClick to determine whether or not the label click should fire slice click event.</description>
       <codeSamples><![CDATA[ 
 // Bind
 $(document).delegate(".selector", "igpiechartlabelclick", function (evt, ui) {      
@@ -995,10 +992,7 @@ $(".selector").igPieChart({
 	  ]]></codeSamples>
     </event>
     <event name="selectedItemChanged" cancel="false">
-      <description>Event fired when the selectedItem option has changed.
-            Function takes arguments evt and ui.
-            Use ui.oldItem to get a reference to the previous selected data item.
-            Use ui.newItem to get a reference to the current selected data item.</description>
+      <description>Event fired when the selectedItem option has changed.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.oldItem to get a reference to the previous selected data item.<![CDATA[<br/>]]>            Use ui.newItem to get a reference to the current selected data item.</description>
       <codeSamples><![CDATA[ 
 // Bind
 $(document).delegate(".selector", "igpiechartselecteditemchanged", function (evt, ui) {      
@@ -1016,11 +1010,7 @@ $(".selector").igPieChart({
 	  ]]></codeSamples>
     </event>
     <event name="selectedItemChanging" cancel="true">
-      <description>Event fired when the selectedItem option is about to change.
-            Function takes arguments evt and ui.
-            Use ui.oldItem to get a reference to the current selected data item.
-            Use ui.newItem to get a reference to the newly selected data item.
-            Use ui.cancel to stop the selected item from changing.</description>
+      <description>Event fired when the selectedItem option is about to change.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.oldItem to get a reference to the current selected data item.<![CDATA[<br/>]]>            Use ui.newItem to get a reference to the newly selected data item.<![CDATA[<br/>]]>            Use ui.cancel to stop the selected item from changing.</description>
       <codeSamples><![CDATA[ 
 // Bind
 $(document).delegate(".selector", "igpiechartselecteditemchanging", function (evt, ui) {      
@@ -1041,10 +1031,7 @@ $(".selector").igPieChart({
 	  ]]></codeSamples>
     </event>
     <event name="selectedItemsChanged" cancel="false">
-      <description>Event fired when the selectedItems array has changed.
-            Function takes arguments evt and ui.
-            Use ui.oldItems to get a reference to the previous selected data items.
-            Use ui.newItems to get a reference to the current selected data items.</description>
+      <description>Event fired when the selectedItems array has changed.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.oldItems to get a reference to the previous selected data items.<![CDATA[<br/>]]>            Use ui.newItems to get a reference to the current selected data items.</description>
       <codeSamples><![CDATA[ 
 // Bind
 $(document).delegate(".selector", "igpiechartselecteditemschanged", function (evt, ui) {      
@@ -1062,11 +1049,7 @@ $(".selector").igPieChart({
 	  ]]></codeSamples>
     </event>
     <event name="selectedItemsChanging" cancel="true">
-      <description>Event fired when the selectedItems array is about to change.
-            Function takes arguments evt and ui.
-            Use ui.oldItems to get a reference to the current selected data items.
-            Use ui.newItems to get a reference to the newly selected data items.
-            Use ui.cancel to stop the selected items from changing.</description>
+      <description>Event fired when the selectedItems array is about to change.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.oldItems to get a reference to the current selected data items.<![CDATA[<br/>]]>            Use ui.newItems to get a reference to the newly selected data items.<![CDATA[<br/>]]>            Use ui.cancel to stop the selected items from changing.</description>
       <codeSamples><![CDATA[ 
 // Bind
 $(document).delegate(".selector", "igpiechartselecteditemschanging", function (evt, ui) {      
@@ -1087,13 +1070,7 @@ $(".selector").igPieChart({
 	  ]]></codeSamples>
     </event>
     <event name="sliceClick" cancel="false">
-      <description>Raised when the slice is clicked.
-			Function takes arguments evt and ui.
-			Use ui.chart to get reference to chart object.
-			Use ui.slice to get reference to slice object.
-			Use ui.slice.item to get reference to current pie chart item.
-			Use ui.slice.isExploded to get is the slice exploded.
-			Use ui.slice.isSelected to get is the slice selected.</description>
+      <description>Raised when the slice is clicked.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.slice to get reference to slice object.<![CDATA[<br/>]]>			Use ui.slice.item to get reference to current pie chart item.<![CDATA[<br/>]]>			Use ui.slice.isExploded to get is the slice exploded.<![CDATA[<br/>]]>			Use ui.slice.isSelected to get is the slice selected.</description>
       <codeSamples><![CDATA[
 //  Bind
 $(document).delegate(".selector", "igpiechartsliceclick", function (evt, ui) {      
@@ -1120,11 +1097,7 @@ $(".selector").igPieChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipHidden" cancel="false">
-      <description>Event fired after a tooltip is hidden
-			Function takes arguments evt and ui.
-			Use ui.element to get reference to tooltip DOM element.
-			Use ui.item to get reference to current pie chart item.
-			Use ui.chart to get reference to chart object.</description>
+      <description>Event fired after a tooltip is hidden<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current pie chart item.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.</description>
       <codeSamples><![CDATA[
 //  Bind
 $(document).delegate(".selector", "igpiecharttooltiphidden", function (evt, ui) {
@@ -1145,11 +1118,7 @@ $(".selector").igPieChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipHiding" cancel="true">
-      <description>Event fired when the mouse has left an element and the tooltip is about to hide
-			Function takes arguments evt and ui.
-			Use ui.element to get reference to tooltip DOM element.
-			Use ui.item to get reference to current pie chart item.
-			Use ui.chart to get reference to chart object.</description>
+      <description>Event fired when the mouse has left an element and the tooltip is about to hide<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current pie chart item.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.</description>
       <codeSamples><![CDATA[
 //  Bind
 $(document).delegate(".selector", "igpiecharttooltiphiding", function (evt, ui) {
@@ -1170,11 +1139,7 @@ $(".selector").igPieChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipShowing" cancel="true">
-      <description>Event fired when the mouse has hovered on an element long enough to display a tooltip
-			Function takes arguments evt and ui.
-			Use ui.element to get reference to tooltip DOM element.
-			Use ui.item to get reference to current pie chart item.
-			Use ui.chart to get reference to chart object.</description>
+      <description>Event fired when the mouse has hovered on an element long enough to display a tooltip<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current pie chart item.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.</description>
       <codeSamples><![CDATA[
 //  Bind
 $(document).delegate(".selector", "igpiecharttooltipshowing", function (evt, ui) {
@@ -1195,11 +1160,7 @@ $(".selector").igPieChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipShown" cancel="false">
-      <description>Event fired after a tooltip is shown
-			Function takes arguments evt and ui.
-			Use ui.element to get reference to tooltip DOM element.
-			Use ui.item to get reference to current pie chart item.
-			Use ui.chart to get reference to chart object.</description>
+      <description>Event fired after a tooltip is shown<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current pie chart item.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.</description>
       <codeSamples><![CDATA[
 //  Bind
 $(document).delegate(".selector", "igpiecharttooltipshown", function (evt, ui) {

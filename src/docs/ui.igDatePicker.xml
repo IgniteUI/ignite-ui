@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igDatePicker" version="16.2.20162.2026">
+<widget name="ui.igDatePicker" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[
 								<p>The igDatePicker control extends the functionality of the <a href="ui.igdateeditor.html">igDateEditor</a> control and requires the jQuery UI Datepicker 
@@ -163,7 +163,7 @@
 				 ]]></codeSamples>
     </option>
     <option name="dateInputFormat" type="string" defValue="null" inherited="true">
-      <description>Gets format of date while editor has focus.<![CDATA[<br/>]]>				Value of that option can be set to explicit date pattern or to a flag defined by regional settings.<![CDATA[<br/>]]>				If value is set to explicit date pattern and pattern besides date-flags has explicit characters which match with date-flags or mask-flags, then the "escape" character should be used in front of them.<![CDATA[<br/>]]>				If option is not set, then the "date" is used automatically.<![CDATA[<br/>]]>				List of predefined regional flags:<![CDATA[<br/>]]>				"date": the datePattern member of regional option is used<![CDATA[<br/>]]>				"dateLong": the dateLongPattern member of regional option is used<![CDATA[<br/>]]>				"time": the timePattern member of regional option is used<![CDATA[<br/>]]>				"timeLong": the timeLongPattern member of regional option is used<![CDATA[<br/>]]>				"dateTime": the dateTimePattern member of regional option is used<![CDATA[<br/>]]>				List of explicit characters, which should have escape \\ character in front of them: C, &amp;, a, A, ?, L, 9, 0, #, &amp;gt;, &amp;lt;, y, M, d, h, H, m, s, t, f.<![CDATA[<br/>]]>				List of date-flags when explicit date pattern is used:<![CDATA[<br/>]]>				"y": year field without century and without leading zero<![CDATA[<br/>]]>				"yy": year field without century and with leading zero<![CDATA[<br/>]]>				"yyyy": year field with leading zeros<![CDATA[<br/>]]>				"M": month field as digit without leading zero<![CDATA[<br/>]]>				"MM": month field as digit with leading zero<![CDATA[<br/>]]>				"MMM": month field as short month name. Note: in focused state the MM is used.<![CDATA[<br/>]]>				"MMMM": month field as long month name. Note: in focused state the MM is used.<![CDATA[<br/>]]>				"d": day of month field without leading zero<![CDATA[<br/>]]>				"dd": day of month field with leading zero<![CDATA[<br/>]]>				"ddd": day of the week as short name. Note: in focused state that field is skipped.<![CDATA[<br/>]]>				"dddd": day of the week as long name. Note: in focused state that field is skipped.<![CDATA[<br/>]]>				"t": first character of string which represents AM/PM field<![CDATA[<br/>]]>				"tt": 2 characters of string which represents AM/PM field<![CDATA[<br/>]]>				"h": hours field in 12-hours format without leading zero<![CDATA[<br/>]]>				"hh": hours field in 12-hours format with leading zero<![CDATA[<br/>]]>				"H": hours field in 24-hours format without leading zero<![CDATA[<br/>]]>				"HH": hours field in 24-hours format with leading zero<![CDATA[<br/>]]>				"m": minutes field without leading zero<![CDATA[<br/>]]>				"mm": minutes field with leading zero<![CDATA[<br/>]]>				"s": seconds field without leading zero<![CDATA[<br/>]]>				"ss": seconds field with leading zero<![CDATA[<br/>]]>				"f": milliseconds field in hundreds<![CDATA[<br/>]]>				"ff": milliseconds field in tenths<![CDATA[<br/>]]>				"fff": milliseconds field<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
+      <description>Gets format of date while editor has focus.<![CDATA[<br/>]]>				Value of that option can be set to explicit date pattern or to a flag defined by regional settings.<![CDATA[<br/>]]>				If value is set to explicit date pattern and pattern besides date-flags has explicit characters which match with date-flags or mask-flags, then the "escape" character should be used in front of them.<![CDATA[<br/>]]>				If option is not set, then the "date" is used automatically.<![CDATA[<br/>]]>				List of predefined regional flags:<![CDATA[<br/>]]>				"date": the datePattern member of regional option is used<![CDATA[<br/>]]>				"dateLong": the dateLongPattern member of regional option is used<![CDATA[<br/>]]>				"time": the timePattern member of regional option is used<![CDATA[<br/>]]>				"timeLong": the timeLongPattern member of regional option is used<![CDATA[<br/>]]>				"dateTime": the dateTimePattern member of regional option is used<![CDATA[<br/>]]>				List of explicit characters, which should have escape \\ character in front of them: C, &amp;, a, A, ?, L, 9, 0, #, &amp;gt;, &amp;lt;, y, M, d, h, H, m, s, t, f.<![CDATA[<br/>]]>				List of date-flags when explicit date pattern is used:<![CDATA[<br/>]]>				"yy": year field without century and with leading zero<![CDATA[<br/>]]>				"yyyy": year field with leading zeros<![CDATA[<br/>]]>				"MM": month field as digit with leading zero<![CDATA[<br/>]]>				"dd": day of month field with leading zero<![CDATA[<br/>]]>				"t": first character of string which represents AM/PM field<![CDATA[<br/>]]>				"tt": 2 characters of string which represents AM/PM field<![CDATA[<br/>]]>				"hh": hours field in 12-hours format with leading zero<![CDATA[<br/>]]>				"HH": hours field in 24-hours format with leading zero<![CDATA[<br/>]]>				"mm": minutes field with leading zero<![CDATA[<br/>]]>				"ss": seconds field with leading zero<![CDATA[<br/>]]>				"f": milliseconds field in hundreds<![CDATA[<br/>]]>				"ff": milliseconds field in tenths<![CDATA[<br/>]]>				"fff": milliseconds field<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
       <codeSamples><![CDATA[ 
 					//Initialize
 					$(".selector").igDatePicker({
@@ -614,11 +614,7 @@
   </options>
   <events>
     <event name="blur" cancel="false" inherited="true">
-      <description>Event which is raised when input field of editor loses focus.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickerblur", function (evt, ui) {
 					...
@@ -633,11 +629,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="dropDownListClosed" cancel="false">
-      <description>Event which is raised after the drop down (calendar) is closed.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.editorInput to obtain reference to the editable input
-				Use ui.calendar to obtain a reference to jQuery UI date picker widget, used as a calendar from the igDatePicker.</description>
+      <description>Event which is raised after the drop down (calendar) is closed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.calendar to obtain a reference to jQuery UI date picker widget, used as a calendar from the igDatePicker.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickerdropdownlistclosed", function (evt, ui) {
 					...
@@ -652,11 +644,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="dropDownListOpened" cancel="false">
-      <description>Event which is raised after the drop down is opened.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.editorInput to obtain reference to the editable input
-				Use ui.calendar to obtain a reference to jQuery UI date picker widget, used as a calendar from the igDatePicker.</description>
+      <description>Event which is raised after the drop down is opened.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.calendar to obtain a reference to jQuery UI date picker widget, used as a calendar from the igDatePicker.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickerdropdownlistopened", function (evt, ui) {
 					...
@@ -671,11 +659,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="dropDownListOpening" cancel="true">
-      <description>Event which is raised when the drop down is opening.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.editorInput to obtain reference to the editable input
-				Use ui.calendar to obtain a reference to jQuery UI date picker widget, used as a calendar from the igDatePicker.</description>
+      <description>Event which is raised when the drop down is opening.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.calendar to obtain a reference to jQuery UI date picker widget, used as a calendar from the igDatePicker.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickerdropdownlistopening", function (evt, ui) {
 					...
@@ -690,11 +674,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="focus" cancel="false" inherited="true">
-      <description>Event which is raised when input field of editor gets focus.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickerfocus", function (evt, ui) {
 					...
@@ -709,12 +689,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="itemSelected" cancel="false">
-      <description>Event which is raised after a date selection in the calendar.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.dateFromPicker to obtain reference to the date object which is selected.
-				Use ui.item to obtain a referece to the selected html element from the calendar.
-				Use ui.calendar to obtain a reference to jQuery UI date picker, used as a calendar from the igDatePicker.</description>
+      <description>Event which is raised after a date selection in the calendar.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.dateFromPicker to obtain reference to the date object which is selected.<![CDATA[<br/>]]>				Use ui.item to obtain a referece to the selected html element from the calendar.<![CDATA[<br/>]]>				Use ui.calendar to obtain a reference to jQuery UI date picker, used as a calendar from the igDatePicker.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickeritemselected", function (evt, ui) {
 					...
@@ -729,12 +704,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="keydown" cancel="true" inherited="true">
-      <description>Event which is raised on keydown event.
-				Return false in order to cancel key action.
-				Function takes arguments evt and ui.
-				Use evt.originalEvent to obtain reference to event of browser.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.key to obtain value of keyCode.</description>
+      <description>Event which is raised on keydown event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickerkeydown", function (evt, ui) {
 					...
@@ -749,12 +719,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="keypress" cancel="true" inherited="true">
-      <description>Event which is raised on keypress event.
-				Return false in order to cancel key action.
-				Function takes arguments evt and ui.
-				Use evt.originalEvent to obtain reference to event of browser.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.key to obtain value of keyCode.</description>
+      <description>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickerkeypress", function (evt, ui) {
 					...
@@ -769,11 +734,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="keyup" cancel="false" inherited="true">
-      <description>Event which is raised on keyup event.
-				Function takes arguments evt and ui.
-				Use evt.originalEvent to obtain reference to event of browser.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.key to obtain value of keyCode.</description>
+      <description>Event which is raised on keyup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickerkeyup", function (evt, ui) {
 					...
@@ -788,11 +749,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="mousedown" cancel="false" inherited="true">
-      <description>Event which is raised on mousedown event.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised on mousedown event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickermousedown", function (evt, ui) {
 					...
@@ -807,11 +764,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="mousemove" cancel="false" inherited="true">
-      <description>Event which is raised on mousemove at any part of editor including drop-down list.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickermousemove", function (evt, ui) {
 					...
@@ -826,11 +779,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="mouseout" cancel="false" inherited="true">
-      <description>Event which is raised on mouseleave at any part of editor including drop-down list.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickermouseout", function (evt, ui) {
 					...
@@ -845,11 +794,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="mouseover" cancel="false" inherited="true">
-      <description>Event which is raised on mouseover at any part of editor including drop-down list.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickermouseover", function (evt, ui) {
 					...
@@ -864,11 +809,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="mouseup" cancel="false" inherited="true">
-      <description>Event which is raised on mouseup event.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised on mouseup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickermouseup", function (evt, ui) {
 					...
@@ -883,10 +824,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false" inherited="true">
-      <description>Event which is raised after rendering of the editor completes.
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the editor performing rendering.
-				Use ui.element to get a reference to the editor element.</description>
+      <description>Event which is raised after rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickerrendered", function (evt, ui) {
 					...
@@ -901,10 +839,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="rendering" cancel="false" inherited="true">
-      <description>Event which is raised before rendering of the editor completes.
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the editor performing rendering.
-				Use ui.element to get a reference to the editor element.</description>
+      <description>Event which is raised before rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickerrendering", function (evt, ui) {
 					...
@@ -919,12 +854,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="textChanged" cancel="false" inherited="true">
-      <description>Event which is raised after text in the editor was changed. It can be raised when keyUp event occurs,
-				when the clear button is clicked or when an item from a list is selected.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.text to obtain new text
-				Use ui.oldText to obtain the old text.</description>
+      <description>Event which is raised after text in the editor was changed. It can be raised when keyUp event occurs,<![CDATA[<br/>]]>				when the clear button is clicked or when an item from a list is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.text to obtain new text<![CDATA[<br/>]]>				Use ui.oldText to obtain the old text.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickertextchanged", function (evt, ui) {
 					...
@@ -939,12 +869,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="valueChanged" cancel="false" inherited="true">
-      <description>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.newValue to obtain the new value.
-				Use ui.originalValue to obtain the original value.
-				Use ui.editorInput to obtain reference to the editor input.</description>
+      <description>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickervaluechanged", function (evt, ui) {
 					...
@@ -959,14 +884,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="valueChanging" cancel="true" inherited="true">
-      <description>Event which is raised before the editor value is changed.
-				Return false in order to cancel change.
-				It can be raised after loosing focus or on spin events.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.newValue to obtain the new value.
-				Use ui.oldValue to obtain the old value.
-				Use ui.editorInput to obtain reference to the editor input.</description>
+      <description>Event which is raised before the editor value is changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("igdatepickervaluechanging", function (evt, ui) {
 					...

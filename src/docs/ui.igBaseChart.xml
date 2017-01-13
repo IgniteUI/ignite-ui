@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igBaseChart" version="16.2.20162.2026">
+<widget name="ui.igBaseChart" version="16.2.20162.2060">
   <overview>
     <description>
       This is the base widget for igSparkline, igFunnelChart, and igDoughnutChart. It contains options, methods, events, and CSS classes implemented by the derived widgets. It must be inherited and when using igBaseChart example code, you should replace igBaseChart with the actual chart widget used.
@@ -152,11 +152,7 @@ $(".selector").igBaseChart("option", "width", 500);
   </options>
   <events>
     <event name="dataBinding" cancel="true">
-      <description>Event which is raised before data binding.
-				Return false in order to cancel data binding.
-				Function takes first argument null and second argument ui.
-				Use ui.owner to obtain reference to chart widget.
-				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <description>Event which is raised before data binding.<![CDATA[<br/>]]>				Return false in order to cancel data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
       <codeSamples><![CDATA[ 
 //Delegate
 $(document).delegate(".selector", "igbasechartdatabinding", function (evt, ui) {
@@ -174,11 +170,7 @@ $(".selector").igBaseChart({
       ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false">
-      <description>Event which is raised after data binding.
-				Function takes first argument null and second argument ui.
-				Use ui.owner to obtain reference to chart widget.
-				Use ui.data to obtain reference to array actual data which is displayed by chart.
-				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <description>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
       <codeSamples><![CDATA[ 
 //Delegate
 $(document).delegate(".selector", "igbasechartdatabound", function (evt, ui) {
@@ -198,12 +190,7 @@ $(".selector").igBaseChart({
 });      ]]></codeSamples>
     </event>
     <event name="hideTooltip" cancel="true">
-      <description>Event which is raised before tooltip is hidden.
-				Return false in order to cancel hiding and keep tooltip visible.
-				Function takes first argument null and second argument ui.
-				Use ui.owner to obtain reference to chart widget.
-				Use ui.item to obtain reference to item.
-				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</description>
+      <description>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</description>
       <codeSamples><![CDATA[ 
 //Delegate
 $(document).delegate(".selector", "igbasecharthidetooltip", function (evt, ui) {
@@ -223,15 +210,7 @@ $(".selector").igBaseChart({
 });      ]]></codeSamples>
     </event>
     <event name="updateTooltip" cancel="true">
-      <description>Event which is raised before tooltip is updated.
-				Return false in order to cancel updating and hide tooltip.
-				Function takes first argument null and second argument ui.
-				Use ui.owner to obtain reference to chart widget.
-				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.
-				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.
-				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.
-				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.
-				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</description>
+      <description>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</description>
       <codeSamples><![CDATA[ 
 //Delegate
 $(document).delegate(".selector", "igbasechartupdatetooltip", function (evt, ui) {

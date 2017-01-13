@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridModalDialog" version="16.2.20162.2026">
+<widget name="ui.igGridModalDialog" version="16.2.20162.2060">
   <overview>
     <description>
     </description>
@@ -63,68 +63,39 @@
   </options>
   <events>
     <event name="buttonCancelClick" cancel="true">
-      <description>Event fired when the button Cancel is clicked
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
+      <description>Event fired when the button Cancel is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="buttonOKClick" cancel="true">
-      <description>Event fired when the button OK/Apply is clicked
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
+      <description>Event fired when the button OK/Apply is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogClosed" cancel="false">
-      <description>Event fired after the modal dialog has been closed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
+      <description>Event fired after the modal dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogClosing" cancel="true">
-      <description>Event fired before the modal dialog is closed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
+      <description>Event fired before the modal dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendered" cancel="false">
-      <description>Event fired after the contents of the modal dialog are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
+      <description>Event fired after the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendering" cancel="true">
-      <description>Event fired before the contents of the modal dialog are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
+      <description>Event fired before the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogMoving" cancel="true">
-      <description>Event fired every time the modal dialog changes its position.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element
-			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.
-			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.</description>
+      <description>Event fired every time the modal dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogOpened" cancel="false">
-      <description>Event fired after the modal dialog is already opened.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
+      <description>Event fired after the modal dialog is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogOpening" cancel="true">
-      <description>Event fired before the modal dialog is opened.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.</description>
+      <description>Event fired before the modal dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
   </events>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGridPaging" version="16.2.20162.2026">
+<widget name="ui.igTreeGridPaging" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[
       <p>The igTreeGrid includes paging which allows the grid to render a limited number of rows of the underlying set of data to the user at a time. Depending on how the grid is configured, you can choose to send all or just a sub-set of data to the client at a time and you can control whether to page all records or the just root level rows. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
@@ -992,13 +992,7 @@
   </options>
   <events>
     <event name="contextRowRendered" cancel="false">
-      <description>Event fired context row content is rendered.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igTreeGridPaging.
-			Use ui.dataRow to get reference to the first data row. Null if there are no records.
-			Use ui.currentPageIndex to get current page index.
-			Use ui.parentRows to get array of the parent rows(of the ui.dataRow). If the dataRow is null(for instance filter is applied and no records are shown) then it is empty array. Otherwise it contains all ancestors ordered by level(including the current dataRow) - the first item is root level, the last array item is the current ui.dataRow
-			Use ui.contextRowMode to get the current context row mode.</description>
+      <description>Event fired context row content is rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igTreeGridPaging.<![CDATA[<br/>]]>			Use ui.dataRow to get reference to the first data row. Null if there are no records.<![CDATA[<br/>]]>			Use ui.currentPageIndex to get current page index.<![CDATA[<br/>]]>			Use ui.parentRows to get array of the parent rows(of the ui.dataRow). If the dataRow is null(for instance filter is applied and no records are shown) then it is empty array. Otherwise it contains all ancestors ordered by level(including the current dataRow) - the first item is root level, the last array item is the current ui.dataRow<![CDATA[<br/>]]>			Use ui.contextRowMode to get the current context row mode.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridpagingcontextrowrendered", function (evt, ui) {
@@ -1033,13 +1027,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="contextRowRendering" cancel="true">
-      <description>Event fired before rendering context row content.
-			Return false in order to cancel this event.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igTreeGridPaging.
-			Use ui.dataRow to get reference to the first data row. Null if there are no records.
-			Use ui.currentPageIndex to get current page index.
-			Use ui.contextRowMode to get the current context row mode.</description>
+      <description>Event fired before rendering context row content.<![CDATA[<br/>]]>			Return false in order to cancel this event.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igTreeGridPaging.<![CDATA[<br/>]]>			Use ui.dataRow to get reference to the first data row. Null if there are no records.<![CDATA[<br/>]]>			Use ui.currentPageIndex to get current page index.<![CDATA[<br/>]]>			Use ui.contextRowMode to get the current context row mode.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridpagingcontextrowrendering", function (evt, ui) {
@@ -1070,11 +1058,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="pageIndexChanged" cancel="false" inherited="true">
-      <description>Event fired after the page index is changed , but before grid data rebinds
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridPaging.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.pageIndex to get current page index.</description>
+      <description>Event fired after the page index is changed , but before grid data rebinds<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.pageIndex to get current page index.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridpagingpageindexchanged", function (evt, ui) {
@@ -1101,13 +1085,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="pageIndexChanging" cancel="true" inherited="true">
-      <description>Event fired before the page index is changed.
-			Return false in order to cancel page index changing.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridPaging.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.currentPageIndex to get current page index.
-			Use ui.newPageIndex to get new page index.</description>
+      <description>Event fired before the page index is changed.<![CDATA[<br/>]]>			Return false in order to cancel page index changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.currentPageIndex to get current page index.<![CDATA[<br/>]]>			Use ui.newPageIndex to get new page index.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridpagingpageindexchanging", function (evt, ui) {
@@ -1137,11 +1115,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="pagerRendered" cancel="false" inherited="true">
-      <description>Event fired after the pager footer is rendered
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridPaging.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dataSource to get reference to grid's data source.</description>
+      <description>Event fired after the pager footer is rendered<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to grid's data source.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridpagingpagerrendered", function (evt, ui) {
@@ -1168,12 +1142,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="pagerRendering" cancel="true" inherited="true">
-      <description>Event fired before the pager footer is rendered (the whole area below the grid records).
-			Return false in order to cancel pager footer rendering.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridPaging.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dataSource to get reference to grid's data source.</description>
+      <description>Event fired before the pager footer is rendered (the whole area below the grid records).<![CDATA[<br/>]]>			Return false in order to cancel pager footer rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to grid's data source.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridpagingpagerrendering", function (evt, ui) {
@@ -1200,11 +1169,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="pageSizeChanged" cancel="false" inherited="true">
-      <description>Event fired after the page size is changed from the page size dropdown.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridPaging.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.pageSize to get current page size.</description>
+      <description>Event fired after the page size is changed from the page size dropdown.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.pageSize to get current page size.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridpagingpagesizechanged", function (evt, ui) {
@@ -1231,13 +1196,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="pageSizeChanging" cancel="true" inherited="true">
-      <description>Event fired when the page size is about to be changed from the page size dropdown.
-			Return false in order to cancel page size changing.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridPaging.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.currentPageSize to get current page size.
-			Use ui.newPageSize to get new page size.</description>
+      <description>Event fired when the page size is about to be changed from the page size dropdown.<![CDATA[<br/>]]>			Return false in order to cancel page size changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.currentPageSize to get current page size.<![CDATA[<br/>]]>			Use ui.newPageSize to get new page size.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridpagingpagesizechanging", function (evt, ui) {

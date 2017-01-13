@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igCombo" version="16.2.20162.2026">
+<widget name="ui.igCombo" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[
                 <p>The igCombo control is a jQuery combo box which supports virtualization, auto-complete, auto-suggest, multiple selection, and item templates. With the igCombo control you can create drop downs that accept text entries as well as options selected from the items list. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
@@ -1192,13 +1192,9 @@
   </options>
   <events>
     <event name="dataBinding" cancel="true">
-      <description>Event which is raised before data binding is performed.
-            
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to igCombo performing the databinding.
-				Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> combo is to be databound to.</description>
+      <description>Event which is raised before data binding is performed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to igCombo performing the databinding.<![CDATA[<br/>]]>				Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> combo is to be databound to.</description>
       <codeSamples><![CDATA[ 
-                $(document).delegate(".selector", "igcombodatabinding", function (null, ui) {
+                $(document).delegate(".selector", "igcombodatabinding", function (evt, ui) {
                     //use to obtain reference to igCombo
                     ui.owner;
                     //use to obtain reference to instance of $.ig.DataSource used by combo
@@ -1207,22 +1203,16 @@
 
                 //Initialize
                 $(".selector").igCombo({
-                    dataBinding: function (null, ui) {
+                    dataBinding: function (evt, ui) {
                         ...
                     }
                 });
              ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false">
-      <description>Event which is raised after data binding is complete.
-            
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igCombo performing the data binding.
-				Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> combo is databound to.
-				Use ui.success to see if the databinding was performed correctly.
-				Use ui.errorMessage to get the error message if the databinding failed.</description>
+      <description>Event which is raised after data binding is complete.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo performing the data binding.<![CDATA[<br/>]]>				Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> combo is databound to.<![CDATA[<br/>]]>				Use ui.success to see if the databinding was performed correctly.<![CDATA[<br/>]]>				Use ui.errorMessage to get the error message if the databinding failed.</description>
       <codeSamples><![CDATA[ 
-                $(document).delegate(".selector", "igcombodatabound", function (null, ui) {
+                $(document).delegate(".selector", "igcombodatabound", function (evt, ui) {
                     //use to obtain reference to igCombo
                     ui.owner;
                     //use to obtain reference to instance of $.ig.DataSource used by combo
@@ -1231,19 +1221,14 @@
 
                 //Initialize
                 $(".selector").igCombo({
-                    dataBound: function (null, ui) {
+                    dataBound: function (evt, ui) {
                     ...
                     }
                 });
              ]]></codeSamples>
     </event>
     <event name="dropDownClosed" cancel="false">
-      <description>Event which is raised after drop-down list was closed.
-            
-				Function takes arguments evt and ui.
-				Use evt.originalEvent to obtain reference to event of browser.
-				Use ui.owner to obtain reference to igCombo.
-				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
+      <description>Event which is raised after drop-down list was closed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
       <codeSamples><![CDATA[ 
                 $(document).delegate(".selector", "igcombodropdownclosed", function (evt, ui) {
                     //use to obtain reference to the event browser
@@ -1263,12 +1248,7 @@
              ]]></codeSamples>
     </event>
     <event name="dropDownClosing" cancel="true">
-      <description>Event which is raised before drop-down list is closed.
-            
-				Return false in order to cancel hide action.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igCombo.
-				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
+      <description>Event which is raised before drop-down list is closed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Return false in order to cancel hide action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
       <codeSamples><![CDATA[ 
                 $(document).delegate(".selector", "igcombodropdownclosing", function (evt, ui) {
                     //use to obtain reference to the event browser
@@ -1288,11 +1268,7 @@
              ]]></codeSamples>
     </event>
     <event name="dropDownOpened" cancel="false">
-      <description>Event which is raised after drop-down list was opened.
-            
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igCombo.
-				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
+      <description>Event which is raised after drop-down list was opened.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
       <codeSamples><![CDATA[ 
                 $(document).delegate(".selector", "igcombodropdownopened", function (evt, ui) {
                     //use to obtain reference to the event browser
@@ -1312,12 +1288,7 @@
              ]]></codeSamples>
     </event>
     <event name="dropDownOpening" cancel="true">
-      <description>Event which is raised before drop-down list is opened.
-            
-				Return false in order to cancel drop-down action.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igCombo.
-				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
+      <description>Event which is raised before drop-down list is opened.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Return false in order to cancel drop-down action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
       <codeSamples><![CDATA[ 
                 $(document).delegate(".selector", "igcombodropdownopening", function (evt, ui) {
                     //use to obtain reference to the event browser
@@ -1337,12 +1308,7 @@
              ]]></codeSamples>
     </event>
     <event name="filtered" cancel="false">
-      <description>Event which is raised after filtering.
-            
-				Function takes arguments evt and ui.
-				Use evt.originalEvent to obtain reference to event of browser. That can be null.
-				Use ui.owner to obtain reference to igCombo.
-				Use ui.elements to obtain a jquery reference to the rendered filtered elements.</description>
+      <description>Event which is raised after filtering.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser. That can be null.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.elements to obtain a jquery reference to the rendered filtered elements.</description>
       <codeSamples><![CDATA[ 
                 $(document).delegate(".selector", "igcombofiltered", function (evt, ui) {
                     //use to obtain reference to the event browser
@@ -1362,12 +1328,7 @@
              ]]></codeSamples>
     </event>
     <event name="filtering" cancel="true">
-      <description>Event which is raised before data filtering.
-            
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igCombo.
-				Use ui.expression to obtain reference to array which contains expressions supported by <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.
-				Each expression-item contains following members: fieldName (<![CDATA[<a href="ui.igcombo#options:textKey" target="_blank">textKey</a>]]>), cond (<![CDATA[<a href="ui.igcombo#options:filteringCondition" target="_blank">filteringCondition</a>]]>), expr (value/string to filter).</description>
+      <description>Event which is raised before data filtering.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.expression to obtain reference to array which contains expressions supported by <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.<![CDATA[<br/>]]>				Each expression-item contains following members: fieldName (<![CDATA[<a href="ui.igcombo#options:textKey" target="_blank">textKey</a>]]>), cond (<![CDATA[<a href="ui.igcombo#options:filteringCondition" target="_blank">filteringCondition</a>]]>), expr (value/string to filter).</description>
       <codeSamples><![CDATA[ 
                 $(document).delegate(".selector", "igcombofiltering", function (evt, ui) {
                     //use to obtain reference to the event browser
@@ -1387,11 +1348,7 @@
              ]]></codeSamples>
     </event>
     <event name="itemsRendered" cancel="false">
-      <description>Event which is raised after rendering of the combo items completes.
-            
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the combo performing rendering.
-				Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> combo is databound to.</description>
+      <description>Event which is raised after rendering of the combo items completes.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the combo performing rendering.<![CDATA[<br/>]]>				Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> combo is databound to.</description>
       <codeSamples><![CDATA[ 
                 $(document).delegate(".selector", "igcomboitemsrendered", function (evt, ui) {
                     //use to obtain reference to igCombo
@@ -1407,11 +1364,7 @@
              ]]></codeSamples>
     </event>
     <event name="itemsRendering" cancel="true">
-      <description>Event which is raised before rendering of the combo items is performed.
-            
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the combo performing rendering.
-				Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> combo is databound to.</description>
+      <description>Event which is raised before rendering of the combo items is performed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the combo performing rendering.<![CDATA[<br/>]]>				Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> combo is databound to.</description>
       <codeSamples><![CDATA[ 
                 $(document).delegate(".selector", "igcomboitemsrendering", function (evt, ui) {
                     //use to get a reference to the combo performing rendering.
@@ -1427,11 +1380,7 @@
              ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>Event which is raised after rendering of the combo completes.
-            
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the combo performing rendering.
-				Use ui.element to get a reference to the main/top combo element.</description>
+      <description>Event which is raised after rendering of the combo completes.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the combo performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the main/top combo element.</description>
       <codeSamples><![CDATA[ 
                 $(document).delegate(".selector", "igcomborendered", function (evt, ui) {
                     //use to get a reference to the combo performing rendering.
@@ -1447,12 +1396,7 @@
              ]]></codeSamples>
     </event>
     <event name="selectionChanged" cancel="false">
-      <description>Event which is raised after selection change.
-            
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igCombo.
-				Use ui.items to obtain reference to array of new selected items. That can be null.
-				Use ui.oldItems to obtain reference to array of old selected items. That can be null.</description>
+      <description>Event which is raised after selection change.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.items to obtain reference to array of new selected items. That can be null.<![CDATA[<br/>]]>				Use ui.oldItems to obtain reference to array of old selected items. That can be null.</description>
       <codeSamples><![CDATA[ 
                 $(document).delegate(".selector", "igcomboselectionchanged", function (evt, ui) {
                     //use to obtain reference to the event browser
@@ -1474,13 +1418,7 @@
              ]]></codeSamples>
     </event>
     <event name="selectionChanging" cancel="true">
-      <description>Event which is raised before selection change.
-            
-				Return false in order to cancel change.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igCombo.
-				Use ui.currentItems to obtain reference to array of the selected items before the new selection has happened. That can be null.
-				Use ui.items to obtain reference to array of all items that will be selected after the selection finish. That can be null.</description>
+      <description>Event which is raised before selection change.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.currentItems to obtain reference to array of the selected items before the new selection has happened. That can be null.<![CDATA[<br/>]]>				Use ui.items to obtain reference to array of all items that will be selected after the selection finish. That can be null.</description>
       <codeSamples><![CDATA[ 
                 $(document).delegate(".selector", "igcomboselectionchanging", function (evt, ui) {
                     //use to obtain reference to the event browser

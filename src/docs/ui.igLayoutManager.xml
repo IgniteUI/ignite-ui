@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igLayoutManager" version="16.2.20162.2026">
+<widget name="ui.igLayoutManager" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[
       <p>The igLayoutManager is a widget based on jQuery UI that implements different layout modes into a page. Modes include flow layout, vertical layout and a border layout, which divides the container into left/right/footer/header/center regions. Further, the responsive and fluid column layouts are based on a 12 column layout grid. Also supported is a grid layout which allows items to be positioned at arbitrary places on the screen and have variable row and col spans.</p>
@@ -826,8 +826,7 @@
   </options>
   <events>
     <event name="internalResized" cancel="false">
-      <description>Event fired after items are resized.
-                    Use ui.owner to get a reference to the layout manager performing resizing.</description>
+      <description>Event fired after items are resized.<![CDATA[<br/>]]>                    Use ui.owner to get a reference to the layout manager performing resizing.</description>
       <codeSamples><![CDATA[ 
                 // Initialize
                 $(".selector").igLayoutManager({
@@ -845,8 +844,7 @@
                  ]]></codeSamples>
     </event>
     <event name="internalResizing" cancel="true">
-      <description>Event fired before items are resized.
-                    Use ui.owner to get a reference to the layout manager performing resizing.</description>
+      <description>Event fired before items are resized.<![CDATA[<br/>]]>                    Use ui.owner to get a reference to the layout manager performing resizing.</description>
       <codeSamples><![CDATA[ 
                 // Initialize
                 $(".selector").igLayoutManager({
@@ -864,12 +862,7 @@
                  ]]></codeSamples>
     </event>
     <event name="itemRendered" cancel="false">
-      <description>Event fired after an item has been rendered in the container.
-                    Function takes arguments evt and ui.
-                    Use ui.owner to get reference to the igLayoutManager.
-                    Use ui.itemData to get a reference of item's settings, such as colspan ,rowspan, etc.
-                    Use ui.index to get a reference of the item's index, if the layout is flow or vertical
-                    Use ui.item to get a reference to the rendered item.</description>
+      <description>Event fired after an item has been rendered in the container.<![CDATA[<br/>]]>                    Function takes arguments evt and ui.<![CDATA[<br/>]]>                    Use ui.owner to get reference to the igLayoutManager.<![CDATA[<br/>]]>                    Use ui.itemData to get a reference of item's settings, such as colspan ,rowspan, etc.<![CDATA[<br/>]]>                    Use ui.index to get a reference of the item's index, if the layout is flow or vertical<![CDATA[<br/>]]>                    Use ui.item to get a reference to the rendered item.</description>
       <codeSamples><![CDATA[ 
                 //  Initialize
                 $(".selector").igLayoutManager({
@@ -897,12 +890,7 @@
                  ]]></codeSamples>
     </event>
     <event name="itemRendering" cancel="false">
-      <description>Event fired before an item is rendered in the container.
-                    Function takes arguments evt and ui.
-                    Use ui.owner to get reference to the igLayoutManager.
-                    Use ui.itemData to get a reference of item's settings, such as colspan ,rowspan, etc.
-                    Use ui.index to get a reference of the item's index, if the layout is flow or vertical
-                    Use ui.item to get a reference to the rendered item.</description>
+      <description>Event fired before an item is rendered in the container.<![CDATA[<br/>]]>                    Function takes arguments evt and ui.<![CDATA[<br/>]]>                    Use ui.owner to get reference to the igLayoutManager.<![CDATA[<br/>]]>                    Use ui.itemData to get a reference of item's settings, such as colspan ,rowspan, etc.<![CDATA[<br/>]]>                    Use ui.index to get a reference of the item's index, if the layout is flow or vertical<![CDATA[<br/>]]>                    Use ui.item to get a reference to the rendered item.</description>
       <codeSamples><![CDATA[ 
                 // Initialize
                 $(".selector").igLayoutManager({
@@ -930,9 +918,7 @@
                  ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>Event fired after all items are rendered.
-                    Function takes arguments evt and ui.
-                    Use ui.owner to get reference to the igLayoutManager.</description>
+      <description>Event fired after all items are rendered.<![CDATA[<br/>]]>                    Function takes arguments evt and ui.<![CDATA[<br/>]]>                    Use ui.owner to get reference to the igLayoutManager.</description>
       <codeSamples><![CDATA[ 
                 // Initialize
                 $(".selector").igLayoutManager({

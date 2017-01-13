@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTileManager" version="16.2.20162.2026">
+<widget name="ui.igTileManager" version="16.2.20162.2060">
   <overview>
     <description>
       <p>
@@ -308,7 +308,7 @@
                                 { colSpan: 2, rowSpan: 1, colIndex: 1, rowIndex: 0 },
                                 { colSpan: 3, rowSpan: 2, colIndex: 0, rowIndex: 1 },
                                 { colSpan: 3, rowSpan: 1, colIndex: 0, rowIndex: 3 }];
-                igTileManager("option", "items", items);
+                $('.selector').igTileManager("option", "items", items);
              ]]></codeSamples>
     </option>
     <option name="marginLeft" type="number" defValue="0">
@@ -378,7 +378,7 @@
                 $('.selector').igTileManager({
                         items: [{ colSpan: 1, rowSpan: 1, colIndex: 0, rowIndex: 0 },
                             { colSpan: 2, rowSpan: 1, colIndex: 1, rowIndex: 0 },
-                            { colSpan: 3, rowSpan: 2, colIndex: 0, rowIndex: 1 }, \/\* items index : 2 \*\/
+                            { colSpan: 3, rowSpan: 2, colIndex: 0, rowIndex: 1 },
                             { colSpan: 3, rowSpan: 1, colIndex: 0, rowIndex: 3 }],
                         maximizedTileIndex: 2
                 });
@@ -496,17 +496,23 @@
                 $('.selector').igTileManager("option", "responseDataKey", responseDataKey);
              ]]></codeSamples>
     </option>
-    <option name="responseDataType" type="string" defValue="null">
-      <description>String Explicitly set data source type (such as "json"). Please refer to the documentation of <![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">$.ig.DataSource type</a>]]> and its type property.<![CDATA[<br/>]]><![CDATA[<br/>]]>                string  Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.<![CDATA[<br/>]]>				null  Option is ignored.</description>
+    <option name="responseDataType" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.</description>
+        </choice>
+        <choice name="null" type="object">
+          <description>Option is ignored.</description>
+        </choice>
+      </choices>
+      <description>Explicitly set data source type (such as "json"). Please refer to the documentation of <![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">$.ig.DataSource type</a>]]> and its type property.</description>
       <codeSamples><![CDATA[ 
                 //Initialize
                 $('.selector').igTileManager({
                     responseDataType : "json"
                 });
-
                 //Get
                 var responseDataType = $('.selector').igTileManager("option", "responseDataType");
-
                 //Set
                 var responseDataType = "json";
                 $('.selector').igTileManager("option", "responseDataType", responseDataType);
@@ -810,11 +816,7 @@
   </options>
   <events>
     <event name="dataBinding" cancel="true">
-      <description>Fired before databinding is performed
-            
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the tile manager performing databinding.
-            Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> the tile manager is to be databound to.</description>
+      <description>Fired before databinding is performed<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the tile manager performing databinding.<![CDATA[<br/>]]>            Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> the tile manager is to be databound to.</description>
       <codeSamples><![CDATA[ 
                 //Bind
                 $(document).delegate(".selector", "igtilemanagerdatabinding", function (evt, ui) {
@@ -831,13 +833,7 @@
              ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false">
-      <description>Fired after databinding is complete
-            
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the tile manager performing databinding.
-            Use ui.dataView to get a reference to the data the tile manager is databound to.
-            Use ui.success to get see if the databinding was performed correctly.
-            Use ui.errorMessage to get the error message if the databinding failed.</description>
+      <description>Fired after databinding is complete<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the tile manager performing databinding.<![CDATA[<br/>]]>            Use ui.dataView to get a reference to the data the tile manager is databound to.<![CDATA[<br/>]]>            Use ui.success to get see if the databinding was performed correctly.<![CDATA[<br/>]]>            Use ui.errorMessage to get the error message if the databinding failed.</description>
       <codeSamples><![CDATA[ 
                 //Bind
                 $(document).delegate(".selector", "igtilemanagerdatabound", function (evt, ui) {
@@ -854,10 +850,7 @@
              ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>Fired after rendering of the tile manager completes.
-            
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the tile manager performing rendering.</description>
+      <description>Fired after rendering of the tile manager completes.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the tile manager performing rendering.</description>
       <codeSamples><![CDATA[ 
                 //Bind
                 $(document).delegate(".selector", "igtilemanagerrendered", function (evt, ui) {
@@ -872,12 +865,7 @@
              ]]></codeSamples>
     </event>
     <event name="rendering" cancel="true">
-      <description>Fired before rendering of the tile manager begins.
-            
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the tile manager performing rendering.
-            Use ui.tiles to get a reference to the tiles the tile manager is going to render. If using data source this referes to the data provided.
-            Use ui.items to get a reference to the item configurations the tile manager has.</description>
+      <description>Fired before rendering of the tile manager begins.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the tile manager performing rendering.<![CDATA[<br/>]]>            Use ui.tiles to get a reference to the tiles the tile manager is going to render. If using data source this referes to the data provided.<![CDATA[<br/>]]>            Use ui.items to get a reference to the item configurations the tile manager has.</description>
       <codeSamples><![CDATA[ 
                 //Bind
                 $(document).delegate(".selector", "igtilemanagerrendering", function (evt, ui) {
@@ -896,11 +884,7 @@
              ]]></codeSamples>
     </event>
     <event name="tileMaximized" cancel="false">
-      <description>Fired after a tile in the tile manager is maximized.
-            
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the tile manager the maximized tile belongs to.
-            Use ui.tile to get the jQuery element of the maximized tile.</description>
+      <description>Fired after a tile in the tile manager is maximized.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the tile manager the maximized tile belongs to.<![CDATA[<br/>]]>            Use ui.tile to get the jQuery element of the maximized tile.</description>
       <codeSamples><![CDATA[ 
                 //Bind
                 $(document).delegate(".selector", "igtilemanagertilemaximized", function (evt, ui) {
@@ -917,12 +901,7 @@
              ]]></codeSamples>
     </event>
     <event name="tileMaximizing" cancel="true">
-      <description>Fired before a tile in the tile manager is maximized.
-            
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the tile manager performing the maximizing the tile belongs to.
-            Use ui.tile to get the jQuery element of the tile being maximized
-            Use ui.minimizingTile to get reference to the tile that is minimizing simultaneously or null if no tile is minimizing.</description>
+      <description>Fired before a tile in the tile manager is maximized.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the tile manager performing the maximizing the tile belongs to.<![CDATA[<br/>]]>            Use ui.tile to get the jQuery element of the tile being maximized<![CDATA[<br/>]]>            Use ui.minimizingTile to get reference to the tile that is minimizing simultaneously or null if no tile is minimizing.</description>
       <codeSamples><![CDATA[ 
                 //Bind
                 $(document).delegate(".selector", "igtilemanagertilemaximizing", function (evt, ui) {
@@ -941,11 +920,7 @@
              ]]></codeSamples>
     </event>
     <event name="tileMinimized" cancel="false">
-      <description>Fired after a tile in the tile manager is minimized.
-            
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the tile manager the minimized tile belongs to.
-            Use ui.tile to get the jQuery element of the minimized tile.</description>
+      <description>Fired after a tile in the tile manager is minimized.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the tile manager the minimized tile belongs to.<![CDATA[<br/>]]>            Use ui.tile to get the jQuery element of the minimized tile.</description>
       <codeSamples><![CDATA[ 
                 //Bind
                 $(document).delegate(".selector", "igtilemanagertileminimized", function (evt, ui) {
@@ -962,12 +937,7 @@
              ]]></codeSamples>
     </event>
     <event name="tileMinimizing" cancel="true">
-      <description>Fired before a tile in the tile manager is minimized.
-            
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the tile manager performing the minimizing the tile belongs to.
-            Use ui.tile to get the jQuery element of the tile being minimized
-            Use ui.maximizingTile to get reference to the tile that is maximizing simultaneously or null if no tile is maximizing.</description>
+      <description>Fired before a tile in the tile manager is minimized.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the tile manager performing the minimizing the tile belongs to.<![CDATA[<br/>]]>            Use ui.tile to get the jQuery element of the tile being minimized<![CDATA[<br/>]]>            Use ui.maximizingTile to get reference to the tile that is maximizing simultaneously or null if no tile is maximizing.</description>
       <codeSamples><![CDATA[ 
                 //Bind
                 $(document).delegate(".selector", "igtilemanagertileminimizing", function (evt, ui) {
@@ -986,11 +956,7 @@
              ]]></codeSamples>
     </event>
     <event name="tileRendered" cancel="false">
-      <description>Event Fired after a tile has been rendered in the container
-            
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the tile manager performing rendering.
-            Use ui.tile to get a reference to the rendered tile.</description>
+      <description>Event Fired after a tile has been rendered in the container<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the tile manager performing rendering.<![CDATA[<br/>]]>            Use ui.tile to get a reference to the rendered tile.</description>
       <codeSamples><![CDATA[ 
                 //Bind
                 $(document).delegate(".selector", "igtilemanagertilerendered", function (evt, ui) {
@@ -1007,11 +973,7 @@
              ]]></codeSamples>
     </event>
     <event name="tileRendering" cancel="true">
-      <description>Event fired before a tile is rendered in the container
-            
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the tile manager performing rendering.
-            Use ui.tile to get a reference to the tile being rendered.</description>
+      <description>Event fired before a tile is rendered in the container<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the tile manager performing rendering.<![CDATA[<br/>]]>            Use ui.tile to get a reference to the tile being rendered.</description>
       <codeSamples><![CDATA[ 
                 //Bind
                 $(document).delegate(".selector", "igtilemanagertilerendering", function (evt, ui) {
@@ -1109,11 +1071,11 @@
       <param name="event" type="object" optional="true">Indicates the browser even which triggered this action (not API).</param>
     </method>
     <method name="splitter">
-      <description>Returns the splitter associated with this tile manager or<![CDATA[<br/>]]>                null if the tile manager was instantiated with maximizedTileIndex.<![CDATA[<br/>]]><![CDATA[<br/>]]>                null if the tile manager was instantiated with maximizedTileIndex.</description>
+      <description>Returns the splitter associated with this tile manager or<![CDATA[<br/>]]>                null if the tile manager was instantiated with maximizedTileIndex.</description>
       <codeSamples><![CDATA[ 
                 $('.selector').igTileManager("splitter")
              ]]></codeSamples>
-      <returns returnType="enumeration">Can return 'object|null'. Returns the splitter associated with this tile manager or.</returns>
+      <returns returnType="enumeration">Can return 'object|null'. Returns the splitter associated with this tile manager or null if the tile manager was instantiated with maximizedTileIndex.</returns>
     </method>
     <method name="widget">
       <description>Returns the element that represents this widget.</description>

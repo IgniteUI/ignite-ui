@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igNumericEditor" version="16.2.20162.2026">
+<widget name="ui.igNumericEditor" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[
                 <p>The igNumericEditor control accepts a wide array of numeric input. You can 
@@ -787,11 +787,7 @@
   </options>
   <events>
     <event name="blur" cancel="false" inherited="true">
-      <description>Event which is raised when input field of editor loses focus.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditorblur", function (evt, ui) {
 					...
@@ -806,12 +802,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="dropDownItemSelected" cancel="false" inherited="true">
-      <description>Event which is raised after an item in the drop down list is selected.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.editorInput to obtain reference to the editable input
-				Use ui.list to obtain reference to the list contaier.
-				Use ui.item to obtain reference to the list item which is selected.</description>
+      <description>Event which is raised after an item in the drop down list is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.<![CDATA[<br/>]]>				Use ui.item to obtain reference to the list item which is selected.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditordropdownitemselected", function (evt, ui) {
 					...
@@ -826,12 +817,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="dropDownItemSelecting" cancel="true" inherited="true">
-      <description>Event which is raised when an item in the drop down list is being selected.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.editorInput to obtain reference to the editable input
-				Use ui.list to obtain reference to the list contaier.
-				Use ui.item to obtain reference to the list item which is about to be selected.</description>
+      <description>Event which is raised when an item in the drop down list is being selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.<![CDATA[<br/>]]>				Use ui.item to obtain reference to the list item which is about to be selected.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditordropdownitemselecting", function (evt, ui) {
 					...
@@ -846,11 +832,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="dropDownListClosed" cancel="false" inherited="true">
-      <description>Event which is raised after the drop down is closed.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.editorInput to obtain reference to the editable input
-				Use ui.list to obtain reference to the list contaier.</description>
+      <description>Event which is raised after the drop down is closed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditordropdownlistclosed", function (evt, ui) {
 					...
@@ -865,11 +847,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="dropDownListClosing" cancel="true" inherited="true">
-      <description>Event which is raised when the drop down is closing.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.editorInput to obtain reference to the editable input
-				Use ui.list to obtain reference to the list contaier.</description>
+      <description>Event which is raised when the drop down is closing.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditordropdownlistclosing", function (evt, ui) {
 					...
@@ -884,11 +862,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="dropDownListOpened" cancel="false" inherited="true">
-      <description>Event which is raised after the drop down is opened.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.editorInput to obtain reference to the editable input
-				Use ui.list to obtain reference to the list contaier.</description>
+      <description>Event which is raised after the drop down is opened.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditordropdownlistopened", function (evt, ui) {
 					...
@@ -903,11 +877,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="dropDownListOpening" cancel="true" inherited="true">
-      <description>Event which is raised when the drop down is opening.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.editorInput to obtain reference to the editable input
-				Use ui.list to obtain reference to the list contaier.</description>
+      <description>Event which is raised when the drop down is opening.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditordropdownlistopening", function (evt, ui) {
 					...
@@ -922,11 +892,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="focus" cancel="false" inherited="true">
-      <description>Event which is raised when input field of editor gets focus.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditorfocus", function (evt, ui) {
 					...
@@ -941,12 +907,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="keydown" cancel="true" inherited="true">
-      <description>Event which is raised on keydown event.
-				Return false in order to cancel key action.
-				Function takes arguments evt and ui.
-				Use evt.originalEvent to obtain reference to event of browser.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.key to obtain value of keyCode.</description>
+      <description>Event which is raised on keydown event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditorkeydown", function (evt, ui) {
 					...
@@ -961,12 +922,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="keypress" cancel="true" inherited="true">
-      <description>Event which is raised on keypress event.
-				Return false in order to cancel key action.
-				Function takes arguments evt and ui.
-				Use evt.originalEvent to obtain reference to event of browser.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.key to obtain value of keyCode.</description>
+      <description>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditorkeypress", function (evt, ui) {
 					...
@@ -981,11 +937,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="keyup" cancel="false" inherited="true">
-      <description>Event which is raised on keyup event.
-				Function takes arguments evt and ui.
-				Use evt.originalEvent to obtain reference to event of browser.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.key to obtain value of keyCode.</description>
+      <description>Event which is raised on keyup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditorkeyup", function (evt, ui) {
 					...
@@ -1000,11 +952,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="mousedown" cancel="false" inherited="true">
-      <description>Event which is raised on mousedown event.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised on mousedown event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditormousedown", function (evt, ui) {
 					...
@@ -1019,11 +967,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="mousemove" cancel="false" inherited="true">
-      <description>Event which is raised on mousemove at any part of editor including drop-down list.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditormousemove", function (evt, ui) {
 					...
@@ -1038,11 +982,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="mouseout" cancel="false" inherited="true">
-      <description>Event which is raised on mouseleave at any part of editor including drop-down list.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditormouseout", function (evt, ui) {
 					...
@@ -1057,11 +997,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="mouseover" cancel="false" inherited="true">
-      <description>Event which is raised on mouseover at any part of editor including drop-down list.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditormouseover", function (evt, ui) {
 					...
@@ -1076,11 +1012,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="mouseup" cancel="false" inherited="true">
-      <description>Event which is raised on mouseup event.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.element to obtain a reference to the event target.
-				Use ui.editorInput to get a reference to the editor field.</description>
+      <description>Event which is raised on mouseup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditormouseup", function (evt, ui) {
 					...
@@ -1095,10 +1027,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false" inherited="true">
-      <description>Event which is raised after rendering of the editor completes.
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the editor performing rendering.
-				Use ui.element to get a reference to the editor element.</description>
+      <description>Event which is raised after rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditorrendered", function (evt, ui) {
 					...
@@ -1113,10 +1042,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="rendering" cancel="false" inherited="true">
-      <description>Event which is raised before rendering of the editor completes.
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the editor performing rendering.
-				Use ui.element to get a reference to the editor element.</description>
+      <description>Event which is raised before rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditorrendering", function (evt, ui) {
 					...
@@ -1131,12 +1057,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="textChanged" cancel="false" inherited="true">
-      <description>Event which is raised after text in the editor was changed. It can be raised when keyUp event occurs,
-				when the clear button is clicked or when an item from a list is selected.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.text to obtain new text
-				Use ui.oldText to obtain the old text.</description>
+      <description>Event which is raised after text in the editor was changed. It can be raised when keyUp event occurs,<![CDATA[<br/>]]>				when the clear button is clicked or when an item from a list is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.text to obtain new text<![CDATA[<br/>]]>				Use ui.oldText to obtain the old text.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditortextchanged", function (evt, ui) {
 					...
@@ -1151,12 +1072,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="valueChanged" cancel="false" inherited="true">
-      <description>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.newValue to obtain the new value.
-				Use ui.originalValue to obtain the original value.
-				Use ui.editorInput to obtain reference to the editor input.</description>
+      <description>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditorvaluechanged", function (evt, ui) {
 					...
@@ -1171,14 +1087,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="valueChanging" cancel="true" inherited="true">
-      <description>Event which is raised before the editor value is changed.
-				Return false in order to cancel change.
-				It can be raised after loosing focus or on spin events.
-				Function takes arguments evt and ui.
-				Use ui.owner to obtain reference to igEditor.
-				Use ui.newValue to obtain the new value.
-				Use ui.oldValue to obtain the old value.
-				Use ui.editorInput to obtain reference to the editor input.</description>
+      <description>Event which is raised before the editor value is changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").on("ignumericeditorvaluechanging", function (evt, ui) {
 					...

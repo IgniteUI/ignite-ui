@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igDoughnutChart" version="16.2.20162.2026">
+<widget name="ui.igDoughnutChart" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[<p>The igDoughnutChart displays data similar to a pie chart and can display multiple sets of data around a common center. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.
         The following code snippet demonstrates how to initialize the igDoughnutChart control.</p>]]></description>
@@ -1011,11 +1011,7 @@ $(".selector").igDoughnutChart({
 ]]></codeSamples>
     </event>
     <event name="dataBinding" cancel="true" inherited="true">
-      <description>Event which is raised before data binding.
-				Return false in order to cancel data binding.
-				Function takes first argument null and second argument ui.
-				Use ui.owner to obtain reference to chart widget.
-				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <description>Event which is raised before data binding.<![CDATA[<br/>]]>				Return false in order to cancel data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
       <codeSamples><![CDATA[ 
 //Delegate
 $(document).delegate(".selector", "igdoughtnutchartdatabinding", function (evt, ui) {
@@ -1033,11 +1029,7 @@ $(".selector").igDoughnutChart({
 ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false" inherited="true">
-      <description>Event which is raised after data binding.
-				Function takes first argument null and second argument ui.
-				Use ui.owner to obtain reference to chart widget.
-				Use ui.data to obtain reference to array actual data which is displayed by chart.
-				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <description>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
       <codeSamples><![CDATA[ 
 //Delegate
 $(document).delegate(".selector", "igdoughtnutchartdatabound", function (evt, ui) {
@@ -1058,12 +1050,7 @@ $(".selector").igDoughnutChart({
 ]]></codeSamples>
     </event>
     <event name="hideTooltip" cancel="true" inherited="true">
-      <description>Event which is raised before tooltip is hidden.
-				Return false in order to cancel hiding and keep tooltip visible.
-				Function takes first argument null and second argument ui.
-				Use ui.owner to obtain reference to chart widget.
-				Use ui.item to obtain reference to item.
-				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</description>
+      <description>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</description>
       <codeSamples><![CDATA[ 
 //Delegate
 $(document).delegate(".selector", "igdoughtnutcharthidetooltip", function (evt, ui) {
@@ -1123,14 +1110,7 @@ $(".selector").igDoughnutChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipHidden" cancel="false">
-      <description>Event fired after a tooltip is hidden 
-			Function takes arguments evt and ui.
-			Use ui.element to get reference to tooltip DOM element.
-			Use ui.item to get reference to current series item object.
-			Use ui.chart to get reference to chart object.
-			Use ui.series to get reference to current series object.
-			Use ui.actualItemBrush to get item brush.
-			Use ui.actualSeriesBrush to get series brush.</description>
+      <description>Event fired after a tooltip is hidden <![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igdoughnutcharttooltiphidden", function (evt, ui) {
@@ -1154,14 +1134,7 @@ $(".selector").igDoughnutChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipHiding" cancel="true">
-      <description>Event fired when the mouse has left a series and the tooltip is about to hide
-			Function takes arguments evt and ui.
-			Use ui.element to get reference to tooltip DOM element.
-			Use ui.item to get reference to current series item object.
-			Use ui.chart to get reference to chart object.
-			Use ui.series to get reference to current series object.
-			Use ui.actualItemBrush to get item brush.
-			Use ui.actualSeriesBrush to get series brush.</description>
+      <description>Event fired when the mouse has left a series and the tooltip is about to hide<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igdoughnutcharttooltiphiding", function (evt, ui) {
@@ -1185,14 +1158,7 @@ $(".selector").igDoughnutChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipShowing" cancel="true">
-      <description>Event fired when the mouse has hovered on a series and the tooltip is about to show 
-			Function takes arguments evt and ui.
-			Use ui.element to get reference to tooltip DOM element.
-			Use ui.item to get reference to current series item object.
-			Use ui.chart to get reference to chart object.
-			Use ui.series to get reference to current series object.
-			Use ui.actualItemBrush to get item brush.
-			Use ui.actualSeriesBrush to get series brush.</description>
+      <description>Event fired when the mouse has hovered on a series and the tooltip is about to show <![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igdoughnutcharttooltipshowing", function (evt, ui) {
@@ -1216,14 +1182,7 @@ $(".selector").igDoughnutChart({
       ]]></codeSamples>
     </event>
     <event name="tooltipShown" cancel="false">
-      <description>Event fired after a tooltip is shown
-			Function takes arguments evt and ui.
-			Use ui.element to get reference to tooltip DOM element.
-			Use ui.item to get reference to current series item object.
-			Use ui.chart to get reference to chart object.
-			Use ui.series to get reference to current series object.
-			Use ui.actualItemBrush to get item brush.
-			Use ui.actualSeriesBrush to get series brush.</description>
+      <description>Event fired after a tooltip is shown<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igdoughnutcharttooltipshown", function (evt, ui) {
@@ -1247,15 +1206,7 @@ $(".selector").igDoughnutChart({
       ]]></codeSamples>
     </event>
     <event name="updateTooltip" cancel="true" inherited="true">
-      <description>Event which is raised before tooltip is updated.
-				Return false in order to cancel updating and hide tooltip.
-				Function takes first argument null and second argument ui.
-				Use ui.owner to obtain reference to chart widget.
-				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.
-				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.
-				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.
-				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.
-				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</description>
+      <description>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</description>
       <codeSamples><![CDATA[ 
 //Delegate
 $(document).delegate(".selector", "igdoughnutchartupdatetooltip", function (evt, ui) {

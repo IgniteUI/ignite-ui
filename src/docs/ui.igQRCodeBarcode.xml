@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igQRCodeBarcode" version="16.2.20162.2026">
+<widget name="ui.igQRCodeBarcode" version="16.2.20162.2060">
   <overview>
     <description>
     </description>
@@ -594,10 +594,7 @@ $(".selector").igQRCodeBarcode("option", "xDimension", 2);
   </options>
   <events>
     <event name="dataChanged" cancel="false">
-      <description>Occurs when the data has changed.
-	Function takes first argument evt and second argument ui.
-	Use ui.owner to obtain reference to the barcode widget.
-	Use ui.newData to obtain the new data.</description>
+      <description>Occurs when the data has changed.<![CDATA[<br/>]]>	Function takes first argument evt and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to the barcode widget.<![CDATA[<br/>]]>	Use ui.newData to obtain the new data.</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igqrbarcodedatachanged", function (evt, ui) {
@@ -615,10 +612,7 @@ $(".selector").igQRCodeBarcode({
       ]]></codeSamples>
     </event>
     <event name="errorMessageDisplaying" cancel="false">
-      <description>Occurs when an error has happened.
-	Function takes first argument evt and second argument ui.
-	Use ui.owner to obtain reference to the barcode widget.
-	Use ui.errorMessage to get or set the error message that is to be shown.</description>
+      <description>Occurs when an error has happened.<![CDATA[<br/>]]>	Function takes first argument evt and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to the barcode widget.<![CDATA[<br/>]]>	Use ui.errorMessage to get or set the error message that is to be shown.</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igqrbarcodeerrormessagedisplaying", function (evt, ui) {

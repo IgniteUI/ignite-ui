@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGridTooltips" version="16.2.20162.2026">
+<widget name="ui.igTreeGridTooltips" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[
       <p>The igTreeGrid includes a Tooltips feature which allows tooltips to appear when the user hovers the mouse pointer over a grid cell. Tooltips are configurable to adjust duration and visibility options. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
@@ -380,14 +380,7 @@
   </options>
   <events>
     <event name="tooltipHidden" cancel="false" inherited="true">
-      <description>Event fired after a tooltip is hidden
-			use args.owner to get a reference to the widget
-			use args.tooltip to get the string displayed in the tooltip
-			use args.value to get the value of the cell the tooltip was displayed for
-			use args.element to get a reference to the cell the tooltip was displayed for
-			use args.index to get the row index of the cell the tooltip was displayed for
-			use args.columnKey to get the column key of the cell the tooltip was displayed for
-			use args.columnIndex to get the column index of the cell the tooltip was displayed for.</description>
+      <description>Event fired after a tooltip is hidden<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get the string displayed in the tooltip<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip was displayed for.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -428,14 +421,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="tooltipHiding" cancel="true" inherited="true">
-      <description>Event fired when the mouse has left an element and the tooltip is about to hide
-			use args.owner to get a reference to the widget
-			use args.tooltip to get the string displayed in the tooltip
-			use args.value to get the value of the cell the tooltip is displayed for
-			use args.element to get a reference to the cell the tooltip is displayed for
-			use args.index to get the row index of the cell the tooltip is displayed for
-			use args.columnKey to get the column key of the cell the tooltip is displayed for
-			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</description>
+      <description>Event fired when the mouse has left an element and the tooltip is about to hide<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get the string displayed in the tooltip<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -475,14 +461,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="tooltipShowing" cancel="true" inherited="true">
-      <description>Event fired when the mouse has hovered on an element long enough to display a tooltip
-			use args.owner to get a reference to the widget
-			use args.tooltip to get or set the string to be displayed
-			use args.value to get the value of the cell the tooltip is displayed for
-			use args.element to get a reference to the cell the tooltip is displayed for
-			use args.index to get the row index of the cell the tooltip is displayed for
-			use args.columnKey to get the column key of the cell the tooltip is displayed for
-			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</description>
+      <description>Event fired when the mouse has hovered on an element long enough to display a tooltip<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get or set the string to be displayed<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -523,14 +502,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="tooltipShown" cancel="false" inherited="true">
-      <description>Event fired after a tooltip is shown
-			use args.owner to get a reference to the widget
-			use args.tooltip to get the string displayed in the tooltip
-			use args.value to get the value of the cell the tooltip is displayed for
-			use args.element to get a reference to the cell the tooltip is displayed for
-			use args.index to get the row index of the cell the tooltip is displayed for
-			use args.columnKey to get the column key of the cell the tooltip is displayed for
-			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</description>
+      <description>Event fired after a tooltip is shown<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get the string displayed in the tooltip<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({

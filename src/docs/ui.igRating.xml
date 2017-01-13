@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igRating" version="16.2.20162.2026">
+<widget name="ui.igRating" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[
         <p>The igRating control is an HTML 5 capable jQuery widget. The control supports various display and style options along with continuous selection and precision options. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
@@ -317,12 +317,7 @@
   </options>
   <events>
     <event name="hoverChange" cancel="true">
-      <description>Event which is raised before hover value is changed.
-				If application returns false, then action is canceled and hover value stays unchanged.
-				
-				Function takes arguments evt and ui.
-				Use ui.value to get new value.
-				Use ui.oldValue to get old value.</description>
+      <description>Event which is raised before hover value is changed.<![CDATA[<br/>]]>				If application returns false, then action is canceled and hover value stays unchanged.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.value to get new value.<![CDATA[<br/>]]>				Use ui.oldValue to get old value.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igratinghoverchange", function (evt, ui) {
@@ -342,12 +337,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="valueChange" cancel="true">
-      <description>Event which is raised before (selected) value is changed.
-				If application returns false, then action is canceled and value stays unchanged.
-				
-				Function takes arguments evt and ui.
-				Use ui.value to get new value.
-				Use ui.oldValue to get old value.</description>
+      <description>Event which is raised before (selected) value is changed.<![CDATA[<br/>]]>				If application returns false, then action is canceled and value stays unchanged.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.value to get new value.<![CDATA[<br/>]]>				Use ui.oldValue to get old value.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igratingvaluechange", function (evt, ui) {

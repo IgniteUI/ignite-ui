@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTree" version="16.2.20162.2026">
+<widget name="ui.igTree" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[
 								<p>The igTree control is a jQuery tree control which supports node images, checkboxes, and load-on-demand functionality. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
@@ -1261,10 +1261,7 @@
   </options>
   <events>
     <event name="dataBinding" cancel="false">
-      <description>Fired before databinding is performed.
-			
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the tree performing databinding.</description>
+      <description>Fired before databinding is performed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree performing databinding.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreedatabinding", function (evt, ui) {
@@ -1279,11 +1276,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false">
-      <description>Fired after databinding is finished.
-			
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the tree performing the databinding.
-				Use ui.dataView to get a reference to the data the tree has been databound to.</description>
+      <description>Fired after databinding is finished.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree performing the databinding.<![CDATA[<br/>]]>				Use ui.dataView to get a reference to the data the tree has been databound to.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreedatabound", function (evt, ui) {
@@ -1300,16 +1293,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="drag" cancel="true">
-      <description>Fired on node drag.
-			
-				Use ui.binding to gets a reference to the binding object for the level at which the dragged node is located.
-				Use ui.data	to get a reference to the node data.
-				Use ui.element to get a reference to the node element.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).
-				Use ui.path	to get the node data-path attribute.
-				Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired on node drag.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.binding to gets a reference to the binding object for the level at which the dragged node is located.<![CDATA[<br/>]]>				Use ui.data	to get a reference to the node data.<![CDATA[<br/>]]>				Use ui.element to get a reference to the node element.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).<![CDATA[<br/>]]>				Use ui.path	to get the node data-path attribute.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreedrag", function (evt, ui) {
@@ -1339,16 +1323,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="dragStart" cancel="true">
-      <description>Fired on node drag start.
-			
-				Use ui.binding to gets a reference to the bindings object for the level at which the dragged node is located.
-				Use ui.data	to get a reference to the node data.
-				Use ui.element to get a reference to the node element.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).
-				Use ui.path	to get the node data-path attrubte.
-				Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired on node drag start.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.binding to gets a reference to the bindings object for the level at which the dragged node is located.<![CDATA[<br/>]]>				Use ui.data	to get a reference to the node data.<![CDATA[<br/>]]>				Use ui.element to get a reference to the node element.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).<![CDATA[<br/>]]>				Use ui.path	to get the node data-path attrubte.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreedragstart", function (evt, ui) {
@@ -1377,12 +1352,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="dragStop" cancel="false">
-      <description>Fired after a drag operation has completed.
-			
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).
-				Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired after a drag operation has completed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreedragstop", function (evt, ui) {
@@ -1402,13 +1372,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="nodeCheckstateChanged" cancel="false">
-      <description>Fired after the checkstate of a node is changed.
-			
-				Use ui.owner to get a reference to the tree.
-				Use ui.node to get a reference to the node object the checkbox of which is being interacted with.
-				Use ui.newState to get the new state that is already applied to the checkbox.
-				Use ui.newCheckedNodes to get the collection of all checked nodes.
-				Use ui.newPartiallyCheckedNodes to get the collection of all partially checked nodes.</description>
+      <description>Fired after the checkstate of a node is changed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object the checkbox of which is being interacted with.<![CDATA[<br/>]]>				Use ui.newState to get the new state that is already applied to the checkbox.<![CDATA[<br/>]]>				Use ui.newCheckedNodes to get the collection of all checked nodes.<![CDATA[<br/>]]>				Use ui.newPartiallyCheckedNodes to get the collection of all partially checked nodes.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreenodecheckstatechanged", function (evt, ui) {
@@ -1431,14 +1395,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="nodeCheckstateChanging" cancel="true">
-      <description>Fired before the checkbox state of a node is changed.
-			
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the tree.
-				Use ui.node to get a reference to the node object the checkbox of which is being interacted with.
-				Use ui.currentState to get the current state of the checkbox.
-				Use ui.newState to get the new state that is going to be applied to the checkbox.
-				Use ui.currentCheckedNodes to get the collection of all checked nodes before the new state is applied.</description>
+      <description>Fired before the checkbox state of a node is changed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object the checkbox of which is being interacted with.<![CDATA[<br/>]]>				Use ui.currentState to get the current state of the checkbox.<![CDATA[<br/>]]>				Use ui.newState to get the new state that is going to be applied to the checkbox.<![CDATA[<br/>]]>				Use ui.currentCheckedNodes to get the collection of all checked nodes before the new state is applied.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreenodecheckstatechanging", function (evt, ui) {
@@ -1461,10 +1418,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="nodeClick" cancel="false">
-      <description>Fired on node click.
-			
-				Use ui.owner to get a reference to the tree.
-				Use ui.node to get a reference to the node object being clicked.</description>
+      <description>Fired on node click.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object being clicked.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreenodeclick", function (evt, ui) {
@@ -1481,10 +1435,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="nodeCollapsed" cancel="false">
-      <description>Fired after a node is collapsed.
-			
-				Use ui.owner to get a reference to the tree.
-				Use ui.node to get a reference to the collapsed node object.</description>
+      <description>Fired after a node is collapsed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the collapsed node object.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreenodecollapsed", function (evt, ui) {
@@ -1501,10 +1452,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="nodeCollapsing" cancel="true">
-      <description>Fired before a node is collapsed.
-			
-				Use ui.owner to get a reference to the tree.
-				Use ui.node to get a reference to the node object about to collapse.</description>
+      <description>Fired before a node is collapsed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object about to collapse.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreenodecollapsing", function (evt, ui) {
@@ -1521,12 +1469,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="nodeDoubleClick" cancel="false">
-      <description>Fired on node double click.
-			
-				Use ui.path to get the data-path attribute of the double clicked node.
-				Use ui.element to get a reference to the jQuery element of the double clicked node.
-				Use ui.data to get the node data.
-				Use ui.binding to get a reference to the bindings object for the level at which the double clicked node is located.</description>
+      <description>Fired on node double click.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.path to get the data-path attribute of the double clicked node.<![CDATA[<br/>]]>				Use ui.element to get a reference to the jQuery element of the double clicked node.<![CDATA[<br/>]]>				Use ui.data to get the node data.<![CDATA[<br/>]]>				Use ui.binding to get a reference to the bindings object for the level at which the double clicked node is located.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreenodedoubleclick", function (evt, ui) {
@@ -1547,16 +1490,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="nodeDropped" cancel="false">
-      <description>Fired after a node is dropped.
-			
-				Use ui.binding to gets a reference to the binding object for the level at which the target node is located.
-				Use ui.data	to get a reference to the target node data.
-				Use ui.draggable to get a reference to the draggable element (the node).
-				Use ui.element to get a reference to the element.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.path	to get the target node data-path attribute.
-				Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired after a node is dropped.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.binding to gets a reference to the binding object for the level at which the target node is located.<![CDATA[<br/>]]>				Use ui.data	to get a reference to the target node data.<![CDATA[<br/>]]>				Use ui.draggable to get a reference to the draggable element (the node).<![CDATA[<br/>]]>				Use ui.element to get a reference to the element.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.path	to get the target node data-path attribute.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreenodedropped", function (evt, ui) {
@@ -1587,16 +1521,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="nodeDropping" cancel="true">
-      <description>Fired before a node is dropped.
-			
-				Use ui.binding to gets a reference to the binding object for the level at which the target node is located.
-				Use ui.data	to get a reference to the target node data.
-				Use ui.draggable to get a reference to the draggable element (the node).
-				Use ui.element to get a reference to the node element.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.path	to get the target node data-path attribute.
-				Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired before a node is dropped.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.binding to gets a reference to the binding object for the level at which the target node is located.<![CDATA[<br/>]]>				Use ui.data	to get a reference to the target node data.<![CDATA[<br/>]]>				Use ui.draggable to get a reference to the draggable element (the node).<![CDATA[<br/>]]>				Use ui.element to get a reference to the node element.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.path	to get the target node data-path attribute.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreenodedropping", function (evt, ui) {
@@ -1625,10 +1550,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="nodeExpanded" cancel="false">
-      <description>Fired after a node is expanded.
-			
-				Use ui.owner to get a reference to the tree.
-				Use ui.node to get a reference to the expanded node object.</description>
+      <description>Fired after a node is expanded.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the expanded node object.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreenodeexpanded", function (evt, ui) {
@@ -1645,10 +1567,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="nodeExpanding" cancel="true">
-      <description>Fired before a node is expanded.
-			
-				Use ui.owner to get a reference to the tree.
-				Use ui.node to get a reference to the node object about to expand.</description>
+      <description>Fired before a node is expanded.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object about to expand.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreenodeexpanding", function (evt, ui) {
@@ -1665,12 +1584,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="nodePopulated" cancel="false">
-      <description>Fired after the children of a node are populated in the case of load on demand.
-			
-				Use ui.path to get the data-path atrribute of the populated node.
-				Use ui.element to get a reference to the jQuery element of the populated node.
-				Use ui.data to get the node data.
-				Use ui.binding to get a reference to the bindings object for the level at which the populated node is located.</description>
+      <description>Fired after the children of a node are populated in the case of load on demand.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.path to get the data-path atrribute of the populated node.<![CDATA[<br/>]]>				Use ui.element to get a reference to the jQuery element of the populated node.<![CDATA[<br/>]]>				Use ui.data to get the node data.<![CDATA[<br/>]]>				Use ui.binding to get a reference to the bindings object for the level at which the populated node is located.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreenodepopulated", function (evt, ui) {
@@ -1691,12 +1605,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="nodePopulating" cancel="true">
-      <description>Fired before the children of a node are populated in the case of load on demand.
-			
-				Use ui.path to get the data-path attribute of the node being populated.
-				Use ui.element to get a reference to the jQuery element of the node being populated.
-				Use ui.data to get the node data.
-				Use ui.binding to get a reference to the bindings object for the level at which the populating node is located.</description>
+      <description>Fired before the children of a node are populated in the case of load on demand.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.path to get the data-path attribute of the node being populated.<![CDATA[<br/>]]>				Use ui.element to get a reference to the jQuery element of the node being populated.<![CDATA[<br/>]]>				Use ui.data to get the node data.<![CDATA[<br/>]]>				Use ui.binding to get a reference to the bindings object for the level at which the populating node is located.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreenodepopulating", function (evt, ui) {
@@ -1717,10 +1626,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>Fired after rendering of the tree has finished.
-			
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the tree.</description>
+      <description>Fired after rendering of the tree has finished.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreerendered", function (evt, ui) {
@@ -1735,11 +1641,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="rendering" cancel="false">
-      <description>Fired before rendering of the tree begins.
-			
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the tree performing rendering.
-				Use ui.dataView to get a reference to the data the tree is going to render.</description>
+      <description>Fired before rendering of the tree begins.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree performing rendering.<![CDATA[<br/>]]>				Use ui.dataView to get a reference to the data the tree is going to render.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreerendering", function (evt, ui) {
@@ -1756,12 +1658,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="selectionChanged" cancel="false">
-      <description>Fired after a new node is selected.
-			
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the tree.
-				Use ui.selectedNodes to get a reference to the selected nodes.
-				Use ui.newNodes to get a reference to the newly added nodes to the selection.</description>
+      <description>Fired after a new node is selected.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.selectedNodes to get a reference to the selected nodes.<![CDATA[<br/>]]>				Use ui.newNodes to get a reference to the newly added nodes to the selection.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreeselectionchanged", function (evt, ui) {
@@ -1780,12 +1677,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="selectionChanging" cancel="true">
-      <description>Fired before a new node is selected.
-			
-				Function takes arguments evt and ui.
-				Use ui.owner to get a reference to the tree.
-				Use ui.selectedNodes to get a reference to currently selected nodes.
-				Use ui.newNodes to get a reference to the new nodes getting selected.</description>
+      <description>Fired before a new node is selected.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.selectedNodes to get a reference to currently selected nodes.<![CDATA[<br/>]]>				Use ui.newNodes to get a reference to the new nodes getting selected.</description>
       <codeSamples><![CDATA[ 
 				//Bind
 				$(document).delegate(".selector", "igtreeselectionchanging", function (evt, ui) {

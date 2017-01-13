@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igToolbar" version="16.2.20162.2026">
+<widget name="ui.igToolbar" version="16.2.20162.2060">
   <overview>
     <description>
     </description>
@@ -179,10 +179,19 @@
   </dependencies>
   <options>
     <option name="allowCollapsing" type="bool" defValue="true">
-      <description>Set or get allowCollapsing property.</description>
-      <codeSamples><![CDATA[
-           Moved to GitHub
-	  ]]></codeSamples>
+      <description>Get/Set whether the toolbar can be collapsed.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igToolbar({
+                    allowCollapsing: true
+                });
+
+                // Get
+                var allowCollapsing = $(".selector").igToolbar("option", "allowCollapsing");
+
+                // Set
+                $(".selector").igToolbar("option", "allowCollapsing", false);
+             ]]></codeSamples>
     </option>
     <option name="collapseButtonIcon" type="string" defValue="ui-igbutton-collapsed">
       <description>The css class that will be applied to collapseButtonIcon.</description>
@@ -199,11 +208,19 @@
 	  ]]></codeSamples>
     </option>
     <option name="expandButtonIcon" type="string" defValue="ui-igbutton-expanded">
-      <description>The css class that will be applied to expandButtonIcon.</description>
-      <codeSamples>
-        <![CDATA[
-            Moved to GitHub
-	  ]]></codeSamples>
+      <description>The css class that will be applied to the expand/collapse button icon.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igToolbar({
+                    expandButtonIcon: "ui-igbutton-expanded"
+                });
+
+                // Get
+                var expandButtonIcon = $(".selector").igToolbar("option", "expandButtonIcon");
+
+                // Set
+                $(".selector").igToolbar("option", "expandButtonIcon", "ui-igbutton-expanded");
+             ]]></codeSamples>
     </option>
     <option name="height" type="object" defValue="null">
       <description>Set or get the widget height.</description>
@@ -213,11 +230,19 @@
 	  ]]></codeSamples>
     </option>
     <option name="isExpanded" type="bool" defValue="true">
-      <description>Get or set widget's isExpanded property.</description>
-      <codeSamples>
-        <![CDATA[
-            Moved to GitHub
-	  ]]></codeSamples>
+      <description>Get/Set whether the widget is expanded initially.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igToolbar({
+                    isExpanded: true
+                });
+
+                // Get
+                var isExpanded = $(".selector").igToolbar("option", "isExpanded");
+
+                // Set
+                $(".selector").igToolbar("option", "isExpanded", false);
+             ]]></codeSamples>
     </option>
     <option name="items" type="array" elementType="object" defValue="[]">
       <description>Get or set Toolbar's items.</description>
@@ -248,11 +273,21 @@
 	  ]]></codeSamples>
     </event>
     <event name="collapsing" cancel="true">
-      <description>Event fired before item finish collapsing.</description>
-      <codeSamples>
-        <![CDATA[
-            Moved to GitHub
-	  ]]></codeSamples>
+      <description>Event is fired before item is collapsed.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igToolbar({
+                    collapsing: function (evt, ui) {...}
+                });
+
+                //Delegate
+                $(document).delegate(".selector", "igtoolbarcollapsing", function (evt, ui) {
+                    //return reference to igToolbar object
+                    ui.owner
+                    //return type of the event
+                    evt.type
+                });
+             ]]></codeSamples>
     </event>
     <event name="expanded" cancel="false">
       <description>Event fired after item is expanded.</description>
@@ -304,11 +339,21 @@
 	  ]]></codeSamples>
     </event>
     <event name="toolbarComboOpening" cancel="true">
-      <description>Event fired before fully opened toolbar combo.</description>
-      <codeSamples>
-        <![CDATA[
-            Moved to GitHub
-	  ]]></codeSamples>
+      <description>Event is fired before the toolbar is opened.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igToolbar({
+                    toolbarComboOpening: function (evt, ui) {...}
+                });
+
+                //Delegate
+                $(document).delegate(".selector", "igtoolbartoolbarcomboopening", function (evt, ui) {
+                    //return reference to igToolbar object
+                    ui.owner
+                    //return type of the event
+                    evt.type
+                });
+             ]]></codeSamples>
     </event>
     <event name="toolbarComboSelected" cancel="false">
       <description>Event fired after toolbar combo is selected.</description>
@@ -381,11 +426,11 @@
       <param name="disabled" type="object" optional="false">. The disabled property value.</param>
     </method>
     <method name="getItem">
-      <description>Gets the item with provided index.</description>
-      <codeSamples><![CDATA[
-			Moved to GitHub
-	  ]]></codeSamples>
-      <param name="index" type="object" optional="false">. The index of the item.</param>
+      <description>Gets the item by matching the provided index.</description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igToolbar("getItem", 0);
+             ]]></codeSamples>
+      <param name="index" type="object" optional="false">The index of the item.</param>
       <returns returnType="object">Item with the provided index.</returns>
     </method>
     <method name="removeItem">

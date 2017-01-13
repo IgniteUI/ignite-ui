@@ -112,8 +112,8 @@
         ); 
       ]]></codeSamples>
       <children>
-        <option name="fields" type="array" elementType="object" defValue="[]">
-          <description>A list of field definitions specifying the schema of the data source. Field objects description: {name, [type], [xpath]}.</description>
+        <option name="fields" type="object" elementType="object" defValue="[]">
+          <description>A list of field definitions specifying the schema of the data source. Field objects description: {name, [type], [xpath]}<![CDATA[<br/>]]>			returnType="array".</description>
           <codeSamples><![CDATA[ 
     var xmlSchema = new $.ig.DataSchema(
         "xml", 

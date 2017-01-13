@@ -121,8 +121,7 @@
       </param>
     </method>
     <method name="addRow">
-      <description>
-      </description>
+      <description>Adds a new row to the data source. Creates a transaction that can be committed / rolled back.</description>
       <codeSamples><![CDATA[ 
         		var itemsModel, 
 		db = [{"Name": "Bread","Rating": 4,"Price": "2.5"}, 
@@ -181,8 +180,7 @@
       </param>
     </method>
     <method name="deleteRow">
-      <description>
-      </description>
+      <description>Deletes a row from the data source.</description>
       <codeSamples><![CDATA[ 
         		var itemsModel, 
 		db = [{"Name": "Bread","Rating": 4,"Price": "2.5"}, 
@@ -229,8 +227,7 @@
       </param>
     </method>
     <method name="setCellValue">
-      <description>
-      </description>
+      <description>Sets a cell value for the cell denoted by rowId and colId. Creates a transaction for the update operation and returns it.</description>
       <codeSamples><![CDATA[ 
         		var itemsModel, 
 		db = [{"Name": "Bread","Rating": 4,"Price": "2.5"}, 
@@ -281,8 +278,7 @@
       </param>
     </method>
     <method name="updateRow">
-      <description>
-      </description>
+      <description>Updates a record in the datasource. Creates a transaction that can be committed / rolled back.</description>
       <codeSamples><![CDATA[ 
         		var itemsModel, 
 		db = [{"Name": "Bread","Rating": 4,"Price": "2.5"}, 

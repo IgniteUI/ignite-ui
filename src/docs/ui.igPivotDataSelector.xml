@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igPivotDataSelector" version="16.2.20162.2026">
+<widget name="ui.igPivotDataSelector" version="16.2.20162.2060">
   <overview>
     <description>
       <p>igPivotDataSelector is an interactive UI control (jQuery UI widget) that enables users to select data slices, typically, when data is being visualized in an igPivotGrid™. It is a supplementary control working together with the data source components.</p>
@@ -631,9 +631,7 @@
   </options>
   <events>
     <event name="dataSelectorRendered" cancel="false">
-      <description>Fired after the data selector is rendered. Changing the data source instance will re-render the data selector.
-                Function takes arguments evt and ui.
-                Use ui.owner to get a reference to the data selector.</description>
+      <description>Fired after the data selector is rendered. Changing the data source instance will re-render the data selector.<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get a reference to the data selector.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectordataselectorrendered", function (evt, ui) {
@@ -648,12 +646,7 @@
       ]]></codeSamples>
     </event>
     <event name="dataSourceInitialized" cancel="false">
-      <description>Fired after the data source has initialized.
-                Function takes arguments evt and ui.
-                Use ui.owner to get a reference to the data selector.
-                Use ui.dataSource to get a reference to the data source.
-                Use ui.error to see if an error has occured during initialization.
-                Use ui.metadataTreeRoot to get a reference to the root of the data source metatadata root item.</description>
+      <description>Fired after the data source has initialized.<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get a reference to the data selector.<![CDATA[<br/>]]>                Use ui.dataSource to get a reference to the data source.<![CDATA[<br/>]]>                Use ui.error to see if an error has occured during initialization.<![CDATA[<br/>]]>                Use ui.metadataTreeRoot to get a reference to the root of the data source metatadata root item.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectordatasourceinitialized", function (evt, ui) {
@@ -674,12 +667,7 @@
     ]]></codeSamples>
     </event>
     <event name="dataSourceUpdated" cancel="false">
-      <description>Fired after the data source has updated.
-                Function takes arguments evt and ui.
-                Use ui.owner to get a reference to the data selector.
-                Use ui.dataSource to get a reference to the data source.
-                Use ui.error to see if an error has occured during update.
-                Use ui.result to get the result of the update operation.</description>
+      <description>Fired after the data source has updated.<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get a reference to the data selector.<![CDATA[<br/>]]>                Use ui.dataSource to get a reference to the data source.<![CDATA[<br/>]]>                Use ui.error to see if an error has occured during update.<![CDATA[<br/>]]>                Use ui.result to get the result of the update operation.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectordatasourceupdated", function (evt, ui) {
@@ -700,10 +688,7 @@
       ]]></codeSamples>
     </event>
     <event name="deferUpdateChanged" cancel="false">
-      <description>Fired when the defer update checkbox changes.
-                Function takes arguments evt and ui.
-                Use ui.owner to get a reference to the data selector.
-                Use ui.deferUpdate to get the defer update value.</description>
+      <description>Fired when the defer update checkbox changes.<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get a reference to the data selector.<![CDATA[<br/>]]>                Use ui.deferUpdate to get the defer update value.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectordeferupdatechanged", function (evt, ui) {
@@ -720,12 +705,7 @@
       ]]></codeSamples>
     </event>
     <event name="drag" cancel="true">
-      <description>Fired on drag. Return false to cancel the dragging.
-				Use ui.metadata	to get a reference to the data.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.originalPosition to get a reference to the original position of the draggable element.
-				Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired on drag. Return false to cancel the dragging.<![CDATA[<br/>]]>				Use ui.metadata	to get a reference to the data.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.originalPosition to get a reference to the original position of the draggable element.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectordrag", function (evt, ui) {
@@ -746,12 +726,7 @@
       ]]></codeSamples>
     </event>
     <event name="dragStart" cancel="true">
-      <description>Fired on drag start. Return false to cancel the drag.
-				Use ui.metadata	to get a reference to the data.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.originalPosition to get a reference to the original position of the draggable element.
-				Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired on drag start. Return false to cancel the drag.<![CDATA[<br/>]]>				Use ui.metadata	to get a reference to the data.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.originalPosition to get a reference to the original position of the draggable element.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectordragstart", function (evt, ui) {
@@ -774,11 +749,7 @@
       ]]></codeSamples>
     </event>
     <event name="dragStop" cancel="false">
-      <description>Fired on drag stop.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.originalPosition to get a reference to the original position of the draggable element.
-				Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired on drag stop.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.originalPosition to get a reference to the original position of the draggable element.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectordragstop", function (evt, ui) {
@@ -799,8 +770,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDropDownClosed" cancel="false">
-      <description>Fired after the filter members drop down closes.
-                Use ui.hierarchy for a reference to the hierarchy.</description>
+      <description>Fired after the filter members drop down closes.<![CDATA[<br/>]]>                Use ui.hierarchy for a reference to the hierarchy.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectorfilterdropdownclosed", function (evt, ui) {
@@ -815,9 +785,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDropDownClosing" cancel="true">
-      <description>Fired before the filter members drop down closes. Return false to cancel the closing.
-                Use ui.hierarchy for a reference to the hierarchy.
-                Use ui.dropDownElement for a reference to the drop down.</description>
+      <description>Fired before the filter members drop down closes. Return false to cancel the closing.<![CDATA[<br/>]]>                Use ui.hierarchy for a reference to the hierarchy.<![CDATA[<br/>]]>                Use ui.dropDownElement for a reference to the drop down.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectorfilterdropdownclosing", function (evt, ui) {
@@ -834,10 +802,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDropDownOk" cancel="true">
-      <description>Fired after the OK button in the filter members drop down is clicked. Return false to cancel the applying of the filters.
-                Use ui.hierarchy for a reference to the hierarchy.
-                Use ui.filterMembers for a collection with the selected filter members. If all filter members are selected the collection will be empty.
-                Use ui.dropDownElement for a reference to the drop down.</description>
+      <description>Fired after the OK button in the filter members drop down is clicked. Return false to cancel the applying of the filters.<![CDATA[<br/>]]>                Use ui.hierarchy for a reference to the hierarchy.<![CDATA[<br/>]]>                Use ui.filterMembers for a collection with the selected filter members. If all filter members are selected the collection will be empty.<![CDATA[<br/>]]>                Use ui.dropDownElement for a reference to the drop down.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectorfilterdropdownok", function (evt, ui) {
@@ -856,9 +821,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDropDownOpened" cancel="false">
-      <description>Fired after the filter members drop down opens.
-                Use ui.hierarchy for a reference to the hierarchy.
-                Use ui.dropDownElement for a reference to the drop down.</description>
+      <description>Fired after the filter members drop down opens.<![CDATA[<br/>]]>                Use ui.hierarchy for a reference to the hierarchy.<![CDATA[<br/>]]>                Use ui.dropDownElement for a reference to the drop down.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectorfilterdropdownopened", function (evt, ui) {
@@ -875,8 +838,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDropDownOpening" cancel="true">
-      <description>Fired before the filter members drop down opens. Return false to cancel the opening.
-                Use ui.hierarchy for a reference to the hierarchy.</description>
+      <description>Fired before the filter members drop down opens. Return false to cancel the opening.<![CDATA[<br/>]]>                Use ui.hierarchy for a reference to the hierarchy.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectorfilterdropdownopening", function (evt, ui) {
@@ -891,10 +853,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterMembersLoaded" cancel="false" deprecated="true">
-      <description>Fired after the filter members are loaded.
-                Use ui.parent to get the parent node or the igTree instance in the initial load.
-                Use ui.rootFilterMembers for a collection with the root filter members .
-                Use ui.filterMembers for a collection with the newly loaded filter members.</description>
+      <description>Fired after the filter members are loaded.<![CDATA[<br/>]]>                Use ui.parent to get the parent node or the igTree instance in the initial load.<![CDATA[<br/>]]>                Use ui.rootFilterMembers for a collection with the root filter members .<![CDATA[<br/>]]>                Use ui.filterMembers for a collection with the newly loaded filter members.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectorfiltermembersloaded", function (evt, ui) {
@@ -911,14 +870,7 @@
       ]]></codeSamples>
     </event>
     <event name="metadataDropped" cancel="false">
-      <description>Fired after a metadata item drop.
-                Use ui.targetElement for a reference to the drop target.
-                Use ui.draggedElement for a reference to the dragged element.
-				Use ui.metadata	to get a reference to the data.
-                Use ui.metadataIndex to get the index at which the metadata is inserted.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired after a metadata item drop.<![CDATA[<br/>]]>                Use ui.targetElement for a reference to the drop target.<![CDATA[<br/>]]>                Use ui.draggedElement for a reference to the dragged element.<![CDATA[<br/>]]>				Use ui.metadata	to get a reference to the data.<![CDATA[<br/>]]>                Use ui.metadataIndex to get the index at which the metadata is inserted.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectormetadatadropped", function (evt, ui) {
@@ -945,14 +897,7 @@
       ]]></codeSamples>
     </event>
     <event name="metadataDropping" cancel="true">
-      <description>Fired before a metadata item drop. Return false to cancel the drop.
-                Use ui.targetElement for a reference to the drop target.
-                Use ui.draggedElement for a reference to the dragged element.
-				Use ui.metadata	to get a reference to the data.
-                Use ui.metadataIndex to get the index at which the metadata will be inserted.
-				Use ui.helper to get a reference to the helper.
-				Use ui.offset to get a reference to the offset.
-				Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired before a metadata item drop. Return false to cancel the drop.<![CDATA[<br/>]]>                Use ui.targetElement for a reference to the drop target.<![CDATA[<br/>]]>                Use ui.draggedElement for a reference to the dragged element.<![CDATA[<br/>]]>				Use ui.metadata	to get a reference to the data.<![CDATA[<br/>]]>                Use ui.metadataIndex to get the index at which the metadata will be inserted.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectormetadatadropping", function (evt, ui) {
@@ -979,8 +924,7 @@
       ]]></codeSamples>
     </event>
     <event name="metadataRemoved" cancel="false">
-      <description>Fired after a metadata item is removed when the user clicks the close icon.
-                Use ui.metadata	to get a reference to the data.</description>
+      <description>Fired after a metadata item is removed when the user clicks the close icon.<![CDATA[<br/>]]>                Use ui.metadata	to get a reference to the data.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectormetadataremoved", function (evt, ui) {
@@ -995,9 +939,7 @@
       ]]></codeSamples>
     </event>
     <event name="metadataRemoving" cancel="true">
-      <description>Fired before a metadata item is removed when the user clicks the close icon. Return false to cancel the removing.
-                Use ui.targetElement for a reference to the dragged element.
-                Use ui.metadata	to get a reference to the data.</description>
+      <description>Fired before a metadata item is removed when the user clicks the close icon. Return false to cancel the removing.<![CDATA[<br/>]]>                Use ui.targetElement for a reference to the dragged element.<![CDATA[<br/>]]>                Use ui.metadata	to get a reference to the data.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotdataselectormetadataremoving", function (evt, ui) {

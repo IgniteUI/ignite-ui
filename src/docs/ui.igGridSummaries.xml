@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridSummaries" version="16.2.20162.2026">
+<widget name="ui.igGridSummaries" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[
         <p>Both the igGrid and igHierarchicalGrid controls feature column summaries in the grid. Column summaries 
@@ -978,10 +978,7 @@
   </options>
   <events>
     <event name="dropDownCancelClicked" cancel="false">
-      <description>Event is fired when Cancel button is clicked in drop down.
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key for which Cancel button is clicked.
-			Use ui.owner in order to access the igGridSummaries widget object.</description>
+      <description>Event is fired when Cancel button is clicked in drop down.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key for which Cancel button is clicked.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdowncancelclicked", function (evt, ui) {
@@ -1008,10 +1005,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="dropDownClosed" cancel="false">
-      <description>Event fired after the dropdown for a summary column is closed
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key of the column where drop down is closing.
-			Use ui.owner in order to access the igGridSummaries widget object.</description>
+      <description>Event fired after the dropdown for a summary column is closed<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where drop down is closing.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownclosed", function (evt, ui) {
@@ -1038,11 +1032,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="dropDownClosing" cancel="true">
-      <description>Event fired before the dropdown for a summary column starts closing
-			Return false in order to cancel closing the drop down.
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key of the column where drop down is closing.
-			Use ui.owner in order to access the igGridSummaries widget object.</description>
+      <description>Event fired before the dropdown for a summary column starts closing<![CDATA[<br/>]]>			Return false in order to cancel closing the drop down.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where drop down is closing.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownclosing", function (evt, ui) {
@@ -1069,11 +1059,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="dropDownOKClicked" cancel="false">
-      <description>Event is fired when OK button is clicked in drop down
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key for which OK button is clicked.
-			Use ui.eventData to get data about which summary methods are(not) selected. Format of event data is {type: "min", active: false};
-			Use ui.owner in order to access the igGridSummaries widget object.</description>
+      <description>Event is fired when OK button is clicked in drop down<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key for which OK button is clicked.<![CDATA[<br/>]]>			Use ui.eventData to get data about which summary methods are(not) selected. Format of event data is {type: "min", active: false};<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownokclicked", function (evt, ui) {
@@ -1103,10 +1089,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="dropDownOpened" cancel="false">
-      <description>Event fired after the summaries dropdown is opened for a specific column
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key of the column where drop down is shown.
-			Use ui.owner in order to access the igGridSummaries widget object.</description>
+      <description>Event fired after the summaries dropdown is opened for a specific column<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where drop down is shown.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownopened", function (evt, ui) {
@@ -1133,11 +1116,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="dropDownOpening" cancel="true">
-      <description>Event fired before drop down is opened for a specific column summary
-			Return false in order to cancel opening the drop down.
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key of the column where drop down is opening.
-			Use ui.owner in order to access the igGridSummaries widget object.</description>
+      <description>Event fired before drop down is opened for a specific column summary<![CDATA[<br/>]]>			Return false in order to cancel opening the drop down.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where drop down is opening.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownopening", function (evt, ui) {
@@ -1164,10 +1143,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="summariesCalculated" cancel="false">
-      <description>Event fired after summaries calculation are completely made
-			Function takes arguments evt and ui.
-			Use ui.data to get data for calculated summaries
-			Use ui.owner in order to access the igGridSummaries widget object.</description>
+      <description>Event fired after summaries calculation are completely made<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.data to get data for calculated summaries<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariescalculated", function (evt, ui) {
@@ -1194,10 +1170,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="summariesCalculating" cancel="true">
-      <description>Event fired before summaries calculations are made
-			Return false in order to cancel calculation of summaries.
-			Function takes arguments evt and ui.
-			Use ui.owner in order to access the igGridSummaries widget object.</description>
+      <description>Event fired before summaries calculations are made<![CDATA[<br/>]]>			Return false in order to cancel calculation of summaries.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariescalculating", function (evt, ui) {
@@ -1221,12 +1194,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="summariesMethodSelectionChanged" cancel="false">
-      <description>Event fired when user selects/deselects summary method from checkbox
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key of the column where it is changed selection of summary method
-			Use ui.isSelected to get whether method is selected or not
-			Use ui.methodName to get summary method name
-			Use ui.owner in order to access the igGridSummaries widget object.</description>
+      <description>Event fired when user selects/deselects summary method from checkbox<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where it is changed selection of summary method<![CDATA[<br/>]]>			Use ui.isSelected to get whether method is selected or not<![CDATA[<br/>]]>			Use ui.methodName to get summary method name<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariesmethodselectionchanged", function (evt, ui) {
@@ -1259,10 +1227,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="summariesToggled" cancel="false">
-      <description>Event is fired after summary rows are toggled
-			Function takes arguments evt and ui.
-			Use ui.isToShow to get whether summaries are shown or not.
-			Use ui.owner in order to access the igGridSummaries widget object.</description>
+      <description>Event is fired after summary rows are toggled<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.isToShow to get whether summaries are shown or not.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariestoggled", function (evt, ui) {
@@ -1289,11 +1254,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="summariesToggling" cancel="true">
-      <description>Event is fired bofore summary rows start toggling
-			Return false in order to cancel showing/hiding of summaries.
-			Function takes arguments evt and ui.
-			Use ui.isToShow to get whether summaries are shown or not.
-			Use ui.owner in order to access the igGridSummaries widget object.</description>
+      <description>Event is fired bofore summary rows start toggling<![CDATA[<br/>]]>			Return false in order to cancel showing/hiding of summaries.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.isToShow to get whether summaries are shown or not.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariestoggling", function (evt, ui) {

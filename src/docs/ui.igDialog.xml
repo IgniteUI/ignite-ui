@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igDialog" version="16.2.20162.2026">
+<widget name="ui.igDialog" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[
 					<p>The igDialogWindow is a component which allows you to open both modal and non-modal dialogs on a page. Behaviors like close, pin, maximize and minimize are available for each dialog.</p>
@@ -673,13 +673,7 @@
   </options>
   <events>
     <event name="animationEnded" cancel="false">
-      <description>Event which is raised after the end of the animation when the dialod was closed or opened.
-				
-				The function takes arguments "evt" and "ui".
-				Use ui.owner to obtain a reference to the igDialog.
-				Use ui.action to obtain the name of the action, which triggered the animation.
-				"open" - the dialog was opened
-				"close" - the dialog was closed.</description>
+      <description>Event which is raised after the end of the animation when the dialod was closed or opened.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.<![CDATA[<br/>]]>				Use ui.action to obtain the name of the action, which triggered the animation.<![CDATA[<br/>]]>				"open" - the dialog was opened<![CDATA[<br/>]]>				"close" - the dialog was closed.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igdialoganimationended", function (evt, ui) {
@@ -702,11 +696,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="blur" cancel="false">
-      <description>Event which is raised when the dialog or its content loses focus.
-				
-				The function takes arguments "evt" and "ui".
-				Use evt to obtain the browser event.
-				Use ui.owner to obtain a reference to the igDialog.</description>
+      <description>Event which is raised when the dialog or its content loses focus.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain the browser event.<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igdialogblur", function (evt, ui) {
@@ -724,11 +714,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="focus" cancel="false">
-      <description>Event which is raised when the dialog or its content gets focus.
-				
-				The function takes arguments "evt" and "ui".
-				Use evt to obtain the browser event.
-				Use ui.owner to obtain a reference to the igDialog.</description>
+      <description>Event which is raised when the dialog or its content gets focus.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain the browser event.<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igdialogfocus", function (evt, ui) {
@@ -745,22 +731,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="stateChanged" cancel="false">
-      <description>Event which is raised after the state of the dialog was changed.
-				
-				The function takes arguments "evt" and "ui".
-				Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.
-				Use ui.owner to obtain a reference to the igDialog.
-				Use ui.button to obtain the name of the button, which triggered the event. Note: if the state was modified from the code, then "button" is undefined.
-				Use ui.oldState to obtain the old state of the dialog, which can be one of the following: "opened", "minimized", "maximized", "closed".
-				Use ui.oldPinned to obtain the boolean value of the old pin state of the dialog.
-				Use ui.action to obtain the name of the action. That can be one of the following:
-				"open" - the dialog was opened. Note: the event is raised before a possible "openAnimation" started.
-				"close" - the dialog was closed. Note: the event is raised before a possible "closeAnimation" started.
-				"minimize" - the dialog was minimized
-				"maximize" - the dialog was maximized
-				"restore" - the dialog was restored from minimized or maximized state
-				"pin" - the dialog was pinned
-				"unpin" - the dialog was unpinned.</description>
+      <description>Event which is raised after the state of the dialog was changed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.<![CDATA[<br/>]]>				Use ui.button to obtain the name of the button, which triggered the event. Note: if the state was modified from the code, then "button" is undefined.<![CDATA[<br/>]]>				Use ui.oldState to obtain the old state of the dialog, which can be one of the following: "opened", "minimized", "maximized", "closed".<![CDATA[<br/>]]>				Use ui.oldPinned to obtain the boolean value of the old pin state of the dialog.<![CDATA[<br/>]]>				Use ui.action to obtain the name of the action. That can be one of the following:<![CDATA[<br/>]]>				"open" - the dialog was opened. Note: the event is raised before a possible "openAnimation" started.<![CDATA[<br/>]]>				"close" - the dialog was closed. Note: the event is raised before a possible "closeAnimation" started.<![CDATA[<br/>]]>				"minimize" - the dialog was minimized<![CDATA[<br/>]]>				"maximize" - the dialog was maximized<![CDATA[<br/>]]>				"restore" - the dialog was restored from minimized or maximized state<![CDATA[<br/>]]>				"pin" - the dialog was pinned<![CDATA[<br/>]]>				"unpin" - the dialog was unpinned.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igdialogstatechanged", function (evt, ui) {
@@ -797,23 +768,7 @@
 				 ]]></codeSamples>
     </event>
     <event name="stateChanging" cancel="true">
-      <description>Event which is raised before the state of dialog was changed.
-				Return false in order to cancel action.
-				
-				The function takes arguments "evt" and "ui".
-				Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.
-				Use ui.owner to obtain a reference to the igDialog.
-				Use ui.button to obtain the name of the button, which triggered the event. Note: if the state was modified from the code, then "button" is undefined.
-				Use ui.oldState to obtain the old state of the dialog, which can be one of the following: "opened", "minimized", "maximized", "closed".
-				Use ui.oldPinned to obtain the boolean value of the old pin state of the dialog.
-				Use ui.action to obtain the name of the action. That can be one of the following:
-				"open" - request to open the dialog
-				"close" - request to close the dialog
-				"minimize" - request to minimize the dialog
-				"maximize" - request to maximize the dialog
-				"restore" - request to restore the dialog from minimized or maximized state
-				"pin" - request to pin the dialog
-				"unpin" - request to unpin the dialog.</description>
+      <description>Event which is raised before the state of dialog was changed.<![CDATA[<br/>]]>				Return false in order to cancel action.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.<![CDATA[<br/>]]>				Use ui.button to obtain the name of the button, which triggered the event. Note: if the state was modified from the code, then "button" is undefined.<![CDATA[<br/>]]>				Use ui.oldState to obtain the old state of the dialog, which can be one of the following: "opened", "minimized", "maximized", "closed".<![CDATA[<br/>]]>				Use ui.oldPinned to obtain the boolean value of the old pin state of the dialog.<![CDATA[<br/>]]>				Use ui.action to obtain the name of the action. That can be one of the following:<![CDATA[<br/>]]>				"open" - request to open the dialog<![CDATA[<br/>]]>				"close" - request to close the dialog<![CDATA[<br/>]]>				"minimize" - request to minimize the dialog<![CDATA[<br/>]]>				"maximize" - request to maximize the dialog<![CDATA[<br/>]]>				"restore" - request to restore the dialog from minimized or maximized state<![CDATA[<br/>]]>				"pin" - request to pin the dialog<![CDATA[<br/>]]>				"unpin" - request to unpin the dialog.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igdialogstatechanging", function (evt, ui) {

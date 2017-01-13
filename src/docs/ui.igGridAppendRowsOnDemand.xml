@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridAppendRowsOnDemand" version="16.2.20162.2026">
+<widget name="ui.igGridAppendRowsOnDemand" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[ 
         <p>The igGrid Append Rows On Demand feature adds functionality for user to append data to the grid. It works in two modes: Automatic and Button.</p>
@@ -219,7 +219,7 @@
           <description>loading data on the client-side.</description>
         </choice>
       </choices>
-      <description>.</description>
+      <description>Defines local or remote type of appending rows on demand in igGrid.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -237,13 +237,7 @@
   </options>
   <events>
     <event name="rowsRequested" cancel="false">
-      <description>Event fired after the requested rows are returned from the remote endpoint, but before grid data rebinds
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridAppendRowsOnDemand.
-			Use ui.owner.grid to get reference to igGrid.
-			Use ui.chunkIndex to get current chunk index.
-			Use ui.chunkSize to get chunk size.
-			Use ui.rows to get requested rows.</description>
+      <description>Event fired after the requested rows are returned from the remote endpoint, but before grid data rebinds<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridAppendRowsOnDemand.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.chunkIndex to get current chunk index.<![CDATA[<br/>]]>			Use ui.chunkSize to get chunk size.<![CDATA[<br/>]]>			Use ui.rows to get requested rows.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridappendrowsondemandrowsrequested", function (evt, ui) {
@@ -276,13 +270,7 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowsRequesting" cancel="true">
-      <description>Event fired before the rows are requested from the remote endpoint.
-			Return false in order to cancel requesting of rows.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridAppendRowsOnDemand.
-			Use ui.owner.grid to get reference to igGrid.
-			Use ui.chunkIndex to get next chunk index.
-			Use ui.chunkSize to get chunk size.</description>
+      <description>Event fired before the rows are requested from the remote endpoint.<![CDATA[<br/>]]>			Return false in order to cancel requesting of rows.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridAppendRowsOnDemand.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.chunkIndex to get next chunk index.<![CDATA[<br/>]]>			Use ui.chunkSize to get chunk size.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridappendrowsondemandrowsrequesting", function (evt, ui) {

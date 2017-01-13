@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igRadialMenu" version="16.2.20162.2026">
+<widget name="ui.igRadialMenu" version="16.2.20162.2060">
   <overview>
     <description><![CDATA[
       Inspired by the Microsoft OneNote radial menu, the igRadialMenu provides a circular menu that orients the commands around the user, rather than requiring the user to negotiate a nested hierarchy of drop downs. Most commonly used as a context menu, the igRadialMenu allows you to drill down into related sub-menu items with the ability to navigate back to the main level menu item.
@@ -1475,9 +1475,7 @@ $(".selector").igRadialMenu("option", "wedgePaddingInDegrees", 15);
   </options>
   <events>
     <event name="closed" cancel="false">
-      <description>Invoked when the IsOpen property is changed to false.
-	Function takes a first argument ui.
-	Use ui.owner to obtain reference to menu widget.</description>
+      <description>Invoked when the IsOpen property is changed to false.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.</description>
       <codeSamples><![CDATA[
 //Initialize
 $(".selector").igRadialMenu({
@@ -1495,9 +1493,7 @@ $(".selector").igRadialMenu({
  ]]></codeSamples>
     </event>
     <event name="opened" cancel="false">
-      <description>Invoked when the IsOpen property is changed to true.
-	Function takes a first argument ui.
-	Use ui.owner to obtain reference to menu widget.</description>
+      <description>Invoked when the IsOpen property is changed to true.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.</description>
       <codeSamples><![CDATA[
 //Initialize
 $(".selector").igRadialMenu({

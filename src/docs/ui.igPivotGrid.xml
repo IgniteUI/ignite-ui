@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igPivotGrid" version="16.2.20162.2026">
+<widget name="ui.igPivotGrid" version="16.2.20162.2060">
   <overview>
     <description>
       The igPivotGrid control is a data presentation control for displaying data in a <a href="http://en.wikipedia.org/wiki/Pivot_table" target="_blank">pivot table</a>. It enables users to perform complex analysis on the supplied data. The igPivotGrid uses the Online Analytical Processing (OLAP) approach to present the results of multi-dimensional queries in an easy to comprehend manner. The igPivotGrid control uses an instance of either igOlapFlatDataSource™ or igOlapXmlaDataSource™ component as data source.
@@ -1058,12 +1058,7 @@
   </options>
   <events>
     <event name="dataSourceInitialized" cancel="false">
-      <description>Fired after the data source has initialized.
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the pivot grid.
-            Use ui.dataSource to get a reference to the data source.
-            Use ui.error to see if an error has occured during initialization.
-            Use ui.metadataTreeRoot to get a reference to the root of the data source metatadata root item.</description>
+      <description>Fired after the data source has initialized.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the pivot grid.<![CDATA[<br/>]]>            Use ui.dataSource to get a reference to the data source.<![CDATA[<br/>]]>            Use ui.error to see if an error has occured during initialization.<![CDATA[<br/>]]>            Use ui.metadataTreeRoot to get a reference to the root of the data source metatadata root item.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgriddatasourceinitialized", function (evt, ui) {
@@ -1084,12 +1079,7 @@
       ]]></codeSamples>
     </event>
     <event name="dataSourceUpdated" cancel="false">
-      <description>Fired after the data source has updated.
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the pivot grid.
-            Use ui.dataSource to get a reference to the data source.
-            Use ui.error to see if an error has occured during update.
-            Use ui.result to get the result of the update operation.</description>
+      <description>Fired after the data source has updated.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the pivot grid.<![CDATA[<br/>]]>            Use ui.dataSource to get a reference to the data source.<![CDATA[<br/>]]>            Use ui.error to see if an error has occured during update.<![CDATA[<br/>]]>            Use ui.result to get the result of the update operation.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgriddatasourceupdated", function (evt, ui) {
@@ -1110,12 +1100,7 @@
       ]]></codeSamples>
     </event>
     <event name="drag" cancel="true">
-      <description>Fired on drag. Return false to cancel the drag.
-            Use ui.metadata	to get a reference to the data.
-            Use ui.helper to get a reference to the helper.
-            Use ui.offset to get a reference to the offset.
-            Use ui.originalPosition to get a reference to the original position of the draggable element.
-            Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired on drag. Return false to cancel the drag.<![CDATA[<br/>]]>            Use ui.metadata	to get a reference to the data.<![CDATA[<br/>]]>            Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>            Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>            Use ui.originalPosition to get a reference to the original position of the draggable element.<![CDATA[<br/>]]>            Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgriddrag", function (evt, ui) {
@@ -1136,12 +1121,7 @@
       ]]></codeSamples>
     </event>
     <event name="dragStart" cancel="true">
-      <description>Fired on drag start. Return false to cancel the dragging.
-            Use ui.metadata	to get a reference to the data.
-            Use ui.helper to get a reference to the helper.
-            Use ui.offset to get a reference to the offset.
-            Use ui.originalPosition to get a reference to the original position of the draggable element.
-            Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired on drag start. Return false to cancel the dragging.<![CDATA[<br/>]]>            Use ui.metadata	to get a reference to the data.<![CDATA[<br/>]]>            Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>            Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>            Use ui.originalPosition to get a reference to the original position of the draggable element.<![CDATA[<br/>]]>            Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgriddragstart", function (evt, ui) {
@@ -1164,11 +1144,7 @@
       ]]></codeSamples>
     </event>
     <event name="dragStop" cancel="false">
-      <description>Fired on drag stop.
-            Use ui.helper to get a reference to the helper.
-            Use ui.offset to get a reference to the offset.
-            Use ui.originalPosition to get a reference to the original position of the draggable element.
-            Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired on drag stop.<![CDATA[<br/>]]>            Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>            Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>            Use ui.originalPosition to get a reference to the original position of the draggable element.<![CDATA[<br/>]]>            Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgriddragstop", function (evt, ui) {
@@ -1189,8 +1165,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDropDownClosed" cancel="false">
-      <description>Fired after the filter members drop down closes.
-            Use ui.hierarchy for a reference to the hierarchy.</description>
+      <description>Fired after the filter members drop down closes.<![CDATA[<br/>]]>            Use ui.hierarchy for a reference to the hierarchy.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridfilterdropdownclosed", function (evt, ui) {
@@ -1205,9 +1180,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDropDownClosing" cancel="true">
-      <description>Fired before the filter members drop down closes. Return false to cancel the closing.
-            Use ui.hierarchy for a reference to the hierarchy.
-            Use ui.dropDownElement for a reference to the drop down.</description>
+      <description>Fired before the filter members drop down closes. Return false to cancel the closing.<![CDATA[<br/>]]>            Use ui.hierarchy for a reference to the hierarchy.<![CDATA[<br/>]]>            Use ui.dropDownElement for a reference to the drop down.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridfilterdropdownclosing", function (evt, ui) {
@@ -1224,10 +1197,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDropDownOk" cancel="true">
-      <description>Fired after the OK button in the filter members drop down is clicked. Return false to cancel the applying of the filters.
-            Use ui.hierarchy for a reference to the hierarchy.
-            Use ui.filterMembers for a collection with the selected filter members. If all filter members are selected the collection will be empty.
-            Use ui.dropDownElement for a reference to the drop down.</description>
+      <description>Fired after the OK button in the filter members drop down is clicked. Return false to cancel the applying of the filters.<![CDATA[<br/>]]>            Use ui.hierarchy for a reference to the hierarchy.<![CDATA[<br/>]]>            Use ui.filterMembers for a collection with the selected filter members. If all filter members are selected the collection will be empty.<![CDATA[<br/>]]>            Use ui.dropDownElement for a reference to the drop down.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridfilterdropdownok", function (evt, ui) {
@@ -1246,9 +1216,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDropDownOpened" cancel="false">
-      <description>Fired after the filter members drop down opens.
-            Use ui.hierarchy for a reference to the hierarchy.
-            Use ui.dropDownElement for a reference to the drop down.</description>
+      <description>Fired after the filter members drop down opens.<![CDATA[<br/>]]>            Use ui.hierarchy for a reference to the hierarchy.<![CDATA[<br/>]]>            Use ui.dropDownElement for a reference to the drop down.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridfilterdropdownopened", function (evt, ui) {
@@ -1265,8 +1233,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterDropDownOpening" cancel="true">
-      <description>Fired before the filter members drop down opens. Return false to cancel the opening.
-            Use ui.hierarchy for a reference to the hierarchy.</description>
+      <description>Fired before the filter members drop down opens. Return false to cancel the opening.<![CDATA[<br/>]]>            Use ui.hierarchy for a reference to the hierarchy.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridfilterdropdownopening", function (evt, ui) {
@@ -1281,10 +1248,7 @@
       ]]></codeSamples>
     </event>
     <event name="filterMembersLoaded" cancel="false" deprecated="true">
-      <description>Fired after the filter members are loaded.
-            Use ui.parent to get the parent node or the igTree instance in the initial load.
-            Use ui.rootFilterMembers for a collection with the root filter members .
-            Use ui.filterMembers for a collection with the newly loaded filter members.</description>
+      <description>Fired after the filter members are loaded.<![CDATA[<br/>]]>            Use ui.parent to get the parent node or the igTree instance in the initial load.<![CDATA[<br/>]]>            Use ui.rootFilterMembers for a collection with the root filter members .<![CDATA[<br/>]]>            Use ui.filterMembers for a collection with the newly loaded filter members.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridfiltermembersloaded", function (evt, ui) {
@@ -1299,11 +1263,7 @@
       ]]></codeSamples>
     </event>
     <event name="headersSorted" cancel="false">
-      <description>Fired after the sorting of the headers.
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the pivot grid.
-            Use ui.levelSortDirections to get an array of the level names and sort directions that were used.
-            Use ui.appliedLevelSortDirections to get an array of the level names and sort directions that were actually applied to the table view.</description>
+      <description>Fired after the sorting of the headers.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the pivot grid.<![CDATA[<br/>]]>            Use ui.levelSortDirections to get an array of the level names and sort directions that were used.<![CDATA[<br/>]]>            Use ui.appliedLevelSortDirections to get an array of the level names and sort directions that were actually applied to the table view.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridheaderssorted", function (evt, ui) {
@@ -1322,10 +1282,7 @@
       ]]></codeSamples>
     </event>
     <event name="headersSorting" cancel="true">
-      <description>Fired before the sorting of the headers.
-            Function takes arguments evt and ui. Return false to cancel the sorting.
-            Use ui.owner to get a reference to the pivot grid.
-            Use ui.levelSortDirections to get an array of the level names and sort directions that will be used.</description>
+      <description>Fired before the sorting of the headers.<![CDATA[<br/>]]>            Function takes arguments evt and ui. Return false to cancel the sorting.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the pivot grid.<![CDATA[<br/>]]>            Use ui.levelSortDirections to get an array of the level names and sort directions that will be used.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridheaderssorting", function (evt, ui) {
@@ -1342,14 +1299,7 @@
       ]]></codeSamples>
     </event>
     <event name="metadataDropped" cancel="false">
-      <description>Fired after a metadata item drop.
-            Use ui.targetElement for a reference to the drop target.
-            Use ui.draggedElement for a reference to the dragged element.
-            Use ui.metadata	to get a reference to the data.
-            Use ui.metadataIndex to get the index at which the metadata is inserted.
-            Use ui.helper to get a reference to the helper.
-            Use ui.offset to get a reference to the offset.
-            Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired after a metadata item drop.<![CDATA[<br/>]]>            Use ui.targetElement for a reference to the drop target.<![CDATA[<br/>]]>            Use ui.draggedElement for a reference to the dragged element.<![CDATA[<br/>]]>            Use ui.metadata	to get a reference to the data.<![CDATA[<br/>]]>            Use ui.metadataIndex to get the index at which the metadata is inserted.<![CDATA[<br/>]]>            Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>            Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>            Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
       //Delegate
     $(document).delegate(".selector", "igpivotgridmetadatadropped", function (evt, ui) {
@@ -1376,14 +1326,7 @@
       ]]></codeSamples>
     </event>
     <event name="metadataDropping" cancel="true">
-      <description>Fired before a metadata item drop. Return false to cancel the drop.
-            Use ui.targetElement for a reference to the drop target.
-            Use ui.draggedElement for a reference to the metadata item element.
-            Use ui.metadata	to get a reference to the data.
-            Use ui.metadataIndex to get the index at which the metadata will be inserted.
-            Use ui.helper to get a reference to the helper.
-            Use ui.offset to get a reference to the offset.
-            Use ui.position to get a reference to the current position of the draggable element.</description>
+      <description>Fired before a metadata item drop. Return false to cancel the drop.<![CDATA[<br/>]]>            Use ui.targetElement for a reference to the drop target.<![CDATA[<br/>]]>            Use ui.draggedElement for a reference to the metadata item element.<![CDATA[<br/>]]>            Use ui.metadata	to get a reference to the data.<![CDATA[<br/>]]>            Use ui.metadataIndex to get the index at which the metadata will be inserted.<![CDATA[<br/>]]>            Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>            Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>            Use ui.position to get a reference to the current position of the draggable element.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridmetadatadropping", function (evt, ui) {
@@ -1410,8 +1353,7 @@
       ]]></codeSamples>
     </event>
     <event name="metadataRemoved" cancel="false">
-      <description>Fired after a metadata item is removed when the user clicks the close icon.
-            Use ui.metadata	to get a reference to the data.</description>
+      <description>Fired after a metadata item is removed when the user clicks the close icon.<![CDATA[<br/>]]>            Use ui.metadata	to get a reference to the data.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridmetadataremoved", function (evt, ui) {
@@ -1426,9 +1368,7 @@
     ]]></codeSamples>
     </event>
     <event name="metadataRemoving" cancel="true">
-      <description>Fired before a metadata item is removed when the user clicks the close icon. Return false to cancel the removing.
-            Use ui.targetElement for a reference to the dragged element.
-            Use ui.metadata	to get a reference to the data.</description>
+      <description>Fired before a metadata item is removed when the user clicks the close icon. Return false to cancel the removing.<![CDATA[<br/>]]>            Use ui.targetElement for a reference to the dragged element.<![CDATA[<br/>]]>            Use ui.metadata	to get a reference to the data.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridmetadataremoving", function (evt, ui) {
@@ -1445,11 +1385,7 @@
       ]]></codeSamples>
     </event>
     <event name="pivotGridHeadersRendered" cancel="false">
-      <description>Event fired after the headers have been rendered.
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the pivot grid.
-            Use ui.grid to get a reference to the igGrid widget, which holds the headers.
-            Use ui.table to get a reference to the headers table DOM element.</description>
+      <description>Event fired after the headers have been rendered.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the pivot grid.<![CDATA[<br/>]]>            Use ui.grid to get a reference to the igGrid widget, which holds the headers.<![CDATA[<br/>]]>            Use ui.table to get a reference to the headers table DOM element.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridpivotgridheadersrendered", function (evt, ui) {
@@ -1468,10 +1404,7 @@
       ]]></codeSamples>
     </event>
     <event name="pivotGridRendered" cancel="false">
-      <description>Event fired after the whole grid widget has been rendered (including headers, footers, etc.).
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the pivot grid.
-            Use ui.grid to get reference to the igGrid widget, which represents the data.</description>
+      <description>Event fired after the whole grid widget has been rendered (including headers, footers, etc.).<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the pivot grid.<![CDATA[<br/>]]>            Use ui.grid to get reference to the igGrid widget, which represents the data.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridpivotgridrendered", function (evt, ui) {
@@ -1488,11 +1421,7 @@
       ]]></codeSamples>
     </event>
     <event name="sorted" cancel="false">
-      <description>Fired after the sorting of the columns.
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the pivot grid.
-            Use ui.sortDirections to get an array of the tuple indices and sort directions that were passed to the table view.
-            Use ui.appliedSortDirections to get an array of the tuple indices and sort directions that were actually applied to the table view.</description>
+      <description>Fired after the sorting of the columns.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the pivot grid.<![CDATA[<br/>]]>            Use ui.sortDirections to get an array of the tuple indices and sort directions that were passed to the table view.<![CDATA[<br/>]]>            Use ui.appliedSortDirections to get an array of the tuple indices and sort directions that were actually applied to the table view.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridsorted", function (evt, ui) {
@@ -1511,10 +1440,7 @@
       ]]></codeSamples>
     </event>
     <event name="sorting" cancel="true">
-      <description>Fired before the sorting of the columns.
-            Function takes arguments evt and ui. Return false to cancel the sorting.
-            Use ui.owner to get a reference to the pivot grid.
-            Use ui.sortDirections to get an array of the tuple indices and sort directions that will be used.</description>
+      <description>Fired before the sorting of the columns.<![CDATA[<br/>]]>            Function takes arguments evt and ui. Return false to cancel the sorting.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the pivot grid.<![CDATA[<br/>]]>            Use ui.sortDirections to get an array of the tuple indices and sort directions that will be used.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridsorting", function (evt, ui) {
@@ -1531,13 +1457,7 @@
       ]]></codeSamples>
     </event>
     <event name="tupleMemberCollapsed" cancel="false">
-      <description>Fired after the collapse of the tuple member.
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the pivot grid.
-            Use ui.dataSource to get a reference to the data source.
-            Use ui.axisName to get the name of axis, which holds the member and the tuple.
-            Use ui.tupleIndex to get the index of the tuple in the axis.
-            Use ui.memberIndex to get the index of the member in the tuple.</description>
+      <description>Fired after the collapse of the tuple member.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the pivot grid.<![CDATA[<br/>]]>            Use ui.dataSource to get a reference to the data source.<![CDATA[<br/>]]>            Use ui.axisName to get the name of axis, which holds the member and the tuple.<![CDATA[<br/>]]>            Use ui.tupleIndex to get the index of the tuple in the axis.<![CDATA[<br/>]]>            Use ui.memberIndex to get the index of the member in the tuple.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridtuplemembercollapsed", function (evt, ui) {
@@ -1560,13 +1480,7 @@
       ]]></codeSamples>
     </event>
     <event name="tupleMemberCollapsing" cancel="true">
-      <description>Fired before the collapse of the tuple member.
-            Function takes arguments evt and ui. Return false to cancel the collapsing.
-            Use ui.owner to get a reference to the pivot grid.
-            Use ui.dataSource to get a reference to the data source.
-            Use ui.axisName to get the name of axis, which holds the member and the tuple.
-            Use ui.tupleIndex to get the index of the tuple in the axis.
-            Use ui.memberIndex to get the index of the member in the tuple.</description>
+      <description>Fired before the collapse of the tuple member.<![CDATA[<br/>]]>            Function takes arguments evt and ui. Return false to cancel the collapsing.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the pivot grid.<![CDATA[<br/>]]>            Use ui.dataSource to get a reference to the data source.<![CDATA[<br/>]]>            Use ui.axisName to get the name of axis, which holds the member and the tuple.<![CDATA[<br/>]]>            Use ui.tupleIndex to get the index of the tuple in the axis.<![CDATA[<br/>]]>            Use ui.memberIndex to get the index of the member in the tuple.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridtuplemembercollapsing", function (evt, ui) {
@@ -1589,13 +1503,7 @@
     ]]></codeSamples>
     </event>
     <event name="tupleMemberExpanded" cancel="false">
-      <description>Fired after the expand of the tuple member.
-            Function takes arguments evt and ui.
-            Use ui.owner to get a reference to the pivot grid.
-            Use ui.dataSource to get a reference to the data source.
-            Use ui.axisName to get the name of axis, which holds the member and the tuple.
-            Use ui.tupleIndex to get the index of the tuple in the axis.
-            Use ui.memberIndex to get the index of the member in the tuple.</description>
+      <description>Fired after the expand of the tuple member.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the pivot grid.<![CDATA[<br/>]]>            Use ui.dataSource to get a reference to the data source.<![CDATA[<br/>]]>            Use ui.axisName to get the name of axis, which holds the member and the tuple.<![CDATA[<br/>]]>            Use ui.tupleIndex to get the index of the tuple in the axis.<![CDATA[<br/>]]>            Use ui.memberIndex to get the index of the member in the tuple.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridtuplememberexpanded", function (evt, ui) {
@@ -1618,13 +1526,7 @@
       ]]></codeSamples>
     </event>
     <event name="tupleMemberExpanding" cancel="true">
-      <description>Fired before the expand of the tuple member.
-            Function takes arguments evt and ui. Return false to cancel the expanding.
-            Use ui.owner to get a reference to the pivot grid.
-            Use ui.dataSource to get a reference to the data source.
-            Use ui.axisName to get the name of axis, which holds the member and the tuple.
-            Use ui.tupleIndex to get the index of the tuple in the axis.
-            Use ui.memberIndex to get the index of the member in the tuple.</description>
+      <description>Fired before the expand of the tuple member.<![CDATA[<br/>]]>            Function takes arguments evt and ui. Return false to cancel the expanding.<![CDATA[<br/>]]>            Use ui.owner to get a reference to the pivot grid.<![CDATA[<br/>]]>            Use ui.dataSource to get a reference to the data source.<![CDATA[<br/>]]>            Use ui.axisName to get the name of axis, which holds the member and the tuple.<![CDATA[<br/>]]>            Use ui.tupleIndex to get the index of the tuple in the axis.<![CDATA[<br/>]]>            Use ui.memberIndex to get the index of the member in the tuple.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridtuplememberexpanding", function (evt, ui) {

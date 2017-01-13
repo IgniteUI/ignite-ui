@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igSplitButton" version="16.2.20162.2026">
+<widget name="ui.igSplitButton" version="16.2.20162.2060">
   <overview>
     <description>
     </description>
@@ -135,10 +135,7 @@
   </options>
   <events>
     <event name="click" cancel="false">
-      <description>Event fired when the button is clicked.
-            
-            Function takes arguments evt and ui.
-			Use ui.item to get a reference the igSplitButton element.</description>
+      <description>Event fired when the button is clicked.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get a reference the igSplitButton element.</description>
       <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igSplitButton({
@@ -154,10 +151,7 @@
              ]]></codeSamples>
     </event>
     <event name="collapsed" cancel="false">
-      <description>Event fired after the button is collapsed.
-            
-            Function takes arguments evt and ui.
-			Use ui.owner to get a reference the igSplitButton.</description>
+      <description>Event fired after the button is collapsed.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference the igSplitButton.</description>
       <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igSplitButton({
@@ -173,10 +167,7 @@
              ]]></codeSamples>
     </event>
     <event name="collapsing" cancel="true">
-      <description>Event fired before a button item is collapsed.
-            
-            Function takes arguments evt and ui.
-			Use ui.owner to get a reference the igSplitButton.</description>
+      <description>Event fired before a button item is collapsed.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference the igSplitButton.</description>
       <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igSplitButton({
@@ -192,10 +183,7 @@
              ]]></codeSamples>
     </event>
     <event name="expanded" cancel="false">
-      <description>Event fired after the button is expanded.
-            
-            Function takes arguments evt and ui.
-			Use ui.owner to get a reference the igSplitButton.</description>
+      <description>Event fired after the button is expanded.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference the igSplitButton.</description>
       <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igSplitButton({
@@ -211,10 +199,7 @@
              ]]></codeSamples>
     </event>
     <event name="expanding" cancel="true">
-      <description>Event fired before a button item is expanded.
-            
-            Function takes arguments evt and ui.
-			Use ui.owner to get a reference the igSplitButton.</description>
+      <description>Event fired before a button item is expanded.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference the igSplitButton.</description>
       <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igSplitButton({
