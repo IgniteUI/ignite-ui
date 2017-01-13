@@ -108,8 +108,8 @@
         ); 
       ]]></codeSamples>
       <children>
-        <option name="fields" type="array" elementType="object" defValue="[]">
-          <description>データ ソースのスキーマを指定するフィールド定義のリスト。フィールド オブジェクトの説明: {name, [type], [xpath]}。</description>
+        <option name="fields" type="object" elementType="object" defValue="[]">
+          <description>データ ソースのスキーマを指定するフィールド定義のリスト。フィールド オブジェクトの説明: {name, [type], [xpath]}。<![CDATA[<br/>]]>			returnType="array"</description>
           <codeSamples><![CDATA[ 
     var xmlSchema = new $.ig.DataSchema(
         "xml", 

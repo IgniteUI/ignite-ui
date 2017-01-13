@@ -332,7 +332,7 @@
                     { colSpan: 2, rowSpan: 1, colIndex: 1, rowIndex: 0 },
                     { colSpan: 3, rowSpan: 2, colIndex: 0, rowIndex: 1 },
                     { colSpan: 3, rowSpan: 1, colIndex: 0, rowIndex: 3 }];
-      ('.selector').igTileManager("option", "items", items);             
+      $('.selector').igTileManager("option", "items", items);             
       ]]>
       </codeSamples>
     </option>
@@ -560,7 +560,15 @@
       ]]>
       </codeSamples>
     </option>
-    <option name="responseDataType" type="string" defValue="null">
+    <option name="responseDataType" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>データ ソースのタイプ ("json" など) を明示的に設定します。$.ig.DataSource とその type プロパティのドキュメントを参照してください。</description>
+        </choice>
+        <choice name="null" type="object">
+          <description>このオプションは無視されます。</description>
+        </choice>
+      </choices>
       <description>データ ソースのタイプ ("json" など) を明示的に設定します。<![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">$.ig.DataSource 型</a>]]>とその type プロパティのドキュメントを参照してください。</description>
       <codeSamples>
         <![CDATA[ 

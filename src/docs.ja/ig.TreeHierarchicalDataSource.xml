@@ -331,7 +331,38 @@
             </option>
             <option name="customConditions" type="object" defValue="null">
               <description>定義されるカスタム フィルター条件をオブジェクトとして含むオブジェクト。</description>
-              <codeSamples><![CDATA[  ]]></codeSamples>
+              <codeSamples>
+                <![CDATA[ 
+					jsonDs = new $.ig.DataSource( {
+						filtering: {
+							type: "local",
+							caseSensitive: true,
+							applyToAllData: true,
+							customConditions: [
+								BE: {
+									labelText: "BE",
+									expressionText: "BE-####",
+									requireExpr: false,
+									filterFunc: filterProductNumber
+								},
+								CA: {
+									labelText: "CA",
+									expressionText: "CA-####",
+									requireExpr: false,
+									filterFunc: filterProductNumber1
+								}
+							]
+						},
+						dataSource: jsonData
+					}).dataBind()
+					function filterProductNumber(value, expression, dataType, ignoreCase, preciseDateFormat) {
+						return value.startsWith("BE");
+					}
+					function filterProductNumber1(value, expression, dataType, ignoreCase, preciseDateFormat) {
+						return value.startsWith("CA");
+					}
+				 ]]>
+              </codeSamples>
             </option>
             <option name="customFunc" type="object" defValue="null">
               <description>文字列または関数オブジェクトを指すことができます。渡されるパラメーターは、1) フィルタリングされるデータ配列、2) フィルタリングの式定義です。フィルターされたデータの配列を返します。</description>
@@ -1647,7 +1678,20 @@
             </option>
             <option name="customEncodeUrlFunc" type="function" defValue="null">
               <description>レコードの展開/縮小などの操作でサーバーからデータを要求する場合、呼び出すカスタム関数を指定します。設定される場合、関数はエンコードされた URL を返します。パラメーターはデータ レコード (型: object) および展開 (型: bool)。</description>
-              <codeSamples><![CDATA[  ]]></codeSamples>
+              <codeSamples>
+                <![CDATA[ 
+				var ds = new $.ig.TreeHierarchicalDataSource({
+								dataSource: products,
+								treeDS: {
+									customEncodeUrlFunc: function(record, expand){
+										var dsUrl = ds.settings.treeDS.dataSourceUrl;
+										var path = ds.getPathBy(record);
+										return dsUrl + "?" + "path=" + path + "&depth= " + record[ds.settings.treeDS.propertyDataLevel];
+									}
+								}
+							});
+				 ]]>
+              </codeSamples>
             </option>
             <option name="dataSourceUrl" type="string" defValue="null">
               <description>リモート URL をデータ ソースとして指定します。そこから AJAX コール ($.ajax) を使用してデータが取得されます。</description>
@@ -3039,6 +3083,7 @@
                 //Set
                 ds.pageSize(25);  ]]></codeSamples>
       <param name="s" type="number" optional="true">			ページ サイズ。</param>
+      <returns returnType="number">			getter で現在のページ サイズを返します。setter で <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> の現在インスタンスを返します。</returns>
     </method>
     <method name="pageSizeDirty" inherited="true">
       <description>内部使用。</description>
@@ -3077,6 +3122,7 @@
             // Get
             var pagingSettings = ds.pagingSettings();   ]]></codeSamples>
       <param name="p" type="object" optional="true">			すべてのページング設定を保持するオブジェクト。settings.paging を参照してください。</param>
+      <returns returnType="object">			getter で現在のページング設定を持つオブジェクトを返します。setter で <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> の現在インスタンスを返します。</returns>
     </method>
     <method name="pendingTransactions" inherited="true">
       <description>データ ソースへのコミットまたはロール バックが保留されているすべてのトランザクション オブジェクトのリストを返します。</description>
@@ -3340,7 +3386,21 @@
     </method>
     <method name="shouldCallGenerateFlatDataView">
       <description>フラット データ ビューが generateFlatDataView メソッドを呼ぶことによって生成されるかどうかを取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+					});
+					ds.dataBind();
+					if (ds.shouldCallGenerateFlatDataView()) {
+						ds.generateFlatDataView();
+					}
+			 ]]>
+      </codeSamples>
     </method>
     <method name="sort">
       <description>データ ソースをローカルで並べ替えます。結果 (並べ替えデータ) を取得するには、dataView() を呼び出します。リモートのフィルタリングは、dataBind() を呼び出し、settings.sorting.expressions を設定するだけで実行できます。<![CDATA[<br/>]]>複数列の並べ替えを有効にするには、keepSortState を True に設定します。<![CDATA[<br/>]]>fields =&amp;gt; フィールド オブジェクト定義の配列:<![CDATA[<br/>]]>例: [{fieldName : "firstName"}, {fieldName : "lastName"}]。<![CDATA[<br/>]]>例 2: [{fieldIndex : 1} , {fieldIndex : 2}]。</description>
@@ -3433,6 +3493,7 @@
             // Get
             var mySortSettings = ds.sortSettings(); ]]></codeSamples>
       <param name="s" type="object" optional="true">			すべての並べ替え設定を保持するオブジェクト。settings.sorting を参照してください。</param>
+      <returns returnType="object">			getter で現在の並べ替え設定を持つオブジェクトを返します。setter で <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> の現在インスタンスを返します。</returns>
     </method>
     <method name="stringToJSONObject" inherited="true">
       <description>文字列を解析し、評価した JSON オブジェクトを返します。</description>
@@ -3578,9 +3639,13 @@
             var count = ds.totalRecordsCount();
       ]]></codeSamples>
       <param name="count" type="number" optional="true">			レコードの総数。</param>
-      <param name="key" type="string" optional="true">			レコードの合計数値を含むプロパティ名。</param>
-      <param name="dsObj" type="object" optional="true">			.</param>
-      <param name="context" type="object" optional="true">			.</param>
+      <param name="key" type="object" optional="false">
+      </param>
+      <param name="dsObj" type="object" optional="false">
+      </param>
+      <param name="context" type="object" optional="false">
+      </param>
+      <returns returnType="number">			現在データソース インスタンスのレコード数を返します。</returns>
     </method>
     <method name="transactionsAsString" inherited="true">
       <description>蓄積されたトランザクション ログを文字列として返します。URL に渡す場合など有効に利用するのが目的です。</description>

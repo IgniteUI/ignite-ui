@@ -231,7 +231,7 @@
       <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igNotifier({
-                headerTemplate {
+                headerTemplate: {
                   closeButton: false
                 }
             });
@@ -245,7 +245,7 @@
           <codeSamples><![CDATA[ 
           //Initialize
           $(".selector").igNotifier({
-              headerTemplate {
+              headerTemplate: {
                 closeButton: false
               }
           });
@@ -259,7 +259,7 @@
           <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igNotifier({
-                headerTemplate {
+                headerTemplate: {
                   closeButton : false,
                   title : null
                 }

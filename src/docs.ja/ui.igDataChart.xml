@@ -2205,7 +2205,7 @@ $(".selector").igDataChart("option", "crosshairPoint", { x: 0.5, y: 0.5 });
           <description>十字線を表示しません。</description>
         </choice>
       </choices>
-      <description>現在の Chart の十字線の表示/非表示のオーバーライドを取得または設定します。</description>
+      <description>現在の Chart の十字線の表示/非表示のオーバーライドを取得または設定します。注: このプロパティの設定はチャートのモバイル ブラウザー バージョンに影響しません。</description>
       <codeSamples><![CDATA[
 		//	Initialization
 		$(".selector").igDataChart({
@@ -3349,6 +3349,12 @@ $(".selector").igDataChart({
         }]
     });
           ]]></codeSamples>
+        </option>
+        <option name="consolidatedColumnVerticalPosition" type="enumeration" defValue="median">
+          <choices>
+          </choices>
+          <description>単一の視覚要素に連結されたデータ項目の配置ロジックを決定するための値を取得または設定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="cursorPosition" type="object" defValue="null">
           <description>このレイヤーで注釈を表示するために、現在のマウス カーソルの位置の代わりに使用するカーソル位置を設定します。<![CDATA[<br/>]]>				0 ~ 1 のワールド座標で x および y プロパティを含むオブジェクトです。</description>
@@ -8432,21 +8438,6 @@ var syncChannel = $(".selector").igDataChart("option", "syncChannel");
 var syncChannel = $(".selector").igDataChart("option", "syncChannel", "syncCharts");
       ]]></codeSamples>
     </option>
-    <option name="synchronizeVertically" type="bool" defValue="true">
-      <description>チャートが垂直に同期されるかどうか。</description>
-      <codeSamples><![CDATA[
-		//	Initialization
-		$(".selector").igDataChart({
-                synchronizeVertically: false
-            });
-		
-		//	Get
-		var opValue = $(".selector").igDataChart("option", "synchronizeVertically");
-		
-		//	Set
-		$(".selector").igDataChart("option", "synchronizeVertically", false);
-	  ]]></codeSamples>
-    </option>
     <option name="synchronizeHorizontally" type="bool" defValue="false">
       <description>チャートが水平に同期されるかどうか。</description>
       <codeSamples>
@@ -8463,6 +8454,21 @@ var syncChannel = $(".selector").igDataChart("option", "syncChannel", "syncChart
 		$(".selector").igDataChart("option", "synchronizeHorizontally", false);
 	  ]]>
       </codeSamples>
+    </option>
+    <option name="synchronizeVertically" type="bool" defValue="true">
+      <description>チャートが垂直に同期されるかどうか。</description>
+      <codeSamples><![CDATA[
+		//	Initialization
+		$(".selector").igDataChart({
+                synchronizeVertically: false
+            });
+		
+		//	Get
+		var opValue = $(".selector").igDataChart("option", "synchronizeVertically");
+		
+		//	Set
+		$(".selector").igDataChart("option", "synchronizeVertically", false);
+	  ]]></codeSamples>
     </option>
     <option name="tetragramMarkerTemplate" type="object" defValue="null">
       <description>チャート上のテトラグラム マーカーに使用するためのテンプレートを取得または設定します。<![CDATA[<br/>]]>			マーカー タイプが<![CDATA[<br/>]]>			tetragram のシリーズで使用されるマーカー テンプレートを定義します。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</description>

@@ -689,6 +689,7 @@ $(".selector").igLinearGauge("option", "orientation", "vertical");
       ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
+      <description>ゲージのピクセル拡大縮小比率を取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 
 // Initialize

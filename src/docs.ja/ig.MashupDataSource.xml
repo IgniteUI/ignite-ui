@@ -473,7 +473,38 @@
             </option>
             <option name="customConditions" type="object" defValue="null">
               <description>定義されるカスタム フィルター条件をオブジェクトとして含むオブジェクト。</description>
-              <codeSamples><![CDATA[  ]]></codeSamples>
+              <codeSamples>
+                <![CDATA[ 
+					jsonDs = new $.ig.DataSource( {
+						filtering: {
+							type: "local",
+							caseSensitive: true,
+							applyToAllData: true,
+							customConditions: [
+								BE: {
+									labelText: "BE",
+									expressionText: "BE-####",
+									requireExpr: false,
+									filterFunc: filterProductNumber
+								},
+								CA: {
+									labelText: "CA",
+									expressionText: "CA-####",
+									requireExpr: false,
+									filterFunc: filterProductNumber1
+								}
+							]
+						},
+						dataSource: jsonData
+					}).dataBind()
+					function filterProductNumber(value, expression, dataType, ignoreCase, preciseDateFormat) {
+						return value.startsWith("BE");
+					}
+					function filterProductNumber1(value, expression, dataType, ignoreCase, preciseDateFormat) {
+						return value.startsWith("CA");
+					}
+				 ]]>
+              </codeSamples>
             </option>
             <option name="customFunc" type="object" defValue="null">
               <description>文字列または関数オブジェクトを指すことができます。渡されるパラメーターは、1) フィルタリングされるデータ配列、2) フィルタリングの式定義です。フィルターされたデータの配列を返します。</description>
@@ -2885,6 +2916,7 @@
 			 ]]>
       </codeSamples>
       <param name="s" type="number" optional="true">			ページ サイズ。</param>
+      <returns returnType="number">			getter で現在のページ サイズを返します。setter で <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> の現在インスタンスを返します。</returns>
     </method>
     <method name="pageSizeDirty" inherited="true">
       <description>内部使用。</description>
@@ -2934,6 +2966,7 @@
 			 ]]>
       </codeSamples>
       <param name="p" type="object" optional="true">			すべてのページング設定を保持するオブジェクト。settings.paging を参照してください。</param>
+      <returns returnType="object">			getter で現在のページング設定を持つオブジェクトを返します。setter で <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> の現在インスタンスを返します。</returns>
     </method>
     <method name="pendingTransactions" inherited="true">
       <description>データ ソースへのコミットまたはロール バックが保留されているすべてのトランザクション オブジェクトのリストを返します。</description>
@@ -3288,6 +3321,7 @@
 			 ]]>
       </codeSamples>
       <param name="s" type="object" optional="true">			すべての並べ替え設定を保持するオブジェクト。settings.sorting を参照してください。</param>
+      <returns returnType="object">			getter で現在の並べ替え設定を持つオブジェクトを返します。setter で <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> の現在インスタンスを返します。</returns>
     </method>
     <method name="stringToJSONObject" inherited="true">
       <description>文字列を解析し、評価した JSON オブジェクトを返します。</description>
@@ -3425,9 +3459,13 @@
 			 ]]>
       </codeSamples>
       <param name="count" type="number" optional="true">			レコードの総数。</param>
-      <param name="key" type="string" optional="true">			レコードの合計数値を含むプロパティ名。</param>
-      <param name="dsObj" type="object" optional="true">			</param>
-      <param name="context" type="object" optional="true">		</param>
+      <param name="key" type="object" optional="false">
+      </param>
+      <param name="dsObj" type="object" optional="false">
+      </param>
+      <param name="context" type="object" optional="false">
+      </param>
+      <returns returnType="number">			現在データソース インスタンスのレコード数を返します。</returns>
     </method>
     <method name="transactionsAsString" inherited="true">
       <description>蓄積されたトランザクション ログを文字列として返します。URL に渡す場合など有効に利用するのが目的です。</description>

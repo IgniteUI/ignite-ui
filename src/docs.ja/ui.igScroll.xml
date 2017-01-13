@@ -696,6 +696,8 @@
 		<class name="horizontalScrollArrowRightActive" value="igscroll-rightarrow-active">カスタム水平スクロールバーの右矢印がアクティブなときに適用されるクラス。</class>
 		<class name="horizontalScrollContainer" value="igscroll-hcontainer">カスタム水平スクロールバーのコンテナーに適用されるクラス。</class>
 		<class name="horizontalScrollThumbDrag" value="igscroll-hdrag">カスタム水平スクロールバーのつまみドラッグに適用されるクラス。</class>
+    <class name="horizontalScrollThumbDragBig" value="igscroll-hdrag-big">カスタム水平スクロールバーのつまみが大きいフォームであるときに適用されるクラス。</class>
+    <class name="horizontalScrollThumbDragThin" value="igscroll-hdrag-thin">カスタム水平スクロールバーのつまみが狭いフォームであるときに適用されるクラス。</class>
 		<class name="horizontalScrollTrack" value="igscroll-htrack">カスタム水平スクロールバーのトラックに適用されるクラス。</class>
 		<class name="nativeHScrollInner" value="igscroll-hnative-inner">ネイティブ水平スクロールバーの内部要素に適用されるクラス。</class>
 		<class name="nativeHScrollOuter" value="igscroll-hnative-outer">ネイティブ水平スクロールバーの外部要素に適用されるクラス。</class>
@@ -712,6 +714,8 @@
 		<class name="verticalScrollArrowUpActive" value="igscroll-uparrow-active">カスタム垂直スクロールバーの矢印がアクティブなときに適用されるクラス。</class>
 		<class name="verticalScrollContainer" value="igscroll-vcontainer">カスタム垂直スクロールバーのコンテナーに適用されるクラス。</class>
 		<class name="verticalScrollThumbDrag" value="igscroll-vdrag">カスタム垂直スクロールバーのつまみドラッグに適用されるクラス。</class>
+    <class name="verticalScrollThumbDragBig" value="igscroll-vdrag-big">カスタム垂直スクロールバーのつまみが大きいフォームであるときに適用されるクラス。</class>
+    <class name="verticalScrollThumbDragThin" value="igscroll-vdrag-thin">カスタム垂直スクロールバーのつまみが狭いフォームであるときに適用されるクラス。</class>
 		<class name="verticalScrollTrack" value="igscroll-vtrack">カスタム垂直スクロールバーのトラックに適用されるクラス。</class>
 	</classes>
 	<methods>

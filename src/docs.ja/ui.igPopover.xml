@@ -86,7 +86,14 @@
         </choice>
       </choices>
       <description>ポップオーバー DOM に添付する要素を設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+					//Initialize
+					$(".selector").igPopover({
+						appendTo: $(".jquerySelector")
+					});
+				 ]]>
+      </codeSamples>
     </option>
     <option name="closeOnBlur" type="bool" defValue="true">
       <description>ポップオーバーがぼかしで閉じるかどうかを制御します。</description>

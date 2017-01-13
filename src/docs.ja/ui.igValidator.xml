@@ -426,18 +426,25 @@
         </choice>
       </choices>
       <description>正規表現検証ルールのオプションを取得または設定します。</description>
-      <codeSamples><![CDATA[ 
-      //Initialize
-      $(".selector").igValidator({
-          regExp : "^\\d*\\.{0,1}\\d+$"
-      });
- 
-      //Get
-      var regEx = $(".selector").igValidator("option", "regExp");
- 
-      //Set
-      $(".selector").igValidator("option", "regExp", "^\\d*\\.{0,1}\\d+$");
-      ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+			//Initialize
+			$(".selector").igValidator({
+				pattern: "^\\d*\\.{0,1}\\d+$"
+			});
+			//OR
+			$('.selector').igValidator({
+				pattern: {
+					expression: /^[a-z]+$/,
+					errorMessage : "Value did not match"
+				}
+			});
+			//Get
+			var pattern = $(".selector").igValidator("option", "pattern");
+			//Set
+			$(".selector").igValidator("option", "pattern", "^\\d*\\.{0,1}\\d+$");
+		 ]]>
+      </codeSamples>
     </option>
     <option name="required" type="enumeration" defValue="false">
       <choices>

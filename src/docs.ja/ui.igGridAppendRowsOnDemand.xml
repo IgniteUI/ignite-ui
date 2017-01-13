@@ -221,7 +221,7 @@
           <description>クライアント側でデータを読み込みます。</description>
         </choice>
       </choices>
-      <description></description>
+      <description>igGrid でオンデマンドで行の追加のローカル タイプまたはリモート タイプを定義します。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
