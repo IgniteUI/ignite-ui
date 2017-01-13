@@ -369,7 +369,7 @@
 						{
 							name : "ColumnFixing",
 							columnSettings: [
-				{
+								{
 									columnKey: "Name",
 									allowFixing: false,
 									isFixed: true

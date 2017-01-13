@@ -572,7 +572,7 @@
 					features: [
 						{
 							name: "GroupBy",
-			columnSettings: [
+							columnSettings: [
 								{ columnKey: "Name", isGroupBy: true },
 								{ columnKey: "BoxArt", allowGrouping: false }
 							]
