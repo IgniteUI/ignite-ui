@@ -123,7 +123,7 @@
             /* Classes applied to the metadata item drop down element. */
             metadataItemDropDown: "ui-igpivot-metadatadropdown ui-widget ui-widget-content",
             /* Classes applied to the filter icon in the metadata items. */
-            filterIcon: "ui-icon ui-icon-pivot-smallfilter",
+            filterIcon: "ui-icon ui-icon-pivot-smallfilter ui-icon-carat-1-s",
             /* Class applied to the filters drop down element. */
             filterDropDown: "ui-igpivot-filterdropdown ui-widget ui-widget-content",
             /* Class applied to the tree containing the filter members. */
