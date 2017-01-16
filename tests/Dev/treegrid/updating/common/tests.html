@@ -1309,6 +1309,44 @@
 			ok($tr.attr("aria-level") === "1" &&
 				$tr.find("td").length === 6 && $tr.find("th").length === 1, "Test rendered element, after adding child row");
 		});
+
+		//bug 230987
+		test("Test entering edit mode for cell with null value.", function () {
+			var updating, errorCount = 0;
+			var ds = $.extend(true, [], hierarchicalDS);
+			ds[0]["finish"] = null;
+			createTreeGrid({
+					columns: [
+					{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
+					{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
+					{ headerText: "Start", key: "start", width: "130px", dataType: "string" },
+					{ headerText: "Finish", key: "finish", width: "130px", dataType: "date" },
+					{ headerText: "Duration", key: "duration", width: "100px", dataType: "string" },
+					{ headerText: "Progress", key: "progress", width: "130px", dataType: "string" }
+				],
+				dataSource: ds,
+				dataSourceType: "json",
+				features: [
+					{
+						name: "Updating",
+						editMode: "cell"
+					}
+				],
+				width: "800px"
+			}, true);
+			updating = $('#treegrid').data('igTreeGridUpdating');
+
+			//enter edit mode
+			try {
+				updating.startEdit(0,3);
+			} catch (e) {
+				errorCount++;
+				ok(false, "An error was thrown: "+ e.message);
+			}
+			equal(errorCount, 0, "No errors should be thrown.");
+			ok(updating.isEditing(), "Grid should be in edit mode.");
+		});
+
         function clickElement(element, ctrl, shift) {
             var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
             if (!(element instanceof jQuery)) {
