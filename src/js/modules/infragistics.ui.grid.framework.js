@@ -393,7 +393,7 @@
 						If value is set to "checkbox", then checkboxes are used regardless of renderCheckboxes option of the grid. That has effect only when dataType option of column is set to "bool".
 					*/
 					format: null,
-					/* type="string|number|bool|date|object" Data type of the column cell values.
+					/* type="string|number|bool|date|object" Data type of the column cell values: string, number, bool, date, object.
 					```
 						//Initialize
 						$(".selector").%%WidgetName%%({
@@ -409,11 +409,6 @@
 						var cols = $(".selector").%%WidgetName%%("option", "columns");
 						var productIdDataType = cols[0].dataType;
 					```
-						string
-						number
-						bool
-						date
-						object
 					*/
 					dataType: "string",
 					/* type="string|number" Width of the column in pixels or percentage. Can also be set as '*', in which case the width auto-size based on the content of the column cells (including the header text).
