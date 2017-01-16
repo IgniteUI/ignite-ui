@@ -1669,6 +1669,10 @@
 						/* P.Zh. 22 Feb 2016 Fix for bug #214523: renderNewChild does not work correctly when you call it for rendering a subchild */
 						throw new Error($.ig.Grid.locale.recordNotFound.replace("{id}", parentId));
 					}
+					//change the parent record expanded property, since it's not updated when a new child record is added
+					parent[this.options.dataSourceSettings.propertyExpanded] = true;
+					//refresh the flatDataView with the new child record
+					this.dataSource.generateFlatDataView();
 					dl = parent[ dlprop ] + 1;
 					prevRow = this.rowById(parentId);
 					while (prevRow.nextAll(":not(.ui-iggrid-addrow)").first().length > 0) {
