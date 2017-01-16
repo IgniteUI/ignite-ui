@@ -661,7 +661,9 @@
 		_getLatestValues: function (id, columnKey) {
 			// we need to omit the child prop
 			var record = this._super(id, columnKey);
-			delete record[ this.grid.dataSource.settings.treeDS.childDataKey ];
+			if (record && record[ this.grid.dataSource.settings.treeDS.childDataKey ]) {
+				delete record[ this.grid.dataSource.settings.treeDS.childDataKey ];
+			}
 			return record;
 		},
 		_createHandlers: function () {
