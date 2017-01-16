@@ -5954,7 +5954,7 @@
 						dir = "up";
 					}  // else default => scroll down
 					/* determine if mouse over  is true */
-					if (grid._isMouseOverVirtualTable) {
+					if (grid._isMouseOverVirtualTable && !event.ctrlKey) {
 						if (event.originalEvent.axis === 2) {
 							grid._onVirtualVerticalScroll(event, step, dir); // define this # of pixels automatically
 						}
@@ -5977,7 +5977,7 @@
 					if (delta > 0) {
 						dir = "up";
 					}
-					if (grid._isMouseOverVirtualTable) {
+					if (grid._isMouseOverVirtualTable && !event.ctrlKey) {
 						if (delta !== 0) {
 							grid._onVirtualVerticalScroll(event, step, dir); // define this # of pixels automatically
 						}
@@ -5995,7 +5995,7 @@
 					if (delta > 0) {
 						dir = "up";
 					}
-					if (grid._isMouseOverVirtualTable) {
+					if (grid._isMouseOverVirtualTable && !event.ctrlKey) {
 						if (delta !== 0) {
 							grid._onVirtualVerticalScroll(event, step, dir); // define this # of pixels automatically
 						}
