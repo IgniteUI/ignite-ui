@@ -3644,6 +3644,71 @@
 					}, 200);
 				}, 300);
 			});
+
+			//bug 230823
+			test("Verify scroll with mouse wheel and ctrl+mousewheel when virtualization is enabled.", function () {
+				//when scrolling with mousewheel while the cursor is on the grid container only the grid should scroll.
+				//Any container in which it is nested should not scroll.
+				//If ctrl+mousewheel is used nothing should scroll. Instead the native browser action (zoom in/out) should occur.
+
+				var scrollableContainer = "<div id='scrollableDiv' style='height: 200px; overflow:scroll;'></div>";
+				scrollableContainer = $(scrollableContainer).appendTo($('#testbed'));
+				var grid = "<table id='grid_230823'></table>";
+				grid = $(grid).appendTo(scrollableContainer);
+				var data = [];
+				for(var i = 0; i < 500; i++){
+					data.push({ProductID: i * 2, Name: "Name " + i});
+				}
+				var options = {
+					width: '1000px',
+					height: '300px',
+					avgRowHeight:30,
+					virtualizationMouseWheelStep: 100,
+					dataSource: data,
+					primaryKey: 'ProductID',
+					virtualization: true,
+					columns: [
+						{ headerText: 'ProductID', key: 'ProductID', dataType: 'number', width: '200px' },
+						{ headerText: 'Name', key: 'Name', dataType: 'string', width: '300px' },
+					],
+				};
+				grid.igGrid(options);
+				//simulate mouseenter on display container
+				$("#grid_230823_displayContainer").parent().trigger("mouseenter");
+
+				//simulate scroll
+				e = jQuery.Event( "mousewheel",{originalEvent:{wheelDelta: -1}} );
+				$(document).trigger(e);
+				//verify only grid is scrolled.
+				equal($("#grid_230823_scrollContainer").scrollTop(), 100, "Grid should be scrolled down with 100px.");
+				equal($("#scrollableDiv").scrollTop(), 0, "Parent scrollable container should not be scrolled.");
+
+				//reset
+				$("#grid_230823_scrollContainer").scrollTop(0);
+
+				//simulate mouse leave on display container
+				$("#grid_230823_displayContainer").parent().trigger("mouseleave");
+
+				//simulate scroll again
+				$(document).trigger(e);
+				//parent scroll container should be scrolled.
+				equal($("#grid_230823_scrollContainer").scrollTop() , 0, "Grid should not be scrolled.");
+
+				//reset
+				$("#scrollableDiv").scrollTop(0);
+				$("#grid_230823_scrollContainer").scrollTop(0);
+
+				//simulate mouseenter on display container
+				$("#grid_230823_displayContainer").parent().trigger("mouseenter");
+
+				//simulate ctrl+mousewheel
+				e = jQuery.Event( "mousewheel",{originalEvent:{wheelDelta: -1}, ctrlKey:true} );
+				$(document).trigger(e);
+
+				//nothing should scroll
+				equal($("#grid_230823_scrollContainer").scrollTop() , 0, "Grid should not be scrolled.");
+
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
