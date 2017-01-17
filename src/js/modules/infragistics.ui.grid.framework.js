@@ -2158,6 +2158,14 @@
 					this._setGridWidth(value);
 					/* M.H. 7 Jun 2016 Fix for bug 220337: Resizing grid in pixels causes white line to appear in the unfixed area when fixing direction is right and virtualization is enabled */
 					this._fireInternalEvent("_gridWidthChanged");
+					/* S.K. 17 Jan 2017 Fix for bug 225771: Resizing the grid does not update the scrollbars*/
+					if (this.options.virtualization === true ||
+						this.options.rowVirtualization === true ||
+						this.options.columnVirtualization) {
+						this._vdisplaycontainer().data("igScroll")._onElementMutation([{ attributeName: "style" }]);
+					} else {
+						this.scrollContainer().data("igScroll")._onElementMutation([{ attributeName: "style" }]);
+					}
 				} else {
 					throw new Error($.ig.Grid.locale.optionChangeNotScrollingGrid.replace("{optionName}", key));
 				}
@@ -5537,11 +5545,33 @@
 				div.on("iggridrowsrendered", $.proxy(this._enableTouchScrollbars, this));
 			}
 
+			div.on("igscrollresized", $.proxy(this._igScrollResized, this));
 			div.on("iggriddatarendered", function () {
 				div.data("igScroll")._refreshScrollbars();
 			});
 
 			evt.stopPropagation();
+		},
+		_igScrollResized: function () {
+			var scrollContainer;
+			if (this.options.virtualization ||
+				this.options.rowVirtualization ||
+				this.options.columnVirtualization) {
+				scrollContainer = this._vdisplaycontainer();
+				scrollContainer.igScroll("refresh");
+
+				/* Update the scrollWidth because when virtualization is on we linked the scrollbar as content because it is constantly changing and the width is not the actual of the content. */
+				scrollContainer.igScroll("option", "scrollWidth", this._calculateContainerWidth());
+				verticalSrollContainer = $(".igscroll-vcontainer", this.container());
+				if (verticalSrollContainer.length) {
+					verticalSrollContainer
+						.css("top", (-scrollContainer.height()) + "px")
+						.css("left", scrollContainer.width() - verticalSrollContainer.width() + "px");
+				}
+			} else {
+				scrollContainer = this.scrollContainer();
+				scrollContainer.igScroll("refresh");
+			}
 		},
 		_enableTouchScrollbars: function () {
 			var div = this.scrollContainer(),
