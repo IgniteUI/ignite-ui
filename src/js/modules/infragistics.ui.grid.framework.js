@@ -10349,12 +10349,12 @@
 				toChange.filter(from % 2 === 0 ? ":even" : ":odd")
 					.removeClass(grid.css.recordAltClass);
 			};
-			funcApplyStyles(this.element.children("tbody")
-				.children("tr:not([data-container],[data-grouprow])"));
-			if (this.hasFixedColumns()) {
-				funcApplyStyles(this.fixedContainer().find("tbody")
+				funcApplyStyles(this.element.children("tbody")
 					.children("tr:not([data-container],[data-grouprow])"));
-			}
+				if (this.hasFixedColumns()) {
+					funcApplyStyles(this.fixedContainer().find("tbody")
+						.children("tr:not([data-container],[data-grouprow])"));
+				}
 		},
 		_buildFormatters: function () {
 			var i, cols = this.options.columns, ret = {};
@@ -12634,6 +12634,8 @@
 				/* this._avgRowHeight = this._calculateAvgRowHeight(); */
 				/* this._setScrollContainerHeight(this._totalRowCount * this._avgRowHeight); */
 				this._renderRecords(firstVisibleTRIndex, endIndexToBeLoaded);
+                /*reset _startRowIndex to ensure that when row is deleted from the last data chunk this index is correct */
+				this._startRowIndex = firstVisibleTRIndex;
 				lastVisibleRow = this.container().find("#" + this.id() + " > tbody > tr:visible:last");
 				isScrolledToBottom = this._getScrollContainerScrollTop() + 5 >
 					this._scrollContainer()[ 0 ].scrollHeight - this._scrollContainer().innerHeight();
