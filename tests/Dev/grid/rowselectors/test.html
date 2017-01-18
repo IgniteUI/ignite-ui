@@ -763,13 +763,19 @@
                 ok($("#grid6>tbody>tr>td").hasClass("ui-iggrid-selectedcell") === false, "Header checkbox did not deselect all cells");
             });
 
+			//bug #225763
             // Test for switching on and off checkboxes in child layouts.
-            test(testId_73, 4, function () {
+            test(testId_73, 6, function () {
                 $("#grid6_3_ProductInventories_child_container th.ui-iggrid-rowselector-header:first>span:last>span").trigger("click");
                 ok($("#grid6_3_ProductInventories_child_container th.ui-iggrid-rowselector-class>span:last").attr("data-chk") === "on", "Header checkbox in child layout not chacking all checkboxes");
                 ok($("#grid6_3_ProductInventories_child_container>tbody>tr>td").hasClass("ui-iggrid-selectedcell") === false, "Header checkbox in child layout not selecting all cells");
                 ok($("#grid6 th.ui-iggrid-rowselector-class>span:last").attr("data-chk") === "off", "Child layout header checkbox checking main table checkboxes");
                 ok($("#grid6>tbody>tr>td").hasClass("ui-iggrid-selectedcell") === false, "Child layout header checkbox selecting main table cells");
+
+				//select all from the overlay
+				$("#grid6_3_ProductInventories_child_select_all_overlay a[data-rs-select-all]").trigger("mouseup");
+				ok($("#grid6_3_ProductInventories_child_select_all_overlay a[data-rs-select-all]").length === 0, "The overlay should be removed");
+				ok($("#grid6_3_ProductInventories_child").igGridSelection("selectedRows").length === 3, "All rows should be selected");
             });
 
             //Bug 187898

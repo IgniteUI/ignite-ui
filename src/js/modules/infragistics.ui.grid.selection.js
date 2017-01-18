@@ -1012,6 +1012,13 @@
 			var target = event && event.target ? $(event.target) : null,
 				targetGrid = target ? target.closest(".ui-iggrid-table") : null,
 				re = new RegExp("^" + this.grid.id() + "(_fixed)?$"), reo;
+			if (target.is("[data-rs-select-all]") || target.is("[data-rs-deselect-all]")) {
+				/* D.K. 18 Jan Fix for bug #225763. When the focus is from selectAll overlay
+				in hierarchical grid, ensure that the correct child is targeted. */
+				targetGrid = target ?
+					target.closest(".ui-iggrid").find(".ui-iggrid-table") :
+					null;
+			}
 			if (this._selection.settings.owner) {
 				reo = new RegExp("^" + this._selection.settings.owner.id() + "(_fixed)?$");
 			}
