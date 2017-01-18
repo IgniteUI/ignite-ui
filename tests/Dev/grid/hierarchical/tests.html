@@ -2169,6 +2169,92 @@
 					}, 800);
 				}, 800);
 			});
+
+			//bug 229608
+			test( "Test hierarchical grid with load on demand and odata", function () {
+				var json = {
+					"d": {
+						"results": [
+						{
+							"__metadata": {
+								"uri": "/MyCustomers('ALFKI')", "type": "NorthwindModel.Customer"
+							}, "CustomerID": "ALFKI", "CompanyName": "Alfreds Futterkiste", "ContactName": "Maria Anders", "ContactTitle": "Sales Representative", "Address": "Obere Str. 57", "City": "Berlin", "Region": null, "PostalCode": "12209", "Country": "Germany", "Phone": "030-0074321", "Fax": "030-0076545", "Orders": {
+								"__deferred": {
+									"uri": "/MyCustomers('ALFKI')/Orders"
+								}
+							}
+						}
+						]
+					}
+				};
+				var jsonChild = {
+					"d": {
+						"results": [
+						{
+							"__metadata": {
+								"uri": "/Orders(10643)", "type": "NorthwindModel.Order"
+							}, "OrderID": 10643, "CustomerID": "ALFKI", "EmployeeID": 6, "OrderDate": "\/Date(872467200000)\/", "RequiredDate": "\/Date(874886400000)\/", "ShippedDate": "\/Date(873158400000)\/", "ShipVia": 1, "Freight": "29.4600", "ShipName": "Alfreds Futterkiste", "ShipAddress": "Obere Str. 57", "ShipCity": "Berlin"
+						}
+						], "__count": "6"
+					}
+				};
+				$.mockjax( {
+					url: '/MyCustomers?$format=json',
+					responseTime: 750,
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: JSON.stringify( json )
+				} );
+				$.mockjax( {
+					url: "/MyCustomers('ALFKI')/Orders?$format=json",
+					responseTime: 750,
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: JSON.stringify( jsonChild )
+				} );
+				$( "<table id='hGrid_229608'></table>" ).appendTo( document.body ).igHierarchicalGrid( {
+
+					autogenerateLayouts: false,
+					autoGenerateColumns: false,
+					odata: true,
+					dataSource: "/MyCustomers?$format=json",
+					columns: [
+						{ headerText: "CustomerID", key: "CustomerID", dataType: "string", width: "15%" },
+						{ headerText: "CompanyName", key: "CompanyName", dataType: "string", width: "25%" },
+						{ headerText: "ContactName", key: "ContactName", dataType: "string", width: "25%" }
+					],
+					primaryKey: "CustomerID",
+					responseDataKey: "d.results",
+					initialDataBindDepth: 0,
+					columnLayouts: [
+					{
+						key: "Orders",
+						responseDataKey: "d.results",
+						autoGenerateColumns: false,
+						primaryKey: "OrderID",
+						columns: [
+							{ key: "OrderID", headerText: "OrderID", width: "125px" },
+							{ key: "ShipCity", headerText: "ShipCity", width: "190px" }
+						],
+						features: [
+							//{ name: "Paging", type: "remote" }
+						]
+					}
+					]
+				} );
+
+				stop();
+				setTimeout( function () {
+					$( "#hGrid_229608 > tbody" ).find( "tr:first" ).find( "span.ui-iggrid-expandbutton" ).mousedown();
+					setTimeout( function () {
+						//verify child data is correct
+						var childGrid = $( "#hGrid_229608_ALFKI_Orders_child" ).data( "igGrid" );
+						var count = childGrid.allRows().length;
+						equal( count, 1, "There should be 1 row rendered when the child is created" );
+						start();
+					}, 1000 );
+				}, 800 );
+			} );
 		}
 
 		module("Basic HierarchicalGrid tests", {
