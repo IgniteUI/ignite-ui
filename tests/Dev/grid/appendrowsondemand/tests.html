@@ -1053,6 +1053,24 @@
 			});
 		}
 
+		function runAppendRowsOnDemandWithHidingTests() {
+		    test("Bug #231273 - AppendRowsOnDemand duplicates rows when the \"Load more data\" button is clicked  for the second time after hiding column.", function () {
+		        // load data
+		        $("#grid1_loadMoreButton").click();
+		        equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+		        // hide Name column
+		        $(document).delegate("#grid1", "iggridhidingcolumnhidden", function check1(evt, ui) {
+                    // currentChunkIndex should not reset to 0
+		            equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+		            $(document).undelegate("#grid1", "iggridhidingcolumnhidden");
+		            start();
+		        });
+		        stop();
+		        $("#grid1_Name div.ui-iggrid-indicatorcontainer span.ui-iggrid-hiding-indicator").click();
+		        
+		    });
+		}
+
 		module("Basic AppendRowsOnDemand Tests", {
 			setup: function () {
 				//pause testing until grid is rendered 3 grids = 3 stops
@@ -1873,6 +1891,47 @@
 			}
 		});
 		runRemoteARODIntegarionWithLocalSortingAndFilteringTests();
+
+		module("AppendRowsOnDemand with Hiding Tests", {
+		    setup: function () {
+		        //pause testing until grid is rendered
+		        stop();
+		        $('<table id="grid1"></table>').appendTo(document.body).igGrid({
+		            dataSource: adventureWorks,
+		            width: 600,
+		            height: 500,
+		            autoGenerateColumns: false,
+		            columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+		            ],
+		            features: [
+						{
+						    name: "AppendRowsOnDemand",
+						    type: "local",
+						    loadTrigger: "button",
+						    chunkSize: 5
+						},
+                        {
+                            name: "Hiding"
+                        }
+		            ],
+		            rendered: function () {
+		                //resume testing
+		                start();
+		            }
+		        });
+		    },
+		    teardown: function () {
+		        $("#grid1").igGrid('destroy').remove();
+		    }
+		});
+
+		runAppendRowsOnDemandWithHidingTests();
 
 		module("AppendRowsOnDeman Bug Automation Tests", {
 			teardown: function () {

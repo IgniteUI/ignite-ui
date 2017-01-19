@@ -587,6 +587,10 @@
 				this.options.chunkSize * (this.options.currentChunkIndex + 1);
 			this._keepCurrentChunkIndex = true;
 		},
+		/* M.P.: 19 Jan 2017. Fix for bug: 231273 - AppendRowsOnDemand duplicates rows when the "Load more data" button is clicked  for the second time after hiding column. */
+		_hidingFinishing: function () {
+			this._keepCurrentChunkIndex = true;
+		},
 		_syncCurrentChunkIndex: function () {
 			if ((this.options.type === "remote") &&
 				(this.grid.dataSource.settings.filtering.type === "local")) {
