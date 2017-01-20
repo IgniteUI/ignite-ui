@@ -1142,18 +1142,21 @@
 		_getColumnWidth: function (col, $th) {
 			/* col - column object */
 			/* $th - optional - jQuery represantation of <TH /> */
-			var w, grid = this.grid, $tbl, $col;
+			var w, grid = this.grid, $tbl, $col,
+				funcGetWidth = function() {
+					$th = $th || this._getTH(col.key);
+					return ($th.length === 1) ? $th.outerWidth() : 0;
+				};
+			if (grid._isMultiColumnGrid) {
+				return funcGetWidth();
+			}
 			$tbl = col.fixed ? grid.fixedBodyContainer().children("table") :
 									this.element;
 			$col = $tbl.find(">colgroup>col")
 						.eq(grid.getVisibleIndexByKey(col.key, true));
 			w = $col.length ? parseInt($col.width(), 10) : 0;
-			w = w || parseInt(col.width, 10);
-			if (!w) {
-				$th = $th || this._getTH(col.key);
-				w = ($th.length === 1) ? $th.outerWidth() : 0;
-			}
-			return w;
+			return w || parseInt(col.width, 10) ||
+					funcGetWidth();
 		},
 		_updateGridWidth: function () {
 			/* grid._gridInnerWidth should be updated so grid._updateHScrollbarVisibility to work properly */
