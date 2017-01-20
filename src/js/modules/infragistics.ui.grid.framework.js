@@ -10372,25 +10372,48 @@
 		},
 
 		_reapplyZebraStyle: function (from) {
-			var funcApplyStyles, grid = this;
+			var funcApplyStyles, funcApplyStylesMRL, getEvenRowsInMRLScenario,
+				getOddRowsInMRLScenario, grid = this, toChange,
+				dataRows = this.element.children("tbody")
+					.children("tr:not([data-container],[data-grouprow])");
+			from = from || 0;
+			toChange = dataRows.slice(from);
 			if (!this.options.alternateRowStyles) {
 				return;
 			}
+			getEvenRowsInMRLScenario = function (rows) {
+				return rows.filter(function (index) {
+					return Math.floor(index / grid._rlp.length) % 2 === 0;
+				});
+			};
+			getOddRowsInMRLScenario = function (rows) {
+				return rows.filter(function (index) {
+					return Math.floor(index / grid._rlp.length) % 2 !== 0;
+				});
+			};
+			funcApplyStylesMRL = function (dataRows) {
+				if ((from / grid._rlp.length) % 2 !== 0) {
+					getEvenRowsInMRLScenario(toChange).addClass(grid.css.recordAltClass);
+					getOddRowsInMRLScenario(toChange).removeClass(grid.css.recordAltClass);
+				} else {
+					getOddRowsInMRLScenario(toChange).addClass(grid.css.recordAltClass);
+					getEvenRowsInMRLScenario(toChange).removeClass(grid.css.recordAltClass);
+				}
+			};
 			funcApplyStyles = function (dataRows) {
-				var toChange;
-				from = from || 0;
-				toChange = dataRows.slice(from);
 				toChange.filter(from % 2 === 0 ? ":odd" : ":even")
 					.addClass(grid.css.recordAltClass);
 				toChange.filter(from % 2 === 0 ? ":even" : ":odd")
 					.removeClass(grid.css.recordAltClass);
 			};
-				funcApplyStyles(this.element.children("tbody")
-					.children("tr:not([data-container],[data-grouprow])"));
+			if (!grid._isMultiRowGrid()) {
+				funcApplyStyles(dataRows);
 				if (this.hasFixedColumns()) {
-					funcApplyStyles(this.fixedContainer().find("tbody")
-						.children("tr:not([data-container],[data-grouprow])"));
+					funcApplyStyles(dataRows);
 				}
+			} else {
+				funcApplyStylesMRL(dataRows);
+			}
 		},
 		_buildFormatters: function () {
 			var i, cols = this.options.columns, ret = {};
