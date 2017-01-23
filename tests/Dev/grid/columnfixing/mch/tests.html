@@ -31,7 +31,6 @@
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>-->
-	
 	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
 	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
 
@@ -42,7 +41,7 @@
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.multicolumnheaders.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnfixing.js"></script>
-	
+
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
 	<script type="text/javascript" src="../basicTest.js"></script>
 	<style>
@@ -229,6 +228,40 @@
 					$ths[2].eq(0).text() === "Col 0" && $ths[2].eq(8).text() === "Col 8" && $ths[2].eq(9).text() === "Col 9",
 					"Test thead TRs and THs after unfixing column with key Root0");
 			});
+			// fix for bug 231206: Although sum of the width of the fixed columns container and width of the multi header column to be fixed exceeds the grid width, fixing is not refused.
+			test("Although sum of the width of the fixed columns container and width of the multi header column to be fixed exceeds the grid width, fixing is not refused.",
+				function () {
+					var res, opts = {
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "200px" },
+							{
+								headerText: "Product Data", key: "ProductData", group: [
+								  { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+								  { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" }
+								]
+							},
+					{ headerText: "Dummy 1", key: "Dummy1", dataType: "string", width: "110px" },
+					{ headerText: "Dummy 2", key: "Dummy2", dataType: "string", width: "110px" },
+						],
+						features: [
+							{
+								name: "MultiColumnHeaders"
+							},
+							{
+								name: "ColumnFixing",
+								columnSettings: [
+									{ columnKey: 'ProductID', isFixed: true },
+									{ columnKey: 'Dummy1', isFixed: true },
+								]
+							}
+						],
+						width: "600px",
+						dataSource: [{ "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381", "Dummy1": "aaaa", "Dummy2": "AAAA" }]
+					};
+					$.ig.testingCF.createGrid($("#grid1"), opts);
+					res = $("#grid1").igGridColumnFixing("fixColumn", "ProductData");
+					ok(res.colWidth === 400 && res.error, "Fixing MCH coumn with key 'ProductData' should not be allowed");
+				});
 		});
 	</script>
 </head>
