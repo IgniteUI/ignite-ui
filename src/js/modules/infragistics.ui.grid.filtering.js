@@ -2348,7 +2348,7 @@
 			var thead, filterrow, i = 0, cell, w, button, cols = this.grid.options.columns, thCell,
 				id, j, cs = this.options.columnSettings, skipColumn = false, buttonCss,
 				showAdvancedInHeader = false, indicatorContainer,
-				cancelFunc, ci, buttonWidth, isMRL = !!this.grid._rlp,
+				cancelFunc, ci, buttonWidth,
 				isSimpleMode = (this.options.mode === "simple" ||
 								this.options.advancedModeEditorsVisible === true),
 				/* M.H. 17 Oct 2013 Fix for bug #155162: When it is used simple filtering and jquery version 1.9.1+ js error is thrown */
@@ -2420,18 +2420,12 @@
 					/* A.T. V2 27 Jan 2011 */
 					cell.attr("aria-describedBy", this.grid.id() + "_" + cols[ i ].key);
 				} else {
-					/* M.H. 19 July 2012 Fix for bug #117306 */
-					if (this.grid._isMultiColumnGrid) {
-						cell  = $(this.grid._headerCells[ ci ]);
-					} else {
-						cell = isMRL ?	this.grid.container().find("#" + this.grid.id() + "_" + cols[ i ].key) :// in case of MultiRowLayout
-										$(filterrow[ 0 ].cells[ ci ]);
-				}
+					cell = this.grid.container().find("#" + this.grid.id() + "_" + cols[ i ].key);
 					/* Sorting and other features which modify the header */
 					if (cell.children().first().is("a")) {
 						cell.children().first().css("display", "inline");
 						cell.css("cursor", "pointer");
-				}
+					}
 					/*cell.data("colName", cols[ i ].headerText); */
 					cell.data("colName", cols[ i ].key);
 					cell.attr("aria-describedBy", this.grid.id() + "_" + cols[ i ].key);
