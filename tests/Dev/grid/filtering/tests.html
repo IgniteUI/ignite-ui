@@ -47,6 +47,9 @@
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnfixing.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.multicolumnheaders.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-mockjax/src/jquery.mockjax.js"></script>
 
 	<style type="text/css">
@@ -2552,6 +2555,57 @@
 					!$("#" + id + "_dd_ID").length,
 					"Test count of rendered filter rows and dropdown after destroy is callsed");
 				
+			});
+
+			//test 231378
+			test("Test filtering icon is properly displayed when RowSelectors and MCH is enabled.", function () {
+				var id = "grid_test_231378",
+				data = [];
+				for (var i = 0; i < 20; i++) {
+					data.push({ "id": i, "col1": i, "col2": new Date().setTime(new Date().getTime() + i * 86400000), "col3": "test" + i });
+				}
+				$('<table id="' + id + '"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					height: 500,
+					autoCommit: true,
+					primaryKey: "id",
+					columns: [
+						{ key: "id", headerText: "id", dataType: "number", width: "100px" },
+						{
+							headerText: "group1",
+							group: [
+									{ headerText: "col1", key: "col1", dataType: "number", width: "150px" },
+									{ headerText: "col2", key: "col2", dataType: "date", width: "100px" }
+							]
+						},
+						{ key: "col3", headerText: "col3", dataType: "string", width: "200px" }
+					],
+					dataSource: data,
+					features: [
+						{
+							name: "RowSelectors"
+						},
+						{
+							name: "Selection"
+						},
+						{
+							name: "Filtering",
+							mode: "advanced"
+						},
+						{
+							name: 'MultiColumnHeaders'
+						}
+					]
+				});
+				stop();
+				setTimeout(function () {
+					start();
+					var header = $("#" + id +"_headers");
+					equal(header.find("th[id]").length, 4, "There should be 4 headers associated with data columns from the grid.");
+					header.find("th[id]").each(function(){
+						ok( $(this).find("a").length > 0 && $(this).find("span.ui-iggrid-filterbutton").length > 0, "Each header cell associated with a data column should contains an advance filter button.");
+					});
+				}, 200);
 			});
 		});
 	</script>
