@@ -560,17 +560,22 @@
 			this._trigger(this.events.contextRowRendered, null, eArgs);
 		},
 		_rowAdded: function (row) {
-			// P.Zh. 9 May 2016 Fix for bug 219040: When autoCommit is false and paging is enabled adding a child throws an error.
+			var isChildRow = parseInt(row.attr("aria-level")) > 0,
+				id, index, pageSize, targetPage;
+			/* P.Zh. 9 May 2016 Fix for bug 219040: When autoCommit is false and paging is enabled adding a child throws an error.*/
 			if (!row ||
 				this.options.type === "remote" ||
-					this.options.mode !== "allLevels" ||
+				(this.options.mode !== "allLevels" && isChildRow) ||
 					!this.grid.options.autoCommit) {
 				return;
+			} else if (this.options.mode !== "allLevels" && !isChildRow) {
+				/* if added row is parent and mode is allLevels paging should work as in a normal igGrid*/
+				this._super(row);
+				return;
 			}
-			var id = this.grid._normalizedKey(row.attr("data-id")),
-				index = this.grid._recordIndexInFlatView(id),
-				pageSize = this.options.pageSize,
-				targetPage;
+			id = this.grid._normalizedKey(row.attr("data-id"));
+			index = this.grid._recordIndexInFlatView(id);
+			pageSize = this.options.pageSize;
 			/* M.H. 15 Nov 2016 Fix for bug 228636: When adding child rows when the grid is filtered in igTreeGrid, paging does not work correctly */
 			if (index === undefined || index < 0) {
 				return;
