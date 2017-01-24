@@ -1109,7 +1109,7 @@
 			return str;
 		},
 		_renderRecordSingleColumnGrid: function (data, index) {
-			var str = "<tr", pk = this.grid.options.primaryKey, formattedData, key, tmplRes;
+			var str = "<tr", pk = this.grid.options.primaryKey, formattedData, key, tmplRes, dtype;
 			if (index % 2 !== 0 && this.options.alternateRowStyles) {
 				str += " class=\"" + this.grid.css.recordAltClass + "\"";
 			}
@@ -1125,8 +1125,10 @@
 			formattedData = $.extend(true, {}, data);
 			for (key in formattedData) {
 				if (formattedData.hasOwnProperty(key)) {
+					dtype = $.type(data[ key ]);
 					formattedData[ key ] = this.grid._renderCell(data[ key ],
-						this.grid.columnByKey(key) || {}, formattedData);
+						this.grid.columnByKey(key) || {}, formattedData, null,
+						dtype === "object" || dtype === "array");
 				}
 			}
 			tmplRes = this._executeTemplate(formattedData);
