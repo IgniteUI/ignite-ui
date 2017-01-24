@@ -714,6 +714,41 @@
 
 			});
 
+			//bug 231301
+			test("Test if paging is properly applied when parent/child row is added when mode is rootLevelOnly.", function () {
+				createTreeGrid({
+					autoGenerateColumns:true,
+					autoCommit: true,
+					height: 500,
+					features: [
+				        {
+				        	name: "Updating",
+				        	enableAddRow: true
+				        }, 
+						{
+							name:"Paging",
+							mode: "rootLevelOnly",
+							pageSize: 1
+						}
+					]
+				}, true, false, 5);
+				
+				//add a child row
+				$("#treegrid").igTreeGridUpdating("addChild", { "id": 1000, "tasks": "Project Plan", "start": "6/2/2014", "finish": "8/22/2014", "duration": "60d", "progress": "32%" }, 1);
+
+				//verify page count and page index do not change
+				equal($("#treegrid").igTreeGridPaging("pageIndex"), 0, "Page Index should not change when child row is added.");
+				equal($("#treegrid").data("igTreeGrid").dataSource.pageCount(), 1, "Page count should not change when child row is added.");
+
+				//add parent row
+				$("#treegrid").igTreeGridUpdating("addRow", { "id": 1001, "tasks": "Project Plan", "start": "6/2/2014", "finish": "8/22/2014", "duration": "60d", "progress": "32%" });
+
+				//verify page count and page index have changed
+				equal($("#treegrid").igTreeGridPaging("pageIndex"), 1, "Page Index should change after parent row is added.");
+				equal($("#treegrid").data("igTreeGrid").dataSource.pageCount(), 2, "Page count should not change after parent row is added.");
+
+			});
+
         });
 
         function getAbsolutePosition(element) {
