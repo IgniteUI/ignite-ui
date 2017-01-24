@@ -3336,10 +3336,43 @@ $(".selector").igDataChart({
           ]]></codeSamples>
         </option>
         <option name="consolidatedColumnVerticalPosition" type="enumeration" defValue="median">
-          <choices>
-          </choices>
+            <choices>
+              <choice name="maximum" type="string">
+                <description>Consolidated Items should be positioned using their maximum value.</description>
+              </choice>
+              <choice name="minimum" type="string">
+                <description>Consolidated Items should be positioned using their minimum value.</description>
+              </choice>
+              <choice name="median" type="string">
+                <description>Consolidated Items should be positioned using their median value.</description>
+              </choice>
+              <choice name="relativeMinimum" type="string">
+                <description>Consolidated Items should be positioned using the value nearest to the reference value of the corresponding axis.</description>
+              </choice>
+              <choice name="relativeMaximum" type="string">
+                <description>Consolidated Items should be positioned using the value farthest from the reference value of the corresponding axis.</description>
+              </choice>
+            </choices>
           <description>Gets or sets value that is used to determine positioning logic for data items which have been consolidated into a single visual element.</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[
+          $(".selector").igDataChart({
+            axes: [{
+                name: "xAxis",
+                type: "categoryX",
+            }, {
+                name: "yAxis",
+                type: "numericY"
+            }],
+            series: [{
+                name: "series1",
+                type: "column",
+                xAxis: "xAxis",
+                yAxis: "yAxis",
+                consolidatedColumnVerticalPosition: "maximum"
+            }]
+        });
+          ]]></codeSamples>
         </option>
         <option name="cursorPosition" type="object" defValue="null">
           <description>Sets the position a cursor position to use instead of the current mouse cursor position for displaying the annotations in this layer.<![CDATA[<br/>]]>				Should be an object with an x and a y property in world coordinates (ranging from 0 to 1).</description>

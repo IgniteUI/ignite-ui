@@ -3352,9 +3352,42 @@ $(".selector").igDataChart({
         </option>
         <option name="consolidatedColumnVerticalPosition" type="enumeration" defValue="median">
           <choices>
+            <choice name="maximum" type="string">
+              <description>Consolidated Items should be positioned using their maximum value.</description>
+            </choice>
+            <choice name="minimum" type="string">
+              <description>Consolidated Items should be positioned using their minimum value.</description>
+            </choice>
+            <choice name="median" type="string">
+              <description>Consolidated Items should be positioned using their median value.</description>
+            </choice>
+            <choice name="relativeMinimum" type="string">
+              <description>Consolidated Items should be positioned using the value nearest to the reference value of the corresponding axis.</description>
+            </choice>
+            <choice name="relativeMaximum" type="string">
+              <description>Consolidated Items should be positioned using the value farthest from the reference value of the corresponding axis.</description>
+            </choice>
           </choices>
           <description>単一の視覚要素に連結されたデータ項目の配置ロジックを決定するための値を取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[
+          $(".selector").igDataChart({
+            axes: [{
+                name: "xAxis",
+                type: "categoryX",
+            }, {
+                name: "yAxis",
+                type: "numericY"
+            }],
+            series: [{
+                name: "series1",
+                type: "column",
+                xAxis: "xAxis",
+                yAxis: "yAxis",
+                consolidatedColumnVerticalPosition: "maximum"
+            }]
+        });
+          ]]></codeSamples>
         </option>
         <option name="cursorPosition" type="object" defValue="null">
           <description>このレイヤーで注釈を表示するために、現在のマウス カーソルの位置の代わりに使用するカーソル位置を設定します。<![CDATA[<br/>]]>				0 ~ 1 のワールド座標で x および y プロパティを含むオブジェクトです。</description>
