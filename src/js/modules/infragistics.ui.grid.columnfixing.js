@@ -1336,7 +1336,7 @@
 		},
 		_couldPerformFixing: function (colObj, target) {
 			/* target is optional - key of the target column */
-			var grid = this.grid, gridWidth, mchLevel, widthFixedCntr, $th, colWidth, tCol;
+			var grid = this.grid, gridWidth, mchLevel, widthFixedCntr, $th, colWidth, tCol, vScrlBarW;
 			if (colObj.col.fixed) {
 				colObj.result = false;
 				colObj.error = this.internalErrors.alreadyFixed;
@@ -1387,15 +1387,20 @@
 			/* M.H. 27 Feb 2015 Fix for bug #189710: When renderExpansionIndicatorColumn: true it is possible to fix a wide enough column to make the fixed area wider than the treegrid */
 			if (grid.hasFixedColumns()) {
 				widthFixedCntr = this._containers.body.fixedContainer.outerWidth();
-					}
+			}
 			if (isNaN(widthFixedCntr)) {
 				widthFixedCntr = 0;
 				}
 			colWidth = this._getColumnWidth(colObj.col, $th);
 			colObj.colWidth = colWidth;
+			/* M.H. 24 Jan 2017 Fix for bug 231299: minimalVisibleAreaWidth option in iggrid column fixing throwing error */
+			vScrlBarW = (this._isVirtualGrid() ||
+						(grid._initialized && grid.hasVerticalScrollbar()) ||
+						grid.options.height) ?
+							grid._scrollbarWidth() : 0;
 			/* check whether we could fix a column - if the sum of width of new fixed area and width of the column exceeds the width of the grid then do not allow column fixing */
 			/* M.H. 22 Feb 2013 Fix for bug #133421: Columns and headers are misaligned on fixing a column when grid and its columns doesn't have width set */
-			if (colWidth + widthFixedCntr + grid._scrollbarWidth() >=
+			if (colWidth + widthFixedCntr + vScrlBarW >=
 					gridWidth - parseInt(this.options.minimalVisibleAreaWidth, 10)) {
 				colObj.result = false;
 				colObj.error = this.internalErrors.fixingRefusedMinVisibleAreaWidth;

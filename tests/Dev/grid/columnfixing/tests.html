@@ -1211,6 +1211,41 @@
 				}
 			});
 
+			// M.H. Test bug 231299: minimalVisibleAreaWidth option in iggrid column fixing throwing error
+			test("minimalVisibleAreaWidth option in iggrid column fixing throwing error", 1, function () {
+				var grid = $("#grid1");
+				grid.igGrid({
+					columns: [
+						{ headerText: "Customer ID", key: "ID", dataType: "string", "width": 246 },
+						{ headerText: "Company Name", key: "CompanyName", dataType: "string", "width": 114 }
+					],
+					autoGenerateColumns: false,
+					dataSource: [{ID: "ALFKI", CompanyName: "Alfreds Futterkiste"}],
+					width: "360px",
+					//height: "400px",
+					features: [
+						{
+							name: "ColumnFixing",
+							fixingDirection: "left",
+							minimalVisibleAreaWidth: 113,
+							columnSettings: [
+								{
+									columnKey: "ID",
+									isFixed: true,
+									//allowFixing: false
+								},
+								{
+									columnKey: "CompanyName",
+									isFixed: false
+								}
+
+							]
+						}
+					]
+				});
+				ok($("#grid1_fixedBodyContainer").length && grid.data("igGrid").hasFixedColumns(), "Test whether fixing is allowed");
+			});
+
 		});
 	</script>
 </head>
@@ -1238,5 +1273,7 @@
 		
 		</br>
 		</br>
+		<table id="grid1"></table>
+
 	</div>
 </body>
