@@ -967,7 +967,7 @@
     <class name="dropAreasTable" value="ui-igpivotdataselector-dropareas">ドロップ領域を含むテーブルに適用されるクラス。</class>
     <class name="dropIndicator" value="ui-state-highlight">有効なドロップ要素に適用されるクラス。</class>
     <class name="filterDropDown" value="ui-igpivot-filterdropdown ui-widget ui-widget-content">フィルターのドロップダウン要素に適用されるクラス。</class>
-    <class name="filterIcon" value="ui-icon ui-icon-pivot-smallfilter">メタデータ項目のフィルター アイコンに適用されるクラス。</class>
+    <class name="filterIcon" value="ui-icon ui-icon-pivot-smallfilter ui-icon-carat-1-s">メタデータ項目のフィルター アイコンに適用されるクラス。</class>
     <class name="filterMembers" value="ui-igpivot-filtermembers">フィルター メンバーを含むツリーに適用されるクラス。</class>
     <class name="filtersIcon" value="ui-icon ui-icon-pivot-filters">フィルターのドロップ領域アイコンに適用されるクラス。</class>
     <class name="insertItem" value="ui-igpivot-insertitem ui-state-highlight ui-corner-all">ドロップ領域の項目の挿入インジケーターに適用されるクラス。</class>

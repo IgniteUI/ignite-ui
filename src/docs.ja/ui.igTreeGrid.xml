@@ -427,32 +427,10 @@
         </option>
         <option name="dataType" type="enumeration" defValue="string">
           <choices>
-            <type name="string">
-              <description>
-              </description>
-            </type>
-            <type name="number">
-              <description>
-              </description>
-            </type>
-            <type name="bool">
-              <description>
-              </description>
-            </type>
-            <type name="date">
-              <description>
-              </description>
-            </type>
-            <type name="object">
-              <description>
-              </description>
-            </type>
           </choices>
           <description>列セル値のデータ型。string、number、bool、date、または object。</description>
           <codeSamples>
             <![CDATA[ 
-            
-            
           //Initialize
            $(".selector").igTreeGrid({
            autoGenerateColumns: false,

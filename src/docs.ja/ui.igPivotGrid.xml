@@ -1554,7 +1554,7 @@
     <class name="dropIndicator" value="ui-state-highlight">有効なドロップ要素に適用されるクラス。</class>
     <class name="expandButton" value="ui-iggrid-headerbutton ui-icon ui-icon-plus">ピボット ヘッダーを展開する要素に適用されるクラス。</class>
     <class name="filterDropDown" value="ui-igpivot-filterdropdown ui-widget ui-widget-content">フィルターのドロップダウン要素に適用されるクラス。</class>
-    <class name="filterIcon" value="ui-icon ui-icon-pivot-smallfilter">メタデータ項目のフィルター アイコンに適用されるクラス。</class>
+    <class name="filterIcon" value="ui-icon ui-icon-pivot-smallfilter ui-icon-carat-1-s">メタデータ項目のフィルター アイコンに適用されるクラス。</class>
     <class name="filterMembers" value="ui-igpivot-filtermembers">フィルター メンバーを含むツリーに適用されるクラス。</class>
     <class name="headerColumnsAscending" value="ui-iggrid-sortindicator ui-icon ui-icon-triangle-1-n">列の昇順ヘッダー並べ替えのインジケーターに適用されるクラス。</class>
     <class name="headerColumnsDescending" value="ui-iggrid-sortindicator ui-icon ui-icon-triangle-1-s">列の降順ヘッダー並べ替えのインジケーターに適用されるクラス。</class>
