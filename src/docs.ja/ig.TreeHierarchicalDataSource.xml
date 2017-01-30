@@ -83,6 +83,7 @@
   <dependencies>
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
   </dependencies>
   <options>
     <option name="settings" type="object" defValue="{}">
@@ -2800,7 +2801,8 @@
         ds.dataBind();
         var path = ds.getPathBy(14);
       ]]></codeSamples>
-      <param name="record" type="object" optional="false">			文字列または数値としてレコードまたはレコードのキー。</param>
+      <param name="record" type="object" optional="false"></param>
+      <returns returnType="string">			文字列または数値としてレコードまたはレコードのキー。</returns>
     </method>
     <method name="getVisibleFlatData">
       <description>表示可能なフラット データを返します。</description>

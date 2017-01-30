@@ -90,6 +90,7 @@
     <dependency>jquery.ui.droppable.js</dependency>
     <dependency>infragistics.templating.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
     <dependency>infragistics.ui.tree-en.js</dependency>
   </dependencies>

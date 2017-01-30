@@ -110,7 +110,7 @@
       <codeSamples><![CDATA[  ]]></codeSamples>
       <children>
         <option name="cellExported" type="function" defValue="null">
-          <description>セル エクスポートが終了したときに発生されるコールバック。<![CDATA[<br/>]]>            関数は引数 sender および args 取得します。<![CDATA[<br/>]]>            args.columnKey を使用してセルの igGrid 列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用してセルの igGrid 列インデックスを取得します。<![CDATA[<br/>]]>            args.cellValue を使用して igGrid セル値を取得します。<![CDATA[<br/>]]>            args.rowId を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>            args.xlRow を使用して、セルの Excel 表現への参照を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。</description>
+          <description>Set a callback that is fired after the cell is exported.<![CDATA[<br/>]]>            関数は引数 sender および args 取得します。<![CDATA[<br/>]]>            args.columnKey を使用してセルの igGrid 列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用してセルの igGrid 列インデックスを取得します。<![CDATA[<br/>]]>            args.cellValue を使用して igGrid セル値を取得します。<![CDATA[<br/>]]>            args.rowId を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>            args.xlRow を使用して、セルの Excel 表現への参照を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。</description>
           <codeSamples>
             <![CDATA[  
             //Initialize
@@ -131,7 +131,7 @@
           ]]></codeSamples>
         </option>
         <option name="cellExporting" type="function" defValue="null">
-          <description>Cancel="true" セル エクスポートが開始したときに発生されるコールバック。<![CDATA[<br/>]]>			関数は引数 sender および args を取得します。<![CDATA[<br/>]]>			args.columnKey を使用してセルの igGrid 列キーを取得します。<![CDATA[<br/>]]>			args.columnIndex を使用してセルの igGrid 列インデックスを取得します。<![CDATA[<br/>]]>			args.cellValue を使用して igGrid セル値を取得します。<![CDATA[<br/>]]>            args.rowId を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			args.xlRow を使用して、セルの Excel 表現への参照を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。</description>
+          <description>Cancel="true" Set a callback that is fired before the cell exporting.<![CDATA[<br/>]]>			関数は引数 sender および args を取得します。<![CDATA[<br/>]]>			args.columnKey を使用してセルの igGrid 列キーを取得します。<![CDATA[<br/>]]>			args.columnIndex を使用してセルの igGrid 列インデックスを取得します。<![CDATA[<br/>]]>			args.cellValue を使用して igGrid セル値を取得します。<![CDATA[<br/>]]>            args.rowId を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			args.xlRow を使用して、セルの Excel 表現への参照を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。</description>
           <codeSamples>
             <![CDATA[
             //Initialize
@@ -152,7 +152,7 @@
           ]]></codeSamples>
         </option>
         <option name="error" type="function" defValue="null">
-          <description>エクスポートが失敗したときに発生されるコールバック。<![CDATA[<br/>]]>            error を使用して、エラー オブジェクトへの参照を取得します。</description>
+          <description>Set a callback that is fired when exporting fails.<![CDATA[<br/>]]>            error を使用して、エラー オブジェクトへの参照を取得します。</description>
           <codeSamples>
             <![CDATA[ 
             //Initialize
@@ -165,7 +165,7 @@
           ]]></codeSamples>
         </option>
         <option name="exportEnding" type="function" defValue="null">
-          <description>Cancel="true" エクスポートが終了して、ドキュメントが保存されていないときに発生されるコールバック。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            args.workbook を使用して、Excel ワークブックへの参照を取得します。<![CDATA[<br/>]]>            args.worksheet を使用して、Excel ワークシートへの参照を取得します。</description>
+          <description>Cancel="true" Set a callback that is fired when export is ending, but the document is not saved.<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            args.workbook を使用して、Excel ワークブックへの参照を取得します。<![CDATA[<br/>]]>            args.worksheet を使用して、Excel ワークシートへの参照を取得します。</description>
           <codeSamples>
             <![CDATA[ 
             //Initialize
@@ -184,7 +184,7 @@
           ]]></codeSamples>
         </option>
         <option name="exportStarting" type="function" defValue="null">
-          <description>Cancel="true" エクスポートが開始したときに発生されるコールバック。<![CDATA[<br/>]]>			関数は引数 sender および args を取得します。<![CDATA[<br/>]]>			args.grid を使用して、igGrid ウィジェットへの参照を取得します。</description>
+          <description>Cancel="true" Set a callback that is fired when the exporting has started.<![CDATA[<br/>]]>			関数は引数 sender および args を取得します。<![CDATA[<br/>]]>			args.grid を使用して、igGrid ウィジェットへの参照を取得します。</description>
           <codeSamples>
             <![CDATA[
             //Initialize
@@ -199,7 +199,7 @@
           ]]></codeSamples>
         </option>
         <option name="headerCellExported" type="function" defValue="null">
-          <description>ヘッダー セル エクスポートが終了したときに発生されるコールバック。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.headerText を使用してヘッダー セルのテキストを取得します。<![CDATA[<br/>]]>            args.columnKey を使用してヘッダー セルの igGrid 列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用してヘッダー セルの igGrid 列インデックスを取得します。</description>
+          <description>Set a callback that is fired after the header cell is exported.<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.headerText を使用してヘッダー セルのテキストを取得します。<![CDATA[<br/>]]>            args.columnKey を使用してヘッダー セルの igGrid 列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用してヘッダー セルの igGrid 列インデックスを取得します。</description>
           <codeSamples>
             <![CDATA[
             //Initialize
@@ -216,7 +216,7 @@
           ]]></codeSamples>
         </option>
         <option name="headerCellExporting" type="function" defValue="null">
-          <description>Cancel="true" ヘッダー セル エクスポートが開始したときに発生されるコールバック。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.headerText を使用してヘッダー セルのテキストを取得します。<![CDATA[<br/>]]>            args.columnKey を使用してヘッダー セルの igGrid 列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用してヘッダー セルの igGrid 列インデックスを取得します。</description>
+          <description>Cancel="true" Set a callback that is fired before the header cell exporting.<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.headerText を使用してヘッダー セルのテキストを取得します。<![CDATA[<br/>]]>            args.columnKey を使用してヘッダー セルの igGrid 列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用してヘッダー セルの igGrid 列インデックスを取得します。</description>
           <codeSamples>
             <![CDATA[
             //Initialize
@@ -233,7 +233,7 @@
           ]]></codeSamples>
         </option>
         <option name="rowExported" type="function" defValue="null">
-          <description>Cancel="true" 行エクスポートが終了したときに発生されるコールバック。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>           args.rowId を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>            args.element を使用して、行の TR 要素を取得します。<![CDATA[<br/>]]>            args.xlRow を使用して、Excel 行への参照を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            注: igHierarchicalGrid をエクスポートする場合、このコールバックはルート グリッドの行でのみで利用可能です。</description>
+          <description>Cancel="true" Set a callback that is fired after the row is exported.<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>           args.rowId を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>            args.element を使用して、行の TR 要素を取得します。<![CDATA[<br/>]]>            args.xlRow を使用して、Excel 行への参照を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            注: igHierarchicalGrid をエクスポートする場合、このコールバックはルート グリッドの行でのみで利用可能です。</description>
           <codeSamples>
             <![CDATA[
             //Initialize
@@ -252,7 +252,7 @@
           ]]></codeSamples>
         </option>
         <option name="rowExporting" type="function" defValue="null">
-          <description>Cancel="true" 行エクスポートが開始したときに発生されるコールバック。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.rowId を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>            args.element を使用して、行の TR 要素を取得します。<![CDATA[<br/>]]>            args.xlRow を使用して、Excel 行への参照を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            注: igHierarchicalGrid をエクスポートする場合、このコールバックはルート グリッドの行でのみで利用可能です。</description>
+          <description>Cancel="true" Set a callback that is fired before the row exporting.<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.rowId を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>            args.element を使用して、行の TR 要素を取得します。<![CDATA[<br/>]]>            args.xlRow を使用して、Excel 行への参照を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            注: igHierarchicalGrid をエクスポートする場合、このコールバックはルート グリッドの行でのみで利用可能です。</description>
           <codeSamples>
             <![CDATA[
             //Initialize
@@ -271,7 +271,7 @@
           ]]></codeSamples>
         </option>
         <option name="success" type="function" defValue="null">
-          <description>エクスポートが成功したときに発生されるコールバック。<![CDATA[<br/>]]>            data を使用して、保存されたオブジェクトへの参照を取得します。</description>
+          <description>Set a callback that is fired when exporting is successful.<![CDATA[<br/>]]>            data を使用して、保存されたオブジェクトへの参照を取得します。</description>
           <codeSamples>
             <![CDATA[
             //Initialize
@@ -286,7 +286,7 @@
           ]]></codeSamples>
         </option>
         <option name="summaryExported" type="function" defValue="null">
-          <description>セル エクスポートが終了したときに発生されるコールバック。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.headerText を使用して igGrid の列ヘッダーのテキストを取得します。<![CDATA[<br/>]]>            args.columnKey を使用して igGrid の列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用して igGrid 列インデックスを取得します。 <![CDATA[<br/>]]>            args.summary を使用して、集計オブジェクトへの参照を取得します。<![CDATA[<br/>]]>            args.xlRowIndex を使用して、ワークシート行インデックスを取得します。</description>
+          <description>Set a callback that is fired after the summary is exported.<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.headerText を使用して igGrid の列ヘッダーのテキストを取得します。<![CDATA[<br/>]]>            args.columnKey を使用して igGrid の列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用して igGrid 列インデックスを取得します。 <![CDATA[<br/>]]>            args.summary を使用して、集計オブジェクトへの参照を取得します。<![CDATA[<br/>]]>            args.xlRowIndex を使用して、ワークシート行インデックスを取得します。</description>
           <codeSamples>
             <![CDATA[ 
             //Initialize
@@ -309,7 +309,7 @@
           ]]></codeSamples>
         </option>
         <option name="summaryExporting" type="function" defValue="null">
-          <description>Cancel="true" 集計エクスポートが開始したときに発生されるコールバック。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.headerText を使用して igGrid の列ヘッダーのテキストを取得します。<![CDATA[<br/>]]>            args.columnKey を使用して igGrid の列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用して igGrid 列インデックスを取得します。 <![CDATA[<br/>]]>            args.summary を使用して、集計オブジェクトへの参照を取得します。<![CDATA[<br/>]]>            args.xlRowIndex を使用して、ワークシート行インデックスへの参照を取得します。</description>
+          <description>Cancel="true" Set a callback that is fired before the summary exporting.<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.headerText を使用して igGrid の列ヘッダーのテキストを取得します。<![CDATA[<br/>]]>            args.columnKey を使用して igGrid の列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用して igGrid 列インデックスを取得します。 <![CDATA[<br/>]]>            args.summary を使用して、集計オブジェクトへの参照を取得します。<![CDATA[<br/>]]>            args.xlRowIndex を使用して、ワークシート行インデックスへの参照を取得します。</description>
           <codeSamples>
             <![CDATA[ 
             //Initialize

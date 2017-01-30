@@ -62,6 +62,7 @@
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.ui.popover.js</dependency>
     <dependency>infragistics.ui.notifier.js</dependency>
   </dependencies>

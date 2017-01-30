@@ -100,6 +100,7 @@
     <dependency>jquery.js</dependency>
     <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
     <dependency>infragistics.templating.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
@@ -107,6 +108,7 @@
     <dependency>infragistics.ext_ui.js</dependency>
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.datachart_core.js</dependency>
     <dependency>infragistics.dvcommonwidget.js</dependency>
     <dependency>infragistics.datachart_categorycore.js</dependency>
@@ -9640,6 +9642,11 @@ $(".selector").igDataChart("endTiledZoomingIfRunning");
     <method name="flush">
       <description>続行の前に保留中の作業をチャートで描画するように強制します。</description>
       <codeSamples><![CDATA[ $(".selector").igDataChart("flush"); ]]></codeSamples>
+    </method>
+    <method name="getActualInterval">
+      <description>Gets the actual interval of the target numeric or date time axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="targetName" type="string" optional="false">			The name of the axis from which to get the interval.</param>
     </method>
     <method name="getActualMaximumValue">
       <description>ターゲットの数値または日時軸の実際の最大値を取得します。</description>

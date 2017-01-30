@@ -538,7 +538,7 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
       <description>行 id または列キーでセルを選択解除します。</description>
       <codeSamples>
         <![CDATA[
-        $(".selector").igGridSelection("deselectCell", "AF565TR", 2);
+        $(".selector").igGridSelection("deselectCellById", 1, "Name");
       ]]></codeSamples>
       <param name="id" type="object" optional="false">				行 ID。</param>
       <param name="colKey" type="string" optional="false">				列キー。</param>
@@ -579,7 +579,7 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
       <description>行 id または列キーでセルを選択します。</description>
       <codeSamples>
         <![CDATA[ 
-       $(".selector").igGridSelection("selectCell", "DF-5678-FG", "ProductNumber");
+       $(".selector").igGridSelection("selectCellById", "DF-5678-FG", "ProductNumber");
       ]]></codeSamples>
       <param name="id" type="object" optional="false">				行 ID。</param>
       <param name="colKey" type="string" optional="false">				列キー。</param>

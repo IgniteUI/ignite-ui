@@ -116,7 +116,7 @@
                     name: "GroupBy",
                     columnSettings: [
                         { columnKey: "Name", isGroupBy: true },
-						{ columnKey: "BoxArt", allowGrouping: false }
+						            { columnKey: "BoxArt", allowGrouping: false }
                     ]
                 }
             ]

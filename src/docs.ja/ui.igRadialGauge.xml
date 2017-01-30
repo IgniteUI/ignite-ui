@@ -126,13 +126,14 @@
     <dependency>jquery.js</dependency>
     <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
     <dependency>infragistics.ext_collections.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.radialgauge.js</dependency>
-    <dependency>infragistics.ui.radialgauge.js</dependency>
   </dependencies>
   <options>
     <option name="backingBrush" type="string" defValue="null">
@@ -718,7 +719,7 @@
         //Set
         $(".selector").igRadialGauge("option", "needlePointFeatureWidthRatio", "0.5"); ]]></codeSamples>
     </option>
-    <option name="needleShape" type="enumeration" defValue="needle">
+    <option name="needleShape" type="enumeration" defValue="trapezoid">
       <choices>
         <choice name="none" type="string">
           <description>.</description>
@@ -1290,6 +1291,7 @@ $(".selector").igRadialGauge("option", "pixelScalingRatio", 2);
   <events>
     <event name="alignLabel" cancel="false">
       <description>
+        Function takes first argument null and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to gauge widget.<![CDATA[<br/>]]>	Use ui.actualMinimumValue to obtain the minimum value of gauge scale.<![CDATA[<br/>]]>	Use ui.actualMaximumValue to obtain the maximum value of gauge scale.<![CDATA[<br/>]]>	Use ui.startAngle to obtain the starting angle of gauge scale.<![CDATA[<br/>]]>	Use ui.endAngle to obtain the ending angle of gauge scale.<![CDATA[<br/>]]>	Use ui.angle to obtain the angle on the gauge scale at which the label will be located.<![CDATA[<br/>]]>	Use ui.value to obtain the value on the gauge scale associated with the label.<![CDATA[<br/>]]>	Use ui.label to obtain the string value of the label.<![CDATA[<br/>]]>	Use ui.width to obtain the width of the label.<![CDATA[<br/>]]>	Use ui.height to obtain the height of the label.<![CDATA[<br/>]]>	Use ui.offsetX to obtain the X offset of the label on the gauge scale.<![CDATA[<br/>]]>	Use ui.offsetY to obtain the Y offset of the label on the gauge scale.
       </description>
       <codeSamples><![CDATA[ //Bind
           $(document).delegate(".selector", "igradialgaugealignlabel", function (evt, ui) {

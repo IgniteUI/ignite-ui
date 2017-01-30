@@ -13,14 +13,28 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.9.1.js</dependency>
-    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
-    <dependency>infragistics.dv.core.js</dependency>
-    <dependency>infragistics.geographicmap_core.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.datachart_core.js</dependency>
     <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.datachart_scatter.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_threading.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.dv_geo.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.geographicmap_core.js</dependency>
   </dependencies>
   <options>
     <option name="settings" type="object" defValue="{}">

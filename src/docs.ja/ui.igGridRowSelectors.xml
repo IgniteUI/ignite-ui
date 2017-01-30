@@ -227,6 +227,7 @@
           <description>機能が、有効なコンテンツに応じて最適な幅を決定します。</description>
         </choice>
       </choices>
+      <description>defines width of the row selector`s column in pixels or percentage.</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({

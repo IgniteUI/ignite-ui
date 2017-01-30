@@ -60,6 +60,7 @@
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
   </dependencies>
   <options>
@@ -585,7 +586,7 @@
       </children>
     </option>
     <option name="browserControls" type="bool" defValue="false">
-      <description>組み込みブラウザー コントロールを使用するかどうかを取得または設定します。デフォルトで、プレーヤーは Infragistics の再生コントロールを使用します。ただし、組み込みブラウザー コントロールを使用する場合、ブラウザーによってルック アンド フィールが異なることがあります。</description>
+      <description>組み込みブラウザー コントロールを使用するかどうかを取得または設定します。デフォルトで、プレーヤーは Infragistics の再生コントロールを使用します。ただし、組み込みブラウザー コントロールを使用する場合、ブラウザーによってルック アンド フィールが異なることがあります。 When this option is set to true, no <![CDATA[<a href="ui.igvideoplayer#options:commercials" target="_blank">commercials</a>]]> will be displayed as they are not supported.</description>
       <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igVideoPlayer({
@@ -615,7 +616,7 @@
           ]]></codeSamples>
     </option>
     <option name="commercials" type="object" defValue="{}">
-      <description>ビデオが再生しているときに表示されるコマーシャル オブジェクトの配列を取得または設定します。</description>
+      <description>ビデオが再生しているときに表示されるコマーシャル オブジェクトの配列を取得または設定します。 Note that <![CDATA[<a href="ui.igvideoplayer#options:browserControls" target="_blank">broswerControls</a>]]> doesn't support commercials.</description>
       <codeSamples>
             <![CDATA[ 
             //Initialize

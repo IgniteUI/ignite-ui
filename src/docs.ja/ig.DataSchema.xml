@@ -92,6 +92,7 @@
   <dependencies>
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
   </dependencies>
   <options>
     <option name="schema" type="object" defValue="{}">

@@ -64,13 +64,14 @@
     <dependency>jquery.js</dependency>
     <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
     <dependency>infragistics.ext_collections.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.lineargauge.js</dependency>
-    <dependency>infragistics.ui.lineargauge.js</dependency>
   </dependencies>
   <options>
     <option name="backingBrush" type="string" defValue="null">
@@ -415,7 +416,7 @@ var minorTickStrokeThickness = $(".selector").igLinearGauge("option", "minorTick
 $(".selector").igLinearGauge("option", "minorTickStrokeThickness", 4);
       ]]></codeSamples>
     </option>
-    <option name="needleBreadth" type="number" defValue="6">
+    <option name="needleBreadth" type="number" defValue="13">
       <description>針の幅を取得または設定します。</description>
       <codeSamples><![CDATA[ 
       // Initialize
@@ -1057,7 +1058,7 @@ var scaleEndExtent = $(".selector").igLinearGauge("option", "scaleEndExtent");
 $(".selector").igLinearGauge("option", "scaleEndExtent", .7);
       ]]></codeSamples>
     </option>
-    <option name="scaleInnerExtent" type="number" defValue="0">
+    <option name="scaleInnerExtent" type="number" defValue="0.05">
       <description>0 から 1 の値で (方向が水平/垂直の場合に) コントロールの下/前から計測された、スケールの描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
       <codeSamples><![CDATA[ 
       // Initialize
@@ -1072,7 +1073,7 @@ var scaleInnerExtent = $(".selector").igLinearGauge("option", "scaleInnerExtent"
 $(".selector").igLinearGauge("option", "scaleInnerExtent", .7);      
       ]]></codeSamples>
     </option>
-    <option name="scaleOuterExtent" type="number" defValue="0">
+    <option name="scaleOuterExtent" type="number" defValue="0.65">
       <description>(方向が水平/垂直の場合に) リニア ゲージの下/前から計測された、0 から 1 の値でスケールの描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -1117,7 +1118,7 @@ var scaleStartExtent = $(".selector").igLinearGauge("option", "scaleStartExtent"
 $(".selector").igLinearGauge("option", "scaleStartExtent", .1);
       ]]></codeSamples>
     </option>
-    <option name="scaleStrokeThickness" type="number" defValue="0">
+    <option name="scaleStrokeThickness" type="number" defValue="1">
       <description>スケールのアウトラインのストロークの太さを取得または設定します。</description>
       <codeSamples><![CDATA[ 
 // Initialize

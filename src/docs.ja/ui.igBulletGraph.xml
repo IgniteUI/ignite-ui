@@ -77,13 +77,14 @@
     <dependency>jquery.js</dependency>
     <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
     <dependency>infragistics.ext_collections.js</dependency>
     <dependency>infragistics.ext_ui.js</dependency>
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.bulletgraph.js</dependency>
-    <dependency>infragistics.ui.bulletgraph.js</dependency>
   </dependencies>
   <options>
     <option name="backingBrush" type="string" defValue="null">
@@ -381,7 +382,7 @@ var minorTickEndExtent = $(".selector").igBulletGraph("option", "minorTickEndExt
 $(".selector").igBulletGraph("option", "minorTickEndExtent", .5);
       ]]></codeSamples>
     </option>
-    <option name="minorTickStartExtent" type="number" defValue="0.06">
+    <option name="minorTickStartExtent" type="number" defValue="0.1">
       <description>ブレットグラフの前/下から計測された、0 から 1 の値で副目盛の描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
       <codeSamples><![CDATA[
 // Initialize
@@ -773,6 +774,18 @@ var rangeToolTipTemplate = $(".selector").igBulletGraph("option", "rangeToolTipT
 $(".selector").igBulletGraph("option", "rangeToolTipTemplate", "myRangeToolTipTemplateScript");
       ]]></codeSamples>
     </option>
+    <option name="scaleBackgroundBrush" type="string" defValue="null">
+      <description>Gets or sets the background brush for the scale.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="scaleBackgroundOutline" type="string" defValue="null">
+      <description>Gets or sets the background outline for the scale.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="scaleBackgroundThickness" type="number" defValue="1">
+      <description>Gets or sets the background outline thickness for the scale.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="scaleEndExtent" type="number" defValue="0.95">
       <description>ブレットグラフの前/下から計測された、0 から 1 の値でスケールの描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
       <codeSamples><![CDATA[ 
@@ -1033,7 +1046,7 @@ var ticksPreTerminal = $(".selector").igBulletGraph("option", "ticksPreTerminal"
 $(".selector").igBulletGraph("option", "ticksPreTerminal", 50);
       ]]></codeSamples>
     </option>
-    <option name="tickStartExtent" type="number" defValue="0.1">
+    <option name="tickStartExtent" type="number" defValue="0.06">
       <description>ブレットグラフの前/下から計測された、0 から 1 の値で主目盛の描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
       <codeSamples><![CDATA[ 
 // Initialize
