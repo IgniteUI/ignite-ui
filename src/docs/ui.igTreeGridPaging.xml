@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGridPaging" version="16.2.20162.2060">
+<widget name="ui.igTreeGridPaging" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
       <p>The igTreeGrid includes paging which allows the grid to render a limited number of rows of the underlying set of data to the user at a time. Depending on how the grid is configured, you can choose to send all or just a sub-set of data to the client at a time and you can control whether to page all records or the just root level rows. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>

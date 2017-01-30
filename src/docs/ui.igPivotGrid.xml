@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igPivotGrid" version="16.2.20162.2060">
+<widget name="ui.igPivotGrid" version="17.1.20171.430">
   <overview>
     <description>
       The igPivotGrid control is a data presentation control for displaying data in a <a href="http://en.wikipedia.org/wiki/Pivot_table" target="_blank">pivot table</a>. It enables users to perform complex analysis on the supplied data. The igPivotGrid uses the Online Analytical Processing (OLAP) approach to present the results of multi-dimensional queries in an easy to comprehend manner. The igPivotGrid control uses an instance of either igOlapFlatDataSource™ or igOlapXmlaDataSource™ component as data source.

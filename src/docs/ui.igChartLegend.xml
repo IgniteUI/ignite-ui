@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igChartLegend" version="16.2.20162.2060">
+<widget name="ui.igChartLegend" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
                 <p>The igChartLegend control is a jQuery UI widget that displays the name of a series or its elements represented in chart plot area. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>

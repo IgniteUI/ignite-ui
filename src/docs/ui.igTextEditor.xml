@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTextEditor" version="16.2.20162.2060">
+<widget name="ui.igTextEditor" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
                 <p>The igTextEditor control provides support for handling text user input. Options include specifying null text, plain text, password, and multiline modes. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above. </p>

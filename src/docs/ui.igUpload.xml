@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igUpload" version="16.2.20162.2060">
+<widget name="ui.igUpload" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
         <p>The igUpload control is a jQuery file upload control for ASP.NET and ASP.NET MVC. 

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igCurrencyEditor" version="16.2.20162.2060">
+<widget name="ui.igCurrencyEditor" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
                 <p>The igCurrencyEditor control includes a wide variety of formatting options for displaying and reading currency values. The control also features full support for handling currency from different locales. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above. </p>

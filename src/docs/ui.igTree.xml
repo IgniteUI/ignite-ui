@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTree" version="16.2.20162.2060">
+<widget name="ui.igTree" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
 								<p>The igTree control is a jQuery tree control which supports node images, checkboxes, and load-on-demand functionality. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>

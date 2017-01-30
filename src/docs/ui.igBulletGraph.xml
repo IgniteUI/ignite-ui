@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igBulletGraph" version="16.2.20162.2060">
+<widget name="ui.igBulletGraph" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
       The igBulletGraph control is an Ignite UI control which allows for visualizing data in the form of a bullet graph. Linear by design, it provides a simple and concise view of a primary measure compared against a scale and, optionally, some other measure.

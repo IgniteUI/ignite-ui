@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridCellMerging" version="16.2.20162.2060">
+<widget name="ui.igGridCellMerging" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
         <p>Merged cell feature of the igGrid allows you to combine cells in a column that are next to each other and have the same values. This is very useful after a column is sorted, because the cells that have the same values are merged.</p>
