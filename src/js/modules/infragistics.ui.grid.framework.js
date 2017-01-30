@@ -9563,7 +9563,11 @@
 			if (colgroupsRerendered) {
 				if (hasVirtualization) {
 					if (hasFixedHeader) {
-						this._headerParent.css(this._padding, this._scrollbarWidth());
+						if (this._isMultiRowGrid()) {
+							this._headerParent.css("width", "calc(100% - " + this._scrollbarWidth() + "px)");
+						} else {
+							this._headerParent.css(this._padding, this._scrollbarWidth());
+						}
 					}
 					if (hasFixedFooter) {
 						this._footerParent.css(this._padding, this._scrollbarWidth());
@@ -9688,7 +9692,11 @@
 					//to the header and footer tables to align the columns properly
 					if (this._hasVerticalScrollbar) {
 						if (hasFixedHeader) {
-							this._headerParent.css(this._padding, this._scrollbarWidth());
+							if (this._isMultiRowGrid()) {
+								this._headerParent.css("width", "calc(100% - " + this._scrollbarWidth() + "px)");
+							} else {
+								this._headerParent.css(this._padding, this._scrollbarWidth());
+							}
 						}
 						if (hasFixedFooter) {
 							this._footerParent.css(this._padding, this._scrollbarWidth());
