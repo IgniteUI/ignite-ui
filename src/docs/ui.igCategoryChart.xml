@@ -60,6 +60,7 @@
     <dependency>jquery.js</dependency>
     <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
     <dependency>infragistics.templating.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
@@ -69,6 +70,7 @@
     <dependency>infragistics.dv_datasource.js</dependency>
     <dependency>infragistics.dv_dataseriesadapter.js</dependency>
     <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.datachart_core.js</dependency>
     <dependency>infragistics.datachart_categorycore.js</dependency>
     <dependency>infragistics.dvcommonwidget.js</dependency>
@@ -1187,7 +1189,7 @@ var windowRect = $(".selector").igCategoryChart("option", "windowRect");
 $(".selector").igCategoryChart("option", "windowRect", { left: 0, top: 0, width: 0.5, height: 0.5 });
 ]]></codeSamples>
     </option>
-    <option name="xAxisExtent" type="number" defValue="50">
+    <option name="xAxisExtent" type="number" defValue="">
       <description>Gets or sets the distance between the X-axis and the bottom of the chart.</description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -1834,7 +1836,7 @@ var margin = $(".selector").igCategoryChart("option", "xAxisTitleTopMargin");
 $(".selector").igCategoryChart("option", "xAxisTitleTopMargin", 10);
 ]]></codeSamples>
     </option>
-    <option name="yAxisExtent" type="number" defValue="50">
+    <option name="yAxisExtent" type="number" defValue="">
       <description>Gets or sets the distance between the Y-axis and the left edge of the chart.</description>
       <codeSamples><![CDATA[ 
 // Initialize

@@ -233,7 +233,7 @@
           <description>will let the feature decide the best width depending on enabled contents.</description>
         </choice>
       </choices>
-      <description>.</description>
+      <description>defines width of the row selector`s column in pixels or percentage.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({

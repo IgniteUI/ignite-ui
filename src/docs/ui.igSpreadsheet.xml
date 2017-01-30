@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igSpreadsheet" version="17.1.20171.430">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.8.3.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.dv.simple.core.js</dependency>
+    <dependency>infragistics.spreadsheet_core.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowAddWorksheet" type="bool" defValue="true">
+      <description>Returns or sets a boolean indicating whether the spreadsheet allows adding worksheets.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="allowDeleteWorksheet" type="bool" defValue="true">
+      <description>Returns or sets a boolean indicating whether the spreadsheet allows deleting worksheets.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="areGridlinesVisible" type="bool" defValue="true">
+      <description>Returns or sets a boolean indicating if the grid lines are displayed in the selected worksheets.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="areHeadersVisible" type="bool" defValue="true">
+      <description>Returns or sets a boolean indicating if the row and column headers are displayed for the selected worksheets.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="enterKeyNavigationDirection" type="enumeration" defValue="down">
+      <choices>
+        <choice name="down" type="string">
+          <description>The cell below should be activated.</description>
+        </choice>
+        <choice name="right" type="string">
+          <description>The cell to the right should be activated.</description>
+        </choice>
+        <choice name="up" type="string">
+          <description>The cell above should be activated.</description>
+        </choice>
+        <choice name="left" type="string">
+          <description>The cell to the left should be activated.</description>
+        </choice>
+      </choices>
+      <description>Returns or sets an enumeration indicating the direction of the cell adjacent to the  that should be activated when the enter key is pressed.	This property is only used if the  is set to true. Also, the reverse direction is 
+	navigated when Shift + Enter are pressed.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="fixedDecimalPlaceCount" type="number" defValue="2">
+      <description>Returns or sets the number of decimal places by which a whole number typed in during edit mode should be adjusted when  is true.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="height" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="isEnterKeyNavigationEnabled" type="bool" defValue="true">
+      <description>Returns or sets a boolean indicating whether the adjacent cell indicated by the  should be navigated to when the enter key is pressed.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="isFixedDecimalEnabled" type="bool" defValue="false">
+      <description>Returns or sets a boolean indicating whether a fixed decimal place is automatically added when a whole number is entered while in edit mode.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="isFormulaBarVisible" type="bool" defValue="true">
+      <description>Returns or sets a boolean indicating if the formula bar is displayed within the .</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="isInEndMode" type="bool" defValue="false">
+      <description>Returns or sets a boolean indicating whether the control is in "End mode".<![CDATA[<br/>]]>	End mode is a mode that affects certain keyboard navigation such as navigating with the arrow keys. For example when in <![CDATA[<br/>]]>	end mode and one presses the right arrow, the  will be changed to be the first cell to the right of the current ActiveCell <![CDATA[<br/>]]>	that has a value (even if the value is ""). If there were no cells to the right with a value then it would activate the right most cell in that row. End <![CDATA[<br/>]]>	mode will end automatically such as when one presses an arrow key.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="isUndoEnabled" type="bool" defValue="true">
+      <description>Returns or sets a boolean indicating whether undo is enabled for the control.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="nameBoxWidth" type="number" defValue="102">
+      <description>Returns or sets the width of the name box within the formula bar.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="selectionMode" type="enumeration" defValue="normal">
+      <choices>
+        <choice name="normal" type="string">
+          <description>The selection is replaced when dragging the mouse to select a cell or range of cells. Similarly when navigating via the keyboard a new selection is created. One may add a new range by holding the Ctrl key and using the mouse and one may alter the selection range containing the active cell by holding the Shift key down while clicking with the mouse or navigating with the keyboard such as with the arrow keys.</description>
+        </choice>
+        <choice name="extendSelection" type="string">
+          <description>The selection range in the  representing the active cell is updated as one uses the mouse to select a cell or navigating via the keyboard.</description>
+        </choice>
+        <choice name="addToSelection" type="string">
+          <description>New cell ranges are added to the  without needing to hold down the ctrl key when dragging via the mouse and a range is added with the first arrow key navigation after entering the mode. One can enter the mode by pressing Shift+F8.</description>
+        </choice>
+      </choices>
+      <description>Returns or sets a value indicating how the selection is updated when interacting with the cells via the mouse or keyboard.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="validationInputMessagePosition" type="object" defValue="null">
+      <description>Returns or sets the position of the screen tip used to display the input message for the data validation rule associated with the active cell.<![CDATA[<br/>]]>	The provided object should have numeric properties called x and y.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="width" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="workbook" type="object" defValue="null">
+      <description>Returns or sets the  whose information is displayed in the control.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="zoomLevel" type="number" defValue="100">
+      <description>Returns or sets the magnification of the selected worksheets.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="commandExecuted" cancel="false">
+      <description>Invoked when a command is executed on the .</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="commandExecuting" cancel="false">
+      <description>Invoked when a command will be executed on the .</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="editModeEntered" cancel="false">
+      <description>Invoked when the  has started in-place editing of the .</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="editModeEntering" cancel="false">
+      <description>Invoked when the  is about to start in-place editing of the .</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="editModeExited" cancel="false">
+      <description>Invoked when the  has ended the in-place editing of the .</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="editModeExiting" cancel="false">
+      <description>Invoked when the  is about to end the in-place editing of the .</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="editModeValidationError" cancel="false">
+      <description>Invoked when the  is exiting edit mode and the new value for the  is not valid based on the criteria of that cell's .<![CDATA[<br/>]]>	The EditModeValidationError is raised while exiting edit mode if the new value for the  is not valid based on the criteria of that cell's . <![CDATA[<br/>]]>	Since the rule needs to evaluate the value of the cell and potentially other cell's in the Worksheet, the value is first applied to the cell(s) and then is validated. By default if the event is not handled and the <![CDATA[<br/>]]>	is true, a message box will be displayed to the end user to determine what action to take. One can handle this event and specify the action that should <![CDATA[<br/>]]>	be taken using the .Note: The validation rule will not be evaluated if edit mode is being cancelled such as when the user presses Escape to cancel edit.Note: The  will default to AcceptChange if the ShowErrorMessageForInvalidValue of the  is false; otherwise it will default to ShowPrompt.Note: Like Microsoft Excel, only the validation rule of the active cell is considered even if the update is affecting other cells in the selection.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="editRangePasswordNeeded" cancel="false">
+      <description>Invoked when the  is performing an operation on a protected Worksheet and there is a single range that may be unlocked to allow the operation to be performed.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="hyperlinkExecuting" cancel="false">
+      <description>Invoked when a hyperlink is being followed in the .</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="selectionChanged" cancel="false">
+      <description>Invoked when the selection for a  of the  is changed.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="userPromptDisplaying" cancel="false">
+      <description>Invoked when the user will be prompted with a message regarding an operation that is being performed.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="workbookDirtied" cancel="false">
+      <description>Invoked when a change has been made to the  that might require a save.<![CDATA[<br/>]]>	Note: This event is invoked asynchronously with regards to the change(s) that <![CDATA[<br/>]]>	have occurred. Also some changes alone are not considered to dirty the Workbook even though it <![CDATA[<br/>]]>	does change state on the Workbook or one of its subobjects. An example of that would be a zoom <![CDATA[<br/>]]>	type operation (e.g. changing the ).</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="spreadsheet" value="ui-spreadsheet">Get the class applied to main element: ui-spreadsheet.</class>
+    <class name="tooltip" value="ui-spreadsheet-tooltip ui-corner-all">Class applied to the tooltip element: ui-spreadsheet-tooltip ui-corner-all.</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">Get the class applied to main element, shown when the spreadsheet is opened in a non HTML5 compatible browser.</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>Destroys the widget.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="flush">
+      <description>Forces any pending deferred work to render on the radial menu before continuing.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="styleUpdated">
+      <description>Notify the radial menu that style information used for rendering the menu may have been updated.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

@@ -398,33 +398,8 @@
         </option>
         <option name="dataType" type="enumeration" defValue="string">
           <choices>
-            <type name="string">
-              <description>
-              </description>
-            </type>
-            <type name="number">
-              <description>
-              </description>
-            </type>
-            <type name="bool">
-              <description>
-              </description>
-            </type>
-            <type name="date">
-              <description>
-              </description>
-            </type>
-            <type name="object">
-              <description>
-              </description>
-            </type>
           </choices>
-          <description>Data type of the column cell values.
-						string
-						number
-						bool
-						date
-						object.</description>
+          <description>Data type of the column cell values: string, number, bool, date, object.</description>
           <codeSamples><![CDATA[ 
 						//Initialize
 						$(".selector").igTreeGrid({

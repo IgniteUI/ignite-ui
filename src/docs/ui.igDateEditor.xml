@@ -56,6 +56,7 @@
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui-1.9.0.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.ui.scroll.js</dependency>
     <dependency>infragistics.ui.validator.js</dependency>
   </dependencies>
@@ -112,17 +113,19 @@
     <option name="dataMode" type="enumeration" defValue="date">
       <choices>
         <choice name="date" type="string">
-          <description>The Date object is used. When that mode is set the value send to the server on submit is string value converter from the javascript Date object using "toISOString" method.</description>
+          <description>The value method returns a Date object. When this mode is set the value sent to the server on submit is serialized as ISO 8061 string with local time and zone values by default.</description>
         </choice>
         <choice name="displayModeText" type="string">
-          <description>The String object is used and the "text" in display mode (no focus) format (pattern).</description>
+          <description>The "text" in display mode (no focus) format (pattern) is used to be send to the server and is returned from the value() method (returns a string object).</description>
         </choice>
         <choice name="editModeText" type="string">
-          <description>The String object is used and the "text" in edit mode (focus) format (pattern).</description>
+          <description>The "text" in edit mode (focus) format (pattern) is used to be send to the server and is returned from the value() method (returns a string object).</description>
         </choice>
       </choices>
-      <description>Gets/Sets the value type returned by the get of value() method. That also affects functionality of the set value(val) method and the copy/paste operations of browser.
-				Note: That is used as default.</description>
+      <description>Gets/Sets the value type returned by the get of value() method and option. Also affects how the value is stored for form submit.
+					The <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> option can be used to output an UTC ISO string instead.
+					For example 10:00 AM from a client with local offset of 5 hours ahead of GMT will be serialized as:
+					"2016-11-11T10:00:00+05:00".</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igDateEditor({
@@ -176,8 +179,20 @@
 				$(".selector").igDateEditor("option", "disabled", true);
 			 ]]></codeSamples>
     </option>
+    <option name="displayTimeOffset" type="object" defValue="null">
+      <description>Gets/Sets time zone offset from UTC, in minutes. The client date values are displayed with this offset instead of the local one.<![CDATA[<br/>]]>			Note: It is recommended that this option is used with an UTC value (e.g. "2016-11-03T14:08:08.504Z") so the outcome is consistent.<![CDATA[<br/>]]>				Values with ambiguous time zone could map to unpredictable times depending on the user agent local zone.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					displayTimeOffset: 180
+				});
+
+				//Get
+				var displayTimeOffset = $(".selector").igDateEditor("option", "displayTimeOffset");
+			 ]]></codeSamples>
+    </option>
     <option name="enableUTCDates" type="bool" defValue="false">
-      <description>Gets/Sets formatting of the dates as UTC.<![CDATA[<br/>]]>				That option is supported only when dataMode option is 'date' and Date objects are used to get/set value of editor.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				That option affects only functionality of get/set value method and the Date-value, which was set on initialization.<![CDATA[<br/>]]>				When application uses the set-value, then internal Date-value and displayed-text is incremented by TimezoneOffset.<![CDATA[<br/>]]>				When application uses the get-value, then editor returns internal Date-value decremented by TimezoneOffset.<![CDATA[<br/>]]>				When that option is modified after initialization, then displayed text and internal Date-value are not affected.<![CDATA[<br/>]]>				It is not recommended to change that option without resetting Date-value.</description>
+      <description>Enables/Disables serializing client date as UTC ISO 8061 string instead of using the local time and zone values.<![CDATA[<br/>]]>				The option is only applied in "date" <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:dataMode" target="_blank">dataMode</a>]]>.</description>
       <codeSamples><![CDATA[ 
 					//Initialize
 					$(".selector").igDateEditor({
@@ -425,7 +440,7 @@
 					 ]]></codeSamples>
     </option>
     <option name="spinDelta" type="number" defValue="1">
-      <description>Gets/Sets delta-value which is used to increment or decrement value in editor on spin events. If value is set to negative value an exception is thrown. Non integer value is supported only for dataMode double and float.</description>
+      <description>Gets/Sets delta-value which is used to increment or decrement the editor date on spin actions.<![CDATA[<br/>]]>				When not editing (focused) the delta is applied on the day if available in the input mask or the lowest available period.<![CDATA[<br/>]]>				When in edit mode the time period, where the cursor is positioned, is incremented or decremented with the defined delta value.<![CDATA[<br/>]]>				The value can be only a positive integer number, otherwise it will be set as 1, or in the cases with double or float the the whole part will be taken.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igDateEditor({
@@ -854,7 +869,7 @@
       <returns returnType="jquery">			The visual editor element.</returns>
     </method>
     <method name="getSelectedDate">
-      <description>Gets selected date.</description>
+      <description>Gets selected date as a date object. This method can be used when dataMode is set as either displayModeText or editModeText.<![CDATA[<br/>]]>			In such cases the value() method will not return date object and getSelectedDate() can be used to replace that functionality.</description>
       <codeSamples><![CDATA[ 
 			$(".selector").igDateEditor("getSelectedDate");
 			 ]]></codeSamples>
@@ -931,7 +946,7 @@
       <param name="end" type="number" optional="false">				End of the selection.</param>
     </method>
     <method name="selectDate">
-      <description>Sets selected date.</description>
+      <description>Sets selected date. This method can be used when dataMode is set as either displayModeText or editModeText.<![CDATA[<br/>]]>			In such cases the value() cannot accept a date object as a new value and getSelectedDate() can be used to replace that functionality.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").igDateEditor("selectDate", new Date (2016, 2, 3));
 			 ]]></codeSamples>

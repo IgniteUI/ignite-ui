@@ -102,6 +102,7 @@
   <dependencies>
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
   </dependencies>
   <options>
     <option name="mashupSettings" type="object" defValue="{}">
@@ -457,10 +458,10 @@
 							applyToAllData: true,
 							customConditions: [
 								BE: {
-									labelText: "BE",
-									expressionText: "BE-####",
-									requireExpr: false,
-									filterFunc: filterProductNumber
+								labelText: "BE",
+								expressionText: "BE-####",
+								requireExpr: false,
+								filterFunc: filterProductNumber
 								},
 								CA: {
 									labelText: "CA",

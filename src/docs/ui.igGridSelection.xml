@@ -534,7 +534,7 @@
     <method name="deselectCellById">
       <description>Deselects a cell by row id/column key.</description>
       <codeSamples><![CDATA[ 
-				$(".selector").igGridSelection("deselectCell", 1, "Name");
+				$(".selector").igGridSelection("deselectCellById", 1, "Name");
 			 ]]></codeSamples>
       <param name="id" type="object" optional="false">				Row Id.</param>
       <param name="colKey" type="string" optional="false">				Column key.</param>
@@ -571,7 +571,7 @@
     <method name="selectCellById">
       <description>Selects a cell by row id/column key.</description>
       <codeSamples><![CDATA[ 
-				$(".selector").igGridSelection("selectCell", "DF-5678-FG", "ProductNumber");
+				$(".selector").igGridSelection("selectCellById", "DF-5678-FG", "ProductNumber");
 			 ]]></codeSamples>
       <param name="id" type="object" optional="false">				Row Id.</param>
       <param name="colKey" type="string" optional="false">				Column key.</param>

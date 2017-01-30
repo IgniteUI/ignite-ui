@@ -967,7 +967,7 @@
     <class name="dropAreasTable" value="ui-igpivotdataselector-dropareas">Class applied to the table with the drop areas.</class>
     <class name="dropIndicator" value="ui-state-highlight">Class applied to the valid drop element.</class>
     <class name="filterDropDown" value="ui-igpivot-filterdropdown ui-widget ui-widget-content">Classes applied to the filters drop down element.</class>
-    <class name="filterIcon" value="ui-icon ui-icon-pivot-smallfilter">Classes applied to the filter icon in the metadata items.</class>
+    <class name="filterIcon" value="ui-icon ui-icon-pivot-smallfilter ui-icon-carat-1-s">Classes applied to the filter icon in the metadata items.</class>
     <class name="filterMembers" value="ui-igpivot-filtermembers">Class applied to the tree containing the filter members.</class>
     <class name="filtersIcon" value="ui-icon ui-icon-pivot-filters">Classes applied to the filters drop area icon.</class>
     <class name="insertItem" value="ui-igpivot-insertitem ui-state-highlight ui-corner-all">Classes applied to the insert item indicator in the drop areas.</class>

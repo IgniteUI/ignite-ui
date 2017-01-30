@@ -59,6 +59,7 @@
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
   </dependencies>
   <options>
     <option name="animationDuration" type="number" defValue="150">

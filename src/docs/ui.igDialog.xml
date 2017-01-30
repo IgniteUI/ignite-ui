@@ -67,6 +67,8 @@
     <dependency>jquery.ui.mouse.js</dependency>
     <dependency>jquery.ui.draggable.js</dependency>
     <dependency>jquery.ui.resizable.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
   </dependencies>
   <options>
     <option name="closeAnimation" type="object" defValue="null">

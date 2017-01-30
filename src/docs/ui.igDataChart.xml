@@ -101,6 +101,7 @@
     <dependency>jquery.js</dependency>
     <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
     <dependency>infragistics.templating.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
@@ -108,6 +109,7 @@
     <dependency>infragistics.ext_ui.js</dependency>
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
     <dependency>infragistics.datachart_core.js</dependency>
     <dependency>infragistics.piechart.js</dependency>
     <dependency>infragistics.dvcommonwidget.js</dependency>
@@ -3336,26 +3338,34 @@ $(".selector").igDataChart({
           ]]></codeSamples>
         </option>
         <option name="consolidatedColumnVerticalPosition" type="enumeration" defValue="median">
-            <choices>
-              <choice name="maximum" type="string">
-                <description>Consolidated Items should be positioned using their maximum value.</description>
-              </choice>
-              <choice name="minimum" type="string">
-                <description>Consolidated Items should be positioned using their minimum value.</description>
-              </choice>
-              <choice name="median" type="string">
-                <description>Consolidated Items should be positioned using their median value.</description>
-              </choice>
-              <choice name="relativeMinimum" type="string">
-                <description>Consolidated Items should be positioned using the value nearest to the reference value of the corresponding axis.</description>
-              </choice>
-              <choice name="relativeMaximum" type="string">
-                <description>Consolidated Items should be positioned using the value farthest from the reference value of the corresponding axis.</description>
-              </choice>
-            </choices>
-          <description>Gets or sets value that is used to determine positioning logic for data items which have been consolidated into a single visual element.</description>
-          <codeSamples>
-            <![CDATA[
+          <choices>
+            <choice name="maximum" type="object">
+              <description>
+              </description>
+            </choice>
+            <choice name="minimum" type="object">
+              <description>
+              </description>
+            </choice>
+            <choice name="median" type="object">
+              <description>
+              </description>
+            </choice>
+            <choice name="relativeMinimum" type="object">
+              <description>
+              </description>
+            </choice>
+            <choice name="relativeMaximum" type="object">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>Gets or sets value that is used to determine positioning logic for data items which have been consolidated into a single visual element.                maximum type=”string” Consolidated items will be positioned using their maximum value.
+                minimum type=”string” Consolidated items will be positioned using their minimum value.
+                median type=”string” Consolidated items will be positioned using their median value.
+                relativeMinimum type=”string” Consolidated items will be positioned using the value nearest to the reference value of the corresponding axis. 
+                relativeMaximum type=”string” Consolidated items will be positioned using the value farthest from the reference value of the corresponding axis.</description>
+          <codeSamples><![CDATA[
           $(".selector").igDataChart({
             axes: [{
                 name: "xAxis",
@@ -9603,6 +9613,11 @@ $(".selector").igDataChart("endTiledZoomingIfRunning");
     <method name="flush">
       <description>Forces any pending deferred work to render on the chart before continuing.</description>
       <codeSamples><![CDATA[ $(".selector").igDataChart("flush"); ]]></codeSamples>
+    </method>
+    <method name="getActualInterval">
+      <description>Gets the actual interval of the target numeric or date time axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="targetName" type="string" optional="false">			The name of the axis from which to get the interval.</param>
     </method>
     <method name="getActualMaximumValue">
       <description>Gets the actual maximum value of the target numeric or date time axis.</description>

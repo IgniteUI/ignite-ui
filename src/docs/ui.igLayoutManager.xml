@@ -152,6 +152,7 @@
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
   </dependencies>
   <options>
     <option name="borderLayout" type="object" defValue="{}">
@@ -943,6 +944,7 @@
     <class name="borderFooter" value="ig-layout-border-footer">Classes applied to the  footer region of a border layout.</class>
     <class name="borderHeader" value="ig-layout-border-header">Classes applied to the  header region of a border layout.</class>
     <class name="borderItem" value="ig-layout-border-item">Classes applied to the individual layout item, when layout is of border type.</class>
+    <class name="borderItemHidden" value="ig-layout-border-item-hidden">Classes applied to the hidden individual layout item, when layout is of border type.</class>
     <class name="borderLeft" value="ig-layout-border-left">Classes applied to the left region of a border layout.</class>
     <class name="borderRight" value="ig-layout-border-right">Classes applied to the right region of a border layout.</class>
     <class name="container" value="ig-layout">Classes applied to the  main container element, on which the layout manager widget is instantiated.</class>

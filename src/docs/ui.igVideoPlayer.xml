@@ -61,6 +61,7 @@
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
   </dependencies>
   <options>
@@ -570,7 +571,7 @@
       </children>
     </option>
     <option name="browserControls" type="bool" defValue="false">
-      <description>Gets/Sets whether if you want to use the built in browser controls. By default player uses Infragistics playback controls. Note that you may have different look and feel across different browsers if you use the built in browser controls.</description>
+      <description>Gets/Sets whether if you want to use the built in browser controls. By default player uses Infragistics playback controls. Note that you may have different look and feel across different browsers if you use the built in browser controls. When this option is set to true, no <![CDATA[<a href="ui.igvideoplayer#options:commercials" target="_blank">commercials</a>]]> will be displayed as they are not supported.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igVideoPlayer({
@@ -600,7 +601,7 @@
 				 ]]></codeSamples>
     </option>
     <option name="commercials" type="object" defValue="{}">
-      <description>Gets/Sets an array of commercials objects that will be displayed when the video is playing.</description>
+      <description>Gets/Sets an array of commercials objects that will be displayed when the video is playing. Note that <![CDATA[<a href="ui.igvideoplayer#options:browserControls" target="_blank">broswerControls</a>]]> doesn't support commercials.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igVideoPlayer({

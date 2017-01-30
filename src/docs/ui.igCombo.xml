@@ -77,6 +77,7 @@
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.templating.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
   </dependencies>
   <options>
@@ -1063,25 +1064,19 @@
                  ]]></codeSamples>
     </option>
     <option name="suppressKeyboard" type="bool" defValue="false">
-      <description>Gets/Sets whether the onscreen keyboard should be shown when the dropdown button is clicked (touch devices only).<![CDATA[<br/>]]>
-        Note: The keyboard will still show when the combo input is focused in editable mode.
-      </description>
-      <codeSamples><![CDATA[
-        //Initialize 
-        $(".selector").igCombo({     
-            suppressKeyboard : true
-        });  
-                
-        //Get 
-        var suppressKeyboard = $(".selector").igCombo("option", "suppressKeyboard");  
-                
-        //Set 
-        $(".selector").igCombo("option", "suppressKeyboard", true);]]>
-      </codeSamples>
-    </option>
-    <option name="suppressKeyboard" type="bool" defValue="false">
-      <description>Gets sets whether the onscreen keyboard should be shown when the dropdown button is clicked (touch devices only)<![CDATA[<br/>]]>                Note: The keyboard will still show when the combo input is focused in editable mode.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets/Sets whether the onscreen keyboard should be shown when the dropdown button is clicked (touch devices only).<![CDATA[<br/>]]>                Note: The keyboard will still show when the combo input is focused in editable mode.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    suppressKeyboard : true
+                });
+
+                //Get
+                var suppressKeyboard = $(".selector").igCombo("option", "suppressKeyboard");
+
+                //Set
+                $(".selector").igCombo("option", "suppressKeyboard", true);
+             ]]></codeSamples>
     </option>
     <option name="tabIndex" type="number" defValue="null">
       <description>Gets/Sets tabIndex for the field of the combo.</description>

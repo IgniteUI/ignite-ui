@@ -569,7 +569,7 @@
     <method name="deselectCellById" inherited="true">
       <description>Deselects a cell by row id/column key.</description>
       <codeSamples><![CDATA[ 
-				$(".selector").igTreeGridSelection("deselectCell", 1, "Name");
+				$(".selector").igTreeGridSelection("deselectCellById", 1, "Name");
 			 ]]></codeSamples>
       <param name="id" type="object" optional="false">				Row Id.</param>
       <param name="colKey" type="string" optional="false">				Column key.</param>
@@ -607,7 +607,7 @@
     <method name="selectCellById" inherited="true">
       <description>Selects a cell by row id/column key.</description>
       <codeSamples><![CDATA[ 
-				$(".selector").igTreeGridSelection("selectCell", "DF-5678-FG", "ProductNumber");
+				$(".selector").igTreeGridSelection("selectCellById", "DF-5678-FG", "ProductNumber");
 			 ]]></codeSamples>
       <param name="id" type="object" optional="false">				Row Id.</param>
       <param name="colKey" type="string" optional="false">				Column key.</param>

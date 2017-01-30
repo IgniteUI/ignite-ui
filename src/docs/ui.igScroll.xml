@@ -80,6 +80,7 @@
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui-1.9.0.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
     <dependency>modernizr.js</dependency>
   </dependencies>
   <options>
@@ -510,6 +511,36 @@
 				});
 			 ]]></codeSamples>
     </event>
+    <event name="resized" cancel="false">
+      <description>Event which is raised after the igScroll has finished resizing.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igscrollresized", function (evt, args) {
+					//return reference to igScroll
+					args.owner;
+				});
+
+				//Initialize
+				$(".selector").igScroll({
+					resized: function(evt, args) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="resizing" cancel="true">
+      <description>Event which is raised when the igScroll detects that the element is reizing.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igscrollresizing", function (evt, args) {
+					//return reference to igScroll
+					args.owner;
+				});
+
+				//Initialize
+				$(".selector").igScroll({
+					resizing: function(evt, args) {...}
+				});
+			 ]]></codeSamples>
+    </event>
     <event name="scrolled" cancel="false">
       <description>Event which is raised after scrolling has stopped.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.smallIncrement to obtain if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.<![CDATA[<br/>]]>				Use args.bigIncrement to obtain if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.<![CDATA[<br/>]]>				Use args.horizontal to obtain which axis is being used to scroll - horizontal(true) or vertical(false).</description>
       <codeSamples><![CDATA[ 
@@ -626,11 +657,14 @@
     <class name="horizontalScrollTrack" value="igscroll-htrack">Classes applied to the track of the custom horizontal scrollbar.</class>
     <class name="nativeHScrollInner" value="igscroll-hnative-inner">Classes applied to the inner element of the native horizontal scrollbar.</class>
     <class name="nativeHScrollOuter" value="igscroll-hnative-outer">Classes applied to the outer element of the native horizontal scrollbar.</class>
+    <class name="nativeScrollFiller" value="igscroll-filler">Classes applied to the fill element that cover the area between the scrollbars.</class>
     <class name="nativeVScrollInner" value="igscroll-vnative-inner">Classes applied to the inner element of the native vertical scrollbar.</class>
     <class name="nativeVScrollOuter" value="igscroll-vnative-outer">Classes applied to the outer element of the native vertical scrollbar.</class>
     <class name="scrollableElem" value="igscroll-scrollable">Classes applied to the element the igScroll is instantiated on.</class>
     <class name="scrollContainer" value="igscroll-container">Classes applied to the scroll container.</class>
     <class name="scrollContent" value="igscroll-content">Classes applied to the scroll content wrapper.</class>
+    <class name="syncedElemContentH" value="igscroll-hsynced-content">Classes applied to an element that wraps the content of horizontally linked element.</class>
+    <class name="syncedElemContentV" value="igscroll-vsynced-content">Classes applied to an element that wraps the content of vertically linked element.</class>
     <class name="touchScrollableElem" value="igscroll-touchscrollable">Classes applied to the element the igScroll is instantiated on, related to touch scrolling.</class>
     <class name="verticalScrollArrow" value="igscroll-varrow">Classes applied to the arrows of the custom vertical scrollbar.</class>
     <class name="verticalScrollArrowDown" value="igscroll-downarrow">Classes applied to the Arrow Down of the custom vertical scrollbar.</class>

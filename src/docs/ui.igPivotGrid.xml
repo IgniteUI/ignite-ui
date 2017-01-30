@@ -1558,7 +1558,7 @@
     <class name="dropIndicator" value="ui-state-highlight">Classes applied to the valid drop element.</class>
     <class name="expandButton" value="ui-iggrid-headerbutton ui-icon ui-icon-plus">Classes applied to the elements, which expand the pivot headers.</class>
     <class name="filterDropDown" value="ui-igpivot-filterdropdown ui-widget ui-widget-content">Class applied to the filters drop down element.</class>
-    <class name="filterIcon" value="ui-icon ui-icon-pivot-smallfilter">Classes applied to the filter icon in the metadata items.</class>
+    <class name="filterIcon" value="ui-icon ui-icon-pivot-smallfilter ui-icon-carat-1-s">Classes applied to the filter icon in the metadata items.</class>
     <class name="filterMembers" value="ui-igpivot-filtermembers">Class applied to the tree containing the filter members.</class>
     <class name="headerColumnsAscending" value="ui-iggrid-sortindicator ui-icon ui-icon-triangle-1-n">Classes applied to the indicator for ascending header sorting in the columns.</class>
     <class name="headerColumnsDescending" value="ui-iggrid-sortindicator ui-icon ui-icon-triangle-1-s">Classes applied to the indicator for descending header sorting in the columns.</class>
