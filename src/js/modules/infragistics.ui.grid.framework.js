@@ -5559,7 +5559,7 @@
 			evt.stopPropagation();
 		},
 		_igScrollResized: function () {
-			var scrollContainer;
+			var scrollContainer, verticalSrollContainer;
 			if (this.options.virtualization ||
 				this.options.rowVirtualization ||
 				this.options.columnVirtualization) {
