@@ -2723,6 +2723,7 @@
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			options = {
 				width: w,
+				preventSubmitOnEnter: true,
 				suppressNotifications: true,
 				readOnly: isReadOnly,
 				textAlign: "left",
@@ -4172,7 +4173,7 @@
 				});
 				/* add Clear All button */
 				/* if (this.options.showFilterDialogClearAllButton === true) { */
-				$("<button />")
+				$("<button type='button' />")
 						.attr("tabindex", this._getNextTabIndex())
 						.appendTo(addClearButtons)
 						.css("float", "right")
@@ -4424,6 +4425,7 @@
 				cnd = this._getDialogCondSelByRow(filterRow);
 				/* column selector */
 				this._getDialogColSelByRow(filterRow).igTextEditor({
+					preventSubmitOnEnter: true,
 					listItems: colKeys,
 					disabled: shouldDisable,
 					button: "dropdown",
@@ -4536,6 +4538,7 @@
 		_populateFilterDialogInput: function (input, type, defaultValue, col, condition) {
 			var edtrT = this._getEditorNameByColType(type),
 				options = {
+					preventSubmitOnEnter: true,
 					suppressNotifications: true,
 					tabIndex: this._getNextTabIndex(),
 				buttonHidden: type !== "date",

@@ -825,7 +825,7 @@
 						features: [
 							{
 								name: "Updating",
-								rowEditDialogOptions: {
+			rowEditDialogOptions: {
 									width: "530px",
 									height: "350px",
 									dialogTemplateSelector: "#dialogTemplate",
@@ -1268,7 +1268,7 @@
 				*/
 				showDoneCancelButtons: true,
 				/* type="string|null" Specifies a template to be rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the [editorsTemplate](ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate) option. For custom dialogs, the elements can be decorated with 'data-editor-for-<columnKey>' attributes where columnKey is the key of the column that editor or input will be used to edit. If both dialogTemplate and [dialogTemplateSelector](ui.iggridupdating#options:rowEditDialogOptions.dialogTemplateSelector) are specified, dialogTemplateSelector will be used.
-				The default template is '<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>'.
+					The default template is '<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>'.
 				```
 					<script id="editorsTemplate" type="text/html">
 						<tr>
@@ -1300,7 +1300,7 @@
 				*/
 				dialogTemplate: null,
 				/* type="string|null" Specifies a selector to a template rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the [editorsTemplate](ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate) option. For custom dialogs, the elements can be decorated with 'data-editor-for-<columnKey>' attributes where columnKey is the key of the column that editor or input will be used to edit. If both [dialogTemplate](ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate) and dialogTemplateSelector are specified, dialogTemplateSelector will be used.
-				The default template is '<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>'.
+					The default template is '<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>'.
 					```
 						<script id="dialogTemplate" type="text/html">
 							<table>
@@ -3335,7 +3335,7 @@
 			if (this.grid._isMultiRowGrid()) {
 				columnToFocus = this._chooseColumnToFocusMrl(isAdding, columnKey);
 			} else {
-				columnToFocus = this._chooseColumnToFocus(isAdding, columnKey);
+			columnToFocus = this._chooseColumnToFocus(isAdding, columnKey);
 			}
 			/* for each cell start editing for that cell, also focus the one that's clicked
 			make sure that only editors for cells that are rendered are used (column virtualization scenario) */
@@ -5189,9 +5189,9 @@
 					if (element.parent().attr("data-new-row")) {
 						return element.parent().parent().children("[data-new-row]");
 					} else {
-						return element.parent();
-					}
+					return element.parent();
 				}
+			}
 			}
 			return this.grid.rowById(rowId);
 		},
@@ -5611,7 +5611,7 @@
 				tabIndex: this._getNextTabIndex()
 			});
 			captionsContainer = container[ this.options.dialogWidget ]("getCaptionButtonContainer");
-			closeButton = $("<button></button>")
+			closeButton = $("<button type='button'></button>")
 				.attr("id", this.grid.id() + "_updating_dialog_closeButton")
 				.attr("tabindex", this._getNextTabIndex())
 				.appendTo(captionsContainer);

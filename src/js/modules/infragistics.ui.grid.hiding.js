@@ -33,13 +33,13 @@
 
 		// Browser globals
 		factory(jQuery);
-	}
+}
 }
 (function ($) {
 	/*
 		igGridHiding summary
 	*/
-    $.widget("ui.igGridHiding", {
+	$.widget("ui.igGridHiding", {
         /* parentWidgetName="igGrid"*/
 		options: {
 			/* type="array" A list of column settings that specifies hiding options on a per column basis.
@@ -49,7 +49,7 @@
 					features : [
 						{
 							name : "Hiding",
-							columnSettings: [
+			columnSettings: [
 								{ columnKey: "ProductID", allowHiding: true },
 							]
 						}
@@ -1921,7 +1921,7 @@
 				$resetButton;
 			if (this.grid.container().find("#" + resetButtonId).length === 0) {
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
-				$resetButton = $("<button></button>")
+				$resetButton = $("<button type='button'></button>")
 					.attr("id", resetButtonId)
 					.appendTo($captionButtonContainer);
 				$resetButton.igButton({

@@ -2993,7 +2993,7 @@
 				"</span>" +
 				"<span class='" + css.dialogGroupedColumnTextContainer + "'>" +
 				column.headerText + "</span>" +
-				"<button id='" + buttonUngroupId + "' class='" + css.dialogButtonUngroup +
+				"<button type='button' id='" + buttonUngroupId + "' class='" + css.dialogButtonUngroup +
 				"' role='button' title='" + o.modalDialogCaptionButtonUngroup + "' aria-label='" +
 				o.modalDialogCaptionButtonUngroup + " " + column.headerText + "' >" +
 				"	<span class='" + css.dialogButtonUngroupContainer + "'></span>" +
@@ -3125,7 +3125,7 @@
 				$resetButton;
 			if (this.grid.container().find("#" + resetButtonId).length === 0) {
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
-				$resetButton = $("<button></button>")
+				$resetButton = $("<button type='button'></button>")
 					.attr("id", resetButtonId)
 					.appendTo($captionButtonContainer);
 				$resetButton.igButton({
@@ -3433,48 +3433,48 @@
 					if (start === undefined) { //no params => render all
 						start = 0;
 						end = ds.length - 1;
-					}
+							}
 					if (start !== undefined && end === undefined) {
 						end = start;
 						if (end > ds.length - 1) {
 							end = ds.length - 1;
 						}
 						start = 0;
-					}
+						}
 					if (start < 0 || start > ds.length - 1) {
 						start = 0;
 						grid._startRowIndex = 0;
-					}
+						}
 					if (!start) {
 						grid._virtualRowCount = grid._determineVirtualRowCount();
 						if (grid._virtualRowCount > ds.length) {
 							grid._virtualRowCount = ds.length;
-						}
+									}
 						end = grid._virtualRowCount;
 					} else if (start >= end) {
 						/* M.H. 13 Jun 2016 Fix for bug 222905: Expand and collapse grouped rows when virtualization is enabled causes data to disappear */
 						grid._virtualRowCount = grid._determineVirtualRowCount();
 						end = start + grid._virtualRowCount;
-					}
+									}
 					if (end > ds.length - 1) {
 						end = ds.length - 1;
-					}
+									}
 					if (!start && !end && ds.length) {
 						grid._virtualRowCount = grid._determineVirtualRowCount();
 						grid._totalRowCount = grid._getTotalRowCount();
 						if (grid._virtualRowCount > grid._totalRowCount) {
 							grid._virtualRowCount = grid._totalRowCount;
-						}
+					}
 						end = grid._virtualRowCount - 1;
 					}
-				} else {
+						} else {
 					start = 0;
 					end = ds.length - 1;
-				}
+							}
 				/*Verify bounds - end*/
 				html = this._generateGroupByRowsMarkup(ds, start, end);
 				this._expandedRowCount = 0;
-						if (window.MSApp === undefined) {
+					if (window.MSApp === undefined) {
 						tbody.html(html);
 					} else {
 						MSApp.execUnsafeLocalFunction(function () {
@@ -3613,8 +3613,8 @@
 						res = res[ i ].recs;
 					break;
 				}
-				}
 			}
+				}
 			this._gbData = gbData;
 			this._vgbData = vgbData;
 			return res;

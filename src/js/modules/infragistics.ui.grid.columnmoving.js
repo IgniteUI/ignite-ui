@@ -36,7 +36,7 @@
 
 		// Browser globals
 		factory(jQuery);
-	}
+}
 }
 (function ($) {
 	"use strict";
@@ -51,7 +51,7 @@
 					features : [
 						{
 							name : "ColumnMoving",
-							columnSettings: [
+			columnSettings: [
 								{ columnKey: "ProductID", allowMoving: true }
 							]
 						}
@@ -558,9 +558,9 @@
 				//Get
 				var columnMovingDialogContainment = $(".selector").%%WidgetName%%("option", "columnMovingDialogContainment");
 			```
-				owner type="string" The dialog will be draggable only in the grid area
-				window type="string" The dialog will be draggable in the whole window area
-			*/
+                owner type="string" The dialog will be draggable only in the grid area
+                window type="string" The dialog will be draggable in the whole window area
+            */
 			columnMovingDialogContainment: "owner",
 			/* type="string" Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.
 			```
@@ -1430,7 +1430,7 @@
 			/* propagate to child grids */
 			grids = this.grid.element.find(".ui-iggrid-table");
 			for (i = 0; i < grids.length; i++) {
-			    cmi = grids.eq(i).data("igGridColumnMoving");
+				cmi = grids.eq(i).data("igGridColumnMoving");
 				if (cmi) {
 					cmi._containerScrolled(event, args, true);
 				}
@@ -1962,7 +1962,7 @@
 			});
 			/* render close button */
 			$captionButtonContainer = movingDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
-			$closeButton = $("<button></button>")
+			$closeButton = $("<button type='button'></button>")
 				.attr("id", this.grid.id() + "_moving_movingDialog_closeButton")
 				.appendTo($captionButtonContainer);
 			$closeButton.igButton({

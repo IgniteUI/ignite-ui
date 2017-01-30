@@ -39,7 +39,7 @@
 	// We will define a new widget for sorting. That kind of widget is completely independent one and doesn't subclass the grid
 	// it subscribes to grid events such as BodyRendering/BodyRendered, and has the grid instance (igGrid) injected into it
 	// for sorting the this.element[0] will be the TR hosting the <TH>s
-    $.widget("ui.igGridSorting", {
+	$.widget("ui.igGridSorting", {
         /* parentWidgetName="igGrid"*/
 		/* igGridSorting widget -  The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn't know about this
 			the sorting widget just attaches its functionality to the grid
@@ -673,7 +673,7 @@
 									columnSettings : [
 										{
 											columnIndex: 0,
-											allowSorting: true,
+					allowSorting: true,
 											firstSortDirection: "ascending",
 											currentSortDirection: "descending"
 										}
@@ -728,7 +728,7 @@
 					*/
 					compareFunc: null
 				}
-			],
+			 ],
 			/* type="string" Specifies caption text for multiple sorting dialog.
 			```
 				// Initialize
@@ -1381,7 +1381,7 @@
 					self._handleSort(event);
 					/* sync the grid's scrollbar if the grid has width
 					check if there is a scrollLeft
-					M.H. 21 August 2015 Fix for bug 205044: Headers and cells are misaligned after sorting if virtualization is enabled.*/
+					 M.H. 21 August 2015 Fix for bug 205044: Headers and cells are misaligned after sorting if virtualization is enabled.*/
 					scrLeft = $("#" + self.grid.id() + "_hscroller").scrollLeft();
 					if (scrLeft > 0) {
 						if (self.grid.options.fixedHeaders === true) {
@@ -1573,8 +1573,8 @@
 			}
 			colKey = colId.replace(this.grid.id() + "_", "");
 			/* M.H. 11 Jun 2013 Fix for bug #144395: When you fix a column, fixedHeaders is false and click "Add new row" clicking in the editor of the fixed column cancels the adding.
-			M.H. 19 Nov 2014 Fix for bug #185373: Clicked header is highlighted even when the column is not allowed to sort by setting allowSorting to false
-			D.K. 21 Mar 2016 Fix for bug #216360: Summaries icon gets white background when clicked */
+			 M.H. 19 Nov 2014 Fix for bug #185373: Clicked header is highlighted even when the column is not allowed to sort by setting allowSorting to false
+			 D.K. 21 Mar 2016 Fix for bug #216360: Summaries icon gets white background when clicked */
 			if (this.grid.element.attr("id") !== id ||
 					$target.attr("data-fixing-indicator") !== undefined ||
 					!this._checkSortingAllowed(colKey) ||
@@ -1599,8 +1599,8 @@
 			var $currentTarget = $(event.currentTarget),
 				$th = $currentTarget.closest("th"),
 				key = $th.attr("id").replace(this.grid.element.attr("id") + "_", ""), isShiftClicked = false;
-			/* Fix for bug 187244: Multiple sorting and column headers: If  we click below the header text to sort, the header remains highlighted after clicking on another header to sort.
-			This is related to bug 187149 and 165592 */
+				/* Fix for bug 187244: Multiple sorting and column headers: If  we click below the header text to sort, the header remains highlighted after clicking on another header to sort.
+				This is related to bug 187149 and 165592 */
 			this._clearActiveHeader();
 			isShiftClicked = event.shiftKey;
 			if (isShiftClicked) {
@@ -1608,8 +1608,8 @@
 				this.unsortColumn(key, $th);
 			} else {
 				if (this.sortColumn(key, null, $currentTarget)) {
-					$currentTarget.addClass(this.css.sortableColumnHeaderActive);
-					this._currentActiveHeader = $th;
+				$currentTarget.addClass(this.css.sortableColumnHeaderActive);
+				this._currentActiveHeader = $th;
 				}
 			}
 			event.stopPropagation();
@@ -1677,7 +1677,7 @@
 			}
 
 			/* M.H. 10 April 2012 Fix for bug #107671
-			M.K. 3/6/2015 Fix for bug 187249: Sorted column loses its styles after moving and hiding/showing the column.*/
+			 M.K. 3/6/2015 Fix for bug 187249: Sorted column loses its styles after moving and hiding/showing the column.*/
 			this._curColKey = colKey;
 			expr = this.grid.dataSource.settings.sorting.expressions;
 			s = this._findColumnSetting(colKey);
@@ -1736,7 +1736,7 @@
 				}
 			}
 			/* A.T. 10 Oct 2011 if we have Grouped columns, even though the sorting is single, we shouldn't clear all existing sorting expressions
-			because essentially GroupBy is using the same sorting expressions for the groups */
+			 because essentially GroupBy is using the same sorting expressions for the groups */
 			curNewExpr = {
 				fieldName: colKey,
 				isSorting: true,
@@ -1813,7 +1813,7 @@
 							this.grid.dataSource.settings.sorting.expressions,
 							s.currentSortDirection);
 						/* L.A. 07 August 2012 - Fixing bug #118388 The "databound" event fires twice when sorting a column
-						_renderData fires again databound, therefore this call is not needed.
+						 _renderData fires again databound, therefore this call is not needed.
 						this.grid._trigger(this.grid.events.dataBound, null, {owner: this.grid});*/
 						this.grid._renderData();
 						if (!apiCall) {
@@ -1847,7 +1847,7 @@
 				/*M.K. 3/31/2015 Fix for bug 190905: Sorting through the sorting dialog doesn't apply sorting styles*/
 				this._currentHeader = null;
 				this._curColKey = null;
-				/*M.K. If sorting is applied via the dialog, remove active header styles. They should apply only on user interactions: click or keyboard navigation.*/
+					/*M.K. If sorting is applied via the dialog, remove active header styles. They should apply only on user interactions: click or keyboard navigation.*/
 				this._clearActiveHeader();
 				exprLen = expr && expr.length;
 				if (!exprLen) {
@@ -2026,13 +2026,13 @@
 			}
 		},
 		/* M.H. 2 April 2012 Fix for bug #106392
-		M.H. 10 April 2012 Fix for bug #107671 - add ignore selected style*/
+		 M.H. 10 April 2012 Fix for bug #107671 - add ignore selected style*/
 		_applySortStyles: function (header, columnKey, ignoreActiveSelection) {
 			// M.H. 5 April 2012 Fix for bug #106392
 			var oldHeight = null, span, col, indicatorContainer,
 				indexResolved, i, currentColumnSetting, $tbody,
 				/* L.A. 21 September 2012 - fixing bug #121812
-				Grid - Incorrect Tooltip in Multiple Sorting and Hiding Events with Modal Window sample */
+				 Grid - Incorrect Tooltip in Multiple Sorting and Hiding Events with Modal Window sample */
 				toolTip = this.options.sortedColumnTooltip,
 				isMrl = !!this.grid._rlp,// detect multi-row-layout template is enabled
 				hasFixedColumns = this.grid.hasFixedColumns(),
@@ -2087,9 +2087,9 @@
 					$tbody.find(">tr:not([data-grouprow])>td:nth-child(" + indexResolved + ")");
 			}
 			/* M.H. 2 April 2012 Fix for bug #106392
-			do not apply sorting styles on a hidden column - indexResolved is not calculated properly
-			M.H. 5 April 2012 Fix for bug #106392
-			M.H. 21 August 2015 Fix for bug 205045: Sorted column’s background color style disappears when a vertical scrollbar is moved if virtualization is enabled.*/
+			 do not apply sorting styles on a hidden column - indexResolved is not calculated properly
+			 M.H. 5 April 2012 Fix for bug #106392
+			 M.H. 21 August 2015 Fix for bug 205045: Sorted column’s background color style disappears when a vertical scrollbar is moved if virtualization is enabled.*/
 			this._activeSortedCol = null;
 			if (!!currentColumnSetting && !!currentColumnSetting.currentSortDirection
 				/*&& (!columnOption || (columnOption && columnOption.hidden !== true))*/
@@ -2112,7 +2112,7 @@
 					span.removeClass(this.css.sortIndicatorAscending).addClass(this.css.sortIndicatorDescending);
 					header.removeClass(this.css.ascendingColumnHeader).addClass(this.css.descendingColumnHeader);
 					/* L.A. 21 September 2012 - fixing bug #121812
-					Grid - Incorrect Tooltip in Multiple Sorting and Hiding Events with Modal Window sample*/
+					 Grid - Incorrect Tooltip in Multiple Sorting and Hiding Events with Modal Window sample*/
 					header.attr("title", sortDesc);
 					header.attr("aria-sort", "descending");
 					header.siblings("th").removeAttr("aria-sort");
@@ -2125,7 +2125,7 @@
 				}
 			} else {
 				/* L.A. 21 September 2012 - fixing bug #121812
-				Grid - Incorrect Tooltip in Multiple Sorting and Hiding Events with Modal Window sample */
+				 Grid - Incorrect Tooltip in Multiple Sorting and Hiding Events with Modal Window sample */
 				header.attr("title", this.options.unsortedColumnTooltip);
 				header.removeAttr("aria-sort");
 				/* M.H. 27 Feb 2014 Fix for bug #165592: When multi column headers are enabled and sorting can't be undone by Shift+Click in multiple mode.*/
@@ -2174,7 +2174,7 @@
 						delete cs[ i ].userSet_currentSortDirection;
 						/*jscs:enable*/
 						/*this._clearSortState(header, i - hiddenCount < 0 ? 0 : i - hiddenCount);
-						M.H. 4 June 2012 Fix for bug #113187*/
+						 M.H. 4 June 2012 Fix for bug #113187*/
 						this._clearSortState(header, cs[ i ].columnIndex, cs[ i ].columnKey);
 					}
 					/* M.H. 19 July 2012 Fix for bug #113505*/
@@ -2349,14 +2349,14 @@
 				}
 			}
 			/* M.H. 24 Mar 2014 Fix for bug #165993: Sorting is not working with initial sorting, autogenerate column and no columns definition
-			default expressions are applied ONLY IF column key is properly defined*/
+			 default expressions are applied ONLY IF column key is properly defined*/
 			if (settings.length === 0 &&
 				this.grid.options.autoGenerateColumns &&
 				cs.length > 0) {
 				for (i = 0; i < cs.length; i++) {
 					/* M.H. 12 June 2015 Fix for bug 165993: Sorting is not working when it is initial, and the columns are autogenerated
-					add a new defaultExpression ONLY when currentSortDirection is defined
-					M.H. 12 June 2015 Fix for bug 201176: Column is incorrectly sorted if it has column settings defined and grid has autoGenerateColumns: true*/
+					 add a new defaultExpression ONLY when currentSortDirection is defined
+					 M.H. 12 June 2015 Fix for bug 201176: Column is incorrectly sorted if it has column settings defined and grid has autoGenerateColumns: true*/
 					if (!cs[ i ].columnKey || typeof (cs[ i ].currentSortDirection) !== "string") {
 						continue;
 					}
@@ -2367,7 +2367,7 @@
 				for (i = 0; i < cs.length; i++) {
 					for (j = 0; j < settings.length; j++) {
 						/* M.H. 6 Jan 2014 Fix for bug #160381: When a column is hidden and you assign new data source to the grid the first column becomes sortable again.
-						in case when there are initially hidden columns, columnIndexes of settings and cs could be equal even if columnKeys are not equal(and are set)*/
+						 in case when there are initially hidden columns, columnIndexes of settings and cs could be equal even if columnKeys are not equal(and are set)*/
 						if (settings[ j ].columnKey !== null &&
 							settings[ j ].columnKey !== undefined &&
 							cs[ i ].columnKey !== null &&
@@ -2392,7 +2392,7 @@
 							if (key === "currentSortDirection" && cs[ i ][ key ]) {
 								if ($.type(settings[ j ].columnKey) !== "number") {
 									/* M.H. 9 May 2012 Fix for bug #111339 - we should not include 2 objects with the same field names in defaultExpressions
-									M.H. 23 Aug 2012 Fix for bug #119413 - if there is sorting expression from group by ignore the sorting expression*/
+									 M.H. 23 Aug 2012 Fix for bug #119413 - if there is sorting expression from group by ignore the sorting expression*/
 									isToSkipGroupBySortingExpr = false;
 									if (defExpLength > 0) {
 										for (k = 0; k < defExpLength; k++) {
@@ -2459,7 +2459,7 @@
 		/* grid event handlers*/
 		_headerCellRendered: function (event, ui) {
 			/* decorate sorting logic, apply CSS classes, etc.
-			apply sortable CSS class*/
+			 apply sortable CSS class*/
 			var cs = this._findColumnSetting(ui.columnKey), i, col, expr,
 				initialSorting,
 				featureChooserInstance = this.grid.element.data("igGridFeatureChooser");
@@ -2486,17 +2486,17 @@
 					/* render span */
 					$("<span></span>").appendTo(ui.th).addClass(this.css.sortIndicator);
 					/* keyboard navigation
-					M.H. 11 Jul 2014 Fix for bug #175845: Sorting a column adds "#" to page's URL when you stop click event's propagation of the anchor element.
+					 M.H. 11 Jul 2014 Fix for bug #175845: Sorting a column adds "#" to page's URL when you stop click event's propagation of the anchor element.
 					$(ui.th).wrapInner("<a href="javascript:void(0);"></a>");
-					if the column has been initially sorted */
+					 if the column has been initially sorted */
 					if (cs.currentSortDirection !== undefined) {
 						expr = this._findExpressionByColKey(cs.columnKey);
 						if (expr && !expr.isGroupBy) {
-							this._applySortStyles(ui.th, cs.columnKey);
-						}
+						this._applySortStyles(ui.th, cs.columnKey);
+					}
 					}
 				}/* else {
-				M.H. 11 Jul 2014 Fix for bug #175845: Sorting a column adds "#" to page's URL when you stop click event's propagation of the anchor element.
+				 M.H. 11 Jul 2014 Fix for bug #175845: Sorting a column adds "#" to page's URL when you stop click event's propagation of the anchor element.
 				$(ui.th).wrapInner("<a href="javascript:void(0);"></a>");
 				}*/
 			}
@@ -2783,7 +2783,7 @@
 			this._currentHeader = null;
 			this._clearUi(true);
 			/*A.T. Fix for bug #91651
-			clear data source sorting expressions*/
+			 clear data source sorting expressions*/
 			for (i = 0; i < exprs.length; i++) {
 				skip = false;
 				for (j = 0; j < cs.length; j++) {
@@ -2821,7 +2821,7 @@
 					/*this._clearSortStates(this._headers[ i ].header, resetAll === true ? null : this._headers[ i ].index);*/
 					this._clearSortState(header, i, this.options.columnSettings[ i ].columnKey);
 					/*A.T. Fix for bug #73496
-					M.H. 26 March 2012 Fix for bug #105568*/
+					 M.H. 26 March 2012 Fix for bug #105568*/
 					if (this.options.mode !== "single") {
 						delete this.options.columnSettings[ i ].currentSortDirection;
 						/* exclude the expression from the expressions in the data source*/
@@ -2849,7 +2849,7 @@
 			for (i = 0; i < ths.length; i++) {
 				header = ths.eq(i);
 				/* 1. clear && 2. apply styles
-				set correct key/values using data()*/
+				 set correct key/values using data()*/
 				this._clearSortState(header, i);
 				header.removeClass(this.css.sortableColumnHeaderActive)
 					.removeClass(this.css.sortableColumnHeaderHover)
@@ -3191,7 +3191,7 @@
 								columnIdentifier: columnIdentifier });
 					} else {
 						/* M.H. 16 Sep 2013 Fix for bug #139357: Sorting dialog doesn't take into account the firstSortDirection option
-						M.H. 16 July 2015 Fix for bug 201744: Sorting firstSortDirection does not work  when sorting via the dialog*/
+						 M.H. 16 July 2015 Fix for bug 201744: Sorting firstSortDirection does not work  when sorting via the dialog*/
 						direction = cs.currentSortDirection || cs.firstSortDirection ||
 							self.options.firstSortDirection;
 						self._renderDialogUnsortedColumn(column, cs.columnIndex, direction, columnIdentifier);
@@ -3235,7 +3235,7 @@
 
 			innerHTML = "<div class='" + css.dialogSlideArea + "'>" +
 				"	<div class='" + css.dialogSlideAreaContainer + "'>" +
-				"		<button id='" + buttonId + "' class='" + css.dialogButtonSlide +
+				"		<button type='button' id='" + buttonId + "' class='" + css.dialogButtonSlide +
 				"' role='button' aria-disabled='false' title='' + o.dialogButtonSlideCaption + ''>" +
 				"			<span class='" + css.dialogButtonSlideContainer + "'></span>" +
 				"			<span class='ui-button-text'>" + o.dialogButtonSlideCaption + "</span>" +
@@ -3263,7 +3263,7 @@
 				"_multiplesorting_modalDialog_sortedcolumns ul");
 
 			/* M.H. 12 Feb 2013 Fix for bug #130430 - Related with bug 122446
-			The cruel idea is to cause the IE8 to flush the dialog rendering by just reading the width value*/
+			 The cruel idea is to cause the IE8 to flush the dialog rendering by just reading the width value*/
 			$ul.css("width");
 			$li = $("<li  tabIndex='0'></li>")
 				.attr("id", self.grid.element[ 0 ].id + "_" + columnIdentifier + "_multiplesorting_sorted_li")
@@ -3278,7 +3278,7 @@
 				"	<span class='" + css.dialogButtonAscIcon + "'></span>" +
 				"</span>" +
 				"<span class='" + css.dialogSortedColumnTextContainer + "'>" + column.headerText + "</span>" +
-				"<button id='" + buttonUnsortId + "' class='" + css.dialogButtonUnsort +
+				"<button type='button' id='" + buttonUnsortId + "' class='" + css.dialogButtonUnsort +
 				"' role='button' title='" + o.modalDialogCaptionButtonUnsort + "' >" +
 				"	<span class='" + css.dialogButtonUnsortContainer + "'></span>" +
 				"	<span class='ui-button-text'>" + o.modalDialogCaptionButtonUnsort + "</span>" +
@@ -3438,7 +3438,7 @@
 				css = this.css,
 				$ul = $("#" + this.grid.element[ 0 ].id + "_multiplesorting_modalDialog_unsortedcolumns ul");
 			/* M.H. 12 Feb 2013 Fix for bug #130430 - Related with bug 122446
-			The cruel idea is to cause the IE8 to flush the dialog rendering by just reading the width value */
+			 The cruel idea is to cause the IE8 to flush the dialog rendering by just reading the width value */
 			$ul.css("width");
 			$li = $("<li></li>")
 				.attr("id", self.grid.element[ 0 ].id + "_" + columnIdentifier + "_multiplesorting_unsorted_li")
@@ -3548,7 +3548,7 @@
 
 			if ($("#" + resetButtonId).length === 0) {
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
-				$resetButton = $("<button></button>")
+				$resetButton = $("<button type='button'></button>")
 					.attr("id", resetButtonId)
 					.appendTo($captionButtonContainer);
 
@@ -3560,7 +3560,7 @@
 							{ modalDialogElement: modalDialog, owner: self });
 						if (noCancel) {
 							/* M.H. 21 March 2012 Fix for bug #105464
-							M.H. 28 March 2012 Fix for bug #107039 */
+							 M.H. 28 March 2012 Fix for bug #107039 */
 							self._tempExpr = [  ];
 							for (i = 0; i < cs.length; i++) {
 								/* M.H. 10 Apr 2014 Fix for bug #169650: Missing headers in Sorting dialog after clicking reset button in multiple sorting dialog */
@@ -3674,13 +3674,13 @@
 			if (this.options.persist) {
 				var se;
 				/* M.H. 26 Feb 2014 Fix for bug #165287: Sorting arrow indicator appear after databinding when there are initial sorting settings and persist: true
-				we are using restoreSorting flag to not iterate through all colulmnsetting every time we save sorting expressions
-				only when
-				1. There aren't set sorting expressions
-				2. It is called for the first time we are sorting(after injectGrid is called)*/
+				 we are using restoreSorting flag to not iterate through all colulmnsetting every time we save sorting expressions
+				 only when
+				 1. There aren't set sorting expressions
+				 2. It is called for the first time we are sorting(after injectGrid is called)*/
 				if (this._restoreSorting === undefined || this._restoreSorting) {
 					/* we should delete current sort direction because we do not need to use it for persistence
-					in clearUI it is used and is called appliedSortStyles */
+					 in clearUI it is used and is called appliedSortStyles */
 					$.each(this.options.columnSettings, function (i, setting) {
 						/*jscs:disable*/
 						delete setting.userSet_currentSortDirection;
@@ -3747,7 +3747,7 @@
 		},
 		_applyActiveSortCellStyle: function (data, col) {
 			/* apply active sort style(if sorting is applied) when scrolling grid AND rowVirtualization(columnVirtualization) is enabled
-			when loading new chunk active sort classes should be applied */
+			 when loading new chunk active sort classes should be applied */
 
 			/* M.K. Fix for bug 217283 : Sorting style isn't removed after changing datasource when virtualization = TRUE and persist = FALSE.
 			check if the data source expressions have changed
@@ -3767,7 +3767,7 @@
 		},
 		_couldPreserveData: function () {
 			/* M.H. 5 Mar 2014 Fix for bug #165360: Sorting persistance is not working for the child layouts of the grid
-			it is not working because in setupDataSource in grid framework it is reset dataSource but in hierarchical grid it is no reset grid sorting expressions for child layout datasources */
+			 it is not working because in setupDataSource in grid framework it is reset dataSource but in hierarchical grid it is no reset grid sorting expressions for child layout datasources */
 			return !this.options.persist ||
 				this.grid.dataSource.settings.sorting.expressions !==
 				this.grid._getPersistenceData("sorting", this.grid.element[ 0 ].id);
@@ -3828,7 +3828,7 @@
 			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
 			this.grid.element.bind("iggrid_columnsmoved", this._columnsRearangedHandler);
 			/*if (!isRebind) {
-			M.H. 11 Mar 2014 Fix for bug #166528: Sorting and Filtering does not persist its state, when they are applied to unbound column*/
+			 M.H. 11 Mar 2014 Fix for bug #166528: Sorting and Filtering does not persist its state, when they are applied to unbound column*/
 			if (this.options.persist && this.grid._hasUnboundColumns) {
 				cs = this.options.columnSettings;
 				for (i = 0; i < cs.length; i++) {
@@ -3842,9 +3842,9 @@
 			}
 			this._initDefaultSettings();
 			/*}
-			when we have multi sorting + groupBy AND groupby is defined before sorting in features definition then
-			sorting expressions is equal to dataSource sorting expressions and in ClearUI this.dataSource.sortingExpressions is cleared
-			M.H. 27 Feb 2014 Fix for bug #165268: The group does not retain after dataBind when GroupBy and multiple Sorting are enabled*/
+			 when we have multi sorting + groupBy AND groupby is defined before sorting in features definition then
+			 sorting expressions is equal to dataSource sorting expressions and in ClearUI this.dataSource.sortingExpressions is cleared
+			 M.H. 27 Feb 2014 Fix for bug #165268: The group does not retain after dataBind when GroupBy and multiple Sorting are enabled*/
 			restoreSortingExpr = null;
 			if (this.options.persist && this.grid.element.data("igGridGroupBy") &&
 				this.options.mode !== "single") {

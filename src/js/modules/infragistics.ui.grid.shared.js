@@ -494,7 +494,7 @@
 					$buttonSet = $("<div></div>")
 						.addClass(this.css.buttonset)
 						.appendTo(footer);
-					$buttonOK = $("<button></button>")
+					$buttonOK = $("<button type='button'></button>")
 						.attr("id", this._id("footer_buttonok"))
 						.appendTo($buttonSet);
 					if ($.type(ti)) {
@@ -505,7 +505,7 @@
 						title: o.buttonApplyTitle,
 						disabled: o.buttonApplyDisabled
 					});
-					$buttonCancel = $("<button></button>")
+					$buttonCancel = $("<button type='button'></button>")
 						.attr("id", this._id("footer_buttoncancel"))
 						.appendTo($buttonSet);
 					if ($.type(ti)) {
