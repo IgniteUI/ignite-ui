@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igTreeGridRowSelectors" version="16.1.20161.156">
+<widget name="ui.igTreeGridRowSelectors" version="17.1.20171.430">
   <overview>
     <description>
       <p> rowSelectors 機能ウィジェットは、グリッドの最初の列の左側に配置された行セレクター列をクリックすることで、セルまたは行全体を選択する機能をユーザーに提供します。さらに、ウィジェットは行の番号付け機能や行を選択するためのチェックボックスを備えています。アプリケーションに「ツリーのような」ルック アンド フィールを実装するには、行セレクター機能は、選択とチェックボックスを分割するために構成できます。</p>

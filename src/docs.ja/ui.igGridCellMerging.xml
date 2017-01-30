@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igGridCellMerging" version="16.1.20161.156">
+<widget name="ui.igGridCellMerging" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
         <p>igGrid の結合セル機能は、隣接する行の同じ値を持つセルを結合します。同じ値を持つセルを結合できるため、列を並び替えた後に便利な機能です。

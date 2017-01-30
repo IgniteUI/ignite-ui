@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igPieChart" version="16.1.20161.156">
+<widget name="ui.igPieChart" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
                 <p>igPieChart コントロールは HTML 5 jQuery チャートです。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>

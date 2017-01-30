@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igMaskEditor" version="16.1.20161.156">
+<widget name="ui.igMaskEditor" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
                 <p>igMaskEditor コントロールにより、構成可能なマスク ルールを使用してユーザー入力テキストの書式設定と制約を制御できるようになります。この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>

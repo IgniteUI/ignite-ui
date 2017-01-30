@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igTileManager" version="16.1.20161.156">
+<widget name="ui.igTileManager" version="17.1.20171.430">
   <overview>
     <description>
       <p>igTileManager は、データをタイルに処理して描画するレイアウト コントロールです。タイルはレスポンシブ グリッド レイアウトで表示され、コントロールは各タイルに対応するレイアウト構成を提供します。位置 (行スパンと列スパン) およびディメンション (行位置と列位置) を設定します。</p>

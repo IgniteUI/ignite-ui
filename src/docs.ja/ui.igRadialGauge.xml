@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igRadialGauge" version="16.1.20161.156">
+<widget name="ui.igRadialGauge" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
       <p>データの視覚化やダッシュボードにラジアルゲージを使用し、リッチなスタイルと対話機能を KPI で実現できます。パワフルな円形および半円形のゲージは、時計を使用したダッシュボード、自動車ダッシュボード、航空機コックピットなどを表示することが可能です。</p>

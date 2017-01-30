@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igPivotDataSelector" version="16.1.20161.156">
+<widget name="ui.igPivotDataSelector" version="17.1.20171.430">
   <overview>
     <description>
       <p>igPivotDataSelector はインタラクティブな UI コントロール (jQuery UI ウィジェット) です。データが igPivotGrid に表示される場合、ユーザーがデータ スライスを選択する機能を提供します。データ ソース コンポーネントと操作するヘルパー コントロールです。</p>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igMap" version="16.1.20161.156">
+<widget name="ui.igMap" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
         <p>igMap コントロールは、Infragistics Silverlight xamMap™ コントロールに基づいた HTML5 jQuery マップ コントロールです。このコントロールは、マップ プロバイダー (OpenStreetMap®、Bing® Maps および CloudMade® Maps など) が提供する汎用のマップ データをプロットして、追加のマップ レイヤーを描画する機能を公開します。たとえば、特定のマップの位置をマークして、マップのポイントに情報を表示することができます。シェイプ ファイルを使用して地理的領域の周囲に図形を描画し、マップ領域に添付されたデータ パラメーターに応じて異なる色を使用できます。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>

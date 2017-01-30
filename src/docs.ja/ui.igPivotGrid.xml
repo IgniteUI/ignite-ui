@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igPivotGrid" version="16.1.20161.156">
+<widget name="ui.igPivotGrid" version="17.1.20171.430">
   <overview>
     <description>igPivotGrid コントロールは、<a href="http://en.wikipedia.org/wiki/Pivot_table" target="_blank">ピボット テーブル</a>にデータを表示するためのデータ プレゼンテーション コントロールです。ユーザーは提供されたデータで複雑な解析を実行できます。igPivotGrid は、オンライン解析処理 (OLAP) アプローチを使用して、分かりやすい方法で多次元クエリーの結果を表示します。igPivotGrid コントロールは igOlapFlatDataSource または igOlapXmlaDataSource コンポーネントのインスタンスをデータ ソースとして使用します。</description>
     <screenshot src="images/igPivotGrid.png" />

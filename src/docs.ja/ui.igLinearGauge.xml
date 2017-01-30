@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igLinearGauge" version="16.1.20161.156">
+<widget name="ui.igLinearGauge" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
       igLinearGauge コントロールは、データをリニア ゲージ形式で視覚化する Ignite UI コントロールです。スケールおよび 1 つ以上の比較範囲と比較した主要な値をシンプルで簡潔に表示します。

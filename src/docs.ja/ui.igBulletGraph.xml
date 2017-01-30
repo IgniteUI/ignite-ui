@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igBulletGraph" version="16.1.20161.156">
+<widget name="ui.igBulletGraph" version="17.1.20171.430">
   <overview>
     <description><![CDATA[
       igBulletGraph コントロールは、ブレット グラフでデータを視覚化する Ignite UI コントロールです。このコントロールは、複数の他のメジャーと比較した主要なメジャーをリニア デザインでシンプルに表示します。

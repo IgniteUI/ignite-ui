@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igPivotView" version="16.1.20161.156">
+<widget name="ui.igPivotView" version="17.1.20171.430">
   <overview>
     <description>igPivotView は 2 つのパネルを含むコントロールです。ピボット グリッドおよびデータ セレクターを結合し、スプリッターによって分割されています。ビューは 3 つのコンポーネントを結合します: <a href="ui.igpivotgrid.html">igPivotGrid</a>、<a href="ui.igpivotdataselector.html">igPivotDataSelector</a>、および <a href="ui.igsplitter.html">igSplitter</a>。ピボット グリッドに多次元 (OLAP データ) を処理するためのコントロールです。</description>
     <screenshot src="images/igPivotView.png" />

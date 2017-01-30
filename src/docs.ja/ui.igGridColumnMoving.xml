@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igGridColumnMoving" version="16.1.20161.156">
+<widget name="ui.igGridColumnMoving" version="17.1.20171.430">
   <overview>
     <description><![CDATA[ 
         <p>igGrid コントロールおよび igHierarchicalGrid コントロールはどちらも、グリッド内の列移動機能を備えています。列移動機能を使用すると、グリッドの列の順序を変更できます。列移動機能は 2 つのモードがあります:</p>

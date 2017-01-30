@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igSplitter" version="16.1.20161.156">
+<widget name="ui.igSplitter" version="17.1.20171.430">
   <overview>
     <description><![CDATA[<p>スプリッターは、レイアウトを 2 つのパネルに分割する jQuery UI に基づくウィジェットです。エンド ユーザーがスプリッター バーを使用してパネルを展開または縮小し、パネルをサイズ変更する機能を提供します。</p>]]></description>
     <screenshot src="images/igSplitter.png" />

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igBaseChart" version="16.1.20161.156">
+<widget name="ui.igBaseChart" version="17.1.20171.430">
   <overview>
     <description>これは igSparkline、igFunnelChart、および igDoughnutChart の基本ウィジェットです。派生したウィジェットによって実装されるオプション、メソッド、イベント、および CSS クラスを含みます。継承する必要があります。 igBaseChart のコード例を使用する場合、「igBaseChart」を実際に使用するチャート ウィジェットと置き換えます。</description>
     <screenshot src="images/clear.png" />

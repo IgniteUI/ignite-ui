@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<widget name="ui.igGridColumnFixing" version="16.1.20161.156">
+<widget name="ui.igGridColumnFixing" version="17.1.20171.430">
   <overview>
     <description><![CDATA[ 
     <p>igGrid コントロールは、グリッドの列固定機能があります。列固定機能はグリッドの右または左に列を固定し、常に列を表示することができます。</p>
