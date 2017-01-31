@@ -3361,16 +3361,16 @@ $(".selector").igDataChart({
               <description>統合された項目は最小値を使用して配置されます。</description>
             </choice>
             <choice name="median" type="string">
-              <description>統合された項目は中央値を使用して配置します。</description>
+              <description>統合された項目は中央値を使用して配置されます。</description>
             </choice>
             <choice name="relativeMinimum" type="string">
-              <description>統合された項目が相対する軸の参照値に一番近い値を使用して配置します。</description>
+              <description>統合された項目は相対する軸の参照値に一番近い値を使用して配置されます。</description>
             </choice>
             <choice name="relativeMaximum" type="string">
-              <description>連結された項目が相対する軸の参照値に一番遠い値を使用して配置します。</description>
+              <description>統合された項目は相対する軸の参照値に一番遠い値を使用して配置されます。</description>
             </choice>
           </choices>
-          <description>単一の視覚要素に連結されたデータ項目の配置ロジックを決定するための値を取得または設定します。</description>
+          <description>単一の視覚要素に統合されたデータ項目の配置ロジックを決定するための値を取得または設定します。</description>
           <codeSamples>
             <![CDATA[
           $(".selector").igDataChart({
