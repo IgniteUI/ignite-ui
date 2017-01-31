@@ -112,19 +112,19 @@
     <option name="dataMode" type="enumeration" defValue="date">
       <choices>
         <choice name="date" type="string">
-          <description>The value method returns a Date object. When this mode is set the value sent to the server on submit is serialized as ISO 8061 string with local time and zone values by default.</description>
+          <description>value メソッドは Date オブジェクトを返します。このモードが設定される場合、サーバーに送信される値がデフォルトでローカル時間およびゾーン値と ISO 8061 文字列としてシリアル化されます。</description>
         </choice>
         <choice name="displayModeText" type="string">
-          <description>The "text" in display mode (no focus) format (pattern) is used to be send to the server and is returned from the value() method (returns a string object).</description>
+          <description>表示モード (フォーカスなし) 形式 (パターン) の「テキスト」はサーバーに送信され、value() メソッドから文字列オブジェクトとして返されます。</description>
         </choice>
         <choice name="editModeText" type="string">
-          <description>The "text" in edit mode (focus) format (pattern) is used to be send to the server and is returned from the value() method (returns a string object).</description>
+          <description>編集モード (フォーカス) 形式 (パターン) の「テキスト」はサーバーに送信され、value() メソッドから文字列オブジェクトとして返されます。</description>
         </choice>
       </choices>
       <description>
-        Gets/Sets the value type returned by the get of value() method and option. Also affects how the value is stored for form submit.
-        The <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> option can be used to output an UTC ISO string instead.
-        For example 10:00 AM from a client with local offset of 5 hours ahead of GMT will be serialized as:
+        value() メソッドおよびオプションの取得で返される値の方を取得または設定します。フォームの送信のために値が保存される方法に影響します。
+        <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> オプションを使用すると、その代わりに UTC ISO 文字列を出力します。
+        たとえば、GMT から 5 時のローカル オフセットを持つクライアントからの「10:00」値は以下のようにシリアル化します。
         "2016-11-11T10:00:00+05:00".
       </description>
       <codeSamples><![CDATA[ 
@@ -183,7 +183,7 @@
       ]]></codeSamples>
     </option>
     <option name="displayTimeOffset" type="object" defValue="null">
-      <description>Gets/Sets time zone offset from UTC, in minutes. The client date values are displayed with this offset instead of the local one.<![CDATA[<br/>]]>			Note: It is recommended that this option is used with an UTC value (e.g. "2016-11-03T14:08:08.504Z") so the outcome is consistent.<![CDATA[<br/>]]>				Values with ambiguous time zone could map to unpredictable times depending on the user agent local zone.</description>
+      <description>UTC からのタイム ゾーン オフセットを分で取得または設定します。クライアント側の日付値は、ローカル オフセットの代わりにこのオフセットで表示されます。<![CDATA[<br/>]]>			注: 結果を統一するため、このオプションを UTC 値 (例: "2016-11-03T14:08:08.504Z") と使用することを推薦します。<![CDATA[<br/>]]>				あいまいタイム ゾーンの値がユーザー エージェントのローカル ゾーンに基づいて別の時間にマップする可能性があります。</description>
       <codeSamples>
         <![CDATA[ 
 				//Initialize
@@ -197,7 +197,7 @@
       </codeSamples>
     </option>
     <option name="enableUTCDates" type="bool" defValue="false">
-      <description>Enables/Disables serializing client date as UTC ISO 8061 string instead of using the local time and zone values.<![CDATA[<br/>]]>				The option is only applied in "date" <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:dataMode" target="_blank">dataMode</a>]]>.</description>
+      <description>ローカル時間およびゾーン値の使用の代わりにクライアント側の日付を UTC ISO 8061 文字列としてのシリアル化を有効/無効にします。<![CDATA[<br/>]]>				このオプションは "date" <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:dataMode" target="_blank">dataMode</a>]]> のみで適用されます。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igDateEditor({
@@ -460,7 +460,7 @@
       ]]></codeSamples>
     </option>
     <option name="spinDelta" type="number" defValue="1">
-      <description>Gets/Sets delta-value which is used to increment or decrement the editor date on spin actions.<![CDATA[<br/>]]>				When not editing (focused) the delta is applied on the day if available in the input mask or the lowest available period.<![CDATA[<br/>]]>				When in edit mode the time period, where the cursor is positioned, is incremented or decremented with the defined delta value.<![CDATA[<br/>]]>				The value can be only a positive integer number, otherwise it will be set as 1, or in the cases with double or float the the whole part will be taken.</description>
+      <description>スピン アクションでにエディター日付を増減するために使用されるデルタ値を取得または設定します。<![CDATA[<br/>]]>				編集モードでないが、フォーカスを持つ場合、入力マスクで利用可能な場合に日にデルタが適用されます。利用可能でない場合、一番短い期間に適用されます。<![CDATA[<br/>]]>				編集モードで、カーソルが配置される時間期間が定義されたデルタ値によって増加または減少されます。<![CDATA[<br/>]]>				値を正の整数のみに設定できます。それ以外の場合、1 に設定されます。double または float の場合、数値の整数部分が使用されます。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igDateEditor({
@@ -968,7 +968,7 @@
       ]]></codeSamples>
     </method>
     <method name="getSelectedDate">
-      <description>Gets selected date as a date object. This method can be used when dataMode is set as either displayModeText or editModeText.<![CDATA[<br/>]]>			In such cases the value() method will not return date object and getSelectedDate() can be used to replace that functionality.</description>
+      <description>選択した日付を date オブジェクトとして取得します。このメソッドは、dataMode が displayModeText または editModeText に設定される場合のみに利用可能です。<![CDATA[<br/>]]>			この場合、value() メソッドは日付オブジェクトを返さずに、機能の置き換えとして getSelectedDate() を使用できます。</description>
       <codeSamples><![CDATA[ 
         $(".selector").igDateEditor("getSelectedDate");
       ]]></codeSamples>
@@ -1041,7 +1041,7 @@
       <param name="end" type="number" optional="false">				選択の終了。</param>
     </method>
     <method name="selectDate">
-      <description>Sets selected date. This method can be used when dataMode is set as either displayModeText or editModeText.<![CDATA[<br/>]]>			In such cases the value() cannot accept a date object as a new value and getSelectedDate() can be used to replace that functionality.</description>
+      <description>選択された日付を設定します。このメソッドは、dataMode が displayModeText または editModeText に設定される場合のみに利用可能です。<![CDATA[<br/>]]>			この場合、value() メソッドは日付オブジェクトを新しい値として受け取らず、機能の置き換えとして getSelectedDate() を使用できます。</description>
       <codeSamples><![CDATA[ 
         $(".selector").igDateEditor("selectDate", new Date (2016, 2, 3));
       ]]></codeSamples>

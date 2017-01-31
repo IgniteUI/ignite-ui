@@ -577,7 +577,7 @@
 			</codeSamples>
 		</event>
     <event name="resized" cancel="false">
-      <description>Event which is raised after the igScroll has finished resizing.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.</description>
+      <description>igScroll のサイズ変更が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得してください。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
 				//Delegate
@@ -594,7 +594,7 @@
       </codeSamples>
     </event>
     <event name="resizing" cancel="true">
-      <description>Event which is raised when the igScroll detects that the element is reizing.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.</description>
+      <description>igScroll は要素がサイズ変更されていることを検出するときに発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得してください。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
 				//Delegate
@@ -736,14 +736,14 @@
 		<class name="horizontalScrollTrack" value="igscroll-htrack">カスタム水平スクロールバーのトラックに適用されるクラス。</class>
 		<class name="nativeHScrollInner" value="igscroll-hnative-inner">ネイティブ水平スクロールバーの内部要素に適用されるクラス。</class>
 		<class name="nativeHScrollOuter" value="igscroll-hnative-outer">ネイティブ水平スクロールバーの外部要素に適用されるクラス。</class>
-    <class name="nativeScrollFiller" value="igscroll-filler">Classes applied to the fill element that cover the area between the scrollbars.</class>
+    <class name="nativeScrollFiller" value="igscroll-filler">スクロールバーの間の領域の塗りつぶし要素に適用されるクラス。</class>
 		<class name="nativeVScrollInner" value="igscroll-vnative-inner">ネイティブ垂直スクロールバーの内部要素に適用されるクラス。</class>
 		<class name="nativeVScrollOuter" value="igscroll-vnative-outer">ネイティブ垂直スクロールバーの外部要素に適用されるクラス。</class>
 		<class name="scrollableElem" value="igscroll-scrollable">igScroll がインスタンスを作成する要素に適用されるクラス。</class>
 		<class name="scrollContainer" value="igscroll-container">スクロール コンテナーに適用されるクラス。</class>
 		<class name="scrollContent" value="igscroll-content">スクロール コンテンツ ラッパーに適用されるクラス。</class>
-    <class name="syncedElemContentH" value="igscroll-hsynced-content">Classes applied to an element that wraps the content of horizontally linked element.</class>
-    <class name="syncedElemContentV" value="igscroll-vsynced-content">Classes applied to an element that wraps the content of vertically linked element.</class>
+    <class name="syncedElemContentH" value="igscroll-hsynced-content">水平方向にリンクされる要素のコンテンツを折り返す要素に適用されるクラス。</class>
+    <class name="syncedElemContentV" value="igscroll-vsynced-content">垂直方向にリンクされる要素のコンテンツを折り返す要素に適用されるクラス。</class>
     <class name="touchScrollableElem" value="igscroll-touchscrollable">igScroll がインスタンスを作成する要素に適用されるタッチ スクロールに関連するクラス。</class>
 		<class name="verticalScrollArrow" value="igscroll-varrow">カスタム垂直スクロールバーの矢印に適用されるクラス。</class>
 		<class name="verticalScrollArrowDown" value="igscroll-downarrow">カスタム垂直スクロールバーの下矢印に適用されるクラス。</class>

@@ -942,7 +942,7 @@
     <class name="borderFooter" value="ig-layout-border-footer">境界線レイアウトのフッター領域に適用されるクラス。</class>
     <class name="borderHeader" value="ig-layout-border-header">境界線レイアウトのヘッダー領域に適用されるクラス。</class>
     <class name="borderItem" value="ig-layout-border-item">レイアウトのタイプが境界線の場合に特定のレイアウト項目に適用されるクラス。</class>
-    <class name="borderItemHidden" value="ig-layout-border-item-hidden">Classes applied to the hidden individual layout item, when layout is of border type.</class>
+    <class name="borderItemHidden" value="ig-layout-border-item-hidden">レイアウトのタイプが境界線の場合に特定の非表示のレイアウト項目に適用されるクラス。</class>
     <class name="borderLeft" value="ig-layout-border-left">境界線レイアウトの左領域に適用されるクラス。</class>
     <class name="borderRight" value="ig-layout-border-right">境界線レイアウトの右領域に適用されるクラス。</class>
     <class name="container" value="ig-layout">レイアウト マネージャー ウィジェットがインスタンス化されたメイン コンテナー要素に適用されるクラス。</class>

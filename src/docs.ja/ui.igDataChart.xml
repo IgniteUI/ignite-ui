@@ -9644,9 +9644,9 @@ $(".selector").igDataChart("endTiledZoomingIfRunning");
       <codeSamples><![CDATA[ $(".selector").igDataChart("flush"); ]]></codeSamples>
     </method>
     <method name="getActualInterval">
-      <description>Gets the actual interval of the target numeric or date time axis.</description>
+      <description>ターゲットの数値または日時軸の実際の間隔を取得します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
-      <param name="targetName" type="string" optional="false">			The name of the axis from which to get the interval.</param>
+      <param name="targetName" type="string" optional="false">			間隔を取得する軸の名前。</param>
     </method>
     <method name="getActualMaximumValue">
       <description>ターゲットの数値または日時軸の実際の最大値を取得します。</description>

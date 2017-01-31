@@ -775,15 +775,15 @@ $(".selector").igBulletGraph("option", "rangeToolTipTemplate", "myRangeToolTipTe
       ]]></codeSamples>
     </option>
     <option name="scaleBackgroundBrush" type="string" defValue="null">
-      <description>Gets or sets the background brush for the scale.</description>
+      <description>スケールの背景ブラシを取得または設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="scaleBackgroundOutline" type="string" defValue="null">
-      <description>Gets or sets the background outline for the scale.</description>
+      <description>スケールの背景アウトラインを取得または設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="scaleBackgroundThickness" type="number" defValue="1">
-      <description>Gets or sets the background outline thickness for the scale.</description>
+      <description>スケールの背景アウトラインの太さを取得または設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="scaleEndExtent" type="number" defValue="0.95">
