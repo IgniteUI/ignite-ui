@@ -181,7 +181,7 @@
 			var maxZ = 10000, rOffset, self = this,
 				scrollLeft, scrollTop, pageLeft, pageTop, pageRight,
 				pageBottom, pos, h, w, bh, bw, mdW, mdH, caption,
-				content, footer, modalDialogTop, modalDialogLeft,
+				content, footer, buttonSet, modalDialogTop, modalDialogLeft,
 				noCancel = true,
 				modalDialog = this.element,
 				block,
@@ -333,6 +333,7 @@
 				caption = modalDialog.children("div.ui-dialog-titlebar");
 				content = modalDialog.children("div.ui-dialog-content");
 				footer = modalDialog.children("div.ui-dialog-buttonpane");
+				buttonSet = footer.children(".ui-dialog-buttonset");
 				content.css("height", modalDialog.height() - caption.outerHeight() -
 					(content.outerHeight() - content.height()) - footer.outerHeight());
 				/* M.H. 9 March 2012 Fix for bug #104366 */
@@ -340,6 +341,12 @@
 					/* M.H. 19 Nov 2015 Fix for bug 209768: Wrong element on focus using keyboard navigation on Feature Chooser */
 					.attr("tabIndex", $.type(ti) === "number" ? ti : 0)
 					.css({ width: "" });
+				if (!$.ig.util.isTouch) {
+					modalDialog.resizable({
+						minHeight: modalDialog.outerHeight() / 2,
+						minWidth: buttonSet.width() + (content.outerWidth() - content.width())
+					});
+				}
 			}
 		},
 		_getAnimationDuration: function () {
@@ -602,9 +609,7 @@
 					/* M.H. 22 May 2014 Fix for bug #162225: Allow Users to Position the
 					igGrid Advanced Filter Dialog Anywhere in Browser Window */
 					modalDialog.resizable({
-						alsoResize: modalDialogContent,
-						minHeight: modalDialog.outerHeight() / 4,
-						minWidth: modalDialog.outerWidth() / 2
+						alsoResize: modalDialogContent
 					});
 					/* M.H. 9 June 2014 Fix for bug #173021: Resizing the edit template
 					causes it to shrink when grid height is less. if we use containment
