@@ -2165,11 +2165,11 @@
 						typeof this._vdisplaycontainer().data("igScroll")._onElementMutation ===
 							"function") {
 						this._vdisplaycontainer().data("igScroll")._onElementMutation([{ attributeName: "style" }]);
-					} else {
+					} else if (typeof this.scrollContainer().data("igScroll")._onElementMutatio ===
+							"function") {
 						this.scrollContainer().data("igScroll")._onElementMutation([{ attributeName: "style" }]);
 					}
-				} else if (typeof this._vdisplaycontainer().data("igScroll")._onElementMutation ===
-							"function") {
+				} else {
 					throw new Error($.ig.Grid.locale.optionChangeNotScrollingGrid.replace("{optionName}", key));
 				}
 			} else if (key === "height") {
