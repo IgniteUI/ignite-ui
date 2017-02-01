@@ -2159,14 +2159,17 @@
 					/* M.H. 7 Jun 2016 Fix for bug 220337: Resizing grid in pixels causes white line to appear in the unfixed area when fixing direction is right and virtualization is enabled */
 					this._fireInternalEvent("_gridWidthChanged");
 					/* S.K. 17 Jan 2017 Fix for bug 225771: Resizing the grid does not update the scrollbars*/
-					if (this.options.virtualization === true ||
+					if ((this.options.virtualization === true ||
 						this.options.rowVirtualization === true ||
-						this.options.columnVirtualization) {
+						this.options.columnVirtualization) &&
+						typeof this._vdisplaycontainer().data("igScroll")._onElementMutation ===
+							"function") {
 						this._vdisplaycontainer().data("igScroll")._onElementMutation([{ attributeName: "style" }]);
 					} else {
 						this.scrollContainer().data("igScroll")._onElementMutation([{ attributeName: "style" }]);
 					}
-				} else {
+				} else if (typeof this._vdisplaycontainer().data("igScroll")._onElementMutation ===
+							"function") {
 					throw new Error($.ig.Grid.locale.optionChangeNotScrollingGrid.replace("{optionName}", key));
 				}
 			} else if (key === "height") {
@@ -7228,11 +7231,9 @@
 						(this.options.virtualization === true ||
 							this.options.rowVirtualization === true)) {
 						this._vdisplaycontainer().igScroll("refresh");
-						this._vdisplaycontainer().igScroll("option", "scrollLeft", 0);
 						this._vdisplaycontainer().igScroll("option", "scrollWidth", this._calculateContainerWidth());
 					} else if (this.scrollContainer().data("igScroll")) {
 						this.scrollContainer().igScroll("refresh");
-						this.scrollContainer().igScroll("option", "scrollLeft", 0);
 					}
 
 				}

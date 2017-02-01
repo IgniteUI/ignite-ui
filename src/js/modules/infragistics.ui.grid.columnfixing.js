@@ -704,12 +704,12 @@
 				}
 			} else if ($(".igscroll-hcontainer", this.grid.container()).length &&
 				!this.grid._vdisplaycontainer().length) {
-					if (this.grid.fixedBodyContainer().length) {
+				if (this.grid.fixedBodyContainer().length) {
 						$(".igscroll-hcontainer", this.grid.container())
-							.css("left", this.grid.fixedBodyContainer().width());
-					} else {
+						.css("left", this.grid.fixedBodyContainer().width());
+				} else {
 						$(".igscroll-hcontainer", this.grid.container()).css("left", "");
-					}
+				}
 			}
 			return res;
 		},
@@ -1584,11 +1584,11 @@
 				at: aObj.at.dIndex
 			});
 			if (grid.element.igScroll !== undefined) {
-				this._updateIgScroll();
+				this._updateIgScroll(true);
 			}
 			return res;
 		},
-		_updateIgScroll: function () {
+		_updateIgScroll: function (applySettings) {
 			var grid = this.grid,
 				scrollContainer = this._containers.body.unfixedContainer,
                 fixedContainer = this._containers.body.fixedContainer,
@@ -1596,13 +1596,14 @@
                 verticalSrollContainer;
 
 			/* S.K. When fixing or unfixing scrollTop and scrollLeft should be 0. This means the same for initially fixed columns as well. */
+			/* Scroll settings are only applied when fixing/unfixing a column*/
 			scrollSettings.scrollTop = 0;
 			scrollSettings.scrollLeft = 0;
 			/* If we have igScroll on the scrollContainer link the proper elements and reinitialize */
 			if (scrollContainer.data("igScroll")) {
 				scrollContainer.igScroll("refresh");
 				if (this._containers.body.fixedTable.length > 0) {
-					scrollContainer.igScroll("option", "syncedElemsV", [ this._containers.body.fixedTable ]);
+				scrollContainer.igScroll("option", "syncedElemsV", [ this._containers.body.fixedTable ]);
 				}
 
 				if (grid.options.virtualization === true || grid.options.rowVirtualization === true) {
@@ -1617,19 +1618,23 @@
 
 					/* Set igScroll settings when having virtualization after all is rendered*/
 					scrollContainer.on("iggridrendered", function () {
+						if (applySettings) {
 						scrollContainer.igScroll("option", scrollSettings);
+						}
 						/* When there are initially fixed columns with virtualization this makes sure the vertical scrollbar has proper height */
 						grid._enableVirtualTouchScrollbars(scrollContainer);
 					});
 				} else {
-					scrollContainer.igScroll("option", scrollSettings);
+					if (applySettings) {
+						scrollContainer.igScroll("option", scrollSettings);
+					}
 
 					/* Updating igScroll's scrollbar in non virtualization scenarios */
 					if ($(".igscroll-hnative-outer", grid.container()).length) {
 						$(".igscroll-hnative-outer", grid.container()).css("left", fixedContainer.width());
 					} else if ($(".igscroll-hcontainer", grid.container()).length) {
 						$(".igscroll-hcontainer", grid.container()).css("left", fixedContainer.width());
-					}
+				}
 				}
 			} else {
 				/* Wait until the scroll igScroll is instanciated and update then all again */
@@ -1648,7 +1653,9 @@
 					/* S.K. 9 Aug 2016 Prevents smooth use of native vertical scrollbar due to element syncing */
 					fixedContainer.igScroll("option", "syncedElemsV", [ this._containers.body.unfixedTable ]);
 				}
+				if (applySettings) {
 				fixedContainer.igScroll("option", scrollSettings);
+				}
 			} else {
 				/* Wait until the scroll igScroll is instanciated and update then all again */
 				fixedContainer.bind("igscrollrendered", $.proxy(this._onIgScrollCreated, this));
