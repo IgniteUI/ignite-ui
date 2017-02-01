@@ -8,7 +8,7 @@
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
@@ -406,6 +406,96 @@
 						$("#grid_fixHide").igGrid("destroy").remove()
 					}, 100);
 				}, 100);
+			});
+			
+			//Bug 231766 (Horizontal scroll position is reset when Paging, Sorting, Filtering and Hiding.)
+			test( "Test hiding unfixed column when there is fixed column doesn't reset scroll position", function () {
+				$('<table id="grid_fixHide"></table>').appendTo($("#gridContainer")).igGrid({
+					dataSource: namedData,
+					height: "400px",
+					width: "500px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "300px" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "300px" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "300px" },
+						{ headerText: "Seller", key: "Seller", dataType: "string", width: "300px" },
+					],
+					autoCommit: true,
+					//rowVirtualization: true,
+					//virtualizationMode: "continuous",
+					autofitLastColumn: false,
+					features: [
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{
+									columnKey: "ProductID",
+									isFixed: true
+								}
+							]
+						},
+						{
+							name: "Hiding"
+						}
+					]
+				});
+
+				equal($("#grid_fixHide_hscroller").scrollLeft(), 0, "Initial horizontal scroll position of the unfixed area is at 0.");
+				
+				//1. Scroll to the right
+				$("#grid_fixHide_hscroller").scrollLeft(300);
+				equal($("#grid_fixHide_hscroller").scrollLeft(), 300, "The scroll position of the unfixed area is changed");
+				
+				//2. Hide a column
+				$.ig.testingCF.hideColumn("grid_fixHide", 'UnitPrice');
+				equal($("#grid_fixHide_hscroller").scrollLeft(), 300, "The scroll position of the unfixed area after hiding a column is unchanged.");
+				$("#grid_fixHide").igGrid("destroy").remove();
+			});
+			
+			//Bug 231766 (Horizontal scroll position is reset when Paging, Sorting, Filtering and Hiding.)
+			test( "Test hiding unfixed column when there is fixed column doesn't reset scroll position with virtualization", function () {
+				$('<table id="grid_fixHide"></table>').appendTo($("#gridContainer")).igGrid({
+					dataSource: namedData,
+					height: "400px",
+					width: "500px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "300px" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "300px" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "300px" },
+						{ headerText: "Seller", key: "Seller", dataType: "string", width: "300px" },
+					],
+					autoCommit: true,
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					autofitLastColumn: false,
+					features: [
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{
+									columnKey: "ProductID",
+									isFixed: true
+								}
+							]
+						},
+						{
+							name: "Hiding"
+						}
+					]
+				});
+
+				equal($("#grid_fixHide_horizontalScrollContainer").scrollLeft(), 0, "Initial horizontal scroll position of the unfixed area is at 0.");
+				
+				//1. Scroll to the right
+				$("#grid_fixHide_horizontalScrollContainer").scrollLeft(300);
+				equal($("#grid_fixHide_horizontalScrollContainer").scrollLeft(), 300, "The scroll position of the unfixed area is changed");
+				
+				//2. Hide a column
+				$.ig.testingCF.hideColumn("grid_fixHide", 'UnitPrice');
+				equal($("#grid_fixHide_horizontalScrollContainer").scrollLeft(), 300, "The scroll position of the unfixed area after hiding a column is unchanged.");
+				$("#grid_fixHide").igGrid("destroy").remove();
 			});
 		});
 	</script>

@@ -9,7 +9,7 @@
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
@@ -19,7 +19,7 @@
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
-    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
@@ -34,7 +34,7 @@
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
-    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnmoving.js"></script>
 	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
 	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
@@ -286,6 +286,95 @@
 						"The fixed container headers is misaligned");
 					start();
 				}, 400);
+			});
+			
+			
+			//Bug 231766 (Horizontal scroll position is reset when Paging, Sorting, Filtering and Hiding.)
+			test( "Test sorting unfixed column when there is fixed column doesn't reset scroll position", function () {
+				$('<table id="grid_fixSort"></table>').appendTo($(".mainContainer")).igGrid({
+					dataSource: namedData,
+					height: "400px",
+					width: "500px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "300px" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "300px" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "300px" },
+						{ headerText: "Seller", key: "Seller", dataType: "string", width: "300px" },
+					],
+					autoCommit: true,
+					autofitLastColumn: false,
+					features: [
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{
+									columnKey: "ProductID",
+									isFixed: true
+								}
+							]
+						},
+						{
+							name: "Sorting"
+						}
+					]
+				});
+
+				equal($("#grid_fixSort_hscroller").scrollLeft(), 0, "Initial horizontal scroll position of the unfixed area is at 0.");
+				
+				//1. Scroll to the right
+				$("#grid_fixSort_hscroller").scrollLeft(300);
+				equal($("#grid_fixSort_hscroller").scrollLeft(), 300, "The scroll position of the unfixed area is changed");
+				
+				//2. Sort a column
+				sortColumn("grid_fixSort", 'UnitPrice');
+				equal($("#grid_fixSort_hscroller").scrollLeft(), 300, "The scroll position of the unfixed area after sorting a column is unchanged.");
+				$("#grid_fixSort").igGrid("destroy").remove();
+			});
+			
+			//Bug 231766 (Horizontal scroll position is reset when Paging, Sorting, Filtering and Hiding.)
+			test( "Test sorting unfixed column when there is fixed column doesn't reset scroll position with virtualization", function () {
+				$('<table id="grid_fixSort"></table>').appendTo($(".mainContainer")).igGrid({
+					dataSource: namedData,
+					height: "400px",
+					width: "500px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "300px" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "300px" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "300px" },
+						{ headerText: "Seller", key: "Seller", dataType: "string", width: "300px" },
+					],
+					autoCommit: true,
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					autofitLastColumn: false,
+					features: [
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{
+									columnKey: "ProductID",
+									isFixed: true
+								}
+							]
+						},
+						{
+							name: "Sorting"
+						}
+					]
+				});
+
+				equal($("#grid_fixSort_horizontalScrollContainer").scrollLeft(), 0, "Initial horizontal scroll position of the unfixed area is at 0.");
+				
+				//1. Scroll to the right
+				$("#grid_fixSort_horizontalScrollContainer").scrollLeft(300);
+				equal($("#grid_fixSort_horizontalScrollContainer").scrollLeft(), 300, "The scroll position of the unfixed area is changed");
+				
+				//2. Sort a column
+				sortColumn("grid_fixSort", 'UnitPrice');
+				equal($("#grid_fixSort_horizontalScrollContainer").scrollLeft(), 300, "The scroll position of the unfixed area after sorting a column is unchanged.");
+				$("#grid_fixSort").igGrid("destroy").remove();
 			});
 		});
 
