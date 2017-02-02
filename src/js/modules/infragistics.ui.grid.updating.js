@@ -6179,7 +6179,8 @@
 				"iggridvirtualrendering.updating": this._gridHandlers.virtualFrameChanging,
 				"iggridvirtualrecordsrender.updating": this._gridHandlers.virtualFrameChanged,
 				"iggridcolumnscollectionmodified.updating": this._gridHandlers.columnsCollectionModified,
-				"iggridheaderrendering.updating": this._gridHandlers.headerRendering
+				"iggridheaderrendering.updating": this._gridHandlers.headerRendering,
+				"iggriddatabinding": this._gridHandlers.gridDataRendering
 			});
 			if (this.options.enableAddRow) {
 				this.grid.element.off({
@@ -6207,7 +6208,8 @@
 				"iggridvirtualrendering.updating": this._gridHandlers.virtualFrameChanging,
 				"iggridvirtualrecordsrender.updating": this._gridHandlers.virtualFrameChanged,
 				"iggridcolumnscollectionmodified.updating": this._gridHandlers.columnsCollectionModified,
-				"iggridheaderrendering.updating": this._gridHandlers.headerRendering
+				"iggridheaderrendering.updating": this._gridHandlers.headerRendering,
+				"iggriddatabinding": this._gridHandlers.gridDataRendering
 			});
 			if (this.options.enableAddRow) {
 				this.grid.element.on({
