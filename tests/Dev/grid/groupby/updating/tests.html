@@ -17,7 +17,7 @@
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+	 <link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
 	<!--<script type="text/javascript" src="../../qunit/jquery.js"></script>
 	<script type="text/javascript" src="../../qunit/jquery.tmpl.js"></script>
@@ -30,7 +30,7 @@
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.tree-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	 <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 
 
 	<!--JS Debug-->
@@ -45,7 +45,7 @@
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
-    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
+	 <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
@@ -125,6 +125,31 @@
 				ok($trs.last().prev().find(">td").eq(1).text() === "Units in Stock: Units In Stock 1 (1)" &&
 					$trs.last().find(">td").eq(2).text() === "Units In Stock 1",
 					"Test content of last grouped row and last data row after cell is updated and grouped column is sorted");
+			});
+			//Bug 231300 - Newly added rows are with wrong indentation when Paging and GroupBy are enabled
+			test("Test new row's indentation while there is a grouped column and Paging is enabled", function () {
+				var options = {
+					autoCommit: true,
+					features: [
+						{
+							name: "GroupBy",
+							columnSettings: [{
+								columnKey: "UnitsInStock",
+								isGroupBy: true
+							}]
+						},
+						{
+							name: "Updating"
+						},
+						{
+							name: "Paging"			
+						}
+					]
+				};
+				$("#grid").igGrid("destroy");
+				createGrid(options, "grid", 20);
+				$("#grid").igGridUpdating("addRow", { ProductID: 1000 });
+				ok($("#grid").find("tr[data-id=1000]").children("td.ui-iggrid-nongrouprowemptycell").length > 0, "Newly added row has indentation");
 			});
 			/*test("Add new row", function () {
 				var $trs, $td, keyDown = jQuery.Event("keydown");
