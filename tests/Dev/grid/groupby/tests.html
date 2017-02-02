@@ -2964,6 +2964,53 @@
 			}
 		});
 
+		//bug 231864
+
+		test("Test if exception is thrown if group is ungrouped while there are pending changes.", 1, function () {
+						var data = [
+			  { "ID": 1, "Name": "John Smith", "Age": 45, "active": true },
+			  { "ID": 2, "Name": "Mary Johnson", "Age": 32, "active": true },
+			  { "ID": 3, "Name": "Bob Ferguson", "Age": 27, "active": false }
+			], errorMessage;
+			stop();
+			createGrid({
+				autoGenerateColumns: true,
+				autoCommit: false,
+				primaryKey: "ID",
+				dataSource: data,
+				height: "300px",
+				width: '800px',
+				columns: [
+					{ headerText: "ID", key: "ID", width: "150px", dataType: "number" },
+					{ headerText: "Name", key: "Name", dataType: "String" },
+					{ headerText: "Age",  key: "Age", dataType: "number" },
+					{ headerText: "active",  key: "active", dataType: "bool" }
+				],
+				features: [
+					{
+						name: "GroupBy",
+						columnSettings: [
+							{ columnKey: "active", isGroupBy: true }
+						]
+					},
+					{ name: "Updating"}
+				],
+				rendered: function() {
+					start();
+				}
+			});
+
+			$("#grid").igGridUpdating("addRow", { "ID": 4, "Name": "Bob Ferguson1", "Age": 27, "active": false });
+			try {
+				$("#grid").igGridGroupBy("ungroupAll");
+			} catch (e) {
+				errorMessage = e.message;
+			}
+			equal(errorMessage, 
+				"Grid has pending transactions which may affect rendering of data. To prevent exception, application may enable autoCommit option of igGrid, or it should process dataDirty event of igGridUpdating and return false. While processing that event, application also may do commit() data in igGrid.",
+				"The correct error message should be displayed.");
+		});
+
 		function createGridWithoutWidth(opts) {
 		    var gridId = 'grid', $grid, defOpts, namedData = [], i;
 		    // generate DataSource
