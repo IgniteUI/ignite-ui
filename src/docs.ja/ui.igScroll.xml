@@ -560,7 +560,7 @@
 	</options>
 	<events>
 		<event name="rendered" cancel="false">
-			<description>スクローラーがすべて描画された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得してください。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。</description>
+			<description>スクローラーがすべて描画された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。</description>
 			<codeSamples>
 				<![CDATA[ 
 				//Delegate
@@ -577,7 +577,7 @@
 			</codeSamples>
 		</event>
     <event name="resized" cancel="false">
-      <description>igScroll のサイズ変更が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得してください。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。</description>
+      <description>igScroll のサイズ変更が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
 				//Delegate
@@ -594,7 +594,7 @@
       </codeSamples>
     </event>
     <event name="resizing" cancel="true">
-      <description>igScroll は要素がサイズ変更されていることを検出するときに発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得してください。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。</description>
+      <description>igScroll は要素がサイズ変更されていることを検出するときに発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。</description>
       <codeSamples>
         <![CDATA[ 
 				//Delegate
@@ -611,7 +611,7 @@
       </codeSamples>
     </event>
 		<event name="scrolled" cancel="false">
-			<description>スクロールが停止した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得してください。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.smallIncrement を使用してコンテンツが矢印でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上矢印/左、1 - 下矢印/右。<![CDATA[<br/>]]>				args.bigIncrement を使用してコンテンツがスクロールバー トラック領域でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上スクロール/左、1 - 下スクロール/右。<![CDATA[<br/>]]>				args.horizontal を使用してスクロールに使用されている軸を取得します。horizontal(true) または vertical(false)。</description>
+			<description>スクロールが停止した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.smallIncrement を使用してコンテンツが矢印でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上矢印/左、1 - 下矢印/右。<![CDATA[<br/>]]>				args.bigIncrement を使用してコンテンツがスクロールバー トラック領域でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上スクロール/左、1 - 下スクロール/右。<![CDATA[<br/>]]>				args.horizontal を使用してスクロールに使用されている軸を取得します。horizontal(true) または vertical(false)。</description>
 			<codeSamples>
 				<![CDATA[ 
 				//Delegate
@@ -634,7 +634,7 @@
 			</codeSamples>
 		</event>
 		<event name="scrolling" cancel="true">
-			<description>スクロール慣性がある場合にスクロールの前または各ステップの前に発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得してください。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.smallIncrement を使用してコンテンツが矢印でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上矢印/左、1 - 下矢印/右。<![CDATA[<br/>]]>				args.bigIncrement を使用してコンテンツがスクロールバー トラック領域でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上スクロール/左、1 - 下スクロール/右。<![CDATA[<br/>]]>				args.horizontal を使用してスクロールに使用されている軸を取得します。horizontal(true) または vertical(false)。<![CDATA[<br/>]]>				args.stepX を使用してコンテンツが水平にスクロールされる量を取得します。<![CDATA[<br/>]]>				args.stepY を使用してコンテンツが垂直にスクロールされる量を取得します。</description>
+			<description>スクロール慣性がある場合にスクロールの前または各ステップの前に発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.smallIncrement を使用してコンテンツが矢印でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上矢印/左、1 - 下矢印/右。<![CDATA[<br/>]]>				args.bigIncrement を使用してコンテンツがスクロールバー トラック領域でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上スクロール/左、1 - 下スクロール/右。<![CDATA[<br/>]]>				args.horizontal を使用してスクロールに使用されている軸を取得します。horizontal(true) または vertical(false)。<![CDATA[<br/>]]>				args.stepX を使用してコンテンツが水平にスクロールされる量を取得します。<![CDATA[<br/>]]>				args.stepY を使用してコンテンツが垂直にスクロールされる量を取得します。</description>
 			<codeSamples>
 				<![CDATA[ 
 							//Delegate
@@ -661,7 +661,7 @@
 			</codeSamples>
 		</event>
 		<event name="thumbDragEnd" cancel="false">
-			<description>スクロールバーのつまみドラッグからマウスアップを発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得してください。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.horizontal を使用して使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。</description>
+			<description>スクロールバーのつまみドラッグからマウスアップを発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.horizontal を使用して使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。</description>
 			<codeSamples>
 				<![CDATA[ 
 				//Delegate
@@ -680,7 +680,7 @@
 			</codeSamples>
 		</event>
 		<event name="thumbDragMove" cancel="true">
-			<description>つまみドラッグが移動しているときに発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得してください。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.horizontal を使用して使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。<![CDATA[<br/>]]>				args.stepX を使用してコンテンツが水平にスクロールされる量を取得します。<![CDATA[<br/>]]>				args.stepY を使用してコンテンツが垂直にスクロールされる量を取得します。</description>
+			<description>つまみドラッグが移動しているときに発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.horizontal を使用して使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。<![CDATA[<br/>]]>				args.stepX を使用してコンテンツが水平にスクロールされる量を取得します。<![CDATA[<br/>]]>				args.stepY を使用してコンテンツが垂直にスクロールされる量を取得します。</description>
 			<codeSamples>
 				<![CDATA[ 
 				//Delegate
@@ -703,7 +703,7 @@
 			</codeSamples>
 		</event>
 		<event name="thumbDragStart" cancel="false">
-			<description>スクロールバーのつまみドラッグからマウス クリックを発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得してください。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.horizontal を使用して使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。</description>
+			<description>スクロールバーのつまみドラッグからマウス クリックを発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.horizontal を使用して使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。</description>
 			<codeSamples>
 				<![CDATA[ 
 				//Delegate

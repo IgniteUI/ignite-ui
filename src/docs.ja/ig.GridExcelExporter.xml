@@ -184,7 +184,7 @@
           ]]></codeSamples>
         </option>
         <option name="exportStarting" type="function" defValue="null">
-          <description>Cancel="true" エクスポートが開始するときに発生するコールバックを設定します。<![CDATA[<br/>]]>			関数は引数 sender および args を取得します。<![CDATA[<br/>]]>			args.grid を使用して、igGrid ウィジェットへの参照を取得します。</description>
+          <description>Cancel="true" エクスポートが開始したときに発生するコールバックを設定します。<![CDATA[<br/>]]>			関数は引数 sender および args を取得します。<![CDATA[<br/>]]>			args.grid を使用して、igGrid ウィジェットへの参照を取得します。</description>
           <codeSamples>
             <![CDATA[
             //Initialize
