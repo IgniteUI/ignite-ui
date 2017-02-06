@@ -707,11 +707,12 @@
 		_toggleInternalAsync: function (event, suppressEvents, callback) {
 			// obtain the row id
 			var $td = $(event.target), parentrow = $td.closest("tr"), rowid = "", keyspath = "",
-				keyspathvar = "", pgridp, o, level = -1, sp = false, curpath = 0, restSettingsSet,
-				childds, created = parentrow.attr("c"), childrow, childgrids = [], childGrid, ds, opts = [],
+				keyspathvar = "", pgridp, level = -1, sp = false, restSettingsSet,
+				childds, created = parentrow.attr("c"), childrow, childgrids = [], ds, opts = [],
 				id, k, isHierarchical, tmpkey, pki, key, pgInstance,
-				cs, popts, i, h, parentLevel = 0, tmpgrid, state = parentrow.attr("state"),
-				animatec, noCancel = true, noCancelChild = true, pid, instanceOfDs, eArgs; // parent options
+				cs, popts, i, j, h, parentLevel = 0, tmpgrid, state = parentrow.attr("state"),
+				animatec, noCancel = true, noCancelChild = true, pid, instanceOfDs, eArgs,
+				currPathVar, paths, ids, childGrid; // parent options
 
 			if (($td.is("td") && $td.attr("data-parent") !== "true") ||
 					$td.closest("td").attr("data-parent") !== "true") {
@@ -734,39 +735,10 @@
 				popts = parentrow.closest("table").data("igGrid").options;
 				opts = this._optsFor(popts);
 				/* cs = popts.columns.length + 1; */
-				if (popts.childrenDataProperty === undefined) {
-					if (popts.key) {
-						keyspath = popts.key;
-					}
-				} else {
-					keyspath += popts.childrenDataProperty;
-				}
-				/* call populate if necessary (remote) */
-				pgridp = parentrow.closest(".ui-iggrid-childarea").parent().prev();
-				while (pgridp.length > 0) {
-					if (curpath !== 0) {
-						rowid += this.options.pathSeparator;
-					}
-					o = pgridp.closest(".ui-iggrid-table").data("igGrid").options;
-					/* k = o.foreignKey;
-					if (!k) { */
-					k = o.primaryKey;
-					/* } */
-					rowid += k + ":" + pgridp.attr("data-id");
-					if (o.childrenDataProperty === undefined) {
-						if (o.key) {
-							keyspath += this.options.pathSeparator + o.key;
-						}
-					} else {
-						keyspath += this.options.pathSeparator + o.childrenDataProperty;
-					}
-					pgridp = pgridp.closest(".ui-iggrid-childarea").parent().prev();
-					curpath++;
-				}
-				/* reverse keyspath and rowid */
-				keyspath = keyspath.split(this.options.pathSeparator)
-					.reverse().join(this.options.pathSeparator);
-				rowid = rowid.split(this.options.pathSeparator).reverse().join(this.options.pathSeparator);
+				pgridp = parentrow.closest(".ui-iggrid-table");
+
+				keyspath += pgridp.attr("data-path") || "";
+				rowid += pgridp.attr("data-ids") || "";
 				/*k = parentrow.closest('.ui-iggrid-table').data('igGrid').options.foreignKey; */
 				/*if (!k) { */
 				k = parentrow.closest("table").data("igGrid").options.primaryKey;
@@ -946,14 +918,26 @@
 							opts[ i ].dataSource = this._getOdataChildUrl(parentrow, keyspathvar, opts[ i ]);
 							if (restSettingsSet === true) {
 								this._inheritRestSettings(null, parentrow.attr("data-id"),
-								keyspathvar.toLowerCase(), popts, opts[ i ]);
+									keyspathvar.toLowerCase(), popts, opts[ i ]);
 							}
 						} else if (this.options.rest === true) {
 							if (ds.substr(ds.length - 1) !== "/") {
 								ds += "/";
 							}
+							currPathVar = keyspathvar;
+							if (currPathVar.substr(0, 1) !== "/") {
+								currPathVar = "/" + currPathVar;
+							}
+							if (pgridp.attr("data-path") !== undefined && pgridp.attr("data-ids") !== undefined) {
+								paths = pgridp.attr("data-path").split(this.options.pathSeparator);
+								ids = pgridp.attr("data-ids").split(this.options.pathSeparator);
+								for (j = 0; j < paths.length; j++) {
+									ds += ids[ j ].split(":")[ 1 ] +  "/" + paths[ j ] + "/";
+								}
+							}
+
 							pid = parentrow.attr("data-id");
-							opts[ i ].dataSource = ds + pid + "/" + keyspathvar.toLowerCase();
+							opts[ i ].dataSource = ds + pid + currPathVar.toLowerCase();
 							if (restSettingsSet === true) {
 								this._inheritRestSettings(opts[ i ].dataSource, pid,
 									keyspathvar.toLowerCase(), popts, opts[ i ]);
@@ -1047,6 +1031,8 @@
 							noCancelChild = childgrids[ i ].attr("data-create");
 							if (noCancelChild !== "false") {
 								childgrids[ i ].igGrid(opts[ i ]);
+								childgrids[ i ].attr("data-path", keyspath + keyspathvar);
+								childgrids[ i ].attr("data-ids", rowid);
 								childgrids[ i ].trigger(this.events.childGridCreated, {
 									owner: this,
 									element: childgrids[ i ]
@@ -1092,7 +1078,7 @@
 						popts.dataSource,
 			childds = parentrow.closest("table").data("igGrid").dataSource.data(),
 			tmpkey = parentrow.attr("data-id"),
-			k = popts.primaryKey, dsURL, pki, pid;
+			k = popts.primaryKey, dsURL, pki, pid, currPathVar;
 
 			/* find the primary column type */
 			if (parentrow.closest("table").data("igGrid").columnByKey(k).dataType === "number") {
@@ -1111,8 +1097,9 @@
 				if (dsString.substr(dsString.length - 1) === "/") {
 					dsString = dsString.substring(0, dsString.length - 1);
 				}
-				if (keyspathvar.charAt(0) !== "/") {
-					keyspathvar = "/" + keyspathvar;
+				currPathVar = keyspathvar;
+				if (currPathVar.charAt(0) !== "/") {
+					currPathVar = "/" + currPathVar;
 				}
 				if ($.type(dsobj) === "string" && dsobj !== dsString) {
 					dsString = dsobj.substring(0, dsobj.lastIndexOf("/")) +
@@ -1120,7 +1107,7 @@
 				}
 
 				//if there is a query string the pid should be appended to the main url not to the end of the url
-				dsURL = $.ig.util.prependToQueryString(dsString, "(" + pid + ")");
+				dsURL = $.ig.util.prependToQueryString(dsString, "(" + pid + ")" + currPathVar);
 			} else {
 				// the OData spec specifies that all deferred content which hasn't been initially retrieved using $expand
 				// should be contained in a __deferred object.
@@ -1949,7 +1936,7 @@
 		},
 		/* when there is virtualization enabled, we need to handle the expansion columns in a special way */
 		_handleBatchExpandRender: function (sender, args) {
-			var level = 0, grid = args.owner, keyspath, ds, hdsData, o, k, curpath, rowid, popts, pgridp,
+			var level = 0, grid = args.owner, keyspath, ds, hdsData, rowid, popts, pgridp,
 				gridId = grid.element[ 0 ].id, tId = sender.currentTarget.id;
 			if (gridId !== tId && gridId !== tId + "_table") {// && (!sender.target || sender.target.id !== gridId)
 				return;
@@ -1970,44 +1957,19 @@
 					this._hds.settings.type === "json" &&
 					$.type(grid.options.dataSource) === "string") {
 				keyspath = "";
-				curpath = 0;
 				rowid = "";
 				popts = grid.options;
+
+				keyspath += pgridp.attr("data-path") || "";
+				rowid += pgridp.attr("data-ids") || "";
+
 				if (popts.childrenDataProperty === undefined) {
 					if (popts.key) {
-						keyspath = popts.key;
+						keyspath += popts.key;
 					}
 				} else {
 					keyspath += popts.childrenDataProperty;
 				}
-
-				pgridp = grid.element;
-				pgridp = pgridp.closest(".ui-iggrid-childarea").parent().prev();
-
-				while (pgridp.length > 0) {
-					if (curpath !== 0) {
-						rowid += this.options.pathSeparator;
-					}
-					o = pgridp.closest(".ui-iggrid-table").data("igGrid").options;
-					/*k = o.foreignKey;
-					if (!k) { */
-					k = o.primaryKey;
-					/*} */
-					rowid += k + ":" + pgridp.attr("data-id");
-					if (o.childrenDataProperty === undefined) {
-						if (o.key) {
-							keyspath += this.options.pathSeparator + o.key;
-						}
-					} else {
-						keyspath += this.options.pathSeparator + o.childrenDataProperty;
-					}
-					pgridp = pgridp.closest(".ui-iggrid-childarea").parent().prev();
-					curpath++;
-				}
-
-				keyspath = keyspath.split(this.options.pathSeparator).reverse()
-					.join(this.options.pathSeparator);
-				rowid = rowid.split(this.options.pathSeparator).reverse().join(this.options.pathSeparator);
 				hdsData = this._hds.dataAt(rowid, keyspath);
 				ds = grid.dataSource;
 				if (hdsData[ popts.responseDataKey ]) {

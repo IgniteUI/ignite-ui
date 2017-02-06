@@ -45,8 +45,8 @@
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
 	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
 	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
-	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>-->
+	<!--<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>-->
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
 
 	<script type="text/javascript" src="../../common/data/adventureWorksCustomerSales.js"></script>
@@ -1562,17 +1562,19 @@
 
 			test("Test igHierarchicalGrid load on demand with oData", function () {
 				stop();
-				var url = "http://services.odata.org/V4/OData/OData.svc/Categories?$format=json&$callback=?"
+				var url = "/Categories?$format=json"
 
 				$.mockjax({
-					url: "http://services.odata.org/V4/OData/OData.svc/Categories(0)?$format=json&$callback=?",
+					url: "/Categories(0)/Products?$format=json",
 					contentType: 'text/json',
+					dataType:"json",
 					responseText: { "@odata.context": "http://services.odata.org/V4/OData/OData.svc/$metadata#Categories/$entity", "ID": 0, "Name": "Food" }
 				});
 
 				$.mockjax({
 					url: url,
 					contentType: 'text/json',
+					dataType:"json",
 					responseText: {
 						status: 'success',
 						value: [{ "ID": 0, "Name": "Food" }, { "ID": 1, "Name": "Beverages" }, { "ID": 2, "Name": "Electronics" }]
@@ -1964,6 +1966,442 @@
 					});
 				}, 200);
 
+			});
+
+			//bug 231966
+			test("Verify that the hierarchical grid builds correct WebAPI requests when LoadOnDemand is enabled.", function () {
+				var data1 = [{"ID":0,"Name":"Name0","ForeignKeyID":null, "Level":0, ChildData:[]}];
+				var data2 = [{"ID":1,"Name":"Name0","ForeignKeyID":null, "Level":1, ChildData:[]}];
+				var data3 = [{"ID":2,"Name":"Name0","ForeignKeyID":null, "Level":2, ChildData:[]}];
+				var data4 = [{"ID":3,"Name":"Name0","ForeignKeyID":null, "Level":3, ChildData:[]}];
+
+				$.mockjax({
+					url: '/api/values',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: data1
+				});
+				$.mockjax({
+					url: '/api/values/0/product',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: data2
+				});
+
+				$.mockjax({
+					url: '/api/values/0/product/1/orders',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: data3
+				});
+
+				$.mockjax({
+					url: '/api/values/0/product/1/orders/2/customers',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: data4
+				});
+
+				$("<table id='hGrid_231966_WebAPI'></table>").appendTo(document.body).igHierarchicalGrid({
+					dataSource: '/api/values',
+					primaryKey: 'ID',
+					initialDataBindDepth: 0,
+					rest: true,
+					width: "600px",
+					autoGenerateColumns: false,
+					columns: [
+							{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+							{ headerText: "Name", key: "Name", dataType: "string" },
+							{ headerText: "Level", key: "Level", dataType: "number" }
+					],
+					columnLayouts: [
+									{
+										key: "product",
+										foreignKey: "ForeignKeyID",
+										rest: true,
+										primaryKey: "ID",
+										width: "100%",
+										autoGenerateColumns: false,
+										columns: [
+												{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+												{ headerText: "Name", key: "Name", dataType: "string" },
+												{ headerText: "Level", key: "Level", dataType: "number" }
+										],
+										columnLayouts: [
+														{
+															key: "orders",
+															foreignKey: "ForeignKeyID",
+															rest: true,
+															primaryKey: "ID",
+															width: "100%",
+															autoGenerateColumns: false,
+															columns: [
+																	{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+																	{ headerText: "Name", key: "Name", dataType: "string" },
+																	{ headerText: "Level", key: "Level", dataType: "number" }
+															],
+																columnLayouts: [
+																	{
+																		key: "customers",
+																		foreignKey: "ForeignKeyID",
+																		rest: true,
+																		primaryKey: "ID",
+																		width: "100%",
+																		autoGenerateColumns: false,
+																		columns: [
+																				{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+																				{ headerText: "Name", key: "Name", dataType: "string" },
+																				{ headerText: "Level", key: "Level", dataType: "number" }
+																		]
+																	}]
+													}
+										]
+									}]
+				});
+				stop();
+				setTimeout(function () {
+					var row =  $("#hGrid_231966_WebAPI > tbody").find("tr:first");
+					//expand first row
+					$("#hGrid_231966_WebAPI").igHierarchicalGrid("expand",row);
+
+					setTimeout(function(){
+						start();
+						//child grid should be generated
+						var childGrid = row.next("tr").find("table[role='grid']");
+						equal( childGrid.length, 1, "Child grid should be created.");
+						equal( childGrid.attr("data-path"), "product", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+						equal( childGrid.attr("data-ids"), "ID:0", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+
+						equal(childGrid.igGrid("getCellValue", 1, "Level"), 1, "Correct data for level should be displayed.");
+
+						row = childGrid.find("tbody > tr:first");
+
+						stop();
+						$("#hGrid_231966_WebAPI").igHierarchicalGrid("expand", row);
+
+						setTimeout(function () {
+							start();
+							var childGrid = row.next("tr").find("table[role='grid']");
+							equal( childGrid.length, 1, "Child grid should be created.");
+							equal( childGrid.attr("data-path"), "product/orders", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+							equal( childGrid.attr("data-ids"), "ID:0/ID:1", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+
+							equal(childGrid.igGrid("getCellValue", 2, "Level"), 2, "Correct data for level should be displayed.");
+
+							row = childGrid.find("tbody > tr:first");
+
+							stop();
+
+							$("#hGrid_231966_WebAPI").igHierarchicalGrid("expand", row);
+
+							setTimeout(function () {
+									start();
+									var childGrid = row.next("tr").find("table[role='grid']");
+									equal( childGrid.length, 1, "Child grid should be created.");
+									equal( childGrid.attr("data-path"), "product/orders/customers", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+									equal( childGrid.attr("data-ids"), "ID:0/ID:1/ID:2", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+
+									equal(childGrid.igGrid("getCellValue", 3, "Level"), 3, "Correct data for level should be displayed.");
+							}, 500);
+
+						}, 500);
+					}, 500);
+				}, 500);
+
+			});
+
+			test("Verify that the hierarchical grid builds correct OData requests when LoadOnDemand is enabled.", function () {
+				//OData 2 
+				//this is one way Odata returns deffered collection's data. We'll test the scenario when there are no deffered uri returned by the service so the hgrid has to construct the uri itself.
+				//var data1 = [{ "ID": 0, "Name": "Name0", "ForeignKeyID": null, "Level": 0, product: { "__deferred": { "uri": "/odata/values(0)/product"} } }];
+				//var data2 = [{ "ID": 1, "Name": "Name0", "ForeignKeyID": null, "Level": 1, orders: { "__deferred": { "uri": "/odata/product(1)/orders" } }}];
+				//var data3 = [{ "ID": 2, "Name": "Name0", "ForeignKeyID": null, "Level": 2, customers: { "__deferred": { "uri": "/odata/orders(2)/customers" } } }];
+				//var data4 = [{"ID":3,"Name":"Name0","ForeignKeyID":null, "Level":3}];
+
+				var data1 = [{"ID":0,"Name":"Name0","ForeignKeyID":null, "Level":0, ChildData:[]}];
+				var data2 = [{"ID":1,"Name":"Name0","ForeignKeyID":null, "Level":1, ChildData:[]}];
+				var data3 = [{"ID":2,"Name":"Name0","ForeignKeyID":null, "Level":2, ChildData:[]}];
+				var data4 = [{"ID":3,"Name":"Name0","ForeignKeyID":null, "Level":3, ChildData:[]}];
+
+
+				$.mockjax({
+					url: '/odata/values',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: data1
+				});
+
+				$.mockjax({
+					url: '/odata/values(0)/product',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: data2
+				});
+				//
+				$.mockjax({
+					url: '/odata/product(1)/orders',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: data3
+				});
+				
+				$.mockjax({
+					url: '/odata/orders(2)/customers',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: data4
+				});
+
+				$("<table id='hGrid_231966_OData'></table>").appendTo(document.body).igHierarchicalGrid({
+					dataSource: '/odata/values',
+					primaryKey: 'ID',
+					initialDataBindDepth: 0,
+					odata: true,
+					width: "600px",
+					autoGenerateColumns: false,
+					columns: [
+							{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+							{ headerText: "Name", key: "Name", dataType: "string" },
+							{ headerText: "Level", key: "Level", dataType: "number" }
+					],
+					columnLayouts: [
+									{
+										key: "product",
+										foreignKey: "ForeignKeyID",
+										rest: true,
+										primaryKey: "ID",
+										width: "100%",
+										autoGenerateColumns: false,
+										columns: [
+												{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+												{ headerText: "Name", key: "Name", dataType: "string" },
+												{ headerText: "Level", key: "Level", dataType: "number" }
+										],
+										columnLayouts: [
+														{
+															key: "orders",
+															foreignKey: "ForeignKeyID",
+															rest: true,
+															primaryKey: "ID",
+															width: "100%",
+															autoGenerateColumns: false,
+															columns: [
+																	{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+																	{ headerText: "Name", key: "Name", dataType: "string" },
+																	{ headerText: "Level", key: "Level", dataType: "number" }
+															],
+																columnLayouts: [
+																	{
+																		key: "customers",
+																		foreignKey: "ForeignKeyID",
+																		rest: true,
+																		primaryKey: "ID",
+																		width: "100%",
+																		autoGenerateColumns: false,
+																		columns: [
+																				{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+																				{ headerText: "Name", key: "Name", dataType: "string" },
+																				{ headerText: "Level", key: "Level", dataType: "number" }
+																		]
+																	}]
+													}
+										]
+									}]
+				});
+
+				stop();
+				setTimeout(function () {
+					var row =  $("#hGrid_231966_OData > tbody").find("tr:first");
+					//expand first row
+					$("#hGrid_231966_OData").igHierarchicalGrid("expand", row);
+
+					setTimeout(function () {
+						start();
+						//child grid should be generated
+						var childGrid = row.next("tr").find("table[role='grid']");
+						equal( childGrid.length, 1, "Child grid should be created.");
+						equal( childGrid.attr("data-path"), "product", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+						equal( childGrid.attr("data-ids"), "ID:0", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+
+						equal(childGrid.igGrid("getCellValue", 1, "Level"), 1, "Correct data for level should be displayed.");
+
+						row = childGrid.find("tbody > tr:first");
+
+						stop();
+						$("#hGrid_231966_OData").igHierarchicalGrid("expand", row);
+
+						setTimeout(function () {
+							start();
+							var childGrid = row.next("tr").find("table[role='grid']");
+							equal( childGrid.length, 1, "Child grid should be created.");
+							equal( childGrid.attr("data-path"), "product/orders", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+							equal( childGrid.attr("data-ids"), "ID:0/ID:1", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+
+							equal(childGrid.igGrid("getCellValue", 2, "Level"), 2, "Correct data for level should be displayed.");
+
+							row = childGrid.find("tbody > tr:first");
+
+							stop();
+
+							$("#hGrid_231966_OData").igHierarchicalGrid("expand", row);
+
+							setTimeout(function () {
+									start();
+									var childGrid = row.next("tr").find("table[role='grid']");
+									equal( childGrid.length, 1, "Child grid should be created.");
+									equal( childGrid.attr("data-path"), "product/orders/customers", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+									equal( childGrid.attr("data-ids"), "ID:0/ID:1/ID:2", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+
+									equal(childGrid.igGrid("getCellValue", 3, "Level"), 3, "Correct data for level should be displayed.");
+							}, 500);
+
+						}, 500);
+
+					}, 500);
+				}, 500);
+
+			});
+
+			test("Verify that the hierarchical grid builds correct MVC requests when LoadOnDemand is enabled.", function () {
+				//MVC format -> url?path={pathOfIDs}&layout={layoutName}
+				var data1 = [{"ID":0,"Name":"Name0","ForeignKeyID":null, "Level":0, product:[]}];
+				var data2 = [{"ID":1,"Name":"Name0","ForeignKeyID":null, "Level":1, orders:[]}];
+				var data3 = [{"ID":2,"Name":"Name0","ForeignKeyID":null, "Level":2, customers:[]}];
+				var data4 = [{"ID":3,"Name":"Name0","ForeignKeyID":null, "Level":3}];
+
+				$.mockjax({
+					url: '/GetMVCData',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: data1
+				});
+
+				$.mockjax({
+					url: '/GetMVCData?path=ID:0&layout=product',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: data2
+				});
+
+				$.mockjax({
+					url: '/GetMVCData?path=ID:0/ID:1&layout=orders',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: data3
+				});
+				
+				$.mockjax({
+					url: '/GetMVCData?path=ID:0/ID:1/ID:2&layout=customers',
+					contentType: 'application/json',
+					dataType: 'json',
+					responseText: data4
+				});
+
+				$("<table id='hGrid_231966_MVC'></table>").appendTo(document.body).igHierarchicalGrid({
+					dataSource: '/GetMVCData',
+					primaryKey: 'ID',
+					initialDataBindDepth: 0,
+					width: "600px",
+					autoGenerateColumns: false,
+					columns: [
+							{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+							{ headerText: "Name", key: "Name", dataType: "string" },
+							{ headerText: "Level", key: "Level", dataType: "number" }
+					],
+					columnLayouts: [
+									{
+										key: "product",
+										foreignKey: "ForeignKeyID",
+										rest: true,
+										primaryKey: "ID",
+										width: "100%",
+										autoGenerateColumns: false,
+										columns: [
+												{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+												{ headerText: "Name", key: "Name", dataType: "string" },
+												{ headerText: "Level", key: "Level", dataType: "number" }
+										],
+										columnLayouts: [
+														{
+															key: "orders",
+															foreignKey: "ForeignKeyID",
+															rest: true,
+															primaryKey: "ID",
+															width: "100%",
+															autoGenerateColumns: false,
+															columns: [
+																	{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+																	{ headerText: "Name", key: "Name", dataType: "string" },
+																	{ headerText: "Level", key: "Level", dataType: "number" }
+															],
+																columnLayouts: [
+																	{
+																		key: "customers",
+																		foreignKey: "ForeignKeyID",
+																		rest: true,
+																		primaryKey: "ID",
+																		width: "100%",
+																		autoGenerateColumns: false,
+																		columns: [
+																				{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+																				{ headerText: "Name", key: "Name", dataType: "string" },
+																				{ headerText: "Level", key: "Level", dataType: "number" }
+																		]
+																	}]
+													}
+										]
+									}]
+				});
+
+				stop();
+
+				setTimeout(function () {
+					var row =  $("#hGrid_231966_MVC > tbody").find("tr:first");
+					//expand first row
+					$("#hGrid_231966_MVC").igHierarchicalGrid("expand", row);
+
+					setTimeout(function () {
+						start();
+						//child grid should be generated
+						var childGrid = row.next("tr").find("table[role='grid']");
+						equal( childGrid.length, 1, "Child grid should be created.");
+						equal( childGrid.attr("data-path"), "product", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+						equal( childGrid.attr("data-ids"), "ID:0", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+
+						equal(childGrid.igGrid("getCellValue", 1, "Level"), 1, "Correct data for level should be displayed.");
+
+						row = childGrid.find("tbody > tr:first");
+
+						stop();
+						$("#hGrid_231966_MVC").igHierarchicalGrid("expand", row);
+
+						setTimeout(function () {
+							start();
+							var childGrid = row.next("tr").find("table[role='grid']");
+							equal( childGrid.length, 1, "Child grid should be created.");
+							equal( childGrid.attr("data-path"), "product/orders", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+							equal( childGrid.attr("data-ids"), "ID:0/ID:1", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+
+							equal(childGrid.igGrid("getCellValue", 2, "Level"), 2, "Correct data for level should be displayed.");
+
+							row = childGrid.find("tbody > tr:first");
+
+							stop();
+
+							$("#hGrid_231966_MVC").igHierarchicalGrid("expand", row);
+
+							setTimeout(function () {
+									start();
+									var childGrid = row.next("tr").find("table[role='grid']");
+									equal( childGrid.length, 1, "Child grid should be created.");
+									equal( childGrid.attr("data-path"), "product/orders/customers", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+									equal( childGrid.attr("data-ids"), "ID:0/ID:1/ID:2", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+
+									equal(childGrid.igGrid("getCellValue", 3, "Level"), 3, "Correct data for level should be displayed.");
+							}, 500);
+						}, 500);
+					}, 500);
+				}, 500);
 			});
 
 			//bug 229607
