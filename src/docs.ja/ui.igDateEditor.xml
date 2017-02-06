@@ -314,7 +314,7 @@
       ]]></codeSamples>
     </option>
     <option name="maxValue" type="date" defValue="null">
-      <description>ユーザーがエディターに入力できる最大値を取得または設定します。Date オブジェクトは値として設定できます。文字列値を渡すと、エディターは日付オブジェクトを作成するために javascript Date オブジェクトのコンストラクターを使用し、結果のオブジェクトを比較で使用します。MVC 日付書式も使用できます。たとえば、Date(/"thicks"/) です。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために displayInputFormat 設定を使用しません。<![CDATA[<br/>]]>				注: このオプションはランタイムで設定できません。</description>
+      <description>ユーザーがエディターに入力できる最大値を取得または設定します。Date オブジェクトは値として設定できます。文字列値を渡すと、エディターは日付オブジェクトを作成するために javascript Date オブジェクトのコンストラクターを使用し、結果のオブジェクトを比較で使用します。MVC 日付書式も使用できます。たとえば、Date(/"thicks"/) です。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために displayInputFormat 設定を使用しません。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igDateEditor({
@@ -323,10 +323,13 @@
    
         //Get
         var maxValue = $(".selector").igDateEditor("option", "maxValue");
+
+        //Set
+        $(".selector").igDateEditor("option", "maxValue", new Date(2020, 11, 21));
       ]]></codeSamples>
     </option>
     <option name="minValue" type="date" defValue="null">
-      <description>ユーザーがエディターに入力できる最小値を取得または設定します。Date オブジェクトは値として設定できます。文字列値を渡すと、エディターは日付オブジェクトを作成するために javascript Date オブジェクトのコンストラクターを使用し、結果のオブジェクトを比較で使用します。MVC 日付書式も使用できます。たとえば、Date(/"thicks"/) です。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために displayInputFormat 設定を使用しません。<![CDATA[<br/>]]>				注: このオプションはランタイムで設定できません。</description>
+      <description>ユーザーがエディターに入力できる最小値を取得または設定します。Date オブジェクトは値として設定できます。文字列値を渡すと、エディターは日付オブジェクトを作成するために javascript Date オブジェクトのコンストラクターを使用し、結果のオブジェクトを比較で使用します。MVC 日付書式も使用できます。たとえば、Date(/"thicks"/) です。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために displayInputFormat 設定を使用しません。</description>
       <codeSamples><![CDATA[ 
          //Initialize
         $(".selector").igDateEditor({
@@ -335,6 +338,9 @@
    
         //Get
         var minValue = $(".selector").igDateEditor("option", "minValue");
+
+        //Set
+        $(".selector").igDateEditor("option", "minValue", new Date(1980, 6, 1));
       ]]></codeSamples>
     </option>
     <option name="nullValue" type="enumeration" defValue="null" inherited="true">
