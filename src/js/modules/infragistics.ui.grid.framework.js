@@ -4508,7 +4508,7 @@
 				rendering of regular and templated records. */
 				MSApp.execUnsafeLocalFunction(function () {
 					if (self._isMultiRowGrid()) {
-						tbody.append(self._renderRecordFromLayout(rec, index));
+						tbody.append(self._renderRecordFromLayout(rec, Math.floor(index / self._rlp.length)));
 					} else {
 					tbody.append(self._renderRecord(rec, index));
 					}

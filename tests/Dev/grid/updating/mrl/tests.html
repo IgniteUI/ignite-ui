@@ -961,17 +961,26 @@
 				ok(grid.igGridUpdating("isEditing"), "The grid doesn't end navigation when the PK cell is changed");
 				ok(grid.igGridUpdating("editorForKey", "UnitsInStock") !== null, "The correct editor is in edit mode.");
 			});
-
 			//Test for bug 230028
-			test(bugTest_5, 20, function () {
+			test(bugTest_5, 100, function () {
 				var grid1 = $("#grid1"), grid2 = $("#grid2"), grid3 = $("#grid3"),
 					firstRecordAfterDeletedRowGrid1, secondRecordAfterDeletedRowGrid1,
 					firstRecordrAfterDeletedRowGrid2, secondRecordAfterDeletedRowGrid2,
-					firstRecordAfterDeletedRowGrid2, secondRecordAfterDeletedRowGrid3;
+					firstRecordAfterDeletedRowGrid2, secondRecordAfterDeletedRowGrid3,
+					firstNewlyAddedRowGrid1, secondNewlyAddedRowGrid1,
+					firstNewlyAddedRowGrid2, secondNewlyAddedRowGrid2,
+					firstNewlyAddedRowGrid3, secondNewlyAddedRowGrid3;
 
 				grid1.igGridUpdating("deleteRow", 2);
 				grid2.igGridUpdating("deleteRow", 2);
 				grid3.igGridUpdating("deleteRow", 2);
+
+				grid1.igGridUpdating("addRow", { ProductID: 12, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid1.igGridUpdating("addRow", { ProductID: 13, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid2.igGridUpdating("addRow", { ProductID: 12, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid2.igGridUpdating("addRow", { ProductID: 13, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid3.igGridUpdating("addRow", { ProductID: 12, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid3.igGridUpdating("addRow", { ProductID: 13, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
 
 				firstRecordAfterDeletedRowGrid1 = grid1.igGrid("rowById", 3);
 				secondRecordAfterDeletedRowGrid1 = grid1.igGrid("rowById", 4);
@@ -979,6 +988,12 @@
 				secondRecordAfterDeletedRowGrid2 = grid2.igGrid("rowById", 4);
 				firstRecordrAfterDeletedRowGrid3 = grid3.igGrid("rowById", 3);
 				secondRecordAfterDeletedRowGrid3 = grid3.igGrid("rowById", 4);
+				firstNewlyAddedRowGrid1 = grid1.igGrid("rowById", 12);
+				secondNewlyAddedRowGrid1 = grid1.igGrid("rowById", 13);
+				firstNewlyAddedRowGrid2 = grid2.igGrid("rowById", 12);
+				secondNewlyAddedRowGrid2 = grid2.igGrid("rowById", 13);
+				firstNewlyAddedRowGrid3 = grid3.igGrid("rowById", 12);
+				secondNewlyAddedRowGrid3 = grid3.igGrid("rowById", 13);
 
 				$(firstRecordAfterDeletedRowGrid1).each(function () {
 					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here" )
@@ -997,6 +1012,123 @@
 				});
 				$(secondRecordAfterDeletedRowGrid3).each(function () {
 					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+				$(firstNewlyAddedRowGrid1).each(function () {
+					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+				$(secondNewlyAddedRowGrid1).each(function () {
+					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here")
+				});
+				$(firstNewlyAddedRowGrid2).each(function () {
+					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+				$(secondNewlyAddedRowGrid2).each(function () {
+					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here")
+				});
+				$(firstNewlyAddedRowGrid3).each(function () {
+					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+				$(secondNewlyAddedRowGrid3).each(function () {
+					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here")
+				});
+
+				$("#grid1").igGrid("option", "autoCommit", false);
+				$("#grid2").igGrid("option", "autoCommit", false);
+				$("#grid3").igGrid("option", "autoCommit", false);
+				//execute same test scenarios with autoCommit:false
+				grid1.igGridUpdating("deleteRow", 1);
+				grid2.igGridUpdating("deleteRow", 1);
+				grid3.igGridUpdating("deleteRow", 1);
+				firstRecordAfterDeletedRowGrid1 = grid1.igGrid("rowById", 3);
+				secondRecordAfterDeletedRowGrid1 = grid1.igGrid("rowById", 4);
+				firstRecordrAfterDeletedRowGrid2 = grid2.igGrid("rowById", 3);
+				secondRecordAfterDeletedRowGrid2 = grid2.igGrid("rowById", 4);
+				firstRecordrAfterDeletedRowGrid3 = grid3.igGrid("rowById", 3);
+				secondRecordAfterDeletedRowGrid3 = grid3.igGrid("rowById", 4);
+
+				$(firstRecordAfterDeletedRowGrid1).each(function () {
+					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here")
+				});
+				$(secondRecordAfterDeletedRowGrid1).each(function () {
+					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+				$(firstRecordrAfterDeletedRowGrid2).each(function () {
+					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here")
+				});
+				$(secondRecordAfterDeletedRowGrid2).each(function () {
+					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+				$(firstRecordrAfterDeletedRowGrid3).each(function () {
+					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here")
+				});
+				$(secondRecordAfterDeletedRowGrid3).each(function () {
+					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+
+				grid1.igGridUpdating("addRow", { ProductID: 23, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid1.igGridUpdating("addRow", { ProductID: 24, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid1.igGridUpdating("addRow", { ProductID: 25, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid2.igGridUpdating("addRow", { ProductID: 23, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid2.igGridUpdating("addRow", { ProductID: 24, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid2.igGridUpdating("addRow", { ProductID: 25, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid3.igGridUpdating("addRow", { ProductID: 23, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid3.igGridUpdating("addRow", { ProductID: 24, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+				grid3.igGridUpdating("addRow", { ProductID: 25, UnitsInStock: 31, ProductDescription: "Description", UnitPrice: 44 });
+
+				firstNewlyAddedRowGrid1 = grid1.igGrid("rowById", 23);
+				secondNewlyAddedRowGrid1 = grid1.igGrid("rowById", 24);
+				firstNewlyAddedRowGrid2 = grid2.igGrid("rowById", 23);
+				secondNewlyAddedRowGrid2 = grid2.igGrid("rowById", 24);
+				firstNewlyAddedRowGrid3 = grid3.igGrid("rowById", 23);
+				secondNewlyAddedRowGrid3 = grid3.igGrid("rowById", 24);
+
+				$(firstNewlyAddedRowGrid1).each(function () {
+					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+				$(secondNewlyAddedRowGrid1).each(function () {
+					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here")
+				});
+				$(firstNewlyAddedRowGrid2).each(function () {
+					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+				$(secondNewlyAddedRowGrid2).each(function () {
+					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here")
+				});
+				$(firstNewlyAddedRowGrid3).each(function () {
+					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+				$(secondNewlyAddedRowGrid3).each(function () {
+					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here")
+				});
+				//rollback secondly added row with an id of 24 and check whether zebra style is correctly applied to row with an id of 23 and 25
+				grid1.igGrid("rollback", 24, true);
+				grid2.igGrid("rollback", 24, true);
+				grid3.igGrid("rollback", 24, true);
+
+				firstNewlyAddedRowGrid1 = grid1.igGrid("rowById", 23);
+				secondNewlyAddedRowGrid1 = grid1.igGrid("rowById", 25);
+				firstNewlyAddedRowGrid2 = grid2.igGrid("rowById", 23);
+				secondNewlyAddedRowGrid2 = grid2.igGrid("rowById", 25);
+				firstNewlyAddedRowGrid3 = grid3.igGrid("rowById", 23);
+				secondNewlyAddedRowGrid3 = grid3.igGrid("rowById", 25);
+
+				$(firstNewlyAddedRowGrid1).each(function () {
+					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+				$(secondNewlyAddedRowGrid1).each(function () {
+					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here")
+				});
+				$(firstNewlyAddedRowGrid2).each(function () {
+					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+				$(secondNewlyAddedRowGrid2).each(function () {
+					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here")
+				});
+				$(firstNewlyAddedRowGrid3).each(function () {
+					ok(!$(this).hasClass("ui-ig-altrecord"), "Alt record style should not be applied here")
+				});
+				$(secondNewlyAddedRowGrid3).each(function () {
+					ok($(this).hasClass("ui-ig-altrecord"), "Alt record style should be applied here")
 				});
 			});
 
