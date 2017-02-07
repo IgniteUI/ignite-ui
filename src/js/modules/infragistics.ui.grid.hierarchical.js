@@ -1107,7 +1107,9 @@
 				}
 
 				//if there is a query string the pid should be appended to the main url not to the end of the url
-				dsURL = $.ig.util.prependToQueryString(dsString, "(" + pid + ")" + currPathVar);
+				dsURL = dsString.indexOf("?") !== -1 ?
+					$.ig.util.prependToQueryString(dsString, "(" + pid + ")" + currPathVar) :
+					dsString + "(" + pid + ")" + currPathVar;
 			} else {
 				// the OData spec specifies that all deferred content which hasn't been initially retrieved using $expand
 				// should be contained in a __deferred object.
