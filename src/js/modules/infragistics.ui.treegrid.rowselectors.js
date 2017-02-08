@@ -316,7 +316,7 @@
 			/* if object is not empty use their indexes */
 			if (!$.isEmptyObject(this._includedParentRecordNumbers)) {
 				return "<span class='ui-iggrid-rowselector-row-number'>" +
-					this._includedParentRecordNumbers[ rowData[ pKey ] ] +
+					(this._includedParentRecordNumbers[ rowData[ pKey ] ] || "") +
 					"</span>";
 			}
 			if (!this._cIndexes[ rowData[ dataLevel ] ]) {
