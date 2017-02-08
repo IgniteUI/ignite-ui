@@ -28,31 +28,28 @@
 
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
-    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
-    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	 <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
-	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
-	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
-	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>-->
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>		
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
-    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
-    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>		
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
 	
 	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/simulate/simulate.js"></script>
 	
@@ -1423,10 +1420,10 @@
             var testId_6 = "Test column french locale formatting for igGrid.autoFormat = 'dateandnumber'";
             test(testId_6, function () {
                 equal($('#grid4_summaries_footer_row_text_container_count_ListPrice').text(), "Count = 504,00", 'There is a formatting error in count ListPrice column summary');
-                equal($('#grid4_summaries_footer_row_text_container_min_ListPrice').text(), "Min = 0,00 €", 'There is a formatting error in min ListPrice column summary');
-                equal($('#grid4_summaries_footer_row_text_container_max_ListPrice').text(), "Max = 3 578,27 €", 'There is a formatting error in max ListPrice column summary');
-                equal($('#grid4_summaries_footer_row_text_container_sum_ListPrice').text(), "Sum = 221 087,79 €", 'There is a formatting error in sum ListPrice column summary');
-                equal($('#grid4_summaries_footer_row_text_container_avg_ListPrice').text(), "Avg = 438,67 €", 'There is a formatting error in avg ListPrice column summary');
+                equal($('#grid4_summaries_footer_row_text_container_min_ListPrice').text(), "Min = 0,00 ï¿½", 'There is a formatting error in min ListPrice column summary');
+                equal($('#grid4_summaries_footer_row_text_container_max_ListPrice').text(), "Max = 3 578,27 ï¿½", 'There is a formatting error in max ListPrice column summary');
+                equal($('#grid4_summaries_footer_row_text_container_sum_ListPrice').text(), "Sum = 221 087,79 ï¿½", 'There is a formatting error in sum ListPrice column summary');
+                equal($('#grid4_summaries_footer_row_text_container_avg_ListPrice').text(), "Avg = 438,67 ï¿½", 'There is a formatting error in avg ListPrice column summary');
 
                 equal($('#grid4_summaries_footer_row_text_container_count_SellStartDate').text(), "Count = 504,00", 'There is a formatting error in count SellStartDate column summary');
                 equal($('#grid4_summaries_footer_row_text_container_min_SellStartDate').text(), "Min = 01/06/1998", 'There is a formatting error in min SellStartDate column summary');
