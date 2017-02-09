@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -360,8 +360,8 @@
 				dataView.forEach(function (element) {
 					delete element[treegrid.igTreeGrid("option", "childDataKey")];
 					//delete __expanded and __level properties
-					delete element[treegrid.igTreeGrid("option", "dataSourceSettings").propertyExpanded];
-					delete element[treegrid.igTreeGrid("option", "dataSourceSettings").propertyDataLevel];
+					delete element[treegrid.igTreeGrid("option", "dataSourceSettings").expandedKey];
+					delete element[treegrid.igTreeGrid("option", "dataSourceSettings").dataLevelKey];
 				});
 
 				flatDS.forEach(function (element) {
@@ -963,6 +963,44 @@
 				}
 
 				equal(errorCount, 1, "One error should have been thrown.")
+			});
+
+			test("Test options expandedKey and dataLevelKey.", function () {
+				stop();
+				createTreeGrid({
+					dataSourceSettings: {
+						expandedKey: "expKey",
+						dataLevelKey: "lvlKey"
+					}
+				});
+				
+				//verify data recs contain the options.
+				var dataRec = $("#treegrid").data("igTreeGrid").dataSource.data()[0];
+				equal(dataRec.expKey, true, "The rec should contain expandedKey property with value true.");
+				equal(dataRec.lvlKey, 0, "The rec should contain dataLevelKey property with value 0.");
+				
+				//verify rows are rendered with correct attr
+				var row = $("#treegrid > tbody").find("tr:first");
+				equal( row.attr("aria-expanded"), "true", "The row shouls have correct aria-expanded attr.");
+				equal( row.attr("aria-level"), "0", "The row shouls have correct aria-level attr.");
+
+				stop();
+				createTreeGrid({
+					dataSourceSettings: {
+						propertyExpanded: "expKey",
+						propertyDataLevel: "lvlKey"
+					}
+				});
+
+				//verify data recs contain the options.
+				var dataRec = $("#treegrid").data("igTreeGrid").dataSource.data()[0];
+				equal(dataRec.expKey, true, "The rec should contain expandedKey property with value true.");
+				equal(dataRec.lvlKey, 0, "The rec should contain dataLevelKey property with value 0.");
+
+				//verify rows are rendered with correct attr
+				var row = $("#treegrid > tbody").find("tr:first");
+				equal( row.attr("aria-expanded"), "true", "The row shouls have correct aria-expanded attr.");
+				equal( row.attr("aria-level"), "0", "The row shouls have correct aria-level attr.");
 			});
 		});
 	</script>

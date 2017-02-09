@@ -239,8 +239,8 @@
 				//Initialize
 				$(".selector").igTreeGrid({
 					dataSourceSettings : {
-						propertyExpanded: "isExpanded",
-						propertyDataLevel: "dataLevel"
+						expandedKey: "isExpanded",
+						dataLevelKey: "dataLevel"
 					}
 				});
 
@@ -249,7 +249,8 @@
 			```
 			*/
 			dataSourceSettings: {
-				/* The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.
+				/* *** IMPORTANT DEPRECATED *** Use the expandedKey option instead.
+				The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.
 				```
 					//Initialize
 					$(".selector").igTreeGrid({
@@ -260,8 +261,9 @@
 					var propertyExpanded = $(".selector").igTreeGrid("option", "propertyExpanded");
 				```
 				*/
-				propertyExpanded: "__ig_options.expanded",
-				/* The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.
+				propertyExpanded: null,
+				/* *** IMPORTANT DEPRECATED *** Use the dataLevelKey option instead.
+				The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.
 				```
 					//Initialize
 					$(".selector").igTreeGrid({
@@ -272,7 +274,35 @@
 					var propertyDataLevel = $(".selector").igTreeGrid("option", "propertyDataLevel");
 				```
 				*/
-				propertyDataLevel: "__ig_options.dataLevel",
+				propertyDataLevel: null,
+				/* The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.
+				```
+					//Initialize
+					$(".selector").igTreeGrid({
+						dataSourceSettings: {
+							expandedKey : "PE"
+						}
+					});
+
+					//Get
+					var expandedKey = $(".selector").igTreeGrid("option", "expandedKey");
+				```
+				*/
+				expandedKey: "__ig_options.expanded",
+				/* The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.
+				```
+					//Initialize
+					$(".selector").igTreeGrid({
+						dataSourceSettings: {
+							dataLevelKey : "PDL"
+						}
+					});
+
+					//Get
+					var dataLevelKey = $(".selector").igTreeGrid("option", "dataLevelKey");
+				```
+				*/
+				dataLevelKey: "__ig_options.dataLevel",
 				/* type="bool" if set to TRUE it is expected that the source of data is normalized and transformed(has set dataLevel and expansion state). The source of data is used as flatDataView. Usually used when the paging is remote and paging mode is allLevels, or features are remote(and the processing of the returned result should be made on the server)
 				```
 					//Initialize
@@ -427,6 +457,10 @@
 				$.ui.igGrid.prototype.widgetName,
 				this.element.data($.ui.igTreeGrid.prototype.widgetName)
 			);
+			this.options.dataSourceSettings.expandedKey = this.options.dataSourceSettings.propertyExpanded ||
+				this.options.dataSourceSettings.expandedKey;
+			this.options.dataSourceSettings.dataLevelKey = this.options.dataSourceSettings.propertyDataLevel ||
+				this.options.dataSourceSettings.dataLevelKey;
 			$.ui.igGrid.prototype._create.apply(this, arguments);
 			this.element.attr("role", "treegrid");
 		},
@@ -977,11 +1011,11 @@
 											(o.enableRemoteLoadOnDemand || children.length > 0)))
 								);
 				rowData = {
-					dataBoundDepth: data[ o.dataSourceSettings.propertyDataLevel ],
+					dataBoundDepth: data[ o.dataSourceSettings.dataLevelKey ],
 					parentCollapsed: false,
 					hasExpandCell: hasChildren,
 					children: children,
-					expand: data[ o.dataSourceSettings.propertyExpanded ]
+					expand: data[ o.dataSourceSettings.expandedKey ]
 				};
 			}
 			dataBoundDepth = rowData.dataBoundDepth;
@@ -1155,7 +1189,7 @@
 			var cols = this.options.columns,
 				key, i,
 				sDS = this.options.dataSourceSettings,
-				arrSkipColumns = [ this.options.childDataKey, sDS.propertyExpanded, sDS.propertyDataLevel ];
+				arrSkipColumns = [ this.options.childDataKey, sDS.expandedKey, sDS.dataLevelKey ];
 			for (i = 0; i < cols.length; i++) {
 				key = cols[ i ].key;
 				if ($.inArray(key, arrSkipColumns) !== -1) {
@@ -1647,7 +1681,7 @@
 				tbodyFixed = this.fixedBodyContainer().find("tbody"),
 				virt = this.options.virtualization === true || this.options.rowVirtualization === true,
 				prevRow,
-				dlprop = this.options.dataSourceSettings.propertyDataLevel,
+				dlprop = this.options.dataSourceSettings.dataLevelKey,
 				dl,
 				parent,
 				rowData,
@@ -1670,7 +1704,7 @@
 						throw new Error($.ig.Grid.locale.recordNotFound.replace("{id}", parentId));
 					}
 					//change the parent record expanded property, since it's not updated when a new child record is added
-					parent[this.options.dataSourceSettings.propertyExpanded] = true;
+					parent[this.options.dataSourceSettings.expandedKey] = true;
 					//refresh the flatDataView with the new child record
 					this.dataSource.generateFlatDataView();
 					dl = parent[ dlprop ] + 1;

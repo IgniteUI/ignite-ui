@@ -282,7 +282,7 @@
 			} */
 		},
 		_buildPath: function (rowData) {
-			var dataLevel = this.grid.options.dataSourceSettings.propertyDataLevel,
+			var dataLevel = this.grid.options.dataSourceSettings.dataLevelKey,
 				dbDepth = rowData[ dataLevel ],
 				startingIndex;
 			if (!this._pathBuild) {
@@ -302,8 +302,8 @@
 		},
 		_getCurrentNumber: function (rowData) {
 			var pKey = this.grid.options.primaryKey,
-				dataLevel = this.grid.options.dataSourceSettings.propertyDataLevel,
-				expanded = this.grid.options.dataSourceSettings.propertyExpanded,
+				dataLevel = this.grid.options.dataSourceSettings.dataLevelKey,
+				expanded = this.grid.options.dataSourceSettings.expandedKey,
 				seed, startingIndex;
 			if (this.options.rowSelectorNumberingMode  === "sequential" &&
 				!$.isEmptyObject(this._recordNumbers)) {
@@ -418,7 +418,7 @@
 		_numberRecords: function (data) {
 			var pKey = this.grid.options.primaryKey,
 			childDataKey = this.grid.options.childDataKey,
-			expanded = this.grid.options.dataSourceSettings.propertyExpanded,
+			expanded = this.grid.options.dataSourceSettings.expandedKey,
 			dataLen, i, dataRow;
 			if ($.type(data) === "array") {
 				dataLen = data.length;
