@@ -786,10 +786,11 @@
 					}
 					childds = this._hds.dataAt(rowid, keyspath + keyspathvar);
 					/* if ($.type(childds) !== "array") { */
-					if ($.type(childds) !== "array" && !opts[ i ].responseDataKey && childds !== undefined) {
-						childds = [ childds ];
-					} else if (childds === null || childds === undefined) {
+					if (childds === null || childds === undefined) {
 						childds = [];
+					} else if ($.type(childds) !== "array" &&
+						!opts[ i ].responseDataKey && childds !== undefined) {
+						childds = [ childds ];
 					}
 					/* register the child grid
 					init hierarchical events, if this grid has layouts defined, otherwise init as purely a FLAT grid ! */
