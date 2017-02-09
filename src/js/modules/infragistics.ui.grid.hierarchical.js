@@ -868,6 +868,8 @@
 							h = $.proxy(this._childRendered, this);
 							childgrids[ i ].bind("iggridrendered.hierarchicalgrid", h);
 							childgrids[ i ].igGrid(opts[ i ]);
+							childgrids[ i ].attr("data-path", keyspath + keyspathvar);
+							childgrids[ i ].attr("data-ids", rowid);
 							if (opts[ i ].dataSourceUrl && $.type(opts[ i ].dataSourceUrl) === "string" &&
 								this.options.odata) {
 								/*This is for scenario when initially the child data is expanded but there are remote features that need a remote url.
