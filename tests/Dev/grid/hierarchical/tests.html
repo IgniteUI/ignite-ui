@@ -1802,7 +1802,7 @@
 					start();
 				});
 			});
-
+			
 			//bug 229441 - igHierarchical grid throws exception when virtualization is enabled, grid is scrolled down and a row is expanded
 			test("test expanding a row after the grid is scroll down with virtualization", function() {
 				$("<table id='hGrid_229441'></table>").appendTo(document.body).igHierarchicalGrid({
@@ -1816,22 +1816,22 @@
 					autoGenerateColumns: false,
 					autoGenerateLayouts: false,
 					columns: [
-					   { headerText: 'ID', key: 'txnId', dataType: 'string', width: '100px'/*, hidden: true*/ },
-					   { headerText: "x", key: "search", dataType: "string", unbound: true, width: '30px', template: "<input type='button' onclick='NotesModule.showAddNoteDialog(\"${txnId}\");' value='?' class='lookup-button'/>" },
-					   { headerText: 'Brand', key: 'brand', dataType: 'string', width: '90px' },
-					   { headerText: 'Mortgage Acc No', key: 'mortgageAccountNumber', dataType: 'string', width: '90px' },
-					   { headerText: 'Description', key: 'statementNarrative', dataType: 'string', width: '400px' },
-					   { headerText: 'Amount', key: 'amount', dataType: 'number', format: "currency", width: '100px', columnCssClass: "numericAlignment" },
-					   { headerText: 'Curr', key: 'currency', dataType: 'string', width: '90px' },
-					   { headerText: 'Transaction Date', key: 'transactionDate', dataType: 'date', width: '150px' },
-					   { headerText: 'Pool Code', key: 'poolCode', dataType: 'string', width: '90px' },
-					   { headerText: 'Pool Acc No', key: 'poolCodeAccountNumber', dataType: 'string', width: '90px' },
-					   { headerText: 'Pool Sort Code', key: 'poolCodeSortcode', dataType: 'string', width: '90px' },
-					   { headerText: 'TLA', key: 'tlaCode', dataType: 'string', width: '90px' },
-					   { headerText: 'Legacy Pool Code', key: 'legacyPoolCode', dataType: 'string', width: '90px' },
-					   { headerText: 'Summit Process ID', key: 'summitProcessStatusId', dataType: 'string', width: '90px' },
-					   { headerText: 'Cat ID', key: 'categoryId', dataType: 'string', width: '90px' },
-					   { headerText: 'Category', key: 'categoryAlias', dataType: 'string', width: '90px' }
+						{ headerText: 'ID', key: 'txnId', dataType: 'string', width: '100px'/*, hidden: true*/ },
+						{ headerText: "x", key: "search", dataType: "string", unbound: true, width: '30px', template: "<input type='button' onclick='NotesModule.showAddNoteDialog(\"${txnId}\");' value='?' class='lookup-button'/>" },
+						{ headerText: 'Brand', key: 'brand', dataType: 'string', width: '90px' },
+						{ headerText: 'Mortgage Acc No', key: 'mortgageAccountNumber', dataType: 'string', width: '90px' },
+						{ headerText: 'Description', key: 'statementNarrative', dataType: 'string', width: '400px' },
+						{ headerText: 'Amount', key: 'amount', dataType: 'number', format: "currency", width: '100px', columnCssClass: "numericAlignment" },
+						{ headerText: 'Curr', key: 'currency', dataType: 'string', width: '90px' },
+						{ headerText: 'Transaction Date', key: 'transactionDate', dataType: 'date', width: '150px' },
+						{ headerText: 'Pool Code', key: 'poolCode', dataType: 'string', width: '90px' },
+						{ headerText: 'Pool Acc No', key: 'poolCodeAccountNumber', dataType: 'string', width: '90px' },
+						{ headerText: 'Pool Sort Code', key: 'poolCodeSortcode', dataType: 'string', width: '90px' },
+						{ headerText: 'TLA', key: 'tlaCode', dataType: 'string', width: '90px' },
+						{ headerText: 'Legacy Pool Code', key: 'legacyPoolCode', dataType: 'string', width: '90px' },
+						{ headerText: 'Summit Process ID', key: 'summitProcessStatusId', dataType: 'string', width: '90px' },
+						{ headerText: 'Cat ID', key: 'categoryId', dataType: 'string', width: '90px' },
+						{ headerText: 'Category', key: 'categoryAlias', dataType: 'string', width: '90px' }
 					],
 					childrenDataProperty: "notes",
 					columnLayouts: [
@@ -2688,6 +2688,83 @@
 					}, 1000 );
 				}, 800 );
 			} );
+
+			//bug 232317
+			test("Test if there's a null value for a child grid data level in the hierarchical data source an empty child grid is rendered. ", 6, function () {
+				var data = [{"ID": 0, "Name": "Name", "Child1":[
+						{ "ID": 1, "Name": "Name", "Child2": [{ "ID": 2, "Name": "Name1" }], "Child3":null },
+						{ "ID": 3, "Name": "Name1", "Child2": [{ "ID": 4, "Name": "Name2" }], "Child3":undefined }
+					]}];
+				stop();
+				$("<table id='hGrid_232317'></table>").appendTo(document.body).igHierarchicalGrid({
+					dataSource: data,
+					autoGenerateColumns: false,
+					dataSourceType: 'json',
+					primaryKey: "ID",
+					initialDataBindDepth: -1,
+					autoGenerateLayouts: true,
+					columns: [
+					{
+						key: "ID",  headerText: "ID", width: 200
+					},
+					{ key: "Name", headerText: "Name", width: 200 }
+					],
+					columnLayouts: [
+							{
+								key: "Child1",
+								autoGenerateColumns: false,
+								primaryKey: "ID",
+								foreignKey: "ID",
+								caption: "Child1",
+								columns: [
+									{ key: "ID", headerText: "ID", dataType: "number"},
+									{ key: "Name", headerText: "Member Name" }
+								],
+								columnLayouts: [
+									{
+										key: "Child2",
+										autoGenerateColumns: false,
+										primaryKey: "ID",
+										caption: "Child2",
+										columns: [
+											{ key: "ID", headerText: "ID", dataType: "number" },
+											{ key: "Name", headerText: "Member Name", dataType: "string" }
+										]
+									},
+									{
+										key: "Child3",
+										autoGenerateColumns: false,
+										primaryKey: "ID",
+										caption: "Child3",
+										columns: [
+											{ key: "ID", headerText: "ID", dataType: "string", hidden: true },
+											{ key: "Name", headerText: "Name", dataType: "string" }
+										]
+									}
+							]
+							}
+						]
+				});
+				//expand first row
+				$("#hGrid_232317").igHierarchicalGrid("expand", $("#hGrid_232317 > tbody > tr:first"));
+				setTimeout(function () {
+					//expand next rows
+					$("#hGrid_232317").igHierarchicalGrid("expand", $("#hGrid_232317_0_Child1_child > tbody > tr:first"));
+					$("#hGrid_232317").igHierarchicalGrid("expand", $($("#hGrid_232317_0_Child1_child > tbody > tr")[2]));
+					setTimeout(function () {
+						start();
+						var hierarchicalGridWidgets = $("#hGrid_232317").igHierarchicalGrid("allChildrenWidgets"); 
+						equal(hierarchicalGridWidgets.length, 5, "There should be 5 child grids.");
+
+						equal(hierarchicalGridWidgets[0].dataSource.data().length, 2, "First child grid should have 2 data recs.");
+						equal(hierarchicalGridWidgets[1].dataSource.data().length, 1, "First child grid should have 1 data rec.");
+						equal(hierarchicalGridWidgets[2].dataSource.data().length, 0, "First child grid should have no data recs.");
+						equal(hierarchicalGridWidgets[3].dataSource.data().length, 1, "First child grid should have 1 data rec.");
+						equal(hierarchicalGridWidgets[4].dataSource.data().length, 0, "First child grid should have 0 data rec.");
+					}, 800);
+					//expand second row
+				}, 800);
+			});
 		}
 
 		module("Basic HierarchicalGrid tests", {
