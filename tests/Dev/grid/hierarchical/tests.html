@@ -2765,6 +2765,100 @@
 					//expand second row
 				}, 800);
 			});
+
+			//#232316
+			test("Test canceling igchildgridcreating event.", function(){
+				var data = [{"ID": 0, "Name": "Name", "Child":[
+						{ "ID": 1, "Name": "Name", "Child1":[], "Child2": [{ "ID": 2, "Name": "Name1" }], "Child3":[] },
+						{ "ID": 3, "Name": "Name", "Child1":[], "Child2": [{ "ID": 4, "Name": "Name1" }], "Child3":[{ "ID": 5, "Name": "Name1" }] }
+					], "Child3":[]
+					}], evtCanceled = 0;
+					stop();
+				$("<table id='hGrid_232316'></table>").appendTo(document.body).igHierarchicalGrid({
+					dataSource: data,
+					autoGenerateColumns: false,
+					dataSourceType: 'json',
+					primaryKey: "ID",
+					initialExpandDepth: 3,
+					autoGenerateLayouts: true,
+					columns: [
+					{
+						key: "ID",  headerText: "ID", width: 200
+					},
+					{ key: "Name", headerText: "Name", width: 200 }
+					],
+					columnLayouts: [
+							{
+								key: "Child",
+								autoGenerateColumns: false,
+								primaryKey: "ID",
+								foreignKey: "ID",
+								caption: "Child1",
+								columns: [
+									{ key: "ID", headerText: "ID", dataType: "number"},
+									{ key: "Name", headerText: "Member Name" }
+								],
+								columnLayouts: [
+									{
+										key: "Child1",
+										autoGenerateColumns: false,
+										primaryKey: "ID",
+										caption: "Child1",
+										columns: [
+											{ key: "ID", headerText: "ID", dataType: "number" },
+											{ key: "Name", headerText: "Member Name", dataType: "string" }
+										]
+									},
+									{
+										key: "Child2",
+										autoGenerateColumns: false,
+										primaryKey: "ID",
+										caption: "Child2",
+										columns: [
+											{ key: "ID", headerText: "ID", dataType: "number" },
+											{ key: "Name", headerText: "Member Name", dataType: "string" }
+										]
+									},
+									{
+										key: "Child3",
+										autoGenerateColumns: false,
+										primaryKey: "ID",
+										caption: "Child3",
+										columns: [
+											{ key: "ID", headerText: "ID", dataType: "string" },
+											{ key: "Name", headerText: "Name", dataType: "string" }
+										]
+									}
+							]
+							},
+							{
+								key: "Child3",
+								autoGenerateColumns: false,
+								primaryKey: "ID",
+								foreignKey: "ID",
+								caption: "Child2",
+								columns: [
+									{ key: "ID", headerText: "ID", dataType: "number" },
+									{ key: "Name", headerText: "Member Name" }
+								]
+							}
+						]
+				});
+					
+				$("#hGrid_232316").on("igchildgridcreating", function (evt, ui) {
+					if (ui.options.dataSource.length === 0) {
+						evtCanceled++;
+						return false;
+					}
+				});
+				setTimeout(function () {
+					start();
+					equal(evtCanceled, 4, "Event should be canceled for 4 child grids.");
+					var childGrids = $("#hGrid_232316").igHierarchicalGrid("allChildrenWidgets");
+					equal(childGrids.length, 4, "There should be 4 child grid.");
+					equal($("#hGrid_232316").find(".ui-iggrid-childgridseparator").length, 1, "There should be one separator.");
+				}, 200);
+			});
 		}
 
 		module("Basic HierarchicalGrid tests", {
