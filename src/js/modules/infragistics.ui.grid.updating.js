@@ -4888,7 +4888,7 @@
 				autoCommit = go.autoCommit,
 				v = go.virtualization || go.rowVirtualization || go.columnVirtualization,
 				fv = go.virtualizationMode === "fixed",
-				row, vals, pk, grp, idx, nextRow;
+				row, vals, pk, groupBy, grp, idx, nextRow;
 			switch (t.type) {
 				case "newrow":
 					/* if the row to be rendered is already found do nothing */
@@ -4896,7 +4896,8 @@
 						.children("tr." + this.grid.css.modifiedRecord + "[data-id='" + t.rowId + "']").length) {
 						return;
 					}
-					grp = this.grid.element.children("tbody").children("tr.ui-iggrid-groupedrow").length > 0;
+					groupBy = this.grid.element.data("igGridGroupBy");
+					grp = (groupBy && groupBy.options && groupBy.options.groupedColumns && groupBy.options.groupedColumns.length > 0);
 					/* M.H. 22 July 2015 Fix for bug 202165: Unbound column value does not
 					update when updating one of the other values in the dependency */
 					this._updateUnboundValuesForRow(t.row);
