@@ -2162,10 +2162,12 @@
 					if ((this.options.virtualization === true ||
 						this.options.rowVirtualization === true ||
 						this.options.columnVirtualization) &&
+						this._vdisplaycontainer().data("igScroll") &&
 						typeof this._vdisplaycontainer().data("igScroll")._onElementMutation ===
 							"function") {
 						this._vdisplaycontainer().data("igScroll")._onElementMutation([{ attributeName: "style" }]);
-					} else if (typeof this.scrollContainer().data("igScroll")._onElementMutatio ===
+					} else if (this.scrollContainer().data("igScroll") &&
+								typeof this.scrollContainer().data("igScroll")._onElementMutation ===
 							"function") {
 						this.scrollContainer().data("igScroll")._onElementMutation([{ attributeName: "style" }]);
 					}
