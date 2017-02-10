@@ -586,7 +586,7 @@
       </children>
     </option>
     <option name="browserControls" type="bool" defValue="false">
-      <description>組み込みブラウザー コントロールを使用するかどうかを取得または設定します。デフォルトで、プレーヤーは Infragistics の再生コントロールを使用します。ただし、組み込みブラウザー コントロールを使用する場合、ブラウザーによってルック アンド フィールが異なることがあります。 このオプションが true に設定された場合、commercials がサポートされていないため、<![CDATA[<a href="ui.igvideoplayer#options:commercials" target="_blank">commercials</a>]]> は表示されません。</description>
+      <description>組み込みブラウザー コントロールを使用するかどうかを取得または設定します。デフォルトで、プレーヤーは Infragistics の再生コントロールを使用します。ただし、組み込みブラウザー コントロールを使用する場合、ブラウザーによってルック アンド フィールが異なることがあります。 このオプションが true に設定された場合、<![CDATA[<a href="ui.igvideoplayer#options:commercials" target="_blank">commercials</a>]]> がサポートされていないため、表示されません。</description>
       <codeSamples><![CDATA[ 
             //Initialize
             $(".selector").igVideoPlayer({

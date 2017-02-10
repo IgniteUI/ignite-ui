@@ -118,7 +118,7 @@
     <option name="dataMode" type="enumeration" defValue="date" inherited="true">
       <choices>
         <choice name="date" type="string">
-          <description>value メソッドは Date オブジェクトを返します。このモードが設定される場合、サーバーに送信される値がデフォルトでローカル時間およびゾーン値と ISO 8061 文字列としてシリアル化されます。</description>
+          <description>value メソッドは Date オブジェクトを返します。このモードが設定される場合、サーバーに送信される値がデフォルトでローカル時間およびゾーン値をもつ ISO 8061 文字列としてシリアル化されます。</description>
         </choice>
         <choice name="displayModeText" type="string">
           <description>表示モード (フォーカスなし) 形式 (パターン) の「テキスト」はサーバーに送信され、value() メソッドから文字列オブジェクトとして返されます。</description>
@@ -128,10 +128,10 @@
         </choice>
       </choices>
       <description>
-        value() メソッドおよびオプションの取得で返される値の方を取得または設定します。フォームの送信のために値が保存される方法に影響します。
+        value() メソッドおよびオプションの取得で返される値の型を取得または設定します。フォームの送信のために値が保存される方法に影響します。
         <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> オプションを使用すると、その代わりに UTC ISO 文字列を出力します。
-        たとえば、GMT から 5 時のローカル オフセットを持つクライアントからの「10:00」値は以下のようにシリアル化します。
-        "2016-11-11T10:00:00+05:00".
+        たとえば、GMT から 5 時間遅れのローカル オフセットを持つクライアントからの「午前10:00」値は以下のようにシリアル化します。
+        "2016-11-11T10:00:00+05:00"。
       </description>
       <codeSamples><![CDATA[ 
         //Initialize
@@ -208,7 +208,7 @@
       ]]></codeSamples>
     </option>
     <option name="displayTimeOffset" type="object" defValue="null" inherited="true">
-      <description>UTC からのタイム ゾーン オフセットを分で取得または設定します。クライアント側の日付値は、ローカル オフセットの代わりにこのオフセットで表示されます。<![CDATA[<br/>]]>			注: 結果を統一するため、このオプションを UTC 値 (例: "2016-11-03T14:08:08.504Z") と使用することを推薦します。<![CDATA[<br/>]]>				あいまいタイム ゾーンの値がユーザー エージェントのローカル ゾーンに基づいて別の時間にマップする可能性があります。</description>
+      <description>UTC からのタイム ゾーン オフセットを分単位で取得または設定します。クライアント側の日付値は、ローカル オフセットの代わりにこのオフセットで表示されます。<![CDATA[<br/>]]>			注: 結果を統一するため、このオプションを UTC 値 (例: "2016-11-03T14:08:08.504Z") と使用することを推薦します。<![CDATA[<br/>]]>				あいまいタイム ゾーンの値がユーザー エージェントのローカル ゾーンに基づいて別の時間にマップする可能性があります。</description>
       <codeSamples>
         <![CDATA[ 
 				//Initialize
@@ -471,7 +471,7 @@
       ]]></codeSamples>
     </option>
     <option name="spinDelta" type="number" defValue="1" inherited="true">
-      <description>スピン アクションでにエディター日付を増減するために使用されるデルタ値を取得または設定します。<![CDATA[<br/>]]>				編集モードでないが、フォーカスを持つ場合、入力マスクで利用可能な場合に日にデルタが適用されます。利用可能でない場合、一番短い期間に適用されます。<![CDATA[<br/>]]>				編集モードで、カーソルが配置される時間期間が定義されたデルタ値によって増加または減少されます。<![CDATA[<br/>]]>				値を正の整数のみに設定できます。それ以外の場合、1 に設定されます。double または float の場合、数値の整数部分が使用されます。</description>
+      <description>スピン アクションでエディター日付を増減するために使用されるデルタ値を取得または設定します。<![CDATA[<br/>]]>				編集モードでないが、フォーカスを持つ場合、入力マスクで利用可能な場合に日にデルタが適用されます。利用可能でない場合、一番短い期間に適用されます。<![CDATA[<br/>]]>				編集モードで、カーソルが配置される時間期間が定義されたデルタ値によって増加または減少されます。<![CDATA[<br/>]]>				値を正の整数のみに設定できます。それ以外の場合、1 に設定されます。double または float の場合、数値の整数部分が使用されます。</description>
       <codeSamples>
         <![CDATA[ 
 				//Initialize
