@@ -712,7 +712,7 @@
 				id, k, isHierarchical, tmpkey, pki, key, pgInstance,
 				cs, popts, i, j, h, parentLevel = 0, tmpgrid, state = parentrow.attr("state"),
 				animatec, noCancel = true, noCancelChild = true, pid, instanceOfDs, eArgs,
-				currPathVar, paths, ids, childGrid; // parent options
+				currPathVar, paths, ids, childGrid, createdChildGrids = []; // parent options
 
 			if (($td.is("td") && $td.attr("data-parent") !== "true") ||
 					$td.closest("td").attr("data-parent") !== "true") {
@@ -755,10 +755,6 @@
 				for (i = 0; i < opts.length; i++) {
 					keyspathvar = "";
 					childgrids.push($("<table></table>").appendTo(animatec).attr("data-childgrid", true));
-					/* check if we need to add a separator div, to achieve the "dotted line" effect as shown in wireframes */
-					if (i < opts.length - 1) {
-						$("<div></div>").appendTo(animatec).addClass(this.css.childGridSeparator);
-					}
 					/* set the ID of the child grid element */
 					/* important - append layout name! */
 					/* M.H. 29 May 2014 Fix for bug #170463: A JavaScript exception is thrown when igHierarchicalGrid.childrenDataProperty is used instead of igHierarchicalGrid.key */
@@ -846,9 +842,13 @@
 						if (this.options.autoGenerateLayouts === true) {
 							opts[ i ]._recurseSchema = true;
 						}
-						childgrids[ i ].trigger(this.events.childGridCreating, eArgs);
-						noCancelChild = childgrids[ i ].attr("data-create");
-						if (noCancelChild !== "false") {
+						noCancelChild = jQuery.event.trigger(
+							this.events.childGridCreating,
+							eArgs,
+							childgrids[ i ][ 0 ]
+							);
+						noCancelChild = childgrids[ i ].attr("data-create") !== "false" && noCancelChild !== false;
+						if (noCancelChild) {
 							if ((this.options.rest || this.options.odata) && restSettingsSet === true) {
 								this._inheritRestSettings(null, parentrow.attr("data-id"),
 									keyspathvar.toLowerCase(), popts, opts[ i ]);
@@ -885,6 +885,7 @@
 								owner: this,
 								element: childgrids[ i ]
 							});
+							createdChildGrids.push(childgrids[ i ]);
 						}
 						if (opts[ i ].primaryKey === null || opts[ i ].primaryKey === undefined) {
 							if (opts[ i ].dataSource &&
@@ -1030,9 +1031,12 @@
 								path: keyspath + keyspathvar
 							};
 							/* M.H. 21 Apr 2015 Fix for bug 192978: Event igChildCreating/igChildCreated are not fired when initialDataBindDepth is 0 */
-							childgrids[ i ].trigger(this.events.childGridCreating, eArgs);
-							noCancelChild = childgrids[ i ].attr("data-create");
-							if (noCancelChild !== "false") {
+							noCancelChild = jQuery.event.trigger(
+								this.events.childGridCreating,
+								eArgs, childgrids[ i ][ 0 ]
+								);
+							noCancelChild = childgrids[ i ].attr("data-create") !== "false" && noCancelChild !== false ;
+							if (noCancelChild) {
 								childgrids[ i ].igGrid(opts[ i ]);
 								childgrids[ i ].attr("data-path", keyspath + keyspathvar);
 								childgrids[ i ].attr("data-ids", rowid);
@@ -1040,6 +1044,7 @@
 									owner: this,
 									element: childgrids[ i ]
 								});
+								createdChildGrids.push(childgrids[ i ]);
 								if (isHierarchical) {
 									this._regToggleEvent(childgrids[ i ], this);
 								}
@@ -1066,6 +1071,16 @@
 				this.indicator.hide();
 			}
 			parentrow.find(".ui-iggrid-expandbutton").css("visibility", "visible");
+
+			//render separators only for created child grids
+			for (i = 1; i < createdChildGrids.length ; i++) {
+				tmpgrid = createdChildGrids[ i ].data("igGrid");
+				if (tmpgrid) {
+					$("<div></div>")
+						.insertBefore(tmpgrid.container())
+						.addClass(this.css.childGridSeparator);
+				}
+			}
 		},
 		_getOdataChildUrl: function (parentrow, keyspathvar, childGridOpts) {
 			var popts = parentrow.closest("table").data("igGrid").options,
