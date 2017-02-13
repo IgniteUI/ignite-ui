@@ -4848,7 +4848,8 @@
 		},
 		_generateDataSourceSchema: function () {
 			var schema, schemaType, dsSchema, i, rec, prop, count = 0,
-				cols = this.options.columns, ds = this.options.dataSource, cl, counter = 0;
+				cols = this.options.columns, ds = this.options.dataSource, cl, counter = 0,
+				colLayoutFilter = function(elem) { return elem.key === prop;};
 			/* A.T. 22 Aug 2011 - make sure this scenario is covered as well */
 			if (ds && typeof ds._xmlToArray === "function" && typeof ds._encodePkParams === "function") {
 				dsSchema = ds.schema();
@@ -4876,6 +4877,9 @@
 					ds = [];
 				}
 			}
+			if ($.type(ds) === "string" && this.dataSource) {
+				ds = this.dataSource.data();
+			}
 			/* M.H. 16 May 2012 Fix for bug #99426 */
 			if ($.type(ds) === "object" && this.options.responseDataKey) {
 				ds = $.ig.findPath(ds, this.options.responseDataKey);
@@ -4901,6 +4905,18 @@
 					schema.fields[ counter ].type = cols[ i ].dataType;
 					schema.fields[ counter ].mapper = cols[ i ].mapper;
 					counter++;
+				}
+				/* generate fields for child layouts if any */
+				cl = this.options.columnLayouts;
+				if (cl && cl.length && cl.length > 0) {
+					for (i = 0; i < cl.length; i++) {
+						/* M.H. 22 Apr 2014 Fix for bug #170463: A JavaScript exception is thrown when
+						igHierarchicalGrid.childrenDataProperty is used instead of igHierarchicalGrid.key */
+						if (cl[ i ].key === undefined) {
+							continue;
+						}
+						schema.fields.push({ name: cl[ i ].key });
+					}
 				}
 				/* } else if (this.options.columns.length > 0 && this.options.autoGenerateColumns) { */
 			} else if (this.options.autoGenerateColumns) {
@@ -4934,6 +4950,9 @@
 								if (this.columnByKey(prop) === null && !this._fieldExists(prop, schema) &&
 									$.type(rec[ prop ]) !== "object" && $.type(rec[ prop ]) !== "array") {
 									schema.fields.push({ name: prop, type: $.ig.getColType(rec[ prop ]) });
+								} else if (this.options.columnLayouts &&
+									this.options.columnLayouts.filter(colLayoutFilter).length > 0 ) {
+									schema.fields.push({ name: prop });
 								} else if (this.columnByKey(prop) !== null) {
 									schema.fields.push({ name: prop, type: this.columnByKey(prop).dataType });
 								}
@@ -4964,18 +4983,6 @@
 			this._trigger(
 				this.events.schemaGenerated, null, { owner: this, schema: schema, dataSource: ds }
 			);
-			/* generate fields for child layouts if any */
-			cl = this.options.columnLayouts;
-			if (cl && cl.length && cl.length > 0) {
-				for (i = 0; i < cl.length; i++) {
-					/* M.H. 22 Apr 2014 Fix for bug #170463: A JavaScript exception is thrown when
-					igHierarchicalGrid.childrenDataProperty is used instead of igHierarchicalGrid.key */
-					if (cl[ i ].key === undefined) {
-						continue;
-					}
-					schema.fields.push({ name: cl[ i ].key });
-				}
-			}
 			return schema;
 		},
 		_fieldExists: function (prop, schema) {
@@ -5174,9 +5181,8 @@
 			}
 			this._trigger("_columnsgenerated", null, { owner: this, key: this.options.key });
 			/* we need to set the data source schema */
-			if ((this.dataSource.schema() === null ||
-				this.dataSource.schema().fields().length === 0) &&
-				!hasExplicitCols) {
+			if (this.dataSource.schema() === null ||
+				this.dataSource.schema().fields().length === 0 ) {
 				this.dataSource.settings.schema = this._generateDataSourceSchema();
 				this.dataSource._initSchema();
 			}
@@ -12701,6 +12707,15 @@
 				if (firstVisibleTRIndex < 0) {
 					firstVisibleTRIndex = 0;
 				}
+				oAvgRowHeight = this._avgRowHeight;
+				this._avgRowHeight = this._calculateAvgRowHeight();
+				if (this._avgRowHeight !== oAvgRowHeight) {
+					this._trigger("avgRowHeightChanged", null, {
+						owner: this,
+						oAvgRowHeight: oAvgRowHeight,
+						avgRowHeight: this._avgRowHeight
+					});
+				}
 				/* this._avgRowHeight = this._calculateAvgRowHeight(); */
 				/* this._setScrollContainerHeight(this._totalRowCount * this._avgRowHeight); */
 				this._renderRecords(firstVisibleTRIndex, endIndexToBeLoaded);
@@ -12716,6 +12731,7 @@
 				} else {
 					this._setDisplayContainerScrollTop(this._prevFirstVisibleTROffset);
 				}
+				this._oldScrollTop = this._scrollContainer().scrollTop();
 			}
 		},
 		/* just rerenders currently rendered virtual rows; usefull when delete a row from updating feature */
