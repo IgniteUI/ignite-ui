@@ -509,6 +509,7 @@ var thickness = $(".selector").igFunnelChart("option", "outlineThickness");
 $(".selector").igFunnelChart("option", "outlineThickness", 1);        ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
+      <description>コントロールのピクセル密度に影響するために使用されるスケール値を取得または設定します。<![CDATA[<br/>]]>	より高いスケール比率はビジュアルを向上しますが、メモリの使用を増加します。より低い値はコントロールをぼやけます。</description>
       <codeSamples>
         <![CDATA[ 
 // Initialize

@@ -463,6 +463,7 @@ $(".selector").igCategoryChart("option", "negativeBrushes", [ "#ff0000", "#ffff0
 ]]></codeSamples>
     </option>
     <option name="negativeOutlines" type="object" defValue="null">
+      <description>Brushes to use for drawing negative elements, when using a chart type with contextual coloring, such as Waterfall.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="outlines" type="object" defValue="null">

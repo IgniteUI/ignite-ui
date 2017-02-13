@@ -415,10 +415,11 @@ $(".selector").igBulletGraph("option", "minorTickStrokeThickness", 4);
     <option name="orientation" type="enumeration" defValue="horizontal">
       <choices>
         <choice name="horizontal" type="string">
-          <description>.</description>
+          <description>スケールは水平方向です。</description>
         </choice>
         <choice name="vertical" type="string">
           <description>
+            スケールは水垂直向です。
           </description>
         </choice>
       </choices>
@@ -437,6 +438,7 @@ $(".selector").igBulletGraph("option", "orientation", "vertical");
       ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
+      <description>コントロールのピクセル密度に影響するために使用されるスケール値を取得または設定します。<![CDATA[<br/>]]>より高いスケール比率はビジュアルを向上しますが、メモリの使用を増加します。より低い値はコントロールをぼやけます。</description>
       <codeSamples>
         <![CDATA[ 
 // Initialize
@@ -1245,8 +1247,7 @@ $(".selector").igBulletGraph("option", "width", "400px");
   </options>
   <events>
     <event name="alignLabel" cancel="false">
-      <description>
-      </description>
+      <description>ブレット グラフのラベルがスケールと整列されたときに発生するイベント。<![CDATA[<br/>]]>	関数は最初の引数に evt を、2 番目の引数に ui を取得します。<![CDATA[<br/>]]>	ui.owner を使用して、ゲージ ウィジェットへの参照を取得します。<![CDATA[<br/>]]>	ui.actualMinimumValue を使用して、ブレット グラフ スケールの最小値を取得します。<![CDATA[<br/>]]>	ui.actualMaximumValue を使用して、ブレット グラフ スケールの最大値を取得します。<![CDATA[<br/>]]>	ui.value を使用して、ラベルに関連付けられたブレット グラフ スケール上の値を取得します。<![CDATA[<br/>]]>	ui.label を使用して、ラベルの文字列値を取得します。<![CDATA[<br/>]]>	ui.width を使用して、ラベルの幅を取得します。<![CDATA[<br/>]]>	ui.height を使用して、ラベルの高さを取得します。<![CDATA[<br/>]]>	ui.offsetX を使用して、ブレット グラフ スケール上でのラベルの X オフセットを取得します。<![CDATA[<br/>]]>	ui.offsetY を使用して、ブレット グラフ スケール上でのラベルの Y オフセットを取得します。</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igbulletgraphalignlabel", function (evt, ui) {
@@ -1285,8 +1286,7 @@ $(".selector").igBulletGraph({
       ]]></codeSamples>
     </event>
     <event name="formatLabel" cancel="false">
-      <description>
-      </description>
+      <description>ブレット グラフのラベルが書式設定されたときに発生するイベント。<![CDATA[<br/>]]>	関数は最初の引数に evt を、2 番目の引数に ui を取得します。<![CDATA[<br/>]]>	ui.owner を使用して、ブレット グラフ ウィジェットへの参照を取得します。<![CDATA[<br/>]]>	ui.actualMinimumValue を使用して、ブレット グラフ スケールの最小値を取得します。<![CDATA[<br/>]]>	ui.actualMaximumValue を使用して、ブレット グラフ スケールの最大値を取得します。 <![CDATA[<br/>]]>	ui.value を使用して、ラベルに関連付けられたブレット グラフ スケール上の値を取得します。<![CDATA[<br/>]]>	ui.label を使用して、ラベルの文字列値を取得します。</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igbulletgraphformatlabel", function (evt, ui) {

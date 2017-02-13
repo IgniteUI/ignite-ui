@@ -356,7 +356,7 @@ var minorTickBrush = $(".selector").igLinearGauge("option", "minorTickBrush");
 $(".selector").igLinearGauge("option", "minorTickBrush", "blue");
       ]]></codeSamples>
     </option>
-    <option name="minorTickCount" type="number" defValue="3">
+    <option name="minorTickCount" type="number" defValue="4">
       <description>2 つの主要目盛間の補助目盛の数を取得または設定します。</description>
       <codeSamples><![CDATA[
 // Initialize
@@ -416,7 +416,7 @@ var minorTickStrokeThickness = $(".selector").igLinearGauge("option", "minorTick
 $(".selector").igLinearGauge("option", "minorTickStrokeThickness", 4);
       ]]></codeSamples>
     </option>
-    <option name="needleBreadth" type="number" defValue="13">
+    <option name="needleBreadth" type="number" defValue="6">
       <description>針の幅を取得または設定します。</description>
       <codeSamples><![CDATA[ 
       // Initialize
@@ -595,22 +595,23 @@ var needleOutline = $(".selector").igLinearGauge("option", "needleOutline");
 $(".selector").igLinearGauge("option", "needleOutline", "green");
       ]]></codeSamples>
     </option>
-    <option name="needleShape" type="enumeration" defValue="null">
+    <option name="needleShape" type="enumeration" defValue="needle">
       <choices>
         <choice name="custom" type="string">
-          <description>.</description>
+          <description>カスタムなユーザー定義の針図形。</description>
         </choice>
         <choice name="rectangle" type="string">
-          <description>.</description>
+          <description>長方形のような針図形。</description>
         </choice>
         <choice name="triangle" type="string">
-          <description>.</description>
+          <description>三角形のような針図形。</description>
         </choice>
         <choice name="needle" type="string">
-          <description>.</description>
+          <description>針のような針図形。</description>
         </choice>
         <choice name="trapezoid" type="string">
           <description>
+            台形のような針図形。
           </description>
         </choice>
       </choices>
@@ -668,10 +669,11 @@ $(".selector").igLinearGauge("option", "needleToolTipTemplate", "myNeedleToolTip
     <option name="orientation" type="enumeration" defValue="horizontal">
       <choices>
         <choice name="horizontal" type="string">
-          <description>.</description>
+          <description>スケールは水平方向です。</description>
         </choice>
         <choice name="vertical" type="string">
           <description>
+            スケールは水垂直向です。
           </description>
         </choice>
       </choices>
@@ -690,7 +692,7 @@ $(".selector").igLinearGauge("option", "orientation", "vertical");
       ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
-      <description>ゲージのピクセル拡大縮小比率を取得または設定します。</description>
+      <description>コントロールのピクセル密度に影響するために使用されるスケール値を取得または設定します。<![CDATA[<br/>]]>より高いスケール比率はビジュアルを向上しますが、メモリの使用を増加します。より低い値はコントロールをぼやけます。</description>
       <codeSamples>
         <![CDATA[ 
 // Initialize
@@ -1310,6 +1312,7 @@ $(".selector").igLinearGauge("option", "width", "400px");
   <events>
     <event name="alignLabel" cancel="false">
       <description>
+        リニア ゲージのラベルがスケールに沿って整列されるときに発生するイベント。<![CDATA[<br/>]]>	関数は最初の引数に evt を、2 番目の引数に ui を取得します。<![CDATA[<br/>]]>	ui.owner を使用して、ゲージ ウィジェットへの参照を取得します。<![CDATA[<br/>]]>	ui.actualMinimumValue を使用して、ゲージ スケールの最小値を取得します。<![CDATA[<br/>]]>	ui.actualMaximumValue を使用して、ゲージ スケールの最大値を取得します。<![CDATA[<br/>]]>	ui.value を使用して、ラベルに関連付けられたゲージ スケール上の値を取得します。<![CDATA[<br/>]]>	ui.label を使用して、ラベルの文字列値を取得します。<![CDATA[<br/>]]>	ui.width を使用して、ラベルの幅を取得します。<![CDATA[<br/>]]>	ui.height を使用して、ラベルの高さを取得します。<![CDATA[<br/>]]>	ui.offsetX を使用して、ゲージ スケール上でのラベルの X オフセットを取得します。<![CDATA[<br/>]]>	ui.offsetY を使用して、ゲージ スケール上でのラベルの Y オフセットを取得します。
       </description>
       <codeSamples><![CDATA[ 
 //Bind
@@ -1349,8 +1352,7 @@ $(".selector").igLinearGauge({
       ]]></codeSamples>
     </event>
     <event name="formatLabel" cancel="false">
-      <description>
-      </description>
+      <description>ゲージのラベルが書式設定されるときに発生するイベント。<![CDATA[<br/>]]>	関数は最初の引数に evt を、2 番目の引数に ui を取得します。<![CDATA[<br/>]]>	ui.owner を使用して、ゲージ ウィジェットへの参照を取得します。<![CDATA[<br/>]]>	ui.actualMinimumValue を使用して、ゲージ スケールの最小値を取得します。<![CDATA[<br/>]]>	ui.actualMaximumValue を使用して、ゲージ スケールの最大値を取得します。 <![CDATA[<br/>]]>	ui.value を使用して、ラベルに関連付けられたゲージ スケール上の値を取得します。<![CDATA[<br/>]]>	ui.label を使用して、ラベルの文字列値を取得します。</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "iglineargaugeformatlabel", function (evt, ui) {

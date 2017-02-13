@@ -100,37 +100,41 @@
     <option name="dataMode" type="enumeration" defValue="float">
       <choices>
         <choice name="double" type="string">
-          <description>double の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は「nullable」オプションによって、null または Number.NaN が使用されます。注: それはデフォルトとして使用されます。</description>
+          <description>double の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]> オプションによって、null または Number.NaN が使用されます。注: それはデフォルトとして使用されます。</description>
         </choice>
         <choice name="float" type="string">
-          <description>float の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は「nullable」オプションによって、null または Number.NaN が使用されます。</description>
+          <description>float の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]> オプションによって、null または Number.NaN が使用されます。</description>
         </choice>
         <choice name="long" type="string">
-          <description>符号付き long の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は「nullable」オプションによって、null または 0 が使用されます。</description>
+          <description>符号付き long の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]> オプションによって、null または 0 が使用されます。</description>
         </choice>
         <choice name="ulong" type="string">
-          <description>符号なし long の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は「nullable」オプションによって、null または 0 が使用されます。</description>
+          <description>符号なし long の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]> オプションによって、null または 0 が使用されます。</description>
         </choice>
         <choice name="int" type="string">
-          <description>符号付き int の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は「nullable」オプションによって、null または 0 が使用されます。</description>
+          <description>符号付き int の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]> オプションによって、null または 0 が使用されます。</description>
         </choice>
         <choice name="uint" type="string">
-          <description>符号なし int の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は「nullable」オプションによって、null または 0 が使用されます。</description>
+          <description>符号なし int の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]> オプションによって、null または 0 が使用されます。</description>
         </choice>
         <choice name="short" type="string">
-          <description>符号付き short の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は「nullable」オプションによって、null または 0 が使用されます。</description>
+          <description>符号付き short の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]> オプションによって、null または 0 が使用されます。</description>
         </choice>
         <choice name="ushort" type="string">
-          <description>符号なし short の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は「nullable」オプションによって、null または 0 が使用されます。</description>
+          <description>符号なし short の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]> オプションによって、null または 0 が使用されます。</description>
         </choice>
         <choice name="sbyte" type="string">
-          <description>符号付き byte の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は「nullable」オプションによって、null または 0 が使用されます。</description>
+          <description>符号付き byte の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]> オプションによって、null または 0 が使用されます。</description>
         </choice>
         <choice name="byte" type="string">
-          <description>符号なし byte の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は「nullable」オプションによって、null または 0 が使用されます。</description>
+          <description>符号なし byte の制限を持つ Number オブジェクトが使用されます。値が設定されていない場合は <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]> オプションによって、null または 0 が使用されます。</description>
         </choice>
       </choices>
-      <description>value() メソッドの get によって返された値のタイプを取得または設定します。また、value(val) メソッドの set の機能や、ブラウザーのコピー/貼り付け操作にも影響します。</description>
+      <description>
+        Defines the range that editor's value can accept.			This is achieved by setting the <![CDATA[<a href="ui.igPercentEditor#options:minValue" target="_blank">minValue</a>]]> and <![CDATA[<a href="ui.igPercentEditor#options:maxValue" target="_blank">maxValue</a>]]> editor's options, accordingly to the lowest and highest accepted values for the defined numeric mode.
+        The range for the specific type follows the numeric type standards, e.g. in .NET Framework  <![CDATA[<a href="https://msdn.microsoft.com/en-us/library/9ahet949.aspx" target="_blank">floating-point</a>]]> types and <![CDATA[<a href="https://msdn.microsoft.com/en-us/library/exx3b86w.aspx" target="_blank">integral types</a>]]>.
+        In addition, the maximum value that can be set to <![CDATA[<a href="ui.igPercentEditor#options:minDecimals" target="_blank">minDecimals</a>]]> and <![CDATA[<a href="ui.igPercentEditor#options:maxDecimals" target="_blank">maxDecimals</a>]]> options can be 15, when editor is in 'double' mode and 7, when in 'float' mode.
+      </description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igPercentEditor({
@@ -332,7 +336,7 @@
       ]]></codeSamples>
     </option>
     <option name="isLimitedToListValues" type="bool" defValue="false" inherited="true">
-      <description>エディターがリスト項目に含まれる値のみに許可を取得または設定します。この検証は、エディターがぼかされるか、Enter キーが押されたときに実行されます。</description>
+      <description>Gets/Sets if the editor should only allow values from the list of items. Enabling this also causes spin actions to cycle through list items instead.</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igPercentEditor({
@@ -362,7 +366,7 @@
       ]]></codeSamples>
     </option>
     <option name="listItems" type="array" defValue="null" inherited="true">
-      <description>ドロップダウン リストのソースとして使用される項目リストを取得または設定します。<![CDATA[<br/>]]>				リスト内の項目は、文字列、数、オブジェクト型が可能です。項目は、キャストまたは操作なしに直接描画されます。</description>
+      <description>ドロップダウン リストのソースとして使用される項目リストを取得または設定します。<![CDATA[<br/>]]>				Items in the list can be of type number.</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igPercentEditor({
@@ -413,7 +417,7 @@
         ]]></codeSamples>
     </option>
     <option name="maxDecimals" type="number" defValue="null" inherited="true">
-      <description>表示モード (フォーカスなし) の場合に使用する小数点以下の最大桁数を取得します。<![CDATA[<br/>]]>				注: このオプションは可能な地域の設定よりも優先されます。 <![CDATA[<br/>]]>				注: 小数点の最小値は小数点の最大値より大きい場合、最大値は最小値に設定されます。 <![CDATA[<br/>]]>				注: デフォルト値が null であっても、- 国際化ファイルがあり、そのプロパティのデフォルト値が設定されるばあい、値は暗示的に設定されます。</description>
+      <description>Gets/Sets the maximum number of decimal places supported by the editor.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.<![CDATA[<br/>]]>				Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.<![CDATA[<br/>]]>				Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.<![CDATA[<br/>]]>				Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igPercentEditor({
@@ -443,7 +447,7 @@
         ]]></codeSamples>
     </option>
     <option name="minDecimals" type="number" defValue="null" inherited="true">
-      <description>表示状態 (フォーカスなし) の場合に使用する小数点以下の最小桁数を取得します。<![CDATA[<br/>]]>				数の小数部分の桁数がこのオプションの値より小さい場合、足りない桁を文字 "0" で埋めます。<![CDATA[<br/>]]>				注: このオプションは使用可能な地域設定よりも優先されます。 <![CDATA[<br/>]]>				注: 小数点の最小値は小数点の最大値より大きい場合、最大値は最小値に設定されます。 <![CDATA[<br/>]]>				注: デフォルト値が null であっても、- 国際化ファイルがあり、そのプロパティのデフォルト値が設定されるばあい、値は暗示的に設定されます。<![CDATA[<br/>]]>				注: このオプションのサポートされる値は 20 以下です。</description>
+      <description>Gets/Sets the minimum number of decimal places supported by the editor.<![CDATA[<br/>]]>				If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.<![CDATA[<br/>]]>				Note: This option has priority over possible regional settings.<![CDATA[<br/>]]>				Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.<![CDATA[<br/>]]>				Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.<![CDATA[<br/>]]>				Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igPercentEditor({
@@ -624,6 +628,23 @@
         $(".selector").igPercentEditor("option", "revertIfNotValid", false);
         ]]></codeSamples>
     </option>
+    <option name="roundDecimals" type="bool" defValue="true" inherited="true">
+      <description>Gets/Sets whether the last decimal place will be rounded, when the maxDecimal option is defined and applied.<![CDATA[<br/>]]>			For example if the initial editor value is set to 123.4567, maxDecimals option is set to 3 and roundDecimals is enabled,<![CDATA[<br/>]]>			then editor will round the value and will display it as 123.457. If roundDecimals is disabled then editor value will be truncated to 123.456.</description>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igPercentEditor({
+					roundDecimals : false
+				});
+
+				//Get
+				var roundDecimals = $(".selector").igPercentEditor("option", "roundDecimals");
+
+				//Set
+				$(".selector").igPercentEditor("option", "roundDecimals", false);
+				 ]]>
+      </codeSamples>
+    </option>
     <option name="scientificFormat" type="enumeration" defValue="null" inherited="true">
       <choices>
         <choice name="null" type="object">
@@ -704,7 +725,7 @@
       ]]></codeSamples>
     </option>
     <option name="spinWrapAround" type="bool" defValue="false" inherited="true">
-      <description>エディターがホバー項目を開いたドロップダウン リストからその反対側へ自動的に変更する機能を取得または設定します。ドロップダウン リストがない場合、このオプションは効果がありません。 リストからその反対側へ自動的に変更する機能を取得または設定します。</description>
+      <description>エディターがホバー項目を開いたドロップダウン リストからその反対側へ自動的に変更する機能を取得または設定します。ドロップダウン リストがない場合、このオプションは効果がありません。 リストからその反対側へ自動的に変更する機能を取得または設定します。<![CDATA[<br/>]]>				This applies to <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:minValue" target="_blank">minValue</a>]]> and <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:maxValue" target="_blank">maxValue</a>]]> or cycling through list items if <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> is enabled.</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igPercentEditor({
@@ -1483,17 +1504,21 @@
       <param name="index" type="number" optional="true">				選択する項目のインデックス。</param>
       <returns returnType="number">			選択されているインデックスを返します。</returns>
     </method>
-    <method name="selectListIndexDown" inherited="true">
-      <description>リストの現在の項目の下に表示される項目にホバー インデックスを移動します。</description>
-      <codeSamples><![CDATA[ 
-        $(".selector").igPercentEditor("selectListIndexDown", 1);
-      ]]></codeSamples>
+    <method name="selectListIndexDown" inherited="true" deprecated="true">
+      <description>This method is deprecated in favor of <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:spinDown" target="_blank">spinDown</a>]]>.</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").igPercentEditor("selectListIndexDown");
+			 ]]>
+      </codeSamples>
     </method>
-    <method name="selectListIndexUp" inherited="true">
-      <description>リストの現在の項目の上に表示される項目にホバー インデックスを移動します。</description>
-      <codeSamples><![CDATA[ 
-        $(".selector").igPercentEditor("selectListIndexUp", 2);
-      ]]></codeSamples>
+    <method name="selectListIndexUp" inherited="true" deprecated="true">
+      <description>This method is deprecated in favor of <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:spinUp" target="_blank">spinUp</a>]]>.</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").igPercentEditor("selectListIndexUp");
+			 ]]>
+      </codeSamples>
     </method>
     <method name="setFocus" inherited="true">
       <description>指定した遅延時間の後にフォーカスをエディターに設定します。</description>
@@ -1515,7 +1540,7 @@
       ]]></codeSamples>
     </method>
     <method name="spinDown" inherited="true">
-      <description>パラメーターでエディターの値を減らします。<![CDATA[<br/>]]>paramType="" optional=""<![CDATA[<br/>]]>returnType="".</description>
+      <description>Decrements value in editor according to the parameter selects the next item from the drop-down list if <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> is enabled.</description>
       <codeSamples><![CDATA[ 
         $(".selector").igPercentEditor("spinDown", 2);
       ]]></codeSamples>
@@ -1528,7 +1553,7 @@
       ]]></codeSamples>
     </method>
     <method name="spinUp" inherited="true">
-      <description>リストが開いた場合、ドロップダウン リストの前の項目をホバーします。<![CDATA[<br/>]]>paramType="" optional=""<![CDATA[<br/>]]>returnType="".</description>
+      <description>Increments value in editor according to the parameter or selects the previous item from the drop-down list if <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> is enabled.</description>
       <codeSamples><![CDATA[ 
         $(".selector").igPercentEditor("spinUp");
       ]]></codeSamples>

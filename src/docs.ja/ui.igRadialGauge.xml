@@ -217,10 +217,11 @@
     <option name="backingShape" type="enumeration" defValue="circular">
       <choices>
         <choice name="circular" type="string">
-          <description>.</description>
+          <description>円形の背景図形。</description>
         </choice>
         <choice name="fitted" type="string">
           <description>
+            フィットの背景図形。
           </description>
         </choice>
       </choices>
@@ -278,16 +279,17 @@
     <option name="duplicateLabelOmissionStrategy" type="enumeration" defValue="omitLast">
       <choices>
         <choice name="omitLast" type="string">
-          <description>.</description>
+          <description>最後のラベルを解除します。</description>
         </choice>
         <choice name="omitFirst" type="string">
-          <description>.</description>
+          <description>最初のラベルを解除します。</description>
         </choice>
         <choice name="omitNeither" type="string">
-          <description>.</description>
+          <description>ラベルを解除しません。</description>
         </choice>
         <choice name="omitBoth" type="string">
           <description>
+            両方のラベルを解除します。
           </description>
         </choice>
       </choices>
@@ -633,25 +635,26 @@
     <option name="needlePivotShape" type="enumeration" defValue="circleOverlay">
       <choices>
         <choice name="none" type="string">
-          <description>.</description>
+          <description>ピボット図形なし。</description>
         </choice>
         <choice name="circle" type="string">
-          <description>.</description>
+          <description>丸図形のピボット。</description>
         </choice>
         <choice name="circleWithHole" type="string">
-          <description>.</description>
+          <description>穴を含む丸図形のピボット。</description>
         </choice>
         <choice name="circleOverlay" type="string">
-          <description>.</description>
+          <description>針の上にオーバーレイされる丸図形のピボット。</description>
         </choice>
         <choice name="circleOverlayWithHole" type="string">
-          <description>.</description>
+          <description>針の上にオーバーレイされる穴を含む丸図形のピボット。</description>
         </choice>
         <choice name="circleUnderlay" type="string">
-          <description>.</description>
+          <description>針の下に描画される丸図形のピボット。</description>
         </choice>
         <choice name="circleUnderlayWithHole" type="string">
           <description>
+            針の下に描画される穴を含む丸図形のピボット。
           </description>
         </choice>
       </choices>
@@ -722,31 +725,32 @@
     <option name="needleShape" type="enumeration" defValue="trapezoid">
       <choices>
         <choice name="none" type="string">
-          <description>.</description>
+          <description>図形なし。</description>
         </choice>
         <choice name="rectangle" type="string">
-          <description>.</description>
+          <description>長方形図形。</description>
         </choice>
         <choice name="triangle" type="string">
-          <description>.</description>
+          <description>三角形図形。</description>
         </choice>
         <choice name="needle" type="string">
-          <description>.</description>
+          <description>針の図形。</description>
         </choice>
         <choice name="trapezoid" type="string">
-          <description>.</description>
+          <description>台形図形。</description>
         </choice>
         <choice name="rectangleWithBulb" type="string">
-          <description>.</description>
+          <description>端にバルブのある長方形図形。</description>
         </choice>
         <choice name="triangleWithBulb" type="string">
-          <description>.</description>
+          <description>端にバルブのある三角形図形。</description>
         </choice>
         <choice name="needleWithBulb" type="string">
-          <description>.</description>
+          <description>端にバルブのある針図形。</description>
         </choice>
         <choice name="trapezoidWithBulb" type="string">
           <description>
+            端にバルブのある台形図形。
           </description>
         </choice>
       </choices>
@@ -802,7 +806,7 @@
         $(".selector").igRadialGauge("option", "needleStrokeThickness", "2"); ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
-      <description>スケール変換を適用するためにメイン キャンバスの描画コンテキストにより使用されるスケール値を取得または設定します。</description>
+      <description>コントロールのピクセル密度に影響するために使用されるスケール値を取得または設定します。<![CDATA[<br/>]]>より高いスケール比率はビジュアルを向上しますが、メモリの使用を増加します。より低い値はコントロールをぼやけます。</description>
       <codeSamples>
         <![CDATA[ 
 // Initialize
@@ -1089,17 +1093,18 @@ $(".selector").igRadialGauge("option", "pixelScalingRatio", 2);
     <option name="scaleOversweepShape" type="enumeration" defValue="auto">
       <choices>
         <choice name="auto" type="string">
-          <description>.</description>
+          <description>デフォルトのオーバースイープ図形。</description>
         </choice>
         <choice name="circular" type="string">
-          <description>.</description>
+          <description>円形のオーバースイープ図形。</description>
         </choice>
         <choice name="fitted" type="string">
           <description>
+            フィットのオーバースイープ図形。
           </description>
         </choice>
       </choices>
-      <description>スケールの超過塗りつぶし領域に使用する図形を取得または設定します。</description>
+      <description>スケールの塗りつぶし領域以外に使用するオーバースィープ図形を取得または設定します。</description>
       <codeSamples><![CDATA[ //Initialize
         $(".selector").igRadialGauge({
             scaleOversweepShape: "circular"
@@ -1291,7 +1296,7 @@ $(".selector").igRadialGauge("option", "pixelScalingRatio", 2);
   <events>
     <event name="alignLabel" cancel="false">
       <description>
-        関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>	ui.owner を使用して、ゲージ ウィジェットへの参照を取得します。<![CDATA[<br/>]]>	ui.actualMinimumValue を使用して、ゲージ スケールの最小値を取得します。<![CDATA[<br/>]]>	ui.actualMaximumValue を使用して、ゲージ スケールの最大値を取得します。<![CDATA[<br/>]]>	ui.startAngle を使用して、ゲージ スケールの開始角度を取得します。<![CDATA[<br/>]]>	ui.endAngle を使用して、ゲージ スケールの終了角度を取得します。<![CDATA[<br/>]]>	ui.angle を使用して、ゲージ スケール上でラベルを配置する角度を取得します。<![CDATA[<br/>]]>	ui.value を使用して、ラベルに関連付けられたゲージ スケール上の値を取得します。<![CDATA[<br/>]]>	ui.label を使用して、ラベルの文字列値を取得します。<![CDATA[<br/>]]>	ui.width を使用して、ラベルの幅を取得します。<![CDATA[<br/>]]>	ui.height を使用して、ラベルの高さを取得します。<![CDATA[<br/>]]>	ui.offsetX を使用して、ゲージ スケール上でのラベルの X オフセットを取得します。<![CDATA[<br/>]]>ui.offsetY を使用して、ゲージ スケール上でのラベルの Y オフセットを取得します。
+        ゲージ ラベルがスケールに沿って配置されると発生するイベント。<![CDATA[<br/>]]>関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>	ui.owner を使用して、ゲージ ウィジェットへの参照を取得します。<![CDATA[<br/>]]>	ui.actualMinimumValue を使用して、ゲージ スケールの最小値を取得します。<![CDATA[<br/>]]>	ui.actualMaximumValue を使用して、ゲージ スケールの最大値を取得します。<![CDATA[<br/>]]>	ui.startAngle を使用して、ゲージ スケールの開始角度を取得します。<![CDATA[<br/>]]>	ui.endAngle を使用して、ゲージ スケールの終了角度を取得します。<![CDATA[<br/>]]>	ui.angle を使用して、ゲージ スケール上でラベルを配置する角度を取得します。<![CDATA[<br/>]]>	ui.value を使用して、ラベルに関連付けられたゲージ スケール上の値を取得します。<![CDATA[<br/>]]>	ui.label を使用して、ラベルの文字列値を取得します。<![CDATA[<br/>]]>	ui.width を使用して、ラベルの幅を取得します。<![CDATA[<br/>]]>	ui.height を使用して、ラベルの高さを取得します。<![CDATA[<br/>]]>	ui.offsetX を使用して、ゲージ スケール上でのラベルの X オフセットを取得します。<![CDATA[<br/>]]>ui.offsetY を使用して、ゲージ スケール上でのラベルの Y オフセットを取得します。
       </description>
       <codeSamples><![CDATA[ //Bind
           $(document).delegate(".selector", "igradialgaugealignlabel", function (evt, ui) {
@@ -1339,6 +1344,7 @@ $(".selector").igRadialGauge("option", "pixelScalingRatio", 2);
     </event>
     <event name="formatLabel" cancel="false">
       <description>
+        ゲージ ラベルの書式設定時に発生するイベント。<![CDATA[<br/>]]>	関数は最初の引数に null を、2 番目の引数に ui を取得します。<![CDATA[<br/>]]>	ui.owner を使用して、ゲージ ウィジェットへの参照を取得します。<![CDATA[<br/>]]>	ui.actualMinimumValue を使用して、ゲージ スケールの最小値を取得します。<![CDATA[<br/>]]>	ui.actualMaximumValue を使用して、ゲージ スケールの最大値を取得します。<![CDATA[<br/>]]>	ui.startAngle を使用して、ゲージ スケールの開始角度を取得します。<![CDATA[<br/>]]>	ui.endAngle を使用して、ゲージ スケールの終了角度を取得します。<![CDATA[<br/>]]>	ui.angle を使用して、ゲージ スケール上でラベルを配置する角度を取得します。<![CDATA[<br/>]]>	ui.value を使用して、ラベルに関連付けられたゲージ スケール上の値を取得します。<![CDATA[<br/>]]>	ui.label を使用して、ラベルの文字列値を取得します。
       </description>
       <codeSamples><![CDATA[ //Bind
           $(document).delegate(".selector", "igradialgaugeformatlabel", function (evt, ui) {

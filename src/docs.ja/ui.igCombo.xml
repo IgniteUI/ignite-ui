@@ -1604,7 +1604,7 @@ var template = $(".selector").igCombo("option", "format");
           $(".selector").igCombo("deselectAll");
 
           //deselect all, focus combo, keep input text and trigger events
-          $(".selector").igCombo("deselectAll", { focusCombo: ture, keepInputText: true }, true);
+          $(".selector").igCombo("deselectAll", { focusCombo: true, keepInputText: true }, true);
       ]]></codeSamples>
       <param name="options" type="object" optional="true">				この api メソッドの動作を制御するオプション セットのあるオブジェクト。<![CDATA[<br/>]]>					focusCombo (boolean): 選択解除後にコンボをフォーカスするために true に設定します。<![CDATA[<br/>]]>					keepInputText (boolean): 選択解除した後、入力テキストを変更しない場合 true に設定します。デフォルトでは、入力テキストは更新されます。</param>
       <param name="event" type="object" optional="true">このアクションを発生させたブラウザー イベントを示します (API 以外)。このパラメーターが true に設定されている場合、メソッドを呼び出すと、<![CDATA[<a href="ui.igcombo#events:selectionChanging" target="_blank">selectionChanging</a>]]> および <![CDATA[<a href="ui.igcombo#events:selectionChanged" target="_blank">selectionChanged</a>]]> イベントがトリガーされます。 </param>

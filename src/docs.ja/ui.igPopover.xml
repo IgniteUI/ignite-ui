@@ -160,7 +160,7 @@
     <option name="direction" type="enumeration" defValue="auto">
       <choices>
         <choice name="auto" type="string">
-          <description>「上 &gt; 下 &gt; 右 &gt; 左」の優先順序で、利用可能なスペースがある側にコントロールを表示します。</description>
+          <description>lets the control show on the side where enough space is available with the priority specified by the <![CDATA[<a href="ui.igpopover#options:directionPriority" target="_blank">directionPriority</a>]]> property.</description>
         </choice>
         <choice name="left" type="string">
           <description>ポップオーバーはターゲットの要素の左側に表示されます。</description>
@@ -188,6 +188,10 @@
 		// Set
 		$(".selector").igPopover("option", "direction", "top");
 	  ]]></codeSamples>
+    </option>
+    <option name="directionPriority" type="array" elementType="string" defValue="[]">
+      <description>Controls the priority in which the control searches for space to show relative to the target element.<![CDATA[<br/>]]>				This property has effect only if the <![CDATA[<a href="ui.igpopover#options:direction" target="_blank">direction</a>]]> property value is "auto" or unset.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="headerTemplate" type="object" defValue="{}">
       <description>ポップオーバー ヘッダーのコンテンツを設定します。</description>

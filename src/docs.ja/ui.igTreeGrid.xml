@@ -1039,8 +1039,8 @@
         //Initialize
         $(".selector").igTreeGrid({
             dataSourceSettings : {
-              propertyExpanded: "isExpanded",
-              propertyDataLevel: "dataLevel"
+              expandedKey: "isExpanded",
+              dataLevelKey: "dataLevel"
             }
         });
 
@@ -1048,6 +1048,38 @@
         var dataSourceSettings = $(".selector").igTreeGrid("option", "dataSourceSettings");
       ]]></codeSamples>
       <children>
+        <option name="dataLevelKey" type="string" defValue="__ig_options.dataLevel">
+          <description>The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						dataSourceSettings: {
+							dataLevelKey : "PDL"
+						}
+					});
+
+					//Get
+					var dataLevelKey = $(".selector").igTreeGrid("option", "dataLevelKey");
+				 ]]>
+          </codeSamples>
+        </option>
+        <option name="expandedKey" type="string" defValue="__ig_options.expanded">
+          <description>The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.</description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						dataSourceSettings: {
+							expandedKey : "PE"
+						}
+					});
+
+					//Get
+					var expandedKey = $(".selector").igTreeGrid("option", "expandedKey");
+				 ]]>
+          </codeSamples>
+        </option>
         <option name="initialFlatDataView" type="bool" defValue="false">
           <description>TRUE に設定される場合、データ ソースが正規化し、変換される (dataLevel および展開状態が設定される) ことが予想されます。データ ソースは flatDataView として使用されます。ページングがリモートで、ページング モードが allLevels、または機能がリモート (返された結果の処理がサーバーで実行される) の場合に使用されます。</description>
           <codeSamples><![CDATA[
@@ -1062,13 +1094,33 @@
             var dataSourceSettings = $(".selector").igTreeGrid("option", "dataSourceSettings");
           ]]></codeSamples>
         </option>
-        <option name="propertyDataLevel" type="string" defValue="__ig_options.dataLevel">
-          <description>階層のレベルを指定するプロパティの名前。デフォルト値は __ig_options.dataLevel です。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+        <option name="propertyDataLevel" type="object" defValue="null">
+          <description>*** IMPORTANT DEPRECATED *** Use the dataLevelKey option instead.<![CDATA[<br/>]]>				The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						propertyDataLevel : "PDL"
+					});
+
+					//Get
+					var propertyDataLevel = $(".selector").igTreeGrid("option", "propertyDataLevel");
+				 ]]>
+          </codeSamples>
         </option>
-        <option name="propertyExpanded" type="string" defValue="__ig_options.expanded">
-          <description>データ項目の展開状態を指定するプロパティの名前。デフォルト値は __ig_options.expanded です。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+        <option name="propertyExpanded" type="object" defValue="null">
+          <description>*** IMPORTANT DEPRECATED *** Use the expandedKey option instead.<![CDATA[<br/>]]>				The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.</description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						propertyExpanded : "PE"
+					});
+
+					//Get
+					var propertyExpanded = $(".selector").igTreeGrid("option", "propertyExpanded");
+				 ]]>
+          </codeSamples>
         </option>
       </children>
     </option>
