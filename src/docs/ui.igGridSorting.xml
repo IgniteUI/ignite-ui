@@ -159,7 +159,7 @@
 									columnSettings : [
 										{
 											columnIndex: 0,
-											allowSorting: true,
+					allowSorting: true,
 											firstSortDirection: "ascending",
 											currentSortDirection: "descending"
 										}

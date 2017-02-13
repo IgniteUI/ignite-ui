@@ -92,8 +92,9 @@
     <dependency>infragistics.util.jquery.js</dependency>
   </dependencies>
   <options>
-    <option name="settings" type="object" defValue="{}" inherited="true">
-      <description>The Infragistics Data Source client-side component is implemented as a class, and has support for paging, sorting, and filtering<![CDATA[<br/>]]>		it supports binding to various types of data sources including JSON, XML, HTML Table, WCF/REST services, JSONP, JSONP and OData combined, etc.</description>
+    <option name="settings" type="object" defValue="{}">
+      <description>
+      </description>
       <codeSamples><![CDATA[ 
 			var render = function (success, error) {
 				if (success) {
@@ -144,7 +145,7 @@
 			});
 		 ]]></codeSamples>
       <children>
-        <option name="aggregateTransactions" type="bool" defValue="false">
+        <option name="aggregateTransactions" type="bool" defValue="false" inherited="true">
           <description>If set to true, the following behavior will take place:<![CDATA[<br/>]]>			if a new row is added, and then deleted, there will be no transaction added to the log<![CDATA[<br/>]]>			if an edit is made to a row or cell, then the value is brought back to its original value, the transaction should be removed<![CDATA[<br/>]]>			Note: This option takes effect only when autoCommit is set to false.</description>
           <codeSamples><![CDATA[ 
 				var ds = new $.ig.HtmlTableDataSource({
@@ -153,7 +154,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="autoCommit" type="bool" defValue="false">
+        <option name="autoCommit" type="bool" defValue="false" inherited="true">
           <description>If auto commit is true, data will be automatically commited to the data source, once a value or a batch of values are updated via saveChanges().</description>
           <codeSamples><![CDATA[ 
 				var ds = new $.ig.HtmlTableDataSource({
@@ -161,7 +162,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="callback" type="function" defValue="null">
+        <option name="callback" type="function" defValue="null" inherited="true">
           <description>Callback function to call when data binding is complete.</description>
           <codeSamples><![CDATA[ 
 				var render = function (success, error) {
@@ -186,7 +187,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="callee" type="object" defValue="null">
+        <option name="callee" type="object" defValue="null" inherited="true">
           <description>Object on which to invoke the callback function.</description>
           <codeSamples><![CDATA[ 
 				var Bob = {
@@ -221,7 +222,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="data" type="array" elementType="object" defValue="[]">
+        <option name="data" type="array" elementType="object" defValue="[]" inherited="true">
           <description>This is the normalized (transformed) resulting data, after it's fetched from the data source.</description>
           <codeSamples><![CDATA[ 
 				var ds = new $.ig.HtmlTableDataSource({
@@ -229,7 +230,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="dataBinding" type="object" defValue="null">
+        <option name="dataBinding" type="object" defValue="null" inherited="true">
           <description>Client-side dataBinding event. Can be a string pointing to a function name, or an object pointing to a function.</description>
           <codeSamples><![CDATA[ 
 				var myDataBinding = function () {
@@ -258,7 +259,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="dataBound" type="object" defValue="null">
+        <option name="dataBound" type="object" defValue="null" inherited="true">
           <description>Client-side dataBound event. Can be a string pointing to a function name, or an object pointing to a function.</description>
           <codeSamples><![CDATA[ 
 				var myDataBound = function () {
@@ -289,7 +290,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="dataSource" type="object" defValue="null">
+        <option name="dataSource" type="object" defValue="null" inherited="true">
           <description>This is the source of data - non normalized. Can be an array, can be reference to some JSON object, can be a DOM element for a HTML TABLE, or a function.</description>
           <codeSamples><![CDATA[ 
 				var jsonSchema = new $.ig.DataSchema("json", {fields:[
@@ -304,7 +305,7 @@
 				ds.dataBind();
 			 ]]></codeSamples>
         </option>
-        <option name="fields" type="array" elementType="object" defValue="[]">
+        <option name="fields" type="array" elementType="object" defValue="[]" inherited="true">
           <description>*** IMPORTANT DEPRECATED ***<![CDATA[<br/>]]>			A list of field definitions specifying the schema of the data source.<![CDATA[<br/>]]>			Field objects description: {name, [type], [xpath]}.</description>
           <codeSamples><![CDATA[ 
 				var products = [];
@@ -340,7 +341,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="filtering" type="object" defValue="{}">
+        <option name="filtering" type="object" defValue="{}" inherited="true">
           <description>Settings related to built-in filtering functionality.</description>
           <codeSamples><![CDATA[ 
 				jsonDs = new $.ig.HtmlTableDataSource( {
@@ -690,7 +691,7 @@
             </option>
           </children>
         </option>
-        <option name="groupby" type="object" defValue="{}">
+        <option name="groupby" type="object" defValue="{}" inherited="true">
           <description>Settings related to built-in group by functionality.</description>
           <codeSamples><![CDATA[ 
 				ds = new $.ig.HtmlTableDataSource({
@@ -716,7 +717,7 @@
             </option>
           </children>
         </option>
-        <option name="id" type="string" defValue="ds">
+        <option name="id" type="string" defValue="ds" inherited="true">
           <description>Setting this is only necessary when the data source is set to a table in string format. we need to create an invisible dummy data container in the body and append the table data to it.</description>
           <codeSamples><![CDATA[ 
 				var ds = $.ig.DataSource({
@@ -724,7 +725,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="localSchemaTransform" type="bool" defValue="true">
+        <option name="localSchemaTransform" type="bool" defValue="true" inherited="true">
           <description>If set to false will disable transformations on schema, even if it is defined locally in the javascript code.</description>
           <codeSamples><![CDATA[ 
 				var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
@@ -743,7 +744,7 @@
 				ds.dataBind();
 			 ]]></codeSamples>
         </option>
-        <option name="outputResultsName" type="string" defValue="null">
+        <option name="outputResultsName" type="string" defValue="null" inherited="true">
           <description>This is the property in the dataView where actual resulting records will be put. (So the dataView will not be array but an object if this is defined), after the potential data source transformation.</description>
           <codeSamples><![CDATA[ 
 				var render = function (success, error) {
@@ -779,7 +780,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="paging" type="object" defValue="{}">
+        <option name="paging" type="object" defValue="{}" inherited="true">
           <description>Settings related to built-in paging functionality.</description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {
@@ -915,7 +916,7 @@
             </option>
           </children>
         </option>
-        <option name="primaryKey" type="string" defValue="null">
+        <option name="primaryKey" type="string" defValue="null" inherited="true">
           <description>The unique field identifier.</description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {
@@ -930,7 +931,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="requestType" type="string" defValue="GET">
+        <option name="requestType" type="string" defValue="GET" inherited="true">
           <description>Specifies the HTTP verb to be used to issue the request.</description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {
@@ -945,7 +946,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="responseContentType" type="string" defValue="null">
+        <option name="responseContentType" type="string" defValue="null" inherited="true">
           <description>Content type of the response. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</description>
           <codeSamples><![CDATA[ 
 				var ds = new $.ig.HtmlTableDataSource({
@@ -956,7 +957,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="responseDataKey" type="string" defValue="null">
+        <option name="responseDataKey" type="string" defValue="null" inherited="true">
           <description>Property in the response which specifies where the data records array will be held (if the response is wrapped).</description>
           <codeSamples><![CDATA[ 
 				var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
@@ -967,7 +968,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="responseDataType" type="enumeration" defValue="null">
+        <option name="responseDataType" type="enumeration" defValue="null" inherited="true">
           <choices>
             <choice name="json" type="string">
               <description>
@@ -1017,7 +1018,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="responseTotalRecCountKey" type="string" defValue="null">
+        <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
           <description>Property in the response which specifies the total number of records in the backend (this is needed for paging).</description>
           <codeSamples><![CDATA[ 
 				var ds = new $.ig.HtmlTableDataSource({
@@ -1028,7 +1029,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="rowAdded" type="function" defValue="null">
+        <option name="rowAdded" type="function" defValue="null" inherited="true">
           <description>A function to call when row is added.<![CDATA[<br/>]]>			Function takes first argument item and second argument dataSource.<![CDATA[<br/>]]>			Use item.row to obtain reference to the added row.<![CDATA[<br/>]]>			Use item.rowId to get the row ID.<![CDATA[<br/>]]>			Use dataSource to obtain reference to $.ig.DataSource.</description>
           <codeSamples><![CDATA[ 
 				$.ig.DataSource({
@@ -1036,7 +1037,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="rowDeleted" type="function" defValue="null">
+        <option name="rowDeleted" type="function" defValue="null" inherited="true">
           <description>A function to call when row is deleted.<![CDATA[<br/>]]>			Use item.row to obtain reference to the deleted row.<![CDATA[<br/>]]>			Use item.rowId to get the row ID.<![CDATA[<br/>]]>			Use item.rowIndex to get the row index.<![CDATA[<br/>]]>			Use dataSource to obtain reference to $.ig.DataSource.</description>
           <codeSamples><![CDATA[ 
 				$.ig.DataSource({
@@ -1044,7 +1045,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="rowInserted" type="function" defValue="null">
+        <option name="rowInserted" type="function" defValue="null" inherited="true">
           <description>A function to call when row is inserted.<![CDATA[<br/>]]>			Function takes first argument item and second argument dataSource.<![CDATA[<br/>]]>			Use item.row to obtain reference to the inserted row.<![CDATA[<br/>]]>			Use item.rowId to get the row ID.<![CDATA[<br/>]]>			Use item.rowIndex to get the row index.<![CDATA[<br/>]]>			Use dataSource to obtain reference to $.ig.DataSource.</description>
           <codeSamples><![CDATA[ 
 				$.ig.DataSource({
@@ -1052,7 +1053,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="rowUpdated" type="function" defValue="null">
+        <option name="rowUpdated" type="function" defValue="null" inherited="true">
           <description>A function to call when row is updated (edited).<![CDATA[<br/>]]>			Function takes first argument item and second argument dataSource.<![CDATA[<br/>]]>			Use item.rowIndex to get the row index.<![CDATA[<br/>]]>			Use item.newRow to obtain reference to the updated row.<![CDATA[<br/>]]>			Use item.oldRow to obtain reference to the row that was updated.<![CDATA[<br/>]]>			Use dataSource to obtain reference to $.ig.DataSource.</description>
           <codeSamples><![CDATA[ 
 				$.ig.DataSource({
@@ -1060,7 +1061,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="schema" type="object" defValue="null">
+        <option name="schema" type="object" defValue="null" inherited="true">
           <description>A schema object that defines which fields from the data to bind to.</description>
           <codeSamples><![CDATA[ 
 				var jsonSchema = new $.ig.DataSchema("json", {fields:[
@@ -1079,7 +1080,7 @@
 				ds.dataBind();
 			 ]]></codeSamples>
         </option>
-        <option name="serializeTransactionLog" type="bool" defValue="true">
+        <option name="serializeTransactionLog" type="bool" defValue="true" inherited="true">
           <description>If true, will serialize the transaction log of updated values - if any - whenever commit is performed via a remote request.</description>
           <codeSamples><![CDATA[ 
 				$.ig.DataSource({
@@ -1087,7 +1088,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="sorting" type="object" defValue="{}">
+        <option name="sorting" type="object" defValue="{}" inherited="true">
           <description>Settings related to built-in sorting functionality.</description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {
@@ -1501,7 +1502,7 @@
             </option>
           </children>
         </option>
-        <option name="summaries" type="object" defValue="{}">
+        <option name="summaries" type="object" defValue="{}" inherited="true">
           <description>Settings related to built-in summaries functionality.</description>
           <codeSamples><![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -1694,49 +1695,7 @@
             </option>
           </children>
         </option>
-        <option name="type" type="enumeration" defValue="unknown">
-          <choices>
-            <choice name="json" type="string">
-              <description>Specifies that the data source is an already evaluated JSON (JavaScript object/array) or a string that can be evaluated to JSON.</description>
-            </choice>
-            <choice name="xml" type="string">
-              <description>Specifies that the data source is a XML Document object or a string that can be evaluated to XML.</description>
-            </choice>
-            <choice name="unknown" type="string">
-              <description>Specifies that the data source is of unknown type. In that case it will be analyzed and automatically detected if possible.</description>
-            </choice>
-            <choice name="array" type="string">
-              <description>Specifies that the data source is a simple array of objects.</description>
-            </choice>
-            <choice name="function" type="string">
-              <description>Specifies that the data source points to a function. During data binding the function will be called and the result will be assumed to be an array of objects.</description>
-            </choice>
-            <choice name="htmlTableString" type="string">
-              <description>Specifies that the data source points to a string that represents a HTML table.</description>
-            </choice>
-            <choice name="htmlTableId" type="string">
-              <description>Specifies that the data source points to an ID of a HTML Table element that's loaded on the page.</description>
-            </choice>
-            <choice name="htmlTableDom" type="string">
-              <description>The data source points to a DOM object that is of TABLE type.</description>
-            </choice>
-            <choice name="invalid" type="string">
-              <description>Set whenever data source is analyzed (in case its type is unknown) and the type cannot be detected.</description>
-            </choice>
-            <choice name="remoteUrl" type="string">
-              <description>Specifies that the data source points to a remote URL, from which data will be retrieved using an AJAX call ($.ajax).</description>
-            </choice>
-            <choice name="htmlListDom" type="string">
-              <description>The data source points to a DOM object that is of UL/OL type.</description>
-            </choice>
-            <choice name="htmlSelectDom" type="string">
-              <description>The data source points to a DOM object that is of SELECT type.</description>
-            </choice>
-            <choice name="empty" type="string">
-              <description>
-              </description>
-            </choice>
-          </choices>
+        <option name="type" type="string" defValue="htmlTableDom">
           <description>Type of the data source.</description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {
@@ -1753,7 +1712,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="updateUrl" type="string" defValue="null">
+        <option name="updateUrl" type="string" defValue="null" inherited="true">
           <description>Specifies an update remote URL, to which an AJAX request will be made as soon as saveChages() is called.</description>
           <codeSamples><![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -1777,7 +1736,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="urlParamsEncoded" type="object" defValue="null">
+        <option name="urlParamsEncoded" type="object" defValue="null" inherited="true">
           <description>Event that is fired after URL parameters are encoded (When a remote request is done). Can point to a function name or the function object itself.</description>
           <codeSamples><![CDATA[ 
 				var render = function (success, error) {
@@ -1818,7 +1777,7 @@
 				});
 			 ]]></codeSamples>
         </option>
-        <option name="urlParamsEncoding" type="object" defValue="null">
+        <option name="urlParamsEncoding" type="object" defValue="null" inherited="true">
           <description>Event that is fired before URL parameters are encoded. Can point to a function name or the function object itself.</description>
           <codeSamples><![CDATA[ 
 				var render = function (success, error) {

@@ -110,7 +110,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="columnMovingDialogContainment" type="string" defValue="owner">
-      <description>Controls containment behavior of column moving dialog.<![CDATA[<br/>]]><![CDATA[<br/>]]>				owner  The dialog will be draggable only in the grid area<![CDATA[<br/>]]>				window  The dialog will be draggable in the whole window area.</description>
+      <description>Controls containment behavior of column moving dialog.<![CDATA[<br/>]]><![CDATA[<br/>]]>                owner  The dialog will be draggable only in the grid area<![CDATA[<br/>]]>                window  The dialog will be draggable in the whole window area.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -134,7 +134,7 @@
 					features : [
 						{
 							name : "ColumnMoving",
-							columnSettings: [
+			columnSettings: [
 								{ columnKey: "ProductID", allowMoving: true }
 							]
 						}

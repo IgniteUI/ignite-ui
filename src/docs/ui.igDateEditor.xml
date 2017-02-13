@@ -302,34 +302,34 @@
 			 ]]></codeSamples>
     </option>
     <option name="maxValue" type="date" defValue="null">
-      <description>Gets the maximum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too. For example Date(/"thicks"/).<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</description>
+      <description>Gets the maximum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igDateEditor({
-            maxValue: new Date(2020, 11, 21)
-        });
-   
-        //Get
-        var maxValue = $(".selector").igDateEditor("option", "maxValue");
+					//Initialize
+					$(".selector").igDateEditor({
+						maxValue: new Date(2020, 11, 21)
+					});
 
-        //Set
-        $(".selector").igDateEditor("option", "maxValue", new Date(2020, 11, 21));
-      ]]></codeSamples>
+					//Get
+					var maxValue = $(".selector").igDateEditor("option", "maxValue");
+
+					//Set
+					$(".selector").igDateEditor("option", "maxValue", new Date(2020, 11, 21));
+				 ]]></codeSamples>
     </option>
     <option name="minValue" type="date" defValue="null">
-      <description>Gets the minimum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too. For example Date(/"thicks"/).<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</description>
+      <description>Gets the minimum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</description>
       <codeSamples><![CDATA[ 
-         //Initialize
-        $(".selector").igDateEditor({
-            minValue: new Date(1980, 6, 1)
-        });
-   
-        //Get
-        var minValue = $(".selector").igDateEditor("option", "minValue");
+					//Initialize
+					$(".selector").igDateEditor({
+						minValue: new Date(1980, 6, 1)
+					});
 
-        //Set
-        $(".selector").igDateEditor("option", "minValue", new Date(1980, 6, 1));
-      ]]></codeSamples>
+					//Get
+					var minValue = $(".selector").igDateEditor("option", "minValue");
+
+					//Set
+					$(".selector").igDateEditor("option", "minValue", new Date(1980, 6, 1));
+				 ]]></codeSamples>
     </option>
     <option name="nullValue" type="enumeration" defValue="null">
       <choices>

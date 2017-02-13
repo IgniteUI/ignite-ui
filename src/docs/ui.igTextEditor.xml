@@ -246,7 +246,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="isLimitedToListValues" type="bool" defValue="false">
-      <description>Gets/Sets if the editor should only allow values set into the list of items. This validation is done only when the editor is blured, or enter key is pressed.</description>
+      <description>Gets/Sets if the editor should only allow values from the list of items. Matching is case-insensitive.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTextEditor({
@@ -276,7 +276,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="listItems" type="array" defValue="null">
-      <description>Gets/Sets list of items which are used as a source for the drop-down list.<![CDATA[<br/>]]>				Items in the list can be of type string, number or object. The items are directly rendered without any casting, or manipulation.</description>
+      <description>Gets/Sets list of items which are used as a source for the drop-down list.<![CDATA[<br/>]]>				Items in the list can be of type string.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTextEditor({
@@ -445,7 +445,7 @@
 					 ]]></codeSamples>
     </option>
     <option name="spinWrapAround" type="bool" defValue="false">
-      <description>Gets/Sets the ability of the editor to automatically change the hoverd item into the opened dropdown list to its oposide side. When the last item is reached and the spin down is clicked, the first item gets hovered and vice versa. This option has no effect there is no drop-down list.</description>
+      <description>Gets/Sets the ability of the editor to automatically move the dropdown list selection item from one end to the opposite side. When the last item is reached and spin down is performed, the first item gets selected and vice versa. This option has no effect there is no drop-down list.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTextEditor({
@@ -1156,7 +1156,7 @@
 			 ]]></codeSamples>
     </method>
     <method name="spinDown">
-      <description>Hovers the next item in the drop-down list if the list is opened.</description>
+      <description>Selects the next item from the drop-down list.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").igTextEditor("spinDown");
 			 ]]></codeSamples>
@@ -1169,7 +1169,7 @@
       <returns returnType="jquery">				The jQuery object representing the spin down UI element of the editor.</returns>
     </method>
     <method name="spinUp">
-      <description>Hovers the previous item in the drop-down list if the list is opened.</description>
+      <description>Selects the previous item from the drop-down list.</description>
       <codeSamples><![CDATA[ 
 			 $(".selector").igTextEditor("spinUp");
 			 ]]></codeSamples>

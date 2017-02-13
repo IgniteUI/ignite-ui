@@ -1592,7 +1592,7 @@
                 $(".selector").igCombo("deselectAll");
 
                 //deselect all, focus combo, keep input text and trigger events
-                $(".selector").igCombo("deselectAll", { focusCombo: ture, keepInputText: true }, true);
+                $(".selector").igCombo("deselectAll", { focusCombo: true, keepInputText: true }, true);
              ]]></codeSamples>
       <param name="options" type="object" optional="true">Object with set of options controlling the behavior of this api method.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the deselection.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the deselection. By default input text is updated.</param>
       <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:selectionChanging" target="_blank">selectionChanging</a>]]> and <![CDATA[<a href="ui.igcombo#events:selectionChanged" target="_blank">selectionChanged</a>]]> events.</param>

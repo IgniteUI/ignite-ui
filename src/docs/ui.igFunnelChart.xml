@@ -497,6 +497,7 @@ var thickness = $(".selector").igFunnelChart("option", "outlineThickness");
 $(".selector").igFunnelChart("option", "outlineThickness", 1);        ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
+      <description>Gets or sets the scaling value used to affect the pixel density of the control.<![CDATA[<br/>]]>	A higher scaling ratio will produce crisper visuals at the expense of memory.  Lower values will cause the control<![CDATA[<br/>]]>	to appear blurry.</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igFunnelChart({

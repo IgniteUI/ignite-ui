@@ -1701,49 +1701,7 @@
             </option>
           </children>
         </option>
-        <option name="type" type="enumeration" defValue="unknown" inherited="true">
-          <choices>
-            <choice name="json" type="string">
-              <description>Specifies that the data source is an already evaluated JSON (JavaScript object/array) or a string that can be evaluated to JSON.</description>
-            </choice>
-            <choice name="xml" type="string">
-              <description>Specifies that the data source is a XML Document object or a string that can be evaluated to XML.</description>
-            </choice>
-            <choice name="unknown" type="string">
-              <description>Specifies that the data source is of unknown type. In that case it will be analyzed and automatically detected if possible.</description>
-            </choice>
-            <choice name="array" type="string">
-              <description>Specifies that the data source is a simple array of objects.</description>
-            </choice>
-            <choice name="function" type="string">
-              <description>Specifies that the data source points to a function. During data binding the function will be called and the result will be assumed to be an array of objects.</description>
-            </choice>
-            <choice name="htmlTableString" type="string">
-              <description>Specifies that the data source points to a string that represents a HTML table.</description>
-            </choice>
-            <choice name="htmlTableId" type="string">
-              <description>Specifies that the data source points to an ID of a HTML Table element that's loaded on the page.</description>
-            </choice>
-            <choice name="htmlTableDom" type="string">
-              <description>The data source points to a DOM object that is of TABLE type.</description>
-            </choice>
-            <choice name="invalid" type="string">
-              <description>Set whenever data source is analyzed (in case its type is unknown) and the type cannot be detected.</description>
-            </choice>
-            <choice name="remoteUrl" type="string">
-              <description>Specifies that the data source points to a remote URL, from which data will be retrieved using an AJAX call ($.ajax).</description>
-            </choice>
-            <choice name="htmlListDom" type="string">
-              <description>The data source points to a DOM object that is of UL/OL type.</description>
-            </choice>
-            <choice name="htmlSelectDom" type="string">
-              <description>The data source points to a DOM object that is of SELECT type.</description>
-            </choice>
-            <choice name="empty" type="string">
-              <description>
-              </description>
-            </choice>
-          </choices>
+        <option name="type" type="string" defValue="json">
           <description>Type of the data source.</description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {

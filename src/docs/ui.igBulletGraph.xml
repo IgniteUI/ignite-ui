@@ -413,11 +413,10 @@ $(".selector").igBulletGraph("option", "minorTickStrokeThickness", 4);
     <option name="orientation" type="enumeration" defValue="horizontal">
       <choices>
         <choice name="horizontal" type="string">
-          <description>.</description>
+          <description>The scale has a horizontal orientation.</description>
         </choice>
         <choice name="vertical" type="string">
-          <description>
-          </description>
+          <description>The scale has a vertical orientation.</description>
         </choice>
       </choices>
       <description>Gets or sets the orientation of the scale.</description>
@@ -435,6 +434,7 @@ $(".selector").igBulletGraph("option", "orientation", "vertical");
       ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
+      <description>Gets or sets the scaling value used to affect the pixel density of the control.<![CDATA[<br/>]]>	A higher scaling ratio will produce crisper visuals at the expense of memory.  Lower values will cause the control<![CDATA[<br/>]]>	to appear blurry.</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igBulletGraph({
@@ -1227,8 +1227,7 @@ $(".selector").igBulletGraph("option", "width", "400px");
   </options>
   <events>
     <event name="alignLabel" cancel="false">
-      <description>
-      </description>
+      <description>Event which is raised when a label of the bullet graph is aligned along the scale.<![CDATA[<br/>]]>	Function takes first argument evt and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to gauge widget.<![CDATA[<br/>]]>	Use ui.actualMinimumValue to obtain the minimum value of the bullet graph scale.<![CDATA[<br/>]]>	Use ui.actualMaximumValue to obtain the maximum value of the bullet graph scale. <![CDATA[<br/>]]>	Use ui.value to obtain the value on the the bullet graph scale associated with the label.<![CDATA[<br/>]]>	Use ui.label to obtain the string value of the label.<![CDATA[<br/>]]>	Use ui.width to obtain the width of the label.<![CDATA[<br/>]]>	Use ui.height to obtain the height of the label.<![CDATA[<br/>]]>	Use ui.offsetX to obtain the X offset of the label on the bullet graph scale.<![CDATA[<br/>]]>	Use ui.offsetY to obtain the Y offset of the label on the bullet graph scale.</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igbulletgraphalignlabel", function (evt, ui) {
@@ -1267,8 +1266,7 @@ $(".selector").igBulletGraph({
       ]]></codeSamples>
     </event>
     <event name="formatLabel" cancel="false">
-      <description>
-      </description>
+      <description>Event which is raised when a label of the bullet graph is formatted.<![CDATA[<br/>]]>	Function takes first argument evt and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to the bullet graph widget.<![CDATA[<br/>]]>	Use ui.actualMinimumValue to obtain the minimum value of the bullet graph scale.<![CDATA[<br/>]]>	Use ui.actualMaximumValue to obtain the maximum value of the bullet graph scale. <![CDATA[<br/>]]>	Use ui.value to obtain the value on the the bullet graph scale associated with the label.<![CDATA[<br/>]]>	Use ui.label to obtain the string value of the label.</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igbulletgraphformatlabel", function (evt, ui) {

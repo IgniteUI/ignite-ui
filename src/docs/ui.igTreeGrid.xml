@@ -990,8 +990,8 @@
 				//Initialize
 				$(".selector").igTreeGrid({
 					dataSourceSettings : {
-						propertyExpanded: "isExpanded",
-						propertyDataLevel: "dataLevel"
+						expandedKey: "isExpanded",
+						dataLevelKey: "dataLevel"
 					}
 				});
 
@@ -999,6 +999,34 @@
 				var dataSourceSettings = $(".selector").igTreeGrid("option", "dataSourceSettings");
 			 ]]></codeSamples>
       <children>
+        <option name="dataLevelKey" type="string" defValue="__ig_options.dataLevel">
+          <description>The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						dataSourceSettings: {
+							dataLevelKey : "PDL"
+						}
+					});
+
+					//Get
+					var dataLevelKey = $(".selector").igTreeGrid("option", "dataLevelKey");
+				 ]]></codeSamples>
+        </option>
+        <option name="expandedKey" type="string" defValue="__ig_options.expanded">
+          <description>The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.</description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTreeGrid({
+						dataSourceSettings: {
+							expandedKey : "PE"
+						}
+					});
+
+					//Get
+					var expandedKey = $(".selector").igTreeGrid("option", "expandedKey");
+				 ]]></codeSamples>
+        </option>
         <option name="initialFlatDataView" type="bool" defValue="false">
           <description>If set to TRUE it is expected that the source of data is normalized and transformed(has set dataLevel and expansion state). The source of data is used as flatDataView. Usually used when the paging is remote and paging mode is allLevels, or features are remote(and the processing of the returned result should be made on the server).</description>
           <codeSamples><![CDATA[ 
@@ -1013,8 +1041,8 @@
 					var dataSourceSettings = $(".selector").igTreeGrid("option", "dataSourceSettings");
 				 ]]></codeSamples>
         </option>
-        <option name="propertyDataLevel" type="string" defValue="__ig_options.dataLevel">
-          <description>The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</description>
+        <option name="propertyDataLevel" type="object" defValue="null">
+          <description>*** IMPORTANT DEPRECATED *** Use the dataLevelKey option instead.<![CDATA[<br/>]]>				The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</description>
           <codeSamples><![CDATA[ 
 					//Initialize
 					$(".selector").igTreeGrid({
@@ -1025,8 +1053,8 @@
 					var propertyDataLevel = $(".selector").igTreeGrid("option", "propertyDataLevel");
 				 ]]></codeSamples>
         </option>
-        <option name="propertyExpanded" type="string" defValue="__ig_options.expanded">
-          <description>The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.</description>
+        <option name="propertyExpanded" type="object" defValue="null">
+          <description>*** IMPORTANT DEPRECATED *** Use the expandedKey option instead.<![CDATA[<br/>]]>				The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.</description>
           <codeSamples><![CDATA[ 
 					//Initialize
 					$(".selector").igTreeGrid({

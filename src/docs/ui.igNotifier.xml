@@ -76,26 +76,26 @@
 					allowCSSOnTarget: true
 				});
 
-                //Get
-                var allowCSSOnTarget = $(".selector").igNotifier("option", "allowCSSOnTarget");
+				//Get
+				var allowCSSOnTarget = $(".selector").igNotifier("option", "allowCSSOnTarget");
 
-                //Set
-                $(".selector").igNotifier("option", "allowCSSOnTarget", false);
+				//Set
+				$(".selector").igNotifier("option", "allowCSSOnTarget", false);
 				 ]]></codeSamples>
     </option>
     <option name="animationDuration" type="number" defValue="250">
       <description>Gets/Sets the time in milliseconds the notification fades in and out when showing/hiding.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
-                $('.selector').igNotifier({
-                  animationDuration: 300
-                });
+				$('.selector').igNotifier({
+				  animationDuration: 300
+				});
 
-                //Get
-                var animationDuration = $(".selector").igNotifier("option", "animationDuration");
+				//Get
+				var animationDuration = $(".selector").igNotifier("option", "animationDuration");
 
-                //Set
-                $(".selector").igNotifier("option", "animationDuration", 300);
+				//Set
+				$(".selector").igNotifier("option", "animationDuration", 300);
 				 ]]></codeSamples>
     </option>
     <option name="animationSlideDistance" type="number" defValue="5">
@@ -124,26 +124,26 @@
       <description>Controls where the popover DOM should be attached to (only applies to popovers).</description>
       <codeSamples><![CDATA[ 
 				//Initialize
-                $('.selector').igNotifier({
-                  appendTo: "body"
-                });
-                //Get
-                var appendTo = $(".selector").igNotifier("option", "appendTo");
+				$('.selector').igNotifier({
+				  appendTo: "body"
+				});
+				//Get
+				var appendTo = $(".selector").igNotifier("option", "appendTo");
 				 ]]></codeSamples>
     </option>
     <option name="closeOnBlur" type="bool" defValue="false">
       <description>Controls whether the popover will close on blur or not. This option has effect only when the corresponding <![CDATA[<a href="ui.ignotifier#options:showOn" target="_blank">showOn</a>]]> is set (manual by default).</description>
       <codeSamples><![CDATA[ 
 				//Initialize
-                $('.selector').igNotifier({
-                  closeOnBlur: true
-                });
+				$('.selector').igNotifier({
+				  closeOnBlur: true
+				});
 
-                //Get
-                var closeOnBlur = $(".selector").igNotifier("option", "closeOnBlur");
+				//Get
+				var closeOnBlur = $(".selector").igNotifier("option", "closeOnBlur");
 
-                //Set
-                $(".selector").igNotifier("option", "closeOnBlur", true);
+				//Set
+				$(".selector").igNotifier("option", "closeOnBlur", true);
 				 ]]></codeSamples>
     </option>
     <option name="containment" type="object" defValue="null" inherited="true">
@@ -173,21 +173,21 @@
       <description>Gets/Sets the content for the popover container. Templated with parameters by default: {0} - icon container class, {1} - the icon class and {2} - message text.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
-                    // string content for the popover container
-                    $(".selector").igNotifier({
-                        contentTemplate:"<img src='http://www.infragistics.com/assets/images/logo.png' title='IG logo' /> {1}"
-                    });
-                    //Get
-                    var contentFunction = $(".selector").igNotifier("option", "contentTemplate");
-                    // Set
-                    // Accepts setting the value only if string type is passed
-                    $(".selector").igNotifier("option", "contentTemplate", "<img src='http://www.infragistics.com/assets/images/logo.png' title='IG logo' /> {1}");
+					// string content for the popover container
+					$(".selector").igNotifier({
+						contentTemplate:"<img src='http://www.infragistics.com/assets/images/logo.png' title='IG logo' /> {1}"
+					});
+					//Get
+					var contentFunction = $(".selector").igNotifier("option", "contentTemplate");
+					// Set
+					// Accepts setting the value only if string type is passed
+					$(".selector").igNotifier("option", "contentTemplate", "<img src='http://www.infragistics.com/assets/images/logo.png' title='IG logo' /> {1}");
 				 ]]></codeSamples>
     </option>
     <option name="direction" type="enumeration" defValue="auto" inherited="true">
       <choices>
         <choice name="auto" type="string">
-          <description>lets the control show on the side where enough space is available with the following priority top &amp;gt; bottom &amp;gt; right &amp;gt; left.</description>
+          <description>lets the control show on the side where enough space is available with the priority specified by the <![CDATA[<a href="ui.igpopover#options:directionPriority" target="_blank">directionPriority</a>]]> property.</description>
         </choice>
         <choice name="left" type="string">
           <description>shows popover on the left side of the target element.</description>
@@ -215,6 +215,10 @@
                 // Set
                 $(".selector").igNotifier("option", "direction", "top");
       ]]></codeSamples>
+    </option>
+    <option name="directionPriority" type="array" elementType="string" defValue="[]" inherited="true">
+      <description>Controls the priority in which the control searches for space to show relative to the target element.<![CDATA[<br/>]]>				This property has effect only if the <![CDATA[<a href="ui.igpopover#options:direction" target="_blank">direction</a>]]> property value is "auto" or unset.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="headerTemplate" type="object" defValue="{}">
       <description>Sets the content for the popover header.</description>

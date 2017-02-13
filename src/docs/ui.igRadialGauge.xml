@@ -214,11 +214,10 @@
     <option name="backingShape" type="enumeration" defValue="circular">
       <choices>
         <choice name="circular" type="string">
-          <description>.</description>
+          <description>A circular backing shape.</description>
         </choice>
         <choice name="fitted" type="string">
-          <description>
-          </description>
+          <description>A fitted backing shape.</description>
         </choice>
       </choices>
       <description>Gets or sets the type of shape to use for the backing of the gauge.</description>
@@ -275,17 +274,16 @@
     <option name="duplicateLabelOmissionStrategy" type="enumeration" defValue="omitLast">
       <choices>
         <choice name="omitLast" type="string">
-          <description>.</description>
+          <description>Omit the last label.</description>
         </choice>
         <choice name="omitFirst" type="string">
-          <description>.</description>
+          <description>Omit the first label.</description>
         </choice>
         <choice name="omitNeither" type="string">
-          <description>.</description>
+          <description>Omit no labels.</description>
         </choice>
         <choice name="omitBoth" type="string">
-          <description>
-          </description>
+          <description>Omit both labels.</description>
         </choice>
       </choices>
       <description>Gets or sets the strategy to use for omitting labels if the first and last label have the same value.</description>
@@ -624,26 +622,25 @@
     <option name="needlePivotShape" type="enumeration" defValue="circleOverlay">
       <choices>
         <choice name="none" type="string">
-          <description>.</description>
+          <description>No pivot shape.</description>
         </choice>
         <choice name="circle" type="string">
-          <description>.</description>
+          <description>A circle shaped pivot.</description>
         </choice>
         <choice name="circleWithHole" type="string">
-          <description>.</description>
+          <description>A circle pivot with a hole in it.</description>
         </choice>
         <choice name="circleOverlay" type="string">
-          <description>.</description>
+          <description>A circle pivot overlayed on top of the needle.</description>
         </choice>
         <choice name="circleOverlayWithHole" type="string">
-          <description>.</description>
+          <description>A circle pivot with a hole in it overlayed on top of the needle.</description>
         </choice>
         <choice name="circleUnderlay" type="string">
-          <description>.</description>
+          <description>A circle pivot rendered underneath the needle.</description>
         </choice>
         <choice name="circleUnderlayWithHole" type="string">
-          <description>
-          </description>
+          <description>A circle pivot with a hold in it rendered underneath the needle.</description>
         </choice>
       </choices>
       <description>Gets or sets the shape to use for the needle cap.</description>
@@ -713,32 +710,31 @@
     <option name="needleShape" type="enumeration" defValue="trapezoid">
       <choices>
         <choice name="none" type="string">
-          <description>.</description>
+          <description>No shape.</description>
         </choice>
         <choice name="rectangle" type="string">
-          <description>.</description>
+          <description>A rectangle shape.</description>
         </choice>
         <choice name="triangle" type="string">
-          <description>.</description>
+          <description>A triangle shape.</description>
         </choice>
         <choice name="needle" type="string">
-          <description>.</description>
+          <description>A needle shape.</description>
         </choice>
         <choice name="trapezoid" type="string">
-          <description>.</description>
+          <description>A trapezoid shape.</description>
         </choice>
         <choice name="rectangleWithBulb" type="string">
-          <description>.</description>
+          <description>A rectangle shape with a bulb at the end.</description>
         </choice>
         <choice name="triangleWithBulb" type="string">
-          <description>.</description>
+          <description>A triangle shape with a bulb at the end.</description>
         </choice>
         <choice name="needleWithBulb" type="string">
-          <description>.</description>
+          <description>A needle shape with a bulb at the end.</description>
         </choice>
         <choice name="trapezoidWithBulb" type="string">
-          <description>
-          </description>
+          <description>A trapezoid shape with a bulb at the end.</description>
         </choice>
       </choices>
       <description>Gets or sets the shape to use when rendering the needle from a number of options.</description>
@@ -793,7 +789,7 @@
         $(".selector").igRadialGauge("option", "needleStrokeThickness", "2"); ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
-      <description>Gets or sets the scaling value used by the main canvas rendering context to apply a scale transform to it.</description>
+      <description>Gets or sets the scaling value used to affect the pixel density of the control.<![CDATA[<br/>]]>	A higher scaling ratio will produce crisper visuals at the expense of memory.  Lower values will cause the control<![CDATA[<br/>]]>	to appear blurry.</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igRadialGauge({
@@ -1078,17 +1074,16 @@ $(".selector").igRadialGauge("option", "pixelScalingRatio", 2);
     <option name="scaleOversweepShape" type="enumeration" defValue="auto">
       <choices>
         <choice name="auto" type="string">
-          <description>.</description>
+          <description>A default oversweep shape.</description>
         </choice>
         <choice name="circular" type="string">
-          <description>.</description>
+          <description>A circular oversweep shape.</description>
         </choice>
         <choice name="fitted" type="string">
-          <description>
-          </description>
+          <description>A fitted oversweep shape.</description>
         </choice>
       </choices>
-      <description>Gets or sets the over or shape to use for the excess fill area for the scale.</description>
+      <description>Gets or sets the oversweep shape to use for the excess fill area for the scale.</description>
       <codeSamples><![CDATA[ //Initialize
         $(".selector").igRadialGauge({
             scaleOversweepShape: "circular"
@@ -1277,7 +1272,7 @@ $(".selector").igRadialGauge("option", "pixelScalingRatio", 2);
   </options>
   <events>
     <event name="alignLabel" cancel="false">
-      <description>Function takes first argument null and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to gauge widget.<![CDATA[<br/>]]>	Use ui.actualMinimumValue to obtain the minimum value of gauge scale.<![CDATA[<br/>]]>	Use ui.actualMaximumValue to obtain the maximum value of gauge scale.<![CDATA[<br/>]]>	Use ui.startAngle to obtain the starting angle of gauge scale.<![CDATA[<br/>]]>	Use ui.endAngle to obtain the ending angle of gauge scale.<![CDATA[<br/>]]>	Use ui.angle to obtain the angle on the gauge scale at which the label will be located.<![CDATA[<br/>]]>	Use ui.value to obtain the value on the gauge scale associated with the label.<![CDATA[<br/>]]>	Use ui.label to obtain the string value of the label.<![CDATA[<br/>]]>	Use ui.width to obtain the width of the label.<![CDATA[<br/>]]>	Use ui.height to obtain the height of the label.<![CDATA[<br/>]]>	Use ui.offsetX to obtain the X offset of the label on the gauge scale.<![CDATA[<br/>]]>	Use ui.offsetY to obtain the Y offset of the label on the gauge scale.</description>
+      <description>Event which is raised when a label of the gauge is aligned along the scale.<![CDATA[<br/>]]>	Function takes first argument null and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to gauge widget.<![CDATA[<br/>]]>	Use ui.actualMinimumValue to obtain the minimum value of gauge scale.<![CDATA[<br/>]]>	Use ui.actualMaximumValue to obtain the maximum value of gauge scale.<![CDATA[<br/>]]>	Use ui.startAngle to obtain the starting angle of gauge scale.<![CDATA[<br/>]]>	Use ui.endAngle to obtain the ending angle of gauge scale.<![CDATA[<br/>]]>	Use ui.angle to obtain the angle on the gauge scale at which the label will be located.<![CDATA[<br/>]]>	Use ui.value to obtain the value on the gauge scale associated with the label.<![CDATA[<br/>]]>	Use ui.label to obtain the string value of the label.<![CDATA[<br/>]]>	Use ui.width to obtain the width of the label.<![CDATA[<br/>]]>	Use ui.height to obtain the height of the label.<![CDATA[<br/>]]>	Use ui.offsetX to obtain the X offset of the label on the gauge scale.<![CDATA[<br/>]]>	Use ui.offsetY to obtain the Y offset of the label on the gauge scale.</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igradialgaugealignlabel", function (evt, ui) {
@@ -1325,8 +1320,7 @@ $(".selector").igRadialGauge({
         ]]></codeSamples>
     </event>
     <event name="formatLabel" cancel="false">
-      <description>
-      </description>
+      <description>Event which is raised when a label of the gauge is formatted.<![CDATA[<br/>]]>	Function takes first argument null and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to gauge widget.<![CDATA[<br/>]]>	Use ui.actualMinimumValue to obtain the minimum value of gauge scale.<![CDATA[<br/>]]>	Use ui.actualMaximumValue to obtain the maximum value of gauge scale.<![CDATA[<br/>]]>	Use ui.startAngle to obtain the starting angle of gauge scale.<![CDATA[<br/>]]>	Use ui.endAngle to obtain the ending angle of gauge scale.<![CDATA[<br/>]]>	Use ui.angle to obtain the angle on the gauge scale at which the label will be located.<![CDATA[<br/>]]>	Use ui.value to obtain the value on the gauge scale associated with the label.<![CDATA[<br/>]]>	Use ui.label to obtain the string value of the label.</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "igradialgaugeformatlabel", function (evt, ui) {

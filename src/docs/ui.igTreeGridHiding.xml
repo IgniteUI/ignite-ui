@@ -342,7 +342,7 @@
 					features : [
 						{
 							name : "Hiding",
-							columnSettings: [
+			columnSettings: [
 								{ columnKey: "ProductID", allowHiding: true },
 							]
 						}

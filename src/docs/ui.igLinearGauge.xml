@@ -351,7 +351,7 @@ var minorTickBrush = $(".selector").igLinearGauge("option", "minorTickBrush");
 $(".selector").igLinearGauge("option", "minorTickBrush", "blue");
       ]]></codeSamples>
     </option>
-    <option name="minorTickCount" type="number" defValue="3">
+    <option name="minorTickCount" type="number" defValue="4">
       <description>Gets or sets the number of minor tickmarks to place between major tickmarks.</description>
       <codeSamples><![CDATA[
 // Initialize
@@ -411,7 +411,7 @@ var minorTickStrokeThickness = $(".selector").igLinearGauge("option", "minorTick
 $(".selector").igLinearGauge("option", "minorTickStrokeThickness", 4);
       ]]></codeSamples>
     </option>
-    <option name="needleBreadth" type="number" defValue="13">
+    <option name="needleBreadth" type="number" defValue="6">
       <description>Gets or sets the needle breadth.</description>
       <codeSamples><![CDATA[ 
       // Initialize
@@ -590,23 +590,22 @@ var needleOutline = $(".selector").igLinearGauge("option", "needleOutline");
 $(".selector").igLinearGauge("option", "needleOutline", "green");
       ]]></codeSamples>
     </option>
-    <option name="needleShape" type="enumeration" defValue="null">
+    <option name="needleShape" type="enumeration" defValue="needle">
       <choices>
         <choice name="custom" type="string">
-          <description>.</description>
+          <description>A custom user defined needle shape.</description>
         </choice>
         <choice name="rectangle" type="string">
-          <description>.</description>
+          <description>A needle shaped like a rectangle.</description>
         </choice>
         <choice name="triangle" type="string">
-          <description>.</description>
+          <description>A needle shaped like a triangle.</description>
         </choice>
         <choice name="needle" type="string">
-          <description>.</description>
+          <description>A needle shaped like a needle.</description>
         </choice>
         <choice name="trapezoid" type="string">
-          <description>
-          </description>
+          <description>A needle shaped like a trapezoid.</description>
         </choice>
       </choices>
       <description>Gets or sets the shape to use when rendering the needle from a number of options.</description>
@@ -663,11 +662,10 @@ $(".selector").igLinearGauge("option", "needleToolTipTemplate", "myNeedleToolTip
     <option name="orientation" type="enumeration" defValue="horizontal">
       <choices>
         <choice name="horizontal" type="string">
-          <description>.</description>
+          <description>The scale has a horizontal orientation.</description>
         </choice>
         <choice name="vertical" type="string">
-          <description>
-          </description>
+          <description>The scale has a vertical orientation.</description>
         </choice>
       </choices>
       <description>Gets or sets the orientation of the scale.</description>
@@ -685,7 +683,7 @@ $(".selector").igLinearGauge("option", "orientation", "vertical");
       ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
-      <description>Gets or sets the pixel scaling ratio for the gauge.</description>
+      <description>Gets or sets the scaling value used to affect the pixel density of the control.<![CDATA[<br/>]]>	A higher scaling ratio will produce crisper visuals at the expense of memory.  Lower values will cause the control<![CDATA[<br/>]]>	to appear blurry.</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igLinearGauge({
@@ -1288,8 +1286,7 @@ $(".selector").igLinearGauge("option", "width", "400px");
   </options>
   <events>
     <event name="alignLabel" cancel="false">
-      <description>
-      </description>
+      <description>Event which is raised when a label of the linear gauge is aligned along the scale.<![CDATA[<br/>]]>	Function takes first argument evt and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to the gauge widget.<![CDATA[<br/>]]>	Use ui.actualMinimumValue to obtain the minimum value of the gauge scale.<![CDATA[<br/>]]>	Use ui.actualMaximumValue to obtain the maximum value of the gauge scale. <![CDATA[<br/>]]>	Use ui.value to obtain the value on the gauge scale associated with the label.<![CDATA[<br/>]]>	Use ui.label to obtain the string value of the label.<![CDATA[<br/>]]>	Use ui.width to obtain the width of the label.<![CDATA[<br/>]]>	Use ui.height to obtain the height of the label.<![CDATA[<br/>]]>	Use ui.offsetX to obtain the X offset of the label on the gauge scale.<![CDATA[<br/>]]>	Use ui.offsetY to obtain the Y offset of the label on the gauge scale.</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "iglineargaugealignlabel", function (evt, ui) {
@@ -1328,8 +1325,7 @@ $(".selector").igLinearGauge({
       ]]></codeSamples>
     </event>
     <event name="formatLabel" cancel="false">
-      <description>
-      </description>
+      <description>Event which is raised when a label of the the gauge is formatted.<![CDATA[<br/>]]>	Function takes first argument evt and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to the gauge widget.<![CDATA[<br/>]]>	Use ui.actualMinimumValue to obtain the minimum value of the gauge scale.<![CDATA[<br/>]]>	Use ui.actualMaximumValue to obtain the maximum value of the gauge scale. <![CDATA[<br/>]]>	Use ui.value to obtain the value on the the gauge scale associated with the label.<![CDATA[<br/>]]>	Use ui.label to obtain the string value of the label.</description>
       <codeSamples><![CDATA[ 
 //Bind
 $(document).delegate(".selector", "iglineargaugeformatlabel", function (evt, ui) {

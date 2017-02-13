@@ -3339,32 +3339,23 @@ $(".selector").igDataChart({
         </option>
         <option name="consolidatedColumnVerticalPosition" type="enumeration" defValue="median">
           <choices>
-            <choice name="maximum" type="object">
-              <description>
-              </description>
+            <choice name="maximum" type="string">
+              <description>Consolidated items will be positioned using their maximum value.</description>
             </choice>
-            <choice name="minimum" type="object">
-              <description>
-              </description>
+            <choice name="minimum" type="string">
+              <description>Consolidated items will be positioned using their minimum value.</description>
             </choice>
-            <choice name="median" type="object">
-              <description>
-              </description>
+            <choice name="median" type="string">
+              <description>Consolidated items will be positioned using their median value.</description>
             </choice>
-            <choice name="relativeMinimum" type="object">
-              <description>
-              </description>
+            <choice name="relativeMinimum" type="string">
+              <description>Consolidated items will be positioned using the value nearest to the reference value of the corresponding axis.</description>
             </choice>
-            <choice name="relativeMaximum" type="object">
-              <description>
-              </description>
+            <choice name="relativeMaximum" type="string">
+              <description>Consolidated items will be positioned using the value farthest from the reference value of the corresponding axis.</description>
             </choice>
           </choices>
-          <description>Gets or sets value that is used to determine positioning logic for data items which have been consolidated into a single visual element.                maximum type=”string” Consolidated items will be positioned using their maximum value.
-                minimum type=”string” Consolidated items will be positioned using their minimum value.
-                median type=”string” Consolidated items will be positioned using their median value.
-                relativeMinimum type=”string” Consolidated items will be positioned using the value nearest to the reference value of the corresponding axis. 
-                relativeMaximum type=”string” Consolidated items will be positioned using the value farthest from the reference value of the corresponding axis.</description>
+          <description>Gets or sets value that is used to determine positioning logic for data items which have been consolidated into a single visual element.</description>
           <codeSamples><![CDATA[
           $(".selector").igDataChart({
             axes: [{

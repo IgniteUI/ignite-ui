@@ -21,6 +21,14 @@
     <dependency>infragistics.spreadsheet_core.js</dependency>
   </dependencies>
   <options>
+    <option name="activeCell" type="object" defValue="null">
+      <description>Returns or sets the active cell within the selected worksheet.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="activeWorksheet" type="object" defValue="null">
+      <description>Returns or sets the Worksheet from the workbook whose content should be displayed within the control.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="allowAddWorksheet" type="bool" defValue="true">
       <description>Returns or sets a boolean indicating whether the spreadsheet allows adding worksheets.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -52,19 +60,28 @@
           <description>The cell to the left should be activated.</description>
         </choice>
       </choices>
-      <description>Returns or sets an enumeration indicating the direction of the cell adjacent to the  that should be activated when the enter key is pressed.	This property is only used if the  is set to true. Also, the reverse direction is 
+      <description>Returns or sets an enumeration indicating the direction of the cell adjacent to the activeCell that should be activated when the enter key is pressed.	This property is only used if the isEnterKeyNavigationEnabled is set to true. Also, the reverse direction is 
 	navigated when Shift + Enter are pressed.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="fixedDecimalPlaceCount" type="number" defValue="2">
-      <description>Returns or sets the number of decimal places by which a whole number typed in during edit mode should be adjusted when  is true.</description>
+      <description>Returns or sets the number of decimal places by which a whole number typed in during edit mode should be adjusted when isFixedDecimalEnabled is true.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="height" type="number" defValue="0">
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The widget height can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget height can be set as a number.</description>
+        </type>
+      </choices>
+      <description>The height of the spreadsheet. It can be set as a number in pixels, string (px) or percentage (%).</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="isEnterKeyNavigationEnabled" type="bool" defValue="true">
-      <description>Returns or sets a boolean indicating whether the adjacent cell indicated by the  should be navigated to when the enter key is pressed.</description>
+      <description>Returns or sets a boolean indicating whether the adjacent cell indicated by the enterKeyNavigationDirection should be navigated to when the enter key is pressed.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="isFixedDecimalEnabled" type="bool" defValue="false">
@@ -72,11 +89,11 @@
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="isFormulaBarVisible" type="bool" defValue="true">
-      <description>Returns or sets a boolean indicating if the formula bar is displayed within the .</description>
+      <description>Returns or sets a boolean indicating if the formula bar is displayed within the Spreadsheet.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="isInEndMode" type="bool" defValue="false">
-      <description>Returns or sets a boolean indicating whether the control is in "End mode".<![CDATA[<br/>]]>	End mode is a mode that affects certain keyboard navigation such as navigating with the arrow keys. For example when in <![CDATA[<br/>]]>	end mode and one presses the right arrow, the  will be changed to be the first cell to the right of the current ActiveCell <![CDATA[<br/>]]>	that has a value (even if the value is ""). If there were no cells to the right with a value then it would activate the right most cell in that row. End <![CDATA[<br/>]]>	mode will end automatically such as when one presses an arrow key.</description>
+      <description>Returns or sets a boolean indicating whether the control is in "End mode".<![CDATA[<br/>]]>	End mode is a mode that affects certain keyboard navigation such as navigating with the arrow keys. For example when in <![CDATA[<br/>]]>	end mode and one presses the right arrow, the activeCell will be changed to be the first cell to the right of the current ActiveCell <![CDATA[<br/>]]>	that has a value (even if the value is ""). If there were no cells to the right with a value then it would activate the right most cell in that row. End <![CDATA[<br/>]]>	mode will end automatically such as when one presses an arrow key.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="isUndoEnabled" type="bool" defValue="true">
@@ -87,16 +104,20 @@
       <description>Returns or sets the width of the name box within the formula bar.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+    <option name="selectedWorksheets" type="object" defValue="null">
+      <description>Type="ig.excel.Worksheet[]" Returns or sets an array of the Worksheets whose tabs are selected.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="selectionMode" type="enumeration" defValue="normal">
       <choices>
         <choice name="normal" type="string">
           <description>The selection is replaced when dragging the mouse to select a cell or range of cells. Similarly when navigating via the keyboard a new selection is created. One may add a new range by holding the Ctrl key and using the mouse and one may alter the selection range containing the active cell by holding the Shift key down while clicking with the mouse or navigating with the keyboard such as with the arrow keys.</description>
         </choice>
         <choice name="extendSelection" type="string">
-          <description>The selection range in the  representing the active cell is updated as one uses the mouse to select a cell or navigating via the keyboard.</description>
+          <description>The selection range in the cellRanges representing the active cell is updated as one uses the mouse to select a cell or navigating via the keyboard.</description>
         </choice>
         <choice name="addToSelection" type="string">
-          <description>New cell ranges are added to the  without needing to hold down the ctrl key when dragging via the mouse and a range is added with the first arrow key navigation after entering the mode. One can enter the mode by pressing Shift+F8.</description>
+          <description>New cell ranges are added to the cellRanges without needing to hold down the ctrl key when dragging via the mouse and a range is added with the first arrow key navigation after entering the mode. One can enter the mode by pressing Shift+F8.</description>
         </choice>
       </choices>
       <description>Returns or sets a value indicating how the selection is updated when interacting with the cells via the mouse or keyboard.</description>
@@ -106,11 +127,20 @@
       <description>Returns or sets the position of the screen tip used to display the input message for the data validation rule associated with the active cell.<![CDATA[<br/>]]>	The provided object should have numeric properties called x and y.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="width" type="number" defValue="0">
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The widget width can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget width can be set as a number.</description>
+        </type>
+      </choices>
+      <description>The width of the spreadsheet. It can be set as a number in pixels, string (px) or percentage (%).</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="workbook" type="object" defValue="null">
-      <description>Returns or sets the  whose information is displayed in the control.</description>
+      <description>Returns or sets the workbook whose information is displayed in the control.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="zoomLevel" type="number" defValue="100">
@@ -119,52 +149,52 @@
     </option>
   </options>
   <events>
-    <event name="commandExecuted" cancel="false">
-      <description>Invoked when a command is executed on the .</description>
+    <event name="actionExecuted" cancel="false">
+      <description>Invoked when an action is executed on the Spreadsheet.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.action to obtain the ig.spreadsheet.SpreadsheetAction that was executed.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="commandExecuting" cancel="false">
-      <description>Invoked when a command will be executed on the .</description>
+    <event name="actionExecuting" cancel="true">
+      <description>Invoked when an action is about to be executed by the Spreadsheet.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.action to obtain the ig.spreadsheet.SpreadsheetAction that was executed.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="editModeEntered" cancel="false">
-      <description>Invoked when the  has started in-place editing of the .</description>
+      <description>Invoked when the Spreadsheet has started in-place editing of the activeCell.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.cell to get the ig.spreadsheet.SpreadsheetCell for which the control has entered edit mode.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="editModeEntering" cancel="false">
-      <description>Invoked when the  is about to start in-place editing of the .</description>
+    <event name="editModeEntering" cancel="true">
+      <description>Invoked when the Spreadsheet is about to start in-place editing of the activeCell.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.cell to get the ig.spreadsheet.SpreadsheetCell for which the control is going into edit mode.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="editModeExited" cancel="false">
-      <description>Invoked when the  has ended the in-place editing of the .</description>
+      <description>Invoked when the Spreadsheet has ended the in-place editing of the activeCell.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.cell to get the ig.spreadsheet.SpreadsheetCell for which the control has exitied edit mode.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="editModeExiting" cancel="false">
-      <description>Invoked when the  is about to end the in-place editing of the .</description>
+    <event name="editModeExiting" cancel="true">
+      <description>Invoked when the Spreadsheet is about to end the in-place editing of the activeCell.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.acceptChanges to get or set a boolean indicating whether the changes will be made to the cell's value when edit mode ends.<![CDATA[<br/>]]>	Use ui.canCancel to get a boolean indicating if the edit mode is being forced to exit edit mode in which case it cannot be cancelled.<![CDATA[<br/>]]>	Use ui.cell to get the ig.spreadsheet.SpreadsheetCell for which the control is exiting edit mode.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="editModeValidationError" cancel="false">
-      <description>Invoked when the  is exiting edit mode and the new value for the  is not valid based on the criteria of that cell's .<![CDATA[<br/>]]>	The EditModeValidationError is raised while exiting edit mode if the new value for the  is not valid based on the criteria of that cell's . <![CDATA[<br/>]]>	Since the rule needs to evaluate the value of the cell and potentially other cell's in the Worksheet, the value is first applied to the cell(s) and then is validated. By default if the event is not handled and the <![CDATA[<br/>]]>	is true, a message box will be displayed to the end user to determine what action to take. One can handle this event and specify the action that should <![CDATA[<br/>]]>	be taken using the .Note: The validation rule will not be evaluated if edit mode is being cancelled such as when the user presses Escape to cancel edit.Note: The  will default to AcceptChange if the ShowErrorMessageForInvalidValue of the  is false; otherwise it will default to ShowPrompt.Note: Like Microsoft Excel, only the validation rule of the active cell is considered even if the update is affecting other cells in the selection.</description>
+      <description>Invoked when the Spreadsheet is exiting edit mode and the new value for the activeCell is not valid based on the criteria of that cell's ig.excel.DataValidationRule.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.action to get or set the action (of type ig.spreadsheet.SpreadsheetEditModeValidationErrorAction) to take in response to the failed validation.<![CDATA[<br/>]]>	Use ui.canStayInEditMode get a boolean boolean indicating whether the cell is allowed to stay in edit mode.<![CDATA[<br/>]]>	Use ui.cell to get the ig.spreadsheet.SpreadsheetCell for which the control has entered edit mode.<![CDATA[<br/>]]>	Use ui.validationRule to get the ig.excel.DataValidationRule which failed validation.<![CDATA[<br/>]]>	The EditModeValidationError is raised while exiting edit mode if the new value for the activeCell is not valid based on the criteria of that cell's ig.excel.DataValidationRule. <![CDATA[<br/>]]>	Since the rule needs to evaluate the value of the cell and potentially other cell's in the Worksheet, the value is first applied to the cell(s) and then is validated. By default if the event is not handled and the <![CDATA[<br/>]]>	showErrorMessageForInvalidValue is true, a message box will be displayed to the end user to determine what action to take. One can handle this event and specify the action that should <![CDATA[<br/>]]>	be taken using the action.Note: The validation rule will not be evaluated if edit mode is being cancelled such as when the user presses Escape to cancel edit.Note: The action will default to AcceptChange if the ShowErrorMessageForInvalidValue of the validationRule is false; otherwise it will default to ShowPrompt.Note: Like Microsoft Excel, only the validation rule of the active cell is considered even if the update is affecting other cells in the selection.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="editRangePasswordNeeded" cancel="false">
-      <description>Invoked when the  is performing an operation on a protected Worksheet and there is a single range that may be unlocked to allow the operation to be performed.</description>
+    <event name="editRangePasswordNeeded" cancel="true">
+      <description>Invoked when the Spreadsheet is performing an operation on a protected Worksheet and there is a single range that may be unlocked to allow the operation to be performed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.ranges to get an array of protected ig.excel.WorksheetProtectedRange that should be unlocked.<![CDATA[<br/>]]>	Use ui.unprotect parameterless function to unlock the associated ranges.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="hyperlinkExecuting" cancel="false">
-      <description>Invoked when a hyperlink is being followed in the .</description>
+    <event name="hyperlinkExecuting" cancel="true">
+      <description>Invoked when a hyperlink is being followed in the Spreadsheet.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.hyperlink to get the ig.excel.WorksheetHyperlink to be executed.<![CDATA[<br/>]]>	Use ui.workingDirectory to get or set the working directory to use when the hyperlink is a file reference.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="selectionChanged" cancel="false">
-      <description>Invoked when the selection for a  of the  is changed.</description>
+      <description>Invoked when the selection for a ig.spreadsheet.SpreadsheetPane of the Spreadsheet is changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.pane to get the ig.spreadsheet.SpreadsheetPane for which the selection has changed.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="userPromptDisplaying" cancel="false">
-      <description>Invoked when the user will be prompted with a message regarding an operation that is being performed.</description>
+    <event name="userPromptDisplaying" cancel="true">
+      <description>Invoked when the user will be prompted with a message regarding an operation that is being performed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.canCancel to get a boolean indicating if the operation that triggered the prompt can be cancelled.<![CDATA[<br/>]]>	Use ui.displayMessage to get a boolean indicating if a message will be displayed to the end user.<![CDATA[<br/>]]>	Use ui.exception to get the exception for the error, if there was one.<![CDATA[<br/>]]>	Use ui.message to get or set the message that will be displayed.<![CDATA[<br/>]]>	Use ui.trigger to get the ig.spreadsheet.SpreadsheetUserPromptTrigger indicating the action caused the prompt to be displayed.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="workbookDirtied" cancel="false">
-      <description>Invoked when a change has been made to the  that might require a save.<![CDATA[<br/>]]>	Note: This event is invoked asynchronously with regards to the change(s) that <![CDATA[<br/>]]>	have occurred. Also some changes alone are not considered to dirty the Workbook even though it <![CDATA[<br/>]]>	does change state on the Workbook or one of its subobjects. An example of that would be a zoom <![CDATA[<br/>]]>	type operation (e.g. changing the ).</description>
+      <description>Invoked when a change has been made to the workbook that might require a save.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Note: This event is invoked asynchronously with regards to the change(s) that <![CDATA[<br/>]]>	have occurred. Also some changes alone are not considered to dirty the Workbook even though it <![CDATA[<br/>]]>	does change state on the Workbook or one of its subobjects. An example of that would be a zoom <![CDATA[<br/>]]>	type operation (e.g. changing the magnificationInNormalView).</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
   </events>
@@ -178,9 +208,53 @@
       <description>Destroys the widget.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
+    <method name="executeAction">
+      <description>Executes the action associated with the specified id.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igSpreadsheet(ig.spreadsheet.SpreadsheetAction.ClearContents);
+			 ]]></codeSamples>
+      <param name="action" type="object" optional="false">An enumeration that identifies the action to execute.</param>
+      <returns returnType="bool">			A boolean indicating if the action was performed.</returns>
+    </method>
     <method name="flush">
       <description>Forces any pending deferred work to render on the radial menu before continuing.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getActivePane">
+      <description>Returns an object that represents the pane with the focus.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getActiveSelection">
+      <description>Returns an object that represents the current selection of the active pane.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getActiveSelectionCellRangeFormat">
+      <description>Returns an object used to get the formatting of the activeCell and where modifications are applied to the entire active selection.<![CDATA[<br/>]]>		        Any changes made to this object will affect all the objects in the selection. So for example, the <![CDATA[<br/>]]>		        Font.Name may return "Arial" because the active cell has that as its resolved font name even though the other <![CDATA[<br/>]]>		        cells are using a different font but if you set the Font.Name of this object to "Arial" then all the objects <![CDATA[<br/>]]>		        affected by the selection will have their Font.Name updated to that value.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getCellEditMode">
+      <description>Returns an enumeration used to indicate the current edit mode state.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getIsInEditMode">
+      <description>Returns a boolean indicating if the control is currently editing the value of the activeCell.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">.</returns>
+    </method>
+    <method name="getIsRenamingWorksheet">
+      <description>Returns a boolean indicating if the user is currently editing the name of the active worksheet.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">.</returns>
+    </method>
+    <method name="getPanes">
+      <description>Returns an array of the panes for the activeWorksheet.<![CDATA[<br/>]]>			    returnType="ig.spreadsheet.SpreadsheetPane[]".</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="hitTest">
+      <description>Returns the topmost object of a hit test for the specified coordinate.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="x" type="number" optional="false">The x coordinate of the point.</param>
+      <param name="y" type="number" optional="false">The y coordinate of the point.</param>
     </method>
     <method name="styleUpdated">
       <description>Notify the radial menu that style information used for rendering the menu may have been updated.</description>

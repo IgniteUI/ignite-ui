@@ -117,37 +117,39 @@
     <option name="dataMode" type="enumeration" defValue="double" inherited="true">
       <choices>
         <choice name="double" type="string">
-          <description>the Number object is used with limits of double and if value is not set, then the null or Number.NaN is used depending on the option 'nullable'. Note: that is used as default.</description>
+          <description>the Number object is used with the limits of a double and if the value is not set, then the null or Number.NaN is used depending on the option <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]>. Note: that is used as default.</description>
         </choice>
         <choice name="float" type="string">
-          <description>the Number object is used with limits of float and if value is not set, then the null or Number.NaN is used depending on the option 'nullable'.</description>
+          <description>the Number object is used with the limits of a float and if the value is not set, then the null or Number.NaN is used depending on the option <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]>.</description>
         </choice>
         <choice name="long" type="string">
-          <description>the Number object is used with limits of signed long and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+          <description>the Number object is used with the limits of a signed long and if the value is not set, then the null or 0 is used depending on the option <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]>.</description>
         </choice>
         <choice name="ulong" type="string">
-          <description>the Number object is used with limits of unsigned long and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+          <description>the Number object is used with the limits of an unsigned long and if the value is not set, then the null or 0 is used depending on the option <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]>.</description>
         </choice>
         <choice name="int" type="string">
-          <description>the Number object is used with limits of signed int and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+          <description>the Number object is used with the limits of a signed int and if the value is not set, then the null or 0 is used depending on the option <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]>.</description>
         </choice>
         <choice name="uint" type="string">
-          <description>the Number object is used with limits of unsigned int and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+          <description>the Number object is used with the limits of an unsigned int and if the value is not set, then the null or 0 is used depending on the option <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]>.</description>
         </choice>
         <choice name="short" type="string">
-          <description>the Number object is used with limits of signed short and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+          <description>the Number object is used with the limits of a signed short and if the value is not set, then the null or 0 is used depending on the option <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]>.</description>
         </choice>
         <choice name="ushort" type="string">
-          <description>the Number object is used with limits of unsigned short and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+          <description>the Number object is used with the limits of an unsigned short and if the value is not set, then the null or 0 is used depending on the option <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]>.</description>
         </choice>
         <choice name="sbyte" type="string">
-          <description>the Number object is used with limits of signed byte and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+          <description>the Number object is used with the limits of a signed byte and if the value is not set, then the null or 0 is used depending on the option <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]>.</description>
         </choice>
         <choice name="byte" type="string">
-          <description>the Number object is used with limits of unsigned byte and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+          <description>the Number object is used with the limits of an unsigned byte and if the value is not set, then the null or 0 is used depending on the option <![CDATA[<a href="ui.igNumericEditor#options:allowNullValue" target="_blank">allowNullValue</a>]]>.</description>
         </choice>
       </choices>
-      <description>Gets/Sets type of value returned by the get of value() method. That also affects functionality of the set value(val) method and the copy/paste operations of browser.</description>
+      <description>Defines the range that editor's value can accept.			This is achieved by setting the <![CDATA[<a href="ui.igNumericEditor#options:minValue" target="_blank">minValue</a>]]> and <![CDATA[<a href="ui.igNumericEditor#options:maxValue" target="_blank">maxValue</a>]]> editor's options, accordingly to the lowest and highest accepted values for the defined numeric mode.
+			The range for the specific type follows the numeric type standards, e.g. in .NET Framework  <![CDATA[<a href="https://msdn.microsoft.com/en-us/library/9ahet949.aspx" target="_blank">floating-point</a>]]> types and <![CDATA[<a href="https://msdn.microsoft.com/en-us/library/exx3b86w.aspx" target="_blank">integral types</a>]]>.
+			In addition, the maximum value that can be set to <![CDATA[<a href="ui.igNumericEditor#options:minDecimals" target="_blank">minDecimals</a>]]> and <![CDATA[<a href="ui.igNumericEditor#options:maxDecimals" target="_blank">maxDecimals</a>]]> options can be 15, when editor is in 'double' mode and 7, when in 'float' mode.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igCurrencyEditor({
@@ -320,7 +322,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="isLimitedToListValues" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets if the editor should only allow values set into the list of items. This validation is done only when the editor is blured, or enter key is pressed.</description>
+      <description>Gets/Sets if the editor should only allow values from the list of items. Enabling this also causes spin actions to cycle through list items instead.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igCurrencyEditor({
@@ -350,7 +352,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="listItems" type="array" defValue="null" inherited="true">
-      <description>Gets/Sets list of items which are used as a source for the drop-down list.<![CDATA[<br/>]]>				Items in the list can be of type string, number or object. The items are directly rendered without any casting, or manipulation.</description>
+      <description>Gets/Sets list of items which are used as a source for the drop-down list.<![CDATA[<br/>]]>				Items in the list can be of type number.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").igCurrencyEditor({
 					listItems : [
@@ -400,7 +402,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="maxDecimals" type="number" defValue="null" inherited="true">
-      <description>Gets/Sets the maximum number of decimal places which are used in display mode(no focus).<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.<![CDATA[<br/>]]>				Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.<![CDATA[<br/>]]>				Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.</description>
+      <description>Gets/Sets the maximum number of decimal places supported by the editor.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.<![CDATA[<br/>]]>				Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.<![CDATA[<br/>]]>				Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.<![CDATA[<br/>]]>				Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.</description>
       <codeSamples><![CDATA[ 
 					//Initialize
 					$(".selector").igCurrencyEditor({
@@ -430,7 +432,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="minDecimals" type="number" defValue="null" inherited="true">
-      <description>Gets/Sets the minimum number of decimal places which are used in display (no focus) state.<![CDATA[<br/>]]>				If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.<![CDATA[<br/>]]>				Note: This option has priority over possible regional settings.<![CDATA[<br/>]]>				Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.<![CDATA[<br/>]]>				Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.<![CDATA[<br/>]]>				Note: This option supports values below or equal to 20.</description>
+      <description>Gets/Sets the minimum number of decimal places supported by the editor.<![CDATA[<br/>]]>				If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.<![CDATA[<br/>]]>				Note: This option has priority over possible regional settings.<![CDATA[<br/>]]>				Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.<![CDATA[<br/>]]>				Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.<![CDATA[<br/>]]>				Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.</description>
       <codeSamples><![CDATA[ 
 					//Initialize
 					$(".selector").igCurrencyEditor({
@@ -594,6 +596,21 @@
 				$(".selector").igCurrencyEditor("option", "revertIfNotValid", false);
 			 ]]></codeSamples>
     </option>
+    <option name="roundDecimals" type="bool" defValue="true" inherited="true">
+      <description>Gets/Sets whether the last decimal place will be rounded, when the maxDecimal option is defined and applied.<![CDATA[<br/>]]>			For example if the initial editor value is set to 123.4567, maxDecimals option is set to 3 and roundDecimals is enabled,<![CDATA[<br/>]]>			then editor will round the value and will display it as 123.457. If roundDecimals is disabled then editor value will be truncated to 123.456.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igCurrencyEditor({
+					roundDecimals : false
+				});
+
+				//Get
+				var roundDecimals = $(".selector").igCurrencyEditor("option", "roundDecimals");
+
+				//Set
+				$(".selector").igCurrencyEditor("option", "roundDecimals", false);
+				 ]]></codeSamples>
+    </option>
     <option name="scientificFormat" type="enumeration" defValue="null" inherited="true">
       <choices>
         <choice name="null" type="object">
@@ -669,7 +686,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="spinWrapAround" type="bool" defValue="false" inherited="true">
-      <description>Gets/Set the ability of the editor to automatically set value in the editor to the opposite side of the limit, when the spin action reaches minimum or maximum limit.</description>
+      <description>Gets/Set the ability of the editor to automatically set value in the editor to the opposite side of the limit, when the spin action reaches minimum or maximum limit.<![CDATA[<br/>]]>				This applies to <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:minValue" target="_blank">minValue</a>]]> and <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:maxValue" target="_blank">maxValue</a>]]> or cycling through list items if <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> is enabled.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igCurrencyEditor({
@@ -1301,16 +1318,16 @@
       <param name="index" type="number" optional="true">				The index of the item that needs to be selected.</param>
       <returns returnType="number">				Returns the selected index.</returns>
     </method>
-    <method name="selectListIndexDown" inherited="true">
-      <description>Moves the hovered index to the item that appears above the current one in the list.</description>
+    <method name="selectListIndexDown" inherited="true" deprecated="true">
+      <description>This method is deprecated in favor of <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:spinDown" target="_blank">spinDown</a>]]>.</description>
       <codeSamples><![CDATA[ 
-				$(".selector").igCurrencyEditor("selectListIndexDown", 1);
+				$(".selector").igCurrencyEditor("selectListIndexDown");
 			 ]]></codeSamples>
     </method>
-    <method name="selectListIndexUp" inherited="true">
-      <description>Moves the hovered index to the item that appears above the current one in the list.</description>
+    <method name="selectListIndexUp" inherited="true" deprecated="true">
+      <description>This method is deprecated in favor of <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:spinUp" target="_blank">spinUp</a>]]>.</description>
       <codeSamples><![CDATA[ 
-				$(".selector").igCurrencyEditor("selectListIndexUp", 2);
+				$(".selector").igCurrencyEditor("selectListIndexUp");
 			 ]]></codeSamples>
     </method>
     <method name="setFocus" inherited="true">
@@ -1333,7 +1350,7 @@
 			 ]]></codeSamples>
     </method>
     <method name="spinDown" inherited="true">
-      <description>Decrements value in editor according to the parameter.</description>
+      <description>Decrements value in editor according to the parameter selects the next item from the drop-down list if <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> is enabled.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").igCurrencyEditor("spinDown");
 			 ]]></codeSamples>
@@ -1347,7 +1364,7 @@
       <returns returnType="jquery">				The jQuery object representing the spin down UI element of the editor.</returns>
     </method>
     <method name="spinUp" inherited="true">
-      <description>Increments value in editor according to the parameter.</description>
+      <description>Increments value in editor according to the parameter or selects the previous item from the drop-down list if <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> is enabled.</description>
       <codeSamples><![CDATA[ 
 				$(".selector").igCurrencyEditor("spinUp");
 			 ]]></codeSamples>

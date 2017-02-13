@@ -178,7 +178,7 @@
 				 ]]></codeSamples>
     </option>
     <option name="datepickerOptions" type="object" defValue="null">
-      <description>Gets/Sets the options supported by the jquery.ui.datepicker. Only options related to the drop-down calendar are supported.</description>
+      <description>Gets/Sets the options supported by the <![CDATA[<a href="http://api.jqueryui.com/datepicker/" target="_blank">jquery.ui.datepicker</a>]]>. Only options related to the drop-down calendar are supported.</description>
       <codeSamples><![CDATA[ 
 			//Initialize
 			$(".selector").igDatePicker({
@@ -343,34 +343,34 @@
 			 ]]></codeSamples>
     </option>
     <option name="maxValue" type="date" defValue="null" inherited="true">
-      <description>Gets the maximum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too. For example Date(/"thicks"/).<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</description>
+      <description>Gets the maximum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igDatePicker({
-            maxValue: new Date(2020, 11, 21)
-        });
-   
-        //Get
-        var maxValue = $(".selector").igDatePicker("option", "maxValue");
+					//Initialize
+					$(".selector").igDatePicker({
+						maxValue: new Date(2020, 11, 21)
+					});
 
-        //Set
-        $(".selector").igDateEditor("option", "maxValue", new Date(2020, 11, 21));
-      ]]></codeSamples>
+					//Get
+					var maxValue = $(".selector").igDatePicker("option", "maxValue");
+
+					//Set
+					$(".selector").igDatePicker("option", "maxValue", new Date(2020, 11, 21));
+				 ]]></codeSamples>
     </option>
     <option name="minValue" type="date" defValue="null" inherited="true">
-      <description>Gets the minimum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too. For example Date(/"thicks"/).<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</description>
+      <description>Gets the minimum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igDatePicker({
-            minValue: new Date(1980, 6, 1)
-        });
-   
-        //Get
-        var minValue = $(".selector").igDatePicker("option", "minValue");
+					//Initialize
+					$(".selector").igDatePicker({
+						minValue: new Date(1980, 6, 1)
+					});
 
-        //Set
-        $(".selector").igDateEditor("option", "minValue", new Date(1980, 6, 1));
-         ]]></codeSamples>
+					//Get
+					var minValue = $(".selector").igDatePicker("option", "minValue");
+
+					//Set
+					$(".selector").igDatePicker("option", "minValue", new Date(1980, 6, 1));
+				 ]]></codeSamples>
     </option>
     <option name="nullValue" type="enumeration" defValue="null" inherited="true">
       <choices>

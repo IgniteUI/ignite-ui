@@ -857,7 +857,7 @@
 						features: [
 							{
 								name: "Updating",
-								rowEditDialogOptions: {
+			rowEditDialogOptions: {
 									width: "530px",
 									height: "350px",
 									dialogTemplateSelector: "#dialogTemplate",
@@ -1006,7 +1006,7 @@
         <option name="dialogTemplate" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>Specifies a template to be rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate" target="_blank">editorsTemplate</a>]]> option. For custom dialogs, the elements can be decorated with 'data-editor-for-&amp;lt;columnKey&amp;gt;' attributes where columnKey is the key of the column that editor or input will be used to edit. If both dialogTemplate and <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.dialogTemplateSelector" target="_blank">dialogTemplateSelector</a>]]> are specified, dialogTemplateSelector will be used.				The default template is '&amp;lt;table&amp;gt;&amp;lt;colgroup&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;/colgroup&amp;gt;&amp;lt;tbody data-render-tmpl&amp;gt;&amp;lt;/tbody&amp;gt;&amp;lt;/table&amp;gt;'.</description>
+          <description>Specifies a template to be rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate" target="_blank">editorsTemplate</a>]]> option. For custom dialogs, the elements can be decorated with 'data-editor-for-&amp;lt;columnKey&amp;gt;' attributes where columnKey is the key of the column that editor or input will be used to edit. If both dialogTemplate and <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.dialogTemplateSelector" target="_blank">dialogTemplateSelector</a>]]> are specified, dialogTemplateSelector will be used.					The default template is '&amp;lt;table&amp;gt;&amp;lt;colgroup&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;/colgroup&amp;gt;&amp;lt;tbody data-render-tmpl&amp;gt;&amp;lt;/tbody&amp;gt;&amp;lt;/table&amp;gt;'.</description>
           <codeSamples><![CDATA[ 
 					<script id="editorsTemplate" type="text/html">
 						<tr>
@@ -1036,7 +1036,7 @@
         <option name="dialogTemplateSelector" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>Specifies a selector to a template rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate" target="_blank">editorsTemplate</a>]]> option. For custom dialogs, the elements can be decorated with 'data-editor-for-&amp;lt;columnKey&amp;gt;' attributes where columnKey is the key of the column that editor or input will be used to edit. If both <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate" target="_blank">dialogTemplate</a>]]> and dialogTemplateSelector are specified, dialogTemplateSelector will be used.				The default template is '&amp;lt;table&amp;gt;&amp;lt;colgroup&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;/colgroup&amp;gt;&amp;lt;tbody data-render-tmpl&amp;gt;&amp;lt;/tbody&amp;gt;&amp;lt;/table&amp;gt;'.</description>
+          <description>Specifies a selector to a template rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate" target="_blank">editorsTemplate</a>]]> option. For custom dialogs, the elements can be decorated with 'data-editor-for-&amp;lt;columnKey&amp;gt;' attributes where columnKey is the key of the column that editor or input will be used to edit. If both <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate" target="_blank">dialogTemplate</a>]]> and dialogTemplateSelector are specified, dialogTemplateSelector will be used.					The default template is '&amp;lt;table&amp;gt;&amp;lt;colgroup&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;/colgroup&amp;gt;&amp;lt;tbody data-render-tmpl&amp;gt;&amp;lt;/tbody&amp;gt;&amp;lt;/table&amp;gt;'.</description>
           <codeSamples><![CDATA[ 
 						<script id="dialogTemplate" type="text/html">
 							<table>
