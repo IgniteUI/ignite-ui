@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridSorting" version="17.1.20171.430">
+<widget name="ui.igGridSorting" version="17.1.20171.477">
   <overview>
     <description><![CDATA[
         <p>Both the igGrid and igHierarchicalGrid controls feature column sorting. This feature allows users to order the rows in the grid according the sort order of a given column. Both ascending and descending sort directions are available. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>

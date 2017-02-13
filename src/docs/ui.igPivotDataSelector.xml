@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igPivotDataSelector" version="17.1.20171.430">
+<widget name="ui.igPivotDataSelector" version="17.1.20171.477">
   <overview>
     <description>
       <p>igPivotDataSelector is an interactive UI control (jQuery UI widget) that enables users to select data slices, typically, when data is being visualized in an igPivotGrid™. It is a supplementary control working together with the data source components.</p>

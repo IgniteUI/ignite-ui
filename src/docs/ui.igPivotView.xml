@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igPivotView" version="17.1.20171.430">
+<widget name="ui.igPivotView" version="17.1.20171.477">
   <overview>
     <description>
       The igPivotView is a two-panel control that combines a pivot grid and a data selector separated with a splitter. The view is a composite of three individual components: <a href="ui.igpivotgrid.html">igPivotGrid</a> , <a href="ui.igpivotdataselector.html">igPivotDataSelector</a>, and <a href="ui.igsplitter.html">igSplitter</a> assembled together to provide in one place as needed tools for manipulating multidimensional (OLAP data) in a pivot grid.

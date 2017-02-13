@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igDialog" version="17.1.20171.430">
+<widget name="ui.igDialog" version="17.1.20171.477">
   <overview>
     <description><![CDATA[
 					<p>The igDialogWindow is a component which allows you to open both modal and non-modal dialogs on a page. Behaviors like close, pin, maximize and minimize are available for each dialog.</p>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igPercentEditor" version="17.1.20171.430">
+<widget name="ui.igPercentEditor" version="17.1.20171.477">
   <overview>
     <description><![CDATA[
            <p>The igPercentEditor control allows you to provide full support for displaying and reading percentage values in user input. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above. </p>
