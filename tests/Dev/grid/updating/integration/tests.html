@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -412,6 +412,46 @@
 			equal($(cell).find("span.ui-icon-check").length, 1, "Checkbox should be checked");
 		});
 
+		
+
+		//bug 232373
+		//After updating cell value when autoCommit: true and virtualization is enabled the container height is not recalculated.
+		test("Test if updating cell value with autoCommit: true and virtualization recalculates the container height.", function(){
+				var data = [];
+				for(var i = 0; i < 3; i++){
+					data.push({ ID: i, Name: 'Name 1' });
+				}
+			$('<table id="grid_232373"></table>').appendTo("#gridContainer").igGrid({
+				width: '400px',
+				height: '200px',
+				rowVirtualization: true,
+				virtualizationMode: 'continuous',
+				autoCommit: true,
+				dataSource: data,
+				primaryKey: 'ID',
+				columns: [
+					{ headerText: "ID", key: "ID", dataType: "number", width: "20%" },
+					{ headerText: "Name", key: "Name", dataType: "string", width: "40%" },
+				],
+				features: [
+					{name: 'Updating', mode: "cell"}
+				]
+			});
+
+			//container height
+			var h = $("#grid_232373_scrollContainer > div").height();
+			//update row
+			$("#grid_232373").igGridUpdating("updateRow", 2, {Name: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis commodi, unde aut, facere tempora quibusdam ratione officia itaque! Quidem ex cupiditate modi ducimus obcaecati voluptatibus cumque, praesentium illo veritatis laudantium. Ducimus eum, mollitia sit laborum neque quia quod. Explicabo animi itaque optio dolore deleniti nobis, vel ab, pariatur accusantium iste nemo voluptatem nam a eveniet odio. Dicta incidunt alias odit dolor, consequatur expedita recusandae aut eveniet accusantium doloremque possimus maxime vero necessitatibus aspernatur in voluptas esse ullam totam rerum harum est repellendus iusto? Veniam porro dolorum deleniti at necessitatibus? Ex quis assumenda delectus corporis quod perspiciatis praesentium reiciendis, repudiandae incidunt."});
+			ok($("#grid_232373_scrollContainer > div").height() > h , "When updating value the container height shoudl be recalculated.");
+			ok($("#grid_232373_scrollContainer > div").height() > $("#grid_232373 > tbody").height() , "Scrollbar height should be larger than content height.");
+
+			$("#grid_232373").igGridUpdating("setCellValue", 2, "Name", "1");
+
+			equal($("#grid_232373_scrollContainer > div").height() , h , "When updating value the container height shoudl be recalculated.");
+			equal($("#grid_232373_scrollContainer > div").height() , $("#grid_232373 > tbody").height() , "Scrollbar height should be equal to content height.");
+
+		});
+
 		module("Updating and hiding Integration Tests", {
 			setup: function () {
 				stop();
@@ -647,7 +687,8 @@
 			$("#grid_summaries_scrollContainer").scrollTop(100000);
 			stop();
 			setTimeout(function () {
-				var currentScrollTop = $("#grid_summaries_scrollContainer").scrollTop();
+				var isScrolledToBottom = $("#grid_summaries_scrollContainer").scrollTop() + 5 >
+					$("#grid_summaries_scrollContainer")[ 0 ].scrollHeight - $("#grid_summaries_scrollContainer").innerHeight();
 				//change value via the API
 				$("#grid_summaries").igGridUpdating("updateRow", 999, {
 					"ticker": "AA999",
@@ -658,12 +699,14 @@
 					"convRatio": 70.2841871315852,
 					"secId": 999
 				});
+					ok(isScrolledToBottom, "Scroll position should remain the same after the updating operation completes.")
 				setTimeout(function () {
 					start();
 					$("#grid_summaries").igGridUpdating("setCellValue", 999, "issuer", "MODIFIED!");
-
+					var isScrolledToBottom = $("#grid_summaries_scrollContainer").scrollTop() + 5 >
+					$("#grid_summaries_scrollContainer")[ 0 ].scrollHeight - $("#grid_summaries_scrollContainer").innerHeight();
 					//check if scrollTop is retained
-					equal(currentScrollTop, $("#grid_summaries_scrollContainer").scrollTop(), "Scroll position should remain the same after the updating operation completes.")
+					ok(isScrolledToBottom, "Scroll position should remain the same after the updating operation completes.")
 				}, 100);
 			}, 100);
 		});

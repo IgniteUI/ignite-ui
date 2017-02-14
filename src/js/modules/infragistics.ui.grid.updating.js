@@ -4888,7 +4888,7 @@
 				autoCommit = go.autoCommit,
 				v = go.virtualization || go.rowVirtualization || go.columnVirtualization,
 				fv = go.virtualizationMode === "fixed",
-				row, vals, pk, groupBy, grp, idx, nextRow;
+				row, vals, pk, groupBy, grp, idx, nextRow, rowHeight;
 			switch (t.type) {
 				case "newrow":
 					/* if the row to be rendered is already found do nothing */
@@ -4897,7 +4897,8 @@
 						return;
 					}
 					groupBy = this.grid.element.data("igGridGroupBy");
-					grp = (groupBy && groupBy.options && groupBy.options.groupedColumns && groupBy.options.groupedColumns.length > 0);
+					grp = (groupBy && groupBy.options && groupBy.options.groupedColumns &&
+						groupBy.options.groupedColumns.length > 0);
 					/* M.H. 22 July 2015 Fix for bug 202165: Unbound column value does not
 					update when updating one of the other values in the dependency */
 					this._updateUnboundValuesForRow(t.row);
@@ -4931,7 +4932,11 @@
 					if (!row || !row.length) {
 						break;
 					}
+					rowHeight = row.height();
 					this.grid._renderRow(vals, row);
+					if (autoCommit && v && rowHeight !==  row.height()) {
+						this._updateRowVirtualization(row, fv, t.type);
+					}
 					if (!autoCommit) {
 						this._combineRowElements(row).addClass(this.grid.css.modifiedRecord);
 					} else {
@@ -4949,7 +4954,11 @@
 					if (!row || !row.length) {
 						break;
 					}
+					rowHeight = row.height();
 					this.grid._renderRow(vals, row);
+					if (autoCommit && v && rowHeight !==  row.height()) {
+						this._updateRowVirtualization(row, fv, t.type);
+					}
 					if (!autoCommit) {
 						this._combineRowElements(row).addClass(this.grid.css.modifiedRecord);
 					} else {
@@ -4960,7 +4969,7 @@
 				case "deleterow":
 					row = element || this.grid.rowById(t.rowId);
 					if (autoCommit && v) {
-						this._deleteRowVirtualization(row, fv);
+						this._updateRowVirtualization(row, fv, t.type);
 						this._notifyRowDeleted(t.rowId, row);
 						break;
 					}
@@ -5197,9 +5206,9 @@
 			return this.grid.rowById(rowId);
 		},
 		/* virtualization handlers for updateUIForTransaction */
-		_deleteRowVirtualization: function (row, fixed) {
+		_updateRowVirtualization: function (row, fixed, type) {
 			var svst;
-			if (fixed) {
+			if (fixed && type === "deleteRow") {
 				if (this.grid._startRowIndex + this.grid._virtualRowCount === this.grid._totalRowCount) {
 					this.grid._startRowIndex = Math.max(0, this.grid._startRowIndex - 1);
 				}
