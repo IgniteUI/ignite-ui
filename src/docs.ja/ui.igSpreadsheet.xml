@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igSpreadsheet" version="17.1.20171.430">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igSpreadsheet" version="17.1.20171.477">
   <overview>
     <description>
     </description>
@@ -21,169 +21,242 @@
     <dependency>infragistics.spreadsheet_core.js</dependency>
   </dependencies>
   <options>
+    <option name="activeCell" type="object" defValue="null">
+      <description>選択されたワークシート内のアクティブ セルを返すか、設定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="activeWorksheet" type="object" defValue="null">
+      <description>コンテンツがコントロール内に表示されるワークブックからワークシートを返すか、設定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="allowAddWorksheet" type="bool" defValue="true">
-      <description>Returns or sets a boolean indicating whether the spreadsheet allows adding worksheets.</description>
+      <description>スプレッドシートでワークシートの追加を許可するかどうかを示すブール値を返すか、設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="allowDeleteWorksheet" type="bool" defValue="true">
-      <description>Returns or sets a boolean indicating whether the spreadsheet allows deleting worksheets.</description>
+      <description>スプレッドシートでワークシートの削除を許可するかどうかを示すブール値を返すか、設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="areGridlinesVisible" type="bool" defValue="true">
-      <description>Returns or sets a boolean indicating if the grid lines are displayed in the selected worksheets.</description>
+      <description>グリッド線が選択のワークシートに表示されるかどうかを示すブール値を返すか、設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="areHeadersVisible" type="bool" defValue="true">
-      <description>Returns or sets a boolean indicating if the row and column headers are displayed for the selected worksheets.</description>
+      <description>行と列のヘッダーが選択のワークシートに表示されるかどうかを示すブール値を返すか、設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="enterKeyNavigationDirection" type="enumeration" defValue="down">
       <choices>
         <choice name="down" type="string">
-          <description>The cell below should be activated.</description>
+          <description>下のセルをアクティブ化する必要があります。</description>
         </choice>
         <choice name="right" type="string">
-          <description>The cell to the right should be activated.</description>
+          <description>右のセルをアクティブ化する必要があります。</description>
         </choice>
         <choice name="up" type="string">
-          <description>The cell above should be activated.</description>
+          <description>上のセルをアクティブ化する必要があります。</description>
         </choice>
         <choice name="left" type="string">
-          <description>The cell to the left should be activated.</description>
+          <description>左のセルをアクティブ化する必要があります。</description>
         </choice>
       </choices>
-      <description>Returns or sets an enumeration indicating the direction of the cell adjacent to the  that should be activated when the enter key is pressed.	This property is only used if the  is set to true. Also, the reverse direction is 
-	navigated when Shift + Enter are pressed.</description>
+      <description>Enter キーを押すときにアクティブ化される activeCell に隣接するセルの方向示す列挙体を返すか、設定します。	このプロパティは、isEnterKeyNavigationEnabled が True に設定されている場合にのみ使用できます。また、Shift + Enter を押すと反対の方向へ移動します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="fixedDecimalPlaceCount" type="number" defValue="2">
-      <description>Returns or sets the number of decimal places by which a whole number typed in during edit mode should be adjusted when  is true.</description>
+      <description>isFixedDecimalEnabled が true のときに編集モードでタイプされる整数によって小数点以下の桁数のを返すか、設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="height" type="number" defValue="0">
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェットの高さは数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>スプレッドシートの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) を数字で設定できます。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="isEnterKeyNavigationEnabled" type="bool" defValue="true">
-      <description>Returns or sets a boolean indicating whether the adjacent cell indicated by the  should be navigated to when the enter key is pressed.</description>
+      <description>Enter キーを押したときに enterKeyNavigationDirection で示されている隣接するセルが移動するかどうかを示すブール値を返す、または設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="isFixedDecimalEnabled" type="bool" defValue="false">
-      <description>Returns or sets a boolean indicating whether a fixed decimal place is automatically added when a whole number is entered while in edit mode.</description>
+      <description>編集モードで整数が入力されるときに固定小数位が自動的に追加されるかどうかを示すブール値を返すか、設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="isFormulaBarVisible" type="bool" defValue="true">
-      <description>Returns or sets a boolean indicating if the formula bar is displayed within the .</description>
+      <description>数式バーが Spreadsheet で表示されるかどうかを示すブール値を返すか、設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="isInEndMode" type="bool" defValue="false">
-      <description>Returns or sets a boolean indicating whether the control is in "End mode".<![CDATA[<br/>]]>	End mode is a mode that affects certain keyboard navigation such as navigating with the arrow keys. For example when in <![CDATA[<br/>]]>	end mode and one presses the right arrow, the  will be changed to be the first cell to the right of the current ActiveCell <![CDATA[<br/>]]>	that has a value (even if the value is ""). If there were no cells to the right with a value then it would activate the right most cell in that row. End <![CDATA[<br/>]]>	mode will end automatically such as when one presses an arrow key.</description>
+      <description>コントロールが "End mode" かどうかを示すブール値を返すか、設定します。<![CDATA[<br/>]]>	終了モードとは、方向キーを使用し移動をするようなキーボード ナビゲーションに影響を及ぼすモードです。たとえば、終了モード中に右矢印キーを押すと現在の activeCell の右の値を持つ最初のセルに変更されます (たとえ値が "" の場合も含め)。右に値を持つセルがない場合、この行で一番右にあるセルをアクティブ化します。終了モードは、方向キーを押すときのように自動的に終了します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="isUndoEnabled" type="bool" defValue="true">
-      <description>Returns or sets a boolean indicating whether undo is enabled for the control.</description>
+      <description>元に戻すがコントロールで有効かどうかを示すブール値を返すか、設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="nameBoxWidth" type="number" defValue="102">
-      <description>Returns or sets the width of the name box within the formula bar.</description>
+      <description>数式バー内の名前ボックスの幅を返すか、設定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="selectedWorksheets" type="object" defValue="null">
+      <description>Type="ig.excel.Worksheet[]" タブが選択されるワークシートの配列を返すか、設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="selectionMode" type="enumeration" defValue="normal">
       <choices>
         <choice name="normal" type="string">
-          <description>The selection is replaced when dragging the mouse to select a cell or range of cells. Similarly when navigating via the keyboard a new selection is created. One may add a new range by holding the Ctrl key and using the mouse and one may alter the selection range containing the active cell by holding the Shift key down while clicking with the mouse or navigating with the keyboard such as with the arrow keys.</description>
+          <description>セルまたはセルの範囲を選択するためにマウスをドラッグすると選択が置き換えられます。同様に、キーボードで移動すると新しい選択範囲が作成されます。Ctrl キーを押したままマウスを使用することで新しい範囲を追加できます。また、Shift キーを押したままマウスでクリックする、あるいはキーボードで移動することでアクティブ セルを含む選択範囲を変更できます。</description>
         </choice>
         <choice name="extendSelection" type="string">
-          <description>The selection range in the  representing the active cell is updated as one uses the mouse to select a cell or navigating via the keyboard.</description>
+          <description>マウスでセルを選択する、またはキーボードで移動するときにアクティブ セルが更新されていることを示す cellRanges の選択範囲。</description>
         </choice>
         <choice name="addToSelection" type="string">
-          <description>New cell ranges are added to the  without needing to hold down the ctrl key when dragging via the mouse and a range is added with the first arrow key navigation after entering the mode. One can enter the mode by pressing Shift+F8.</description>
+          <description>Ctrl キーを押したままマウスでドラッグをしなくても cellRanges に新しいセル範囲を追加します。このモードに入ったときに最初の方向キー ナビゲーションで範囲を追加します。シフト+F8 を押すとモードに入ります。</description>
         </choice>
       </choices>
-      <description>Returns or sets a value indicating how the selection is updated when interacting with the cells via the mouse or keyboard.</description>
+      <description>マウスやキーボードでセルを操作しているときに選択が更新される方法を示す値を返すか、設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="validationInputMessagePosition" type="object" defValue="null">
-      <description>Returns or sets the position of the screen tip used to display the input message for the data validation rule associated with the active cell.<![CDATA[<br/>]]>	The provided object should have numeric properties called x and y.</description>
+      <description>アクティブ セルと関連付けられたデータ検証条件の入力メッセージの表示に使用される画面ヒントの位置を返すか、設定します。<![CDATA[<br/>]]>	提供されたオブジェクトは、x および y と呼ばれる数値プロパティを持っている必要があります。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="width" type="number" defValue="0">
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェット幅は数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>スプレッドシートの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) を数字で設定できます。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="workbook" type="object" defValue="null">
-      <description>Returns or sets the  whose information is displayed in the control.</description>
+      <description>情報がコントロールで表示されるワークブックを返すか、設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="zoomLevel" type="number" defValue="100">
-      <description>Returns or sets the magnification of the selected worksheets.</description>
+      <description>選択済みのワークシートの倍率を返すか、設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
   </options>
   <events>
-    <event name="commandExecuted" cancel="false">
-      <description>Invoked when a command is executed on the .</description>
+    <event name="actionExecuted" cancel="false">
+      <description>アクションが Spreadsheet で実行されるときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.action を使用すると、実行された ig.spreadsheet.SpreadsheetAction を取得します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="commandExecuting" cancel="false">
-      <description>Invoked when a command will be executed on the .</description>
+    <event name="actionExecuting" cancel="true">
+      <description>アクションが Spreadsheet で実行されようとするときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.action を使用すると、実行された ig.spreadsheet.SpreadsheetAction を取得します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="editModeEntered" cancel="false">
-      <description>Invoked when the  has started in-place editing of the .</description>
+      <description>Spreadsheet が activeCell のインプレース編集を開始したときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.cell を使用すると、コントロールが編集モードに入った ig.spreadsheet.SpreadsheetCell を取得します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="editModeEntering" cancel="false">
-      <description>Invoked when the  is about to start in-place editing of the .</description>
+    <event name="editModeEntering" cancel="true">
+      <description>Spreadsheet が activeCell のインプレース編集を開始しようとするときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.cell を使用すると、コントロールが編集モードに入る ig.spreadsheet.SpreadsheetCell を取得します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="editModeExited" cancel="false">
-      <description>Invoked when the  has ended the in-place editing of the .</description>
+      <description>Spreadsheet が activeCell のインプレース編集を終了したときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.cell を使用すると、コントロールが編集モードから終了した ig.spreadsheet.SpreadsheetCell を取得します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="editModeExiting" cancel="false">
-      <description>Invoked when the  is about to end the in-place editing of the .</description>
+    <event name="editModeExiting" cancel="true">
+      <description>Spreadsheet が activeCell のインプレース編集を終了しようとするときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.acceptChanges を使用すると、編集モードが終了したときにセル値が変更されるかどうかを示すブール値を取得または設定します。<![CDATA[<br/>]]>	ui.canCancel を使用すると、キャンセルできない編集モードを終了することを強制されているかどうかを示すブール値を取得します。<![CDATA[<br/>]]>	ui.cell を使用すると、コントロールが編集モードから終了している ig.spreadsheet.SpreadsheetCell を取得します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="editModeValidationError" cancel="false">
-      <description>Invoked when the  is exiting edit mode and the new value for the  is not valid based on the criteria of that cell's .<![CDATA[<br/>]]>	The EditModeValidationError is raised while exiting edit mode if the new value for the  is not valid based on the criteria of that cell's . <![CDATA[<br/>]]>	Since the rule needs to evaluate the value of the cell and potentially other cell's in the Worksheet, the value is first applied to the cell(s) and then is validated. By default if the event is not handled and the <![CDATA[<br/>]]>	is true, a message box will be displayed to the end user to determine what action to take. One can handle this event and specify the action that should <![CDATA[<br/>]]>	be taken using the .Note: The validation rule will not be evaluated if edit mode is being cancelled such as when the user presses Escape to cancel edit.Note: The  will default to AcceptChange if the ShowErrorMessageForInvalidValue of the  is false; otherwise it will default to ShowPrompt.Note: Like Microsoft Excel, only the validation rule of the active cell is considered even if the update is affecting other cells in the selection.</description>
+      <description>Spreadsheet が編集モードを終了し、activeCell の新しい値がセルの ig.excel.DataValidationRule の条件に基づいて有効ではない場合に発生されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.action を使用すると、失敗した検証に応答するアクション (ig.spreadsheet.SpreadsheetEditModeValidationErrorAction 型) を取得または設定します。<![CDATA[<br/>]]>	ui.canStayInEditMode を使用すると、セルが編集モードを保持することが許可されるかどうかを示すブール値を取得します。<![CDATA[<br/>]]>	ui.cell を使用すると、コントロールが編集モードに入った ig.spreadsheet.SpreadsheetCell を取得します。<![CDATA[<br/>]]>	ui.validationRule を使用すると、検証に失敗した ig.excel.DataValidationRule を取得します。<![CDATA[<br/>]]>	編集モードを終了する際に activeCell の新しい値がセルの ig.excel.DataValidationRule の条件に基づいて有効ではない場合に EditModeValidationError が発生されます。 <![CDATA[<br/>]]>	ルールがセルの値およびワークシートのその他のセルの値を評価する必要があるため、値は最初にセルに適用され、その後に検証されます。デフォルトで、イベントが処理されずに showErrorMessageForInvalidValue が true の場合、実行するアクションを決定するためにメッセージ ボックスがエンドユーザーに表示されます。このイベントを処理し、アクションを使用して実行するアクションを指定できます。 注: Escape または「編集のキャンセル」を押して編集モードをキャンセルすると検証ルールは評価されません。注: validationRule の ShowErrorMessageForInvalidValue が false の場合、アクションのデフォルト値は AcceptChange になります。それ以外の場合、デフォルト値は ShowPrompt になります。注: Microsoft Excel のように、更新が選択のその他のセルに影響する場合もアクティブなセルの検証ルールが評価されます。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="editRangePasswordNeeded" cancel="false">
-      <description>Invoked when the  is performing an operation on a protected Worksheet and there is a single range that may be unlocked to allow the operation to be performed.</description>
+    <event name="editRangePasswordNeeded" cancel="true">
+      <description>保護された Worksheet で Spreadsheet が操作を実行し、操作の実行を許可するためにロック解除する単一の範囲がある場合に呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.ranges を使用すると、ロックを解除する保護された ig.excel.WorksheetProtectedRange の配列を取得します。<![CDATA[<br/>]]>	ui.unprotect パラメーターなしの関数を使用すると、関連付けられた範囲をロック解除します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="hyperlinkExecuting" cancel="false">
-      <description>Invoked when a hyperlink is being followed in the .</description>
+    <event name="hyperlinkExecuting" cancel="true">
+      <description>ハイパーリンクが Spreadsheet で開かれる時に発生します。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.hyperlink を使用すると、実行する ig.excel.WorksheetHyperlink を取得します。<![CDATA[<br/>]]>	ui.workingDirectory を使用すると、ハイパーリンクがファイル参照を表すときに使用する作業ディレクトリを取得または設定します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="selectionChanged" cancel="false">
-      <description>Invoked when the selection for a  of the  is changed.</description>
+      <description>Spreadsheet の ig.spreadsheet.SpreadsheetPane の選択が変更されたときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.pane を使用すると、選択が変更された ig.spreadsheet.SpreadsheetPane を取得します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="userPromptDisplaying" cancel="false">
-      <description>Invoked when the user will be prompted with a message regarding an operation that is being performed.</description>
+    <event name="userPromptDisplaying" cancel="true">
+      <description>ユーザーが操作に関するメッセージを表示されるときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.canCancel を使用すると、プロンプトをトリガーした操作がキャンセル可能かどうかを示すブール値を取得します。<![CDATA[<br/>]]>	ui.displayMessage を使用すると、エンド ユーザーにメッセージを表示するかどうかを示すブール値を取得します。<![CDATA[<br/>]]>	ui.exception を使用すると、エラー例外 (ある場合) を取得します。<![CDATA[<br/>]]>	ui.message を使用して、表示するメッセージを取得または設定します。<![CDATA[<br/>]]>	ui.trigger を使用すると、プロンプトを表示させる操作を示す ig.spreadsheet.SpreadsheetUserPromptTrigger を取得します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="workbookDirtied" cancel="false">
-      <description>Invoked when a change has been made to the  that might require a save.<![CDATA[<br/>]]>	Note: This event is invoked asynchronously with regards to the change(s) that <![CDATA[<br/>]]>	have occurred. Also some changes alone are not considered to dirty the Workbook even though it <![CDATA[<br/>]]>	does change state on the Workbook or one of its subobjects. An example of that would be a zoom <![CDATA[<br/>]]>	type operation (e.g. changing the ).</description>
+      <description>ワークブックに対して、保存が必要な可能性のある変更がされたときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	注: このイベントは、発生した変更とは非同期的に呼び出されます。 また一部の変更だけは、ワークブックまたはそのサブオブジェクトの 1 つの状態が変更されてもダーティと見なされません。 その一例として、ズーム操作 （magnificationInNormalView の変更など） があります。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
   </events>
   <classes>
-    <class name="spreadsheet" value="ui-spreadsheet">Get the class applied to main element: ui-spreadsheet.</class>
-    <class name="tooltip" value="ui-spreadsheet-tooltip ui-corner-all">Class applied to the tooltip element: ui-spreadsheet-tooltip ui-corner-all.</class>
-    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">Get the class applied to main element, shown when the spreadsheet is opened in a non HTML5 compatible browser.</class>
+    <class name="spreadsheet" value="ui-spreadsheet">メイン要素に適用されるクラスを取得します: ui-spreadsheet。</class>
+    <class name="tooltip" value="ui-spreadsheet-tooltip ui-corner-all">ツールチップ要素に適用されるクラス: ui-spreadsheet-tooltip ui-corner-all。</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">スプレッドシートを HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラスを取得します。</class>
   </classes>
   <methods>
     <method name="destroy">
-      <description>Destroys the widget.</description>
+      <description>ウィジェットを破棄します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="executeAction">
+      <description>指定の ID に関連するアクションを実行します。</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igSpreadsheet(ig.spreadsheet.SpreadsheetAction.ClearContents);
+			 ]]></codeSamples>
+      <param name="action" type="object" optional="false">実行するアクションを識別する列挙体。</param>
+      <returns returnType="bool">			アクションが実行されたかどうかを示すブール値。</returns>
     </method>
     <method name="flush">
-      <description>Forces any pending deferred work to render on the radial menu before continuing.</description>
+      <description>続行の前に保留中の作業をラジアル メニューで描画するように強制します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
+    <method name="getActivePane">
+      <description>フォーカスを受けたペインを表すオブジェクトを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getActiveSelection">
+      <description>アクティブなペインの現在選択を表すオブジェクトを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getActiveSelectionCellRangeFormat">
+      <description>activeCell の書式を取得し、アクティブな選択の全体に変更を適用するために使用されるオブジェクトを返します。<![CDATA[<br/>]]>		        このオブジェクトに対するすべての変更は、選択対象のすべてのオブジェクトに影響を与えます。たとえば、Font.Name が「Arial」を返す場合があります。これは、他のセルが別のフォントを使用していても、アクティブ セルには、このフォントが解決されたフォント名として指定されるためです。ただし、このオブジェクトの Font.Name を「Arial」に設定した場合、選択の影響を受けるすべてのオブジェクトの Font.Name はその値に更新されます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getCellEditMode">
+      <description>現在の編集モード状態を示すために使用する列挙体を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getIsInEditMode">
+      <description>コントロールが現在 activeCell の値を編集しているかどうかを示すブール値を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool"></returns>
+    </method>
+    <method name="getIsRenamingWorksheet">
+      <description>ユーザーがアクティブなワークシートの名前を編集しているかどうかを示すブール値を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool"></returns>
+    </method>
+    <method name="getPanes">
+      <description>activeWorksheet のペインの配列を返します。<![CDATA[<br/>]]>			    returnType="ig.spreadsheet.SpreadsheetPane[]".</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="hitTest">
+      <description>指定した座標のヒット テストの最上位のオブジェクトを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="x" type="number" optional="false">ポイントの x 座標。</param>
+      <param name="y" type="number" optional="false">ポイントの y 座標。</param>
+    </method>
     <method name="styleUpdated">
-      <description>Notify the radial menu that style information used for rendering the menu may have been updated.</description>
+      <description>メニューの描画で使用されるスタイル設定情報が更新された可能性があることをラジアル メニューに通知します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
   </methods>
