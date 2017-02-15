@@ -1049,7 +1049,7 @@
       ]]></codeSamples>
       <children>
         <option name="dataLevelKey" type="string" defValue="__ig_options.dataLevel">
-          <description>The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</description>
+          <description>階層のレベルを指定するプロパティの名前。デフォルト値は __ig_options.dataLevel です。</description>
           <codeSamples>
             <![CDATA[ 
 					//Initialize
@@ -1065,7 +1065,7 @@
           </codeSamples>
         </option>
         <option name="expandedKey" type="string" defValue="__ig_options.expanded">
-          <description>The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.</description>
+          <description>データ項目の展開状態を指定するプロパティの名前。デフォルト値は __ig_options.expanded です。</description>
           <codeSamples>
             <![CDATA[ 
 					//Initialize
@@ -1095,7 +1095,7 @@
           ]]></codeSamples>
         </option>
         <option name="propertyDataLevel" type="object" defValue="null">
-          <description>*** IMPORTANT DEPRECATED *** Use the dataLevelKey option instead.<![CDATA[<br/>]]>				The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</description>
+          <description>*** 重要な注意: オプションは非推奨です*** 代わりに dataLevelKey オプションを使用してください。<![CDATA[<br/>]]>				階層のレベルを指定するプロパティの名前。デフォルト値は __ig_options.dataLevel です。</description>
           <codeSamples>
             <![CDATA[ 
 					//Initialize
@@ -1109,7 +1109,7 @@
           </codeSamples>
         </option>
         <option name="propertyExpanded" type="object" defValue="null">
-          <description>*** IMPORTANT DEPRECATED *** Use the expandedKey option instead.<![CDATA[<br/>]]>				The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.</description>
+          <description>*** 重要な注意: オプションは非推奨です*** 代わりに expandedKey オプションを使用してください。<![CDATA[<br/>]]>				データ項目の展開状態を指定するプロパティの名前。デフォルト値は __ig_options.expanded です。</description>
           <codeSamples>
             <![CDATA[ 
 					//Initialize
