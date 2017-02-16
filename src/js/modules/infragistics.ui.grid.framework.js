@@ -7934,8 +7934,9 @@
 		},
 		_updateHScrollbarVisibility: function () {
 			var o = this.options,
-				hasColVirt = ((o.virtualization === true && o.virtualizationMode === "fixed") ||
-								o.columnVirtualization === true),
+
+                // R.K. 16th February 2017: #232103: Horizontal scrollbar appears when virtualizationMode is "fixed"
+                hasColVirt = o.columnVirtualization === true,
 				$hScrollCntnrInner = this._getHScrollContainerInner(),
 				scrollerContainer = this._hscrollbar(),
 				visibleScroller = scrollerContainer.is(":visible"),

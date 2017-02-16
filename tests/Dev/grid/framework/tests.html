@@ -3706,6 +3706,39 @@
 				equal($("#grid_230823_scrollContainer").scrollTop() , 0, "Grid should not be scrolled.");
 
 			});
+
+            // Bug 232103
+			test("Horizontal scrollbar appears when virtualizationMode is 'fixed'", function () {
+			    var grid = $("<table id='grid_232103'></table>").appendTo($("#testbed"));
+			    var data = [];
+			    for (var i = 0; i < 500; i++) {
+			        data.push({ ProductID: i * 2, Name: "Name " + i, ProductNumber: i * 3, MakeFlag: i % 2 == 0 });
+			    }
+			    var options = {
+			        autoGenerateColumns: false,
+			        renderCheckboxes: true,
+			        width: "100%",
+			        height: "400px",
+			        virtualization: true,
+			        virtualizationMode: "fixed",
+			        avgRowHeight: "20px",
+			        columns: [
+                        { headerText: "Product ID", key: "ProductID", dataType: "number", width: "15%" },
+                        { headerText: "Name", key: "Name", dataType: "string", width: "40%" },
+                        { headerText: "Product Number", key: "ProductNumber", dataType: "number", width: "30%" },
+                        { headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "15%" },
+			        ],
+			        features: [
+                        {
+                            name: "ColumnMoving",
+                        }
+			        ],
+			        dataSource: data
+			    };
+
+			    grid.igGrid(options);
+			    equal($("#grid_232103_hscroller_container").is(":visible"), false, "Horizontal scrollbar should not be rendered");
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
