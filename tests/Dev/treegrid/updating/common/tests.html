@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -27,6 +27,7 @@
 
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
@@ -46,10 +47,12 @@
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.updating.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.selection.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.paging.js"></script>
 
 	<script type="text/javascript" src="../../common.js"></script>
 	<script>
@@ -1336,6 +1339,65 @@
 			}
 			equal(errorCount, 0, "No errors should be thrown.");
 			ok(updating.isEditing(), "Grid should be in edit mode.");
+		});
+
+		//bug 232365
+		test("Test if correct primary key default value is generated when previously added row is not in view.", function () {
+			var currData = [{
+			"id": 1,
+			"tasks": "Planning"
+			}, {
+				"id": 2,
+				"tasks": "Write a specification"
+			}];
+			
+			createTreeGrid({
+					columns: [
+					{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
+					{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" }
+				],
+				autoGenerateColumns: false,
+				autoCommit: true,
+				dataSource: currData,
+				primaryKey: "id",
+				dataSourceType: "json",
+				features: [
+					{
+						name: "Updating"
+					},
+					{
+						name: "Paging", pageSize:2
+					}
+				],
+				width: "800px"
+			}, true, true, 0);
+
+			//start edit for adding row
+			$('#treegrid').igTreeGridUpdating("startAddRowEdit");
+
+			//verify gerenated pk value is correct
+			var generatedValue = $('#treegrid').find("tr[data-new-row]").find("td[aria-describedBy='treegrid_id']").find("input").val();
+
+			equal(generatedValue, currData.length + 1, "Generated value should be correct.");
+			//add the row
+			$("#treegrid_updating_done").click();
+
+			//change page index to 0
+			$('#treegrid').igTreeGridPaging("pageIndex", 0);
+
+			//start edit for adding row
+			$('#treegrid').igTreeGridUpdating("startAddRowEdit");
+
+			generatedValue = $('#treegrid').find("tr[data-new-row]").find("td[aria-describedBy='treegrid_id']").find("input").val();
+
+			equal(generatedValue, currData.length + 1, "Generated value should be correct.");
+
+			//close 
+			$("#treegrid_updating_cancel").click();
+
+			$('#treegrid').igTreeGridUpdating("startAddRowEdit");
+
+			equal(generatedValue, currData.length + 1, "Generated value should be correct.");
 		});
 
         function clickElement(element, ctrl, shift) {
