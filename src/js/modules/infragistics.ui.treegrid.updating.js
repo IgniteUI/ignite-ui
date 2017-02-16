@@ -487,7 +487,7 @@
 				if (this._getPKType() === "string") {
 					value = String(value);
 				}
-				if (this.grid.findRecordByKey(value)) {
+				if (this.element.find("tr[data-id=" + value + "]").length || this.grid.findRecordByKey(value)) {
 					value = parseInt(value) + 1;
 				}
 				this._recCount = value;
