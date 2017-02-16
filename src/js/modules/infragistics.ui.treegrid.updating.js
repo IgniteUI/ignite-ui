@@ -484,8 +484,11 @@
 				value = Math.max(this._recCount || 1,
 								ds._totalRecordsCount || 1,
 								ds._data.length);
-				if (this.element.find("tr[data-id=" + value + "]").length) {
-					value++;
+				if (this._getPKType() === "string") {
+					value = String(value);
+				}
+				if (this.grid.findRecordByKey(value)) {
+					value = parseInt(value) + 1;
 				}
 				this._recCount = value;
 				col.value = value;
