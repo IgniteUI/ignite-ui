@@ -7,7 +7,6 @@
 *
 */
 
-/*global jQuery */
 $.ig = $.ig || {};
 
 if (!$.ig.mobileListView) {
