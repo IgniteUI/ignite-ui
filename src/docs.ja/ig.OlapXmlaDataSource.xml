@@ -415,20 +415,6 @@ $.ig.OlapXmlaDataSource({
       <description>保留の変更のリストで更新を実行し、データ ソース結果を更新します。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
-    <method name="getMembersOfLevel">
-      <description>既定のレベル フィルター メンバーに選択された $.ig.OlapResultAxisMember オブジェクトの配列の提供完了時に Promise を返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <param name="levelUniqueName" type="string" optional="false">アクティブなフィルター メンバーが返されたレベルの一意の名前。</param>
-    </method>
-    <method name="getMembersOfHierarchy">
-      <description>既定階層フィルター メンバーに選択された $.ig.OlapResultAxisMember オブジェクトの配列の提供完了時に Promise を返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <param name="hierarchyUniqueName" type="string" optional="false">アクティブなフィルター メンバーが返された階層の一意の名前。</param>
-    </method>
-    <method name="getMembersOfMember">
-      <description>現在のメンバーの子である $.ig.OlapResultAxisMember オブジェクトの配列の提供完了時に Promise を返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <param name="memberUniqueName" type="string" optional="false">アクティブなフィルター メンバーが返されたメンバーの一意の名前。</param>
-    </method>
+
   </methods>
 </class>

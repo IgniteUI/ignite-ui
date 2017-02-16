@@ -123,9 +123,10 @@
         $(".selector").igGridSorting("option", "caseSensitive", true);
       ]]></codeSamples>
     </option>
-    <option name="columnSettings" type="array" elementType="object" defValue="[]">
-      <description>特定の列のカスタムの並べ替え設定 (並べ替えが有効か無効か、デフォルトの並べ替え方向、最初の並べ替え方向など) を指定するカスタム列設定のリスト。</description>
-      <codeSamples><![CDATA[ 
+		<option name="columnSettings" type="array" elementType="object" defValue="[]">
+			<description>特定の列のカスタムの並べ替え設定 (並べ替えが有効か無効か、デフォルトの並べ替え方向、最初の並べ替え方向など) を指定するカスタム列設定のリスト。</description>
+			<codeSamples>
+				<![CDATA[ 
         //Initialize
         $(".selector").igGrid({
             features : [
@@ -145,10 +146,13 @@
 
         //Get
         var colSettings = $(".selector").igGridSorting("option", "columnSettings");
-      <children>
-        <option name="allowSorting" type="bool" defValue="true">
-          <description>指定された列での並べ替えを有効または無効にします。デフォルトでは、すべての列が並べ替え可能です。</description>
-          <codeSamples><![CDATA[  
+				]]>
+			</codeSamples>
+			<children>
+				<option name="allowSorting" type="bool" defValue="true">
+					<description>指定された列での並べ替えを有効または無効にします。デフォルトでは、すべての列が並べ替え可能です。</description>
+					<codeSamples>
+						<![CDATA[  
         //Initialize
         $(".selector").igGrid({
             features : [
@@ -165,7 +169,7 @@
                 }
             ]
         });
-          ]]></codeSamples>
+          
         </option>
         <option name="columnIndex" type="number" defValue="null">
           <description>列インデックス。すべての列設定にキーまたはインデックスのどちらかを設定する必要があります。</description>
@@ -186,11 +190,13 @@
                 }
             ]
         });
-          ]]></codeSamples>
-        </option>
-        <option name="columnKey" type="string" defValue="null">
-          <description>列キー。すべての列設定にキーまたはインデックスのどちらかを設定する必要があります。</description>
-          <codeSamples><![CDATA[  
+          ]]>
+					</codeSamples>
+				</option>
+				<option name="columnKey" type="string" defValue="null">
+					<description>列キー。すべての列設定にキーまたはインデックスのどちらかを設定する必要があります。</description>
+					<codeSamples>
+						<![CDATA[  
         //Initialize
         $(".selector").igGrid({
             features : [
@@ -207,29 +213,31 @@
                 }
             ]
         });
-          ]]></codeSamples>
-        </option>
-        <option name="compareFunc" type="enumeration" defValue="null">
-          <choices>
-            <choice name="string" type="string">
-              <description>グローバル ウィンドウ オブジェクトにある文字列としての関数名。</description>
-            </choice>
-            <choice name="function" type="function">
-              <description>カスタム比較で使用される関数。</description>
-            </choice>
-          </choices>
-          <description>
-            カスタム比較に使用される関数 (文字列または関数) への参照。
-            関数は以下の引数を受け取ります:
-            val1: 比較する最初の値
-            val2: 比較する 2 番目の値
-            recordsData (オプション) - 3 つのプロパティを持つオブジェクト: fieldName - 並べ替えたフィールドの名前; record1 - 比較する最初のレコード; record2 - 比較する 2 番目のレコード
-            関数は以下の数値を返します:
-            0 - 値が等しい場合
-            1 - val1 &amp;gt; val2 の場合
-            -1 - val1 &amp;lt; val2 の場合
-          </description>
-          <codeSamples>	<![CDATA[ 
+          ]]>
+					</codeSamples>
+				</option>
+				<option name="compareFunc" type="enumeration" defValue="null">
+					<choices>
+						<choice name="string" type="string">
+							<description>グローバル ウィンドウ オブジェクトにある文字列としての関数名。</description>
+						</choice>
+						<choice name="function" type="function">
+							<description>カスタム比較で使用される関数。</description>
+						</choice>
+					</choices>
+					<description>
+						カスタム比較に使用される関数 (文字列または関数) への参照。
+						関数は以下の引数を受け取ります:
+						val1: 比較する最初の値
+						val2: 比較する 2 番目の値
+						recordsData (オプション) - 3 つのプロパティを持つオブジェクト: fieldName - 並べ替えたフィールドの名前; record1 - 比較する最初のレコード; record2 - 比較する 2 番目のレコード
+						関数は以下の数値を返します:
+						0 - 値が等しい場合
+						1 - val1 &amp;gt; val2 の場合
+						-1 - val1 &amp;lt; val2 の場合
+					</description>
+					<codeSamples>
+						<![CDATA[ 
           function myCompareFunc(a, b, recordsData) { 
            var countryX = recordsData.recordX["Country"];
            var countryY = recordsData.recordY["Country"];
@@ -252,23 +260,25 @@
                    }
                ]
            });
-           ]]></codeSamples>
-        </option>
-        <option name="currentSortDirection" type="enumeration" defValue="null">
-          <choices>
-            <choice name="asc" type="string">
-              <description>
-                列データの初期の並べ替えは昇順です。
-              </description>
-            </choice>
-            <choice name="desc" type="string">
-              <description>
-                列データの初期の並べ替えは降順です。
-              </description>
-            </choice>
-          </choices>
-          <description>現在の (またはデフォルトの) 並べ替え方向。この設定が指定されていない場合、このオプションに基づいて列が描画および並べ替えされます。.</description>
-          <codeSamples><![CDATA[  
+           ]]>
+					</codeSamples>
+				</option>
+				<option name="currentSortDirection" type="enumeration" defValue="null">
+					<choices>
+						<choice name="asc" type="string">
+							<description>
+								列データの初期の並べ替えは昇順です。
+							</description>
+						</choice>
+						<choice name="desc" type="string">
+							<description>
+								列データの初期の並べ替えは降順です。
+							</description>
+						</choice>
+					</choices>
+					<description>現在の (またはデフォルトの) 並べ替え方向。この設定が指定されていない場合、このオプションに基づいて列が描画および並べ替えされます。.</description>
+					<codeSamples>
+						<![CDATA[  
             //Initialize
             $(".selector").igGrid({
                 features : [
@@ -285,23 +295,25 @@
                     }
                 ]
             });
-          ]]></codeSamples>
-        </option>
-        <option name="firstSortDirection" type="enumeration" defValue="null">
-          <choices>
-            <choice name="asc" type="string">
-              <description>
-                列データの最初の並べ替えは昇順です。
-              </description>
-            </choice>
-            <choice name="desc" type="string">
-              <description>
-                列データの最初の並べ替えは降順です。
-              </description>
-            </choice>
-          </choices>
-          <description>それまでその列で並べ替えをしていない場合、これは最初の並べ替え方向になります。</description>
-          <codeSamples><![CDATA[  
+          ]]>
+					</codeSamples>
+				</option>
+				<option name="firstSortDirection" type="enumeration" defValue="null">
+					<choices>
+						<choice name="asc" type="string">
+							<description>
+								列データの最初の並べ替えは昇順です。
+							</description>
+						</choice>
+						<choice name="desc" type="string">
+							<description>
+								列データの最初の並べ替えは降順です。
+							</description>
+						</choice>
+					</choices>
+					<description>それまでその列で並べ替えをしていない場合、これは最初の並べ替え方向になります。</description>
+					<codeSamples>
+						<![CDATA[  
         //Initialize
         $(".selector").igGrid({
             features : [
@@ -318,8 +330,11 @@
                 }
             ]
         });
-          ]]></codeSamples>
-    </option>
+          ]]>
+					</codeSamples>
+				</option>
+			</children>
+		</option>
     <option name="customSortFunction" type="function" defValue="null">
       <description>カスタム並べ替え関数 (または文字列として関数の名前)。3 つのパラメーターを受け付けます - 並べ替えるデータ、データ ソースのフィールド定義の配列、および並べ替える方向 (オプション)。関数は並べ替えられたデータ配列を返す必要があります。</description>
       <codeSamples><![CDATA[  
