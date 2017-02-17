@@ -2145,7 +2145,7 @@
 		},
 		_getCellRangeFor: function (rowRange, startElement, endElement, startRowIndex) {
 			var startCellIndex, endCellIndex, reverse, crLength, cellRange, range = [],
-				row, rowIndex, cell, cellIndex, i, startElementIndex;
+				row, rowIndex, cell, cellIndex, cellId, i, startElementIndex;
 			startCellIndex = startElement.parent().children("td").index(startElement);
 			endCellIndex = endElement.parent().children("td").index(endElement);
 			reverse = startCellIndex > endCellIndex;
@@ -2174,12 +2174,15 @@
 					rowIndex = startRowIndex + Math.floor(i / crLength);
 				}
 				cellIndex = i % crLength + startElementIndex;
-				range.push({
-					id: this._identifierForCell(cell),
-					element: cell,
-					rowIndex: rowIndex,
-					index: cellIndex
-				});
+				cellId = this._identifierForTarget(cell);
+				if (this._canBeSelected(cellId)) {
+					range.push({
+						id: cellId,
+						element: cell,
+						rowIndex: rowIndex,
+						index: cellIndex
+					});
+				}
 			}
 			return {	// return a full information object to pass on to event handlersrange;
 				firstColumnIndex: startCellIndex,

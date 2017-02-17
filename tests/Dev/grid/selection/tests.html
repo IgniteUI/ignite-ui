@@ -2048,7 +2048,7 @@
 						return $current.closest("tr").next().children().first();
 					});
 					start();
-					ok(selectionState(c0) &&
+					ok(!selectionState(c0) &&
 						selectionState(c1) &&
 						selectionState(c1.prev()) &&
 						!selectionState(c1.next()),
