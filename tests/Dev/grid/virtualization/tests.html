@@ -798,7 +798,10 @@
 	});
 	//232098
 	test("Test fixed virtualization row styles", function () {
-	    var interval = 300, i = 1, positions = [142, 1398, 9999, 8142, 3333, 7019, 11];
+	    var interval = 300, i = 1, startRowIndex,
+            positions = Array.apply(null, Array(10)).map(function(item, index){
+                return Math.floor((Math.random() * 10000) + 0);
+            });
 	    equal($("#grid1 tr").hasClass("ui-iggrid-virtualrow"), true);
 	    equal($("#grid1 tr:nth-child(1)").hasClass("ui-ig-altrecord"), false);
 	    equal($("#grid1 tr:nth-child(3)").hasClass("ui-ig-altrecord"), false);
@@ -811,32 +814,33 @@
 	    stop();
 	    $("#grid1").igGrid("virtualScrollTo", positions[0]);
 	    for (i = 1; i < positions.length; i++) {
-
 	        (function (ix) {
 	            setTimeout(function () {
+	                startRowIndex = $("#grid1").data().igGrid._startRowIndex;
 	                equal($("#grid1 tr").hasClass("ui-iggrid-virtualrow"), true);
-	                equal($("#grid1 tr:nth-child(1)").hasClass("ui-ig-altrecord"), false);
-	                equal($("#grid1 tr:nth-child(3)").hasClass("ui-ig-altrecord"), false);
-	                equal($("#grid1 tr:nth-child(5)").hasClass("ui-ig-altrecord"), false);
-	                equal($("#grid1 tr:nth-child(7)").hasClass("ui-ig-altrecord"), false);
-	                equal($("#grid1 tr:nth-child(2)").hasClass("ui-ig-altrecord"), true);
-	                equal($("#grid1 tr:nth-child(4)").hasClass("ui-ig-altrecord"), true);
-	                equal($("#grid1 tr:nth-child(6)").hasClass("ui-ig-altrecord"), true);
-	                equal($("#grid1 tr:nth-child(8)").hasClass("ui-ig-altrecord"), true);
+	                equal($("#grid1 tr:nth-child(1)").hasClass("ui-ig-altrecord"), (startRowIndex + 0) % 2 !== 0);
+	                equal($("#grid1 tr:nth-child(2)").hasClass("ui-ig-altrecord"), (startRowIndex + 1) % 2 !== 0);
+	                equal($("#grid1 tr:nth-child(3)").hasClass("ui-ig-altrecord"), (startRowIndex + 2) % 2 !== 0);
+	                equal($("#grid1 tr:nth-child(4)").hasClass("ui-ig-altrecord"), (startRowIndex + 3) % 2 !== 0);
+	                equal($("#grid1 tr:nth-child(5)").hasClass("ui-ig-altrecord"), (startRowIndex + 4) % 2 !== 0);
+	                equal($("#grid1 tr:nth-child(6)").hasClass("ui-ig-altrecord"), (startRowIndex + 5) % 2 !== 0);
+	                equal($("#grid1 tr:nth-child(7)").hasClass("ui-ig-altrecord"), (startRowIndex + 6) % 2 !== 0);
+	                equal($("#grid1 tr:nth-child(8)").hasClass("ui-ig-altrecord"), (startRowIndex + 7) % 2 !== 0);
 	                $("#grid1").igGrid("virtualScrollTo", positions[ix]);
 	            }, interval * ix + 1)
 	        })(i);
 	    }
 	    setTimeout(function () {
+	        startRowIndex = $("#grid1").data().igGrid._startRowIndex;
 	        equal($("#grid1 tr").hasClass("ui-iggrid-virtualrow"), true);
-	        equal($("#grid1 tr:nth-child(1)").hasClass("ui-ig-altrecord"), false);
-	        equal($("#grid1 tr:nth-child(3)").hasClass("ui-ig-altrecord"), false);
-	        equal($("#grid1 tr:nth-child(5)").hasClass("ui-ig-altrecord"), false);
-	        equal($("#grid1 tr:nth-child(7)").hasClass("ui-ig-altrecord"), false);
-	        equal($("#grid1 tr:nth-child(2)").hasClass("ui-ig-altrecord"), true);
-	        equal($("#grid1 tr:nth-child(4)").hasClass("ui-ig-altrecord"), true);
-	        equal($("#grid1 tr:nth-child(6)").hasClass("ui-ig-altrecord"), true);
-	        equal($("#grid1 tr:nth-child(8)").hasClass("ui-ig-altrecord"), true);
+	        equal($("#grid1 tr:nth-child(1)").hasClass("ui-ig-altrecord"), (startRowIndex + 0) % 2 !== 0);
+	        equal($("#grid1 tr:nth-child(2)").hasClass("ui-ig-altrecord"), (startRowIndex + 1) % 2 !== 0);
+	        equal($("#grid1 tr:nth-child(3)").hasClass("ui-ig-altrecord"), (startRowIndex + 2) % 2 !== 0);
+	        equal($("#grid1 tr:nth-child(4)").hasClass("ui-ig-altrecord"), (startRowIndex + 3) % 2 !== 0);
+	        equal($("#grid1 tr:nth-child(5)").hasClass("ui-ig-altrecord"), (startRowIndex + 4) % 2 !== 0);
+	        equal($("#grid1 tr:nth-child(6)").hasClass("ui-ig-altrecord"), (startRowIndex + 5) % 2 !== 0);
+	        equal($("#grid1 tr:nth-child(7)").hasClass("ui-ig-altrecord"), (startRowIndex + 6) % 2 !== 0);
+	        equal($("#grid1 tr:nth-child(8)").hasClass("ui-ig-altrecord"), (startRowIndex + 7) % 2 !== 0);
 	        start();
 	    }, interval * i + 1);
 	});
