@@ -323,7 +323,8 @@
 			    editingInProgress: "Eine Reihe oder Zelle wird gerade bearbeitet. Ein anderer Aktualisierungsprozess kann nicht starten, bevor die aktuelle Bearbeitung beendet ist.",
 			    undefinedCellValue: 'Nicht definiert, kann nicht als Zellenwert festgelegt werden.',
 			    addChildTooltip: 'Tochterzeile hinzufügen',
-			    multiRowGridNotSupportedWithCurrentEditMode: "Wenn mehrzeiliges Layout für das Raster aktiviert ist, wird lediglich der Dialogbearbeitungsmodus unterstützt."
+			    multiRowGridNotSupportedWithCurrentEditMode: "Wenn mehrzeiliges Layout für das Raster aktiviert ist, wird lediglich der Dialogbearbeitungsmodus unterstützt.",
+			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
 		    }
         });
 

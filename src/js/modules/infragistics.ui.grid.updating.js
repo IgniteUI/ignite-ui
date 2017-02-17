@@ -6229,9 +6229,10 @@
 			}
 		},
 		_injectGrid: function (gridInstance, isRebind) {
-			var hg, cl;
+			var hg, cl, v;
 			this.grid = gridInstance;
-
+			v = this.grid.options.virtualization ||
+				this.grid.options.rowVirtualization || this.grid.options.columnVirtualization;
 			/* M.H. 18 Feb 2014 Fix for bug #153639: Add successCallback
 			and errorCallback params to the igDataSource.saveChanges API */
 			this._addDSSuccessHandler();
@@ -6248,6 +6249,10 @@
 			if (this.options.excelNavigationMode &&
 				(this.options.editMode !== "cell" && this.options.editMode !== "row")) {
 				throw new Error($.ig.GridUpdating.locale.excelNavigationNotSupportedWithCurrentEditMode);
+			}
+			if (this.grid.options.autoCommit === false && v) {
+				//unsupported scenario
+				throw new Error($.ig.GridUpdating.locale.virtualizationNotSupportedWithoutAutoCommit);
 			}
 			this._createHandlers();
 			this._bindGridEvents();

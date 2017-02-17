@@ -257,7 +257,7 @@
 					rowVirtualization: true,
 					virtualizationMode: "fixed",
 					autoGenerateColumns: false,
-					autoCommit: false,
+					autoCommit: true,
 					primaryKey: "ProductID",
 					columns: [
 						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "100px" },
@@ -280,12 +280,12 @@
 			},
 			teardown: function () {
 				$("#grid1").igGrid('destroy').remove();
-				$("#grid2").igGrid('destroy').remove();
+				//$("#grid2").igGrid('destroy').remove();
 			}
 		});
 		var testId_11 = 'Fixed virtualization integration test 1: test deleting a row when autoCommit: true';
 		var testId_12 = 'Fixed virtualization integration test 2: test add new row when autoCommit: true using the API';
-		var testId_13 = 'Fixed virtualization integration test 3: test deleting multiple rows on the same TR DOM when autoCommit: false';
+		var testId_13 = 'Fixed virtualization integration test 3: test deleting multiple rows on the same TR DOM when autoCommit: true';
 		var testId_14 = 'Fixed virtualization integration test 4: test updateRow API method with virtualization';
 
 		// bug: 164875
@@ -322,16 +322,12 @@
 				equal($grid2.find("tbody>tr[data-id='360']").length, 1);
 				//delete row 360
 				$("#grid2").igGridUpdating("deleteRow", 360);
-				equal($grid2.find("tbody>tr[data-id='360']").hasClass("ui-iggrid-deletedrecord"), true, "CSS class for deleted record is not applied");
-				$grid2.igGrid("commit");
 				setTimeout(function () {
 					equal($grid2.find("tbody>tr[data-id='360']").length, 0, "The row with id 360 is not delted");
 					equal($grid2.find("tbody>tr[data-id='361']").length, 1);
-					equal($grid2.find("tbody>tr[data-id='361']").hasClass("ui-iggrid-deletedrecord"), false, "CSS class for deleted record is applied");
+					
 					//delete row 361
 					$("#grid2").igGridUpdating("deleteRow", 361);
-					equal($grid2.find("tbody>tr[data-id='361']").hasClass("ui-iggrid-deletedrecord"), true, "CSS class for deleted record is not applied");
-					$grid2.igGrid("commit");
 					setTimeout(function () {
 						equal($grid2.find("tbody>tr[data-id='361']").length, 0);
 						start();
@@ -450,6 +446,34 @@
 			equal($("#grid_232373_scrollContainer > div").height() , h , "When updating value the container height shoudl be recalculated.");
 			equal($("#grid_232373_scrollContainer > div").height() , $("#grid_232373 > tbody").height() , "Scrollbar height should be equal to content height.");
 
+		});
+
+		//bug 232372
+		test("Verify that an error is thrown for unsupported scenario: Updating + Virtualization when autoCommit:false.", 2, function(){
+			var errorCount = 0;
+			var data = [];
+			try {
+				$('<table id="grid_232372"></table>').appendTo("#gridContainer").igGrid({
+					width: '400px',
+					height: '200px',
+					rowVirtualization: true,
+					virtualizationMode: 'continuous',
+					autoCommit: false,
+					dataSource: data,
+					primaryKey: 'ID',
+					columns: [
+						{ headerText: "ID", key: "ID", dataType: "number", width: "20%" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "40%" },
+					],
+					features: [
+						{name: 'Updating'}
+					]
+				});
+			} catch (e) {
+				errorCount++;
+				equal(e.message, $.ig.GridUpdating.locale.virtualizationNotSupportedWithoutAutoCommit, "Error should be thrown with the correct message.");
+			}
+			equal(errorCount, 1, "An error should be thrown.");
 		});
 
 		module("Updating and hiding Integration Tests", {

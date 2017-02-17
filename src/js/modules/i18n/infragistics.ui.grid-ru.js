@@ -323,7 +323,8 @@ if (!$.ig.Grid) {
 			editingInProgress: "Строка или ячейка в настоящее время редактируется. Нельзя запускать новую процедуру обновления данных, пока не завершено текущее редактирование.",
 			undefinedCellValue: 'В качестве значения ячейки нельзя установить неопределенное значение.',
 			addChildTooltip: 'Добавьте дочернюю строку',
-			multiRowGridNotSupportedWithCurrentEditMode: "Если для сетки включен макет с несколькими строками, поддерживается только режим редактирования диалога."
+			multiRowGridNotSupportedWithCurrentEditMode: "Если для сетки включен макет с несколькими строками, поддерживается только режим редактирования диалога.",
+			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
 		}
 	});
 

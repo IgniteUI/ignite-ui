@@ -323,7 +323,8 @@ if (!$.ig.Grid) {
 			editingInProgress: "En estos momentos se está editando una fila o celda. No se puede iniciar otro proceso de actualización antes de que finalice la edición actual.",
 			undefinedCellValue: 'No se puede seleccionar Undefined como valor de celda.',
 			addChildTooltip: 'Añada una fija hija',
-			multiRowGridNotSupportedWithCurrentEditMode: "Cuando la cuadrícula tiene una disposición de renglón múltiple habilitada, solo es compatible el modo de edición de cuadro de diálogo."
+			multiRowGridNotSupportedWithCurrentEditMode: "Cuando la cuadrícula tiene una disposición de renglón múltiple habilitada, solo es compatible el modo de edición de cuadro de diálogo.",
+			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
 		}
     });
 

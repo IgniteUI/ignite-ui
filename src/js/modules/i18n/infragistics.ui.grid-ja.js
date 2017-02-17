@@ -323,7 +323,8 @@
 			editingInProgress: "行またはセルは現在編集中です。他の更新プロシージャは、現在の編集が終了するまで開始できません。",
 			undefinedCellValue: 'undefined はセルの値に設定できません。',
 			addChildTooltip: '子行の追加',
-			multiRowGridNotSupportedWithCurrentEditMode: "グリッドで複数行レイアウトが有効の場合、ダイアログ編集モードのみサポートされます。"
+			multiRowGridNotSupportedWithCurrentEditMode: "グリッドで複数行レイアウトが有効の場合、ダイアログ編集モードのみサポートされます。",
+			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
 		    }
 	    });
 

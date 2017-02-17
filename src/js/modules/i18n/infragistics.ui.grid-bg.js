@@ -323,7 +323,8 @@ if (!$.ig.Grid) {
             editingInProgress: "В момента се променя ред или клетка. Не може да се започне нова процедура по промяна ако сегашната не е завършена.",
             undefinedCellValue: 'Недефинирани не могат да бъдат зададени като стойност на клетка.',
             addChildTooltip: 'Добави нов подред',
-            multiRowGridNotSupportedWithCurrentEditMode: "Когато мрежата има включен multi-row-layout се поддържа единствено режим на редактиране на диалози."
+            multiRowGridNotSupportedWithCurrentEditMode: "Когато мрежата има включен multi-row-layout се поддържа единствено режим на редактиране на диалози.",
+			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
         }
     });
 

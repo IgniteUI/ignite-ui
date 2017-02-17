@@ -322,7 +322,8 @@ if (!$.ig.Grid) {
 			editingInProgress: "A row or cell is currently being edited. Another updating procedure cannot start before the current editing is finished.",
 			undefinedCellValue: 'Undefined cannot be set as a cell value.',
 			addChildTooltip: 'Add a child row',
-			multiRowGridNotSupportedWithCurrentEditMode: "When the grid has multi-row-layout enabled only dialog edit mode is supported."
+			multiRowGridNotSupportedWithCurrentEditMode: "When the grid has multi-row-layout enabled only dialog edit mode is supported.",
+			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
 		}
 	});
 

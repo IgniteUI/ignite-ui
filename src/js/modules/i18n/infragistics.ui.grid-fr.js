@@ -323,7 +323,8 @@ if (!$.ig.Grid) {
             editingInProgress: "Une ligne ou une cellule est actuellement en cours d’édition. Une autre procédure de mise à jour ne peut être effectuée avant que l’édition en cours ne soit terminée.",
             undefinedCellValue: '"Undefined" ne peut être défini comme valeur de cellule.',
             addChildTooltip: 'Ajouter une ligne enfant',
-            multiRowGridNotSupportedWithCurrentEditMode: "Lorsque la mise en page à lignes multiples est activée pour la grille, seul le mode d’édition de dialogue est pris en charge."
+            multiRowGridNotSupportedWithCurrentEditMode: "Lorsque la mise en page à lignes multiples est activée pour la grille, seul le mode d’édition de dialogue est pris en charge.",
+			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
 		}
     });
 
