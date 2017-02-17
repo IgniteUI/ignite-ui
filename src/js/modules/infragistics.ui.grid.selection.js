@@ -547,6 +547,9 @@
 			this._gbExpandCellKey = "##GBXCEL##";
 			this._gbSummaryCellKey = "##GBSCEL##";
 			this._gbEmptyCellKey = "##GBECEL##";
+			this._gbGroupSummaryIconCellKey = "##GBGSICEL##";
+			this._gbGroupSummaryEmptyCellKey = "##GBGSECEL##";
+			this._gbGroupSummaryCellKey = "##GBGSCEL_{col}##";
 			this._hgCellKey = "##HIEGRD##";
 			this._tgExpandKey = "##TGXCEL##";
 			this.element.attr("aria-multiselectable", this.options.multipleSelection);
@@ -2240,6 +2243,15 @@
 			if (target.attr("data-gbsummary")) {
 				return this._identifierForDataSkipCell(target, this._gbSummaryCellKey);
 			}
+			if (target.attr("gbsummaryiconcell")) {
+				return this._identifierForDataSkipCell(target, this._gbGroupSummaryIconCellKey);
+			}
+			if (target.attr("gbsummaryemptycell")) {
+				return this._identifierForDataSkipCell(target, this._gbGroupSummaryEmptyCellKey);
+			}
+			if (target.attr("gbsummarycell")) {
+				return this._identifierForDataSkipCellPerColumn(target, this._gbGroupSummaryCellKey, "{col}");
+			}
 			if (target.hasClass("ui-igtreegrid-non-data-column") && target.attr("data-skip")) {
 				return this._identifierForDataSkipCell(target, this._tgExpandKey);
 			}
@@ -2282,6 +2294,15 @@
 			}
 			return { id: id, columnKey: key };
 		},
+		_identifierForDataSkipCellPerColumn: function (cell, key, replaceValue) {
+			var row = cell.parent(), id = this._getRowId(row),
+				col = this.grid.getColumnByTD(cell);
+			if (id === null || id === undefined) {
+				id = this._getIndexForRow(row);
+			}
+			key = key.replace(replaceValue, col.column.key);
+			return { id: id, columnKey: key };
+		},
 		/* translate ids to elements */
 		_getRowsByIdentifier: function (identifier) {
 			// gets the rows for the identifier (both fixed and unfixed)
@@ -2322,12 +2343,20 @@
 			}
 			return this.grid.cellById(identifier.id, identifier.columnKey) || $();
 		},
+		_getNonDataCellPerColumnByIdentifier: function (cellRow, identifier, colIdentifier) {
+			var colKey = identifier.columnKey.replace(/#/g, "").split("_")[ 1 ];
+			return cellRow.children("td[aria-describedby='" + this.grid.id() + "_" + colKey + "']");
+		},
 		_getNonDataCellByIdentifier: function (identifier) {
 			var cellRow;
 			if (!this._pkProp) {
 				cellRow = this._getRowByIndex(identifier.id, this.grid.hasFixedColumns());
 			} else {
 				cellRow = this._getRowsByIdentifier(identifier.id);
+			}
+
+			if (/##GBGSCEL_([^\s]+)##/.test(identifier.columnKey)) {
+				return this._getNonDataCellPerColumnByIdentifier(cellRow, identifier, "gbsummarycell");
 			}
 			switch (identifier.columnKey) {
 				case this._rsCellKey:
@@ -2338,6 +2367,10 @@
 					return cellRow.children().first();
 				case this._gbSummaryCellKey:
 					return cellRow.children().last();
+				case this._gbGroupSummaryIconCellKey:
+					return cellRow.children().first();
+				case this._gbGroupSummaryEmptyCellKey:
+					return cellRow.children(".ui-iggrid-summaryemptycellcolumn:first");
 				case this._hgCellKey:
 					return cellRow.children("td[data-parent='true']");
 				case this._tgExpandKey:

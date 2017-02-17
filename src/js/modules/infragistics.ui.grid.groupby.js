@@ -49,16 +49,25 @@
 			groupByAreaText: "ui-iggrid-groupbyareatext",
 			/* classes applied to every group row TR */
 			groupedRow: "ui-iggrid-groupedrow",
+			/* classes applied to every summary row TR */
+			summaryRow: "ui-iggrid-summaryrow",
 			/* classes applied to the special group by cell rendered in the header (the small empty first cell) */
 			expandHeaderCellGroupBy: "ui-iggrid-header ui-widget-header",
 			/* classes applied to the group by expander span element, when the group row is expanded */
 			groupByExpandCellExpanded: "ui-icon ui-iggrid-expandbutton ui-iggrid-expandbuttonexpanded ui-icon-minus",
+			groupBySummaryIcon: "ui-icon ui-icon-calculator ui-iggrid-groupsummary-icon",
 			/* classes applied to the group by expander span element, when the group row is collapsed */
 			groupByExpandCellCollapsed: "ui-icon ui-iggrid-expandbutton ui-icon-plus",
 			/* class applied when we are dragging a label and we are over a GroupBy area, before it's dropped */
 			groupByAreaDropHover: "ui-iggrid-groupbyareahover",
 			/* classes applied to the groupBy expander TD cell */
 			groupByExpandColumn: "ui-iggrid-expandcolumn",
+			/* classes applied to the groupBy summary TD cell */
+			groupBySummaryColumn: "ui-iggrid-summarycolumn",
+			/* classes applied to the groupBy summary icon TD cell */
+			groupBySummaryIconColumn: "ui-iggrid-summaryiconcolumn",
+			/* classes applied to the groupBy summary empty TD cell */
+			groupBySummaryEmptyCellColumn: "ui-iggrid-summaryemptycellcolumn",
 			/* classes applied to every cell that's rendered in front of a data cell, which is not a grouped row. this is necessary so that data rows and grouped rows align well */
 			nonGroupRowEmptyCell: "ui-iggrid-nongrouprowemptycell",
 			/* classes applied to the LI which is rendered in the GroupBy area, when a column header is dropped there */
@@ -824,6 +833,109 @@
 							*/
 							customSummary: null
 						}
+					],
+					groupSummaries: [
+						{
+							/* type="string|function" Specifies the summary name or function that will be applied.
+							```
+								//Initialize
+								$(".selector").igGrid({
+									features: [
+										{
+											name: "GroupBy",
+											columnSettings: [
+												{
+													columnKey: "Color",
+													isGroupBy: true
+												},
+												{
+													columnKey: "ListPrice",
+													isGroupBy: true,
+													groupSummaries: [
+														{
+															summaryFunction: "avg", label: "Average = "
+														},
+														{
+															//	Set a custom function to calculate the difference between
+															//	the minimum and the maximum values in the group
+															summaryFunction: function(data) {
+																var valuesList = data.array, min = valuesList[0], max = valuesList[0];
+																for(i = 1; i < valuesList.length; i++) {
+																	if(valuesList[i] < min)	min = valuesList[i];
+																	if(valuesList[i] > max)	max = valuesList[i];
+																}
+																return (max - min);
+															},
+															label: "Delta = "
+														}
+													]
+												}
+											]
+										}
+									]
+								});
+							```
+							string type="string" the name of the summary that will be used.
+							function type="function" function that will be used as a summary.
+							*/
+							summaryFunction: null,
+							/* type="string" Label for the summary result.
+							```
+								//Initialize
+								$(".selector").igGrid({
+									features: [{
+										name: "GroupBy",
+										columnSettings: [{
+											columnKey: "ListPrice",
+											groupSummaries: [{
+												summaryFunction: "Avg",
+												label: "Average = "
+											}]
+										}]
+									}]
+								});
+							```
+							*/
+							label: "",
+							/* type="string" Template specifying how the label and the result from the summary should be displayed.
+							```
+								//Initialize
+								$(".selector").igGrid({
+									features: [{
+										name: "GroupBy",
+										columnSettings: [{
+											columnKey: "ListPrice",
+											groupSummaries: [{
+												summaryFunction: "Count",
+												label: " in stock",
+												summaryTemplate: "{result}{label}"
+											}]
+										}]
+									}]
+								});
+							```
+							*/
+							summaryTemplate: "{label}{result}",
+							/* type="bool" Enables/disables the use of formatted result depending on the column the summary is applied to. 
+								If a column doesn't have formmater specified, no formatter will be applied to the summary result as well.
+							```
+								//Initialize
+								$(".selector").igGrid({
+									features: [{
+										name: "GroupBy",
+										columnSettings: [{
+											columnKey: "ListPrice",
+											groupSummaries: [{
+												summaryFunction: "Sum",
+												format: "currency"
+											}]
+										}]
+									}]
+								});
+							```
+							*/
+							format: null
+						}
 					]
 				}
 			],
@@ -1330,7 +1442,103 @@
 			*/
 			dialogWidget: "igGridModalDialog",
 			/* type="bool" Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. */
-			inherit: false
+			inherit: false,
+			/* type="true|false|array"  Specifies default summaries that will appear when grouping by a column on the bottom of each group as a row.
+				This option has a lower priority than the groupSummaries defined under columnSettings for each column.
+				All default summaries are defined under $.ig.util.defaultSummaryMethods 
+			```
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "GroupBy",
+							groupByDialogContainment : "window"
+						}
+					]
+				});
+
+				//Get
+				var groupByDialogContainment = $(".selector").igGridGroupBy("option", "groupByDialogContainment");
+			```
+			true type="bool" The default summary methods for each column will be applied, unless specifically set under columnSettings for a column.
+			false type="bool" Default value. No summaries are applied to any of the columns, unless specifically set under columnSettings for a column.
+			Array type="array" A subset of the default summaries that will be applied to each possible column, depending on the settings defined under $.ig.util.defaultSummaryMethods for type of column.
+			*/
+			groupSummaries: [
+				{
+					/* type="string" Specifies the summary name that will be applied to the appropriate column.
+					```
+						//Initialize
+						$(".selector").igGrid({
+							features: [{
+								name: "GroupBy",
+								groupSummaries: [
+									{
+										summaryFunction: "Sum",	label: "Sum = "
+									},
+									{
+										summaryFunction: "Count", label: "Count = "
+									}
+								]
+							}]
+						});
+					```
+					count type="string" Calculate the number of records in the group. Corresponding function: $.ig.util.summaries.count
+					min type="string"  Calculate the minimum value for column in the group. Corresponding function: $.ig.util.summaries.min
+					max type="string" Calculate the minimum value for column in the group. Corresponding function: $.ig.util.summaries.max
+					sum type="string" Calculate the sum of the elements for column in the group. Corresponding function: $.ig.util.summaries.sum
+					avg type="string" Calculate the avarage value for column in the group. Corresponding function: $.ig.util.summaries.avg
+					*/
+					summaryFunction: "",
+					/* type="string" Label for the summary result.
+					```
+						//Initialize
+						$(".selector").igGrid({
+							features: [{
+								name: "GroupBy",
+								groupSummaries: [{
+									summaryFunction: "Avg",
+									label: "Average = "
+								}]
+							}]
+						});
+					```
+					*/
+					label: "",
+					/* type="string" Template specifying how the label and the result from the summary should be displayed.
+					```
+						//Initialize
+						$(".selector").igGrid({
+							features: [{
+								name: "GroupBy",
+								groupSummaries: [{
+									summaryFunction: "Count",
+									label: " in stock",
+									summaryTemplate: "{result}{label}"
+								}]
+							}]
+						});
+					```
+					*/
+					summaryTemplate: "{label}{value}",
+					/* type="bool" Enables/disables the use of formatted result depending on the column the summary is applied to. 
+						If a column doesn't have formmater specified, no formatter will be applied to the summary result as well.
+					```
+						//Initialize
+						$(".selector").igGrid({
+							features: [{
+								name: "GroupBy",
+								groupSummaries: [{
+									summaryFunction: "Sum",
+									format: "currency"
+								}]
+							}]
+						});
+					```
+					*/
+					format: null
+				}
+			]
 		},
 		events: {
 			/* cancel="true" Event which is fired when the grouped columns collection is about to change. This event is fired even when button OK is clicked from the modal dialog(after event modalDialogButtonApplyClick is fired)
@@ -1919,6 +2127,7 @@
 			/* !Strip dummy objects from options, because they are defined for documentation purposes only! */
 			this.options.columnSettings = [  ];
 			this.options.groupedColumns = [  ];
+			this.options.groupSummaries = false;
 			this._tempSortingExpr = [  ];
 			this._tempGroupedColumns = [  ];
 			/* M.H. 23 March 2012 Fix for bug #105946 */
@@ -3370,13 +3579,15 @@
 			var i, html = "", dsRow, rowHtml, idx, pre, app, grid = this.grid;
 			for (i = start; i <= end; i++) {
 				dsRow = ds[ i ];
-				if (!dsRow.__gbRecord) {
+				if (!dsRow.__gbRecord && !dsRow.__gbSummaryRecord) {
 					rowHtml = grid._renderRecord(dsRow, i);
 					idx = rowHtml.indexOf(">") + 1;
 					pre = rowHtml.substring(0, idx);
 					app = rowHtml.substring(idx);
 					html += pre + "<td class=\"" + this.css.nonGroupRowEmptyCell +
 									"\" data-skip=\"true\" tabindex=\"" + this.grid.options.tabIndex + "\"></td>" + app;
+				} else if (!dsRow.__gbRecord) {
+					html += this._renderSummaryRecord(dsRow, i);
 				} else {
 					html += this._renderGroupRow(dsRow, i);
 				}
@@ -3731,6 +3942,97 @@
 				"' >" + expcell + textcell + "</tr>";
 			tr = tr.replace(new RegExp("__sum__", "g"), gbRec.recs.length);
 			tr = this._calcRealSummary(tr, gbRec.fieldName, gbRec.val, gbRec.recs, gbRec.recs);
+			return tr;
+		},
+		_renderSummaryRecord: function (gbRec, rowInd) {
+			var grid = this.grid,
+				cols = grid.options.columns,
+				indent = gbRec.level - 1,
+				margin = indent > 0 ? parseInt(this.options.indentation, 10) * indent : 0,
+				tr = "",
+				colIndex, summIndex, summLabel, summValue, colSetting, emptyCells;
+
+			tr += "<tr class='" + this.grid.css.recordClass + " " + this.css.summaryRow + "'" +
+					" role='row'" +
+					" aria-describedby='" + this.grid.id() + "_" + gbRec.id.split(":")[ indent * 2 ] + "'" +
+					" aria-label='summaryrow" + "'" +
+					" data-glevel='" + (gbRec.level - 1) + "'" +
+					" data-id='" + gbRec.id + "_summary" + "'" +
+					" data-row-idx='" + rowInd + "'" +
+					" tabindex='" + grid.options.tabIndex + "'" +
+					">";
+
+			tr += "<td class='" + this.css.groupBySummaryIconColumn + "'" +
+					" gbsummaryiconcell='1" + "'" +
+					" tabindex='" + this.grid.options.tabIndex + "'" +
+					" title='Summary for " + gbRec.id.split(":")[ indent * 2 ] + ": " + gbRec.groupValue + " " +
+					"'>" +
+						"<span class='ui-iggrid-summaryiconcontainer-group-by'>" +
+							"<span class='" + this.css.groupBySummaryIcon + "' style='margin-left:" + margin + "px;'>" +
+							"</span>" +
+						"</span>" +
+					"</td>";
+
+			/* Add empty cells between the icon cell and the summary cells. For example in case of RowSelectors colspan doesn't work with ColumnMoving. */
+			emptyCells = this._colspan - cols.length;
+			if (emptyCells > 0) {
+				tr += "<td class='" + this.css.groupBySummaryEmptyCellColumn + "'" +
+						" gbsummaryemptycell='1'" +
+						" tabindex='" + this.grid.options.tabIndex + "'></td>";
+			}
+
+			for (colIndex = 0; colIndex < cols.length; colIndex++) {
+				var col = cols[ colIndex ];
+				if (col.hidden) {
+					continue;
+				}
+
+				tr += "<td class='" + this.css.groupBySummaryColumn + "'" +
+						" role='gridcell'" +
+						" aria-describedby='" + this.grid.id() + "_" + cols[ colIndex ].key + "'" +
+						" gbsummarycell='1'" +
+						" tabindex='" + grid.options.tabIndex + "'>";
+
+				if (!gbRec.summaries[ col.key ]) {
+					/* There are no summaries for this column */
+					tr += "</td>";
+					continue;
+				}
+
+				for (summIndex = 0; summIndex < gbRec.summaries[ col.key ].length; summIndex++) {
+					colSetting = $.grep(this.options.columnSettings, function (e) {
+						return e.columnKey === col.key;
+					});
+
+					summValue = gbRec.summaries[ col.key ][ summIndex ];
+					summLabel = colSetting[ 0 ].groupSummaries[ summIndex ].label;
+
+					/* Before we apply format and the column type is 'date' we need to transform the value */
+					if (col.dataType === "date" && colSetting[ 0 ].groupSummaries[ summIndex ].applyFormat) {
+						summValue = new Date(parseInt(summValue, 10));
+					}
+					/* Apply format if it is enabled for the summary */
+					if (colSetting[ 0 ].groupSummaries[ summIndex ].applyFormat &&
+							!colSetting[ 0 ].groupSummaries[ summIndex ].format) {
+						summValue = this.grid._renderCell(summValue, col);
+					} else if (colSetting[ 0 ].groupSummaries[ summIndex ].applyFormat &&
+								colSetting[ 0 ].groupSummaries[ summIndex ].format) {
+						summValue = $.ig.formatter(summValue,
+													col.dataType,
+													colSetting[ 0 ].groupSummaries[ summIndex ].format);
+					}
+
+					/* Apply template */
+					tr += "<p style='margin: 0'>" +
+								colSetting[ 0 ].groupSummaries[ summIndex ].summaryTemplate
+									.replace("{label}", summLabel)
+									.replace("{value}", summValue) +
+							"</p>";
+				}
+				tr += "</td>";
+			}
+			tr += "</tr>";
+
 			return tr;
 		},
 		_renderNewRow: function (rec) {
@@ -4971,6 +5273,7 @@
 						"columnKey": this.grid.options.columns[ i ].key,
 						"allowGrouping": allowGroupBy,
 						"summaries": [  ],
+						"groupSummaries": null,
 						isGroupBy: false
 					};
 				}
@@ -5266,6 +5569,174 @@
 				func: $.proxy(this._renderExtraFooterCells, this)
 			});
 		},
+		_getDefaultSummaries: function (colType, defaultSummaries) {
+			var i,
+				summaryFunctions = [];
+
+			for (i = 0; i < defaultSummaries.length; i++) {
+				if (defaultSummaries[ i ].active &&
+					(defaultSummaries[ i ].dataType === "any" ||
+						defaultSummaries[ i ].dataType.indexOf(colType) !== -1)) {
+					summaryFunctions.push({
+						summaryFunction: defaultSummaries[ i ].name,
+						label: defaultSummaries[ i ].label,
+						summaryTemplate: "{label}{value}",
+						applyFormat: defaultSummaries[ i ].applyFormat
+					});
+				}
+			}
+
+			return summaryFunctions;
+		},
+		_getApplicableSummaries: function (colType, summaries, defaultSummaries) {
+			var i, defaultSummary, defaultSummarySetting, customSummarySetting,
+				summaryFunctions = [];
+
+			for (i = 0; i < summaries.length; i++) {
+				if (typeof summaries[ i ].summaryFunction === "function") {
+					customSummarySetting = {
+						summaryFunction: summaries[ 0 ].summaryFunction,
+						label: "Custom = ",
+						summaryTemplate: "{label}{value}",
+						applyFormat: false
+					};
+
+					summaryFunctions.push($.extend(customSummarySetting, summaries[ i ]));
+				} else if (typeof summaries[ i ].summaryFunction === "string") {
+					defaultSummary = $.grep(defaultSummaries, function (e) {
+						return e.name.toLowerCase() === summaries[ i ].summaryFunction.toLowerCase();
+					});
+					if (!defaultSummary.length) {
+						summaryFunctions.push(summaries[ i ]);
+						continue;
+					}
+					if (defaultSummary[ 0 ].dataType === "any" ||
+							defaultSummary[ 0 ].dataType.indexOf(colType) !== -1) {
+						defaultSummarySetting = {
+							summaryFunction: defaultSummary[ 0 ].name,
+							label: defaultSummary[ 0 ].label,
+							summaryTemplate: "{label}{value}",
+							applyFormat: defaultSummary[ 0 ].applyFormat
+						};
+
+						summaryFunctions.push($.extend(defaultSummarySetting, summaries[ i ]));
+					}
+				}
+			}
+
+			return summaryFunctions;
+		},
+		_generateSummariesSettings: function () {
+			var i, columnDefault, columnSetting, summaries, resSummariesSettings,
+				bEmptySummaries = true,
+				cols = this.grid.options.columns,
+				colSettings = this.options.columnSettings ? this.options.columnSettings : [],
+				defaultSummaries = $.ig.util.defaultSummaryMethods;
+
+			/* Order the default summaries by priority */
+			defaultSummaries.sort(function (a, b) {
+				return a.order - b.order;
+			});
+
+			/* Generated summaries setting that store all needed data for later use */
+			resSummariesSettings = [];
+
+			/* Generate the default summaries take from the groupSummaries setting in the main level */
+			for (i = 0; i < cols.length; i++) {
+				columnDefault = {
+					columnKey: cols[ i ].key,
+					groupSummaries: []
+				};
+
+				/* If the groupSummaries option is true use the default summaries */
+				if (this.options.groupSummaries === true) {
+					bEmptySummaries = false;
+					summaries = this._getDefaultSummaries(cols[ i ].dataType, defaultSummaries);
+					columnDefault.groupSummaries = summaries;
+				} else if ($.isArray(this.options.groupSummaries) && this.options.groupSummaries.length > 0) {
+					/* Only specific default summaries are set */
+					bEmptySummaries = false;
+					summaries = this._getApplicableSummaries(cols[ i ].dataType,
+															this.options.groupSummaries,
+															defaultSummaries);
+					columnDefault.groupSummaries.push.apply(columnDefault.groupSummaries, summaries);
+				}
+
+				resSummariesSettings.push(columnDefault);
+			}
+
+			/* Take into account the groupSummaries from the columnSettings for each column */
+			for (i = 0; i < cols.length; i++) {
+				columnSetting = $.grep(colSettings, function (e) {
+					return e.columnKey === cols[ i ].key;
+				});
+
+				/* If there are not column settings for that column skip and use the default ones */
+				if (!columnSetting.length) {
+					continue;
+				}
+				columnSetting = columnSetting[ 0 ];
+
+				if (columnSetting.groupSummaries === true) {
+					/* When in general summaries are disable but we want summary only for that column */
+					bEmptySummaries = false;
+					summaries = this._getDefaultSummaries(cols[ i ].dataType, defaultSummaries);
+					resSummariesSettings[ i ].groupSummaries = summaries;
+				} else if (columnSetting.groupSummaries === false) {
+					/* Summaries are disabled no matter what */
+					resSummariesSettings[ i ].groupSummaries = [];
+				} else if ($.isArray(columnSetting.groupSummaries) && columnSetting.groupSummaries.length > 0) {
+					/* Array with at least one summary */
+					bEmptySummaries = false;
+					summaries = this._getApplicableSummaries(cols[ i ].dataType,
+															columnSetting.groupSummaries,
+															defaultSummaries);
+					resSummariesSettings[ i ].groupSummaries = summaries;
+				} else if ($.isArray(columnSetting.groupSummaries)) {
+					/* Empty array */
+					resSummariesSettings[ i ].groupSummaries = [];
+				}
+			}
+
+			/* Assuming that default column settings are initialized */
+			for (i = 0; i < cols.length; i++) {
+				this.options.columnSettings[ i ].groupSummaries =
+					resSummariesSettings[ i ].groupSummaries;
+			}
+			return bEmptySummaries;
+		},
+		_initGroupSummaries: function () {
+			var i, j, noSummaries, columnRes, colSettings,
+				summariesRes = [];
+
+			noSummaries = this._generateSummariesSettings();
+			if (noSummaries) {
+				return;
+			}
+
+			colSettings = this.options.columnSettings;
+			/* Parse through column settings and convert the columnSettings format to dataSource format */
+			for (i = 0; i < colSettings.length; i++) {
+				columnRes = {
+					field: colSettings[ i ].columnKey,
+					summaryFunctions: []
+				};
+
+				if (colSettings[ i ].groupSummaries && colSettings[ i ].groupSummaries.length > 0) {
+					for (j = 0; j < colSettings[ i ].groupSummaries.length; j++) {
+						if (typeof colSettings[ i ].groupSummaries[ j ].summaryFunction === "string") {
+							columnRes.summaryFunctions.push(colSettings[ i ].groupSummaries[ j ].summaryFunction);
+						} else {
+							columnRes.summaryFunctions.push(colSettings[ i ].groupSummaries[ j ].summaryFunction);
+						}
+					}
+				}
+
+				summariesRes.push(columnRes);
+			}
+
+			this.grid.dataSource.settings.groupby.summaries = summariesRes;
+		},
 		_injectGrid: function (gridInstance) {
 			var i, gc, gcsort, s, root = null, orderedGrouped = null, layoutGrouped = null;
 			this.grid = gridInstance;
@@ -5390,6 +5861,8 @@
 				}
 				this._saveSortingExpressions();
 			}
+			/* We have to reinitialize the summaries every time when grouping, otherwise they don't get readded. Also after the default settings are initialized. */
+			this._initGroupSummaries();
 			/* M.H. 20 Sep 2016 Fix for bug 225790: User can expand/collapse row when expansionIndicatorVisibility: false */
 			if (this.options.expansionIndicatorVisibility &&
 				(this.grid.element.closest(".ui-iggrid-root").length === 0 ||
