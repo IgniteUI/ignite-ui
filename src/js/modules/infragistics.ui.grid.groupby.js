@@ -4004,7 +4004,7 @@
 				}
 
 				for (summIndex = 0; summIndex < gbRec.summaries[ col.key ].length; summIndex++) {
-					colSetting = this._filterElements(this.options.columnSettings, compareFunc);
+					colSetting = this.options.columnSettings.filter(compareFunc);
 
 					summValue = gbRec.summaries[ col.key ][ summIndex ];
 					summLabel = colSetting[ 0 ].groupSummaries[ summIndex ].label;
@@ -5571,18 +5571,6 @@
 				func: $.proxy(this._renderExtraFooterCells, this)
 			});
 		},
-		_filterElements: function(elems, compareFunc) {
-			var i, res = [];
-			if (typeof compareFunc !== "function") {
-				return res;
-			}
-			for (i = 0; i < elems.length; i++) {
-				if (compareFunc(elems[ i ])) {
-					res.push(elems[ i ]);
-				}
-			}
-			return res;
-		},
 		_getDefaultSummaries: function (colType, defaultSummaries) {
 			var i,
 				summaryFunctions = [];
@@ -5621,7 +5609,7 @@
 
 					summaryFunctions.push($.extend(customSummarySetting, summaries[ i ]));
 				} else if (typeof summaries[ i ].summaryFunction === "string") {
-					defaultSummary = this._filterElements(defaultSummaries, compareFunc);
+					defaultSummary = defaultSummaries.filter(compareFunc);
 					if (!defaultSummary.length) {
 						summaryFunctions.push(summaries[ i ]);
 						continue;
@@ -5687,7 +5675,7 @@
 			};
 
 			for (i = 0; i < cols.length; i++) {
-				columnSetting = this._filterElements(colSettings, compareFunc);
+				columnSetting = colSettings.filter(compareFunc);
 
 				/* If there are not column settings for that column skip and use the default ones */
 				if (!columnSetting.length) {
