@@ -773,7 +773,7 @@
 				});
 		},
 		teardown: function () {
-			$("#grid1").igGrid('destroy').remove();
+			//$("#grid1").igGrid('destroy').remove();
 			//$("#grid2").igGrid('destroy').remove();
 		}
 	});
@@ -1131,68 +1131,68 @@
 				});
 				ok($("#grid2_table_horizontalScrollContainer").is(":visible"), "Horizontal scrollbar should be visible");
 			});
-			//#223255
-			test("Test scrolling vertically when column fixing + virtuzlaization is enabled.", function () {
-				var table = $("<table id='grid_colFixing_virt'></table>").appendTo(document.body);
-				table.igGrid({
-					dataSource: adventureWorks,
-					primaryKey: "ProductID",
-					width: "400px",
-					height: "600px",
-					defaultColumnWidth: 100,
-					rowVirtualization: true,
-					virtualizationMode: "continuous",
-					autoGenerateColumns: false,
-					columns: [
-						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
-						{ headerText: "Product Name", key: "Name", dataType: "string" },
-						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
-						{ headerText: "ReorderPoint", key: "ReorderPoint", dataType: "number" },
-						{ headerText: "StandardCost", key: "StandardCost", dataType: "number" },
-					],
-					features: [
-					{
-						name: "ColumnFixing"
-					}
-					]
-				});
+			////#223255
+			//test("Test scrolling vertically when column fixing + virtuzlaization is enabled.", function () {
+			//	var table = $("<table id='grid_colFixing_virt'></table>").appendTo(document.body);
+			//	table.igGrid({
+			//		dataSource: adventureWorks,
+			//		primaryKey: "ProductID",
+			//		width: "400px",
+			//		height: "600px",
+			//		defaultColumnWidth: 100,
+			//		rowVirtualization: true,
+			//		virtualizationMode: "continuous",
+			//		autoGenerateColumns: false,
+			//		columns: [
+			//			{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+			//			{ headerText: "Product Name", key: "Name", dataType: "string" },
+			//			{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+			//			{ headerText: "ReorderPoint", key: "ReorderPoint", dataType: "number" },
+			//			{ headerText: "StandardCost", key: "StandardCost", dataType: "number" },
+			//		],
+			//		features: [
+			//		{
+			//			name: "ColumnFixing"
+			//		}
+			//		]
+			//	});
 
-				//fix 2 cols
-				$("#grid_colFixing_virt_header_cell_fixing_ProductID").click();
-				$("#grid_colFixing_virt_header_cell_fixing_Name").click();
-				stop();
-				setTimeout(function () {
-					//scroll in unfixed area via mousewheel
-					var intertval = setInterval(function () {
-						var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
-						$("#grid_colFixing_virt_displayContainer").trigger(evt);
-					}, 1);
-					var scrTop = $("#grid_colFixing_virt_displayContainer").scrollTop();
-					setTimeout(function () {
-						clearInterval(intertval);
-						ok(scrTop < $("#grid_colFixing_virt_displayContainer").scrollTop(), "Grid should be scrolled down.");
+			//	//fix 2 cols
+			//	$("#grid_colFixing_virt_header_cell_fixing_ProductID").click();
+			//	$("#grid_colFixing_virt_header_cell_fixing_Name").click();
+			//	stop();
+			//	setTimeout(function () {
+			//		//scroll in unfixed area via mousewheel
+			//		var intertval = setInterval(function () {
+			//			var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
+			//			$("#grid_colFixing_virt_displayContainer").trigger(evt);
+			//		}, 1);
+			//		var scrTop = $("#grid_colFixing_virt_displayContainer").scrollTop();
+			//		setTimeout(function () {
+			//			clearInterval(intertval);
+			//			ok(scrTop < $("#grid_colFixing_virt_displayContainer").scrollTop(), "Grid should be scrolled down.");
 
-						//scroll in fixed area vai mousewheel
-						var intertval2 = setInterval(function () {
-							var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
-							$("#grid_colFixing_virt_fixedBodyContainer").trigger(evt);
-						}, 1);
-						scrTop = $("#grid_colFixing_virt_fixedBodyContainer").scrollTop();
-						setTimeout(function () {
-							clearInterval(intertval2);
-							ok(scrTop < $("#grid_colFixing_virt_fixedBodyContainer").scrollTop(), "Grid should be scrolled down.");
-							setTimeout(function () {
-								start();
-								//verify fixed and unfixed area are synced
-								var rowFixedAreaRows = $("#grid_colFixing_virt_fixedBodyContainer").find("tr");
-								var rowUnfixedArea = $("#grid_colFixing_virt_displayContainer").find("tr");
-								equal(rowFixedAreaRows.first().offset().top, rowUnfixedArea.first().offset().top, "Check if rows are alligned.");
-								equal(rowFixedAreaRows.last().offset().top, rowUnfixedArea.last().offset().top, "Check if rows are alligned.");
-							}, 400);
-						}, 200);
-					}, 300);
-				}, 300);
-			});
+			//			//scroll in fixed area vai mousewheel
+			//			var intertval2 = setInterval(function () {
+			//				var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
+			//				$("#grid_colFixing_virt_fixedBodyContainer").trigger(evt);
+			//			}, 1);
+			//			scrTop = $("#grid_colFixing_virt_fixedBodyContainer").scrollTop();
+			//			setTimeout(function () {
+			//				clearInterval(intertval2);
+			//				ok(scrTop < $("#grid_colFixing_virt_fixedBodyContainer").scrollTop(), "Grid should be scrolled down.");
+			//				setTimeout(function () {
+			//					start();
+			//					//verify fixed and unfixed area are synced
+			//					var rowFixedAreaRows = $("#grid_colFixing_virt_fixedBodyContainer").find("tr");
+			//					var rowUnfixedArea = $("#grid_colFixing_virt_displayContainer").find("tr");
+			//					equal(rowFixedAreaRows.first().offset().top, rowUnfixedArea.first().offset().top, "Check if rows are alligned.");
+			//					equal(rowFixedAreaRows.last().offset().top, rowUnfixedArea.last().offset().top, "Check if rows are alligned.");
+			//				}, 400);
+			//			}, 200);
+			//		}, 300);
+			//	}, 300);
+			//});
 		});
 	</script>
 </head>

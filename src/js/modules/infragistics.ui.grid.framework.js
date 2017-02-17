@@ -10642,14 +10642,6 @@
 						/* fix for data-id */
 						iRow = this._startRowIndex + i;
 						tr = vd[ i ][ 0 ].parentNode;
-
-					    // H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"
-                        if (this.options.alternateRowStyles &&
-                            !tr.className.contains("ui-ig-altrecord")) {
-                            tr.className += " ui-ig-altrecord";
-                        } else {
-                            tr.className = "ui-iggrid-virtualrow";
-                        }
 						if (data[ iRow ]) {
 							/*jscs:disable*/
 							if (!_aNull(key)) {
