@@ -2832,9 +2832,8 @@
 			*/
 			var i, cond;
 			this._loadingIndicator.show();
-			if (expressions !== undefined && expressions.length > 0) {
-				this._filteringRequestCount++;
-			} else {
+			if (expressions === undefined || expressions === null ||
+				expressions.length === 0) {
 				//clear filter condition if condition does not require expression
 				for (i = 0; i < this.options.columnSettings.length; i++) {
 					cond = this.options.columnSettings[ i ].condition;
