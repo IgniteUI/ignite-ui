@@ -3950,7 +3950,8 @@
 				indent = gbRec.level - 1,
 				margin = indent > 0 ? parseInt(this.options.indentation, 10) * indent : 0,
 				tr = "",
-				colIndex, summIndex, summLabel, summValue, colSetting, emptyCells;
+				colIndex, summIndex, summLabel, summValue, colSetting,
+				emptyCells, compareFunc, col;
 
 			tr += "<tr class='" + this.grid.css.recordClass + " " + this.css.summaryRow + "'" +
 					" role='row'" +
@@ -3981,8 +3982,11 @@
 						" tabindex='" + this.grid.options.tabIndex + "'></td>";
 			}
 
+			compareFunc = function (target) {
+				return target.columnKey === col.key;
+			};
 			for (colIndex = 0; colIndex < cols.length; colIndex++) {
-				var col = cols[ colIndex ];
+				col = cols[ colIndex ];
 				if (col.hidden) {
 					continue;
 				}
@@ -4000,9 +4004,7 @@
 				}
 
 				for (summIndex = 0; summIndex < gbRec.summaries[ col.key ].length; summIndex++) {
-					colSetting = $.grep(this.options.columnSettings, function (e) {
-						return e.columnKey === col.key;
-					});
+					colSetting = this._filterElements(this.options.columnSettings, compareFunc);
 
 					summValue = gbRec.summaries[ col.key ][ summIndex ];
 					summLabel = colSetting[ 0 ].groupSummaries[ summIndex ].label;
@@ -5569,6 +5571,18 @@
 				func: $.proxy(this._renderExtraFooterCells, this)
 			});
 		},
+		_filterElements: function(elems, compareFunc) {
+			var i, res = [];
+			if (typeof compareFunc !== "function") {
+				return res;
+			}
+			for (i = 0; i < elems.length; i++) {
+				if (compareFunc(elems[ i ])) {
+					res.push(elems[ i ]);
+				}
+			}
+			return res;
+		},
 		_getDefaultSummaries: function (colType, defaultSummaries) {
 			var i,
 				summaryFunctions = [];
@@ -5589,8 +5603,12 @@
 			return summaryFunctions;
 		},
 		_getApplicableSummaries: function (colType, summaries, defaultSummaries) {
-			var i, defaultSummary, defaultSummarySetting, customSummarySetting,
+			var i, defaultSummary, defaultSummarySetting, customSummarySetting, compareFunc,
 				summaryFunctions = [];
+
+			compareFunc = function (target) {
+				return target.name.toLowerCase() === summaries[ i ].summaryFunction.toLowerCase();
+			};
 
 			for (i = 0; i < summaries.length; i++) {
 				if (typeof summaries[ i ].summaryFunction === "function") {
@@ -5603,9 +5621,7 @@
 
 					summaryFunctions.push($.extend(customSummarySetting, summaries[ i ]));
 				} else if (typeof summaries[ i ].summaryFunction === "string") {
-					defaultSummary = $.grep(defaultSummaries, function (e) {
-						return e.name.toLowerCase() === summaries[ i ].summaryFunction.toLowerCase();
-					});
+					defaultSummary = this._filterElements(defaultSummaries, compareFunc);
 					if (!defaultSummary.length) {
 						summaryFunctions.push(summaries[ i ]);
 						continue;
@@ -5627,7 +5643,7 @@
 			return summaryFunctions;
 		},
 		_generateSummariesSettings: function () {
-			var i, columnDefault, columnSetting, summaries, resSummariesSettings,
+			var i, columnDefault, columnSetting, summaries, resSummariesSettings, compareFunc,
 				bEmptySummaries = true,
 				cols = this.grid.options.columns,
 				colSettings = this.options.columnSettings ? this.options.columnSettings : [],
@@ -5666,10 +5682,12 @@
 			}
 
 			/* Take into account the groupSummaries from the columnSettings for each column */
+			compareFunc = function (target) {
+				return target.columnKey === cols[ i ].key;
+			};
+
 			for (i = 0; i < cols.length; i++) {
-				columnSetting = $.grep(colSettings, function (e) {
-					return e.columnKey === cols[ i ].key;
-				});
+				columnSetting = this._filterElements(colSettings, compareFunc);
 
 				/* If there are not column settings for that column skip and use the default ones */
 				if (!columnSetting.length) {
