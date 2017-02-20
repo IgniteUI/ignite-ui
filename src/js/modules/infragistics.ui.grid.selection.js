@@ -1831,7 +1831,8 @@
 			this._setScrollTop(this.grid.element.parent(), nextActiveElement.closest("tr"),
 				scrollVDir, nextActiveElement.closest("tr").index());
 			if (this.options.mode === "cell" &&
-				(code === $.ui.keyCode.LEFT || code === $.ui.keyCode.RIGHT)) {
+				(code === $.ui.keyCode.LEFT || code === $.ui.keyCode.RIGHT) &&
+				!this.grid._isFixedElement(nextActiveElement)) {
 				scrollHDir = this._revertH ? (code === $.ui.keyCode.LEFT ? "right" : "left") :
 					(code === $.ui.keyCode.LEFT ? "left" : "right");
 				this._setScrollLeft(

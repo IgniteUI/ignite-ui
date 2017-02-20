@@ -2103,6 +2103,60 @@
 				}, 100);
 			});
 
+			//bug 232818
+			test("Test if horizontal scrollbar on unfixed column area moves while selected cell moves on the fixed column area.", function () {
+				$('<table id="grid_232818"></table>').appendTo($("#gridsContainer")).igGrid({
+					autoGenerateColumns: false,
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "150px",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" }
+					],
+					features: [
+						{
+							name: "Selection",
+							mode: "cell"
+						},
+						{
+							name: 'ColumnFixing',
+							columnSettings: [
+								{
+									columnKey: 'Name',
+									isFixed: true
+								},
+								{
+									columnKey: 'ProductID',
+									isFixed: true
+								}]
+						}
+					],
+					dataSource: adventureWorks,
+					responseDataKey: "ProductID"
+				});
+
+				//Scroll Left
+				$("#grid_232818_hscroller").scrollLeft(1000);
+				
+				var scrLeft= $("#grid_232818_hscroller").scrollLeft();
+
+				//select cell
+				var cell = $($("#grid_232818").igGrid("fixedRowAt", 0)).find("td:last");
+
+				clickElement(cell);
+				cell.focus();
+
+				emulateKeyDown("left", false, false, cell);
+
+				ok(cell.prev().hasClass("ui-iggrid-selectedcell") && cell.prev().hasClass("ui-iggrid-activecell"), "Verify previous cell is now active and selected.");
+				equal(scrLeft, $("#grid_232818_hscroller").scrollLeft(), "The scrollLeft position in the unfixed area should not changed.");
+			});
+
 			function clickElement(element, ctrl, shift) {
 			    var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
 			    if (!(element instanceof jQuery)) {
