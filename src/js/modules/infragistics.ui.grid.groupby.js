@@ -3950,6 +3950,7 @@
 				indent = gbRec.level - 1,
 				margin = indent > 0 ? parseInt(this.options.indentation, 10) * indent : 0,
 				tr = "",
+				groupVal = gbRec.groupValue,
 				colIndex, summIndex, summLabel, summValue, colSetting,
 				emptyCells, compareFunc, col, cscol, colKey, colHeader;
 
@@ -3963,16 +3964,20 @@
 					" tabindex='" + grid.options.tabIndex + "'" +
 					">";
 
-			/* Get group column header */
+			/* Get group column header and group value */
 			colKey = gbRec.id.split(":")[ indent * 2 ];
 			cscol = this.grid.columnByKey(colKey);
 			colHeader = cscol ? cscol.headerText : colKey;
+			if (cscol && cscol.dataType === "date") {
+				groupVal = new Date(parseInt(groupVal, 10));
+			}
+			groupVal = this.grid._renderCell(groupVal, cscol);
 
 			/* Add icon cell */
 			tr += "<td class='" + this.css.groupBySummaryIconColumn + "'" +
 					" gbsummaryiconcell='1" + "'" +
 					" tabindex='" + this.grid.options.tabIndex + "'" +
-					" title='Summary for " + colHeader + ": " + gbRec.groupValue + " " +
+					" title='Summary for " + colHeader + ": " + groupVal + " " +
 					"'>" +
 						"<span class='ui-iggrid-summaryiconcontainer-group-by'>" +
 							"<span class='" + this.css.groupBySummaryIcon + "' style='margin-left:" + margin + "px;'>" +
