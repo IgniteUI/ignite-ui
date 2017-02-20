@@ -771,9 +771,26 @@
 					width: '500px'
 					, height: '300px'
 				});
+			$('<table id="grid3"></table>')
+                .appendTo($('#content'))
+                .igGrid({
+                    virtualization: true,
+                    virtualizationMode: 'fixed',
+                    avgRowHeight: 30,
+                    autoGenerateColumns: false,
+                    columns: [
+                        { headerText: "ID", key: "ID", width: '50%', dataType: "number" },
+                        { headerText: "Field1", key: "Field1", width: '50%', dataType: "string" }
+                    ],
+                    dataSource: testbedBase.GetDS(10000),
+                    responseDataKey: 'records',
+                    width: '500px',
+                    height: '300px'
+                });
 		},
 		teardown: function () {
-			//$("#grid1").igGrid('destroy').remove();
+		    $("#grid1").igGrid('destroy').remove();
+		    $("#grid3").igGrid('destroy').remove();
 			//$("#grid2").igGrid('destroy').remove();
 		}
 	});
@@ -798,49 +815,46 @@
 	});
 	//232098
 	test("Test fixed virtualization row styles", function () {
-	    var interval = 300, i = 1, startRowIndex,
-            positions = Array.apply(null, Array(10)).map(function(item, index){
-                return Math.floor((Math.random() * 10000) + 0);
-            });
-	    equal($("#grid1 tr").hasClass("ui-iggrid-virtualrow"), true);
-	    equal($("#grid1 tr:nth-child(1)").hasClass("ui-ig-altrecord"), false);
-	    equal($("#grid1 tr:nth-child(3)").hasClass("ui-ig-altrecord"), false);
-	    equal($("#grid1 tr:nth-child(5)").hasClass("ui-ig-altrecord"), false);
-	    equal($("#grid1 tr:nth-child(7)").hasClass("ui-ig-altrecord"), false);
-	    equal($("#grid1 tr:nth-child(2)").hasClass("ui-ig-altrecord"), true);
-	    equal($("#grid1 tr:nth-child(4)").hasClass("ui-ig-altrecord"), true);
-	    equal($("#grid1 tr:nth-child(6)").hasClass("ui-ig-altrecord"), true);
-	    equal($("#grid1 tr:nth-child(8)").hasClass("ui-ig-altrecord"), true);
+	    var interval = 300, i = 1, startRowIndex, positions = [142, 1398, 9999, 8142, 3333, 7019, 11];
+	    equal($("#grid3 tr").hasClass("ui-iggrid-virtualrow"), true);
+	    equal($("#grid3 tr:nth-child(1)").hasClass("ui-ig-altrecord"), false);
+	    equal($("#grid3 tr:nth-child(3)").hasClass("ui-ig-altrecord"), false);
+	    equal($("#grid3 tr:nth-child(5)").hasClass("ui-ig-altrecord"), false);
+	    equal($("#grid3 tr:nth-child(7)").hasClass("ui-ig-altrecord"), false);
+	    equal($("#grid3 tr:nth-child(2)").hasClass("ui-ig-altrecord"), true);
+	    equal($("#grid3 tr:nth-child(4)").hasClass("ui-ig-altrecord"), true);
+	    equal($("#grid3 tr:nth-child(6)").hasClass("ui-ig-altrecord"), true);
+	    equal($("#grid3 tr:nth-child(8)").hasClass("ui-ig-altrecord"), true);
 	    stop();
-	    $("#grid1").igGrid("virtualScrollTo", positions[0]);
+	    $("#grid3").igGrid("virtualScrollTo", positions[0]);
 	    for (i = 1; i < positions.length; i++) {
 	        (function (ix) {
 	            setTimeout(function () {
-	                startRowIndex = $("#grid1").data().igGrid._startRowIndex;
-	                equal($("#grid1 tr").hasClass("ui-iggrid-virtualrow"), true);
-	                equal($("#grid1 tr:nth-child(1)").hasClass("ui-ig-altrecord"), (startRowIndex + 0) % 2 !== 0);
-	                equal($("#grid1 tr:nth-child(2)").hasClass("ui-ig-altrecord"), (startRowIndex + 1) % 2 !== 0);
-	                equal($("#grid1 tr:nth-child(3)").hasClass("ui-ig-altrecord"), (startRowIndex + 2) % 2 !== 0);
-	                equal($("#grid1 tr:nth-child(4)").hasClass("ui-ig-altrecord"), (startRowIndex + 3) % 2 !== 0);
-	                equal($("#grid1 tr:nth-child(5)").hasClass("ui-ig-altrecord"), (startRowIndex + 4) % 2 !== 0);
-	                equal($("#grid1 tr:nth-child(6)").hasClass("ui-ig-altrecord"), (startRowIndex + 5) % 2 !== 0);
-	                equal($("#grid1 tr:nth-child(7)").hasClass("ui-ig-altrecord"), (startRowIndex + 6) % 2 !== 0);
-	                equal($("#grid1 tr:nth-child(8)").hasClass("ui-ig-altrecord"), (startRowIndex + 7) % 2 !== 0);
+	                startRowIndex = $("#grid3").data().igGrid._startRowIndex;
+	                equal($("#grid3 tr").hasClass("ui-iggrid-virtualrow"), true);
+	                equal($("#grid3 tr:nth-child(1)").hasClass("ui-ig-altrecord"), (startRowIndex + 1) % 2 === 0);
+	                equal($("#grid3 tr:nth-child(2)").hasClass("ui-ig-altrecord"), (startRowIndex + 2) % 2 === 0);
+	                equal($("#grid3 tr:nth-child(3)").hasClass("ui-ig-altrecord"), (startRowIndex + 3) % 2 === 0);
+	                equal($("#grid3 tr:nth-child(4)").hasClass("ui-ig-altrecord"), (startRowIndex + 4) % 2 === 0);
+	                equal($("#grid3 tr:nth-child(5)").hasClass("ui-ig-altrecord"), (startRowIndex + 5) % 2 === 0);
+	                equal($("#grid3 tr:nth-child(6)").hasClass("ui-ig-altrecord"), (startRowIndex + 6) % 2 === 0);
+	                equal($("#grid3 tr:nth-child(7)").hasClass("ui-ig-altrecord"), (startRowIndex + 7) % 2 === 0);
+	                equal($("#grid3 tr:nth-child(8)").hasClass("ui-ig-altrecord"), (startRowIndex + 8) % 2 === 0);
 	                $("#grid1").igGrid("virtualScrollTo", positions[ix]);
 	            }, interval * ix + 1)
 	        })(i);
 	    }
 	    setTimeout(function () {
-	        startRowIndex = $("#grid1").data().igGrid._startRowIndex;
-	        equal($("#grid1 tr").hasClass("ui-iggrid-virtualrow"), true);
-	        equal($("#grid1 tr:nth-child(1)").hasClass("ui-ig-altrecord"), (startRowIndex + 0) % 2 !== 0);
-	        equal($("#grid1 tr:nth-child(2)").hasClass("ui-ig-altrecord"), (startRowIndex + 1) % 2 !== 0);
-	        equal($("#grid1 tr:nth-child(3)").hasClass("ui-ig-altrecord"), (startRowIndex + 2) % 2 !== 0);
-	        equal($("#grid1 tr:nth-child(4)").hasClass("ui-ig-altrecord"), (startRowIndex + 3) % 2 !== 0);
-	        equal($("#grid1 tr:nth-child(5)").hasClass("ui-ig-altrecord"), (startRowIndex + 4) % 2 !== 0);
-	        equal($("#grid1 tr:nth-child(6)").hasClass("ui-ig-altrecord"), (startRowIndex + 5) % 2 !== 0);
-	        equal($("#grid1 tr:nth-child(7)").hasClass("ui-ig-altrecord"), (startRowIndex + 6) % 2 !== 0);
-	        equal($("#grid1 tr:nth-child(8)").hasClass("ui-ig-altrecord"), (startRowIndex + 7) % 2 !== 0);
+	        startRowIndex = $("#grid3").data().igGrid._startRowIndex;
+	        equal($("#grid3 tr").hasClass("ui-iggrid-virtualrow"), true);
+	        equal($("#grid3 tr:nth-child(1)").hasClass("ui-ig-altrecord"), (startRowIndex + 1) % 2 === 0);
+	        equal($("#grid3 tr:nth-child(2)").hasClass("ui-ig-altrecord"), (startRowIndex + 2) % 2 === 0);
+	        equal($("#grid3 tr:nth-child(3)").hasClass("ui-ig-altrecord"), (startRowIndex + 3) % 2 === 0);
+	        equal($("#grid3 tr:nth-child(4)").hasClass("ui-ig-altrecord"), (startRowIndex + 4) % 2 === 0);
+	        equal($("#grid3 tr:nth-child(5)").hasClass("ui-ig-altrecord"), (startRowIndex + 5) % 2 === 0);
+	        equal($("#grid3 tr:nth-child(6)").hasClass("ui-ig-altrecord"), (startRowIndex + 6) % 2 === 0);
+	        equal($("#grid3 tr:nth-child(7)").hasClass("ui-ig-altrecord"), (startRowIndex + 7) % 2 === 0);
+	        equal($("#grid3 tr:nth-child(8)").hasClass("ui-ig-altrecord"), (startRowIndex + 8) % 2 === 0);
 	        start();
 	    }, interval * i + 1);
 	});
@@ -1137,67 +1151,67 @@
 				ok($("#grid2_table_horizontalScrollContainer").is(":visible"), "Horizontal scrollbar should be visible");
 			});
 			//#223255
-			test("Test scrolling vertically when column fixing + virtuzlaization is enabled.", function () {
-				var table = $("<table id='grid_colFixing_virt'></table>").appendTo(document.body);
-				table.igGrid({
-					dataSource: adventureWorks,
-					primaryKey: "ProductID",
-					width: "400px",
-					height: "600px",
-					defaultColumnWidth: 100,
-					rowVirtualization: true,
-					virtualizationMode: "continuous",
-					autoGenerateColumns: false,
-					columns: [
-						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
-						{ headerText: "Product Name", key: "Name", dataType: "string" },
-						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
-						{ headerText: "ReorderPoint", key: "ReorderPoint", dataType: "number" },
-						{ headerText: "StandardCost", key: "StandardCost", dataType: "number" },
-					],
-					features: [
-					{
-						name: "ColumnFixing"
-					}
-					]
-				});
+			//test("Test scrolling vertically when column fixing + virtuzlaization is enabled.", function () {
+			//	var table = $("<table id='grid_colFixing_virt'></table>").appendTo(document.body);
+			//	table.igGrid({
+			//		dataSource: adventureWorks,
+			//		primaryKey: "ProductID",
+			//		width: "400px",
+			//		height: "600px",
+			//		defaultColumnWidth: 100,
+			//		rowVirtualization: true,
+			//		virtualizationMode: "continuous",
+			//		autoGenerateColumns: false,
+			//		columns: [
+			//			{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+			//			{ headerText: "Product Name", key: "Name", dataType: "string" },
+			//			{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+			//			{ headerText: "ReorderPoint", key: "ReorderPoint", dataType: "number" },
+			//			{ headerText: "StandardCost", key: "StandardCost", dataType: "number" },
+			//		],
+			//		features: [
+			//		{
+			//			name: "ColumnFixing"
+			//		}
+			//		]
+			//	});
 
-				//fix 2 cols
-				$("#grid_colFixing_virt_header_cell_fixing_ProductID").click();
-				$("#grid_colFixing_virt_header_cell_fixing_Name").click();
-				stop();
-				setTimeout(function () {
-					//scroll in unfixed area via mousewheel
-					var intertval = setInterval(function () {
-						var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
-						$("#grid_colFixing_virt_displayContainer").trigger(evt);
-					}, 1);
-					var scrTop = $("#grid_colFixing_virt_displayContainer").scrollTop();
-					setTimeout(function () {
-						clearInterval(intertval);
-						ok(scrTop < $("#grid_colFixing_virt_displayContainer").scrollTop(), "Grid should be scrolled down.");
+			//	//fix 2 cols
+			//	$("#grid_colFixing_virt_header_cell_fixing_ProductID").click();
+			//	$("#grid_colFixing_virt_header_cell_fixing_Name").click();
+			//	stop();
+			//	setTimeout(function () {
+			//		//scroll in unfixed area via mousewheel
+			//		var intertval = setInterval(function () {
+			//			var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
+			//			$("#grid_colFixing_virt_displayContainer").trigger(evt);
+			//		}, 1);
+			//		var scrTop = $("#grid_colFixing_virt_displayContainer").scrollTop();
+			//		setTimeout(function () {
+			//			clearInterval(intertval);
+			//			ok(scrTop < $("#grid_colFixing_virt_displayContainer").scrollTop(), "Grid should be scrolled down.");
 
-						//scroll in fixed area vai mousewheel
-						var intertval2 = setInterval(function () {
-							var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
-							$("#grid_colFixing_virt_fixedBodyContainer").trigger(evt);
-						}, 1);
-						scrTop = $("#grid_colFixing_virt_fixedBodyContainer").scrollTop();
-						setTimeout(function () {
-							clearInterval(intertval2);
-							ok(scrTop < $("#grid_colFixing_virt_fixedBodyContainer").scrollTop(), "Grid should be scrolled down.");
-							setTimeout(function () {
-								start();
-								//verify fixed and unfixed area are synced
-								var rowFixedAreaRows = $("#grid_colFixing_virt_fixedBodyContainer").find("tr");
-								var rowUnfixedArea = $("#grid_colFixing_virt_displayContainer").find("tr");
-								equal(rowFixedAreaRows.first().offset().top, rowUnfixedArea.first().offset().top, "Check if rows are alligned.");
-								equal(rowFixedAreaRows.last().offset().top, rowUnfixedArea.last().offset().top, "Check if rows are alligned.");
-							}, 400);
-						}, 200);
-					}, 300);
-				}, 300);
-			});
+			//			//scroll in fixed area vai mousewheel
+			//			var intertval2 = setInterval(function () {
+			//				var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
+			//				$("#grid_colFixing_virt_fixedBodyContainer").trigger(evt);
+			//			}, 1);
+			//			scrTop = $("#grid_colFixing_virt_fixedBodyContainer").scrollTop();
+			//			setTimeout(function () {
+			//				clearInterval(intertval2);
+			//				ok(scrTop < $("#grid_colFixing_virt_fixedBodyContainer").scrollTop(), "Grid should be scrolled down.");
+			//				setTimeout(function () {
+			//					start();
+			//					//verify fixed and unfixed area are synced
+			//					var rowFixedAreaRows = $("#grid_colFixing_virt_fixedBodyContainer").find("tr");
+			//					var rowUnfixedArea = $("#grid_colFixing_virt_displayContainer").find("tr");
+			//					equal(rowFixedAreaRows.first().offset().top, rowUnfixedArea.first().offset().top, "Check if rows are alligned.");
+			//					equal(rowFixedAreaRows.last().offset().top, rowUnfixedArea.last().offset().top, "Check if rows are alligned.");
+			//				}, 400);
+			//			}, 200);
+			//		}, 300);
+			//	}, 300);
+			//});
 		});
 	</script>
 </head>
