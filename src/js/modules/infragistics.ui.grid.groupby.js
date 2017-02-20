@@ -3951,7 +3951,7 @@
 				margin = indent > 0 ? parseInt(this.options.indentation, 10) * indent : 0,
 				tr = "",
 				colIndex, summIndex, summLabel, summValue, colSetting,
-				emptyCells, compareFunc, col;
+				emptyCells, compareFunc, col, cscol, colKey, colHeader;
 
 			tr += "<tr class='" + this.grid.css.recordClass + " " + this.css.summaryRow + "'" +
 					" role='row'" +
@@ -3963,10 +3963,16 @@
 					" tabindex='" + grid.options.tabIndex + "'" +
 					">";
 
+			/* Get group column header */
+			colKey = gbRec.id.split(":")[ indent * 2 ];
+			cscol = this.grid.columnByKey(colKey);
+			colHeader = cscol ? cscol.headerText : colKey;
+
+			/* Add icon cell */
 			tr += "<td class='" + this.css.groupBySummaryIconColumn + "'" +
 					" gbsummaryiconcell='1" + "'" +
 					" tabindex='" + this.grid.options.tabIndex + "'" +
-					" title='Summary for " + gbRec.id.split(":")[ indent * 2 ] + ": " + gbRec.groupValue + " " +
+					" title='Summary for " + colHeader + ": " + gbRec.groupValue + " " +
 					"'>" +
 						"<span class='ui-iggrid-summaryiconcontainer-group-by'>" +
 							"<span class='" + this.css.groupBySummaryIcon + "' style='margin-left:" + margin + "px;'>" +
@@ -3977,6 +3983,7 @@
 			/* Add empty cells between the icon cell and the summary cells. For example in case of RowSelectors colspan doesn't work with ColumnMoving. */
 			emptyCells = this._colspan - cols.length;
 			if (emptyCells > 0) {
+				/* Empty cell */
 				tr += "<td class='" + this.css.groupBySummaryEmptyCellColumn + "'" +
 						" gbsummaryemptycell='1'" +
 						" tabindex='" + this.grid.options.tabIndex + "'></td>";
