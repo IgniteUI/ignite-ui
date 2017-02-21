@@ -44,7 +44,7 @@
 	*/
 	"use strict";
 	$.widget("ui.igGridUpdating", {
-	    /* parentWidgetName="igGrid"*/
+		/* parentWidgetName="igGrid"*/
 		options: {
 			/* type="array" A list of custom column options that specify editing and validation settings for a specific column.
 			```
@@ -3335,7 +3335,7 @@
 			if (this.grid._isMultiRowGrid()) {
 				columnToFocus = this._chooseColumnToFocusMrl(isAdding, columnKey);
 			} else {
-			columnToFocus = this._chooseColumnToFocus(isAdding, columnKey);
+				columnToFocus = this._chooseColumnToFocus(isAdding, columnKey);
 			}
 			/* for each cell start editing for that cell, also focus the one that's clicked
 			make sure that only editors for cells that are rendered are used (column virtualization scenario) */
@@ -3440,7 +3440,7 @@
 			this.hideDeleteButton();
 			this._editingForRowId = rowId;
 			if ((this.options.editMode === "cell" || (this._selectionMode() === "cell" && focus)) &&
-			 !isAdding) {
+				!isAdding) {
 				this._selectionToggle(element);
 			}
 			return true;
@@ -4055,6 +4055,10 @@
 			if (!this._endEdit(evt, true, false, true)) {
 				return;
 			}
+			if (!$.contains(document.documentElement, curRow[ 0 ])) {
+				// sometimes endEdit would cause the grid to rerender
+				curRow = this.grid.rowById(rowId);
+			}
 			for (i = 0; i < cols.length; i++) {
 				if (cols[ i ].key === columnKey) {
 					break;
@@ -4128,6 +4132,10 @@
 			if (!this._endEdit(evt, true, false, true)) {
 				return;
 			}
+			if (!$.contains(document.documentElement, curRow[ 0 ])) {
+				// sometimes endEdit would cause the grid to rerender
+				curRow = this.grid.rowById(rowId);
+			}
 			for (i = 0; i < cols.length; i++) {
 				if (cols[ i ].key === columnKey) {
 					break;
@@ -4176,6 +4184,10 @@
 			curRow = this.grid.rowById(rowId);
 			if (!this._endEdit(evt, true, false, true)) {
 				return;
+			}
+			if (!$.contains(document.documentElement, curRow[ 0 ])) {
+				// sometimes endEdit would cause the grid to rerender
+				curRow = this.grid.rowById(rowId);
 			}
 			for (i = 0; i < cols.length; i++) {
 				if (cols[ i ].key === columnKey) {
@@ -4292,6 +4304,10 @@
 			curRow = this.grid.rowById(rowId);
 			if (!this._endEdit(evt, true, false, true)) {
 				return;
+			}
+			if (!$.contains(document.documentElement, curRow[ 0 ])) {
+				// sometimes endEdit would cause the grid to rerender
+				curRow = this.grid.rowById(rowId);
 			}
 			for (i = 0; i < cols.length; i++) {
 				if (cols[ i ].key === columnKey) {
