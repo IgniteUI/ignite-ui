@@ -345,7 +345,8 @@ if (!$.ig.Grid) {
 			dropDownMoveLastText: 'Move last',
 			featureChooserNotReferenced: 'A reference to Feature Chooser is missing. Include infragistics.ui.grid.featurechooser.js in your project or use one of the combined script files.',
 			movingToolTipMove: 'Move',
-			featureChooserSubmenuText: 'Move To'
+			featureChooserSubmenuText: 'Move To',
+			columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
 		}
 	});
 

@@ -619,7 +619,7 @@
 
 			test(testId_67, function () {
 				$("<table id='movingWithVirtualization'>").appendTo(document.body).igGrid({
-					virtualization: true,
+					rowVirtualization: true,
 					autoGenerateColumns: false,
 					width: "600px",
 					height: "200px",
@@ -922,8 +922,41 @@
 							grid.igGrid("destroy").remove();
 						}, 500);
 					}, 500);
-				}, 500)
-				
+				}, 500);
+			});
+
+			//bug #232276
+			test("Ensure moving throws an exception when column virtualization is enabled", 1, function () {
+				var grid = $("<table></table").attr("id", "moving_cv").appendTo($("#container"));
+				try {
+					grid.igGrid({
+						dataSource: [
+							{ id: 1, "Name": "John Smith", "Age": 45 },
+							{ id: 2, "Name": "Mary Johnson", "Age": 32 },
+							{ id: 3, "Name": "Bob Ferguson", "Age": 27 },
+							{ id: 4, "Name": "John Smith", "Age": 45 }
+						],
+						avgColumnWidth: "200px",
+						virtualization: true,
+						virtualizationMode: "fixed",
+						width: "400px",
+						height: "200px",
+						columns: [
+							{ headerText: "id", key: "id", dataType: "number", width: "200px" },
+							{ headerText: "Name", key: "Name", dataType: "string", width: "200px" },
+							{ headerText: "Age", key: "Age", dataType: "number", width: "200px" }
+						],
+						features: [
+							{ name: "ColumnMoving" }
+						]
+					});
+				} catch (ex) {
+					ok(true, "The grid threw an exception: " + ex);
+					grid.remove();
+					return;
+				}
+				ok(false, "The grid didn't thrown an exception");
+				grid.igGrid("destroy").remove();
 			});
 
 			function getColIndex(grid, key) {

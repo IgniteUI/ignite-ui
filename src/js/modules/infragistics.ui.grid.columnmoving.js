@@ -2831,6 +2831,11 @@
 		_verticalScrollBarWidth: function () {
 			return this.grid._hasVerticalScrollbar === true ? this.grid._scrollbarWidth() : 0;
 		},
+		_checkForColumnVirtualization: function () {
+			return (this.grid.options.virtualizationMode !== "continuous") &&
+				((this.grid.options.virtualization === true && this.grid.options.width) ||
+				this.grid.options.columnVirtualization === true);
+		},
 		/* service */
 		_removeMoving: function () {
 			var ths = this.grid.headersTable().find(">thead th"), i, th, mdl, removeContainer, fc;
@@ -2952,6 +2957,9 @@
 				this.grid.element.igGridFeatureChooser();
 			} else {
 				throw new Error($.ig.ColumnMoving.locale.featureChooserNotReferenced);
+			}
+			if (this._checkForColumnVirtualization()) {
+				throw new Error($.ig.ColumnMoving.locale.columnVirtualizationEnabled);
 			}
 			this._gridMoveColumn = this.grid.moveColumn;
 			this.grid.moveColumn = $.proxy(this._moveColumnOverwrite, this);
