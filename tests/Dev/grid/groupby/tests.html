@@ -2465,7 +2465,12 @@
 			});
 		}
 		/***** Test GroupBy summaries  ******/
-		module("Test GroupBy summaries");
+		module("Test GroupBy summaries", {
+			teardown: function () {
+				//$("#grid").igGrid("destroy").remove();
+				$('#grid_container').remove();
+			}
+		});
 		
 		/* Custom summary for count*/
 		function allRecsAbove50k (data) {
@@ -2867,12 +2872,528 @@
 			equal(summaryRow.find("td[aria-describedby='grid_InvoiceNumber']").text(), "Count: 4", "Setting the summary template containing the label and value displays correctly");
 			equal(summaryRow.find("td[aria-describedby='grid_Price']").text(), "Above $50,000: 3", "Setting custom summary functions results in a correct summary");
 			equal(summaryRow.find("td[aria-describedby='grid_OrderDate']").text(), "Min = 3/2/2015", "Summary for a 'date' dataType column is correctly calculated and is formatted");
-			//$grid.remove();
+			
+		});
+
+		//test GroupBy Summaries Rendering
+		test("GroupBy Summaries rendering test", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+                columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+                    { headerText: "State", key: "State", dataType: "string", width: "15%" },
+                    { headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "10%", format: "currency" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: carSalesDB,
+				autoCommit: true,
+                features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: true,
+					columnSettings: [
+						{
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true
+						},
+						{
+							columnKey: "State",
+							isGroupBy: true
+						},
+						{
+							columnKey: "City",
+							isGroupBy: true
+						}
+					]
+                }]
+			});
+
+			var groupRows = $grid.find("tbody > tr.ui-iggrid-groupedrow");
+			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+
+			equal(groupRows.length, summaryRows.length, "Each group row should have a summary.");
+			//verify that after each data-island there is a summary row for the group
+
+			var ds = new $.ig.DataSource({primaryKey: "id"});
+			var groupData = $grid.data("igGrid").dataSource.groupByData();
+			for (var i = 0; i < groupRows.length; i++) {
+				var grRow =groupRows[i];
+				var summaryRow = $grid.find("tr[data-id = '"+ $(grRow).attr("data-id") + "_summary']").last();
+				equal(summaryRow.length, 1, "The group with id: " + $(grRow).attr("data-id") + " should have a summary row.");
+
+				var columnKey = $(grRow).attr("aria-describedby").split(id + "_")[1];
+				var columnText = $grid.igGrid("columnByKey", columnKey).headerText;
+
+				var grRec = ds.findRecordByKey($(grRow).attr("data-id"), groupData);
+				var iconCell = summaryRow.find("td.ui-iggrid-summaryiconcolumn");
+				equal(iconCell.attr("title").trim(), ("Summary for " + columnText + ": " + grRec.val).trim(), "Summary title should be correct.");
+
+				var icon = iconCell.find("span.ui-iggrid-groupsummary-icon");
+				equal(icon.length, 1, "Summary row should have a summary icon.");
+				equal(summaryRow.attr("data-glevel"), $(grRow).attr("data-glevel"), "Data level should be correct.")
+				equal(parseInt(icon.css("margin-left")), parseInt(summaryRow.attr("data-glevel"))*30, "Verify icon is properly positioned.");
+			}
+			var summaryContent = summaryRows.first().find("td[aria-describedby='grid_Price']");
+			equal(summaryContent.find("p").length, 5, "There should be 5 summaries.");
+			equal($(summaryContent.find("p")[0]).css("white-space"), "normal", "Text should wrap if neccessary.");
+
+
+			var grRowID = groupRows.first().attr("data-id");
+			var summaryRow = $grid.find("tr[data-id = '"+ grRowID +"_summary']");
+			equal(summaryRow.length, 1, "Summary row should be visible before related group is collapsed.");
+			//collapse first row
+			
+			$grid.igGridGroupBy("collapse", grRowID);
+
+			//verify related summary row is not visible
+			summaryRow = $grid.find("tr[data-id = '"+ grRowID +"_summary']");
+			equal(summaryRow.length, 0, "Summary row should not be visible.");
+		});
+
+		test("GroupBy Summaries - disable summaries for column. ", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+                columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+                    { headerText: "State", key: "State", dataType: "string", width: "15%" },
+                    { headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "10%", format: "currency" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: carSalesDB,
+				autoCommit: true,
+                features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: true,
+					columnSettings: [
+						{
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true,
+							groupSummaries: false
+						}
+					]
+                }]
+			});
+			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+
+			equal(summaryRows.length, 2, "There should be 2 summary rows.");
+			for (var i = 0; i < summaryRows.length; i++) {
+				var tds = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)");
+				for (var j = 0; j < tds.length; j++) {
+					if ($(tds[j]).attr("aria-describedby") === "grid_ExisitingCustomer") {
+						equal($(tds[j]).html(), "", "Summary cell for column ExisitingCustomer should be empty.");
+					} else {
+						ok($(tds[j]).html() !== "", "Summary cell for other columns should not be empty.");
+					}
+				}
+			}
+		});
+
+		test("GroupBy Summaries - disable all summaries.", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+                columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+                    { headerText: "State", key: "State", dataType: "string", width: "15%" },
+                    { headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "10%", format: "currency" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: carSalesDB,
+				autoCommit: true,
+                features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: false,
+					columnSettings: [
+						{
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true,
+							groupSummaries: false
+						}
+					]
+                }]
+			});
+
+			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+			equal(summaryRows.length, 0, "There should be no summary rows.");
+		});
+
+		test("Group Summaries - enable for column.", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+                columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+                    { headerText: "State", key: "State", dataType: "string", width: "15%" },
+                    { headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "10%", format: "currency" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: carSalesDB,
+				autoCommit: true,
+                features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: false,
+					columnSettings: [
+						{
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true,
+							groupSummaries: true
+						}
+					]
+                }]
+			});
+
+			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+			equal(summaryRows.length, 2, "There should be 2 summary rows.");
+			for (var i = 0; i < summaryRows.length; i++) {
+				var tds = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)");
+				for (var j = 0; j < tds.length; j++) {
+					if ($(tds[j]).attr("aria-describedby") !== "grid_ExisitingCustomer") {
+						equal($(tds[j]).html(), "", "Summary cell for other columns should be empty.");
+					} else {
+						ok($(tds[j]).html() !== "", "Summary cell for ExisitingCustomer columns should not be empty.");
+						equal($(tds[j]).find("p").length, 1, "Summary cell should contain 1 summary.");
+					}
+				}
+			}
+		});
+
+		test("Group Summaries - enable default column summaries for column and specified only for all else.", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+                columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+                    { headerText: "State", key: "State", dataType: "string", width: "15%" },
+                    { headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "15%", format: "currency" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: carSalesDB,
+				autoCommit: true,
+                features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: [
+						{ summaryFunction: "Min" }
+					],
+					columnSettings: [
+						{
+							columnKey: "Price",
+							groupSummaries: true
+						}, {
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true
+						}
+					]
+				}]
+			});
+			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+			equal(summaryRows.length, 2, "There shold be 2 summary rows.");
+			for (var i = 0; i < summaryRows.length; i++) {
+				var tds = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)");
+				for (var j = 0; j < tds.length; j++) {
+					if ($(tds[j]).attr("aria-describedby") === "grid_Price") {
+						ok($(tds[j]).html() !== "", "Summary cell for ExisitingCustomer columns should not be empty.");
+						equal($(tds[j]).find("p").length, 5, "Summary cell should contain 5 summaries.");
+					} else if ($(tds[j]).attr("aria-describedby") === "grid_OrderDate") {
+						ok($(tds[j]).html() !== "", "Summary cell for ExisitingCustomer columns should not be empty.");
+						equal($(tds[j]).find("p").length, 1, "Summary cell should contain 1 summary.");
+					} else {
+						ok($(tds[j]).html() === "", "Summary cell for other columns should be empty.");
+					}
+				}
+			}
+		});
+
+		test("Group Summaries - specify custom summary in $.ig.util.defaultSummaryMethods array .", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			//add custom summary
+			$.ig.util.defaultSummaryMethods.push({ active: true, applyFormat: false, dataType: ["number"], label: "Over 100,000$: ", order: 5, name: function (data) {
+				var count = 0;
+				for (var i = 0; i < data.length; i++) {
+					if (data[i] > 100000) { 
+						count++;
+					}
+				}
+				return count;
+			}
+			});
+
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+                columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+                    { headerText: "State", key: "State", dataType: "string", width: "15%" },
+                    { headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "15%", format: "currency" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: carSalesDB,
+				autoCommit: true,
+                features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: true,
+					columnSettings: [ {
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true
+						}
+					]
+				}]
+			});
+
+			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+			equal(summaryRows.length, 2, "There shold be 2 summary rows.");
+			var cell = $(summaryRows[0]).find("td[aria-describedBy='grid_Price']");
+			equal(cell.find("p").length, 6, "There should be 6 summaries for Price column.");
+			equal(cell.find("p").last().html(), "Over 100,000$: 182", "Custom summary text and value should be correct.");
+
+			cell = $(summaryRows[1]).find("td[aria-describedBy='grid_Price']");
+			equal(cell.find("p").length, 6, "There should be 6 summaries for Price column.");
+			equal(cell.find("p").last().html(), "Over 100,000$: 197", "Custom summary text and value should be correct.");
+
 		});
 		
+		test("Group Summaries - specify custom summary in top level groupSummaries array.", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+
+			
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+                columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+                    { headerText: "State", key: "State", dataType: "string", width: "15%" },
+                    { headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "15%", format: "currency" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: carSalesDB,
+				autoCommit: true,
+                features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: [{ summaryFunction: function (data) { return "Custom Value"; }, label: "Custom text: " }],
+					columnSettings: [ {
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true
+						}
+					]
+				}]
+			});
+
+			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+			equal(summaryRows.length, 2, "There shold be 2 summary rows.");
+			for (var i = 0; i < summaryRows.length; i++) {
+				var tds = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)");
+				for (var j = 0; j < tds.length; j++) {
+					ok($(tds[j]).html() !== "", "Summary cells should not be empty.");
+					equal($(tds[j]).find("p").length, 1, "There should be 1 summary.");
+					equal($(tds[j]).find("p").first().html(), "Custom text: Custom Value");
+				}
+			}
+		});
+
+		test("Group Summaries - modify default summaries.", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+
+			$.ig.util.defaultSummaryMethods[0].label = "Total: ";
+
+
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+                columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+                    { headerText: "State", key: "State", dataType: "string", width: "15%" },
+                    { headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "15%", format: "currency" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: carSalesDB,
+				autoCommit: true,
+                features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: true,
+					columnSettings: [ {
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true
+						}
+					]
+				}]
+			});
+
+			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+			equal(summaryRows.length, 2, "There shold be 2 summary rows.");
+
+			for (var i = 0; i < summaryRows.length; i++) {
+				var tds = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)");
+				for (var j = 0; j < tds.length; j++) {
+					ok($(tds[j]).html() !== "", "Summary cells should not be empty.");
+					ok($(tds[j]).find("p").first().html().indexOf("Total: ") !== -1, "Summary should contain the updated label.");
+				}
+			}
+		});
+
+		test("Group Summaries - summaries formatting from locale settings.", function () {
+			var defaults = $.ig.regional.defaults;
+			$.ig.regional.defaults.datePattern = "dd/MM/yyyy";
+
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+                columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+                    { headerText: "State", key: "State", dataType: "string", width: "15%" },
+                    { headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "15%" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: carSalesDB,
+				autoCommit: true,
+                features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: true,
+					columnSettings: [ {
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true
+						}
+					]
+				}]
+			});
+			
+			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+			equal(summaryRows.length, 2, "There shold be 2 summary rows.");
+
+			var cell = $(summaryRows[0]).find("td[aria-describedBy='grid_OrderDate']");
+			//verify summary value uses the defaylt regional date pattern
+			equal(cell.find("p:eq(1)").html(), "Min = 24/01/2015", "Verify format is applied for min value.");
+			equal(cell.find("p:eq(2)").html(), "Max = 22/01/2017", "Verify format is applied for max value.");
+
+			$.ig.regional.defaults = defaults;
+		});
+
+		test("Group Summaries - ARIA support.", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			var cols = [
+					{ headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+					{ headerText: "State", key: "State", dataType: "string", width: "15%" },
+					{ headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "15%" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+			];
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+				columns: cols,
+				autofitLastColumn: false,
+				autoGenerateColumns: false,
+				dataSource: carSalesDB,
+				autoCommit: true,
+				features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: true,
+					columnSettings: [{
+						columnKey: "ExisitingCustomer",
+						isGroupBy: true
+					}
+					]
+				}]
+			});
+			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+			equal($(summaryRows[0]).attr("role"), "row", "Row should have attribute role='row'");
+			equal($(summaryRows[0]).attr("aria-label"), "summaryrow", "Row should have attribute aria-label='summaryRow'");
+			equal($(summaryRows[0]).attr("data-glevel"), "0", "Row should have attribute data-glevel equal to the level in the hierarchy.");
+			equal($(summaryRows[0]).attr("aria-describedby"), id + "_ExisitingCustomer", "Row should have attribute earia-describedby in the format '{grid ID}_{column key}'.");
+
+			for (var i = 0; i < cols.length; i++) {
+				var cell = $(summaryRows[0]).find("td:not(.ui-iggrid-summaryiconcolumn):eq(" + i + ")");
+				equal(cell.attr("aria-describedby"), id + "_" + cols[i].key, "Cells should have attribute aria-describedby in the following format '{grid ID}_{column key}'");
+				equal(cell.attr("role"), "gridcell", "Cells should have attribute role='gridcell'.")
+			}
+		});
+
 		/***** Test bug fixes  ******/
 		module("Test bug fixes", {
 			teardown: function () {
+				$("#grid").igGrid("destroy");
 				$('#grid').remove();
 			}
 		});
@@ -2910,7 +3431,7 @@
 					return false;
 				}
 			});
-			ok(!errMsg, "Test widths of columns in colgroup")
+			ok(!errMsg, "Test widths of columns in colgroup");
 		});
 
 		function getContainersHeight($c) {
@@ -2942,7 +3463,7 @@
 		    });
 		    $grid = $('#' + id);
 		    $grid.igGridGroupBy("groupByColumn", "ProductID");
-		    equal($("#grid_container")[0].style.width, "", "The grid container should have no width set.");
+		    equal($("#" + id + "_container")[0].style.width, "", "The grid container should have no width set.");
 		});
         // test bug 220874 - GroupBy labels in the groupby dialog does not contain enough information for the screen reader
 		test("Test 220874", function () {
@@ -3085,7 +3606,7 @@
 				width: '100%',
 				height: '500px'
 			});
-			
+
 			stop();
 
 			setTimeout(function () {
