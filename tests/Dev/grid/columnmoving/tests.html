@@ -881,16 +881,58 @@
 				}, 300);
 			});
 
+			//bug #229900
+			asyncTest("Test if the moving FC dropdown closes when the end-user clicks a button that's not part of it.", 1, function () {
+				var grid = $("<table></table").attr("id", "fc_moving").appendTo($("#container"));
+				grid.igGrid({
+					dataSource: [
+						{ id: 1, "Name": "John Smith", "Age": 45 },
+						{ id: 2, "Name": "Mary Johnson", "Age": 32 },
+						{ id: 3, "Name": "Bob Ferguson", "Age": 27 },
+						{ id: 4, "Name": "John Smith", "Age": 45 }
+					],
+					width: "500px",
+					columns: [
+						{ headerText: "id", key: "id", dataType: "number", width: 200 },
+						{
+							headerText: "Personal Info", key: "Info", group: [
+								{ headerText: "Name", key: "Name", dataType: "string", width: 200 },
+								{ headerText: "Age", key: "Age", dataType: "number", width: 200 }
+							]
+						}
+					],
+					features: [
+						{ name: "Hiding" },
+						{ name: "ColumnFixing" },
+						{ name: "Sorting" },
+						{ name: "ColumnMoving" },
+						{ name: "Summaries" },
+						{ name: "MultiColumnHeaders" }
+					]
+				});
+				openDropDownInteraction(grid, "Name");
+				setTimeout(function () {
+					$("#fc_moving_featurechooser_dd_li_Name_ColumnMovingDropDown").trigger("mousedown");
+					setTimeout(function () {
+						// click another button to test the fix
+						$("#fc_moving_featurechooser_dd_li_Name_Summaries").trigger("mousedown");
+						setTimeout(function () {
+							start();
+							ok(!$("#fc_moving_featurechooser_submenu_Name_ColumnMovingDropDown").is(":visible"), "The moving subment closed.");
+							grid.igGrid("destroy").remove();
+						}, 500);
+					}, 500);
+				}, 500)
+				
+			});
+
 			function getColIndex(grid, key) {
 				return grid.closest(".ui-widget").find("#" + grid.attr("id") + "_" + key + ",th[data-mch-id='" + key + "']").index();
 			}
 
 			function emulateDropDownInteraction(grid, key, button) {
 				// open drop down
-				var dropdown = grid.closest(".ui-widget").find("#" + grid.attr("id") + "_" + key).find("div.ui-iggrid-indicatorcontainer > a > span"),
-					ddbutton;
-				dropdown.closest("a").focus();
-				dropdown.trigger("mousedown");
+				var dropdown = openDropDownInteraction(grid, key), ddbutton;
 				setTimeout(function () {
 					ddbutton = $("#" + grid.attr("id") + "_featurechooser_dd_li_" + key + "_ColumnMovingDropDown").trigger("mousedown");
 					ddbutton = $("#" + grid.attr("id") + "_featurechooser_dd_li_" + key + "_" + button);
@@ -902,6 +944,13 @@
 					ddbutton.trigger("click");
 					ddbutton.trigger("mouseup");
 				}, 200);
+			}
+
+			function openDropDownInteraction(grid, key) {
+				var dropdown = grid.closest(".ui-widget").find("#" + grid.attr("id") + "_" + key).find("div.ui-iggrid-indicatorcontainer > a > span");
+				dropdown.closest("a").focus();
+				dropdown.trigger("mousedown");
+				return dropdown;
 			}
 		});
 	</script>
@@ -928,3 +977,4 @@
 		<table id="fmg"></table>
 	</div>
 </body>
+</html>

@@ -1011,7 +1011,7 @@
 			$li.data("data", innerData);
 			funcClickOnFeature = function (event) {
 				var submenuId = self._id("featurechooser_submenu_" + columnKey, featureName),
-					e = event,
+					e = event, fcp,
 					$submenu,
 					keyCode = event.keyCode;
 
@@ -1023,37 +1023,39 @@
 						self._clickFeature(event);
 						self.hideDropDown(columnKey);
 					}
-				} else {
-					/* M.H. 23 Oct 2013 Fix for bug #155672: The Column Moving submenu in Feature Chooser does not open in IE8. */
-					if (self._visiblePopover) {
-						if (!keyCode) {
-							self._toggleSubmenu(columnKey, featureName, data);
-							setTimeout(function () {
-								$("#" + self._visiblePopover).data("igGridFeatureChooserPopover")._setFCElementFocus(true);
-							}, 5);
-						} else {
-							if (keyCode === $.ui.keyCode.DOWN) {
-								$submenu = $("#" + submenuId);
-								if ($submenu.is(":visible")) {
-									$submenu.find("[ data-fc-item ]:first").focus();
-								} else {
-									self._toggleSubmenu(columnKey, featureName, data);
-								}
-							} else if (keyCode === $.ui.keyCode.ENTER || keyCode === $.ui.keyCode.SPACE) {
+				}
+				/* M.H. 23 Oct 2013 Fix for bug #155672: The Column Moving submenu in Feature Chooser does not open in IE8. */
+				if (self._visiblePopover) {
+					if (!keyCode) {
+						self._toggleSubmenu(columnKey, featureName, data);
+						setTimeout(function () {
+							fcp = $("#" + self._visiblePopover).data("igGridFeatureChooserPopover");
+							if (fcp) {
+								fcp._setFCElementFocus(true);
+							}
+						}, 5);
+					} else {
+						if (keyCode === $.ui.keyCode.DOWN) {
+							$submenu = $("#" + submenuId);
+							if ($submenu.is(":visible")) {
+								$submenu.find("[ data-fc-item ]:first").focus();
+							} else {
 								self._toggleSubmenu(columnKey, featureName, data);
-							} else if (keyCode === $.ui.keyCode.UP) {
-								$submenu = $("#" + submenuId);
-								if ($submenu.is(":visible")) {
-									self._toggleSubmenu(columnKey, featureName, data);
-								}
+							}
+						} else if (keyCode === $.ui.keyCode.ENTER || keyCode === $.ui.keyCode.SPACE) {
+							self._toggleSubmenu(columnKey, featureName, data);
+						} else if (keyCode === $.ui.keyCode.UP) {
+							$submenu = $("#" + submenuId);
+							if ($submenu.is(":visible")) {
+								self._toggleSubmenu(columnKey, featureName, data);
 							}
 						}
 					}
-					/* M.H. 26 Sep 2013 Fix for bug #153462: Clicking on "Move To" icon in feature chooser causes FC to hide */
-					/*event.stopPropagation(); */
-					if (event.preventDefault) {
-						event.preventDefault();
-					}
+				}
+				/* M.H. 26 Sep 2013 Fix for bug #153462: Clicking on "Move To" icon in feature chooser causes FC to hide */
+				/*event.stopPropagation(); */
+				if (event.preventDefault) {
+					event.preventDefault();
 				}
 			};
 			$li.bind({
