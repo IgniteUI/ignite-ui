@@ -5599,7 +5599,7 @@
 				aboveAreaHeight = pagingAreaHeight + groupbyAreaHeight,
 				scrollbarsWrapper = $("#" + this.element[ 0 ].id + "_igscrolls_container", this.container());
 
-			if (div.data("igScroll") === undefined) {
+			if (div.data("igScroll") === undefined || !$.ig.util.isTouch) {
 				return;
 			}
 			/* Wrapper that is used to store the igScroll's scrollbars */
@@ -5619,7 +5619,7 @@
 			div.igScroll("option", "scrollbarVParent", scrollbarsWrapper);
 
 			/* Render custom scrollbars when on Safari */
-			if ($.ig.util.isTouch && $.ig.util.isSafari) {
+			if ($.ig.util.isSafari) {
 				div.igScroll("option", "scrollbarType", "custom");
 
 				if ($(".igscroll-vcontainer", this.container()).length > 0) {
@@ -5628,7 +5628,7 @@
 			}
 
 			/* Render native scrollbars when not on Safari */
-			if ($.ig.util.isTouch && !$.ig.util.isSafari && $.ig.util.getScrollWidth() === 0) {
+			if (!$.ig.util.isSafari && $.ig.util.getScrollWidth() === 0) {
 				div.igScroll("option", "scrollbarType", "native");
 
 				if (div.data("igScroll")._vBarContainer) {

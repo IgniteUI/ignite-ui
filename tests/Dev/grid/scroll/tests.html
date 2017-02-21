@@ -419,6 +419,30 @@
 			table.remove();
 			$.ig.util.isTouch = false;
 		});
+		
+		// Bug 232916
+		test("igScroll Bug Test #232916: test if igScroll container for scrollbars element is rendered on desktop only environment", function () {
+			var table = $("<table></table>").attr("id", "grid").appendTo($("#gridsContainer")), $grid, scrollContainer;
+			$grid = table.igGrid({
+				autoGenerateColumns: false,
+				localSchemaTransform: true,
+                columns: [
+					{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "200px" },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+                    { headerText: "List Price", key: "ListPrice", dataType: "number", width: "200px" },
+                    { headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "200px" }
+                ],
+                dataSource: adventureWorks,
+				scrollbars: true,
+				primaryKey: "ProductID",
+				autoCommit: true,
+				height: '500px'
+			});
+			
+			equal($("#grid_igscrolls_container").length, 0, "There is no scrollbars container element");
+			table.remove();
+		});
 	</script>
 </head>
 <body>
