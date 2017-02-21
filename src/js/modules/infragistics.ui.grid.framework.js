@@ -5482,7 +5482,8 @@
 					this.options.columnVirtualization) {
 				div = this._vdisplaycontainer();
 
-				if (!div.data("igScroll")._bMixedEnvironment) {
+				/* S.K. Fix for bug 227477 Second vertical scrollbar appears after scrolling the grid */
+				if (!div.data("igScroll")._bMixedEnvironment && $.ig.util.isTouch) {
 					div.css("overflow", "hidden");
 				}
 
@@ -5525,7 +5526,8 @@
 			} else {
 				div = this.scrollContainer();
 
-				if (!div.data("igScroll")._bMixedEnvironment)
+				/* S.K. Fix for bug 227477 Second vertical scrollbar appears after scrolling the grid */
+				if (!div.data("igScroll")._bMixedEnvironment && $.ig.util.isTouch)
 				{
 					div.css("overflow", "hidden");
 				}
@@ -5694,7 +5696,8 @@
 		_enableVirtualTouchScrollbars: function () {
 			var div = this._vdisplaycontainer(),
 				scrollbarsWrapper, vericalScrollContainer;
-			if ($.ig.util.isTouch && $.ig.util.getScrollWidth() === 0) {
+			/* S.K. Fix for bug 232801: Dynamic native scrollbars on Mac OS are not displaying with virtualiztion. That's why display the igScroll's */
+			if ($.ig.util.getScrollWidth() === 0) {
 				/* We wrap the scrollbars in a div to keep their position relative to the igGrid scroll container */
 				scrollbarsWrapper = $("<div style='position:relative;'/>").appendTo(div.parent());
 				div.igScroll("refresh");
@@ -5706,7 +5709,8 @@
 				vericalScrollContainer = $(".igscroll-vcontainer", this.container());
 				vericalScrollContainer
 					.css("top", (-div.height()) + "px")
-					.css("left", div.width() - vericalScrollContainer.width() + "px");
+					.css("left", div.width() - vericalScrollContainer.width() + "px")
+					.css("pointerEvents", "none");
 			}
 		},
 		/* S.K. 5 Jan 2017 - Fix for bug 227168: Scroll position is not persistent when deleting/adding row */
