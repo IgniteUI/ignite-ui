@@ -204,6 +204,75 @@
 				ok(getPageItems().length === 3 && $trs.length === 30,
 					"Test count of rendered rows after expanding grouped row");
 			});
+
+			module("GroupBy Summaries + Paging", {
+				teardown: function () {
+					$("#grid_contains").remove();
+			}});
+			test("Test if paging data and UI takes into account the group summary row", function() {
+				var opts = {
+						columns: [
+							{ headerText: "ID", key: "ProductID", dataType: "number" },
+							{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "string" },
+							{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+							{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##" },
+							{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+							{ headerText: "Is Even", key: "IsEven", dataType: "bool" }
+						],
+						features: [
+							{
+								name: "GroupBy",
+								groupSummaries: true
+							},
+							{
+								name: "Paging", pageSize: 10
+							}
+						]
+					};
+				//pause testing until grids are initialized
+				createGrid(opts, "grid", 60);
+				equal($("#grid_pager_label").html(), "1 - 10 of 60 records", "Verify initial label is correct.");
+				$("#grid").igGridGroupBy("groupByColumn", "IsEven");
+				var summaryRows = $("#grid").find("tr.ui-iggrid-summaryrow");
+				equal(summaryRows.length, 0, "There should be no summaries on the current page.");
+				equal($("#grid_pager_label").html(), "1 - 10 of 64 records", "Verify label after grouping is correct.");
+
+				$("#grid").igGridPaging("pageIndex", 6);
+				summaryRows = $("#grid").find("tr.ui-iggrid-summaryrow");
+				equal(summaryRows.length, 1, "There should be 1 summary on the new page.");
+
+				$("#grid").igGridGroupBy("ungroupAll");
+				equal($("#grid_pager_label").html(), "1 - 10 of 60 records", "Verify label is correct after ungrouping.");
+			});
+
+			test("Test if summary title is correct if the parent group is on another page.", function() {
+				var opts = {
+						columns: [
+							{ headerText: "ID", key: "ProductID", dataType: "number" },
+							{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "string" },
+							{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+							{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##" },
+							{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+							{ headerText: "Is Even", key: "IsEven", dataType: "bool" }
+						],
+						features: [
+							{
+								name: "GroupBy",
+								groupSummaries: true
+							},
+							{
+								name: "Paging", pageSize: 10
+							}
+						]
+					};
+				//pause testing until grids are initialized
+				createGrid(opts, "grid", 60);
+				$("#grid").igGridGroupBy("groupByColumn", "IsEven");
+				$("#grid").igGridPaging("pageIndex", 6);
+				var summaryRows = $("#grid").find("tr.ui-iggrid-summaryrow");
+				equal(summaryRows.length, 1, "There should be 1 summary on the new page.");
+				equal(summaryRows.first().find("td.ui-iggrid-summaryiconcolumn").attr("title").trim(),"Summary for Is Even: true", "Verify title is correct.");
+			});
 		});
 	</script>
 </head>

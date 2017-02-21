@@ -308,6 +308,69 @@
 					start();
 				}, 50);
 			});
+
+			module("Group Summaries with virtualization", {
+				teardown: function () {
+					$("#grid_container").remove();
+				}
+			});
+
+			test("Test group by summaries with virtualization.", function () {
+				var opts = {
+					height: 500,
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "string" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##" },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+						{ headerText: "Is Even", key: "IsEven", dataType: "bool" }
+					],
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					features: [
+						{
+							name: "GroupBy",
+							groupSummaries:true
+						}
+					]
+				};
+				//pause testing until grid is initialized
+				createGrid(opts);
+				
+				$("#grid").igGridGroupBy("groupByColumn", "IsEven");
+				
+				var summaryRows = $("#grid").find("tr.ui-iggrid-summaryrow");
+				equal(summaryRows.length, 0, "There should be no summary rows in the current chunk.");
+
+				//scroll to bottom
+				$("#grid_scrollContainer").scrollTop(1000000);
+				stop();
+
+				setTimeout(function () {
+					var summaryRows = $("#grid").find("tr.ui-iggrid-summaryrow");
+					equal(summaryRows.length, 1, "There should be 1 summary row in the current chunk.");
+					//collapse related group
+					var id = summaryRows.attr("data-id").replace("_summary", "");
+					$("#grid").igGridGroupBy("collapse", id);
+					setTimeout(function () {
+						summaryRows = $("#grid").find("tr.ui-iggrid-summaryrow");
+						equal(summaryRows.length, 1, "There should be 1 summary row in the current chunk.");
+						ok(id !== $(summaryRows[0]).attr("data-id").replace("_summary", ""), "The visible summary row should be from a different group.");
+
+						//ungroup and scroll to bottom
+						$("#grid").igGridGroupBy("ungroupAll");
+						$("#grid_scrollContainer").scrollTop(1000000);
+						setTimeout(function () {
+							start();
+							var summaryRows = $("#grid").find("tr.ui-iggrid-summaryrow");
+							equal(summaryRows.length, 0, "There should be no summary rows in the current chunk.");
+						}, 300);
+					}, 300);
+				}, 300);
+				
+			});
+
 			module("Bug automation");
 
 			//bug 223771

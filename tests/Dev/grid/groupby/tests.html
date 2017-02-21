@@ -57,7 +57,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
-	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnmoving.js"></script>
 
 	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>-->
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
@@ -3388,6 +3388,105 @@
 				equal(cell.attr("aria-describedby"), id + "_" + cols[i].key, "Cells should have attribute aria-describedby in the following format '{grid ID}_{column key}'");
 				equal(cell.attr("role"), "gridcell", "Cells should have attribute role='gridcell'.")
 			}
+		});
+
+		test("Group Summaries And Column moving", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			var cols = [
+					{ headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+					{ headerText: "State", key: "State", dataType: "string", width: "15%" },
+					{ headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "15%" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+			];
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+				columns: cols,
+				autofitLastColumn: false,
+				autoGenerateColumns: false,
+				dataSource: carSalesDB,
+				autoCommit: true,
+				features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: true,
+					columnSettings: [{
+							columnKey: 'City',
+							isGroupBy: true
+						}]
+				}, 
+				{ name: "ColumnMoving"}
+				]
+			});
+			 var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+				 for (var i = 0; i < summaryRows.length; i++) {
+					var ind = $(summaryRows[i]).find("td[aria-describedBy='grid_Price']").index();
+					equal(ind, 6, "Cell index should be the same as column Index + empty cell.");
+			 }
+
+			$grid.igGridColumnMoving("moveColumn", "City", "Price", true, true);
+			stop();
+			setTimeout(function () {
+				start();
+				//verify related summary cell is in the correct index
+				 var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+				 for (var i = 0; i < summaryRows.length; i++) {
+					var ind = $(summaryRows[i]).find("td[aria-describedBy='grid_Price']").index();
+					equal(ind, 5, "Moved cell index should changed for summary row.");
+				 }
+			}, 400);
+		});
+
+		test("Group Summaries And Hiding", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			var cols = [
+					{ headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+					{ headerText: "State", key: "State", dataType: "string", width: "15%" },
+					{ headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "15%" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+			];
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+				columns: cols,
+				autofitLastColumn: false,
+				autoGenerateColumns: false,
+				dataSource: carSalesDB,
+				autoCommit: true,
+				features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: true,
+					columnSettings: [{
+						columnKey: 'City',
+						isGroupBy: true
+					}]
+				}, 
+				{ name: "Hiding"}
+				]
+			});
+
+			$grid.igGridHiding("hideColumn", "OrderDate");
+			stop();
+			setTimeout(function () {
+				start();
+				var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+				for (var i = 0; i < summaryRows.length; i++) {
+					var tdCount = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)").length;
+					equal(tdCount, 6, "There should be 6 tds in the summary row.");
+					equal($(summaryRows[i]).find("td[aria-describedBy='grid_OrderDate']").length, 0, "Summary cell for hidden column should not be in the summary row.");
+				}
+			}, 300);
 		});
 
 		/***** Test bug fixes  ******/
