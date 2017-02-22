@@ -2083,8 +2083,8 @@
 				}
 			if ($tbody) {
 				col = isMrl ?
-					this.grid._getCellsByColKey($tbody.find(">tr:not([data-grouprow])"), columnKey) :
-					$tbody.find(">tr:not([data-grouprow])>td:nth-child(" + indexResolved + ")");
+					this.grid._getCellsByColKey($tbody.find(">tr:not([data-grouprow], [data-summaryrow])"), columnKey) :
+					$tbody.find(">tr:not([data-grouprow], [data-summaryrow])>td:nth-child(" + indexResolved + ")");
 			}
 			/* M.H. 2 April 2012 Fix for bug #106392
 			 do not apply sorting styles on a hidden column - indexResolved is not calculated properly
