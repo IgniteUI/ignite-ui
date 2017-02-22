@@ -168,6 +168,44 @@
 					ok(colInd.length === 0 || !colInd.hasClass("ui-iggrid-colindicator-desc") ,
 						"Check sorting is NOT applied for column ProductID after ungrouping all columns");
 			});
+
+			module("GroupBy Summaries + Sorting", {
+				teardown: function () {
+					$("#grid").igGrid("destroy").remove();
+				}
+			});
+
+			test("Verify that when columns are grouped and sorting is applied the summaries are not sorted.", function () {
+				var opts = {
+					features: [
+						{
+							name: "GroupBy",
+							groupSummaries: true,
+							columnSettings: [{
+								columnKey: "UnitsInStock",
+								isGroupBy: true
+							}]
+						},
+						{
+							name: "Sorting"
+						},
+					]
+				};
+				//pause testing until grids are initialized
+				createGrid(opts, "grid", 5);
+
+				var summaryRow = $("#grid").find("tbody > tr.ui-iggrid-summaryrow:eq(0)");
+				var id = summaryRow.attr("data-id");
+				var initialIndex = summaryRow.index();
+
+				$("#grid").igGridSorting("sortColumn", "ProductID", "descending");
+
+				summaryRow = $("#grid").find("tbody > tr[data-id='"+ id +"']");
+				equal(initialIndex, $("#grid").find("tbody > tr[data-id='"+ id +"']").index(), "Index of summary row should not change after sorting is applied.");
+
+				//verify summary cell does not get sorted style applied to it
+				ok(!summaryRow.find("td[aria-describedby='ProductID']").hasClass("ui-iggrid-coldesc"), "Summary cells should not be marked as sorted.");
+			});
 		});
 	</script>
 </head>

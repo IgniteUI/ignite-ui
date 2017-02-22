@@ -145,6 +145,98 @@
 						"Second row should be selected");
 				}, 1000);
 			});
+
+			module("GroupBy Summaries + Selection", {
+				teardown: function () {
+					$("#grid").igGrid("destroy").remove();
+				}
+			});
+
+			test("Group Summaries + row selection", function () {
+				var opts = {
+					 features: [
+						{
+							name: "GroupBy",
+							groupSummaries:true,
+							columnSettings: [{
+								columnKey: "UnitsInStock",
+								isGroupBy: true
+							}]
+						},
+						{
+							name: "Selection",
+							mode: "row"
+						}
+					]
+				};
+				createGrid(opts, "grid", 20);	
+				var summaryRow = $("#grid").find("tbody > tr.ui-iggrid-summaryrow:eq(0)");
+				clickElement(summaryRow, false, true);
+
+				ok(summaryRow.hasClass("ui-state-focus") && !summaryRow.find("td[role='gridcell']:eq(0)").hasClass("ui-iggrid-selectedcell"), "Row should be focused but not selected.");
+
+				//test keyboard navigation
+
+				var e = $.Event('keydown');
+				e.keyCode = $.ui.keyCode.DOWN;
+				summaryRow.trigger(e);
+				
+				//the next row, which is a group row, should be focused
+				var grRow = summaryRow.next("tr");
+
+				ok(grRow.hasClass("ui-state-focus") && !grRow.find("td[data-gbsummary='true']").hasClass("ui-iggrid-selectedcell"), "Group Row should be focused but not selected.");
+
+				grRow.trigger(e);
+				//the next row, which is a data row, should be focused and selected
+				var dataRow = grRow.next("tr");
+
+				ok(dataRow.hasClass("ui-state-focus") && dataRow.find("td[role='gridcell']:eq(0)").hasClass("ui-iggrid-selectedcell"), "Data Row should be focused and selected.");
+
+			});
+			test("Group Summaries + cell selection", function () {
+				var opts = {
+					 features: [
+						{
+							name: "GroupBy",
+							groupSummaries:true,
+							columnSettings: [{
+								columnKey: "UnitsInStock",
+								isGroupBy: true
+							}]
+						},
+						{
+							name: "Selection",
+							mode: "cell"
+						}
+					]
+				};
+				createGrid(opts, "grid", 20);
+
+				var summaryRow = $("#grid").find("tbody > tr.ui-iggrid-summaryrow:eq(0)");
+				var cell = summaryRow.find("td[role='gridcell']:eq(0)");
+				clickElement(cell, false, true);
+
+				ok(cell.hasClass("ui-state-focus") && !cell.hasClass("ui-iggrid-selectedcell"), "Cell should be focused but not selected.");
+
+				var e = $.Event('keydown');
+				e.keyCode = $.ui.keyCode.DOWN;
+
+				cell.trigger(e);
+
+				//the next cell, which is in a group row, should be focused
+				var grRowCell = summaryRow.next("tr").find("td[data-gbsummary='true']");
+
+				ok(grRowCell.hasClass("ui-state-focus") && grRowCell.hasClass("ui-iggrid-selectedcell"), "Group Row Cell should be focused but not selected.");
+
+				grRowCell.trigger(e);
+				//the next cell, which is in a data row, should be focused and selected
+
+				var dataCell = grRowCell.closest("tr").next("tr").find("td[role='gridcell']:eq(0)");
+
+				ok(dataCell.hasClass("ui-state-focus") && dataCell.hasClass("ui-iggrid-selectedcell"), "Data Cell should be focused and selected.");
+
+
+			});
 		});
 	</script>
 </head>

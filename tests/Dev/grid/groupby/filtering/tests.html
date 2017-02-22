@@ -217,6 +217,52 @@
 					$trs.eq(0).find(">td").eq(1).text() === "In Stock: false (40)",
 					"Test when filtering is cleared");
 			});
+
+			module("GroupBy Summaries + Filtering", {
+				teardown: function () {
+					$("#grid").igGrid("destroy").remove();
+				}
+			});
+
+			test("Verify that when columns are grouped and a filter is applied the summaries are calculated based on the filtered data.", function () {
+				var opts = {
+					rowVirtualization: false,
+						columns: [
+							{ headerText: "ID", key: "ProductID", dataType: "number" },
+							{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "string" },
+							{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+							{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##" },
+							{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+							{ headerText: "IsEven", key: "IsEven", dataType: "bool" }
+						],
+					features: [
+						{
+							name: "GroupBy",
+							groupSummaries: true,
+							columnSettings: [{
+								columnKey: "IsEven",
+								isGroupBy: true
+							}]
+						},
+						{
+							name: "Filtering"
+						}
+					]
+				};
+				createGrid(opts, "grid", 40);
+
+				var summaryRows = $("#grid").find("tbody > tr.ui-iggrid-summaryrow");
+
+				equal(summaryRows.length,2, "There should be 2 summary rows.");
+
+				$("#grid").igGridFiltering("filter", ([{fieldName: "ProductID", expr: 1, cond: "equals", logic: "OR"}]));
+				summaryRows = $("#grid").find("tbody > tr.ui-iggrid-summaryrow");
+				equal(summaryRows.length, 1, "There should be 1 summary rows.");
+
+				var countValue = parseInt(summaryRows.first().find("td[aria-describedby='grid_ProductID']").text().split("Count = ")[1]);
+				equal(countValue, 1, "Summary should be correct.");
+			});
+
 		});
 	</script>
 </head>

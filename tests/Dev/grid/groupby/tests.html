@@ -3479,15 +3479,178 @@
 			$grid.igGridHiding("hideColumn", "OrderDate");
 			stop();
 			setTimeout(function () {
-				start();
 				var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
 				for (var i = 0; i < summaryRows.length; i++) {
 					var tdCount = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)").length;
 					equal(tdCount, 6, "There should be 6 tds in the summary row.");
 					equal($(summaryRows[i]).find("td[aria-describedBy='grid_OrderDate']").length, 0, "Summary cell for hidden column should not be in the summary row.");
 				}
+
+				//unhide
+				$grid.igGridHiding("showColumn", "OrderDate");
+
+				setTimeout(function () {
+					start();
+					summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+					for (var i = 0; i < summaryRows.length; i++) {
+						var tdCount = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)").length;
+						equal(tdCount, 7, "There should be 7 tds in the summary row.");
+						equal($(summaryRows[i]).find("td[aria-describedBy='grid_OrderDate']").length, 1, "Summary cell for shown column should be in the summary row.");
+					}
+				}, 300);
+
 			}, 300);
 		});
+
+		test("Group Summaries And Resizing", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+                columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "100px" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "100px" },
+                    { headerText: "State", key: "State", dataType: "string", width: "100px" },
+                    { headerText: "City", key: "City", dataType: "string", width: "100px" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "100px" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "100px" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "100px" },
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: carSalesDB,
+				autoCommit: true,
+                features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: true,
+					columnSettings: [ {
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true
+						}
+					]
+                }, { name: "Resizing"}]
+			});
+			
+			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+			equal(summaryRows.length, 2, "There shold be 2 summary rows.");
+			
+			//verify summary cells have the same width as the header cells
+			for (var i = 0; i < summaryRows.length; i++) {
+				var tds = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)");
+				for (var j = 0; j < tds.length; j++) {
+					var td = $(tds[j]);
+					var th = $("#" + td.attr("aria-describedby"));
+					equal(td.outerWidth(), th.outerWidth(), "Width of column header and summary cells should have the same width.");
+				}
+			}
+			$grid.igGridResizing("resize", "SalesEmployee", 250);
+			$grid.igGridResizing("resize", "City", 150);
+
+			for (var i = 0; i < summaryRows.length; i++) {
+				var tds = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)");
+				for (var j = 0; j < tds.length; j++) {
+					var td = $(tds[j]);
+					var th = $("#" + td.attr("aria-describedby"));
+					equal(td.outerWidth(), th.outerWidth(), "Width of column header and summary cells should have the same width.");
+				}
+			}
+		});
+
+		test("Group Summaries + Grid Summaries", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+                columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "200px" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "200px" },
+                    { headerText: "State", key: "State", dataType: "string", width: "200px" },
+                    { headerText: "City", key: "City", dataType: "string", width: "200px" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "200px" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "200px" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "200px" },
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: carSalesDB,
+				autoCommit: true,
+                features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: true,
+					columnSettings: [ {
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true
+						}
+					]
+                },
+				{ name: "Summaries"}]
+			});
+
+			var countSummary = $("#grid_summaries_footer_row_text_container_count_SalesEmployee").text();
+			var value = parseInt(countSummary.split("Count = ")[1].replace(",", ""));
+
+			var dataRecsCount = $grid.data("igGrid").dataSource.data().length;
+			equal(value, dataRecsCount, "Count summary should not be affected by the summary rows.");
+		});
+		test("Group Summaries + Tooltips", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+                columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "200px" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "200px" },
+                    { headerText: "State", key: "State", dataType: "string", width: "200px" },
+                    { headerText: "City", key: "City", dataType: "string", width: "200px" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "200px" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "200px" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "200px" },
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: carSalesDB,
+				autoCommit: true,
+                features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: true,
+					columnSettings: [ {
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true
+						}
+					]
+                },
+				{
+					name: "Tooltips",
+					visibility: "always",
+					showDelay: 0
+				}]
+			});
+
+			var summaryCell = $grid.find("tbody > tr.ui-iggrid-summaryrow:eq(0) > td:not(.ui-iggrid-summaryiconcolumn):eq(0)");
+
+            var target = summaryCell[0];
+			summaryCell[0].scrollIntoView();
+            var event = jQuery.Event("mousemove");
+            var pos = getAbsolutePosition(target);
+            event.pageX = pos.X + 3;
+            event.pageY = pos.Y + 3;
+            event.target = target;
+
+			$("#grid").trigger("mouseenter");
+            $(target).trigger(event);
+
+			equal($("#grid_tooltips:visible").length, 0, "Tooltips should not show for summary row cells.");
+		});
+
 
 		/***** Test bug fixes  ******/
 		module("Test bug fixes", {

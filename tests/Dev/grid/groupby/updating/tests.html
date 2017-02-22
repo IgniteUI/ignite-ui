@@ -245,6 +245,109 @@
 					$tds.first().attr("data-skip") === "true",
 					"Test rendered new row");
 			});
+
+			module("GroupBy Summaries + Updating", {
+				teardown: function () {
+					$("#grid_summaries").igGrid("destroy").remove();
+				}
+			});
+
+			test("Verify Updating is not allowed for the summary rows.", function () {
+				var errCount = 0;
+				var opts = {
+					autoCommit: true,
+					features: [
+						{
+							name: "GroupBy",
+							groupSummaries: true,
+							columnSettings: [{
+								columnKey: "UnitsInStock",
+								isGroupBy: true
+							}]
+						},
+						{ name: "Updating" }
+					]
+				};
+				//pause testing until grids are initialized
+				createGrid(opts, "grid_summaries", 1);
+
+				var summaryRow = $("#grid_summaries").find("tbody > tr.ui-iggrid-summaryrow:eq(0)");
+				var cell = summaryRow.find("td.ui-iggrid-summarycolumn:eq(0)");
+
+				//simulate mouseover on the cell
+				cell.mouseover();
+				equal($("#grid_summaries_updating_deletehover:visible").length, 0, "Delete button should not show for summary row.");
+
+				//simulate click on summary row cell
+				try {
+					cell.trigger("click");
+				} catch (e) {
+					errCount ++;
+					ok(false, 'An error is thrown: ' + e.message);
+				}
+				equal(errCount, 0, "No errors should be thrown.");
+				debugger;
+			});
+
+			test("Verify that updating/adding/deleteing rows doesn't update the summaries until the grid is re-bound.", function () {
+				var opts = {
+						autoCommit: true,
+						features: [
+							{
+								name: "GroupBy",
+								groupSummaries: true,
+								columnSettings: [{
+									columnKey: "UnitsInStock",
+									isGroupBy: true
+								}]
+							},
+							{ name: "Updating" }
+						]
+					};
+				//pause testing until grids are initialized
+				createGrid(opts, "grid_summaries", 2);
+
+				var summaryRows = $("#grid_summaries").find("tbody > tr.ui-iggrid-summaryrow");
+				equal(summaryRows.length, 2, "There should be 2 summary rows.");
+
+				var firstSummaryContent = $(summaryRows[0]).html();
+				var secondSummaryContent = $(summaryRows[1]).html();
+
+				//delete last row
+				$("#grid_summaries").igGridUpdating("deleteRow", 1);
+
+				//verify summaries are the same
+				summaryRows = $("#grid_summaries").find("tbody > tr.ui-iggrid-summaryrow");
+				equal(summaryRows.length, 2, "There should be 2 summary rows.");
+				equal($(summaryRows[0]).html(), firstSummaryContent, "Summaries content should not change.");
+				equal($(summaryRows[1]).html(), secondSummaryContent, "Summaries content should not change.");
+				
+				//update first row
+				$("#grid_summaries").igGridUpdating("updateRow", 0, {UnitPrice: 0});
+				summaryRows = $("#grid_summaries").find("tbody > tr.ui-iggrid-summaryrow");
+				equal($(summaryRows[0]).html(), firstSummaryContent, "Summaries content should not change.");
+				equal($(summaryRows[1]).html(), secondSummaryContent, "Summaries content should not change.");
+
+				//add row
+				$("#grid_summaries").igGridUpdating("addRow", {ProductID: 100, UnitPrice: 100});
+
+				summaryRows = $("#grid_summaries").find("tbody > tr.ui-iggrid-summaryrow");
+				equal(summaryRows.length, 2, "There should be 2 summary rows.");
+				equal($(summaryRows[0]).html(), firstSummaryContent, "Summaries content should not change.");
+				equal($(summaryRows[1]).html(), secondSummaryContent, "Summaries content should not change.");
+
+
+				//call dataBind
+				$("#grid_summaries").igGrid("dataBind");
+
+				summaryRows = $("#grid_summaries").find("tbody > tr.ui-iggrid-summaryrow");
+				equal(summaryRows.length, 2, "There should be 1 summary rows.");
+
+				var summaryIDSummaries = summaryRows.find("td[aria-describedby='grid_summaries_ProductID']");
+				equal($(summaryIDSummaries[0]).html(), '<p style="margin: 0">Count = 1</p><p style="margin: 0">Min = 100</p><p style="margin: 0">Max = 100</p><p style="margin: 0">Sum = 100</p><p style="margin: 0">Avg = 100</p>', "Verify summaries content is correct.");
+				equal($(summaryIDSummaries[1]).html(), '<p style="margin: 0">Count = 1</p><p style="margin: 0">Min = 0</p><p style="margin: 0">Max = 0</p><p style="margin: 0">Sum = 0</p><p style="margin: 0">Avg = 0</p>', "Verify summaries content is correct.");
+
+			});
 		});
 	</script>
 </head>
