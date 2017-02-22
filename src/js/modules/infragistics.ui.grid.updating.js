@@ -2807,7 +2807,8 @@
 				Math.abs(changedTouchX - this._firstTouchX) > parseInt(this.options.swipeDistance, 10) &&
 				this._firstTouchRow && this._storedScrollLeft === 0 && this._storedScrollWidth === 0 &&
 				this._firstTouchRow
-				.filter(":not([data-container],[data-grouprow],.ui-iggrid-deletedrecord)").length) {
+				.filter(":not([data-container],[data-grouprow],[data-summaryrow],.ui-iggrid-deletedrecord)")
+				.length) {
 				this.showDeleteButtonFor(this._firstTouchRow);
 			}
 			delete this._firstTouchX;
@@ -2841,7 +2842,8 @@
 				Math.abs(changedTouchX - this._firstTouchX) > parseInt(this.options.swipeDistance, 10) &&
 				this._firstTouchRow && this._storedScrollLeft === 0 && this._storedScrollWidth === 0 &&
 				this._firstTouchRow
-				.filter(":not([data-container],[data-grouprow],.ui-iggrid-deletedrecord)").length) {
+				.filter(":not([data-container],[data-grouprow],[data-summaryrow],.ui-iggrid-deletedrecord)")
+				.length) {
 				this.showDeleteButtonFor(this._firstTouchRow);
 			}
 			delete this._firstTouchX;
@@ -4392,7 +4394,7 @@
 		},
 		_nextEditableDataRow: function (row, command) {
 			var go = this.grid.options, vVirt = go.virtualization || go.rowVirtualization, cIdx,
-				query = ":not([data-container],[data-grouprow]," +
+				query = ":not([data-container],[data-grouprow],[data-summaryrow]," +
 				".ui-iggrid-deletedrecord,[data-id='" + row.attr("data-id") + "']):visible:first";
 			if (vVirt) {
 				if (go.virtualizationMode === "fixed") {
@@ -4420,7 +4422,7 @@
 		},
 		_firstEditableDataRow: function () {
 			return this.element.children("tbody")
-				.children("tr:not([data-grouprow],.ui-iggrid-deletedrecord):visible:first");
+				.children("tr:not([data-grouprow],[data-summaryrow],.ui-iggrid-deletedrecord):visible:first");
 		},
 		_lastEditableDataRow: function () {
 			return this.element.children("tbody")
@@ -4466,6 +4468,7 @@
 				row.is("tr") &&
 				!row.hasClass(this.grid.css.deletedRecord) &&
 				!row.attr("data-grouprow") &&
+				!row.attr("data-summaryrow") &&
 				(row.attr("data-id") !== undefined || row.attr("data-add-row") !== undefined) &&
 				targetGrid.length && targetGrid.attr("id").match(re);
 			/* can add is selected here for selection */
