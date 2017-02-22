@@ -346,7 +346,8 @@ if (!$.ig.Grid) {
             dropDownMoveLastText: 'Переместить в конец',
             featureChooserNotReferenced: "Скрипт модуля выбора опций отсутствует. Чтобы избежать этой ошибки, добавьте ссылку на файл ig.ui.grid.featurechooser.js, используйте загрузчик или ссылку на комбинированный скрипт.",
             movingToolTipMove: 'Переместить',
-            featureChooserSubmenuText: 'Двигать'
+            featureChooserSubmenuText: 'Двигать',
+            columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
         }
     });
 

@@ -346,7 +346,8 @@ if (!$.ig.Grid) {
             dropDownMoveLastText: 'Mover último',
             featureChooserNotReferenced: "No se hace referencia al script del Selector de Funciones. Para evitar recibir este mensaje de error, incluya el archivo ig.ui.grid.featurechooser.js o bien use el cargador o uno de los archivos de script combinado.",
             movingToolTipMove: 'Mover',
-            featureChooserSubmenuText: 'Mover'
+            featureChooserSubmenuText: 'Mover',
+            columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
         }
     });
 

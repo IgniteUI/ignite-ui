@@ -346,7 +346,8 @@
                 dropDownMoveLastText: '最後へ移動',
                 featureChooserNotReferenced: "FeatureChooser への参照がありません。プロジェクトに infragistics.ui.grid.featurechooser.js を含めるか、結合スクリプト ファイルのいずれかを使用してください。",
                 movingToolTipMove: '移動',
-                featureChooserSubmenuText: '移動'
+                featureChooserSubmenuText: '移動',
+                columnVirtualizationEnabled: "列移動に異なる仮想化設定が必要です。rowVirtualization を使用、または virtualizationMode を 'continuous' に設定してください。"
             }
         });
 

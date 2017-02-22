@@ -346,7 +346,8 @@ if (!$.ig.Grid) {
             dropDownMoveLastText: 'Премести в края',
             featureChooserNotReferenced: 'Липсва референция към FeatureChooser. Реферирайте infragistics.ui.grid.featurechooser.js във Вашия проект или един от комбинираните скриптови файлове.',
             movingToolTipMove: 'Премести',
-            featureChooserSubmenuText: 'Премести'
+            featureChooserSubmenuText: 'Премести',
+            columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
         }
     });
 

@@ -346,7 +346,8 @@ if (!$.ig.Grid) {
             dropDownMoveLastText: 'Déplacer en dernier',
             featureChooserNotReferenced: "Le script de choix de fonctionnalité n'est pas référencé. Pour éviter de recevoir ce message d'erreur, veuillez inclure le fichier ig.ui.grid.featurechooser.js ou utiliser le chargeur ou utiliser l'un des fichiers de script combiné.",
             movingToolTipMove: 'Déplacer',
-            featureChooserSubmenuText: 'Déplacer'
+            featureChooserSubmenuText: 'Déplacer',
+            columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
         }
     });
 

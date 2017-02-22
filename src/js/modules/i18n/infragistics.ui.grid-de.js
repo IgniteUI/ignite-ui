@@ -346,7 +346,8 @@
                 dropDownMoveLastText: 'Letzte verschieben',
                 featureChooserNotReferenced: "Featureauswahl-Skript ist nicht referenziert. Um den Erhalt dieser Fehlermeldung zu vermeiden, schließen Sie bitte die Datei ig.ui.grid.featurechooser.js ein oder verwenden Sie das Ladeprogramm oder eine der kombinierten Skript-Dateien.",
                 movingToolTipMove: 'Verschieben',
-                featureChooserSubmenuText: 'Verschieben'
+                featureChooserSubmenuText: 'Verschieben',
+                columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
             }
         });
     
