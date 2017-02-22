@@ -3958,6 +3958,7 @@
 					" role='row'" +
 					" aria-describedby='" + this.grid.id() + "_" + gbRec.id.split(":")[ indent * 2 ] + "'" +
 					" aria-label='summaryrow" + "'" +
+					" data-summaryrow='true' " +
 					" data-glevel='" + (gbRec.level - 1) + "'" +
 					" data-id='" + gbRec.id + "_summary" + "'" +
 					" data-row-idx='" + rowInd + "'" +

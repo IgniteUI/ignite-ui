@@ -2269,7 +2269,7 @@
 		},
 		_getRowId: function (row) {
 			var attrId = row.attr("data-id");
-			if (row.attr("data-grouprow")) {
+			if (row.attr("data-grouprow") || row.attr("data-summaryrow")) {
 				if (!this._pkProp) {
 					return null;
 				}
@@ -2347,7 +2347,7 @@
 			}
 			return this.grid.cellById(identifier.id, identifier.columnKey) || $();
 		},
-		_getNonDataCellPerColumnByIdentifier: function (cellRow, identifier, colIdentifier) {
+		_getNonDataCellPerColumnByIdentifier: function (cellRow, identifier) {
 			var colKey = identifier.columnKey.replace(/#/g, "").split("_")[ 1 ];
 			return cellRow.children("td[aria-describedby='" + this.grid.id() + "_" + colKey + "']");
 		},
@@ -2360,7 +2360,7 @@
 			}
 
 			if (/##GBGSCEL_([^\s]+)##/.test(identifier.columnKey)) {
-				return this._getNonDataCellPerColumnByIdentifier(cellRow, identifier, "gbsummarycell");
+				return this._getNonDataCellPerColumnByIdentifier(cellRow, identifier);
 			}
 			switch (identifier.columnKey) {
 				case this._rsCellKey:
@@ -3145,7 +3145,9 @@
 			for (key in s) {
 				if (s.hasOwnProperty(key) &&
 					key.indexOf(":") === -1 &&
-					s[ key ].element && !s[ key ].element.attr("data-grouprow")) {
+					s[ key ].element &&
+					!s[ key ].element.attr("data-grouprow") &&
+					!s[ key ].element.attr("data-summaryrow")) {
 					dataRows.push(s[ key ]);
 				}
 			}
