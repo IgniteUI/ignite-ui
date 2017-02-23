@@ -1956,7 +1956,7 @@
 		},
 		/* when there is virtualization enabled, we need to handle the expansion columns in a special way */
 		_handleBatchExpandRender: function (sender, args) {
-			var level = 0, grid = args.owner, keyspath, ds, hdsData, rowid, popts, pgridp,
+			var level = 0, grid = args.owner, keyspath, ds, hdsData, rowid, popts, pgridp, parentRow, k,
 				gridId = grid.element[ 0 ].id, tId = sender.currentTarget.id;
 			if (gridId !== tId && gridId !== tId + "_table") {// && (!sender.target || sender.target.id !== gridId)
 				return;
@@ -1979,9 +1979,18 @@
 				keyspath = "";
 				rowid = "";
 				popts = grid.options;
+				parentRow = grid.element.closest("tr[data-container]").prev("tr");
+				pgridp = parentRow.closest(".ui-iggrid-table");
 
 				keyspath += pgridp.attr("data-path") || "";
 				rowid += pgridp.attr("data-ids") || "";
+
+				k = pgridp.data("igGrid").options.primaryKey;
+				if (rowid === "") {
+					rowid = k + ":" + parentRow.attr("data-id");
+				} else {
+					rowid += this.options.pathSeparator + k + ":" + parentRow.attr("data-id");
+				}
 
 				if (popts.childrenDataProperty === undefined) {
 					if (popts.key) {
