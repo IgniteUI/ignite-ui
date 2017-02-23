@@ -1321,7 +1321,7 @@
 			}
 		},
 		_isFirstRowSelected: function () {
-			var row = this.grid.element.find("tbody > tr:not([data-grouprow='true']):first"),
+			var row = this.grid.element.find("tbody > tr:not([data-grouprow='true'],[data-summaryrow='true']):first"),
 				rowId = row.attr("data-id");
 			rowId = rowId !== null && rowId !== undefined ?
 				this.grid._fixPKValue(rowId) : this._getStartingIndexForPage();
@@ -1602,7 +1602,7 @@
 		},
 		_getVisibleRowIndex: function (row) {
 			return row.closest("tbody")
-				.children("tr:not([data-container='true'],[data-grouprow='true'])")
+				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])")
 				.index(row);
 		},
 		_getVisibleHRowIndex: function (row) {

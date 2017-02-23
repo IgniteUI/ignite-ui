@@ -4303,7 +4303,7 @@
 						case "newrow":
 							/* the row found needs to be removed */
 							tridx = grid.element.children("tbody")
-								.children("tr:not([data-container],[data-grouprow])").index(tr);
+								.children("tr:not([data-container],[data-grouprow],[data-summaryrow])").index(tr);
 							tr.remove();
 							grid._reapplyZebraStyle(tridx);
 							break;
@@ -6728,7 +6728,7 @@
 			// gets the index of the cell corresponding to a specific col key
 			var i = this.getVisibleIndexByKey(key);
 			return i === -1 ? i : i +
-				this.element.find("tbody>tr:not([data-grouprow='true']):first")
+				this.element.find("tbody>tr:not([data-grouprow='true'],[data-summaryrow='true']):first")
 				.children("th,td[data-skip='true'],td[data-parent]").length;
 		},
 		_findColAreaInLayout: function (col, nColArray, depth) {
@@ -6895,10 +6895,10 @@
 			/* get all data rows in the target area (TBODY or TFOOT) if trsFrom i set
 			(because of performance issues) use it(in columnFixing we do not need of selectors :not() - which is too slow) */
 			trs = area.trsFrom ||
-				areaFrom.find(">tr:not([data-container='true'],[data-grouprow='true'])");
+				areaFrom.find(">tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])");
 			if (area.to || area.trsTo) {
 				trsTo = area.trsTo ||
-					area.to.find(">tr:not([data-container='true'],[data-grouprow='true'])");
+					area.to.find(">tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])");
 			}
 			if (trs.length > 0 && !area.ignoreDataSkip) {
 				// skip equals the amount of special TDs or THs in the row that should not participate in the move operation
@@ -10338,13 +10338,13 @@
 				.attr("id", $table.attr("id") + "__");
 			/* get only data cell of the first data row */
 			$firstRowCells = $table
-				.find(">tbody>tr:not([data-grouprow='true']):first")
+				.find(">tbody>tr:not([data-grouprow='true'],[data-summaryrow='true']):first")
 				.children("td:not([data-skip]):not([data-parent])");
 			/* if grid is bount to the empty data source then get children of the
 			first visible row(if any) - taking into account <thead> and/or <tfoot> */
 			if (!$firstRowCells.length) {
 				$firstRowCells = $table
-					.find("tr:visible:not([data-grouprow='true']):first")
+					.find("tr:visible:not([data-grouprow='true'],[data-summaryrow='true']):first")
 					.children("th:not([data-skip]):not([data-parent]), td:not([data-skip]):not([data-parent])");
 			}
 			if (!$firstRowCells.length) {
@@ -10397,7 +10397,7 @@
 			var funcApplyStyles, funcApplyStylesMRL, getEvenRowsInMRLScenario,
 				getOddRowsInMRLScenario, grid = this, toChange,
 				dataRows = this.element.children("tbody")
-					.children("tr:not([data-container],[data-grouprow])");
+					.children("tr:not([data-container],[data-grouprow],[data-summaryrow])");
 			from = from || 0;
 			toChange = dataRows.slice(from);
 			if (!this.options.alternateRowStyles) {

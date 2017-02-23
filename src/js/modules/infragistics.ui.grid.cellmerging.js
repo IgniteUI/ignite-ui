@@ -345,13 +345,13 @@
 		},
 		_getSystemFixedColumnsCount: function () {
 			var firstRow = this.grid.fixedContainer()
-				.find("tbody>tr:not([data-container='true'],[data-grouprow='true']):first");
+				.find("tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true']):first");
 			return firstRow.children("[data-parent='true'],[data-skip='true'],th").length;
 		},
 		_getSystemColumnsCount: function () {
 			var firstRow = this.grid.container()
 				.find("#" + this.grid.id() +
-				" tbody>tr:not([data-container='true'],[data-grouprow='true']):first");
+				" tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true']):first");
 			return firstRow.children("[data-parent='true'],[data-skip='true'],th").length;
 		},
 		_getEventArgsForCell: function (cell) {
@@ -390,13 +390,13 @@
 		},
 		_getVisibleRowIndex: function (row) {
 			return row.closest("tbody")
-				.children("tr:not([data-container='true'],[data-grouprow='true'])")
+				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])")
 				.index(row) + (this.grid._startRowIndex || 0);
 		},
 		_removePaint: function () {
 			var dataRows = this.grid.element
 				.children("tbody")
-				.children("tr:not([data-container='true'],[data-grouprow='true'])"),
+				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])"),
 				cells, i;
 			cells = dataRows.children("td." + this.css.mergedCellsTop + ",td." + this.css.mergedCell);
 			for (i = 0; i < cells.length; i++) {
