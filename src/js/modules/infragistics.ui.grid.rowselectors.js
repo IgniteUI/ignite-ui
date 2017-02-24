@@ -1321,7 +1321,8 @@
 			}
 		},
 		_isFirstRowSelected: function () {
-			var row = this.grid.element.find("tbody > tr:not([data-grouprow='true'],[data-summaryrow='true']):first"),
+			var row = this.grid.element
+						.find("tbody > tr:not([data-grouprow='true'],[data-summaryrow='true']):first"),
 				rowId = row.attr("data-id");
 			rowId = rowId !== null && rowId !== undefined ?
 				this.grid._fixPKValue(rowId) : this._getStartingIndexForPage();

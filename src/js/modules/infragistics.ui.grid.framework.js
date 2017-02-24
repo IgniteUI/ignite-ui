@@ -6895,10 +6895,12 @@
 			/* get all data rows in the target area (TBODY or TFOOT) if trsFrom i set
 			(because of performance issues) use it(in columnFixing we do not need of selectors :not() - which is too slow) */
 			trs = area.trsFrom ||
-				areaFrom.find(">tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])");
+				areaFrom
+					.find(">tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])");
 			if (area.to || area.trsTo) {
 				trsTo = area.trsTo ||
-					area.to.find(">tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])");
+					area.to
+						.find(">tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])");
 			}
 			if (trs.length > 0 && !area.ignoreDataSkip) {
 				// skip equals the amount of special TDs or THs in the row that should not participate in the move operation

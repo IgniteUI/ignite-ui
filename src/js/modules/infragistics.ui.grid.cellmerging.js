@@ -345,13 +345,13 @@
 		},
 		_getSystemFixedColumnsCount: function () {
 			var firstRow = this.grid.fixedContainer()
-				.find("tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true']):first");
+				.find("tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow]):first");
 			return firstRow.children("[data-parent='true'],[data-skip='true'],th").length;
 		},
 		_getSystemColumnsCount: function () {
 			var firstRow = this.grid.container()
 				.find("#" + this.grid.id() +
-				" tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true']):first");
+				" tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow]):first");
 			return firstRow.children("[data-parent='true'],[data-skip='true'],th").length;
 		},
 		_getEventArgsForCell: function (cell) {
