@@ -3651,6 +3651,93 @@
 			equal($("#grid_tooltips:visible").length, 0, "Tooltips should not show for summary row cells.");
 		});
 
+		test("Hierarchical Group Summaries", function () {
+			var id = "Hgrid", hgrid;
+			var jsonData = { "d": [
+				{
+					"ID": 0,
+					"Name": "Food",
+					"Category": { "ID": 0, "Name": "Food", "Active": true, "Date": "\/Date(1059660800000)\/" },
+					"Products": [
+						{ "ID": 0, "Name": "Bread", "Price": "2.5" }
+					]
+				},
+				{
+					"ID": 1,
+					"Name": "Beverages",
+					"Category": { "ID": 2, "Name": "Beverages", "Active": true, "Date": "\/Date(1159660800000)\/" },
+					"Products": [
+						{ "ID": 1, "Name": "Milk", "Price": "3.5" },
+						{ "ID": 2, "Name": "Vint soda", "Price": "20.9" }
+					]
+				},
+				{
+					"ID": 2,
+					"Name": "Electronics",
+					"Category": { "ID": 5, "Name": "Electronics", "Active": false, "Date": "\/Date(1859660800000)\/" },
+					"Products": [
+						{ "ID": 7, "Name": "DVD Player", "Price": "35.88" },
+						{ "ID": 8, "Name": "LCD HDTV", "Price": "1088.8" }
+					]
+				}
+			]};
+			var div = $("<div></div>").appendTo(document.body);
+			hgrid = $('<table id="' + id + '"></table>').appendTo(div);
+			hgrid.igHierarchicalGrid({
+				initialDataBindDepth: 1,
+				width: 900,
+				height: 400,
+				dataSource: jsonData,
+				dataSourceType: "json",
+				responseDataKey: "d", 
+				autoGenerateColumns: false,
+				primaryKey: "ID",
+				columns: [
+					{ headerText: "ID", key: "ID", width: "50px", dataType: "number" },
+					{ headerText: "Name", key: "Name", width: "130px", dataType: "string" }
+				],
+				autoGenerateLayouts: false,
+				features: [{ name: "GroupBy", groupSummaries: true}],
+				columnLayouts: [
+				{
+					key: "Products",
+					width: 500,
+					//height: 200,
+					responseDataKey: "",
+					childrenDataProperty: "Products",
+					autoGenerateColumns: false,
+					primaryKey: "ID",
+					features: [{ name: "GroupBy", groupSummaries: true,
+					columnSettings: [ {
+							columnKey: "Name",
+							isGroupBy: true
+						}
+					] }],
+					columns: [
+						{ key: "ID", headerText: "ID" },
+						{ key: "Name", headerText: "Product Name" },
+						{ key: "Price", headerText: "Price", dataType: "number"}
+					]
+				}
+			]
+			});
+
+			stop();
+			setTimeout(function () {
+				var rowDomElement = $("#Hgrid").igGrid("rowById", 1);
+				$("#Hgrid").igHierarchicalGrid("expand", rowDomElement);
+				setTimeout(function () {
+					start();
+					var rows = $("#Hgrid_1_Products_child").find("tbody > tr");
+					equal(rows.length, 6, "Rows should be 6.");
+
+					var summaryRows =$("#Hgrid_1_Products_child").find("tbody > tr.ui-iggrid-summaryrow");
+					equal(summaryRows.length, 2, "There should be 2 summary rows.");
+				}, 800);
+			}, 800);
+
+		});
+
 
 		/***** Test bug fixes  ******/
 		module("Test bug fixes", {
