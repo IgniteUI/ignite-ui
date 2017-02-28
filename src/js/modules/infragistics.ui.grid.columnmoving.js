@@ -2387,13 +2387,13 @@
 			/* depending on the direction we are moving the
 			helper we get the front we'll try moving for */
 			dragX = left === true ? pos.left : pos.left + helper.width();
-			dragX += this._getAbsoluteScroll(this.grid.headersTable());
+			/* dragX += this._getAbsoluteScroll(this.grid.headersTable()); */
 			if (!this._gridReady() || this._movingDirty) {
 				return;
 			}
 			for (i = 0; i < movingOpts.length; i++) {
 				mo = movingOpts[ i ];
-				targetLeft = mo.position;
+				targetLeft = !mo.scrollAdded ? mo.position : mo.position - this._hscroller.scrollLeft();
 				/* we have the two X coordinates to test against
 				(dragX for the helper; targetLeft for the column) */
 				if (dragX > targetLeft - this.options.movingAcceptanceTolerance &&		// left acceptance border
@@ -2424,7 +2424,7 @@
 				}
 			}
 			if (this._hscroller.length > 0) {
-				this._checkScroll(scrollLeft, dragX, left);
+				this._checkScroll(scrollLeft, dragX + this._getAbsoluteScroll(this.grid.headersTable()), left);
 			}
 			return updateEvent;
 		},
@@ -2604,6 +2604,7 @@
 				this._cache.columns[ id ].element = $th;
 				this._cache.columns[ id ].offset = os;
 				this._cache.columns[ id ].dimensions = { width: $th.outerWidth(), height: $th.outerHeight() };
+				this._cache.columns[ id ].isFixed = !!cols[ i ].fixed;
 				if (firstLevel) {
 					this._cache.fixedSiblings[ id ] = this._fixingFilter(cols, true);
 					this._cache.siblings[ id ] = this._fixingFilter(cols, false);
@@ -2648,7 +2649,7 @@
 			}
 		},
 		_movingOptsForSiblings: function (siblings) {
-			var mo = [], pkey, ckey, i;
+			var mo = [], pkey, ckey, i, cols = this._cache.columns;
 			if (siblings && siblings.length) {
 				pkey = siblings[ 0 ].key || siblings[ 0 ].identifier;
 				/* add first moving option */
@@ -2656,7 +2657,8 @@
 					before: null,
 					after: pkey,
 					position: this._cache.columns[ pkey ].offset.left,
-					fixing: false
+					fixing: false,
+					scrollAdded: !cols[ pkey ].isFixed
 				});
 				for (i = 1; i < siblings.length; i++) {
 					ckey = siblings[ i ].key || siblings[ i ].identifier;
@@ -2664,7 +2666,8 @@
 						before: pkey,
 						after: ckey,
 						position: this._cache.columns[ ckey ].offset.left,
-						fixing: false
+						fixing: false,
+						scrollAdded: !(cols[ pkey ].isFixed && cols[ ckey ].isFixed)
 					});
 					pkey = ckey;
 				}
@@ -2674,7 +2677,8 @@
 					after: null,
 					position: this._cache.columns[ pkey ].offset.left +
 						this._cache.columns[ pkey ].dimensions.width,
-					fixing: false
+					fixing: false,
+					scrollAdded: !cols[ pkey ].isFixed
 				});
 			}
 			return mo;
