@@ -226,6 +226,22 @@
                     paddingHead === paddingFoot &&
                     paddingHead === paddingBody, "Test padding-right of the last cell");
 			});
+			// test bug 231717: "&nbsp" string is rendered for empty numeric cells with template and format set
+			test("&nbsp string is rendered for empty numeric cells with template and format set", function() {
+				createGrid({
+					autoGenerateColumns: false,
+					width: "300px",
+					columns: [
+						{ key: "ProductNumber", headerText: "Product Number", dataType: "number", width: "200px",
+							format:"####.0",
+							"template":"${ProductNumber}" 
+						}
+					],
+					dataSource: [{ 'ProductID': 2, 'ProductNumber': null }],
+					primaryKey: "ProductID"
+				});
+				equal($("#grid").find("tbody>tr:first>td:first").html(), "", "test templated cell with formatter applied");
+			});
 			test("Width in pixels - enlarge/shrink grid width", function () {
 				var width = 1000;
 				createGrid();

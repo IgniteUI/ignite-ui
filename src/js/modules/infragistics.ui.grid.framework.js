@@ -11883,6 +11883,8 @@
 				// M.H. 25 June 2015 Fix for bug 201616: Templated column "if" condition is not working for boolean columns
 				v = this._renderCell(val[ col.key ], col, val, null, true);
 			}
+			/* M.H. 28 Feb 2017 Fix for bug 231717: "&nbsp" string is rendered for empty numeric cells with template and format set */
+			v = (v === "&nbsp;") ? null : v;
 			d[ col.key ] = v;
 			return this._tmplWrappers[ this.id() + "_" + col.key ]
 				(d, this._jsrnd ? undefined : col.template);
