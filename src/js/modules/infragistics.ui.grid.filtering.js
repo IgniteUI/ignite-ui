@@ -1974,12 +1974,30 @@
 				$(".selector").%%WidgetName%%("destroy");
 			```
 			*/
-			var fc, gridId = this.grid.id(),
+			var fc, gridId = this.grid.id(), cols = this.grid.options.columns, i,
 				rootContainer = this.grid._rootContainer(),
 				block = rootContainer.find("#" + gridId + "_container_block"),
 				dialog = rootContainer.find("#" + gridId + "_container_dialog");
 			/* remove the filter row, and it will take care of unbinding all events, also remove all filtering dropdowns */
 			this.grid.container().find(".ui-iggrid-filterrow, .ui-iggrid-filterdd").remove();
+			/* In case of hierarchical grid dropdown containers are rendered outside child grid container */
+			if (this.element.closest(".ui-iggrid-root").length) {
+				for (i = 0; i < cols.length; i++) {
+					rootContainer
+						.find("#" + gridId + "_dd_" + cols[ i ].key)
+						.remove();
+				}
+			}
+			/* M.H. 1 Mar 2017 Fix for bug 229852: When igGridFiltering destroy method is called not all UI elements are destroyed. */
+			if (this.options.advancedModeEditorsVisible === false &&
+				this.options.mode === "advanced" &&
+				this.options.renderFilterButton === true) {
+				for (i = 0; i < cols.length; i++) {
+					rootContainer
+						.find("#" + gridId + "_dd_" + cols[ i ].key + "_button")
+						.remove();
+				}
+			}
 			/* and the advanced filter dialog and block area, if present (if Advanced filtering is enabled) */
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			block.remove();
