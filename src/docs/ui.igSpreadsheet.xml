@@ -199,8 +199,31 @@
     </event>
   </events>
   <classes>
-    <class name="spreadsheet" value="ui-spreadsheet">Get the class applied to main element: ui-spreadsheet.</class>
-    <class name="tooltip" value="ui-spreadsheet-tooltip ui-corner-all">Class applied to the tooltip element: ui-spreadsheet-tooltip ui-corner-all.</class>
+    <class name="columnHeaderArea" value="ui-igspreadsheet-columnheaderarea">Get the class applied to the element where the column headers are rendered.</class>
+    <class name="columnSplitter" value="ui-igspreadsheet-columnsplitter">Get the class applied to the vertical splitter bar that is shown when the worksheet is split horizontally.</class>
+    <class name="columnSplitterPreview" value="ui-igspreadsheet-columnsplitterpreview">Get the class applied to the element that is displayed while dragging the vertical column splitter.</class>
+    <class name="inputMessage" value="ui-igspreadsheet-inputmessage">Get the class applied to the element that represents the input message from the data validation of the current active cell.</class>
+    <class name="inputMessageContent" value="ui-igspreadsheet-inputmessage-content">Get the class applied to the content/body of the input message.</class>
+    <class name="inputMessageTitle" value="ui-igspreadsheet-inputmessage-title">Get the class applied to the title of the input message.</class>
+    <class name="rowHeaderArea" value="ui-igspreadsheet-rowheaderarea">Get the class applied to the element where the row headers are rendered.</class>
+    <class name="rowSplitter" value="ui-igspreadsheet-rowsplitter">Get the class applied to the horizontal splitter bar that is shown when the worksheet is split vertically.</class>
+    <class name="rowSplitterPreview" value="ui-igspreadsheet-rowsplitterpreview">Get the class applied to the element that is displayed while dragging the horizontal row splitter.</class>
+    <class name="selectAll" value="ui-igspreadsheet-selectall">Get the class applied to the select all button at the intersection between the row and column header areas.</class>
+    <class name="splitterIntersection" value="ui-igspreadsheet-splitterintersection">Get the class applied to to the element that is displayed while dragging the vertical column splitter.</class>
+    <class name="spreadsheet" value="ui-igspreadsheet">Get the class applied to the main element.</class>
+    <class name="tabAreaBackground" value="ui-igspreadsheet-tabareabackground">Get the class applied to the element behind the tab area.</class>
+    <class name="tabAreaBorder" value="ui-igspreadsheet-tabareaborder">Get the class applied to the element that separates the tab area from the spreadsheet pane area.</class>
+    <class name="tabAreaSplitter" value="ui-igspreadsheet-tabareasplitter">Get the class applied to the element between the tab area and the column scrollbar that is used to adjust the size of the tab area.</class>
+    <class name="tabItem" value="ui-igspreadsheet-tabitem">Get the class applied to the element that represents the tab for a worksheet.</class>
+    <class name="tabItemArea" value="ui-igspreadsheet-tabitemarea">Get the class applied to the element where the tab buttons and items are rendered.</class>
+    <class name="tabItemAreaActivateNextHiddenButton" value="ui-igspreadsheet-tabitemarea-activatenexthidden">Get the class applied to the tab item area button that is used to activate the next out of view tab.</class>
+    <class name="tabItemAreaActivatePreviousHiddenButton" value="ui-igspreadsheet-tabitemarea-activateprevioushidden">Get the class applied to the tab item area button that is used to activate the previous out of view tab.</class>
+    <class name="tabItemAreaAddNewButton" value="ui-igspreadsheet-tabitemarea-addnew">Get the class applied to the tab item area button that is used to create a new worksheet.</class>
+    <class name="tabItemAreaScrollFirstButton" value="ui-igspreadsheet-tabitemarea-scrollfirst">Get the class applied to the tab item area button that is used to scroll to the first tab.</class>
+    <class name="tabItemAreaScrollLastButton" value="ui-igspreadsheet-tabitemarea-scrolllast">Get the class applied to the tab item area button that is used to scroll to the last tab.</class>
+    <class name="tabItemAreaScrollNextButton" value="ui-igspreadsheet-tabitemarea-scrollnext">Get the class applied to the tab item area button that is used to scroll to the next tab.</class>
+    <class name="tabItemAreaScrollPreviousButton" value="ui-igspreadsheet-tabitemarea-scrollprevious">Get the class applied to the tab item area button that is used to scroll to the previous tab.</class>
+    <class name="tooltip" value="ui-igspreadsheet-tooltip ui-widget-content ui-corner-all">Get the class applied to the spreadsheet's tooltip.</class>
     <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">Get the class applied to main element, shown when the spreadsheet is opened in a non HTML5 compatible browser.</class>
   </classes>
   <methods>

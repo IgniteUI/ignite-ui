@@ -918,7 +918,7 @@ $(".selector").igCategoryChart("option", "transitionInDuration", 500);
 ]]></codeSamples>
     </option>
     <option name="transitionInEasingFunction" type="object" defValue="null">
-      <description>Gets or sets the easing function used for animating series plots when the chart is loading into view.</description>
+      <description>Gets or sets the easing function used for animating series plots when the chart is loading into view<![CDATA[<br/>]]>	This can be set to one of the known values "linear" or "cubic," or it can be set to an easing function which takes a single numeric parameter and returns a number.</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igCategoryChart({
@@ -1223,7 +1223,7 @@ $(".selector").igCategoryChart({
 ]]></codeSamples>
     </option>
     <option name="xAxisGap" type="number" defValue="0">
-      <description>Gets or sets the amount of space between adjacent categories for the X-axis.<![CDATA[<br/>]]>	The gap is silently clamped to the range [0, inf] when used.</description>
+      <description>Gets or sets the amount of space between adjacent categories for the X-axis.<![CDATA[<br/>]]>	The gap is silently clamped to the range [0, 1] when used.</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igCategoryChart({

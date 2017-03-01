@@ -250,6 +250,117 @@
 						var labelFormatterFirstColumn = groupBySettings[0].groupLabelFormatter;
 					 ]]></codeSamples>
         </option>
+        <option name="groupSummaries" type="array" elementType="object" defValue="[]">
+          <description>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+          <children>
+            <option name="format" type="bool" defValue="null">
+              <description>Enables/disables the use of formatted result depending on the column the summary is applied to. <![CDATA[<br/>]]>								If a column doesn't have formmater specified, no formatter will be applied to the summary result as well.</description>
+              <codeSamples><![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [{
+										name: "GroupBy",
+										columnSettings: [{
+											columnKey: "ListPrice",
+											groupSummaries: [{
+												summaryFunction: "Sum",
+												format: "currency"
+											}]
+										}]
+									}]
+								});
+							 ]]></codeSamples>
+            </option>
+            <option name="label" type="string" defValue="">
+              <description>Label for the summary result.</description>
+              <codeSamples><![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [{
+										name: "GroupBy",
+										columnSettings: [{
+											columnKey: "ListPrice",
+											groupSummaries: [{
+												summaryFunction: "Avg",
+												label: "Average = "
+											}]
+										}]
+									}]
+								});
+							 ]]></codeSamples>
+            </option>
+            <option name="summaryFunction" type="enumeration" defValue="null">
+              <choices>
+                <choice name="string" type="string">
+                  <description>the name of the summary that will be used.</description>
+                </choice>
+                <choice name="function" type="function">
+                  <description>function that will be used as a summary.</description>
+                </choice>
+              </choices>
+              <description>Specifies the summary name or function that will be applied.</description>
+              <codeSamples><![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [
+										{
+											name: "GroupBy",
+											columnSettings: [
+												{
+													columnKey: "Color",
+													isGroupBy: true
+												},
+												{
+													columnKey: "ListPrice",
+													isGroupBy: true,
+													groupSummaries: [
+														{
+															summaryFunction: "avg", label: "Average = "
+														},
+														{
+															//	Set a custom function to calculate the difference between
+															//	the minimum and the maximum values in the group
+															summaryFunction: function(data) {
+																var valuesList = data.array, min = valuesList[0], max = valuesList[0];
+																for(i = 1; i < valuesList.length; i++) {
+																	if(valuesList[i] < min)	min = valuesList[i];
+																	if(valuesList[i] > max)	max = valuesList[i];
+																}
+																return (max - min);
+															},
+															label: "Delta = "
+														}
+													]
+												}
+											]
+										}
+									]
+								});
+							 ]]></codeSamples>
+            </option>
+            <option name="summaryTemplate" type="string" defValue="{label}{result}">
+              <description>Template specifying how the label and the result from the summary should be displayed.</description>
+              <codeSamples><![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [{
+										name: "GroupBy",
+										columnSettings: [{
+											columnKey: "ListPrice",
+											groupSummaries: [{
+												summaryFunction: "Count",
+												label: " in stock",
+												summaryTemplate: "{result}{label}"
+											}]
+										}]
+									}]
+								});
+							 ]]></codeSamples>
+            </option>
+          </children>
+        </option>
         <option name="isGroupBy" type="bool" defValue="false">
           <description>Specifies the initial column grouped state.</description>
           <codeSamples><![CDATA[ 
@@ -776,6 +887,90 @@
 				//	Set
 				$(".selector").igGridGroupBy("option", "groupedRowTextTemplate", "Cost $ ${val} (Count: ${count})");
 			 ]]></codeSamples>
+    </option>
+    <option name="groupSummaries" type="enumeration" elementType="object" defValue="[]">
+      <description>Specifies default summaries that will appear when grouping by a column on the bottom of each group as a row.				This option has a lower priority than the groupSummaries defined under columnSettings for each column.
+				All default summaries are defined under $.ig.util.defaultSummaryMethods.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "GroupBy",
+							groupByDialogContainment : "window"
+						}
+					]
+				});
+				//Get
+				var groupByDialogContainment = $(".selector").igGridGroupBy("option", "groupByDialogContainment");
+			 ]]></codeSamples>
+      <children>
+        <option name="format" type="bool" defValue="null">
+          <description>Enables/disables the use of formatted result depending on the column the summary is applied to. <![CDATA[<br/>]]>						If a column doesn't have formmater specified, no formatter will be applied to the summary result as well.</description>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [{
+								name: "GroupBy",
+								groupSummaries: [{
+									summaryFunction: "Sum",
+									format: "currency"
+								}]
+							}]
+						});
+					 ]]></codeSamples>
+        </option>
+        <option name="label" type="string" defValue="">
+          <description>Label for the summary result.</description>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [{
+								name: "GroupBy",
+								groupSummaries: [{
+									summaryFunction: "Avg",
+									label: "Average = "
+								}]
+							}]
+						});
+					 ]]></codeSamples>
+        </option>
+        <option name="summaryFunction" type="string" defValue="">
+          <description>Specifies the summary name that will be applied to the appropriate column.<![CDATA[<br/>]]><![CDATA[<br/>]]>					count  Calculate the number of records in the group. Corresponding function: $.ig.util.summaries.count<![CDATA[<br/>]]>					min   Calculate the minimum value for column in the group. Corresponding function: $.ig.util.summaries.min<![CDATA[<br/>]]>					max  Calculate the minimum value for column in the group. Corresponding function: $.ig.util.summaries.max<![CDATA[<br/>]]>					sum  Calculate the sum of the elements for column in the group. Corresponding function: $.ig.util.summaries.sum<![CDATA[<br/>]]>					avg  Calculate the avarage value for column in the group. Corresponding function: $.ig.util.summaries.avg.</description>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [{
+								name: "GroupBy",
+								groupSummaries: [
+									{
+										summaryFunction: "Sum",	label: "Sum = "
+									},
+									{
+										summaryFunction: "Count", label: "Count = "
+									}
+								]
+							}]
+						});
+					 ]]></codeSamples>
+        </option>
+        <option name="summaryTemplate" type="string" defValue="{label}{value}">
+          <description>Template specifying how the label and the result from the summary should be displayed.</description>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [{
+								name: "GroupBy",
+								groupSummaries: [{
+									summaryFunction: "Count",
+									label: " in stock",
+									summaryTemplate: "{result}{label}"
+								}]
+							}]
+						});
+					 ]]></codeSamples>
+        </option>
+      </children>
     </option>
     <option name="indentation" type="number" defValue="30">
       <description>Specifies the indentation for a grouped row. If several columns are grouped, the total indentation will grow.</description>
@@ -1895,6 +2090,11 @@
     <class name="groupByExpandColumn" value="ui-iggrid-expandcolumn">Classes applied to the groupBy expander TD cell.</class>
     <class name="groupByLastEmptyCell" value="ui-iggrid-last-emptycell">Classes which are added to the last empty cell before expander cell.</class>
     <class name="groupByRemoveButton" value="ui-icon ui-icon-circle-close ui-iggrid-groupbyremovebutton">Classses applied to the remove button that appears for every column label that's dropped in the groupBy area. The button appears on hover.</class>
+    <class name="groupBySummaryColumn" value="ui-iggrid-summarycolumn">Classes applied to the groupBy summary TD cell.</class>
+    <class name="groupBySummaryEmptyCellColumn" value="ui-iggrid-summaryemptycellcolumn">Classes applied to the groupBy summary empty TD cell.</class>
+    <class name="groupBySummaryIcon" value="ui-icon ui-icon-calculator ui-iggrid-groupsummary-icon">
+    </class>
+    <class name="groupBySummaryIconColumn" value="ui-iggrid-summaryiconcolumn">Classes applied to the groupBy summary icon TD cell.</class>
     <class name="groupedColumnLabel" value="ui-iggrid-groupedcolumnlabel ui-state-default">Classes applied to the LI which is rendered in the GroupBy area, when a column header is dropped there.</class>
     <class name="groupedColumnLabelRightEdge" value="ui-iggrid-groupbylabelrightedge">Classes applied to the right edge of a groupBy column label, when it's in the middle of the bread-crumb.</class>
     <class name="groupedColumnLabelRightEdgeEnd" value="ui-iggrid-groupbylabelrightedgeend">Classes applied to the right edge of the groupBy area bread-crumb labels, when there are no more labels to the right. so that it appears as triangle.</class>
@@ -1905,6 +2105,7 @@
     <class name="modalDialogLayoutsContainer" value="ui-iggrid-groupby-dialog-layoutscontainer">Classes which are applied to the layouts container in the GroupBy Dialog.</class>
     <class name="modalDialogTreeContainer" value="ui-iggrid-groupby-dialog-tree">Classes which are applied to the container of layout tree in GroupBy Dialog.</class>
     <class name="nonGroupRowEmptyCell" value="ui-iggrid-nongrouprowemptycell">Classes applied to every cell that's rendered in front of a data cell, which is not a grouped row. this is necessary so that data rows and grouped rows align well.</class>
+    <class name="summaryRow" value="ui-iggrid-summaryrow">Classes applied to every summary row TR.</class>
   </classes>
   <methods>
     <method name="checkColumnIsGrouped">
