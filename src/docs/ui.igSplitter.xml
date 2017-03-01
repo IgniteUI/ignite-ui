@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igSplitter" version="17.1.20171.477">
+<widget name="ui.igSplitter" version="17.1.20171.550">
   <overview>
     <description><![CDATA[<p>The splitter is a widget based on jQuery UI that manages layout into two panels with split bar and provides the end user with a rich interaction functionality including the ability to expand/collapse panel, and resize panels via split bar.</p>]]></description>
     <screenshot src="images/igSplitter.png" />

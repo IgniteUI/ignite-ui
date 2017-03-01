@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igCategoryChart" version="17.1.20171.477">
+<widget name="ui.igCategoryChart" version="17.1.20171.550">
   <overview>
     <description><![CDATA[ 
 <p>The igCategoryChart is a lightweight, highly performant chart. This chart can be easily configured to display category data using an extremely simple and intuitive API. All you need to do is bind your data (a collection or a collection of collections) and the chart takes care of everything else.</p>
