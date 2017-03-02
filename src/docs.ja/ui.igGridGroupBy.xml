@@ -254,6 +254,125 @@
 			    var labelFormatterFirstColumn = groupBySettings[0].groupLabelFormatter; 
           ]]></codeSamples>
         </option>
+        <option name="groupSummaries" type="array" elementType="object" defValue="[]">
+          <description>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+          <children>
+            <option name="format" type="bool" defValue="null">
+              <description>集計に適用される列に基づいて書式設定された結果の使用を有効/無効にします。<![CDATA[<br/>]]>								列に formatter が指定されていない場合、集計結果にも formatter が適用されません。</description>
+              <codeSamples>
+                <![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [{
+										name: "GroupBy",
+										columnSettings: [{
+											columnKey: "ListPrice",
+											groupSummaries: [{
+												summaryFunction: "Sum",
+												format: "currency"
+											}]
+										}]
+									}]
+								});
+							 ]]>
+              </codeSamples>
+            </option>
+            <option name="label" type="string" defValue="">
+              <description>集計結果のラベル。</description>
+              <codeSamples>
+                <![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [{
+										name: "GroupBy",
+										columnSettings: [{
+											columnKey: "ListPrice",
+											groupSummaries: [{
+												summaryFunction: "Avg",
+												label: "Average = "
+											}]
+										}]
+									}]
+								});
+							 ]]>
+              </codeSamples>
+            </option>
+            <option name="summaryFunction" type="enumeration" defValue="null">
+              <choices>
+                <choice name="string" type="string">
+                  <description>使用される集計の名前。</description>
+                </choice>
+                <choice name="function" type="function">
+                  <description>集計として使用される関数。</description>
+                </choice>
+              </choices>
+              <description>適用される集計名または関数を指定します。</description>
+              <codeSamples>
+                <![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [
+										{
+											name: "GroupBy",
+											columnSettings: [
+												{
+													columnKey: "Color",
+													isGroupBy: true
+												},
+												{
+													columnKey: "ListPrice",
+													isGroupBy: true,
+													groupSummaries: [
+														{
+															summaryFunction: "avg", label: "Average = "
+														},
+														{
+															//	Set a custom function to calculate the difference between
+															//	the minimum and the maximum values in the group
+															summaryFunction: function(data) {
+																var valuesList = data.array, min = valuesList[0], max = valuesList[0];
+																for(i = 1; i < valuesList.length; i++) {
+																	if(valuesList[i] < min)	min = valuesList[i];
+																	if(valuesList[i] > max)	max = valuesList[i];
+																}
+																return (max - min);
+															},
+															label: "Delta = "
+														}
+													]
+												}
+											]
+										}
+									]
+								});
+							 ]]>
+              </codeSamples>
+            </option>
+            <option name="summaryTemplate" type="string" defValue="{label}{result}">
+              <description>ラベルおよび集計の結果が表示される方法を指定するテンプレート。</description>
+              <codeSamples>
+                <![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [{
+										name: "GroupBy",
+										columnSettings: [{
+											columnKey: "ListPrice",
+											groupSummaries: [{
+												summaryFunction: "Count",
+												label: " in stock",
+												summaryTemplate: "{result}{label}"
+											}]
+										}]
+									}]
+								});
+							 ]]>
+              </codeSamples>
+            </option>
+          </children>
+        </option>
         <option name="isGroupBy" type="bool" defValue="false">
           <description>デフォルトで列をグループ化するかどうかを指定します。</description>
           <codeSamples><![CDATA[           
@@ -805,6 +924,102 @@
 		    //	Set
 		    $(".selector").igGridGroupBy("option", "groupedRowTextTemplate", "Cost $ ${val} (Count: ${count})");
       ]]></codeSamples>
+    </option>
+    <option name="groupSummaries" type="enumeration" elementType="object" defValue="[]">
+      <description>
+        列によってグループ化するときに各グループの下部に行として表示されるデフォルト集計を指定します。				このオプションは、各列の columnSettings で定義される groupSummaries より優先度が低くなります。
+        すべてのデフォルト集計が $.ig.util.defaultSummaryMethods で定義されます。
+      </description>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "GroupBy",
+							groupByDialogContainment : "window"
+						}
+					]
+				});
+				//Get
+				var groupByDialogContainment = $(".selector").igGridGroupBy("option", "groupByDialogContainment");
+			 ]]>
+      </codeSamples>
+      <children>
+        <option name="format" type="bool" defValue="null">
+          <description>集計に適用される列に基づいて書式設定された結果の使用を有効/無効にします。 <![CDATA[<br/>]]>						列に formatter が指定されていない場合、集計結果にも formatter が適用されません。</description>
+          <codeSamples>
+            <![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [{
+								name: "GroupBy",
+								groupSummaries: [{
+									summaryFunction: "Sum",
+									format: "currency"
+								}]
+							}]
+						});
+					 ]]>
+          </codeSamples>
+        </option>
+        <option name="label" type="string" defValue="">
+          <description>集計結果のラベル。</description>
+          <codeSamples>
+            <![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [{
+								name: "GroupBy",
+								groupSummaries: [{
+									summaryFunction: "Avg",
+									label: "Average = "
+								}]
+							}]
+						});
+					 ]]>
+          </codeSamples>
+        </option>
+        <option name="summaryFunction" type="string" defValue="">
+          <description>適切な列に適用される集計名を指定します。<![CDATA[<br/>]]><![CDATA[<br/>]]>					count  グループにあるレコードの数を計算します。相対する関数: $.ig.util.summaries.count<![CDATA[<br/>]]>					min   グループの列の最小値を計算します。相対する関数: $.ig.util.summaries.min<![CDATA[<br/>]]>					max  グループの列の最大値を計算します。相対する関数: $.ig.util.summaries.max<![CDATA[<br/>]]>					sum  グループの列の要素の合計を計算します。相対する関数: $.ig.util.summaries.sum<![CDATA[<br/>]]>					avg  グループの列の平均値を計算します。相対する関数: $.ig.util.summaries.avg</description>
+          <codeSamples>
+            <![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [{
+								name: "GroupBy",
+								groupSummaries: [
+									{
+										summaryFunction: "Sum",	label: "Sum = "
+									},
+									{
+										summaryFunction: "Count", label: "Count = "
+									}
+								]
+							}]
+						});
+					 ]]>
+          </codeSamples>
+        </option>
+        <option name="summaryTemplate" type="string" defValue="{label}{value}">
+          <description>ラベルおよび集計の結果が表示される方法を指定するテンプレート。</description>
+          <codeSamples>
+            <![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [{
+								name: "GroupBy",
+								groupSummaries: [{
+									summaryFunction: "Count",
+									label: " in stock",
+									summaryTemplate: "{result}{label}"
+								}]
+							}]
+						});
+					 ]]>
+          </codeSamples>
+        </option>
+      </children>
     </option>
     <option name="indentation" type="number" defValue="30">
       <description>グループ化された行の字下げを指定します。複数の列がグループ化された場合、全体の字下げは大きくなります。</description>
@@ -1929,6 +2144,11 @@
     <class name="groupByExpandColumn" value="ui-iggrid-expandcolumn">groupBy 展開 TD セルに適用されるクラス。</class>
     <class name="groupByLastEmptyCell" value="ui-iggrid-last-emptycell">展開セルの前に以前の空のセルに追加されるクラス。</class>
     <class name="groupByRemoveButton" value="ui-icon ui-icon-circle-close ui-iggrid-groupbyremovebutton">groupBy 領域でドロップされる各列ラベルに対して表示される削除ボタンに適用されるクラス。ボタンはホバーで表示されます。</class>
+    <class name="groupBySummaryColumn" value="ui-iggrid-summarycolumn">groupBy 集計 TD セルに適用されるクラス。</class>
+    <class name="groupBySummaryEmptyCellColumn" value="ui-iggrid-summaryemptycellcolumn">groupBy 集計の空 TD セルに適用されるクラス。</class>
+    <class name="groupBySummaryIcon" value="ui-icon ui-icon-calculator ui-iggrid-groupsummary-icon">
+    </class>
+    <class name="groupBySummaryIconColumn" value="ui-iggrid-summaryiconcolumn">groupBy 集計のアイコン TD セルに適用されるクラス。</class>
     <class name="groupedColumnLabel" value="ui-iggrid-groupedcolumnlabel ui-state-default">列ヘッダーがそこにドロップされる場合に、groupBy 領域で描画される LI に適用されるクラス。</class>
     <class name="groupedColumnLabelRightEdge" value="ui-iggrid-groupbylabelrightedge">bread-crumb の中間にある場合に、groupBy 列ラベルの右端に適用されるクラス。</class>
     <class name="groupedColumnLabelRightEdgeEnd" value="ui-iggrid-groupbylabelrightedgeend">右側にそれ以上のラベルがない場合に、三角形に表示されるように groupBy 領域の bread-crumb ラベルの右端に適用されるクラス。</class>
@@ -1939,6 +2159,7 @@
     <class name="modalDialogLayoutsContainer" value="ui-iggrid-groupby-dialog-layoutscontainer">グループ化ダイアログのレイアウト コンテナーに適用されるクラス。</class>
     <class name="modalDialogTreeContainer" value="ui-iggrid-groupby-dialog-tree">グループ化ダイアログのレイアウト ツリーのコンテナーに適用されるクラス。</class>
     <class name="nonGroupRowEmptyCell" value="ui-iggrid-nongrouprowemptycell">グループ化された行ではなく、データ セルの前で描画される全てのセルに適用されるクラス。これは、データ行とグループ化された行を適切に整列させるために必要です。</class>
+    <class name="summaryRow" value="ui-iggrid-summaryrow">すべての集計行 TR に適用されるクラス。</class>
   </classes>
   <methods>
     <method name="checkColumnIsGrouped">

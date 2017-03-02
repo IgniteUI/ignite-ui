@@ -198,9 +198,31 @@
     </event>
   </events>
   <classes>
-    <class name="spreadsheet" value="ui-spreadsheet">メイン要素に適用されるクラスを取得します: ui-spreadsheet。</class>
-    <class name="tooltip" value="ui-spreadsheet-tooltip ui-corner-all">ツールチップ要素に適用されるクラス: ui-spreadsheet-tooltip ui-corner-all。</class>
-    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">スプレッドシートを HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラスを取得します。</class>
+    <class name="columnHeaderArea" value="ui-igspreadsheet-columnheaderarea">列ヘッダーが描画される要素に適用されるクラスを取得します。</class>
+    <class name="columnSplitter" value="ui-igspreadsheet-columnsplitter">ワークシートが水平方向に分割された場合に表示される垂直のスプリッター バーに適用されるクラスを取得します。</class>
+    <class name="columnSplitterPreview" value="ui-igspreadsheet-columnsplitterpreview">垂直の列スプリッターをドラッグするときに表示される要素に適用されるクラスを取得します。</class>
+    <class name="inputMessage" value="ui-igspreadsheet-inputmessage">現在のアクティブなセルのデータ検証からの入力メッセージを表す要素に適用されるクラスを取得します。</class>
+    <class name="inputMessageContent" value="ui-igspreadsheet-inputmessage-content">入力メッセージのコンテンツおよび本体に適用されるクラスを取得します。</class>
+    <class name="inputMessageTitle" value="ui-igspreadsheet-inputmessage-title">入力メッセージのタイトルに適用されるクラスを取得します。</class>
+    <class name="rowHeaderArea" value="ui-igspreadsheet-rowheaderarea">行ヘッダーが描画される要素に適用されるクラスを取得します。</class>
+    <class name="rowSplitter" value="ui-igspreadsheet-rowsplitter">ワークシートが垂直方向に分割された場合に表示される水平のスプリッター バーに適用されるクラスを取得します。</class>
+    <class name="rowSplitterPreview" value="ui-igspreadsheet-rowsplitterpreview">水平の行スプリッターをドラッグするときに表示される要素に適用されるクラスを取得します。</class>
+    <class name="selectAll" value="ui-igspreadsheet-selectall">行および列ヘッダー領域の交差にある [すべて選択] ボタンに適用されるクラスを取得します。</class>
+    <class name="splitterIntersection" value="ui-igspreadsheet-splitterintersection">垂直の列スプリッターをドラッグするときに表示される要素に適用されるクラスを取得します。</class>
+    <class name="spreadsheet" value="ui-igspreadsheet">メイン要素に適用されるクラスを取得します。</class>
+    <class name="tabAreaBackground" value="ui-igspreadsheet-tabareabackground">タブ領域の後ろにある要素に適用されるクラスを取得します。</class>
+    <class name="tabAreaBorder" value="ui-igspreadsheet-tabareaborder">タブ領域およびスプレッドシート ペイン領域を分割する要素に適用されるクラスを取得します。</class>
+    <class name="tabAreaSplitter" value="ui-igspreadsheet-tabareasplitter">タブ領域のサイズを変更するタブ領域および列スクロールバーの間にある要素に適用されるクラスを取得します。</class>
+    <class name="tabItem" value="ui-igspreadsheet-tabitem">ワークシートのタブを表す要素に適用されるクラスを取得します。</class>
+    <class name="tabItemArea" value="ui-igspreadsheet-tabitemarea">タブ ボタンおよび項目が描画される要素に適用されるクラスを取得します。</class>
+    <class name="tabItemAreaActivateNextHiddenButton" value="ui-igspreadsheet-tabitemarea-activatenexthidden">次のビューから出るタブをアクティブ化するために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</class>
+    <class name="tabItemAreaActivatePreviousHiddenButton" value="ui-igspreadsheet-tabitemarea-activateprevioushidden">以前のビューから出るタブをアクティブ化するために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</class>
+    <class name="tabItemAreaAddNewButton" value="ui-igspreadsheet-tabitemarea-addnew">新しいワークシートを作成するために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</class>
+    <class name="tabItemAreaScrollFirstButton" value="ui-igspreadsheet-tabitemarea-scrollfirst">最初のタブにスクロールするために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</class>
+    <class name="tabItemAreaScrollLastButton" value="ui-igspreadsheet-tabitemarea-scrolllast">最後のタブにスクロールするために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</class>
+    <class name="tabItemAreaScrollNextButton" value="ui-igspreadsheet-tabitemarea-scrollnext">次のタブにスクロールするために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</class>
+    <class name="tabItemAreaScrollPreviousButton" value="ui-igspreadsheet-tabitemarea-scrollprevious">以前のタブにスクロールするために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</class>
+    <class name="tooltip" value="ui-igspreadsheet-tooltip ui-widget-content ui-corner-all">スプレッドシートのツールチップに適用されるクラスを取得します。</class>
   </classes>
   <methods>
     <method name="destroy">

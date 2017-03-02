@@ -917,7 +917,7 @@ $(".selector").igCategoryChart("option", "transitionInDuration", 500);
 ]]></codeSamples>
     </option>
     <option name="transitionInEasingFunction" type="object" defValue="null">
-      <description>チャートがビューに読み込まれているときにシリーズ プロットのアニメーションに使用されるイージング関数を取得または設定します。</description>
+      <description>チャートがビューに読み込まれているときにシリーズ プロットのアニメーションに使用されるイージング関数を取得または設定します。<![CDATA[<br/>]]>	既知の値 linear または cubic のいずれかに設定することができます。または、単一の数値パラメーターを取得し、数値を返すイージング関数に設定することもできます。</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igCategoryChart({
@@ -1222,7 +1222,7 @@ $(".selector").igCategoryChart({
 ]]></codeSamples>
     </option>
     <option name="xAxisGap" type="number" defValue="0">
-      <description>X 軸の隣接カテゴリ間のスペースの量を取得または設定します。<![CDATA[<br/>]]>	間隔は範囲 [0, inf] にサイレントで固定されます。</description>
+      <description>X 軸の隣接カテゴリ間のスペースの量を取得または設定します。<![CDATA[<br/>]]>	間隔は範囲 [0, 1] にサイレントで固定されます。</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igCategoryChart({
