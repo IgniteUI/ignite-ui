@@ -194,7 +194,7 @@
 		_filteringApplied: function () {
 			/* returns whether filtering is applied */
 			var ds = this.grid.dataSource, expr = ds.settings.filtering.expressions;
-			if (this.options.type === "local") {
+			if (this.options && this.options.type === "local") {
 				return ds._filter;
 			}
 			return expr && expr.length;
