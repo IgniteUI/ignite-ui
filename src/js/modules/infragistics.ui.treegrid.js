@@ -731,10 +731,12 @@
 			} else if (this.options.autoGenerateColumns) {
 				schema = {};
 				schema.fields = [];
-				if (this.options.dataSource && this.options.dataSource.length &&
-						this.options.dataSource.length > 0 &&
-						$.type(this.options.dataSource) === "array") {
-					rec = this.options.dataSource[ 0 ];
+				if ($.type(ds) === "string" && this.dataSource) {
+					ds = this.dataSource.data();
+				}
+				if (ds && ds.length &&
+						$.type(ds) === "array") {
+					rec = ds[ 0 ];
 					for (prop in rec) {
 						if (rec.hasOwnProperty(prop)) {
 							/* if the column isn't already defined in the columns collection */
