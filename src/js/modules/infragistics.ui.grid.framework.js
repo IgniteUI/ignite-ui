@@ -10650,7 +10650,7 @@
 						tr = vd[ i ][ 0 ].parentNode;
 
 					    // H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"
-						tr.className = (((i + this._startRowIndex) % 2 !== 0 && this.options.alternateRowStyles) ?
+						tr.className = (this.options.alternateRowStyles && (iRow % 2) ?
 							"ui-iggrid-virtualrow ui-ig-altrecord" : "ui-iggrid-virtualrow");
 						if (data[ iRow ]) {
 							/*jscs:disable*/
@@ -10674,7 +10674,7 @@
 						}
 
 					    // H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"
-						tr.className = (((i + this._startRowIndex) % 2 !== 0 && this.options.alternateRowStyles) ?
+						tr.className = (this.options.alternateRowStyles && (iRow % 2) ?
 							"ui-iggrid-virtualrow ui-ig-altrecord" : "ui-iggrid-virtualrow");
 						if (data[ iRow ]) {
 							/*jscs:disable*/
