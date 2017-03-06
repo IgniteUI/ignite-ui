@@ -10319,7 +10319,14 @@
 						html += tr.outerHTML;
 					});
 					$("<thead>" + html + "</thead>").appendTo($table);
-					$table.find(">thead>tr").children("th,td").css("width", "");
+					$trs = $table.find(">thead>tr");
+					/* M.H. 6 Mar 2017 Fix for bug 233505: Auto-sizing of the columns doesn't take into account the header text size if there are hidden columns on Safari */
+					$trs.children("th,td").css("width", "");
+					if ($.ig.util.isSafari) {
+						$trs.each(function(ind, tr) {
+							tr.style.display = "";
+						});
+					}
 				}
 			}
 			/* M.H. 17 June 2015 Fix for bug 201194: When the grid has height the
