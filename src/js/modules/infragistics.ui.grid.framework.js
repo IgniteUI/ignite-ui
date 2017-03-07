@@ -9732,9 +9732,6 @@
 					this._updateVerticalScrollbarCellPadding();
 				}
 			}
-			if (hasWidthInPercent && hasVirtualization) {
-				this._updateVerticalScrollbarCellPadding();
-			}
 			/* M.H. 6 Jun 2016 Fix for bug 220191: When rowselectors are enabled and grid width is greater than sum of column widths and autofitLastColumn is true horizontal scrollbar is shown */
 			this._trigger("_lastColumnWidthAutoAdjusted", null, {
 				specialColumnsWidth: specialColumnsWidth
