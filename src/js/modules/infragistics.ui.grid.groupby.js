@@ -5604,11 +5604,13 @@
 			return summaryFunctions;
 		},
 		_getApplicableSummaries: function (colType, summaries, defaultSummaries) {
-			var i, defaultSummary, defaultSummarySetting, customSummarySetting, compareFunc,
+			var i, defaultSummary, defaultSummarySetting, customSummarySetting, getDefaultSummaryByName,
 				summaryFunctions = [];
 
-			compareFunc = function (target) {
-				return target.name.toLowerCase() === summaries[ i ].summaryFunction.toLowerCase();
+			getDefaultSummaryByName = function (name) {
+				return defaultSummaries.filter(function (target) {
+					return target.name.toLowerCase() === name.toLowerCase();
+				});
 			};
 
 			for (i = 0; i < summaries.length; i++) {
@@ -5622,13 +5624,11 @@
 
 					summaryFunctions.push($.extend(customSummarySetting, summaries[ i ]));
 				} else if (typeof summaries[ i ].summaryFunction === "string") {
-					defaultSummary = defaultSummaries.filter(compareFunc);
+					defaultSummary = getDefaultSummaryByName(summaries[ i ].summaryFunction);
 					if (!defaultSummary.length) {
 						summaryFunctions.push(summaries[ i ]);
-						continue;
-					}
-					if (defaultSummary[ 0 ].dataType === "any" ||
-							defaultSummary[ 0 ].dataType.indexOf(colType) !== -1) {
+					} else if (defaultSummary[ 0 ].dataType === "any" ||
+								defaultSummary[ 0 ].dataType.indexOf(colType) !== -1) {
 						defaultSummarySetting = {
 							summaryFunction: defaultSummary[ 0 ].name,
 							label: defaultSummary[ 0 ].label,
@@ -5644,7 +5644,7 @@
 			return summaryFunctions;
 		},
 		_generateSummariesSettings: function () {
-			var i, columnDefault, columnSetting, summaries, resSummariesSettings, compareFunc,
+			var i, columnDefault, columnSetting, summaries, resSummariesSettings, getColSettingsByKey,
 				bEmptySummaries = true,
 				cols = this.grid.options.columns,
 				colSettings = this.options.columnSettings ? this.options.columnSettings : [],
@@ -5683,12 +5683,14 @@
 			}
 
 			/* Take into account the groupSummaries from the columnSettings for each column */
-			compareFunc = function (target) {
-				return target.columnKey === cols[ i ].key;
+			getColSettingsByKey = function (colKey) {
+				return colSettings.filter(function (target) {
+					return target.columnKey === colKey;
+				});
 			};
 
 			for (i = 0; i < cols.length; i++) {
-				columnSetting = colSettings.filter(compareFunc);
+				columnSetting = getColSettingsByKey(cols[ i ].key);
 
 				/* If there are not column settings for that column skip and use the default ones */
 				if (!columnSetting.length) {
