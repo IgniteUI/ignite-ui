@@ -3736,6 +3736,9 @@
 		},
 		_closeEditingForRow: function (colElements) {
 			var i, colKey, editor, provider, providerWrapper;
+			if ($.ig.util.isIE && document.activeElement) {
+				document.activeElement.blur();
+			}
 			for (i = 0; i < colElements.length; i++) {
 				colKey = colElements[ i ].colKey;
 				editor = this._providerForKey(colKey);
