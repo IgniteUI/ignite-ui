@@ -1,6 +1,7 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
+	<meta charset="utf-8" /> 
     <link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
     
 	<script type="text/javascript" src="DB.js"></script>
@@ -98,6 +99,7 @@
 			$grid = $('#' + id);
 			$grid.find('>tbody>tr[data-id=0]>td:first').click();
 			dr = $grid.data("igGrid").dataSource.data()[1];
+			console.log(typeof $grid.data("igGrid"));
 			dr["UnitsInStock"] = "test1";
 			$grid.igGridUpdating('updateRow', 1, dr);
 			ok($grid.igGridUpdating('isEditing'), "Test whether grid is in editing mode");
@@ -263,12 +265,11 @@
                                 summaryOperands: [
                                     {
                                         type: "count",
-                                        rowDisplayLabel: "My count",
-                                        decimalDisplay: 0
+                                        rowDisplayLabel: "My count"
                                     },
                                     {
                                         type: "sum",
-                                        decimalDisplay: 3
+                                        format: "currency"
                                     }
                                 ]
                             }
@@ -358,6 +359,7 @@
 		TestGrid5();
 		TestGrid6();
 		TestGrid7();
+		TestGrid8();
 
             function TestGrid2() {
             module("igGridSummaries - Local Data Source - Fixed Footers Disabled, Fixed Headers - Default Settings", {
@@ -437,11 +439,11 @@
                 CheckWidths(hCols, fCols, "Width of the header for headers and footers should be equal");
                 CheckDropDownButtonsRendered('grid1', 'ONLY first row should have rendered dropdown buttons in each cell');
 
-                CheckColumn('grid1', 'ProductID', 'number', adventureWorks, 2);
-                CheckColumn('grid1', 'ReorderPoint', 'number', adventureWorks, 2);
-                CheckColumn('grid1', 'ListPrice', 'number', adventureWorks, 2);
-                CheckColumn('grid1', 'SellStartDate', 'date', adventureWorks, 2);
-                CheckColumn('grid1', 'Name', 'string', adventureWorks, 2);
+                CheckColumn('grid1', 'ProductID', 'number', adventureWorks);
+                CheckColumn('grid1', 'ReorderPoint', 'number', adventureWorks);
+                CheckColumn('grid1', 'ListPrice', 'number', adventureWorks);
+                CheckColumn('grid1', 'SellStartDate', 'date', adventureWorks);
+                CheckColumn('grid1', 'Name', 'string', adventureWorks);
 
                 //CheckWidths(fCols, tds0);
                 //alert($(tds0[ind]).outerWidth() + ' ' + $(hCols[ind]).outerWidth());
@@ -576,10 +578,10 @@
 
                 
                 /* Check summary calculation */
-                CheckColumn('grid1', 'ProductID', ['count', 'min', 'max', 'sum'], adventureWorks, 2);
-                CheckColumn('grid1', 'ReorderPoint', ['count', 'min', 'max', 'sum'], adventureWorks, 2);
-                //CheckColumn('grid1', 'ListPrice', 'number', adventureWorks, 2);
-                CheckColumn('grid1', 'Name', ['count'], adventureWorks, 2);
+                CheckColumn('grid1', 'ProductID', ['count', 'min', 'max', 'sum'], adventureWorks);
+                CheckColumn('grid1', 'ReorderPoint', ['count', 'min', 'max', 'sum'], adventureWorks);
+                //CheckColumn('grid1', 'ListPrice', 'number', adventureWorks);
+                CheckColumn('grid1', 'Name', ['count'], adventureWorks);
                 /* //Check summary calculation */
 
                 ClickDropdownMethodsTestResult('grid1', 'ProductID', ['avg'], 5, 500, 
@@ -612,11 +614,11 @@
                         'Height should be 500'
                 );
                 
-                CheckColumn('grid1', 'ProductID', 'number', adventureWorks, 2);
-                CheckColumn('grid1', 'ReorderPoint', 'number', adventureWorks, 2);
-                CheckColumn('grid1', 'ListPrice', 'number', adventureWorks, 2);
-                CheckColumn('grid1', 'SellStartDate', 'date', adventureWorks, 2);
-                CheckColumn('grid1', 'Name', 'string', adventureWorks, 2);
+                CheckColumn('grid1', 'ProductID', 'number', adventureWorks);
+                CheckColumn('grid1', 'ReorderPoint', 'number', adventureWorks);
+                CheckColumn('grid1', 'ListPrice', 'number', adventureWorks);
+                CheckColumn('grid1', 'SellStartDate', 'date', adventureWorks);
+                CheckColumn('grid1', 'Name', 'string', adventureWorks);
             });
             
             test(testId_6, function () {
@@ -821,16 +823,6 @@
                     if (dataType !== 'number') {
                         return true; // continue
                     }
-
-                    $.each(allowedMethods, function (methodInd, method) {
-                        value = $('#grid1_summaries_footer_row_text_container_' + method + '_' + columnKey).text();
-                        if (value === '' || method === "count") {
-                            return true; // continue;
-                        }
-                        value = value.substr(value.indexOf(' = ') + 3);
-
-                        ok((/^(\d+)\.(\d{3})$/).test(value), 'Test whether decimal display is properly configured for column ' + columnKey + ' and method ' + method);
-                    });
                 });
 
                 $('#grid1').igGridSummaries('option', 'showSummariesButton', false);
@@ -937,11 +929,11 @@
                 equal(events_summariesCalculated, true, "Check whether client event summaries calculatED is called");
                 equal(events_summariesCalculatedData.length, 504, "Check whether data from summaries calculatED event is set properly");
                 
-                CheckColumn('grid1', 'ProductID', ['count'], adventureWorks, 3);
-                CheckColumn('grid1', 'ReorderPoint', ['count', 'min', 'max', 'sum', 'avg'], adventureWorks, 3);
-                CheckColumn('grid1', 'ListPrice', 'number', adventureWorks, 3);
-                CheckColumn('grid1', 'Name', ['count'], adventureWorks, 3);
-                CheckColumn('grid1', 'SellStartDate', 'date', adventureWorks, 3);
+                CheckColumn('grid1', 'ProductID', ['count'], adventureWorks);
+                CheckColumn('grid1', 'ReorderPoint', ['count', 'min', 'max', 'sum', 'avg'], adventureWorks);
+                CheckColumn('grid1', 'ListPrice', 'number', adventureWorks);
+                CheckColumn('grid1', 'Name', ['count'], adventureWorks);
+                CheckColumn('grid1', 'SellStartDate', 'date', adventureWorks);
             });
             
             test(testId_13, function () {
@@ -1268,7 +1260,6 @@
                 }
             });
             var testId_1 = "Test column settings allowSummaries";
-            var testId_2 = "Test column settings summaryOperands.decimalDisplay";
             var testId_3 = "Test column settings summaryOperands.rowDisplayLabel";
             var testId_4 = "Test isGridFormatter=true";
             var testId_5 = "Test grid column formatter (currency)";
@@ -1276,26 +1267,8 @@
            
 
             test(testId_1, function () {
-                equal($('#grid3_summaries_footer_row_text_container_count_ListPrice').text(), "My count = 504.00", 'There should be no decimal display for the count ListPrice column summary');
-                equal($('#grid3_summaries_footer_row_text_container_min_ListPrice').text(), "Sum = 221,087.79", 'There should be 3 decimal displays for the sum ListPrice column summary');
-            });
-
-            test(testId_2, function () {
-                // count
-                equal($('#grid3_summaries_footer_row_icon_container_count_Name').text(), "", "There should be no count icon for the Name column summaries");
-                equal($('#grid3_summaries_footer_row_text_container_count_Name').text(), "", "There should be no count text for the Name column summaries");
-                //min
-                equal($('#grid3_summaries_footer_row_icon_container_min_Name').text(), "", "There should be no min icon for the Name column summaries");
-                equal($('#grid3_summaries_footer_row_text_container_min_Name').text(), "", "There should be no min text for the Name column summaries");
-                //max
-                equal($('#grid3_summaries_footer_row_icon_container_max_Name').text(), "", "There should be no max icon for the Name column summaries");
-                equal($('#grid3_summaries_footer_row_text_container_max_Name').text(), "", "There should be no max text for the Name column summaries");
-                //sum
-                equal($('#grid3_summaries_footer_row_icon_container_sum_Name').text(), "", "There should be no sum icon for the Name column summaries");
-                equal($('#grid3_summaries_footer_row_text_container_sum_Name').text(), "", "There should be no sum text for the Name column summaries");
-                //avg
-                equal($('#grid3_summaries_footer_row_icon_container_avg_Name').text(), "", "There should be no avg icon for the Name column summaries");
-                equal($('#grid3_summaries_footer_row_text_container_avg_Name').text(), "", "There should be no avg text for the Name column summaries");
+                equal($('#grid3_summaries_footer_row_text_container_count_ListPrice').text(), "My count = 504", 'There should be no decimal display for the count ListPrice column summary');
+                equal($('#grid3_summaries_footer_row_text_container_min_ListPrice').text(), "Sum = $221,087.79", 'There should be format applied for the sum ListPrice column summary');
             });
 
             test(testId_3, function () {
@@ -1310,7 +1283,7 @@
             });
             // bug 128404
             test(testId_5, function () {
-                equal($('#grid3_summaries_footer_row_text_container_count_ReorderPoint').text(), "Count = 504.00", 'The currency format is not correct');
+                equal($('#grid3_summaries_footer_row_text_container_count_ReorderPoint').text(), "Count = 504", 'The currency format is not correct');
                 equal($('#grid3_summaries_footer_row_text_container_min_ReorderPoint').text(), "Min = $3.00", 'The currency format is not correct');
                 equal($('#grid3_summaries_footer_row_text_container_max_ReorderPoint').text(), "Max = $750.00", 'The currency format is not correct');
                 equal($('#grid3_summaries_footer_row_text_container_sum_ReorderPoint').text(), "Sum = $202,287.00", 'The currency format is not correct');
@@ -1419,13 +1392,13 @@
             });	          
             var testId_6 = "Test column french locale formatting for igGrid.autoFormat = 'dateandnumber'";
             test(testId_6, function () {
-                equal($('#grid4_summaries_footer_row_text_container_count_ListPrice').text(), "Count = 504,00", 'There is a formatting error in count ListPrice column summary');
-                equal($('#grid4_summaries_footer_row_text_container_min_ListPrice').text(), "Min = 0,00 �", 'There is a formatting error in min ListPrice column summary');
-                equal($('#grid4_summaries_footer_row_text_container_max_ListPrice').text(), "Max = 3 578,27 �", 'There is a formatting error in max ListPrice column summary');
-                equal($('#grid4_summaries_footer_row_text_container_sum_ListPrice').text(), "Sum = 221 087,79 �", 'There is a formatting error in sum ListPrice column summary');
-                equal($('#grid4_summaries_footer_row_text_container_avg_ListPrice').text(), "Avg = 438,67 �", 'There is a formatting error in avg ListPrice column summary');
+                equal($('#grid4_summaries_footer_row_text_container_count_ListPrice').text(), "Count = 504", 'There is a formatting error in count ListPrice column summary');
+                equal($('#grid4_summaries_footer_row_text_container_min_ListPrice').text(), "Min = 0,00 €", 'There is a formatting error in min ListPrice column summary');
+                equal($('#grid4_summaries_footer_row_text_container_max_ListPrice').text(), "Max = 3 578,27 €", 'There is a formatting error in max ListPrice column summary');
+                equal($('#grid4_summaries_footer_row_text_container_sum_ListPrice').text(), "Sum = 221 087,79 €", 'There is a formatting error in sum ListPrice column summary');
+                equal($('#grid4_summaries_footer_row_text_container_avg_ListPrice').text(), "Avg = 438,67 €", 'There is a formatting error in avg ListPrice column summary');
 
-                equal($('#grid4_summaries_footer_row_text_container_count_SellStartDate').text(), "Count = 504,00", 'There is a formatting error in count SellStartDate column summary');
+                equal($('#grid4_summaries_footer_row_text_container_count_SellStartDate').text(), "Count = 504", 'There is a formatting error in count SellStartDate column summary');
                 equal($('#grid4_summaries_footer_row_text_container_min_SellStartDate').text(), "Min = 01/06/1998", 'There is a formatting error in min SellStartDate column summary');
                 equal($('#grid4_summaries_footer_row_text_container_max_SellStartDate').text(), "Max = 01/07/2003", 'There is a formatting error in max SellStartDate column summary');
             });
@@ -1471,7 +1444,7 @@
 			
 			var testId_1 = "Test column netherland locale formatting for igGrid. Column format: 0.00";
                 test(testId_1, function () {
-			 equal($('#grid4_summaries_footer_row_text_container_count_ListPrice').text(), "Count = 504,00", 'There is a formatting error in count ListPrice column summary');
+			 equal($('#grid4_summaries_footer_row_text_container_count_ListPrice').text(), "Count = 504", 'There is a formatting error in count ListPrice column summary');
 			    equal($('#grid4_summaries_footer_row_text_container_min_ListPrice').text(), "Min = 0,00", 'There is a formatting error in min ListPrice column summary');
                 equal($('#grid4_summaries_footer_row_text_container_max_ListPrice').text(), "Max = 3.578,27", 'There is a formatting error in max ListPrice column summary');
                 equal($('#grid4_summaries_footer_row_text_container_sum_ListPrice').text(), "Sum = 221.087,79", 'There is a formatting error in sum ListPrice column summary');
@@ -1569,10 +1542,10 @@
 				test("Check summaries for mapped value", function () {
 					//check summary 
 					var container = $("#grid4_footer_container");
-					equal($(container.find("td[aria-describedby='grid4_Category']")[0]).text(), "Count = 100.00", "The Count summary should be correct.");
-					equal($(container.find("td[aria-describedby='grid4_Category']")[1]).text(), "Min = 0.00", "The Min summary should be correct.");
-					equal($(container.find("td[aria-describedby='grid4_Category']")[2]).text(), "Max = 2.00", "The Max summary should be correct.");
-					equal($(container.find("td[aria-describedby='grid4_Category']")[3]).text(), "Sum = 99.00", "The Sum summary should be correct.");
+					equal($(container.find("td[aria-describedby='grid4_Category']")[0]).text(), "Count = 100", "The Count summary should be correct.");
+					equal($(container.find("td[aria-describedby='grid4_Category']")[1]).text(), "Min = 0", "The Min summary should be correct.");
+					equal($(container.find("td[aria-describedby='grid4_Category']")[2]).text(), "Max = 2", "The Max summary should be correct.");
+					equal($(container.find("td[aria-describedby='grid4_Category']")[3]).text(), "Sum = 99", "The Sum summary should be correct.");
 					equal($(container.find("td[aria-describedby='grid4_Category']")[4]).text(), "Avg = 0.99", "The Avg summary should be correct.");
 				});
 
@@ -1604,9 +1577,62 @@
 
 					//check summary 
 					var container = $("#grid4_footer_container");
-					equal($(container.find("td[aria-describedby='grid4_Category']")[0]).text(), "Count Food 1 = 33.00", "The Avg summary should be correct.");
+					equal($(container.find("td[aria-describedby='grid4_Category']")[0]).text(), "Count Food 1 = 33", "The Avg summary should be correct.");
 				});
 
+			}
+
+			function TestGrid8() {
+				module("igGridSummaries for column with mapper", {
+					setup: function () {
+						stop();
+						var i = 0;
+						var northwindProductsJSON = [];
+						for (i = 0 ; i < 100 ; i++) {
+							northwindProductsJSON.push({ "ID": i, "Name": "Bread " + i, "Description": "Whole grain bread" + i, "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": "\/Date(1159660800000)\/", "Rating": 4, "Price": "2.5", "Category": { "ID": i % 3, "Name": "Food " + i, "Date": "\/Date(1159660800000)\/", "Active": i%2 ===0 ?true:false } });
+						}
+						$("#grid4").igGrid({
+							autoGenerateColumns: false,
+							dataSource: northwindProductsJSON,
+							columns: [
+								 { headerText: "", key: "ID", dataType: "number", width: "200px" },
+								 { headerText: "Name", key: "Name", dataType: "string", width: "200px" },
+								 {
+	 								headerText: "Description", key: "Description", dataType: "object", width: "200px"
+								 },
+								 {
+	 								headerText: "Category", key: "Category", dataType: "object", width: "200px", mapper: function (record) {
+	 									return record.Category.ID;
+
+	 								}
+								 }
+							],
+							
+							features: [
+								{
+									name: "Summaries",
+									dropDownDialogAnimationDuration: 0
+								}
+							],
+							rendered: function () {
+								start();
+							}
+						});
+					},
+					teardown: function () {
+						$("#grid4").igGrid("destroy");
+					}
+				});
+
+				test("Check summaries for mapped value", function () {
+					//check summary 
+					var container = $("#grid4_footer_container");
+					equal($(container.find("td[aria-describedby='grid4_Category']")[0]).text(), "Count = 100", "The Count summary should be correct.");
+					equal($(container.find("td[aria-describedby='grid4_Category']")[1]).text(), "Min = 0", "The Min summary should be correct.");
+					equal($(container.find("td[aria-describedby='grid4_Category']")[2]).text(), "Max = 2", "The Max summary should be correct.");
+					equal($(container.find("td[aria-describedby='grid4_Category']")[3]).text(), "Sum = 99", "The Sum summary should be correct.");
+					equal($(container.find("td[aria-describedby='grid4_Category']")[4]).text(), "Avg = 0.99", "The Avg summary should be correct.");
+				});
 			}
 
 
@@ -1629,7 +1655,7 @@
         }
 
         /* Calculations check */
-            function CheckColumn(gridId, columnId, methods, db, decimalPrecision, ignoreChars) {
+            function CheckColumn(gridId, columnId, methods, db, ignoreChars) {
             // methods is array e.g. - ['count', 'min', ...]
             var $footerTable = GetFooterTable(gridId), 
                 rowsIDsToCheck = [], 
@@ -1670,11 +1696,6 @@
                         resCell = parseFloat(resCell);
                     } else if (isInteger(resCalculated)) {
                         resCell = parseInt(resCell);
-                    }
-                    
-                    if (decimalPrecision !== undefined && decimalPrecision !== null) {
-                        resCalculated = resCalculated.toFixed(decimalPrecision);
-                        //resCell = resCell.toFixed(decimalPrecision);
                     }
                 }
 

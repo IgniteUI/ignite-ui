@@ -94,7 +94,6 @@
 			"baseClassIE7": "ui-ie7"
 			/*jscs:enable*/
 		},
-		defaultDecimalDisplay: 2,
 		/* A list of default summary methods
 		   For now these are: Count, Min, Max, Sum, Avg and custom.
 		   Each of them has:
@@ -110,39 +109,34 @@
 			{
 				"rowDisplayLabel": $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelCount,
 				"type": "count", "allowed": "all", "active": true,
-				"order": 0,
-				decimalDisplay: this.defaultDecimalDisplay
+				"order": 0
 			},
 			{
 				"rowDisplayLabel": $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelMin,
 				"type": "min", "allowed": [ "number", "date", "numeric" ],
 				"active": true,
-				"order": 1,
-				decimalDisplay: this.defaultDecimalDisplay
+				"order": 1
 			},
 			{
 				"rowDisplayLabel": $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelMax,
 				"type": "max",
 				"allowed": [ "number", "date", "numeric" ],
 				"active": true,
-				"order": 2,
-				decimalDisplay: this.defaultDecimalDisplay
+				"order": 2
 			},
 			{
 				"rowDisplayLabel": $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelSum,
 				"type": "sum",
 				"allowed": [ "number", "numeric" ],
 				"active": true,
-				"order": 3,
-				decimalDisplay: this.defaultDecimalDisplay
+				"order": 3
 			},
 			{
 				"rowDisplayLabel": $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelAvg,
 				"type": "avg",
 				"allowed": [ "number", "numeric" ],
 				"active": true,
-				"order": 4,
-				decimalDisplay: this.defaultDecimalDisplay
+				"order": 4
 			},
 			{
 				"rowDisplayLabel": $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelCustom,
@@ -150,8 +144,7 @@
 				"allowed": "all",
 				"active": true,
 				"summaryCalculator": null,
-				"order": 5,
-				decimalDisplay: this.defaultDecimalDisplay
+				"order": 5
 			}
 		],
 		renderInFeatureChooser: true,
@@ -298,27 +291,6 @@
 			Auto will use True if the maximum number of visible summaries is one or less and False otherwise.
 			*/
 			compactRenderingMode: true,
-			/* M.H. 18 Oct. 2011 Fix for bug 92454 */
-			/* type="number" The number of digits after the decimal point. If gridFormatter is True then this option is ignored.
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "Summaries",
-							defaultDecimalDisplay: 3
-						}
-					]
-				});
-
-				//Get
-				var defaultDecimalDisplay = $(".selector").igGridSummaries("option", "defaultDecimalDisplay");
-
-				//Set
-				$(".selector").igGridSummaries("option", "defaultDecimalDisplay", 3);
-			```
-			*/
-			defaultDecimalDisplay: 2,
 			/* type="bool" Show header button icon in the header cell. On click - shows/hides summaries. If false then summary icon should not be shown in the feature chooser(if shown).
 			```
 				//Initialize
@@ -556,26 +528,6 @@
 			```
 			*/
 			resultTemplate: "{0} = {1}",
-			/* type="bool" if this property is enabled and in summaryOperand isGridFormatter  is undefined then use grid formatting for cells
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "Summaries",
-							isGridFormatter: false
-						}
-					]
-				});
-
-				//Get
-				var isGridFormatter = $(".selector").igGridSummaries("option", "isGridFormatter");
-
-				//Set
-				$(".selector").igGridSummaries("option", "isGridFormatter", false);
-			```
-			*/
-			isGridFormatter: true,
 			/* type="string|object" a reference or name of a javascript function - renders summary cell in grid footer.(if not set it is used default render function) It takes 3 parameters - methodName(summary method), columnKey, data(summary data which should be rendered)
 			```
 				<script type="text/javascript">
@@ -693,7 +645,7 @@
 									name: "Summaries",
 									columnSettings: [
 										{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-											[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+											[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0 }]
 											}
 									]
 								}
@@ -706,7 +658,7 @@
 
 						//Set
 						$(".selector").igGridSummaries("option", "columnSettings", [{ columnKey: "ReorderPoint", allowSummaries: true, summaryOperands:
-						[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+						[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0 }]
 						}]);
 					```
 					*/
@@ -721,7 +673,7 @@
 											name: "Summaries",
 											columnSettings: [
 												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0
 													}]
 													}
 											]
@@ -828,7 +780,7 @@
 											name: "Summaries",
 											columnSettings: [
 												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0 }]
 													}
 											]
 										}
@@ -838,7 +790,7 @@
 								//Get
 								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
 								var firstColumn = arrayOfColumnSettings[0].summaryOperands;
-								var decimalDisplay = firstColumn[0].active;
+								var active = firstColumn[0].active;
 								//Set
 
 								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
@@ -928,8 +880,7 @@
 											name: "Summaries",
 											columnSettings: [
 												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2,
-													order: 6 }]
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, order: 6 }]
 													}
 											]
 										}
@@ -949,35 +900,6 @@
 							```
 							*/
 							order: 5,
-							/* type="number" Specifies the number of digits after the decimal point for result of the current summary operand. This property will be ignored when isGridFormatter is true
-							```
-								//Initialize
-								$(".selector").igGrid({
-									features: [
-										{
-											name: "Summaries",
-											columnSettings: [
-												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
-													}
-											]
-										}
-									]
-								});
-
-								//Get
-								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-								var firstColumn = arrayOfColumnSettings[0].summaryOperands;
-								var decimalDisplay = firstColumn[0].decimalDisplay;
-								//Set
-
-								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-								//Set new value
-								arrayOfColumnSettings[0].summaryOperands[0].decimalDisplay = 4;
-								$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
-							```
-							*/
-							decimalDisplay: 2,
 							/* type="bool" Specifies whether to be used grid formatter for result for the current summary operand.
 							```
 								//Initialize
@@ -987,8 +909,7 @@
 											name: "Summaries",
 											columnSettings: [
 												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2,
-													isGridFormatter: true }]
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, format: "number" }]
 													}
 											]
 										}
@@ -998,16 +919,16 @@
 								//Get
 								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
 								var firstColumn = arrayOfColumnSettings[0].summaryOperands;
-								var isGridFormatter = firstColumn[0].isGridFormatter;
+								var format = firstColumn[0].format;
 
 								//Set
 								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
 								//Set new value
-								arrayOfColumnSettings[0].summaryOperands[0].isGridFormatter = true;
+								arrayOfColumnSettings[0].summaryOperands[0].format = "number";
 								$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
 							```
 							*/
-							isGridFormatter: undefined
+							format: undefined
 						}
 					]
 				}
@@ -1606,8 +1527,7 @@
 							"allowed": c.allowed,
 							"active": isActive,
 							"order": c.order,
-							"decimalDisplay": c.decimalDisplay,
-							"isGridFormatter": c.isGridFormatter
+							"format": c.format
 						}
 					);
 				}
@@ -1787,20 +1707,6 @@
 			case "resultTemplate":
 				if (o.resultTemplate !== value) {
 					o.resultTemplate = value;
-					this._clearAllRows();
-					this.calculateSummaries();
-				}
-				break;
-			case "isGridFormatter":
-				if (o.isGridFormatter !== value) {
-					o.isGridFormatter = value;
-					this._clearAllRows();
-					this.calculateSummaries();
-				}
-				break;
-			case "defaultDecimalDisplay":
-				if (o.defaultDecimalDisplay !== value) {
-					o.defaultDecimalDisplay = value;
 					this._clearAllRows();
 					this.calculateSummaries();
 				}
@@ -2294,7 +2200,7 @@
 							result: "calculating",
 							rowDisplayLabel: activeMethods[ 0 ].rowDisplayLabel,
 							order: activeMethods[ 0 ].order,
-							decimalDisplay: activeMethods[ 0 ].decimalDisplay,
+							format: activeMethods[ 0 ].format,
 							/* M.H. 27 Sept. 2011 Fix for bug #88109 - add dataType */
 							dataType: this.newColumnSettings[ selectedColumnSettingsIndex ].dataType
 						};
@@ -3693,7 +3599,7 @@
 			/*
 			Summary calculate the whole data for the specified column key, columnMethods and dataType (used when datasource is remote and dataType is date)
 			```
-				$("#grid1").igGridSummaries("calculateSummaryColumn", "ProductID", [{type: "min", active: true, rowDisplayLabel: "Min", decimalDisplay: 2, isGridFormatter: true}], [{"ProductID": 1}, {"ProductID": 2}], "number");
+				$("#grid1").igGridSummaries("calculateSummaryColumn", "ProductID", [{type: "min", active: true, rowDisplayLabel: "Min", format: "number"}], [{"ProductID": 1}, {"ProductID": 2}], "number");
 			```
 			paramType="string" ColumnKey
 			paramType="array" Array of column methods objects
@@ -3770,8 +3676,7 @@
 							result: resultCalculated,
 							rowDisplayLabel: columnMethods[ i ].rowDisplayLabel,
 							order: order,
-							decimalDisplay: columnMethods[ i ].decimalDisplay,
-							isGridFormatter: columnMethods[ i ].isGridFormatter,
+							format: columnMethods[ i ].format,
 							dataType: dataType
 						};
 						res.push(resElement);
@@ -3816,8 +3721,7 @@
 								result: val,
 								rowDisplayLabel: columnMethods[ i ].rowDisplayLabel,
 								order: order,
-								decimalDisplay: columnMethods[ i ].decimalDisplay,
-								isGridFormatter: columnMethods[ i ].isGridFormatter,
+								format: columnMethods[ i ].format,
 								dataType: dataType
 							});
 						}
@@ -3900,8 +3804,7 @@
 			if (data === null || data === undefined) {
 				return;
 			}
-			var i, j, methodName, result, decimalDisplay,
-				footerRowId, $footerRow, order,
+			var i, j, methodName, footerRowId, $footerRow, order,
 				compactRenderingMode = this.options.compactRenderingMode,
 				dataLength = data.length,
 				min, swapElement;
@@ -3931,16 +3834,6 @@
 							data[ i ] === undefined ||
 							data[ i ] === null) {
 						continue;
-					}
-					result = data[ i ].result;
-					decimalDisplay = data[ i ].decimalDisplay;
-					if (decimalDisplay === undefined || decimalDisplay === null) {
-						decimalDisplay = this.defaultDecimalDisplay;
-					}
-					if (decimalDisplay !== null &&
-							decimalDisplay !== undefined &&
-							this._isNumber(result) === true) {
-						result = (parseFloat(result)).toFixed(decimalDisplay);
 					}
 					this._renderCellHandler(this._summariesRows[ i ].type,
 						columnKey,
@@ -3981,79 +3874,47 @@
 			}
 		},
 		_renderCell: function (methodName, columnKey, data) {
-			var i, resultTemplate = this.options.resultTemplate, column,
-				value = data.result, format, res, parseToDate = false,
+			var resultTemplate = this.options.resultTemplate, column,
+				value = data.result, res,
 				oColumnType, oColumnFormat,
 				summaryOperand = data.type,
 				rowDisplayLabel = data.rowDisplayLabel,
-				isGridFormatter = data.isGridFormatter,
+				format = data.format,
 				dataType = data.dataType,
-				defaultDecimalDisplay = this.options.defaultDecimalDisplay,
-				decimalDisplay = data.decimalDisplay,
-				isNumber = this._isNumber(value);
+				isNumber = this._isNumber(value),
+				applyFormat = true;
 			if (isNumber && dataType === "bool") {
-				isGridFormatter = false;
+				applyFormat = false;
 			}
 			if (dataType === "date" && isNumber &&
 				(summaryOperand === "min" || summaryOperand === "max")) {
-				parseToDate = true;
 				/* M.H. 18 Oct. 2011 Fix for bug 92467 */
 				value = new Date(parseInt(value, 10));
 			}
+			/* S.K. 15 Feb. 2017 Summaries unification with GroupBy Summaries*/
 			/* M.H. 27 March 2012 Fix for bug #104054 */
 			/* M.H. 6 Oct. 2011 Fix for bug #90225 */
-			/*If isGridFormatter is true then numbers are formatted according to formatting applied in data grid cells.  */
-			/*For numbers decimal display option is taken from columnSettings in summaries. If not set and it is taken from option format in grid columns definition. If it is not set then it is taken from option defaultDecimalDisplay in Summaries */
-			if (isGridFormatter === true || (isGridFormatter === undefined &&
-				this.options.isGridFormatter === true)) {
+			/* If format is not set then numbers are formatted according to formatting applied in data grid cells.  */
+			/* If not set it is taken from option format in grid columns definition. */
+			if (format === undefined && applyFormat) {
 				column = this._getGridColumnFor(columnKey);
 				if (column !== null) {
 					oColumnFormat = column.format;
 					oColumnType = column.dataType;
-					/* M.H. 14 Oct. 2011 Fix for bug 91175 */
-					if (isNumber && !parseToDate) {
-						/* if decimalDisplay is explicitly set in summaries columnSetttings OR */
-						/* there is no format in grid columns and defaultDecimalDisplay is set OR */
-						/* format is set in the option grid column but it is not of type *.**(for instance it is of type currency) - Fixing bug #128404 Summaries Count value is formatted with currency format */
-						if (this._isNumber(decimalDisplay) ||
-								((oColumnFormat === undefined || oColumnFormat === null) &&
-							this._isNumber(defaultDecimalDisplay)) ||
-								(summaryOperand === "count" &&
-									oColumnFormat &&
-									oColumnFormat.indexOf &&
-									oColumnFormat.indexOf(".") === -1 &&
-									oColumnFormat !== "0")) {
-							if ((oColumnFormat === undefined || oColumnFormat === null) ||
-								decimalDisplay === undefined) {
-								decimalDisplay = defaultDecimalDisplay;
-							}
-							if (decimalDisplay > 0) {
-								format = "0.";
-								for (i = 0; i < decimalDisplay; i++) {
-									format += "0";
-								}
-							} else {
-								format = "0";
-							}
-							column.format = format;
-						}
-					}
-					if (summaryOperand === "count") {
+					if (summaryOperand === "count")
+					{
+						column.format = "0";
 						column.dataType = "number";
 					}
+
 					/* we set column dataType and format just to apply proper formatting and after that we re-set dataType and format for the column with the cached original values */
 					value = this.grid._renderCell(value, column);
 					column.format = oColumnFormat;
 					column.dataType = oColumnType;
 				}
-			} else if (isNumber && !parseToDate) {
-				/* if we do not format summary cell using grid formatter then */
-				/* 1. if dataType is date we should parse it to Date */
-				/* 2. we should use decimalDisplay option if datatype is not date (if parseToDate is true then we have already parsed it) */
-				if (decimalDisplay === undefined || decimalDisplay === null) {
-					decimalDisplay = defaultDecimalDisplay;
-				}
-				value = (parseFloat(value)).toFixed(decimalDisplay);
+			} else if (applyFormat) {
+				/* If we have format specified for the summary cell and is not bool data type */
+				value = $.ig.formatter(value, dataType, format);
 			}
 			if (value === null || value === undefined) {
 				value = "";
