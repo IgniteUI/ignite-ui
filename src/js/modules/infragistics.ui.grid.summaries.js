@@ -900,7 +900,10 @@
 							```
 							*/
 							order: 5,
-							/* type="bool" Specifies whether to be used grid formatter for result for the current summary operand.
+							/* type="string" Specifies a format that will be applied to the current summary operant.
+							When this option is not set, the [format](ui.iggrid#options:columns.format) of the column it is in will taken into account.
+							When this option and the column [format](ui.iggrid#options:columns.format) is not set, the regional settings will be taken depending on the [autoFormat](ui.iggrid#options:autoFormat) option.
+							If the column type is not specified in the [autoFormat](ui.iggrid#options:autoFormat) option and no format is set for both column and summary operand, no formatting is applied.
 							```
 								//Initialize
 								$(".selector").igGrid({
