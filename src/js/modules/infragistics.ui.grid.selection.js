@@ -899,7 +899,7 @@
 		},
 		/* key event handlers */
 		_keyDown: function (event) {
-			var target, targetGrid, re = new RegExp("^" + this.grid.id() + "(_fixed)?$"), el;
+			var target, tId, targetGrid, re = new RegExp("^" + this.grid.id() + "(_fixed)?$"), el;
 			/* disabled if updating is currently in progress */
 			if (event && this._suspend) {
 				return;
@@ -924,6 +924,7 @@
 			}
 			/* decide if prevent default is required */
 			target = event && event.target ? $(event.target) : null;
+			tId = target ? this._identifierForTarget(target) : null;
 			targetGrid = target ? target.closest(".ui-iggrid-table") : null;
 			/* ensure we are handling it in the correct grid */
 			if (targetGrid && targetGrid.length > 0 && !targetGrid.attr("id").match(re)) {
@@ -978,7 +979,8 @@
 				if (this._suppressKey(event.keyCode)) {
 					return;
 				}
-				if (!this._isDataElement(this._selection.activeElement)) {
+				if (!this._isDataElement(this._selection.activeElement) ||
+					!this._canBeSelected(tId, target)) {
 					/* non-data elements may have specific actions attached on keydown SPACE/ENTER */
 					this._handleToggle(event.ctrlKey || event.metaKey);
 				} else {
@@ -1460,7 +1462,7 @@
 			if (this.options.activation && (oldT.is("tr") || oldT.is("td"))) {
 				this._selection.activate(tId, target);
 			}
-			if (this._canBeSelected(tId)) {
+			if (this._canBeSelected(tId, target)) {
 				this._selection.select(tId, ctrlKey, { element: target });
 			}
 		},
@@ -1480,7 +1482,7 @@
 			/* each element must have an identifier. these identifiers
 			can be built from the rowId/colKey or row index in rowIds absence */
 			tId = this._identifierForTarget(target);
-			if (!this._canBeSelected(tId)) {
+			if (!this._canBeSelected(tId, target)) {
 				return;
 			}
 			if (this._selection.rangeSelectStart === null ||
@@ -1536,7 +1538,12 @@
 			}
 		},
 		_navigateOwn: function (nextActiveElement, prevActiveElement, code, ctrlKey, shiftKey) {
-			var nextId = this._identifierForTarget(nextActiveElement);
+			var nextId = this._identifierForTarget(nextActiveElement),
+				prevElement = this._selection.elementFromIdentifier(prevActiveElement),
+				prevRowIndex = prevElement.is("tr") ? this.grid.getElementInfo(prevElement).rowIndex : 0,
+				nextRowIndex = nextActiveElement.is("tr") ?
+								this.grid.getElementInfo(nextActiveElement).rowIndex : 0,
+				deselectRowOnShift = false;
 			if (nextActiveElement.is("tr") && this.grid.hasFixedColumns()) {
 				nextActiveElement.addClass("initially-focused");
 				/* add back the other row (we'll always only have the fixed one) */
@@ -1558,9 +1565,26 @@
 			}
 			if (shiftKey) {
 				if (this.options.mode === "row" || !this.options.multipleSelection) {
-					if (this._selection.isSelected(this._selection.activeElement, this.grid)) {
+					/* S.K. Bug 233176: When selection has mode row, the group row and the summaries row get the selection style.*/
+					/* Save the initially selected row index that the shift selection started with */
+					if (!this._rangeSelectionStartIndex) {
+						this._rangeSelectionStartIndex = prevRowIndex;
+					}
+
+					/*	S.K. Determine if we are navigating towards the initially selected row. If so, we are deselecting.
+						We use calculations based on indexes, in case we have data skip rows that do not get selected.
+						Otherwise the row before the data skip rows won't deselect */
+					/* We use this method since there is no performance degradation compared to using _shiftSelectChange*/
+					if ((nextRowIndex - prevRowIndex < 0 && prevRowIndex > this._rangeSelectionStartIndex) ||
+						(nextRowIndex - prevRowIndex > 0 && prevRowIndex < this._rangeSelectionStartIndex)) {
+						deselectRowOnShift = true;
+					}
+
+					if (deselectRowOnShift && this._canBeSelected(prevActiveElement, prevElement) &&
+						(this._selection.isSelected(this._selection.activeElement, this.grid) ||
+						!this._canBeSelected(nextId, nextActiveElement))) {
 						this._selection.deselect(prevActiveElement);
-					} else {
+					} else if (!deselectRowOnShift && this._canBeSelected(nextId, nextActiveElement)) {
 						this._selection.toggle(nextActiveElement);
 					}
 				} else {
@@ -1568,12 +1592,15 @@
 					this._shiftSelectChange(nextActiveElement, false);
 				}
 			} else {
-				if (nextId.columnKey && nextId.columnKey.startsWith("##")) {
+				if ((nextId.columnKey && nextId.columnKey.startsWith("##")) ||
+					!this._canBeSelected(nextId, nextActiveElement)) {
 					/* non-data elements should only be activated */
 					if (this._selection.isSelected(prevActiveElement)) {
 						this._selection.clearSelection();
 					}
 				} else {
+					/* Clear the initially selecter row index that the shift selection started with */
+					this._rangeSelectionStartIndex = null;
 					this._selection.select(nextId, false, { element: nextActiveElement });
 				}
 			}
@@ -1923,13 +1950,11 @@
 			allowing for those that are in view to get selected. */
 			if (this._pkProp) {
 				for (i = 0; i < dv.length; i++) {
-					if (dv[ i ][ this._pkProp ] === srId ||
-						(dv[ i ].__gbRecord && dv[ i ].id === srId)) {
+					if (dv[ i ][ this._pkProp ] === srId) {
 						startRecord = dv[ i ];
 						startRecordIndex = i;
 					}
-					if (dv[ i ][ this._pkProp ] === erId ||
-						(dv[ i ].__gbRecord && dv[ i ].id === erId)) {
+					if (dv[ i ][ this._pkProp ] === erId) {
 						endRecord = dv[ i ];
 						endRecordIndex = i;
 					}
@@ -1960,9 +1985,9 @@
 					}
 				} else {
 					for (i = 0; i < recordRange.length; i++) {
-						range.push({ id: recordRange[ i ].__gbRecord ?
-										recordRange[ i ].id :
-										recordRange[ i ][ this._pkProp ] });
+						if (!recordRange[ i ].__gbRecord) {
+							range.push({ id: recordRange[ i ][ this._pkProp ] });
+						}
 					}
 				}
 				return {
@@ -2028,7 +2053,8 @@
 		},
 		_getElementRange: function (start, end) {
 			var startElement, endElement, startRowIndex, endRowIndex, range = [],
-				i, reverse, rowRange, fixedRowRange, cellRange, rowIndex, isStartFixed, isEndFixed;
+				i, reverse, rowRange, fixedRowRange, cellRange, rowIndex, isStartFixed, isEndFixed,
+				rowIdentifier, rowElement;
 			startElement = this._selection.elementFromIdentifier(start);
 			endElement = this._selection.elementFromIdentifier(end);
 			startRowIndex = this._getIndexForRow(startElement.closest("tr"));
@@ -2049,11 +2075,16 @@
 			if (this.options.mode === "row") {
 				for (i = 0; i < rowRange.length; i++) {
 					rowIndex = i + startRowIndex;
-					range.push({
-						id: this._pkProp ? this._identifierForRow(rowRange.eq(i)) : rowIndex,
-						index: rowIndex,
-						element: rowRange.eq(i).add(fixedRowRange ? fixedRowRange.eq(i) : null)
-					});
+					/* S.K. Bug 233176: When selection has mode row, the group row and the summaries row get the selection style.*/
+					rowIdentifier = this._identifierForRow(rowRange.eq(i));
+					rowElement = rowRange.eq(i);
+					if (this._canBeSelected(rowIdentifier, rowElement)) {
+						range.push({
+							id: this._pkProp ? this._identifierForRow(rowElement) : rowIndex,
+							index: rowIndex,
+							element: rowElement.add(fixedRowRange ? fixedRowRange.eq(i) : null)
+						});
+					}
 				}
 				return {	// return a full information object to pass on to event handlers
 					startIndex: startRowIndex,
@@ -2226,9 +2257,14 @@
 		_firstDataCellForRow: function (row) {
 			return row.children("td:not([data-skip='true'],td[data-parent]):first");
 		},
-		_canBeSelected: function (identifier) {
-			return (!identifier.columnKey) ||										// for row
-				(identifier.columnKey && !identifier.columnKey.startsWith("##"));	// for cell
+		_canBeSelected: function (identifier, target) {
+			/* S.K. Bug 233176: When selection has mode row, the group row and the summaries row get the selection style.*/
+			return (!identifier.columnKey && // for row
+						target &&
+						target.is("tr") &&
+						!target.attr("data-grouprow") &&
+						!target.attr("data-summaryrow")) ||
+					(identifier.columnKey && !identifier.columnKey.startsWith("##"));	// for cell
 		},
 		/* translate element to ids */
 		_identifierForTarget: function (target) {

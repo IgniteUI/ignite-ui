@@ -97,7 +97,7 @@
 			test("Test multipleSelection: false", function () {
 				var $trs = getRows();
 				clickElement($trs.eq(0));
-				equal(isSelectedElement($trs.eq(0)), true, "First row should be selected");
+				equal(isSelectedElement($trs.eq(0)), false, "First group row should not be selected");
 				clickElement($trs.eq(1));
 				ok(isSelectedElement($trs.eq(0)) === false &&
 					isSelectedElement($trs.eq(1)) === true,
@@ -125,11 +125,11 @@
 				//pause testing until grids are initialized
 				createGrid(opts, "grid", 50);
 				$trs = getRows();
-				clickElement($trs.eq(0), false, true);
-				clickElement($trs.eq(2), false, true);
-				ok(isSelectedElement($trs.eq(0)) === true &&
-					isSelectedElement($trs.eq(1)) === true && 
-					isSelectedElement($trs.eq(2)) === true,
+				clickElement($trs.eq(1), false, true);
+				clickElement($trs.eq(3), false, true);
+				ok(isSelectedElement($trs.eq(1)) === true &&
+					isSelectedElement($trs.eq(2)) === false && 
+					isSelectedElement($trs.eq(3)) === true,
 					"Second row should be selected");
 				// scroll to bottom 
 				$("#grid_scrollContainer").scrollTop(2000000);
@@ -138,17 +138,17 @@
 				setTimeout(function () {
 					start();
 					$trs = getRows();
-					ok(isSelectedElement($trs.eq(0)) === true &&
+					ok(isSelectedElement($trs.eq(0)) === false &&
 						isSelectedElement($trs.eq(1)) === true &&
-						isSelectedElement($trs.eq(2)) === true && 
-						isSelectedElement($trs.eq(3)) === false,
+						isSelectedElement($trs.eq(2)) === false && 
+						isSelectedElement($trs.eq(3)) === true,
 						"Second row should be selected");
 				}, 1000);
 			});
 
 			module("GroupBy Summaries + Selection", {
 				teardown: function () {
-					$("#grid").igGrid("destroy").remove();
+					//$("#grid").igGrid("destroy").remove();
 				}
 			});
 
@@ -226,7 +226,7 @@
 				//the next cell, which is in a group row, should be focused
 				var grRowCell = summaryRow.next("tr").find("td[data-gbsummary='true']");
 
-				ok(grRowCell.hasClass("ui-state-focus") && grRowCell.hasClass("ui-iggrid-selectedcell"), "Group Row Cell should be focused but not selected.");
+				ok(grRowCell.hasClass("ui-state-focus") && !grRowCell.hasClass("ui-iggrid-selectedcell"), "Group Row Cell should be focused but not selected.");
 
 				grRowCell.trigger(e);
 				//the next cell, which is in a data row, should be focused and selected
