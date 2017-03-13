@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -201,21 +201,21 @@
 					//$("#grid").remove();
 				}
 			});
-		    // test bug 220890: Header is not fully visible when fixedHeaders option is set to false
+			// test bug 220890: Header is not fully visible when fixedHeaders option is set to false
 			// test bug 229818: Fixed column is trimmed when fixing direction is right
 			test("Horizontal scrollbar should be visible when width of the content is less than view port", function () {
 				createGrid({
-				    fixedHeaders: false,
-				    fixedFooters: false,
+					fixedHeaders: false,
+					fixedFooters: false,
 					width: 450,
 					columns: [
 						{ headerText: "ProductID", key: "ProductID", width: "150px" },
 						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
 						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
 					],
-					features: 
+					features:
 					[
-						{name: "Summaries"}
+						{ name: "Summaries" }
 					]
 				});
 				var $el = $("#grid"),
@@ -227,14 +227,15 @@
                     paddingHead === paddingBody, "Test padding-right of the last cell");
 			});
 			// test bug 231717: "&nbsp" string is rendered for empty numeric cells with template and format set
-			test("&nbsp string is rendered for empty numeric cells with template and format set", function() {
+			test("&nbsp string is rendered for empty numeric cells with template and format set", function () {
 				createGrid({
 					autoGenerateColumns: false,
 					width: "300px",
 					columns: [
-						{ key: "ProductNumber", headerText: "Product Number", dataType: "number", width: "200px",
-							format:"####.0",
-							"template":"${ProductNumber}" 
+						{
+							key: "ProductNumber", headerText: "Product Number", dataType: "number", width: "200px",
+							format: "####.0",
+							"template": "${ProductNumber}"
 						}
 					],
 					dataSource: [{ 'ProductID': 2, 'ProductNumber': null }],
@@ -1186,7 +1187,7 @@
 
 				dataSourceObject = $("#TestGrid1").igGrid("dataSourceObject");
 				$("#TestGrid1").igGrid("dataSourceObject")[0].Name = "test";
-
+				stop();
 				$("#TestGrid1").igGrid("dataBind");
 				equal(dataSourceObject[0].Name, $("#TestGrid1 tr:eq(0) td:eq(0)")[0].innerHTML, "The first cell's value from column 'Name' should be modified to 'test'");
 
@@ -1397,6 +1398,7 @@
 					}
 				];
 
+				stop();
 				var renderMultiColumnHeader = $("#TestGrid1").igGrid("renderMultiColumnHeader", columns);
 				equal(renderMultiColumnHeader[0].children[0].children[0], $("#TestGrid1")[0].children[0].children[0]);
 			});
@@ -2445,7 +2447,7 @@
 					[4, 5]
 				]);
 				$("#grid-mrl").igGrid("destroy");
-				
+
 				// some indexes applied - the remaining should be assigned values in order of browser tab sequence
 				initMRLGrid(sourceData, [
 					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
@@ -2675,20 +2677,20 @@
 			});
 
 
-			module( "Columns setter", {
+			module("Columns setter", {
 				setup: function () {
-					var grid = $( "#grid-columns-setter" );
-					if ( !grid.length ) {
-						grid = $( "<table></table>" ).attr( "id", "grid-columns-setter" ).appendTo( $( "#testbed" ) );
+					var grid = $("#grid-columns-setter");
+					if (!grid.length) {
+						grid = $("<table></table>").attr("id", "grid-columns-setter").appendTo($("#testbed"));
 					}
 				},
 				teardown: function () {
-					var grid = $( "#grid-columns-setter" );
-					if ( grid.length > 0 ) {
+					var grid = $("#grid-columns-setter");
+					if (grid.length > 0) {
 						grid.remove();
 					}
 				}
-			} );
+			});
 
 			var ColumnsDefinition1 = [
 				{ headerText: "ID", key: "ProductID", dataType: "number" },
@@ -2706,152 +2708,152 @@
 				{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
 				{ headerText: "Date Added", key: "DateAdded", dataType: "date" }
 			];
-			var getCScommonOpts = function ( cols ) {
-				return $.extend( true, {}, {
+			var getCScommonOpts = function (cols) {
+				return $.extend(true, {}, {
 					autoGenerateColumns: false,
 					width: "600px",
 					height: "200px",
 					defaultColumnWidth: "100px",
 					primaryKey: "ProductID",
-					columns: $.extend( true, [], cols ),
+					columns: $.extend(true, [], cols),
 					dataSource: cssColumnTestDs
-				} );
+				});
 			}
 
-			test( "igGrid Columns Setter Test 1: Apply the same columns in different order", function () {
-				var table = $( "#grid-columns-setter" ), firstColumn, newCols;
-				table.igGrid( getCScommonOpts( ColumnsDefinition1 ) );
+			test("igGrid Columns Setter Test 1: Apply the same columns in different order", function () {
+				var table = $("#grid-columns-setter"), firstColumn, newCols;
+				table.igGrid(getCScommonOpts(ColumnsDefinition1));
 				//Test bug 226810: The columns option is not applied if you pass as argument the currently existing columns array
 				newCols = table.data("igGrid").options.columns;
 				firstColumn = newCols.shift();
-				newCols.push( firstColumn );
-				table.igGrid( "option", "columns", newCols );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
-					equal( $( this ).text(), newCols[index].headerText,
+				newCols.push(firstColumn);
+				table.igGrid("option", "columns", newCols);
+				$.each(table.igGrid("container").find("thead tr[data-header-row] th"), function (index) {
+					equal($(this).text(), newCols[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-				$.each( table.find( "tbody tr:first td" ), function ( index ) {
-					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + newCols[index].key,
-						"The cells are aligned with their header cells" );
-				} );
-			} );
+				});
+				$.each(table.find("tbody tr:first td"), function (index) {
+					equal($(this).attr("aria-describedby"), table.attr("id") + "_" + newCols[index].key,
+						"The cells are aligned with their header cells");
+				});
+			});
 
-			test( "igGrid Columns Setter Test 2: Apply different set of columns", function () {
-				var table = $( "#grid-columns-setter" );
-				var newCols = $.extend( true, [], ColumnsDefinition3 );
-				table.igGrid( getCScommonOpts( ColumnsDefinition2 ) );
-				table.igGrid( "option", "columns", newCols );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
-					equal( $( this ).text(), newCols[index].headerText,
+			test("igGrid Columns Setter Test 2: Apply different set of columns", function () {
+				var table = $("#grid-columns-setter");
+				var newCols = $.extend(true, [], ColumnsDefinition3);
+				table.igGrid(getCScommonOpts(ColumnsDefinition2));
+				table.igGrid("option", "columns", newCols);
+				$.each(table.igGrid("container").find("thead tr[data-header-row] th"), function (index) {
+					equal($(this).text(), newCols[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-				$.each( table.find( "tbody tr:first td" ), function ( index ) {
-					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + newCols[index].key,
-						"The cells are aligned with their header cells" );
-				} );
-			} );
+				});
+				$.each(table.find("tbody tr:first td"), function (index) {
+					equal($(this).attr("aria-describedby"), table.attr("id") + "_" + newCols[index].key,
+						"The cells are aligned with their header cells");
+				});
+			});
 
-			test( "igGrid Columns Setter Test 3: Apply columns with smaller/bigger width so that horizontal scrollbar is removed/applied", function () {
-				var table = $( "#grid-columns-setter" );
-				var newCols = $.extend( true, [], [
+			test("igGrid Columns Setter Test 3: Apply columns with smaller/bigger width so that horizontal scrollbar is removed/applied", function () {
+				var table = $("#grid-columns-setter");
+				var newCols = $.extend(true, [], [
 					{ headerText: "ID", key: "ProductID", dataType: "number", width: "200px" },
 					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "200px" },
 					{ headerText: "Product Description", key: "ProductDescription", dataType: "number", width: "200px" },
 					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", width: "200px" },
 					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "200px" }]
 				);
-				table.igGrid( getCScommonOpts( ColumnsDefinition2 ) );
-				table.igGrid( "option", "columns", newCols );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
-					equal( $( this ).text(), newCols[index].headerText,
+				table.igGrid(getCScommonOpts(ColumnsDefinition2));
+				table.igGrid("option", "columns", newCols);
+				$.each(table.igGrid("container").find("thead tr[data-header-row] th"), function (index) {
+					equal($(this).text(), newCols[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-				equal( $( "#grid-columns-setter_hscroller" ).is( ":visible" ), true,
-					"Horizontal scrollbar is visible" );
-				equal( $( "#grid-columns-setter_hscroller_inner" ).css( "width" ), "1000px",
-					"Scrollbar width should be 1000px(sum of all columns)" );
-				var newCols = $.extend( true, [], [
+				});
+				equal($("#grid-columns-setter_hscroller").is(":visible"), true,
+					"Horizontal scrollbar is visible");
+				equal($("#grid-columns-setter_hscroller_inner").css("width"), "1000px",
+					"Scrollbar width should be 1000px(sum of all columns)");
+				var newCols = $.extend(true, [], [
 					{ headerText: "ID", key: "ProductID", dataType: "number", width: "100px" },
 					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "100px" }]
 				);
-				table.igGrid( "option", "columns", newCols );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
-					equal( $( this ).text(), newCols[index].headerText,
+				table.igGrid("option", "columns", newCols);
+				$.each(table.igGrid("container").find("thead tr[data-header-row] th"), function (index) {
+					equal($(this).text(), newCols[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-				equal( $( "#grid-columns-setter_hscroller" ).is( ":visible" ), false,
-					"Horizontal scrollbar is not visible" );
-			} );
+				});
+				equal($("#grid-columns-setter_hscroller").is(":visible"), false,
+					"Horizontal scrollbar is not visible");
+			});
 
-			test( "igGrid Columns Setter Test 6: Change a column to be hidden", function () {
-				var table = $( "#grid-columns-setter" );
-				var newCols = $.extend( true, [], [
+			test("igGrid Columns Setter Test 6: Change a column to be hidden", function () {
+				var table = $("#grid-columns-setter");
+				var newCols = $.extend(true, [], [
 					{ headerText: "ID", key: "ProductID", dataType: "number", hidden: true },
 					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
 					{ headerText: "Product Description", key: "ProductDescription", dataType: "number" },
 					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
 					{ headerText: "Date Added", key: "DateAdded", dataType: "date" }]
 				);
-				table.igGrid( getCScommonOpts( ColumnsDefinition1 ) );
-				table.igGrid( "option", "columns", newCols );
-				var colsWithoutHidden = newCols.splice( 1 );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
-					equal( $( this ).text(), colsWithoutHidden[index].headerText,
+				table.igGrid(getCScommonOpts(ColumnsDefinition1));
+				table.igGrid("option", "columns", newCols);
+				var colsWithoutHidden = newCols.splice(1);
+				$.each(table.igGrid("container").find("thead tr[data-header-row] th"), function (index) {
+					equal($(this).text(), colsWithoutHidden[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-				$.each( table.find( "tbody tr:first td" ), function ( index ) {
-					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + colsWithoutHidden[index].key,
-						"The cells are aligned with their header cells" );
-				} );
-			} );
+				});
+				$.each(table.find("tbody tr:first td"), function (index) {
+					equal($(this).attr("aria-describedby"), table.attr("id") + "_" + colsWithoutHidden[index].key,
+						"The cells are aligned with their header cells");
+				});
+			});
 
-			test( "igGrid Columns Setter Test 7: Change the type of a column", function () {
-				var table = $( "#grid-columns-setter" );
-				table.igGrid( {
+			test("igGrid Columns Setter Test 7: Change the type of a column", function () {
+				var table = $("#grid-columns-setter");
+				table.igGrid({
 					autoGenerateColumns: false,
 					width: "600px",
 					height: "200px",
 					defaultColumnWidth: "100px",
 					primaryKey: "ProductID",
-					columns: $.extend( true, [], ColumnsDefinition1 ),
+					columns: $.extend(true, [], ColumnsDefinition1),
 					dataSource: cssColumnTestDs,
 					features: [
 						{ name: "Filtering" }
 					]
-				} );
+				});
 				var newCols = [
 					{ headerText: "ID", key: "ProductID", dataType: "string" }
 				];
-				table.igGrid( "option", "columns", newCols );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
-					equal( $( this ).text(), newCols[index].headerText,
+				table.igGrid("option", "columns", newCols);
+				$.each(table.igGrid("container").find("thead tr[data-header-row] th"), function (index) {
+					equal($(this).text(), newCols[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-				var textFilterEditor = $( ".ui-iggrid-filtercell[aria-describedby='grid-columns-setter_ProductID'] span[data-filter-editor='true']" ).data( "igTextEditor" );
-				ok( textFilterEditor !== null && textFilterEditor !== undefined,
-					"igTextEditor is used for filtering editor" );
-			} );
+				});
+				var textFilterEditor = $(".ui-iggrid-filtercell[aria-describedby='grid-columns-setter_ProductID'] span[data-filter-editor='true']").data("igTextEditor");
+				ok(textFilterEditor !== null && textFilterEditor !== undefined,
+					"igTextEditor is used for filtering editor");
+			});
 
-			test( "igGrid Columns Setter Test 8: Set MultiColumnHeaders", function () {
-				var table = $( "#grid-columns-setter" );
-				table.igGrid( {
+			test("igGrid Columns Setter Test 8: Set MultiColumnHeaders", function () {
+				var table = $("#grid-columns-setter");
+				table.igGrid({
 					autoGenerateColumns: false,
 					width: "600px",
 					height: "200px",
 					defaultColumnWidth: "100px",
 					primaryKey: "ProductID",
-					columns: $.extend( true, [], ColumnsDefinition1 ),
+					columns: $.extend(true, [], ColumnsDefinition1),
 					dataSource: cssColumnTestDs,
 					features: [
 						{ name: "MultiColumnHeaders" }
 					]
-				} );
+				});
 				var newCols = [
 					{ headerText: "ID", key: "ProductID", dataType: "number" },
 					{
@@ -2863,116 +2865,116 @@
 					},
 					{ headerText: "Date Added", key: "DateAdded", dataType: "date" }
 				];
-				table.igGrid( "option", "columns", newCols );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-mch-level='1'] th" ), function ( index ) {
-					equal( $( this ).text(), newCols[index].headerText,
+				table.igGrid("option", "columns", newCols);
+				$.each(table.igGrid("container").find("thead tr[data-mch-level='1'] th"), function (index) {
+					equal($(this).text(), newCols[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-mch-level='0'] th" ), function ( index ) {
-					equal( $( this ).text(), newCols[1].group[index].headerText,
+				});
+				$.each(table.igGrid("container").find("thead tr[data-mch-level='0'] th"), function (index) {
+					equal($(this).text(), newCols[1].group[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-			} );
+				});
+			});
 
-			test( "igGrid Columns Setter Test 9: Apply new set of columns when autoGenerateColumns is true", function () {
-				var table = $( "#grid-columns-setter" );
-				table.igGrid( {
+			test("igGrid Columns Setter Test 9: Apply new set of columns when autoGenerateColumns is true", function () {
+				var table = $("#grid-columns-setter");
+				table.igGrid({
 					autoGenerateColumns: true,
 					width: "600px",
 					height: "200px",
 					defaultColumnWidth: "100px",
 					primaryKey: "ProductID",
-					columns: $.extend( true, [], ColumnsDefinition2 ),
+					columns: $.extend(true, [], ColumnsDefinition2),
 					dataSource: cssColumnTestDs,
 					features: [
 						{ name: "MultiColumnHeaders" }
 					]
-				} );
-				var newCols = $.extend( true, [], ColumnsDefinition3 );
-				table.igGrid( "option", "columns", ColumnsDefinition3 );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
-					if ( index < ColumnsDefinition3.length ) {
+				});
+				var newCols = $.extend(true, [], ColumnsDefinition3);
+				table.igGrid("option", "columns", ColumnsDefinition3);
+				$.each(table.igGrid("container").find("thead tr[data-header-row] th"), function (index) {
+					if (index < ColumnsDefinition3.length) {
 						//defined
-						equal( $( this ).text(), ColumnsDefinition3[index].headerText,
+						equal($(this).text(), ColumnsDefinition3[index].headerText,
 							"Columns header texts are correct"
 						);
 					} else {
 						//autogenerated
-						equal( $( this ).text(), ColumnsDefinition1[index - ColumnsDefinition3.length].key,
+						equal($(this).text(), ColumnsDefinition1[index - ColumnsDefinition3.length].key,
 							"Columns header texts are correct"
 						);
 					}
-				} );
-			} );
+				});
+			});
 
-			test( "igGrid Columns Setter Test 10: Apply new set of columns when localSchemaTransform is false", function () {
-				var table = $( "#grid-columns-setter" );
-				var newCols = $.extend( true, [], ColumnsDefinition1 );
+			test("igGrid Columns Setter Test 10: Apply new set of columns when localSchemaTransform is false", function () {
+				var table = $("#grid-columns-setter");
+				var newCols = $.extend(true, [], ColumnsDefinition1);
 				var firstColumn = newCols.pop();
-				newCols.push( firstColumn );
-				table.igGrid( {
+				newCols.push(firstColumn);
+				table.igGrid({
 					autoGenerateColumns: false,
 					localSchemaTransform: false,
 					width: "600px",
 					height: "200px",
 					defaultColumnWidth: "100px",
 					primaryKey: "ProductID",
-					columns: $.extend( true, [], ColumnsDefinition2 ),
+					columns: $.extend(true, [], ColumnsDefinition2),
 					dataSource: cssColumnTestDs,
 					features: [
 						{ name: "MultiColumnHeaders" }
 					]
-				} );
-				table.igGrid( "option", "columns", newCols );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
-					equal( $( this ).text(), newCols[index].headerText,
+				});
+				table.igGrid("option", "columns", newCols);
+				$.each(table.igGrid("container").find("thead tr[data-header-row] th"), function (index) {
+					equal($(this).text(), newCols[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-				$.each( table.find( "tbody tr:first td" ), function ( index ) {
-					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + newCols[index].key,
-						"The cells are aligned with their header cells" );
-				} );
-			} );
+				});
+				$.each(table.find("tbody tr:first td"), function (index) {
+					equal($(this).attr("aria-describedby"), table.attr("id") + "_" + newCols[index].key,
+						"The cells are aligned with their header cells");
+				});
+			});
 
-			test( "igGrid Columns Setter Test 11: Add new unbound column", function () {
-				var table = $( "#grid-columns-setter" );
-				table.igGrid( getCScommonOpts( ColumnsDefinition1 ) );
-				table.igGrid( "option", "columns", [
+			test("igGrid Columns Setter Test 11: Add new unbound column", function () {
+				var table = $("#grid-columns-setter");
+				table.igGrid(getCScommonOpts(ColumnsDefinition1));
+				table.igGrid("option", "columns", [
 					{ headerText: "ID", key: "ProductID", dataType: "number" },
 					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
 					{ headerText: "Product Description", key: "ProductDescription", dataType: "number" },
 					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
 					{
-						headerText: "Total", key: "TotalUC", width: "200px", unbound: true, formula: function ( data, grid ) {
+						headerText: "Total", key: "TotalUC", width: "200px", unbound: true, formula: function (data, grid) {
 							return data["UnitPrice"] * data["UnitsInStock"];
 						}
 					}
-				] );
-				equal( table.find( "tbody tr:first td" ).length, 5,
-					"There are 5 columns rendered" );
-				equal( table.igGrid( "container" ).find( "thead tr[data-header-row] th:last" ).text(), "Total",
-					"The header text for Unbound column is correct" );
-				equal( table.find( "tbody tr:first td:last" ).attr( "aria-describedby" ), table.attr( "id" ) + "_TotalUC",
-					"The unbound cell is aligned with its header cell" );
-				equal( cssColumnTestDs[0].UnitPrice * cssColumnTestDs[0].UnitsInStock,
-					table.find( "tbody tr:first td:last" ).text(),
-					"The formula for unbound column is being calculated correctly" );
-			} );
+				]);
+				equal(table.find("tbody tr:first td").length, 5,
+					"There are 5 columns rendered");
+				equal(table.igGrid("container").find("thead tr[data-header-row] th:last").text(), "Total",
+					"The header text for Unbound column is correct");
+				equal(table.find("tbody tr:first td:last").attr("aria-describedby"), table.attr("id") + "_TotalUC",
+					"The unbound cell is aligned with its header cell");
+				equal(cssColumnTestDs[0].UnitPrice * cssColumnTestDs[0].UnitsInStock,
+					table.find("tbody tr:first td:last").text(),
+					"The formula for unbound column is being calculated correctly");
+			});
 
 			// bug #223815 - Sorting expressions are not cleared when setting columns option
-			test( "igGrid Columns Setter Test 12: Grid persistence features are losing their states", function () {
-				var table = $( "#grid-columns-setter" );
-				var newCols = $.extend( true, [], ColumnsDefinition1 );
-				table.igGrid( {
+			test("igGrid Columns Setter Test 12: Grid persistence features are losing their states", function () {
+				var table = $("#grid-columns-setter");
+				var newCols = $.extend(true, [], ColumnsDefinition1);
+				table.igGrid({
 					autoGenerateColumns: false,
 					width: "600px",
 					height: "400px",
 					defaultColumnWidth: "100px",
 					primaryKey: "ProductID",
-					columns: $.extend( true, [], ColumnsDefinition2 ),
+					columns: $.extend(true, [], ColumnsDefinition2),
 					dataSource: cssColumnTestDs,
 					features: [
 						{ name: "Paging", pageSize: 2 },
@@ -2980,80 +2982,80 @@
 						{ name: "Sorting" },
 						{ name: "GroupBy" }
 					]
-				} );
-				table.igGridPaging( "pageIndex", 1 );
-				table.igGridFiltering( "filter", ( [{ fieldName: "ProductID", expr: 1, cond: "equals", logic: "OR" }] ) );
-				table.igGridSorting( "sortColumn", "UnitsInStock", "descending" );
-				table.igGridGroupBy( "groupByColumn", "UnitsInStock" );
-				table.igGrid( "option", "columns", newCols );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
-					equal( $( this ).text(), ColumnsDefinition1[index].headerText,
+				});
+				table.igGridPaging("pageIndex", 1);
+				table.igGridFiltering("filter", ([{ fieldName: "ProductID", expr: 1, cond: "equals", logic: "OR" }]));
+				table.igGridSorting("sortColumn", "UnitsInStock", "descending");
+				table.igGridGroupBy("groupByColumn", "UnitsInStock");
+				table.igGrid("option", "columns", newCols);
+				$.each(table.igGrid("container").find("thead tr[data-header-row] th"), function (index) {
+					equal($(this).text(), ColumnsDefinition1[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-				$.each( table.find( "tbody tr:first td" ), function ( index ) {
-					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + ColumnsDefinition1[index].key,
-						"The cells are aligned with their header cells" );
-				} );
+				});
+				$.each(table.find("tbody tr:first td"), function (index) {
+					equal($(this).attr("aria-describedby"), table.attr("id") + "_" + ColumnsDefinition1[index].key,
+						"The cells are aligned with their header cells");
+				});
 
-				equal( table.igGrid( "container" ).find( ".ui-iggrid-pagelist .ui-iggrid-pagelinkcurrent" ).text(), 1,
-					"The paging should be to the first page" );
-				equal( table.igGrid( "container" ).find( "#grid-columns-setter_groupbyarea li.ui-iggrid-groupedcolumnlabel" ).length, 0,
-					"There are no grouped columns" );
-				equal( table.find( "tr[data-grouprow='true']" ).length, 0,
-					"There are no group rows" );
-				equal( table.igGrid( "container" ).find( "thead th[aria-sort='descending']" ).length, 0,
-					"There are no sorted columns" );
-				equal( table.igGrid( "container" ).find( "thead td[aria-describedby='grid-columns-setter_ProductID'] span[data-filter-editor='true']" ).igNumericEditor( "value" ),
+				equal(table.igGrid("container").find(".ui-iggrid-pagelist .ui-iggrid-pagelinkcurrent").text(), 1,
+					"The paging should be to the first page");
+				equal(table.igGrid("container").find("#grid-columns-setter_groupbyarea li.ui-iggrid-groupedcolumnlabel").length, 0,
+					"There are no grouped columns");
+				equal(table.find("tr[data-grouprow='true']").length, 0,
+					"There are no group rows");
+				equal(table.igGrid("container").find("thead th[aria-sort='descending']").length, 0,
+					"There are no sorted columns");
+				equal(table.igGrid("container").find("thead td[aria-describedby='grid-columns-setter_ProductID'] span[data-filter-editor='true']").igNumericEditor("value"),
 					null,
-					"Filtering editor shouldn't have filter applied" );
-			} );
+					"Filtering editor shouldn't have filter applied");
+			});
 
 			//bug #223758 - Fixing columns after setting new columns collections is throwing an error
-			test( "igGrid Columns Setter Test 13: Grid column fixing is not preserved", function () {
-				var table = $( "#grid-columns-setter" );
-				var newCols = $.extend( true, [], ColumnsDefinition1 );
-				table.igGrid( {
+			test("igGrid Columns Setter Test 13: Grid column fixing is not preserved", function () {
+				var table = $("#grid-columns-setter");
+				var newCols = $.extend(true, [], ColumnsDefinition1);
+				table.igGrid({
 					autoGenerateColumns: false,
 					width: "600px",
 					height: "400px",
 					defaultColumnWidth: "100px",
 					primaryKey: "ProductID",
-					columns: $.extend( true, [], ColumnsDefinition2 ),
+					columns: $.extend(true, [], ColumnsDefinition2),
 					dataSource: cssColumnTestDs,
 					features: [
 						{ name: "ColumnFixing" }
 					]
-				} );
-				table.igGridColumnFixing( "fixColumn", "ProductID" );
-				table.igGrid( "option", "columns", newCols );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
-					equal( $( this ).text(), ColumnsDefinition1[index].headerText,
+				});
+				table.igGridColumnFixing("fixColumn", "ProductID");
+				table.igGrid("option", "columns", newCols);
+				$.each(table.igGrid("container").find("thead tr[data-header-row] th"), function (index) {
+					equal($(this).text(), ColumnsDefinition1[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-				$.each( table.find( "tbody tr:first td" ), function ( index ) {
-					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + ColumnsDefinition1[index].key,
-						"The cells are aligned with their header cells" );
-				} );
-				equal( $( "#grid-columns-setter_mainFixedContainer" ).length, 0,
-					"There are no fixed columns" );
+				});
+				$.each(table.find("tbody tr:first td"), function (index) {
+					equal($(this).attr("aria-describedby"), table.attr("id") + "_" + ColumnsDefinition1[index].key,
+						"The cells are aligned with their header cells");
+				});
+				equal($("#grid-columns-setter_mainFixedContainer").length, 0,
+					"There are no fixed columns");
 				table.igGridColumnFixing("fixColumn", "ProductID");
 				equal($("#grid-columns-setter_mainFixedContainer").length, 1,
 					"There is one fixed columns");
-			} );
+			});
 
 			// bug# 223784 - Initial grouping is not applied when clearing the group and setting columns
-			test( "igGrid Columns Setter Test 13: Grid initial columnsSettings are re-initialized", function () {
-				var table = $( "#grid-columns-setter" );
-				var newCols = $.extend( true, [], ColumnsDefinition1 );
-				table.igGrid( {
+			test("igGrid Columns Setter Test 13: Grid initial columnsSettings are re-initialized", function () {
+				var table = $("#grid-columns-setter");
+				var newCols = $.extend(true, [], ColumnsDefinition1);
+				table.igGrid({
 					autoGenerateColumns: false,
 					width: "600px",
 					height: "400px",
 					defaultColumnWidth: "100px",
 					primaryKey: "ProductID",
-					columns: $.extend( true, [], ColumnsDefinition2 ),
+					columns: $.extend(true, [], ColumnsDefinition2),
 					dataSource: cssColumnTestDs,
 					features: [
 						{
@@ -3085,45 +3087,45 @@
 							]
 						}
 					]
-				} );
-				table.igGridPaging( "pageIndex", 0 );
-				table.igGridFiltering( "filter", ( [{ fieldName: "ProductID", expr: 2, cond: "equals", logic: "OR" }] ) );
-				table.igGridSorting( "clearSorting" );
-				table.igGridGroupBy( "ungroupAll" );
-				table.igGrid( "option", "columns", newCols );
-				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th:not([data-skip='true'])" ), function ( index ) {
-					equal( $( this ).text(), ColumnsDefinition1[index].headerText,
+				});
+				table.igGridPaging("pageIndex", 0);
+				table.igGridFiltering("filter", ([{ fieldName: "ProductID", expr: 2, cond: "equals", logic: "OR" }]));
+				table.igGridSorting("clearSorting");
+				table.igGridGroupBy("ungroupAll");
+				table.igGrid("option", "columns", newCols);
+				$.each(table.igGrid("container").find("thead tr[data-header-row] th:not([data-skip='true'])"), function (index) {
+					equal($(this).text(), ColumnsDefinition1[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-				$.each( table.find( "tbody tr:not([data-grouprow='true']):first td:not([data-skip='true'])" ), function ( index ) {
-					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + ColumnsDefinition1[index].key,
-						"The cells are aligned with their header cells" );
-				} );
-				equal( table.igGrid( "container" ).find( ".ui-iggrid-pagelist .ui-iggrid-pagelinkcurrent" ).text(), 2,
-					"The paging should be to the second page" );
-				equal( table.igGrid( "container" ).find( "#grid-columns-setter_groupbyarea li.ui-iggrid-groupedcolumnlabel" ).length, 1,
-					"There are no grouped columns" );
-				equal( table.igGrid( "container" ).find( "#grid-columns-setter_groupbyarea li.ui-iggrid-groupedcolumnlabel" ).attr( "data-key" ),
+				});
+				$.each(table.find("tbody tr:not([data-grouprow='true']):first td:not([data-skip='true'])"), function (index) {
+					equal($(this).attr("aria-describedby"), table.attr("id") + "_" + ColumnsDefinition1[index].key,
+						"The cells are aligned with their header cells");
+				});
+				equal(table.igGrid("container").find(".ui-iggrid-pagelist .ui-iggrid-pagelinkcurrent").text(), 2,
+					"The paging should be to the second page");
+				equal(table.igGrid("container").find("#grid-columns-setter_groupbyarea li.ui-iggrid-groupedcolumnlabel").length, 1,
+					"There are no grouped columns");
+				equal(table.igGrid("container").find("#grid-columns-setter_groupbyarea li.ui-iggrid-groupedcolumnlabel").attr("data-key"),
 					"ProductID",
-					"The grid is grouped by ProductID" );
-				equal( table.igGrid( "container" ).find( "thead th[aria-sort]" ).length, 1,
-					"The grid is sorted by one column" );
-				equal( table.igGrid( "container" ).find( "thead th#grid-columns-setter_UnitsInStock[aria-sort='ascending']" ).length, 1,
-					"The grid is sorted by UnitsInStock column ascending" );
-				equal( table.igGrid( "container" ).find( "thead td[aria-describedby='grid-columns-setter_ProductID'] span[data-filter-editor='true']" ).igNumericEditor( "value" ),
+					"The grid is grouped by ProductID");
+				equal(table.igGrid("container").find("thead th[aria-sort]").length, 1,
+					"The grid is sorted by one column");
+				equal(table.igGrid("container").find("thead th#grid-columns-setter_UnitsInStock[aria-sort='ascending']").length, 1,
+					"The grid is sorted by UnitsInStock column ascending");
+				equal(table.igGrid("container").find("thead td[aria-describedby='grid-columns-setter_ProductID'] span[data-filter-editor='true']").igNumericEditor("value"),
 					1,
-					"Filtering editor have filter applied" );
-				equal( table.igGrid( "container" ).find( "thead #grid-columns-setter_dd_ProductID_button" ).attr( "title" ),
+					"Filtering editor have filter applied");
+				equal(table.igGrid("container").find("thead #grid-columns-setter_dd_ProductID_button").attr("title"),
 					"Greater than filter applied",
-					"Filtering editor have Greater than filter applied" );
-			} );
+					"Filtering editor have Greater than filter applied");
+			});
 
 			//bug# 223901 - Multi-Row Layout is not refreshed when setting new columns definition
-			test( "igGrid Columns Setter Test 14: Grid allow setting MRL as columns", function () {
-				var table = $( "#grid-columns-setter" );
-				var newCols = $.extend( true, [], ColumnsDefinition1 );
-				table.igGrid( {
+			test("igGrid Columns Setter Test 14: Grid allow setting MRL as columns", function () {
+				var table = $("#grid-columns-setter");
+				var newCols = $.extend(true, [], ColumnsDefinition1);
+				table.igGrid({
 					autoGenerateColumns: false,
 					width: "600px",
 					height: "400px",
@@ -3136,26 +3138,26 @@
 						{ headerText: "Product Description", key: "ProductDescription", width: "200px", dataType: "string", rowIndex: 0, columnIndex: 2, rowSpan: 2 }
 					],
 					dataSource: cssColumnTestDs
-				} );
+				});
 
-				equal(table.igGrid( "container" ).find( "thead tr[data-header-row]").length, 2,
+				equal(table.igGrid("container").find("thead tr[data-header-row]").length, 2,
 					"There are two header rows");
 
-				table.igGrid( "option", "columns", newCols );
+				table.igGrid("option", "columns", newCols);
 
-				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th:not([data-skip='true'])" ), function ( index ) {
-					equal( $( this ).text(), ColumnsDefinition1[index].headerText,
+				$.each(table.igGrid("container").find("thead tr[data-header-row] th:not([data-skip='true'])"), function (index) {
+					equal($(this).text(), ColumnsDefinition1[index].headerText,
 						"Columns header texts are correct"
 					);
-				} );
-				$.each( table.find( "tbody tr:not([data-grouprow='true']):first td:not([data-skip='true'])" ), function ( index ) {
-					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + ColumnsDefinition1[index].key,
-						"The cells are aligned with their header cells" );
-				} );
+				});
+				$.each(table.find("tbody tr:not([data-grouprow='true']):first td:not([data-skip='true'])"), function (index) {
+					equal($(this).attr("aria-describedby"), table.attr("id") + "_" + ColumnsDefinition1[index].key,
+						"The cells are aligned with their header cells");
+				});
 
-				equal(table.igGrid( "container" ).find( "thead tr[data-header-row]").length, 1,
+				equal(table.igGrid("container").find("thead tr[data-header-row]").length, 1,
 					"There is one header row");
-			} );
+			});
 
 			module("bug automation", {
 				setup: function () {
@@ -3501,7 +3503,7 @@
 			});
 
 			//bug 221802
-			test("Test if grid is resized when container is hidden and then displayed", function(){
+			test("Test if grid is resized when container is hidden and then displayed", function () {
 				stop();
 				var hiddenContainer = $("<div id='hiddenContainer' style='display:none; width: 300px; height: 500px;'></div>").appendTo(document.body);
 				grid = $("<table></table>").attr("id", "grid-bug-221802").appendTo($("#hiddenContainer"));
@@ -3624,22 +3626,22 @@
 
 			//bug 230855
 			test("Test getElementInfo when grid is virtualized.", function () {
-					var data = [];
-					for(var i = 0; i < 500; i++){
-						data.push({ProductID: i * 2, Name: "Name " + i});
-					}
-					var options = {
-						width: '1000px',
-						height: '800px',
-						dataSource: data,
-						primaryKey: 'ProductID',
-						virtualization: true,
-						virtualizationMode: 'continuous',
-						columns: [
-							{ headerText: 'ProductID (PrimaryKey)', key: 'ProductID', dataType: 'number', width: '200px' },
-							{ headerText: 'Name', key: 'Name', dataType: 'string', width: '300px' },
-						],
-					};
+				var data = [];
+				for (var i = 0; i < 500; i++) {
+					data.push({ ProductID: i * 2, Name: "Name " + i });
+				}
+				var options = {
+					width: '1000px',
+					height: '800px',
+					dataSource: data,
+					primaryKey: 'ProductID',
+					virtualization: true,
+					virtualizationMode: 'continuous',
+					columns: [
+						{ headerText: 'ProductID (PrimaryKey)', key: 'ProductID', dataType: 'number', width: '200px' },
+						{ headerText: 'Name', key: 'Name', dataType: 'string', width: '300px' },
+					],
+				};
 
 				stop();
 				$("#grid-bug-automation").igGrid(options);
@@ -3669,13 +3671,13 @@
 				var grid = "<table id='grid_230823'></table>";
 				grid = $(grid).appendTo(scrollableContainer);
 				var data = [];
-				for(var i = 0; i < 500; i++){
-					data.push({ProductID: i * 2, Name: "Name " + i});
+				for (var i = 0; i < 500; i++) {
+					data.push({ ProductID: i * 2, Name: "Name " + i });
 				}
 				var options = {
 					width: '1000px',
 					height: '300px',
-					avgRowHeight:30,
+					avgRowHeight: 30,
 					virtualizationMouseWheelStep: 100,
 					dataSource: data,
 					primaryKey: 'ProductID',
@@ -3690,7 +3692,7 @@
 				$("#grid_230823_displayContainer").parent().trigger("mouseenter");
 
 				//simulate scroll
-				e = jQuery.Event( "mousewheel",{originalEvent:{wheelDelta: -1}} );
+				e = jQuery.Event("mousewheel", { originalEvent: { wheelDelta: -1 }, isSimulated: true });
 				$(document).trigger(e);
 				//verify only grid is scrolled.
 				equal($("#grid_230823_scrollContainer").scrollTop(), 100, "Grid should be scrolled down with 100px.");
@@ -3705,7 +3707,7 @@
 				//simulate scroll again
 				$(document).trigger(e);
 				//parent scroll container should be scrolled.
-				equal($("#grid_230823_scrollContainer").scrollTop() , 0, "Grid should not be scrolled.");
+				equal($("#grid_230823_scrollContainer").scrollTop(), 0, "Grid should not be scrolled.");
 
 				//reset
 				$("#scrollableDiv").scrollTop(0);
@@ -3715,45 +3717,45 @@
 				$("#grid_230823_displayContainer").parent().trigger("mouseenter");
 
 				//simulate ctrl+mousewheel
-				e = jQuery.Event( "mousewheel",{originalEvent:{wheelDelta: -1}, ctrlKey:true} );
+				e = jQuery.Event("mousewheel", { originalEvent: { wheelDelta: -1 }, ctrlKey: true });
 				$(document).trigger(e);
 
 				//nothing should scroll
-				equal($("#grid_230823_scrollContainer").scrollTop() , 0, "Grid should not be scrolled.");
+				equal($("#grid_230823_scrollContainer").scrollTop(), 0, "Grid should not be scrolled.");
 
 			});
 
-            // Bug 232103
+			// Bug 232103
 			test("Horizontal scrollbar appears when virtualizationMode is 'fixed'", function () {
-			    var grid = $("<table id='grid_232103'></table>").appendTo($("#testbed"));
-			    var data = [];
-			    for (var i = 0; i < 500; i++) {
-			        data.push({ ProductID: i * 2, Name: "Name " + i, ProductNumber: i * 3, MakeFlag: i % 2 == 0 });
-			    }
-			    var options = {
-			        autoGenerateColumns: false,
-			        renderCheckboxes: true,
-			        width: "100%",
-			        height: "400px",
-			        rowVirtualization: true,
-			        virtualizationMode: "fixed",
-			        avgRowHeight: "20px",
-			        columns: [
-                        { headerText: "Product ID", key: "ProductID", dataType: "number", width: "15%" },
-                        { headerText: "Name", key: "Name", dataType: "string", width: "40%" },
-                        { headerText: "Product Number", key: "ProductNumber", dataType: "number", width: "30%" },
-                        { headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "15%" },
-			        ],
-			        features: [
-                        {
-                            name: "ColumnMoving",
-                        }
-			        ],
-			        dataSource: data
-			    };
+				var grid = $("<table id='grid_232103'></table>").appendTo($("#testbed"));
+				var data = [];
+				for (var i = 0; i < 500; i++) {
+					data.push({ ProductID: i * 2, Name: "Name " + i, ProductNumber: i * 3, MakeFlag: i % 2 == 0 });
+				}
+				var options = {
+					autoGenerateColumns: false,
+					renderCheckboxes: true,
+					width: "100%",
+					height: "400px",
+					rowVirtualization: true,
+					virtualizationMode: "fixed",
+					avgRowHeight: "20px",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "15%" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "40%" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "number", width: "30%" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "15%" },
+					],
+					features: [
+						{
+							name: "ColumnMoving",
+						}
+					],
+					dataSource: data
+				};
 
-			    grid.igGrid(options);
-			    equal($("#grid_232103_hscroller_container").is(":visible"), false, "Horizontal scrollbar should not be rendered");
+				grid.igGrid(options);
+				equal($("#grid_232103_hscroller_container").is(":visible"), false, "Horizontal scrollbar should not be rendered");
 			});
 		});
 	</script>
@@ -3771,7 +3773,7 @@
 		<table id="northwindGrid1"></table>
 		<table id="northwindGrid2"></table>
 		<table id="northwindGrid3"></table>
-        <table id="northwindGrid4"></table>
+		<table id="northwindGrid4"></table>
 		<table id="mappedGrid"></table>
 		<table id="TestGrid"></table>
 		<br />
