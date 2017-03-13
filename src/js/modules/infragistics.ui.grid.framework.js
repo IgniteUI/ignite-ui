@@ -34,7 +34,7 @@
 
 		// Browser globals
 		factory(jQuery);
-	}
+}
 }
 (function ($) {
 	var _hovTR, _aNull = function (val) { return val === null || val === undefined; };
@@ -300,7 +300,7 @@
 				// Initialize
 				$(".selector").%%WidgetName%%({
 					autoGenerateColumns: false,
-					columns: [
+			columns: [
 						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
 						{ headerText: "Product Name", key: "Name", dataType: "string" },
 						{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string" },
@@ -1081,8 +1081,8 @@
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
-					features: [
-						{
+			features: [
+				{
 							name: "Paging",
 							type: "local",
 							pageSize: 13
@@ -1265,7 +1265,7 @@
 					//Initialize
 					$(".selector").%%WidgetName%%({
 						restSettings : {
-							create: {
+				create: {
 								url: "/api/customers/",
 								batch: true
 							}
@@ -1648,7 +1648,7 @@
 					//Set
 					$(".selector").%%WidgetName%%("option", "scrollSettings", { inertiaDuration: 0.75 });
 				```
-				*/
+			*/
 				inertiaDuration: 1
 			}
 		},
@@ -2334,7 +2334,7 @@
 						colIndex = res.index;
 					}
 				}
-			}
+				}
 			/* click for the main grid element; "event" is the browser event */
 			/* M.H. 30 Jan 2014 Fix for bug #162408: cellClick event raises on filter textbox */
 			if (!$et.closest("tr").parent().is("thead") &&
@@ -2417,7 +2417,7 @@
 			if (this._isMultiColumnHeader() === true) {
 				// get 2 objects - one flat representation of the columns(e.g. used for databinding and by the framework)
 				// the other object is tree representation of the columns with some additional properties like colspan, rowspan
-			    this._isMultiColumnGrid = true;
+				this._isMultiColumnGrid = true;
 				this._generateColumnFlatStructure(this.options.columns);
 				this._headerCells = [];
 			}
@@ -2583,7 +2583,7 @@
 				if (data && data.length > 0) {
 					/*jscs:disable*/
 					if (typeof data[ 0 ].ig_pk === "number") {
-					/*jscs:enable*/
+						/*jscs:enable*/
 						val = parseInt(val, 10);
 					}
 				}
@@ -4574,7 +4574,7 @@
 			```
 				$(".selector").%%WidgetName%%("dataBind");
 			```
-				excluded="true"
+			excluded="true"
 			*/
 			var dataOptions, i, noCancel = true, noCancelRendering = true, customFunc, dataSource;
 			/* M.H. 17 May 2012 Fix for bug #111100: The rendering event has to be fire
@@ -5269,7 +5269,7 @@
 					this.css.mrlGridTableClass : this.css.gridTableClass);
 				if ((this.options.autoGenerateColumns === false && !this._autoDetectColTypes()) &&
 					this.options.columns.length > 0 &&
-					this._headerRenderCancel !== true) {
+						this._headerRenderCancel !== true) {
 					this._renderHeader();
 				}
 				/* render header caption */
@@ -7249,6 +7249,10 @@
 					}
 
 				}
+				if (!hidden && col._initiallyHidden && col._shouldAutoSize) {
+					this.autoSizeColumns();
+					delete col._shouldAutoSize;
+				}
 				applied = true;
 			}
 			if (applied) {
@@ -8640,8 +8644,8 @@
 				// returns null if BoundColumnKey is a key of a bound column
 				var boundColumnValues = $('.selector').%%WidgetName%%('getUnboundValues', 'BoundColumnKey');
 			```
-				paramType="string" column key
-				returnType="object" unbound values
+			paramType="string" column key
+			returnType="object" unbound values
 			*/
 			var res;
 			if (key === undefined || key === null) {
@@ -9185,11 +9189,11 @@
 								return false;
 							}
 							w += parseInt(cw, 10);
-							});
+						});
 						if (w) {
 							if (this.options.fixedHeaders) {
 								this.headersTable().css("max-width", w);
-								}
+							}
 							this.element.css("max-width", w);
 							if (this.options.fixedFooters) {
 								this.footersTable().css("max-width", w);
@@ -9273,6 +9277,7 @@
 					/* M.H. 15 Sep 2012 Fix for bug #105514 */
 					$.each(this._initialHiddenColumns, function (index, column) {
 						column._initiallyHidden = true;
+						column._shouldAutoSize = true;
 					});
 					this._initialHiddenCells = undefined;
 					this._initialHiddenColumns = undefined;
@@ -9744,16 +9749,16 @@
 				return;
 			}
 			if (this.options.height.indexOf && this.options.height.indexOf("%") !== -1) {
-			// M.H. 4 Apr 2016 Fix for bug 217213: Grid height is not correctly calculated when set in %
+				// M.H. 4 Apr 2016 Fix for bug 217213: Grid height is not correctly calculated when set in %
 				/*this.scrollContainer().height("100%");*/
 				if (this._isWrapped && !this._initialized) { // in case of igGrid is instantiated on DIV
 					this.container().parent().height(this.options.height);
-				this.container().height("100%");
-			}
+					this.container().height("100%");
+				}
 			} else if (!this.hasFixedColumns()) {
 				this.scrollContainer().height(parseInt(this.options.height, 10));
 			}
-		this._initializeHeightsInternal();
+			this._initializeHeightsInternal();
 		},
 		_initializeHeightsInternal: function () {
 			var children, height, i, $child, ch, heightChanged = false, dc = this._vdisplaycontainer(),
@@ -9892,8 +9897,8 @@
 				/* I.I. bug fix for 100872 (if virtualization is on for child grid,
 				hovering the scroller should not hover all the child grid"s tds */
 				if (tr && $tr.attr("data-container") !== "true" &&
-					e.target.id.indexOf("_scrollContainer") === -1 &&
-					e.target.parentNode.id.indexOf("_scrollContainer") === -1) {
+						e.target.id.indexOf("_scrollContainer") === -1 &&
+						e.target.parentNode.id.indexOf("_scrollContainer") === -1) {
 					topmostGrid = this.element.closest(".ui-iggrid-root").data("igGrid") || this;
 					tr = $tr.add($tr.siblings("[data-id='" + $tr.attr("data-id") + "']"));
 					if (!topmostGrid._cancelHoveringEffects) {
@@ -10434,7 +10439,7 @@
 			};
 			if (!grid._isMultiRowGrid()) {
 				funcApplyStyles(dataRows);
-				if (this.hasFixedColumns()) {
+			if (this.hasFixedColumns()) {
 					funcApplyStyles(dataRows);
 				}
 			} else {
@@ -10808,7 +10813,7 @@
 					vdh = $vcont.innerHeight();
 				}
 				this._virtualRowCount = Math.floor(vdh /
-						parseInt(this.options.avgRowHeight, 10));
+										parseInt(this.options.avgRowHeight, 10));
 			}
 			this._updateVirtColCounters(isFixed);
 			if (this.options.height !== null) {
@@ -11040,7 +11045,7 @@
 			if ($container.data("ignoreScroll")) {
 				return;
 			}
-			containerName = $container.data("containerName");
+				containerName = $container.data("containerName");
 			if (scrLeft !== this._scrollLeft) {
 				this._syncScrollLeft(scrLeft, containerName);
 				/* M.H. 3 Sep 2015 Fix for bug 205538: Focusing the last cell when there are
@@ -12461,7 +12466,7 @@
 				in igGrid when rowVirtualization is true and virtualizationMode is continuous. */
 				if (($.ig.util.isIE || this._setMaxHeightForScrollCntnr || this._rlp) && // in IE there is limitation for max height that could be set for DIV container
 					this._totalRowCount * this._avgRowHeight >= scrollerHeight + 2) {
-					/* when scrolled to the bottom(ensure that it will be shown last records) */
+						/* when scrolled to the bottom(ensure that it will be shown last records) */
 					if (this._isScrolledToBottomInVirtGrid()) {
 							startIndexToBeLoaded = this._getDataView().length - this._virtualRowCount;
 						} else {
