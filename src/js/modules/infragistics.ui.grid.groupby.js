@@ -3245,7 +3245,7 @@
 							self._setGroupByTempExpr(key, false, "", layout);
 						}
 						$nextLi = self._renderDialogUngroupedColumn(column, layout);
-						$nextLi.find(":focusable").first().focus(1);
+						$nextLi.find(":focusable").first().focus();
 						/* M.H. 19 March 2012 Fix for bug #105102 */
 						if (self.grid.container().find("#" +
 							self.grid.id() + "_groupby_modalDialog_groupedcolumns ul li").length === 0 &&
@@ -3407,7 +3407,7 @@
 						}
 						self._renderDialogButtonClearAll();
 						$nextLi = self._renderDialogGroupedColumn(column, layout);
-						$nextLi.find(":focusable").first().focus(1);
+						$nextLi.find(":focusable").first().focus();
 						self._renderDialogButtonClearAll();
 						/* M.H. 15 March 2012 Fix for bug #104449 */
 						self._trigger(self.events.modalDialogGroupColumn, e,
