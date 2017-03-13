@@ -560,7 +560,7 @@
 				ok($fe.hasClass('ui-state-hover'), 'First fixed tr should have CSS class "ui-state-hover"');
 				ok($ufe.hasClass('ui-state-hover'), 'First fixed tr should have CSS class "ui-state-hover"');
 				// test mousescroll event
-				var e = $.Event("DOMMouseScroll", { delta: 670, originalEvent: { detail: 670 } });
+				var e = $.Event("DOMMouseScroll", { delta: 670, originalEvent: { detail: 670 }, isSimulated: true });
 				// trigger an artificial DOMMouseScroll event with delta -650
 				$fe = $('#' + gridId + '_fixedBodyContainer');
 				$fe.trigger(e);
@@ -1135,7 +1135,8 @@
 				northwindEmployees = northwindEmployees || [];
 				for (var i = 10; i < 1000; i++) {
 					northwindEmployees.push({ "ID": i, "Name": "Davolio, Nancy", "Title": "Sales Representative", "ImageUrl": "../../images/samples/nw/employees/1.png", "Phone": "(206) 555-9857", "PhoneUrl": "tel:(206) 555-9857", "BirthDate": "\/Date(480808800000)\/", "HireDate": "\/Date(1224795600000)\/", "Country": "USA", "Languages": [{ name: "English" }, { name: "Russian" }] });
-				}				opts.dataSource = northwindEmployees;
+				}
+				opts.dataSource = northwindEmployees;
 				$grid = $('<table id="' + id + '"></table>').appendTo($(".mainContainer"));
 				$.ig.testingCF.createGrid($grid, opts);
 				$grid.igGridColumnFixing('fixColumn', "Phone");

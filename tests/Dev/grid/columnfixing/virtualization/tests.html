@@ -329,7 +329,6 @@
 					equal($("#" + id).width(), w, "Test width of the unfixed body containers");
 					equal($("#" + id + "_headers").width(), w, "Test width of the unfixed header containers");
 					ok($("#" + id + "_horizontalScrollContainer").find(">div").width() === w, "Test width of the horizontal scrollbar");
-					start();
 					$("#" + id).remove();
 				}, 100);
 			});

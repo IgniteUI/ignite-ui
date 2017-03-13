@@ -3335,7 +3335,7 @@
 							self._setTempExpr(columnIdentifier);
 						}
 						$nextLi = self._renderDialogUnsortedColumn(column, columnIndex, direction, columnIdentifier);
-						$nextLi.find(":focusable").first().focus(1);
+						$nextLi.find(":focusable").first().focus();
 						/* M.H. 28 March 2012 Fix for bug #107039 */
 						if (self._checkRenderButtonReset()) {
 							self._renderDialogButtonClearAll();
@@ -3472,7 +3472,7 @@
 					if (noCancel) {
 						$li.remove();
 						$nextLi = self._renderDialogSortedColumn(column, columnIndex, direction, columnIdentifier);
-						$nextLi.find(":focusable").first().focus(1);
+						$nextLi.find(":focusable").first().focus();
 						if (o.modalDialogSortOnClick) {
 							/* M.H. 9 April 2012 Fix for bug #108488 */
 							self.sortColumn(columnIdentifier, null, self._getHeaderCellByIdentifier(columnIdentifier));

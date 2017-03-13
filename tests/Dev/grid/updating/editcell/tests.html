@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -12,7 +12,7 @@
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
@@ -25,7 +25,7 @@
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>-->
@@ -34,7 +34,7 @@
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
-    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
@@ -301,9 +301,9 @@
 			//bug 184732
 			var testId3 = "igGridUpdating: checking a checkbox on a cell of a column with format 'checkbox'.";
 			test(testId3, function () {
-			    var cell = $("#grid2").igGrid("cellAt", 2, 0), e = $.Event("keydown", { keyCode: 13 });
-			    //clickElement(cell);
-			    $(cell).trigger(e);
+				var cell = $("#grid2").igGrid("cellAt", 2, 0), e = $.Event("keydown", { keyCode: 13 });
+				//clickElement(cell);
+				$(cell).trigger(e);
 				$(cell).find(".ui-icon").trigger("click");
 				$(cell).find(".ui-icon").trigger("click");
 				stop();
@@ -318,10 +318,10 @@
 			//bug 185386
 			var testId4 = "igGridUpdating: Test updateRow method on a row which has an edit mode checkbox cell";
 			test(testId4, function () {
-			    var mousemove = jQuery.Event("mousemove"), keydown = $.Event("keydown", { keyCode: 13 }), cell = $("#grid2").igGrid("cellAt", 1, 0);
-			    mousemove.pageX = cell.offsetTop;
-			    mousemove.pageY = cell.offsetLeft;
-			    mousemove.target = cell;
+				var mousemove = jQuery.Event("mousemove"), keydown = $.Event("keydown", { keyCode: 13 }), cell = $("#grid2").igGrid("cellAt", 1, 0);
+				mousemove.pageX = cell.offsetTop;
+				mousemove.pageY = cell.offsetLeft;
+				mousemove.target = cell;
 				//enter edit mode for the checkbox
 				$("#grid2").igGridUpdating("startEdit", 1, 2);
 				//update the row
@@ -329,10 +329,10 @@
 				var errorCount = 0;
 				stop();
 				try {
-				    clickElement($("#grid2").igGrid("cellAt", 1, 0));
-				    //$(cell).trigger(e);
-				    //$("#grid2").trigger(mousemove);
-				    //$(cell).trigger(keydown);
+					clickElement($("#grid2").igGrid("cellAt", 1, 0));
+					//$(cell).trigger(e);
+					//$("#grid2").trigger(mousemove);
+					//$(cell).trigger(keydown);
 				} catch (e) {
 					ok(false, "An error was thrown:" + e.message);
 				}
@@ -422,38 +422,38 @@
 								}
 							]
 						});
-					var productList = [{ Name: "NA for ASP.NET", Number: "NA001" }, { Name: "NA for jQuery", Number: "NA002" }, { Name: "NA for Windows Forms", Number: "NA003" }, { Name: "NA for Silverlight", Number: "NA004" }, { Name: "NA for WPF", Number: "NA005" }, { Name: "NA for iOS", Number: "NA006" }, { Name: "NA for Windows Phone", Number: "NA007" }];
+						var productList = [{ Name: "NA for ASP.NET", Number: "NA001" }, { Name: "NA for jQuery", Number: "NA002" }, { Name: "NA for Windows Forms", Number: "NA003" }, { Name: "NA for Silverlight", Number: "NA004" }, { Name: "NA for WPF", Number: "NA005" }, { Name: "NA for iOS", Number: "NA006" }, { Name: "NA for Windows Phone", Number: "NA007" }];
 						$('<table id="grid2"></table>').appendTo(document.body).igGrid({
-						autoGenerateColumns: false,
-						columns: [
-							{ headerText: "ID", key: "ID", width: "80px", dataType: "string", hidden: true },
-							{ headerText: "Units", key: "Units", width: "80px", dataType: "number" },
-							{ headerText: "Description", key: "Description", width: "150px", dataType: "string" }
-						],
-						dataSource: [],
-						width: "480px",
-						height: "300px",
-						primaryKey: "ID",
-						features: [
-							{
-								name: "Updating",
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "ID", key: "ID", width: "80px", dataType: "string", hidden: true },
+								{ headerText: "Units", key: "Units", width: "80px", dataType: "number" },
+								{ headerText: "Description", key: "Description", width: "150px", dataType: "string" }
+							],
+							dataSource: [],
+							width: "480px",
+							height: "300px",
+							primaryKey: "ID",
+							features: [
+								{
+									name: "Updating",
 									editMode: "dialog",
-								columnSettings: [{
-									columnKey: "Description",
-									required: true,
-									validatorOptions: {
-										keepFocus: true
-									},
-									editorType: "combo",
-									editorOptions: {
-										dataSource: productList,
-										textKey: "Name",
-										valueKey: "Number"
-									}
-								}]
-							}
-						]
-					});
+									columnSettings: [{
+										columnKey: "Description",
+										required: true,
+										validatorOptions: {
+											keepFocus: true
+										},
+										editorType: "combo",
+										editorOptions: {
+											dataSource: productList,
+											textKey: "Name",
+											valueKey: "Number"
+										}
+									}]
+								}
+							]
+						});
 						$('<table id="grid3"></table>').appendTo(document.body).igGrid({
 							autoGenerateColumns: false,
 							autoCommit: true,
@@ -518,7 +518,7 @@
 								}
 							]
 						});
-					setTimeout(function () { start(); }, 100);
+						setTimeout(function () { start(); }, 100);
 						initialized = true;
 					}
 				},
@@ -571,13 +571,12 @@
 				updating.endEdit(true);
 				//
 				bool = updating.startEdit("1", 0);
-				start();
 				strictEqual(bool && updating.isEditing(), true, "Editing started for a row added with hidden string primary key.");
 				cols = updating.grid.options.columns;
 				for (i = 0; i < cols.length; i++) {
 					if (cols[i].hidden) {
 						continue;
-				}
+					}
 					strictEqual(String(updating.element
 						.data("igGridUpdating")._providerForKey(cols[i].key)
 						.igEditorFilter("option", "provider").getValue()),
@@ -776,7 +775,7 @@
 				if (!(element instanceof jQuery)) {
 					element = $(element);
 				}
-				mouseDown.which = mouseUp.which = click .which= 1;
+				mouseDown.which = mouseUp.which = click.which = 1;
 				mouseDown.originalEvent = {};
 				mouseDown.originalEvent.preventDefault = function () { };
 				mouseUp.originalEvent = {};
