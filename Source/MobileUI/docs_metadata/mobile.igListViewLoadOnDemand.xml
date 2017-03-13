@@ -1,0 +1,400 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="mobile.igListViewLoadOnDemand" version="&lt;build_number&gt;">
+  <overview>
+    <en>
+      <description><![CDATA[
+    <p>The igListView control features load on demand which is available for flat data where users can request more items with a press of a button. Load on demand can be configured to operate in a local context or remote to the server. The igListView control adheres to the jQuery Mobile approach of using markup-based initialization and configuration along with the standard jQuery initialization. For more information on the igListView control’s HTML data-* attributes see <a href="http://www.igniteui.com/help/iglistview-data-attributes-reference" target="_blank">igListView Data Attribute Reference</a>.<p>
+    <p>The following code snippet demonstrates how to initialize the igListView control with filtering feature enabled.</p>
+    <a href="http://www.igniteui.com/help/iglistview-overview" target="_blank">Click here for more information
+    on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igList control read, 
+    <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in IgniteUI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming IgniteUI</a>.
+    ]]></description>
+      <screenshot src="images/igListViewLoadOnDemand.jpg" />
+      <codeSamples><![CDATA[ 
+        <!doctype html>
+        <html>
+        <head>
+            <!-- jQuery Mobile Styles -->
+            <link rel="stylesheet" href="../content/jqm/jquery.mobile.structure.min.css" />
+            <!-- jQuery Core -->
+            <script type="text/javascript" src="js/jquery.js"></script>
+            <!-- jQuery Mobile Core -->
+            <script type="text/javascript" src="js/jquery.mobile.js"><script>
+            <!-- Infragistics mobile loader -->
+            <script type="text/javascript" src="js/infragistics.mobile.loader.js"></script>
+            <script type="text/javascript">
+                var northwindEmployees = [
+                    { "ID": 1, "Name": "Davolio, Nancy", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/1.png", "Phone": "(206) 555-9857", "PhoneUrl": "tel:(206) 555-9857" },
+                    { "ID": 2, "Name": "Fuller, Andrew", "Title": "Vice President, Sales", "ImageUrl": "../content/images/nw/employees/2.png", "Phone": "(206) 555-9482", "PhoneUrl": "tel:(206) 555-9482" },
+                    { "ID": 3, "Name": "Leverling, Janet", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/3.png", "Phone": "(206) 555-3412", "PhoneUrl": "tel:(206) 555-3412" },
+                    { "ID": 4, "Name": "Peacock, Margaret", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/4.png", "Phone": "(206) 555-8122", "PhoneUrl": "tel:(206) 555-8122" },
+                    { "ID": 5, "Name": "Buchanan, Steven", "Title": "Sales Manager", "ImageUrl": "../content/images/nw/employees/5.png", "Phone": "(71) 555-4848", "PhoneUrl": "tel:(71) 555-4848" },
+                    { "ID": 6, "Name": "Suyama, Michael", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/6.png", "Phone": "(71) 555-7773", "PhoneUrl": "tel:(71) 555-7773" },
+                    { "ID": 7, "Name": "King, Robert", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/7.png", "Phone": "(71) 555-5598", "PhoneUrl": "tel:(71) 555-5598" },
+                    { "ID": 8, "Name": "Callahan, Laura", "Title": "Inside Sales Coordinator", "ImageUrl": "../content/images/nw/employees/8.png", "Phone": "(206) 555-1189", "PhoneUrl": "tel:(206) 555-1189" },
+                    { "ID": 9, "Name": "Dodsworth, Anne", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/9.png", "Phone": "(71) 555-4444", "PhoneUrl": "tel:(71) 555-4444" }
+                ];
+            </script>
+            <script type="text/javascript">
+                $.ig.loader({
+                    scriptPath: "js",
+                    cssPath: "css",
+                    resources: "igmList.LoadOnDemand",
+                    theme: "ios"
+                });
+            </script>
+        </head>
+        <body>
+            <ul id="contactsListView"
+                data-role="iglistview"
+                data-icon-mode="thumbnail"
+                data-data-source="northwindEmployees" 
+                data-bindings-header-key="Name"
+                data-bindings-primary-key="ID"
+                data-bindings-text-key="Phone"
+                data-bindings-image-url-key="ImageUrl"
+                data-load-on-demand="true"
+                data-load-on-demand-type="local"
+                data-load-on-demand-page-size="4">
+            </ul> 
+        </body>
+        </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Load on Demand" src="http://samples.infragistics.com/jquery/mobile-list-view/load-on-demand" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igListView Overview" src="http://www.igniteui.com/help/iglistview-overview" />
+        <link title="Adding igListView to a Web Page" src="http://www.igniteui.com/help/iglistview-adding-iglistview-to-a-web-page" />
+        <link title="Configuring Filtering" src="http://www.igniteui.com/help/iglistview-configuring-filtering" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[
+    <p>igListView コントロールは、フラット データでロードオンデマンドを提供します。ユーザーがボタンを押すと、その他の項目を読み込みます。ロードオンデマンドは、ローカル コンテキストまたはリモート (サーバー) に構成できます。igListView コントロールは、標準 jQuery 初期化とともにマークアップ ベース初期化と構成を使用する jQuery Mobile アプローチを順守します。igListView コントロールの HTML data-* 属性の詳細については、<a href="http://jp.igniteui.com/help/iglistview-data-attributes-reference" target="_blank">igListView データ属性リファレンス</a>を参照してください。</p>
+<p>以下のコードは、フィルタリング機能が有効な igListView コントロールの初期化方法を示します。</p>
+この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/iglistview-overview" target="_blank">ここ</a>をクリックしてください。igList コントロールに必要なスクリプトおよびテーマの参照方法については、 
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>を参照してください。
+    ]]></description>
+      <screenshot src="images/igListViewLoadOnDemand.jpg" />
+      <codeSamples><![CDATA[ 
+        <!doctype html>
+        <html>
+        <head>
+            <!-- jQuery Mobile Styles -->
+            <link rel="stylesheet" href="../content/jqm/jquery.mobile.structure.min.css" />
+            <!-- jQuery Core -->
+            <script type="text/javascript" src="js/jquery.js"></script>
+            <!-- jQuery Mobile Core -->
+            <script type="text/javascript" src="js/jquery.mobile.js"><script>
+            <!-- Infragistics mobile loader -->
+            <script type="text/javascript" src="js/infragistics.mobile.loader.js"></script>
+            <script type="text/javascript">
+                var northwindEmployees = [
+                    { "ID": 1, "Name": "Davolio, Nancy", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/1.png", "Phone": "(206) 555-9857", "PhoneUrl": "tel:(206) 555-9857" },
+                    { "ID": 2, "Name": "Fuller, Andrew", "Title": "Vice President, Sales", "ImageUrl": "../content/images/nw/employees/2.png", "Phone": "(206) 555-9482", "PhoneUrl": "tel:(206) 555-9482" },
+                    { "ID": 3, "Name": "Leverling, Janet", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/3.png", "Phone": "(206) 555-3412", "PhoneUrl": "tel:(206) 555-3412" },
+                    { "ID": 4, "Name": "Peacock, Margaret", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/4.png", "Phone": "(206) 555-8122", "PhoneUrl": "tel:(206) 555-8122" },
+                    { "ID": 5, "Name": "Buchanan, Steven", "Title": "Sales Manager", "ImageUrl": "../content/images/nw/employees/5.png", "Phone": "(71) 555-4848", "PhoneUrl": "tel:(71) 555-4848" },
+                    { "ID": 6, "Name": "Suyama, Michael", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/6.png", "Phone": "(71) 555-7773", "PhoneUrl": "tel:(71) 555-7773" },
+                    { "ID": 7, "Name": "King, Robert", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/7.png", "Phone": "(71) 555-5598", "PhoneUrl": "tel:(71) 555-5598" },
+                    { "ID": 8, "Name": "Callahan, Laura", "Title": "Inside Sales Coordinator", "ImageUrl": "../content/images/nw/employees/8.png", "Phone": "(206) 555-1189", "PhoneUrl": "tel:(206) 555-1189" },
+                    { "ID": 9, "Name": "Dodsworth, Anne", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/9.png", "Phone": "(71) 555-4444", "PhoneUrl": "tel:(71) 555-4444" }
+                ];
+            </script>
+            <script type="text/javascript">
+                $.ig.loader({
+                    scriptPath: "js",
+                    cssPath: "css",
+                    resources: "igmList.LoadOnDemand",
+                    theme: "ios"
+                });
+            </script>
+        </head>
+        <body>
+            <ul id="contactsListView"
+                data-role="iglistview"
+                data-icon-mode="thumbnail"
+                data-data-source="northwindEmployees" 
+                data-bindings-header-key="Name"
+                data-bindings-primary-key="ID"
+                data-bindings-text-key="Phone"
+                data-bindings-image-url-key="ImageUrl"
+                data-load-on-demand="true"
+                data-load-on-demand-type="local"
+                data-load-on-demand-page-size="4">
+            </ul> 
+        </body>
+        </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="ロードオンデマンド" src="http://jp.igniteui.com/mobile-list-view/load-on-demand" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igListView の概要" src="http://jp.igniteui.com/help/iglistview-overview" />
+        <link title="igListView の Web ページへの追加" src="http://jp.igniteui.com/help/iglistview-adding-iglistview-to-a-web-page" />
+        <link title="フィルタリングの構成" src="http://jp.igniteui.com/help/iglistview-configuring-filtering" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.7.2.js</dependency>
+    <dependency>jquery.mobile-1.2.0.js</dependency>
+    <dependency>infragistics.mobileui.list.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="autoHideButtonAtEnd" type="bool" defValue="true">
+      <description>
+        <en>When true and there are no pages left (according to data source), the fetch more button and automatic loading will stop.</en>
+        <ja>True の場合、残っているページはなく (データ ソースによれば)、[その他の項目を読み込む] ボタンと自動読み込みは停止します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "LoadOnDemand",
+                        autoHideButtonAtEnd: true
+                    }
+                ]
+            });
+            
+            //Get
+            var autoHideButton = $(".selector").igListViewLoadOnDemand("option", "autoHideButtonAtEnd");
+      ]]></codeSamples>
+    </option>
+    <option name="loadButtonTheme" type="string" defValue="null">
+      <description>
+        <en>Denotes the theme to apply to the load more button.  By default, when null, it will inherit from the page.</en>
+        <ja>更にボタンを読み込むために適用するテーマを示します。デフォルトでは、null の場合、ページから継承します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="mode" type="enumeration" defValue="button">
+      <choices>
+        <choice name="automatic" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+        <choice name="button" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Defines whether to show a button to load more items or whether they should be fetched automatically.</en>
+        <ja>追加小目をロードするためのボタンを表示するか、自動的にフェッチするかを定義します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "LoadOnDemand",
+                        mode: "automatic"
+                    }
+                ]
+            });
+            
+            //Get
+            var mode = $(".selector").igListViewLoadOnDemand("option", "mode");
+      ]]></codeSamples>
+    </option>
+    <option name="pageIndexUrlKey" type="string" defValue="null">
+      <description>
+        <en>Denotes the name of the encoded URL parameter that will state what is the currently requested page index.</en>
+        <ja>現在要求されているページ インデックスを説明するエンコードされた URL パラメーターの名前を示します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "LoadOnDemand",
+                        pageIndexUrlKey: "page"
+                    }
+                ]
+            });
+            
+            //Get
+            var pageIndexKey = $(".selector").igListViewLoadOnDemand("option", "pageIndexUrlKey");
+      ]]></codeSamples>
+    </option>
+    <option name="pageSize" type="number" defValue="10">
+      <description>
+        <en>When greater than 0, controls how many items are initially fetched and loaded.</en>
+        <ja>0 よりも大きい場合、最初にフェッチされて読み込まれる項目をいくつにするかを制御します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "LoadOnDemand",
+                        pageSize: 5
+                    }
+                ]
+            });
+            
+            //Get
+            var pageSize = $(".selector").igListViewLoadOnDemand("option", "pageSize");
+      ]]></codeSamples>
+    </option>
+    <option name="pageSizeUrlKey" type="string" defValue="null">
+      <description>
+        <en>Denotes the name of the encoded URL parameter that will state what is the currently requested page size.</en>
+        <ja>現在要求されているページ サイズを説明するエンコードされた URL パラメーターの名前を示します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "LoadOnDemand",
+                        pageSizeUrlKey: "pageSize"
+                    }
+                ]
+            });
+            
+            //Get
+            var pageSizeKey = $(".selector").igListViewLoadOnDemand("option", "pageSizeUrlKey");
+      ]]></codeSamples>
+    </option>
+    <option name="recordCountKey" type="string" defValue="null">
+      <description>
+        <en>The property in the response that will hold the total number of records in the data source.</en>
+        <ja>データ ソース内のレコードの総数を保持する応答内のプロパティ。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "LoadOnDemand",
+                        recordCountKey: "count"
+                    }
+                ]
+            });
+            
+            //Get
+            var recordCountKey = $(".selector").igListViewLoadOnDemand("option", "recordCountKey");
+      ]]></codeSamples>
+    </option>
+    <option name="type" type="enumeration" defValue="null">
+      <choices>
+        <choice name="remote" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+        <choice name="local" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Defines local or remote sorting.</en>
+        <ja>ローカルまたはリモート並べ替えを定義。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "LoadOnDemand",
+                        type: "local"
+                    }
+                ]
+            });
+            
+            //Get
+            var type = $(".selector").igListViewLoadOnDemand("option", "type");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="itemsRequested" cancel="false">
+      <description>
+        <en>Event fired after a new page of data is appended to the dataView.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igListViewLoadOnDemand.<![CDATA[<br/>]]>			Use ui.owner.list to get reference to igList.</en>
+        <ja>データの新しいページが dataView に追加された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igListViewLoadOnDemand への参照を取得します。<![CDATA[<br/>]]>			ui.owner.list を使用して、igList への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistviewloadondemanditemsrequested", function (evt, ui) {
+                //return reference to igListViewLoadOnDemand
+                ui.owner;
+                //return reference to igList
+                ui.owner.list;
+            });
+            
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "LoadOnDemand",
+                        itemsRequested: function(evt, ui) {...}
+                    }
+                ]
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="itemsRequesting" cancel="true">
+      <description>
+        <en>Event fired before a new page of data is fetched and appended to the dataView.<![CDATA[<br/>]]>			Return false in order to cancel fetching new page of data.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igListViewLoadOnDemand.<![CDATA[<br/>]]>			Use ui.owner.list to get reference to igList.<![CDATA[<br/>]]>			Use ui.newPageIndex to get the index of the next page of data.</en>
+        <ja>データの新しいページがフェッチ、dataView に追加される前に発生するイベント。<![CDATA[<br/>]]>			データの新しいページの取得をキャンセルするには、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igListViewLoadOnDemand への参照を取得します。<![CDATA[<br/>]]>			ui.owner.list を使用して、igList への参照を取得します。<![CDATA[<br/>]]>			ui.newPageIndex を使用して、データの次のページのインデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistviewloadondemanditemsrequesting", function (evt, ui) {
+                //return index of the next page of data
+                ui.newPageIndex
+                //return reference to igListViewLoadOnDemand
+                ui.owner;
+                //return reference to igList
+                ui.owner.list;
+            });
+            
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "LoadOnDemand",
+                        itemsRequesting: function(evt, ui) {...}
+                    }
+                ]
+            });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="loadMoreBtn" value="ui-iglist-load-more">
+      <en>The class to apply to the button to load more data (when mode="button").</en>
+      <ja>mode="button" の場合、[その他の項目を読み込む] ボタンに適用するクラス。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>
+        <en>Destroys the igListViewLoadOnDemand feature.</en>
+        <ja>igListViewLoadOnDemand 機能を破棄します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igListViewLoadOnDemand("destroy");
+      ]]></codeSamples>
+    </method>
+  </methods>
+</widget>
