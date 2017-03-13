@@ -1,34 +1,34 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-	<link id="Link1" type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />	
+	<link id="Link1" type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
-	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />	
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
-	
+
 	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-mockjax/src/jquery.mockjax.js"></script>
-	
+
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.datasource-en.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datasource.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>	
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
@@ -36,7 +36,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>
@@ -46,7 +46,7 @@
 
 	<script type="text/javascript" src="../../common/data/adventureWorksCustomerSales.js"></script>
 	<script type="text/javascript" src="../../common/data/hierarchicalProducts.js"></script>
-	
+
 	<script type="text/javascript">
 		$.ajaxPrefilter(function (options, originalOptions, jqXHR) {
 			//Setting the dataType manually to overcome the $.mockjax problem in overriding the response headers
@@ -74,7 +74,7 @@
 			}
 		};
 
-		
+
 		var updateOptions = {
 			autoGenerateLayouts: true,
 			autoGenerateColumns: true,
@@ -89,7 +89,7 @@
 				//resume testing
 				start();
 			},
-			features:[
+			features: [
 				{
 					name: 'Updating',
 					enableAddRow: true,
@@ -98,7 +98,7 @@
 				}
 			]
 		};
-		
+
 		var inheritanceOptions = {
 			autoGenerateLayouts: true,
 			autoGenerateColumns: true,
@@ -142,15 +142,15 @@
 			}
 		};
 		var url = 'http://services.odata.org/OData/OData.svc/Categories?$format=json&$callback=?';
-		var jsonp = new $.ig.JSONPDataSource({dataSource: url, responseDataKey: "d"});
-		
+		var jsonp = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d" });
+
 		var odataoptions = {
 			autoGenerateColumns: false,
 			autoGenerateLayouts: true,
 			initialDataBindDepth: 0,
 			columns: [
-				{headerText:"ID", key:"ID", width: "100px" , dataType: "number"},
-				{headerText:"Name", key:"Name", width: "150px" , dataType:"string"}
+				{ headerText: "ID", key: "ID", width: "100px", dataType: "number" },
+				{ headerText: "Name", key: "Name", width: "150px", dataType: "string" }
 			],
 			columnLayouts: [
 				{
@@ -160,11 +160,11 @@
 					responseDataKey: 'd',
 					primaryKey: "ID",
 					columns: [
-						{key: "ID", headerText: "ID" },
-						{key: "Description", headerText: "Description"},
-						{key: "Name", headerText: "Product Name" },
-						{key: "ReleaseDate", headerText: "Release Date", dataType: "date"},
-						{key: "Price", headerText: "Price", dataType: "number"}
+						{ key: "ID", headerText: "ID" },
+						{ key: "Description", headerText: "Description" },
+						{ key: "Name", headerText: "Product Name" },
+						{ key: "ReleaseDate", headerText: "Release Date", dataType: "date" },
+						{ key: "Price", headerText: "Price", dataType: "number" }
 					],
 					features: [
 						{
@@ -177,20 +177,20 @@
 			responseDataKey: 'd',
 			features: [
 				{
-				name: "Filtering",
-				type: "remote"
+					name: "Filtering",
+					type: "remote"
 				},
 				{
-				name: "Sorting",
-				type: "remote",
-				inherit: false
+					name: "Sorting",
+					type: "remote",
+					inherit: false
 				}
 			],
 			primaryKey: "ID",
 			dataSource: jsonp,
 			odata: true
 		};
-		
+
 		var expandCollapseOptions = {
 			autoGenerateLayouts: false,
 			autoGenerateColumns: true,
@@ -226,30 +226,30 @@
 				}
 			]
 		};
-		
-		// 
-		
+
+		//
+
 		function runBasicHierarchicalGridTests() {
-			test("testcolgroup", function() {
+			test("testcolgroup", function () {
 				// test that the colgroup has 6 items and the first <col> has a data-skip attribute
 				equal($("#grid1").children("colgroup").children().length, 6, "The grid must have 6 cols defined in the colgroup - one for each column and one for the expansion indicator column");
 				// test that the first col has data-skip
 				equal($("#grid1").children("colgroup").children().first().attr("data-skip"), "true", "The first <col> in the colgroup must have the data skip attribute set");
 			});
-			test("testheaders", function() {
+			test("testheaders", function () {
 				equal($("#grid1").data('igGrid').headersTable().children("thead").children("tr").first().children().length, 6, "The headers row must have 6 <TH> elements");
 				// test that the first TH has the ui-iggrid-expandheadercell class applied
 				equal($("#grid1").data('igGrid').headersTable().children("thead").children("tr").first().children().first().hasClass("ui-iggrid-expandheadercell"), true, "The headers first cell must have the ui-iggrid-expandheadercell class applied.");
-				
+
 				// check that the first TH in the headers table has the data-skip class applied
 				equal($("#grid1").data('igGrid').headersTable().children("thead").children("tr").first().children().first().attr("data-skip"), "true", "The headers first cell must have the data-skip=true attribute applied.");
-				
+
 				// the first TH must have a SPAN as a first child
 				equal($("#grid1").data('igGrid').headersTable().children("thead").children("tr").first().children().first().find("span").length, 1, "The first TH must have a SPAN child ");
 				// check span (expand button) CSS classes
 				equal($("#grid1").data('igGrid').headersTable().children("thead").children("tr").first().children().first().find("span").hasClass("ui-icon ui-icon-triangle-1-se"), true, "The first TH's SPAN - expand button - must have the following classes applied: ui-icon ui-icon-triangle-1-se");
 			});
-			test("testhierarchicalrowstructure", function() {
+			test("testhierarchicalrowstructure", function () {
 				// check how one hierarchical (collapsed) row is rendered - before being  expanded or collapsed
 				// check if a row with data-id=1 exists
 				equal($("#grid1").find("[data-id=1]").length, 1, "There must be a TR with a data-id=1 set");
@@ -264,7 +264,7 @@
 				// the cell must have the data-parent=true attribute set
 				equal($("#grid1").find("[data-id=1]").children().first().attr("data-parent"), "true", "The first cell in the hierarchical row must have the data-parent=true attribute set");
 			});
-			test("testexpandbuttonrendering", function() {
+			test("testexpandbuttonrendering", function () {
 				// the first child of the expand column TD must be a span
 				// K.D. April 23rd, 2012 The below path retrieves the expand icon container and not the expand span
 				equal($("#grid1").find("[data-id=1]").children().first().children().first().find("span").length, 1, "The expand button's children must consist of a single SPAN element");
@@ -272,13 +272,13 @@
 				// K.D. April 23rd, 2012 The below path retrieves the expand icon container and not the expand span
 				equal($("#grid1").find("[data-id=1]").children().first().children().first().find("span").hasClass("ui-iggrid-expandbutton ui-icon ui-icon-plus"), 1, "The expand button's children must consist of a single SPAN element which has the following classes applied: ui-iggrid-expandbutton ui-icon ui-icon-plus");
 			});
-			test("testexpandbuttontooltip", function() {
+			test("testexpandbuttontooltip", function () {
 				// the expand button tooltip must say : Expand Row
 				// K.D. April 23rd, 2012 The below path retrieves the expand icon container and not the expand span
 				equal($("#grid1").find("[data-id=1]").children().first().children().first().find("span").attr("title"), "Expand Row", "the expand button tooltip must say Expand Row");
 			});
-			test("testcollapsebuttontooltip", function() {
-				// expand a row first 
+			test("testcollapsebuttontooltip", function () {
+				// expand a row first
 				stop();
 				setTimeout(function () {
 					$("#grid1").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
@@ -294,14 +294,14 @@
 					start();
 				}, 1000);
 			});
-			test("testwidgettype", function() {
+			test("testwidgettype", function () {
 				// test that the type of the widget is igHierarchicalGrid
 				equal($("#grid1").data("igHierarchicalGrid") !== undefined, true, "The element must have an igHierarchicalGrid widget associated with it");
 			});
 		}
-		
+
 		function runColumnLayoutsTests() {
-			test("testautogeneratelayouts", function() {
+			test("testautogeneratelayouts", function () {
 				// test the layouts structure, it must be:
 				// root => [CustomerAddresses => Store Contacts => contactCreditCards, SalesPersons => SalesPersonQuotaHistories ]
 				var firstLevelLayouts, grid = $("#grid1").data("igHierarchicalGrid");
@@ -321,11 +321,11 @@
 				equal(firstLevelLayouts[1].columnLayouts.length, 1, "The SalesPersons child layout must have one child layout and its key must be SalesPersonQuotaHistories");
 				equal(firstLevelLayouts[1].columnLayouts[0].key, "SalesPersonQuotaHistories", "The SalesPersons child layout must have one child layout and its key must be SalesPersonQuotaHistories");
 			});
-			test("testautogeneratecolumnlayouts", function() {
+			test("testautogeneratecolumnlayouts", function () {
 				// test the columns length, data type, and column structure, for every child column layout
 				// 1. The CustomerAddresses column Layout must have 4 column defined
 				// we need to expand rows first, otherwise no grids will be generated therefore we cannot know the columns
-				// note that after we expand the row, columns will be available in it. 
+				// note that after we expand the row, columns will be available in it.
 				stop();
 				setTimeout(function () {
 					$("#grid1").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
@@ -348,10 +348,10 @@
 					start();
 				}, 1000);
 				// expand the first row of the first child row
-				
+
 			});
-			test("testfeatureinheritance", function() {
-				// expand the first row, and check that the child grid can be sorted 
+			test("testfeatureinheritance", function () {
+				// expand the first row, and check that the child grid can be sorted
 				stop();
 				$("#grid1").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
 				setTimeout(function () {
@@ -381,33 +381,33 @@
 			//
 			//});
 		}
-		
+
 		function runExpandCollapseInteractionTests() {
-		
-			test("testexpandrowlevel0", function() {
+
+			test("testexpandrowlevel0", function () {
 				stop();
 				setTimeout(function () {
 					$("#grid2").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
 				}, 500);
 				setTimeout(function () {
 					$("#grid2").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
-					// check if there are any elements with the class ui-iggrid-childarea applied (meaning that the row 
+					// check if there are any elements with the class ui-iggrid-childarea applied (meaning that the row
 					// was successfully expanded)
 					equal($("#grid2").find(".ui-iggrid-childarea").length, 1, "The grid must have a child with the class ui-iggrid-childarea applied");
 					start();
 				}, 1000);
 			});
-			
-			test("testexpandrowlevel1", function() {
+
+			test("testexpandrowlevel1", function () {
 				stop();
 				setTimeout(function () {
 					$("#grid2").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
 				}, 200);
 				setTimeout(function () {
 					//$("#grid1").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
-					// check if there are any elements with the class ui-iggrid-childarea applied (meaning that the row 
+					// check if there are any elements with the class ui-iggrid-childarea applied (meaning that the row
 					// was successfully expanded)
-				//	equal($("#grid1").find(".ui-iggrid-childarea").length, 1, "The grid must have a child with the class ui-iggrid-childarea applied");
+					//	equal($("#grid1").find(".ui-iggrid-childarea").length, 1, "The grid must have a child with the class ui-iggrid-childarea applied");
 					// now expand the row with id 832
 					$("#grid2").find('[data-id=832]').find('.ui-iggrid-expandbutton').trigger('mousedown');
 					// verify that there are two divs with class ui-iggrid-childarea
@@ -420,16 +420,16 @@
 			//test("testcollapserowlevel1", function() {
 			//
 			//});
-			test("testcollapserowlevel0", function() {
+			test("testcollapserowlevel0", function () {
 				stop();
 				$("#grid2").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
 				setTimeout(function () {
 					$("#grid2").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
 					// check that there are no visible child grids
-						setTimeout(function () {
-							equal($("#grid2").find(".ui-iggrid-childarea").is(":visible"), false, "The grid shouldn't have any child grids that are visible");
-							start();
-						}, 2000);
+					setTimeout(function () {
+						equal($("#grid2").find(".ui-iggrid-childarea").is(":visible"), false, "The grid shouldn't have any child grids that are visible");
+						start();
+					}, 2000);
 				}, 1500);
 			});
 			//test("testexpanrowlevel0noanimations", function() {
@@ -451,106 +451,105 @@
 			//
 			//});
 		}
-		
-		
+
 		function runExpandCollapseAPITests() {
 
-			
-			test("testexpandandcollapseusingAPI", function() {
-				
+
+			test("testexpandandcollapseusingAPI", function () {
+
 				var $tr = $("#grid1 > tbody > tr[data-id='1']"),
 					$nextTr,
 					$iconSpan = $("#grid1 > tbody > tr[data-id='1'] > td > span > span");
-				
+
 				$("#grid1").igHierarchicalGrid("expand", $tr);
 				stop();
-				
-				 // test expand starts
+
+				// test expand starts
 				setTimeout(function () {
 					$nextTr = $tr.next();
 					// asserts start
-					$collapseTooltipString = $("#grid1").igHierarchicalGrid("option","collapseTooltip");
+					$collapseTooltipString = $("#grid1").igHierarchicalGrid("option", "collapseTooltip");
 					equal($tr.attr("state"), "e", "The grid current row with id=1 should be expanded.");
 					equal($tr.attr("aria-expanded"), "true", "The aria-expanded attribute on the tr is not correct");
-					equal($nextTr.attr("data-container"), "true", "The grid next sibling should be a child grid container."); 
+					equal($nextTr.attr("data-container"), "true", "The grid next sibling should be a child grid container.");
 					equal($nextTr.is(":visible"), true, "The child grid conainer positioned within the next sibling should be visible.");
 					equal($iconSpan.attr("class"), "ui-icon ui-iggrid-expandbutton ui-iggrid-expandbuttonexpanded ui-icon-minus", "The the expanded row button icon should show a minus sign.");
 					equal($iconSpan.attr("title"), $collapseTooltipString, "The the expanded row button title should show be the expand tooltip value or 'Collapse Row' if the collapse tooltip is not set.");
 					equal($("#grid1").igHierarchicalGrid("expanded", $tr), true, "The 'expanded' property of the the expanded row should be set to true.");
-					
-					
+
+
 					// test collapse starts
 					$("#grid1").igHierarchicalGrid("collapse", $tr);
-					setTimeout(function() {
-						
+					setTimeout(function () {
+
 						// asserts start
-						$expandTooltipString = $("#grid1").igHierarchicalGrid("option","expandTooltip");
+						$expandTooltipString = $("#grid1").igHierarchicalGrid("option", "expandTooltip");
 						equal($tr.attr("state"), "c", "The grid current row with id=1 should be collasped.");
 						equal($tr.attr("aria-expanded"), "false", "The aria-expanded attribute on the tr is not correct");
 						equal($nextTr.is(":visible"), false, "The child grid conainer positioned within the next sibling should not be visible.");
 						equal($iconSpan.attr("class"), "ui-icon ui-iggrid-expandbutton ui-icon-plus", "The the collapsed row button icon should show a plus sign.");
 						equal($iconSpan.attr("title"), $expandTooltipString, "The the collapsed row button title should show be the collapse tooltip value or 'Expand Row' if the expand tooltip is not set.");
 						equal($("#grid1").igHierarchicalGrid("expanded", $tr), false, "The 'expanded' property of the the expanded row should be set to false.");
-						
+
 						start();
 					}, 1000);
 				}, 1500);
 			});
-			test("toggleafterexpendandcollapse", function(){
-			
+			test("toggleafterexpendandcollapse", function () {
+
 				var $tr = $("#grid1 > tbody > tr[data-id='1']"),
 				$nextTr,
 				$iconSpan = $("#grid1 > tbody > tr[data-id='1'] > td > span > span");
-				
+
 				$("#grid1").igHierarchicalGrid("toggle", $tr);
 				stop();
-				setTimeout(function(){					
+				setTimeout(function () {
 					$nextTr = $tr.next();
-					$collapseTooltipString = $("#grid1").igHierarchicalGrid("option","collapseTooltip");
-					
+					$collapseTooltipString = $("#grid1").igHierarchicalGrid("option", "collapseTooltip");
+
 					equal($tr.attr("state"), "e", "The grid current row with id=1 should be expanded.");
 					equal($tr.attr("aria-expanded"), "true", "The aria-expanded attribute on the tr is not correct");
-					equal($nextTr.attr("data-container"), "true", "The grid next sibling should be a child grid container."); 
+					equal($nextTr.attr("data-container"), "true", "The grid next sibling should be a child grid container.");
 					equal($nextTr.is(":visible"), true, "The child grid conainer positioned within the next sibling should be visible.");
 					equal($iconSpan.attr("class"), "ui-icon ui-iggrid-expandbutton ui-iggrid-expandbuttonexpanded ui-icon-minus", "The the expanded row button icon should show a minus sign.");
 					equal($iconSpan.attr("title"), $collapseTooltipString, "The the expanded row button title should show be the expand tooltip value or 'Collapse Row' if the collapse tooltip is not set.");
 					equal($("#grid1").igHierarchicalGrid("expanded", $tr), true, "The 'expanded' property of the the expanded row should be set to true.");
-					
-				
-				   $("#grid1").igHierarchicalGrid("toggle", $tr);
+
+
 					$("#grid1").igHierarchicalGrid("toggle", $tr);
-					setTimeout(function() {
-					$expandTooltipString = $("#grid1").igHierarchicalGrid("option","expandTooltip");
+					$("#grid1").igHierarchicalGrid("toggle", $tr);
+					setTimeout(function () {
+						$expandTooltipString = $("#grid1").igHierarchicalGrid("option", "expandTooltip");
 						// asserts start
-					equal($tr.attr("state"), "c", "The grid current row with id=1 should be collasped.");
-					equal($tr.attr("aria-expanded"), "false", "The aria-expanded attribute on the tr is not correct");
-					equal($nextTr.is(":visible"), false, "The child grid conainer positioned within the next sibling should not be visible.");
-					equal($iconSpan.attr("class"), "ui-icon ui-iggrid-expandbutton ui-icon-plus", "The the collapsed row button icon should show a plus sign.");
-					equal($iconSpan.attr("title"), $expandTooltipString, "The the collapsed row button title should show be the collapse tooltip value or 'Expand Row' if the expand tooltip is not set.");
-					equal($("#grid1").igHierarchicalGrid("expanded", $tr), false, "The 'expanded' property of the the expanded row should be set to false.");
-						
+						equal($tr.attr("state"), "c", "The grid current row with id=1 should be collasped.");
+						equal($tr.attr("aria-expanded"), "false", "The aria-expanded attribute on the tr is not correct");
+						equal($nextTr.is(":visible"), false, "The child grid conainer positioned within the next sibling should not be visible.");
+						equal($iconSpan.attr("class"), "ui-icon ui-iggrid-expandbutton ui-icon-plus", "The the collapsed row button icon should show a plus sign.");
+						equal($iconSpan.attr("title"), $expandTooltipString, "The the collapsed row button title should show be the collapse tooltip value or 'Expand Row' if the expand tooltip is not set.");
+						equal($("#grid1").igHierarchicalGrid("expanded", $tr), false, "The 'expanded' property of the the expanded row should be set to false.");
+
 						start();
 					}, 1000);
 				}, 1000);
 			});
-			test("testallchildrenagainstexpandcollapse", function(){
+			test("testallchildrenagainstexpandcollapse", function () {
 				var $tr1 = $("#grid1 > tbody > tr[data-id='1']");
 				var $tr2 = $("#grid1 > tbody > tr[data-id='2']");
 				$("#grid1").igHierarchicalGrid("expand", $tr1);
 				stop();
-		
-				setTimeout(function(){
+
+				setTimeout(function () {
 					equal($("#grid1").igHierarchicalGrid("allChildren").length, 2, "The grid children number increases by the number of children in the last expanded node after each new expand. ");
 					equal($("#grid1").igHierarchicalGrid("allChildrenWidgets").length, 2, "The grid children widget number increases by the number of children wigdets in the last expanded node after each new expand. ");
 					start();
 				}, 1000);
-			}) 
-			
+			})
+
 			//test("testexpandusingAPInoanimations", function() {
 			//	// N/A
 			//});
 			//test("testcollapseusingAPInoanimations", function() {
-			//	// N/A 
+			//	// N/A
 			//});
 			//test("testrowatafterexpand", function() {
 			//
@@ -635,32 +634,32 @@
 			});
 		}
 		function functionsInitializingDOMElementsTests() {
-			test("committransactions", function(){
+			test("committransactions", function () {
 				stop();
 				$('<table id="grid10"></table>').appendTo(document.body).igHierarchicalGrid(updateOptions);
 				var newRecord = {
-						"CustomerID":168668,
-						"TerritoryID":1,
-						"AccountNumber":"AW00000001",
-						"ModifiedDate":"\/Date(1097655307263)\/",
-						"GeneratedSales":7136.9199321292353
+					"CustomerID": 168668,
+					"TerritoryID": 1,
+					"AccountNumber": "AW00000001",
+					"ModifiedDate": "\/Date(1097655307263)\/",
+					"GeneratedSales": 7136.9199321292353
 				};
 				$("#grid10").igGridUpdating("addRow", newRecord);
 				//$("#grid10").igGrid("commit");
 				$('#grid10').data('igHierarchicalGrid').commit();
 				var updates = $("#grid10").igGrid("pendingTransactions");
 				stop();
-				setTimeout(function(){
-					equal(updates.length === 0, true, "The transaction is successfully transferred in the queue." );
+				setTimeout(function () {
+					equal(updates.length === 0, true, "The transaction is successfully transferred in the queue.");
 					start();
 				}, 200);
 				$("#grid10").igHierarchicalGrid('destroy').remove();
-			}); 
-			test("savechanges", function(){
+			});
+			asyncTest("savechanges", function () {
 				//simulating successful response from server
 				$('<table id="grid11"></table>').appendTo(document.body).igHierarchicalGrid(updateOptions);
 				// See the $.ajaxPrefilter call on the top for overcoming the responseText problem
-			   $.mockjax({
+				$.mockjax({
 					url: '/saveChanges',
 					responseTime: 750,
 					contentType: 'application/json',
@@ -683,20 +682,20 @@
 					var pendingTr = $("#grid11").igGrid("pendingTransactions");
 					equal(allTr.length, 0, "The transactions queue is succesfully cleared.");
 					equal(pendingTr.length, 0, "Pending transactions are succesfully cleared.");
-				$("#grid11").igHierarchicalGrid('destroy').remove();
+					$("#grid11").igHierarchicalGrid('destroy').remove();
 					start();
 				}, function error(jqXHR, textStatus, errorThrown) {
 					ok(false, "There is an error in the response: " + errorThrown);
 					start();
 				});
 			});
-			
+
 			//test("testchildrenpopulating", function() {
 			//
 			//	/*		$('<table id="grid12"></table>').appendTo(document.body).igHierarchicalGrid(options);
 			//    firedPopulating = false;
-			//	$("#grid1").bind("ighierarchicalgridchildrenpopulating", function () { 
-			//	//firedPopulating = true; 
+			//	$("#grid1").bind("ighierarchicalgridchildrenpopulating", function () {
+			//	//firedPopulating = true;
 			//		ok(true, "The rowPopulating event is fired.");
 			//		start();
 			//	});
@@ -707,8 +706,8 @@
 			//test("testchildrenpopulated", function() {
 			///*	$('<table id="grid12"></table>').appendTo(document.body).igHierarchicalGrid(options);
 			//    firedPopulated = false;
-			//	$("#grid12").bind("ighierarchicalgridchildrenpopulated", function () { 
-			//	//firedPopulating = true; 
+			//	$("#grid12").bind("ighierarchicalgridchildrenpopulated", function () {
+			//	//firedPopulating = true;
 			//		ok(true, "The rowPopulated event is fired.");
 			//		start();
 			//	});
@@ -716,30 +715,30 @@
 			//	stop();
 			//	$("#grid12").igHierarchicalGrid('destroy').remove(); */
 			//});
-			test("testgridcreating", function(){
+			asyncTest("testgridcreating", function () {
 				$('<table id="grid13"></table>').appendTo(document.body).igHierarchicalGrid(options);
 				var $tr = $("#grid13 > tbody > tr[data-id='1']");
 				stop();
-				$("#grid13").on("igchildgridcreating", function () { 
+				$("#grid13").on("igchildgridcreating", function () {
 					ok(true, "The gridCreating event is fired.");
-					start();
 				});
 
-				$("#grid13").igHierarchicalGrid("expand", $tr, function() {
+				$("#grid13").igHierarchicalGrid("expand", $tr, function () {
+					start();
 					$("#grid13").igHierarchicalGrid("destroy").remove();
 				});
 			});
-			
-			test("testchildgridcreated", function(){
+
+			asyncTest("testchildgridcreated", function () {
 				$('<table id="grid14"></table>').appendTo(document.body).igHierarchicalGrid(options);
 				var $tr = $("#grid14 > tbody > tr[data-id='1']");
 				stop();
-				$("#grid14").on("igchildgridcreated", function () { 
+				$("#grid14").on("igchildgridcreated", function () {
 					ok(true, "The gridCreated event is fired.");
-					start();
 				});
 
-				$("#grid14").igHierarchicalGrid("expand", $tr, function() {
+				$("#grid14").igHierarchicalGrid("expand", $tr, function () {
+					start();
 					$("#grid14").igHierarchicalGrid("destroy").remove();
 				});
 			})
@@ -751,152 +750,151 @@
 				// check that there are no children of grid1:
 				equal($("#grid1").find("[data-id]").length, 0, "The grid1 shouldn't have any children");
 			});
-			
-			test("testrootandrootwidget", function(){
+
+			test("testrootandrootwidget", function () {
 				var $grid = $("#grid1");
 				var $hierarchicalGridRoot = $("#grid1").igHierarchicalGrid("root");
 				var b = ($grid[0] === $hierarchicalGridRoot[0]);
 				var c = $("#grid1").data("igGrid") === $("#grid1").igHierarchicalGrid("rootWidget");
 				stop();
-				setTimeout(function(){
+				setTimeout(function () {
 					equal(($grid[0] === $hierarchicalGridRoot[0]), true, "The root is successfully defined.");
 					equal(c, true, "The root widget is successfully defined.");
 					start();
 				}, 500)
 				//
 			});
-			
-			test("testrollbackcheck", function(){
-			
+
+			test("testrollbackcheck", function () {
+
 				var newRecord = {
-						"CustomerID":168668,
-						"TerritoryID":1,
-						"AccountNumber":"AW00000001",
-						"ModifiedDate":"\/Date(1097655307263)\/",
-						"GeneratedSales":7136.9199321292353
+					"CustomerID": 168668,
+					"TerritoryID": 1,
+					"AccountNumber": "AW00000001",
+					"ModifiedDate": "\/Date(1097655307263)\/",
+					"GeneratedSales": 7136.9199321292353
 				};
 				$("#grid1").igGridUpdating("addRow", newRecord);
 				$("#grid1").igHierarchicalGrid("rollback", true);
 				var updates = $("#grid1").data('igGrid').dataSource.allTransactions();
 				stop();
-				setTimeout(function(){
+				setTimeout(function () {
 					equal(updates.length, 0, "Rollback is successfully performed");
 					start();
-				}, 500); 
-			
+				}, 500);
+
 			});
-			
-			
-			test("testpopulatedcheck", function() {
+
+
+			test("testpopulatedcheck", function () {
 				var $tr = $("#grid1 > tbody > tr[data-id='1']");
-			
+
 				$("#grid1").igHierarchicalGrid("expand", $tr);
 				stop();
-				
-				 // test expand starts
+
+				// test expand starts
 				setTimeout(function () {
 					//var rowDomElement = $("#hierarchicalGrid").igHierarchicalGrid("rootWidget").allRows()[1];
 					//isPopulated = $("#grid1").igHierarchicalGrid("populated", rowDomElement);
 					var isPopulated = $("#grid1").igHierarchicalGrid("populated", $tr);
 					// asserts start
 					equal(isPopulated, true, "The node is successfully populated.");
-			
+
 					// test collapse starts
 					$("#grid1").igHierarchicalGrid("collapse", $tr);
-					setTimeout(function() {
+					setTimeout(function () {
 						isPopulated = $("#grid1").igHierarchicalGrid("populated", $tr);
 						// asserts start
 						equal(isPopulated, true, "The node is populated after expand and collapse.");
-			
+
 						start();
 					}, 1000);
 				}, 1500);
 			});
-			
-			test("databind", function(){
+
+			test("databind", function () {
 				var newRecord = {
-						"CustomerID":16668,
-						"TerritoryID":1,
-						"AccountNumber":"AW00000001",
-						"ModifiedDate":"\/Date(1097655307263)\/",
-						"GeneratedSales":7136.9199321292353,
-						"CustomerAddresses":{
-						   "Records":[
-							  {
-								 "CustomerID":1,
-								 "AddressID":832,
-								 "AddressTypeID":3,
-								 "ModifiedDate":"\/Date(996613200000)\/",
-								 "StoreContacts":{
-									"Records":[
-									   {
-										  "CustomerID":1,
-										  "ContactID":322,
-										  "ContactTypeID":11,
-										  "rowguid":"e0d2c5df-64f7-4f74-be90-68069e9863b3",
-										  "ModifiedDate":"\/Date(996613200000)\/",
-										  "ContactCreditCards":{
-											 "Records":[
-												{
-												   "ContactID":322,
-												   "CreditCardID":19181,
-												   "ModifiedDate":"\/Date(996613200000)\/"
-												}
-											 ],
-											 "TotalRecordsCount":0,
-											 "Metadata":null,
-											 "Summaries":null
-										  }
-									   }
+					"CustomerID": 16668,
+					"TerritoryID": 1,
+					"AccountNumber": "AW00000001",
+					"ModifiedDate": "\/Date(1097655307263)\/",
+					"GeneratedSales": 7136.9199321292353,
+					"CustomerAddresses": {
+						"Records": [
+							{
+								"CustomerID": 1,
+								"AddressID": 832,
+								"AddressTypeID": 3,
+								"ModifiedDate": "\/Date(996613200000)\/",
+								"StoreContacts": {
+									"Records": [
+										{
+											"CustomerID": 1,
+											"ContactID": 322,
+											"ContactTypeID": 11,
+											"rowguid": "e0d2c5df-64f7-4f74-be90-68069e9863b3",
+											"ModifiedDate": "\/Date(996613200000)\/",
+											"ContactCreditCards": {
+												"Records": [
+														{
+															"ContactID": 322,
+															"CreditCardID": 19181,
+															"ModifiedDate": "\/Date(996613200000)\/"
+														}
+												],
+												"TotalRecordsCount": 0,
+												"Metadata": null,
+												"Summaries": null
+											}
+										}
 									],
-									"TotalRecordsCount":0,
-									"Metadata":null,
-									"Summaries":null
-								 }
-							  }
-						   ],
-						   "TotalRecordsCount":0,
-						   "Metadata":null,
-						   "Summaries":null
-						},
-						"SalesPersons":{
-						   "Records":[
-							  {
-								 "SalesPersonID":280,
-								 "TerritoryID":1,
-								 "SalesQuota":250000.0000,
-								 "Bonus":5000.0000,
-								 "CommissionPct":0.0100,
-								 "SalesYTD":0.0000,
-								 "SalesLastYear":1927059.1780,
-								 "rowguid":"be941a4a-fb50-4947-bda4-bb8972365b08",
-								 "ModifiedDate":"\/Date(993330000000)\/",
-								 "SalesPersonQuotaHistories":{
-									"Records":[
-									   {
-										  "SalesPersonID2":280,
-										  "QuotaDate":"\/Date(993934800000)\/",
-										  "SalesQuota":165000.0000,
-										  "rowguid":"4f97c4d6-9c4c-4915-9ca4-eab679d373f6",
-										  "ModifiedDate":"\/Date(990046800000)\/"
-									   },
-										
-									],
-									"TotalRecordsCount":0,
-									"Metadata":null,
-									"Summaries":null
-								 }
-							  },
+									"TotalRecordsCount": 0,
+									"Metadata": null,
+									"Summaries": null
+								}
+							}
 						],
-						"TotalRecordsCount":0,
-						"Metadata":null,
-						"Summaries":null
-				},
+						"TotalRecordsCount": 0,
+						"Metadata": null,
+						"Summaries": null
+					},
+					"SalesPersons": {
+						"Records": [
+							{
+								"SalesPersonID": 280,
+								"TerritoryID": 1,
+								"SalesQuota": 250000.0000,
+								"Bonus": 5000.0000,
+								"CommissionPct": 0.0100,
+								"SalesYTD": 0.0000,
+								"SalesLastYear": 1927059.1780,
+								"rowguid": "be941a4a-fb50-4947-bda4-bb8972365b08",
+								"ModifiedDate": "\/Date(993330000000)\/",
+								"SalesPersonQuotaHistories": {
+									"Records": [
+										{
+											"SalesPersonID2": 280,
+											"QuotaDate": "\/Date(993934800000)\/",
+											"SalesQuota": 165000.0000,
+											"rowguid": "4f97c4d6-9c4c-4915-9ca4-eab679d373f6",
+											"ModifiedDate": "\/Date(990046800000)\/"
+										},
+									],
+									"TotalRecordsCount": 0,
+									"Metadata": null,
+									"Summaries": null
+								}
+							},
+						],
+						"TotalRecordsCount": 0,
+						"Metadata": null,
+						"Summaries": null
+					},
 					//}]
 				};
 				adventureWorksCustomerSales.Records.push(newRecord);
 				$("#grid1").igHierarchicalGrid("dataBind");
-				equal($("#grid1>tbody>tr[data-id='16668']").length, 1, "The grid is successfully bound to the updated data source." );
+				equal($("#grid1>tbody>tr[data-id='16668']").length, 1, "The grid is successfully bound to the updated data source.");
 				// remove the previously added record
 				var removeIndex = adventureWorksCustomerSales.Records.indexOf(newRecord);
 				adventureWorksCustomerSales.Records.splice(removeIndex);
@@ -912,9 +910,9 @@
 				equal(actualCellText, "AW00000005", "the getCellText API doesn't return the correct value");
 			});
 		}
-		
+
 		function eventsTests() {
-			test("testrowexpandingcollapsing", function() {
+			test("testrowexpandingcollapsing", function () {
 				firedCollapsing = false;
 				firedExpanding = false;
 				$("#grid1").bind("ighierarchicalgridrowexpanding", function () { firedExpanding = true; });
@@ -924,23 +922,23 @@
 				setTimeout(function () {
 					equal(firedExpanding, true, "The rowExpanding event must fire. ");
 					$("#grid1").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
-						setTimeout(function () {
-							equal(firedCollapsing, true, "The rowCollapsing event must fire. ");
-							start();
-						}, 1000);
+					setTimeout(function () {
+						equal(firedCollapsing, true, "The rowCollapsing event must fire. ");
+						start();
+					}, 1000);
 				}, 1000);
 			});
-			test("testrowexpandedandcollapsed", function() {
-				$("#grid1").bind("ighierarchicalgridrowexpanded", function () { 
+			test("testrowexpandedandcollapsed", function () {
+				$("#grid1").bind("ighierarchicalgridrowexpanded", function () {
 					ok(true, "Row collapsed is fired");
 					$("#grid1").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
 				});
-				$("#grid1").bind("ighierarchicalgridrowcollapsed", function () { 
+				$("#grid1").bind("ighierarchicalgridrowcollapsed", function () {
 					ok(true, "Row collapsed is fired");
 					start();
 				});
 				$("#grid1").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
-				stop();			
+				stop();
 			});
 			//test("testrowcollapsing", function() {
 			//	// this is covered in the test "testrowexpandingcollapsing"
@@ -954,13 +952,10 @@
 			//test("testcollapsefromapi", function() { // events  shouldn't fire
 			//
 			//});
-			
-		
-
 		}
-		
+
 		function remoteTests() {
-			test("testodatabind", function() {
+			test("testodatabind", function () {
 				// bind to the dataRendered event
 				$("#grid1").bind("iggriddatarendered", function () {
 					equal($($("#grid1").find('[data-id=0]').find("td")[2]).text(), "Food", "Cell Text mismatch");
@@ -968,10 +963,10 @@
 				});
 				stop();
 			});
-			
+
 			test("testloadondemand", function () {
 				$("#grid1").bind("iggriddatarendered", function () {
-					// click on the first row to trigger load on demand 
+					// click on the first row to trigger load on demand
 					$("#grid1").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
 					// now wait
 					$("#grid1").live("#grid1_1_undefined_child iggriddatarendered", function () {
@@ -982,15 +977,15 @@
 				});
 				stop();
 			});
-			
+
 			test("populatechildren", function () {
-			
+
 			});
 		}
-		
+
 		function optionsTests() {
 			var timeout = 500;
-			test("testinitialexpanddepth", function() {
+			test("testinitialexpanddepth", function () {
 				// if initialexpandDepth is set to 1, the grid must already have child areas
 				stop();
 				setTimeout(function () {
@@ -1000,31 +995,31 @@
 			});
 			//test("testodatatrue", function() {
 			//	// test that if OData is true the expand parameters will be encoded correctly in the URL
-			//	
+			//
 			//});
 			//test("testexpandcollapseanimationsfalse", function() {
-			//	//N/A - the animations container is always loaded 
+			//	//N/A - the animations container is always loaded
 			//});
-			test("testexpandcolwidth", function() {
+			test("testexpandcolwidth", function () {
 				equal(Math.ceil($("#grid1").find(".ui-iggrid-expandcolumn").first().outerWidth(true)), 50, "The expand col width must be 50");
 			});
 			//test("testpathseparator", function() {
-			//	// this is indirectly tested 
+			//	// this is indirectly tested
 			//});
 			//optionsOptions.initialExpandDepth = -1;
 			// Temporary disabled until the timing issue that happens on the deployment environment is not researched and fixed
-			test("testexpandtooltip", function() {
+			test("testexpandtooltip", function () {
 				// expand the first row
 				stop();
 				// M.H. Fix Dimka's test - initially we check first column whether tooltip is properly set - test options collapseTooltip, expandTooltip
 				// also first level layouts should be expanded - we test when clicking on expand button will work properly
-					$("#grid1").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
+				$("#grid1").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
 				setTimeout(function () {
 					equal($("#grid1").find(".ui-iggrid-expandbutton").first().attr("title"), "expand me", "The tooltips don't match");
 					start();
 				}, timeout);
 			});
-			test("testcollapsetooltip", function() {
+			test("testcollapsetooltip", function () {
 				// expand the first row
 				stop();
 				// M.H. Fix Dimka's test - initially we check first column whether tooltip is properly set - test options collapseTooltip, expandTooltip
@@ -1032,7 +1027,7 @@
 				$("#grid1").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
 				setTimeout(function () {
 					$("#grid1").find('[data-id=1]').find('.ui-iggrid-expandbutton').trigger('mousedown');
-				setTimeout(function () {
+					setTimeout(function () {
 						equal($("#grid1").find(".ui-iggrid-expandbutton").first().attr("title"), "collapse me", "The tooltips don't match");
 						start();
 					}, timeout);
@@ -1041,7 +1036,7 @@
 			test("test csscolumnclass with template - bug #223827", function () {
 				var grid = $("<table></table").attr("id", "cccTest").appendTo(document.body), cell;
 				grid.igHierarchicalGrid({
-					dataSource:  {
+					dataSource: {
 						"Records": [{
 							"ProjectId": 1,
 							"Name": "WPF Development",
@@ -1076,10 +1071,10 @@
 							template: "<span style=\"color: green\">${Name}</span>",
 							columnCssClass: "customClass"
 						},
-						{ headerText: "Name", key: "Name", dataType: "string", width: "200px"}, 
+						{ headerText: "Name", key: "Name", dataType: "string", width: "200px" },
 						{ headerText: "Include", key: "IsPostponed", dataType: "bool", width: "200px" },
-						{ headerText: "Start Date", key: "StartDate", dataType: "date", width: "200px" }, 
-						{ headerText: "End Date", key: "EndDate", dataType: "date", width: "200px" }, 
+						{ headerText: "Start Date", key: "StartDate", dataType: "date", width: "200px" },
+						{ headerText: "End Date", key: "EndDate", dataType: "date", width: "200px" },
 					],
 					columnLayouts: [
 						{
@@ -1111,18 +1106,18 @@
 
 		function bugsAutomation() {
 			//bug #171120, bug# 225084
-			test("test showing tooltips in child layout", function() {
+			test("test showing tooltips in child layout", function () {
 				//pause testing until grid is rendered
 				stop();
 				setTimeout(function () {
 					var specificOptions = expandCollapseOptions;
-					specificOptions.features = [{name: "Tooltips", visibility: "always", inherit: true, showDelay: 0}];
+					specificOptions.features = [{ name: "Tooltips", visibility: "always", inherit: true, showDelay: 0 }];
 					specificOptions.showHeader = false;
 					specificOptions.columnLayouts[0].showHeader = false;
 					specificOptions.expandCollapseAnimations = false;
 					//specificOptions.initialExpandDepth = 0;
 					$("<table id='grid1'></table>").appendTo(document.body).igHierarchicalGrid(specificOptions);
-					
+
 					stop();
 					$("#grid1").igHierarchicalGrid("expand", $("#grid1").igGrid("rowAt", 0));
 					setTimeout(function () {
@@ -1133,16 +1128,16 @@
 						event.pageY = pos.Y + 3;
 						event.target = target;
 						$(target).trigger(event);
-						setTimeout(function() {
-						equal($("#grid1_tooltips_content").text(), "/Date(996613200000)/", "Tooltips are not showing");
+						setTimeout(function () {
+							equal($("#grid1_tooltips_content").text(), "/Date(996613200000)/", "Tooltips are not showing");
 							start();
 						}, 200);
 					}, 200);
 				}, 200);
 			});
-			
+
 			//175830
-			test("test igHierarchicalGrid.expand/collapse API expanding a row when data-id attribute is duplicated", function() {
+			test("test igHierarchicalGrid.expand/collapse API expanding a row when data-id attribute is duplicated", function () {
 				//pause testing until grid is rendered
 				stop();
 				setTimeout(function () {
@@ -1171,38 +1166,38 @@
 							start();
 						}
 					};
-			
+
 					$("<table id='grid1'></table>").appendTo(document.body).igHierarchicalGrid(specificOptions);
 					//start testing
 					stop();
-					setTimeout(function() {
+					setTimeout(function () {
 						gridEl = $("#grid1");
 						var parentGrid = gridEl.igHierarchicalGrid("rootWidget");
 						$(parentGrid.allRows()).each(function (index, element) {
 							gridEl.igHierarchicalGrid("expand", element);
 						});
-						
+
 						//verify all rows are expanded
-						gridEl.find("tbody:first").children("tr[data-row-idx]").each(function(index, element) {
+						gridEl.find("tbody:first").children("tr[data-row-idx]").each(function (index, element) {
 							equal($(element).attr("state"), "e", "The row is in expanded state");
 							equal($(element).attr("aria-expanded"), "true", "The row is in expanded state");
 						});
-			
+
 						start();
 					}, 200);
 				}, 200);
 			});
 
 			//169834
-			test("Test no error is thrown on expanding childs, when paging and column templates are used", function() {
+			test("Test no error is thrown on expanding childs, when paging and column templates are used", function () {
 				//pause testing until grid is rendered
 				stop();
-				setTimeout(function () {            
+				setTimeout(function () {
 
 					var data = [{
 						"_PowerPlantName": "Allen S King",
 						"_OpCap": 511.33,
-						"_CoalPurch": 7257.979,	
+						"_CoalPurch": 7257.979,
 						"children": [{
 							"_PowerPlantNameChild": "Allen S. King",
 							"_OpCap": 510,
@@ -1229,28 +1224,28 @@
 							"_CoalPurch": null
 						}]
 					}];
-			
+
 					var model =
 					{
 						width: "700px",
 						autoGenerateColumns: false,
 						autoGenerateLayouts: false,
-						defaultChildrenDataProperty : "children",	
+						defaultChildrenDataProperty: "children",
 						expandCollapseAnimations: false,
 						dataSource: data,
-						rendered: function(ui, evt) {
+						rendered: function (ui, evt) {
 							start();
 						},
 						columns: [{
 							key: "_PowerPlantName",
 							headerText: "Power Plant",
 							dataType: "string"
-						},{
+						}, {
 							key: "_OpCap",
 							headerText: "Operating Capacity",
 							dataType: "number",
 							template: "<div> ${_OpCap} </div>"
-						}],	
+						}],
 						features: [{
 							name: "Paging",
 							pageSize: 2
@@ -1271,12 +1266,12 @@
 							}]
 						}]
 					};
-			
+
 					$("<table id='grid1'></table>").appendTo(document.body).igHierarchicalGrid(model);
 
 					//start test
 					stop();
-					setTimeout(function() {
+					setTimeout(function () {
 						$("#grid1").igGridPaging("pageIndex", 1);
 						$("#grid1").igHierarchicalGrid("expand", $("#grid1").igGrid("rowAt", 0));
 						notEqual($("#grid1 tbody tr[data-container='true']:first tbody tr").length, 0, "Child is rendered correctly with no errors");
@@ -1286,7 +1281,7 @@
 			});
 
 			//182885
-			test("Test scrolling to bottom after expanding all rows when virtualization is enabled", function() {
+			test("Test scrolling to bottom after expanding all rows when virtualization is enabled", function () {
 				//pause testing until grid is rendered
 				stop();
 				setTimeout(function () {
@@ -1297,10 +1292,10 @@
 					specificOptions.height = 200;
 					specificOptions.rowVirtualization = true;
 					specificOptions.virtualizationMode = "continuous";
-					specificOptions.childGridCreated = function(ui, evt) {
-						
+					specificOptions.childGridCreated = function (ui, evt) {
+
 					}
-					
+
 					$("<table id='grid1'></table>").appendTo(document.body).igHierarchicalGrid(specificOptions);
 
 					var gridEl = $("#grid1"),
@@ -1308,9 +1303,9 @@
 							scrollBar = $("#grid1_scrollContainer"),
 							initialScrollBarHeight = parseInt(scrollBar.find("div").css("height")),
 							lastIndex = gridEl.find("tbody tr[data-row-idx]").length - 1;
-			
+
 					$(parentGrid.allRows()).each(function (index, element) {
-						gridEl.igHierarchicalGrid("expand", element, function() {
+						gridEl.igHierarchicalGrid("expand", element, function () {
 							if (index == lastIndex) {
 								ok(parseInt(scrollBar.find("div").css("height")) > initialScrollBarHeight, "scroll bar height is increased");
 
@@ -1365,18 +1360,18 @@
 
 				var data = [
 			   {
-				   Name: "Food",
-				   Products: [
-					   { Name: "Bread", Quantity: 3 },
-					   { Name: "Pizza", Quantity: 4 }
-				   ]
+			   	Name: "Food",
+			   	Products: [
+					{ Name: "Bread", Quantity: 3 },
+					{ Name: "Pizza", Quantity: 4 }
+			   	]
 			   },
 			   {
-				   Name: "Beverages",
-				   Products: [
-					   { Name: "Milk", Quantity: 1 },
-					   { Name: "Fruit punch", Quantity: 4 }
-				   ]
+			   	Name: "Beverages",
+			   	Products: [
+					{ Name: "Milk", Quantity: 1 },
+					{ Name: "Fruit punch", Quantity: 4 }
+			   	]
 			   }
 				];
 				$("<table id='grid1'></table>").appendTo(document.body)
@@ -1412,7 +1407,7 @@
 			});
 
 			// bug 213538: Uncaught TypeError is thrown if the control API is called in dataRendered event
-			test("Call expand API from the dataRendered event", function () {
+			asyncTest("Call expand API from the dataRendered event", function () {
 				var specificOptions = expandCollapseOptions;
 				var errorCount = 0;
 
@@ -1469,7 +1464,7 @@
 				$('#grid1').igHierarchicalGrid("option", "columns", [
 					{ key: "Name", headerText: "Name", dataType: "string" }
 				]);
-				equal($('#grid1').igGrid("container").find("thead tr[data-header-row] th:not([data-skip='true'])").text(), 
+				equal($('#grid1').igGrid("container").find("thead tr[data-header-row] th:not([data-skip='true'])").text(),
 					"Name",
 					"Columns header text is correct"
 				);
@@ -1546,8 +1541,8 @@
 					errMessage = e.message;
 					errorCount++;
 				}
-				
-				setTimeout(function () { 
+
+				setTimeout(function () {
 					start();
 					equal(errorCount, 0, "Error should not be thrown. Error is: " + errMessage);
 				}, 200);
@@ -1562,14 +1557,14 @@
 				$.mockjax({
 					url: "/Categories(0)/Products?$format=json",
 					contentType: 'text/json',
-					dataType:"json",
+					dataType: "json",
 					responseText: { "@odata.context": "http://services.odata.org/V4/OData/OData.svc/$metadata#Categories/$entity", "ID": 0, "Name": "Food" }
 				});
 
 				$.mockjax({
 					url: url,
 					contentType: 'text/json',
-					dataType:"json",
+					dataType: "json",
 					responseText: {
 						status: 'success',
 						value: [{ "ID": 0, "Name": "Food" }, { "ID": 1, "Name": "Beverages" }, { "ID": 2, "Name": "Electronics" }]
@@ -1637,12 +1632,12 @@
 						equal(rows.length, 1, "There should be one row in the child grid.");
 						equal(childGrid.igGrid("rows").first().find("td").first().text(), "0", "");
 					}, 800);
-				
+
 				}, 800);
 			});
 
 			//bug 229410
-			test ("Test if filtering modal dialog via Feature chooser works as expected in hierarchical grid.", function () {
+			test("Test if filtering modal dialog via Feature chooser works as expected in hierarchical grid.", function () {
 				$("<table id='hGrid_229410'></table>").appendTo(document.body).igHierarchicalGrid({
 					autoGenerateLayouts: true,
 					autoGenerateColumns: true,
@@ -1658,7 +1653,7 @@
 					primaryKey: "CustomerID",
 					width: 800,
 					height: 500,
-					features: [{ name: "Filtering", mode: "advanced" , inherit: true}, { name: "Hiding" , inherit: true}, { name: "Sorting", mode: "multi", inherit: true }]
+					features: [{ name: "Filtering", mode: "advanced", inherit: true }, { name: "Hiding", inherit: true }, { name: "Sorting", mode: "multi", inherit: true }]
 				});
 
 				stop();
@@ -1686,7 +1681,7 @@
 					//open advanced filtering dialog
 					$("#hGrid_229410_7_SalesPersons_child_featurechooser_dd_li_SalesLastYear_AdvancedFiltering").mousedown();
 
-					var childDialog =$("#hGrid_229410_7_SalesPersons_child_container_dialog:visible");
+					var childDialog = $("#hGrid_229410_7_SalesPersons_child_container_dialog:visible");
 					equal(childDialog.length, 1, "Dialog should be open.");
 					conditions = childDialog.find("table.ui-iggrid-filtertable > tbody > tr");
 					//there should be one prefilled condition
@@ -1696,7 +1691,7 @@
 			});
 
 			//bug 229335
-			test("Test if hiding modal dialog via Feature chooser works as expected in hierarchical grid.", function(){
+			test("Test if hiding modal dialog via Feature chooser works as expected in hierarchical grid.", function () {
 				$("<table id='hGrid_229335'></table>").appendTo(document.body).igHierarchicalGrid({
 					autoGenerateLayouts: true,
 					autoGenerateColumns: true,
@@ -1712,7 +1707,7 @@
 					primaryKey: "CustomerID",
 					width: 800,
 					height: 500,
-					features: [{ name: "Filtering", mode: "advanced" , inherit: true}, { name: "Hiding" , inherit: true}, { name: "Sorting", mode: "multi", inherit: true }]
+					features: [{ name: "Filtering", mode: "advanced", inherit: true }, { name: "Hiding", inherit: true }, { name: "Sorting", mode: "multi", inherit: true }]
 				});
 
 				stop();
@@ -1759,13 +1754,13 @@
 				}, 400);
 			});
 			//bug 223526 - When expanding rows with API in igHierarchicalGrid it is not possible to scroll to bottom
-			test("test scrolling with mouse wheel after expanding rows", function() {
+			test("test scrolling with mouse wheel after expanding rows", function () {
 				stop();
 				var specificOptions = $.extend(true, {}, options);
 				specificOptions.scrollSettings = { wheelStep: 15000 };
 				$("<table id='grid1'></table>").appendTo(document.body).igHierarchicalGrid(specificOptions);
-				
-				
+
+
 				function expandRowsPerGrid($gridElement, level, callback) {
 					var _root = $("#grid1").data("igHierarchicalGrid");
 					//get all rows in the grid that are not child grid container
@@ -1795,16 +1790,16 @@
 				}
 				stop();
 				expandRowsPerGrid($('#grid1'), 0, function () {
-					var e = jQuery.Event( "DOMMouseScroll", { originalEvent: $.Event("wheel", { deltaY: 100 })} );
-					$("#grid1_scroll").trigger( e );
-					equal($("#grid1_scroll").height() + $("#grid1_scroll").scrollTop(), $("#grid1 tbody:first").height(), 
+					var e = jQuery.Event("DOMMouseScroll", { originalEvent: $.Event("wheel", { deltaY: 100 }) });
+					$("#grid1_scroll").trigger(e);
+					equal($("#grid1_scroll").height() + $("#grid1_scroll").scrollTop(), $("#grid1 tbody:first").height(),
 						"The scroller is to the bottom");
 					start();
 				});
 			});
-			
+
 			//bug 229441 - igHierarchical grid throws exception when virtualization is enabled, grid is scrolled down and a row is expanded
-			test("test expanding a row after the grid is scroll down with virtualization", function() {
+			test("test expanding a row after the grid is scroll down with virtualization", function () {
 				$("<table id='hGrid_229441'></table>").appendTo(document.body).igHierarchicalGrid({
 					width: 800,
 					height: 500,
@@ -1845,7 +1840,7 @@
 							height: "500px",
 							columns: [
 							{ key: "noteid", headerText: "ID", dataType: "number", width: "100px" },
-							{ key: "txnId", headerText: "blah", dataType: "number", width: "100px" }, 
+							{ key: "txnId", headerText: "blah", dataType: "number", width: "100px" },
 							{ key: "timestamp", headerText: "When", dataType: "string", width: "20%" },
 							{ key: "user", headerText: "By", dataType: "string", width: "20%" },
 							{ key: "text", headerText: "Message", dataType: "string" }
@@ -1855,14 +1850,14 @@
 					virtualization: true,
 					virtualizationMode: 'continuous',
 				});
-				
+
 				$("#hGrid_229441_scrollContainer").scrollTop(3291);
-				
+
 				stop();
 				setTimeout(function () {
 					$("#hGrid_229441").igHierarchicalGrid("expand", $("tr [data-id='84737831']").eq(0));
-				
-					setTimeout(function () {			
+
+					setTimeout(function () {
 						equal($("#hGrid_229441_scrollContainer").scrollTop(), 3291, "the igHierarchicalGrid did not scroll after expanding a row");
 						$("#hGrid_229441").remove();
 						start();
@@ -1887,7 +1882,7 @@
 							{ Name: "Fruit punch", Quantity: 4 }
 						]
 					}
-				];
+					];
 				$("<table id='" + id + "'></table>").appendTo(document.body)
 					.igHierarchicalGrid({
 						width: "200px",
@@ -1898,7 +1893,7 @@
 							{ name: "Paging", inherit: true },
 							{ name: "Filtering", inherit: true },
 							{ name: "Hiding", inherit: true }
-							]
+						]
 					});
 				parentGrid = $("#" + id).igHierarchicalGrid("rootWidget");
 				$("#" + id).igHierarchicalGrid("expand", parentGrid.rowAt(0));
@@ -1910,19 +1905,19 @@
 
 			//test for bug #230440
 			test("Verify child grid height does not change continuously when it's expanded for the first time.", function () {
-					var data = [
-					{
-						Name: "Food",
-						Products: [
-							{ Name: "Bread", Quantity: 3 }
-						]
-					},
-					{
-						Name: "Beverages",
-						Products: [
-							{ Name: "Milk", Quantity: 1 }
-						]
-					}
+				var data = [
+				{
+					Name: "Food",
+					Products: [
+						{ Name: "Bread", Quantity: 3 }
+					]
+				},
+				{
+					Name: "Beverages",
+					Products: [
+						{ Name: "Milk", Quantity: 1 }
+					]
+				}
 				];
 				$("<table id='hGrid_230440'></table>").appendTo(document.body).igHierarchicalGrid({
 					dataSource: data,
@@ -1945,14 +1940,14 @@
 							{ key: "Quantity", headerText: "Quantity", dataType: "number", width: "55px" }
 						]
 					}
-				]
+					]
 				});
 				stop();
 				setTimeout(function () {
 					var parentGrid = $("#hGrid_230440").igHierarchicalGrid("rootWidget"),
 					rowDomElement = parentGrid.rowAt(0);
 					$("#hGrid_230440").igHierarchicalGrid("expand", rowDomElement, function () {
-						var childGrid= $(rowDomElement).next("tr").find("table").data("igGrid");
+						var childGrid = $(rowDomElement).next("tr").find("table").data("igGrid");
 						var containerHeight = childGrid.container().height();
 						setTimeout(function () {
 							start();
@@ -1965,10 +1960,10 @@
 
 			//bug 231966
 			test("Verify that the hierarchical grid builds correct WebAPI requests when LoadOnDemand is enabled.", function () {
-				var data1 = [{"ID":0,"Name":"Name0","ForeignKeyID":null, "Level":0, ChildData:[]}];
-				var data2 = [{"ID":1,"Name":"Name0","ForeignKeyID":null, "Level":1, ChildData:[]}];
-				var data3 = [{"ID":2,"Name":"Name0","ForeignKeyID":null, "Level":2, ChildData:[]}];
-				var data4 = [{"ID":3,"Name":"Name0","ForeignKeyID":null, "Level":3, ChildData:[]}];
+				var data1 = [{ "ID": 0, "Name": "Name0", "ForeignKeyID": null, "Level": 0, ChildData: [] }];
+				var data2 = [{ "ID": 1, "Name": "Name0", "ForeignKeyID": null, "Level": 1, ChildData: [] }];
+				var data3 = [{ "ID": 2, "Name": "Name0", "ForeignKeyID": null, "Level": 2, ChildData: [] }];
+				var data4 = [{ "ID": 3, "Name": "Name0", "ForeignKeyID": null, "Level": 3, ChildData: [] }];
 
 				$.mockjax({
 					url: '/api/values',
@@ -2035,37 +2030,37 @@
 																	{ headerText: "Name", key: "Name", dataType: "string" },
 																	{ headerText: "Level", key: "Level", dataType: "number" }
 															],
-																columnLayouts: [
-																	{
-																		key: "customers",
-																		foreignKey: "ForeignKeyID",
-																		rest: true,
-																		primaryKey: "ID",
-																		width: "100%",
-																		autoGenerateColumns: false,
-																		columns: [
-																				{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
-																				{ headerText: "Name", key: "Name", dataType: "string" },
-																				{ headerText: "Level", key: "Level", dataType: "number" }
-																		]
-																	}]
-													}
+															columnLayouts: [
+																{
+																	key: "customers",
+																	foreignKey: "ForeignKeyID",
+																	rest: true,
+																	primaryKey: "ID",
+																	width: "100%",
+																	autoGenerateColumns: false,
+																	columns: [
+																			{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+																			{ headerText: "Name", key: "Name", dataType: "string" },
+																			{ headerText: "Level", key: "Level", dataType: "number" }
+																	]
+																}]
+														}
 										]
 									}]
 				});
 				stop();
 				setTimeout(function () {
-					var row =  $("#hGrid_231966_WebAPI > tbody").find("tr:first");
+					var row = $("#hGrid_231966_WebAPI > tbody").find("tr:first");
 					//expand first row
-					$("#hGrid_231966_WebAPI").igHierarchicalGrid("expand",row);
+					$("#hGrid_231966_WebAPI").igHierarchicalGrid("expand", row);
 
-					setTimeout(function(){
+					setTimeout(function () {
 						start();
 						//child grid should be generated
 						var childGrid = row.next("tr").find("table[role='grid']");
-						equal( childGrid.length, 1, "Child grid should be created.");
-						equal( childGrid.attr("data-path"), "product", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
-						equal( childGrid.attr("data-ids"), "ID:0", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+						equal(childGrid.length, 1, "Child grid should be created.");
+						equal(childGrid.attr("data-path"), "product", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+						equal(childGrid.attr("data-ids"), "ID:0", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
 
 						equal(childGrid.igGrid("getCellValue", 1, "Level"), 1, "Correct data for level should be displayed.");
 
@@ -2077,9 +2072,9 @@
 						setTimeout(function () {
 							start();
 							var childGrid = row.next("tr").find("table[role='grid']");
-							equal( childGrid.length, 1, "Child grid should be created.");
-							equal( childGrid.attr("data-path"), "product/orders", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
-							equal( childGrid.attr("data-ids"), "ID:0/ID:1", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+							equal(childGrid.length, 1, "Child grid should be created.");
+							equal(childGrid.attr("data-path"), "product/orders", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+							equal(childGrid.attr("data-ids"), "ID:0/ID:1", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
 
 							equal(childGrid.igGrid("getCellValue", 2, "Level"), 2, "Correct data for level should be displayed.");
 
@@ -2090,13 +2085,13 @@
 							$("#hGrid_231966_WebAPI").igHierarchicalGrid("expand", row);
 
 							setTimeout(function () {
-									start();
-									var childGrid = row.next("tr").find("table[role='grid']");
-									equal( childGrid.length, 1, "Child grid should be created.");
-									equal( childGrid.attr("data-path"), "product/orders/customers", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
-									equal( childGrid.attr("data-ids"), "ID:0/ID:1/ID:2", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+								start();
+								var childGrid = row.next("tr").find("table[role='grid']");
+								equal(childGrid.length, 1, "Child grid should be created.");
+								equal(childGrid.attr("data-path"), "product/orders/customers", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+								equal(childGrid.attr("data-ids"), "ID:0/ID:1/ID:2", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
 
-									equal(childGrid.igGrid("getCellValue", 3, "Level"), 3, "Correct data for level should be displayed.");
+								equal(childGrid.igGrid("getCellValue", 3, "Level"), 3, "Correct data for level should be displayed.");
 							}, 500);
 
 						}, 500);
@@ -2106,17 +2101,17 @@
 			});
 
 			test("Verify that the hierarchical grid builds correct OData requests when LoadOnDemand is enabled.", function () {
-				//OData 2 
+				//OData 2
 				//this is one way Odata returns deffered collection's data. We'll test the scenario when there are no deffered uri returned by the service so the hgrid has to construct the uri itself.
 				//var data1 = [{ "ID": 0, "Name": "Name0", "ForeignKeyID": null, "Level": 0, product: { "__deferred": { "uri": "/odata/values(0)/product"} } }];
 				//var data2 = [{ "ID": 1, "Name": "Name0", "ForeignKeyID": null, "Level": 1, orders: { "__deferred": { "uri": "/odata/product(1)/orders" } }}];
 				//var data3 = [{ "ID": 2, "Name": "Name0", "ForeignKeyID": null, "Level": 2, customers: { "__deferred": { "uri": "/odata/orders(2)/customers" } } }];
 				//var data4 = [{"ID":3,"Name":"Name0","ForeignKeyID":null, "Level":3}];
 
-				var data1 = [{"ID":0,"Name":"Name0","ForeignKeyID":null, "Level":0, ChildData:[]}];
-				var data2 = [{"ID":1,"Name":"Name0","ForeignKeyID":null, "Level":1, ChildData:[]}];
-				var data3 = [{"ID":2,"Name":"Name0","ForeignKeyID":null, "Level":2, ChildData:[]}];
-				var data4 = [{"ID":3,"Name":"Name0","ForeignKeyID":null, "Level":3, ChildData:[]}];
+				var data1 = [{ "ID": 0, "Name": "Name0", "ForeignKeyID": null, "Level": 0, ChildData: [] }];
+				var data2 = [{ "ID": 1, "Name": "Name0", "ForeignKeyID": null, "Level": 1, ChildData: [] }];
+				var data3 = [{ "ID": 2, "Name": "Name0", "ForeignKeyID": null, "Level": 2, ChildData: [] }];
+				var data4 = [{ "ID": 3, "Name": "Name0", "ForeignKeyID": null, "Level": 3, ChildData: [] }];
 
 
 				$.mockjax({
@@ -2139,7 +2134,7 @@
 					dataType: 'json',
 					responseText: data3
 				});
-				
+
 				$.mockjax({
 					url: '/odata/orders(2)/customers',
 					contentType: 'application/json',
@@ -2185,28 +2180,28 @@
 																	{ headerText: "Name", key: "Name", dataType: "string" },
 																	{ headerText: "Level", key: "Level", dataType: "number" }
 															],
-																columnLayouts: [
-																	{
-																		key: "customers",
-																		foreignKey: "ForeignKeyID",
-																		rest: true,
-																		primaryKey: "ID",
-																		width: "100%",
-																		autoGenerateColumns: false,
-																		columns: [
-																				{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
-																				{ headerText: "Name", key: "Name", dataType: "string" },
-																				{ headerText: "Level", key: "Level", dataType: "number" }
-																		]
-																	}]
-													}
+															columnLayouts: [
+																{
+																	key: "customers",
+																	foreignKey: "ForeignKeyID",
+																	rest: true,
+																	primaryKey: "ID",
+																	width: "100%",
+																	autoGenerateColumns: false,
+																	columns: [
+																			{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+																			{ headerText: "Name", key: "Name", dataType: "string" },
+																			{ headerText: "Level", key: "Level", dataType: "number" }
+																	]
+																}]
+														}
 										]
 									}]
 				});
 
 				stop();
 				setTimeout(function () {
-					var row =  $("#hGrid_231966_OData > tbody").find("tr:first");
+					var row = $("#hGrid_231966_OData > tbody").find("tr:first");
 					//expand first row
 					$("#hGrid_231966_OData").igHierarchicalGrid("expand", row);
 
@@ -2214,9 +2209,9 @@
 						start();
 						//child grid should be generated
 						var childGrid = row.next("tr").find("table[role='grid']");
-						equal( childGrid.length, 1, "Child grid should be created.");
-						equal( childGrid.attr("data-path"), "product", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
-						equal( childGrid.attr("data-ids"), "ID:0", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+						equal(childGrid.length, 1, "Child grid should be created.");
+						equal(childGrid.attr("data-path"), "product", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+						equal(childGrid.attr("data-ids"), "ID:0", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
 
 						equal(childGrid.igGrid("getCellValue", 1, "Level"), 1, "Correct data for level should be displayed.");
 
@@ -2228,9 +2223,9 @@
 						setTimeout(function () {
 							start();
 							var childGrid = row.next("tr").find("table[role='grid']");
-							equal( childGrid.length, 1, "Child grid should be created.");
-							equal( childGrid.attr("data-path"), "product/orders", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
-							equal( childGrid.attr("data-ids"), "ID:0/ID:1", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+							equal(childGrid.length, 1, "Child grid should be created.");
+							equal(childGrid.attr("data-path"), "product/orders", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+							equal(childGrid.attr("data-ids"), "ID:0/ID:1", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
 
 							equal(childGrid.igGrid("getCellValue", 2, "Level"), 2, "Correct data for level should be displayed.");
 
@@ -2241,13 +2236,13 @@
 							$("#hGrid_231966_OData").igHierarchicalGrid("expand", row);
 
 							setTimeout(function () {
-									start();
-									var childGrid = row.next("tr").find("table[role='grid']");
-									equal( childGrid.length, 1, "Child grid should be created.");
-									equal( childGrid.attr("data-path"), "product/orders/customers", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
-									equal( childGrid.attr("data-ids"), "ID:0/ID:1/ID:2", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+								start();
+								var childGrid = row.next("tr").find("table[role='grid']");
+								equal(childGrid.length, 1, "Child grid should be created.");
+								equal(childGrid.attr("data-path"), "product/orders/customers", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+								equal(childGrid.attr("data-ids"), "ID:0/ID:1/ID:2", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
 
-									equal(childGrid.igGrid("getCellValue", 3, "Level"), 3, "Correct data for level should be displayed.");
+								equal(childGrid.igGrid("getCellValue", 3, "Level"), 3, "Correct data for level should be displayed.");
 							}, 500);
 
 						}, 500);
@@ -2259,10 +2254,10 @@
 
 			test("Verify that the hierarchical grid builds correct MVC requests when LoadOnDemand is enabled.", function () {
 				//MVC format -> url?path={pathOfIDs}&layout={layoutName}
-				var data1 = [{"ID":0,"Name":"Name0","ForeignKeyID":null, "Level":0, product:[]}];
-				var data2 = [{"ID":1,"Name":"Name0","ForeignKeyID":null, "Level":1, orders:[]}];
-				var data3 = [{"ID":2,"Name":"Name0","ForeignKeyID":null, "Level":2, customers:[]}];
-				var data4 = [{"ID":3,"Name":"Name0","ForeignKeyID":null, "Level":3}];
+				var data1 = [{ "ID": 0, "Name": "Name0", "ForeignKeyID": null, "Level": 0, product: [] }];
+				var data2 = [{ "ID": 1, "Name": "Name0", "ForeignKeyID": null, "Level": 1, orders: [] }];
+				var data3 = [{ "ID": 2, "Name": "Name0", "ForeignKeyID": null, "Level": 2, customers: [] }];
+				var data4 = [{ "ID": 3, "Name": "Name0", "ForeignKeyID": null, "Level": 3 }];
 
 				$.mockjax({
 					url: '/GetMVCData',
@@ -2284,7 +2279,7 @@
 					dataType: 'json',
 					responseText: data3
 				});
-				
+
 				$.mockjax({
 					url: '/GetMVCData?path=ID:0/ID:1/ID:2&layout=customers',
 					contentType: 'application/json',
@@ -2329,21 +2324,21 @@
 																	{ headerText: "Name", key: "Name", dataType: "string" },
 																	{ headerText: "Level", key: "Level", dataType: "number" }
 															],
-																columnLayouts: [
-																	{
-																		key: "customers",
-																		foreignKey: "ForeignKeyID",
-																		rest: true,
-																		primaryKey: "ID",
-																		width: "100%",
-																		autoGenerateColumns: false,
-																		columns: [
-																				{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
-																				{ headerText: "Name", key: "Name", dataType: "string" },
-																				{ headerText: "Level", key: "Level", dataType: "number" }
-																		]
-																	}]
-													}
+															columnLayouts: [
+																{
+																	key: "customers",
+																	foreignKey: "ForeignKeyID",
+																	rest: true,
+																	primaryKey: "ID",
+																	width: "100%",
+																	autoGenerateColumns: false,
+																	columns: [
+																			{ headerText: "Employee ID", key: "ID", dataType: "number", width: "120px" },
+																			{ headerText: "Name", key: "Name", dataType: "string" },
+																			{ headerText: "Level", key: "Level", dataType: "number" }
+																	]
+																}]
+														}
 										]
 									}]
 				});
@@ -2351,7 +2346,7 @@
 				stop();
 
 				setTimeout(function () {
-					var row =  $("#hGrid_231966_MVC > tbody").find("tr:first");
+					var row = $("#hGrid_231966_MVC > tbody").find("tr:first");
 					//expand first row
 					$("#hGrid_231966_MVC").igHierarchicalGrid("expand", row);
 
@@ -2359,9 +2354,9 @@
 						start();
 						//child grid should be generated
 						var childGrid = row.next("tr").find("table[role='grid']");
-						equal( childGrid.length, 1, "Child grid should be created.");
-						equal( childGrid.attr("data-path"), "product", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
-						equal( childGrid.attr("data-ids"), "ID:0", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+						equal(childGrid.length, 1, "Child grid should be created.");
+						equal(childGrid.attr("data-path"), "product", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+						equal(childGrid.attr("data-ids"), "ID:0", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
 
 						equal(childGrid.igGrid("getCellValue", 1, "Level"), 1, "Correct data for level should be displayed.");
 
@@ -2373,9 +2368,9 @@
 						setTimeout(function () {
 							start();
 							var childGrid = row.next("tr").find("table[role='grid']");
-							equal( childGrid.length, 1, "Child grid should be created.");
-							equal( childGrid.attr("data-path"), "product/orders", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
-							equal( childGrid.attr("data-ids"), "ID:0/ID:1", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+							equal(childGrid.length, 1, "Child grid should be created.");
+							equal(childGrid.attr("data-path"), "product/orders", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+							equal(childGrid.attr("data-ids"), "ID:0/ID:1", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
 
 							equal(childGrid.igGrid("getCellValue", 2, "Level"), 2, "Correct data for level should be displayed.");
 
@@ -2386,13 +2381,13 @@
 							$("#hGrid_231966_MVC").igHierarchicalGrid("expand", row);
 
 							setTimeout(function () {
-									start();
-									var childGrid = row.next("tr").find("table[role='grid']");
-									equal( childGrid.length, 1, "Child grid should be created.");
-									equal( childGrid.attr("data-path"), "product/orders/customers", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
-									equal( childGrid.attr("data-ids"), "ID:0/ID:1/ID:2", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
+								start();
+								var childGrid = row.next("tr").find("table[role='grid']");
+								equal(childGrid.length, 1, "Child grid should be created.");
+								equal(childGrid.attr("data-path"), "product/orders/customers", "The data-path should be correct. It should consist of the path of the parent layout upto this level.");
+								equal(childGrid.attr("data-ids"), "ID:0/ID:1/ID:2", "The data-ids should be correct. It should consist of the ids of the parent rows that have been expanded upto this level.");
 
-									equal(childGrid.igGrid("getCellValue", 3, "Level"), 3, "Correct data for level should be displayed.");
+								equal(childGrid.igGrid("getCellValue", 3, "Level"), 3, "Correct data for level should be displayed.");
 							}, 500);
 						}, 500);
 					}, 500);
@@ -2400,8 +2395,8 @@
 			});
 
 			//bug 229607
-			test("Test hierarchical grid with remote features.",function(){
-				var json =  [{
+			test("Test hierarchical grid with remote features.", function () {
+				var json = [{
 					"CustomerID": "ALFKI",
 					"CompanyName": "Alfreds Futterkiste",
 					"ContactName": "Maria Anders",
@@ -2536,7 +2531,7 @@
 					}
 				}];
 				var fItem = json[0].Orders.results[0];
-				var data = { d: {results: [fItem], __count:3}};
+				var data = { d: { results: [fItem], __count: 3 } };
 				$.mockjax({
 					url: '/Customers?$format=json',
 					responseTime: 750,
@@ -2591,7 +2586,7 @@
 						var count = childGrid.allRows().length;
 						equal(count, 3, "There should be 3 rows rendered.");
 						stop();
-						//change page size 
+						//change page size
 						$("#hGrid_229607_ALFKI_Orders_child").igGridPaging("pageSize", 1);
 						setTimeout(function () {
 							start();
@@ -2604,7 +2599,7 @@
 			});
 
 			//bug 229608
-			test( "Test hierarchical grid with load on demand and odata", function () {
+			test("Test hierarchical grid with load on demand and odata", function () {
 				var json = {
 					"d": {
 						"results": [
@@ -2631,21 +2626,21 @@
 						], "__count": "6"
 					}
 				};
-				$.mockjax( {
+				$.mockjax({
 					url: '/MyCustomers?$format=json',
 					responseTime: 750,
 					contentType: 'application/json',
 					dataType: 'json',
-					responseText: JSON.stringify( json )
-				} );
-				$.mockjax( {
+					responseText: JSON.stringify(json)
+				});
+				$.mockjax({
 					url: "/MyCustomers('ALFKI')/Orders?$format=json",
 					responseTime: 750,
 					contentType: 'application/json',
 					dataType: 'json',
-					responseText: JSON.stringify( jsonChild )
-				} );
-				$( "<table id='hGrid_229608'></table>" ).appendTo( document.body ).igHierarchicalGrid( {
+					responseText: JSON.stringify(jsonChild)
+				});
+				$("<table id='hGrid_229608'></table>").appendTo(document.body).igHierarchicalGrid({
 
 					autogenerateLayouts: false,
 					autoGenerateColumns: false,
@@ -2674,27 +2669,29 @@
 						]
 					}
 					]
-				} );
+				});
 
 				stop();
-				setTimeout( function () {
-					$( "#hGrid_229608 > tbody" ).find( "tr:first" ).find( "span.ui-iggrid-expandbutton" ).mousedown();
-					setTimeout( function () {
+				setTimeout(function () {
+					$("#hGrid_229608 > tbody").find("tr:first").find("span.ui-iggrid-expandbutton").mousedown();
+					setTimeout(function () {
 						//verify child data is correct
-						var childGrid = $( "#hGrid_229608_ALFKI_Orders_child" ).data( "igGrid" );
+						var childGrid = $("#hGrid_229608_ALFKI_Orders_child").data("igGrid");
 						var count = childGrid.allRows().length;
-						equal( count, 1, "There should be 1 row rendered when the child is created" );
+						equal(count, 1, "There should be 1 row rendered when the child is created");
 						start();
-					}, 1000 );
-				}, 800 );
-			} );
+					}, 1000);
+				}, 800);
+			});
 
 			//bug 232317
 			test("Test if there's a null value for a child grid data level in the hierarchical data source an empty child grid is rendered. ", 6, function () {
-				var data = [{"ID": 0, "Name": "Name", "Child1":[
-						{ "ID": 1, "Name": "Name", "Child2": [{ "ID": 2, "Name": "Name1" }], "Child3":null },
-						{ "ID": 3, "Name": "Name1", "Child2": [{ "ID": 4, "Name": "Name2" }], "Child3":undefined }
-					]}];
+				var data = [{
+					"ID": 0, "Name": "Name", "Child1": [
+						{ "ID": 1, "Name": "Name", "Child2": [{ "ID": 2, "Name": "Name1" }], "Child3": null },
+						{ "ID": 3, "Name": "Name1", "Child2": [{ "ID": 4, "Name": "Name2" }], "Child3": undefined }
+					]
+				}];
 				stop();
 				$("<table id='hGrid_232317'></table>").appendTo(document.body).igHierarchicalGrid({
 					dataSource: data,
@@ -2705,7 +2702,7 @@
 					autoGenerateLayouts: true,
 					columns: [
 					{
-						key: "ID",  headerText: "ID", width: 200
+						key: "ID", headerText: "ID", width: 200
 					},
 					{ key: "Name", headerText: "Name", width: 200 }
 					],
@@ -2717,7 +2714,7 @@
 								foreignKey: "ID",
 								caption: "Child1",
 								columns: [
-									{ key: "ID", headerText: "ID", dataType: "number"},
+									{ key: "ID", headerText: "ID", dataType: "number" },
 									{ key: "Name", headerText: "Member Name" }
 								],
 								columnLayouts: [
@@ -2741,9 +2738,9 @@
 											{ key: "Name", headerText: "Name", dataType: "string" }
 										]
 									}
-							]
+								]
 							}
-						]
+					]
 				});
 				//expand first row
 				$("#hGrid_232317").igHierarchicalGrid("expand", $("#hGrid_232317 > tbody > tr:first"));
@@ -2753,7 +2750,7 @@
 					$("#hGrid_232317").igHierarchicalGrid("expand", $($("#hGrid_232317_0_Child1_child > tbody > tr")[2]));
 					setTimeout(function () {
 						start();
-						var hierarchicalGridWidgets = $("#hGrid_232317").igHierarchicalGrid("allChildrenWidgets"); 
+						var hierarchicalGridWidgets = $("#hGrid_232317").igHierarchicalGrid("allChildrenWidgets");
 						equal(hierarchicalGridWidgets.length, 5, "There should be 5 child grids.");
 
 						equal(hierarchicalGridWidgets[0].dataSource.data().length, 2, "First child grid should have 2 data recs.");
@@ -2767,13 +2764,14 @@
 			});
 
 			//#232316
-			test("Test canceling igchildgridcreating event.", function(){
-				var data = [{"ID": 0, "Name": "Name", "Child":[
-						{ "ID": 1, "Name": "Name", "Child1":[], "Child2": [{ "ID": 2, "Name": "Name1" }], "Child3":[] },
-						{ "ID": 3, "Name": "Name", "Child1":[], "Child2": [{ "ID": 4, "Name": "Name1" }], "Child3":[{ "ID": 5, "Name": "Name1" }] }
-					], "Child3":[]
-					}], evtCanceled = 0;
-					stop();
+			test("Test canceling igchildgridcreating event.", function () {
+				var data = [{
+					"ID": 0, "Name": "Name", "Child": [
+							{ "ID": 1, "Name": "Name", "Child1": [], "Child2": [{ "ID": 2, "Name": "Name1" }], "Child3": [] },
+							{ "ID": 3, "Name": "Name", "Child1": [], "Child2": [{ "ID": 4, "Name": "Name1" }], "Child3": [{ "ID": 5, "Name": "Name1" }] }
+					], "Child3": []
+				}], evtCanceled = 0;
+				stop();
 				$("<table id='hGrid_232316'></table>").appendTo(document.body).igHierarchicalGrid({
 					dataSource: data,
 					autoGenerateColumns: false,
@@ -2783,7 +2781,7 @@
 					autoGenerateLayouts: true,
 					columns: [
 					{
-						key: "ID",  headerText: "ID", width: 200
+						key: "ID", headerText: "ID", width: 200
 					},
 					{ key: "Name", headerText: "Name", width: 200 }
 					],
@@ -2795,7 +2793,7 @@
 								foreignKey: "ID",
 								caption: "Child1",
 								columns: [
-									{ key: "ID", headerText: "ID", dataType: "number"},
+									{ key: "ID", headerText: "ID", dataType: "number" },
 									{ key: "Name", headerText: "Member Name" }
 								],
 								columnLayouts: [
@@ -2829,7 +2827,7 @@
 											{ key: "Name", headerText: "Name", dataType: "string" }
 										]
 									}
-							]
+								]
 							},
 							{
 								key: "Child3",
@@ -2842,9 +2840,9 @@
 									{ key: "Name", headerText: "Member Name" }
 								]
 							}
-						]
+					]
 				});
-					
+
 				$("#hGrid_232316").on("igchildgridcreating", function (evt, ui) {
 					if (ui.options.dataSource.length === 0) {
 						evtCanceled++;
@@ -2862,47 +2860,47 @@
 		}
 
 		module("Basic HierarchicalGrid tests", {
-			setup: function() {
+			setup: function () {
 				//pause testing until grid is rendered
 				stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igHierarchicalGrid(options);
 			},
-			teardown: function() {
+			teardown: function () {
 				$("#grid1").igHierarchicalGrid('destroy').remove();
 			}
 		});
 		runBasicHierarchicalGridTests();
 		module("Column Layouts Tests", {
-			setup: function() {
+			setup: function () {
 				//pause testing until grid is rendered
 				stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igHierarchicalGrid(inheritanceOptions);
 			},
-			teardown: function() {
-			//	stop();
+			teardown: function () {
+				//	stop();
 				$("#grid1").igHierarchicalGrid('destroy').remove();
 			}
 		});
 		runColumnLayoutsTests();
-		
+
 		module("Expand/Collapse Interaction tests", {
-			setup: function() {
+			setup: function () {
 				//pause testing until grid is rendered
 				stop();
 				$('<table id="grid2"></table>').appendTo(document.body).igHierarchicalGrid(expandCollapseOptions);
 			},
-			teardown: function() {
+			teardown: function () {
 				stop();
-				setTimeout( function () { 
+				setTimeout(function () {
 					$("#grid2").igHierarchicalGrid('destroy').remove();
 					start();
 				}, 2000);
 			}
 		});
-		runExpandCollapseInteractionTests(); 
-		
+		runExpandCollapseInteractionTests();
+
 		module("Hierarchical Grid API Tests", {
-			setup: function() {
+			setup: function () {
 				//pause testing until grid is rendered
 				stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igHierarchicalGrid(updateOptions);
@@ -2913,35 +2911,35 @@
 				}
 				$("#grid1").remove();
 			}
-		}); 
+		});
 		hierarchicalGridAPITests();
-		
-		module("Functions creating new DOM elements tests",{
-			setup: function(){},
-			teardown: function(){}
+
+		module("Functions creating new DOM elements tests", {
+			setup: function () { },
+			teardown: function () { }
 		});
 		functionsInitializingDOMElementsTests();
-		
+
 		module("Expand/Collapse API Tests", {
-			setup: function() {
+			setup: function () {
 				//pause testing until grid is rendered
 				stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igHierarchicalGrid(options);
 			},
-			teardown: function() {
+			teardown: function () {
 				$("#grid1").igHierarchicalGrid('destroy').remove();
 			}
 		});
-		runExpandCollapseAPITests(); 
-		
-		
+		runExpandCollapseAPITests();
+
+
 		module("Events Tests", {
-			setup: function() {
+			setup: function () {
 				//pause testing until grid is rendered
 				stop();
 				$('<table id="grid1"></table>').appendTo(document.body).igHierarchicalGrid(options);
 			},
-			teardown: function() {
+			teardown: function () {
 				stop();
 				setTimeout(function () {
 					$("#grid1").igHierarchicalGrid('destroy').remove();
@@ -2950,7 +2948,7 @@
 			}
 		});
 		eventsTests();
-		
+
 		module("Options Tests", {
 			setup: function () {
 				//pause testing until grid is rendered
@@ -2966,14 +2964,14 @@
 			}
 		});
 		optionsTests();
-		
+
 		module("Remote Tests", {
-			setup: function() {
+			setup: function () {
 				stop();
 				//pause testing until grid is rendered
 				$('<table id="grid1"></table>').appendTo(document.body).igHierarchicalGrid(odataoptions);
 			},
-			teardown: function() {
+			teardown: function () {
 				$("#grid1").igHierarchicalGrid('destroy').remove();
 			}
 		});

@@ -451,7 +451,7 @@
 						//start scrolling until bottom
 
 						var intertval = setInterval(function () {
-							var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
+							var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 }, isSimulated: true });
 							$("#grid1_displayContainer").trigger(evt);
 						}, 1);
 
@@ -510,7 +510,7 @@
 						setTimeout(function () {
 							//start scrolling until bottom
 							var intertval = setInterval(function () {
-								var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
+								var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 }, isSimulated: true });
 								$("#grid2_displayContainer").trigger(evt);
 							}, 1);
 
@@ -623,7 +623,7 @@
 						equal(getRowSelectorIndex($trs.eq(1)), 1, "Test row index of first data row");
 						//start scrolling until bottom
 						var intertval = setInterval(function () {
-							var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
+							var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 }, isSimulated: true });
 							$("#grid_displayContainer").trigger(evt);
 						}, 1);
 						setTimeout(function () {
