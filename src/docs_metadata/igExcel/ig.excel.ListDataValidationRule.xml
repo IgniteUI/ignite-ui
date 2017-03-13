@@ -1,0 +1,529 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ListDataValidationRule" version="">
+  <overview>
+    <en>
+      <description>Represents a data validation rule which allows a value from a list of accepted values to be applied to a cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="6" />
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="7" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>指定可能な値のリストに含まれている値のセルへの適用を許可するデータの入力規則ルールを表します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="6" />
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="7" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ListDataValidationRule" isConstructor="true">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.ListDataValidationRule.html">ListDataValidationRule</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.ListDataValidationRule.html">ListDataValidationRule</a> インスタンスを作成します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getValuesFormula" overloadId="0">
+      <description>
+        <en>Gets the formula which specifies the accepted values.</en>
+        <ja>指定可能な値を指定する数式を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The is a string containing the list of accepted values or a reference to a cell or region in the same Workbook which contains 
+    the accepted values.
+    </p>
+    <p class="body">
+    If the formula equals a string, it will be a list of accepted value, such as ="A,B,C". If one of the values must contain a double 
+    quote ("), the character will be repeated in the list, like so: ="A,""B"",C". This will allow the values A, "B", and C. The 
+    separator between values will be a comma (,), unless the decimal separator for the current culture is a comma, in which case the 
+    separator will be a semicolon (;).
+    </p>
+    <p class="body">
+    If the formula equals one or more references, it will be a reference to a single cell or region in the same Workbook. Union, 
+    intersection, and range operators are not allowed. An formula might be something like =$A$1 or =Sheet2!$A$1:$A$5. In addition to a 
+    single cell or region, a named reference can also be used, but only if it refers to a single cell or region. If a region is specified, 
+    or a named reference that refers to a region, the region will consist of a single row or column. A formula that equals an error value 
+    can also be returned, but will cause the cell to not accept any values and the drop down to be empty, so it is not very useful.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. For example, consider the formula 
+    applied is =B1, and the data validation rule is applied to the region A1:A5. If you get the formula for A1, the formula
+    =B1 will be returned. If you get the formula for A2, =B2 will be returned. Similarly, for cell A5, =B5 will be returned.
+    However, if the formula contains no references or all absolute references, the address is ignored. So
+    in the previous example, if the original formula was =$B$1, the same formula will be returned regardless of the specified 
+    address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>
+    <p class="body">
+    The cell reference mode with which to parse address will be assumed to be A1, unless the data validation 
+    rule is applied to a worksheet which is in a workbook, in which case the <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> will be used.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これは指定可能な値のリストが格納された文字列か、同じブック内の指定可能な値が格納されたセルまたは領域の参照です。
+    </p>
+    <p class="body">
+    数式が文字列に等しい場合、=「A,B,C」のように、指定可能な値のリストです。いずれかの値に二重引用符 (") が含まれる場合、="A,""B"",C" のように、リスト中で二重引用符を繰り返します。これは、値 A、"B"、および C を許可します。現在のカルチャーの小数点記号がカンマ (,) でない限り、値の区切り文字はカンマです。現在のカルチャーの小数点記号がカンマである場合は、区切り文字はセミコロン (;) です。
+    </p>
+    <p class="body">
+    数式が 1 つ以上の参照に等しい場合、同じブック内の 1 つのセルまたは領域の参照になります。和集合、論理積、範囲演算子は許可されません。数式は、=$A$1 または =Sheet2!$A$1:$A$5 のようになります。1 つのセルまたは領域を参照している場合、1 つのセルまたは領域に加えて、名前付き参照も使用できます。領域が指定された場合や、領域を参照する名前付き参照が指定された場合、領域は 1 つの行または列で構成されます。エラー値に等しい数式も返すことができますが、セルはいずれの値も受け入れず、ドロップ ダウンは空になるため、あまり有用ではありません。
+    </p>
+    <p class="body">
+    渡されたアドレスは、数式中で相対アドレスを使用する場合にのみ必要です。たとえば、適用された数式が =B1 で、データの入力規則ルールが領域 A1:A5 に適用されるとします。A1 の数式を取得すると、数式 =B1 が返されます。A2 の数式を取得すると、=B2 が返されます。同様に、セル A5 では =B5 が返されます。
+    ただし、数式に参照が含まれていないかすべてが絶対参照の場合、アドレスは無視されます。そのため、上の例で、元の数式が =$B$1 の場合、指定したアドレスにかかわらず同じ数式が返されます。
+    </p>
+    <p class="body">
+    アドレスは、ワークシート上の任意の有効なセルまたは領域参照です。領域アドレスが指定された場合、左上のセルまたは領域が使用されます。指定されたセルまたは領域には、データの入力規則ルールが適用されている必要はありません。 
+    すべての参照が許可されます。
+    </p>
+    <p class="body">
+    データの入力規則ルールがブック内のワークシートに適用されていない限り、アドレスを解析するセル参照モードは A1 であると仮定されます。データの入力規則ルールがブック内のワークシートに適用されている場合は、<a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> が使用されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.ListDataValidationRule" method="tryGetValues" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="1" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="0" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when address is not a valid cell or regions address.</en>
+          <ja>アドレスが有効なセル アドレスまたは領域アドレスでない場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">
+        <en>The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</en>
+        <ja>相対参照の基準となるセルまたは領域のアドレスか、ワークシートの左上のセルを使用する場合は null。</ja>
+      </param>
+      <returns returnType="string">
+        <en>A formula used to validate the value applied to a cell.</en>
+        <ja>セルに適用される値を検証するために使用する数式。</ja>
+      </returns>
+    </method>
+    <method name="getValuesFormula" overloadId="1">
+      <description>
+        <en>Gets the formula which specifies the accepted values.</en>
+        <ja>指定可能な値を指定する数式を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The is a string containing the list of accepted values or a reference to a cell or region in the same Workbook which contains 
+    the accepted values.
+    </p>
+    <p class="body">
+    If the formula equals a string, it will be a list of accepted value, such as ="A,B,C". If one of the values must contain a double 
+    quote ("), the character will be repeated in the list, like so: ="A,""B"",C". This will allow the values A, "B", and C. The 
+    separator between values will be a comma (,), unless the decimal separator for the current culture is a comma, in which case the 
+    separator will be a semicolon (;).
+    </p>
+    <p class="body">
+    If the formula equals one or more references, it will be a reference to a single cell or region in the same Workbook. Union, 
+    intersection, and range operators are not allowed. An formula might be something like =$A$1 or =Sheet2!$A$1:$A$5. In addition to a 
+    single cell or region, a named reference can also be used, but only if it refers to a single cell or region. If a region is specified, 
+    or a named reference that refers to a region, the region will consist of a single row or column. A formula that equals an error value 
+    can also be returned, but will cause the cell to not accept any values and the drop down to be empty, so it is not very useful.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. For example, consider the formula 
+    applied is =B1, and the data validation rule is applied to the region A1:A5. If you get the formula for A1, the formula
+    =B1 will be returned. If you get the formula for A2, =B2 will be returned. Similarly, for cell A5, =B5 will be returned.
+    However, if the formula contains no references or all absolute references, the address is ignored. So
+    in the previous example, if the original formula was =$B$1, the same formula will be returned regardless of the specified 
+    address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これは指定可能な値のリストが格納された文字列か、同じブック内の指定可能な値が格納されたセルまたは領域の参照です。
+    </p>
+    <p class="body">
+    数式が文字列に等しい場合、=「A,B,C」のように、指定可能な値のリストです。いずれかの値に二重引用符 (") が含まれる場合、="A,""B"",C" のように、リスト中で二重引用符を繰り返します。これは、値 A、"B"、および C を許可します。現在のカルチャーの小数点記号がカンマ (,) でない限り、値の区切り文字はカンマです。現在のカルチャーの小数点記号がカンマである場合は、区切り文字はセミコロン (;) です。
+    </p>
+    <p class="body">
+    数式が 1 つ以上の参照に等しい場合、同じブック内の 1 つのセルまたは領域の参照になります。和集合、論理積、範囲演算子は許可されません。数式は、=$A$1 または =Sheet2!$A$1:$A$5 のようになります。1 つのセルまたは領域を参照している場合、1 つのセルまたは領域に加えて、名前付き参照も使用できます。領域が指定された場合や、領域を参照する名前付き参照が指定された場合、領域は 1 つの行または列で構成されます。エラー値に等しい数式も返すことができますが、セルはいずれの値も受け入れず、ドロップ ダウンは空になるため、あまり有用ではありません。
+    </p>
+    <p class="body">
+    渡されたアドレスは、数式中で相対アドレスを使用する場合にのみ必要です。たとえば、適用された数式が =B1 で、データの入力規則ルールが領域 A1:A5 に適用されるとします。A1 の数式を取得すると、数式 =B1 が返されます。A2 の数式を取得すると、=B2 が返されます。同様に、セル A5 では =B5 が返されます。
+    ただし、数式に参照が含まれていないかすべてが絶対参照の場合、アドレスは無視されます。そのため、上の例で、元の数式が =$B$1 の場合、指定したアドレスにかかわらず同じ数式が返されます。
+    </p>
+    <p class="body">
+    アドレスは、ワークシート上の任意の有効なセルまたは領域参照です。領域アドレスが指定された場合、左上のセルまたは領域が使用されます。指定されたセルまたは領域には、データの入力規則ルールが適用されている必要はありません。 
+    すべての参照が許可されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.ListDataValidationRule" method="tryGetValues" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="1" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="0" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when address is not a valid cell or regions address.</en>
+          <ja>アドレスが有効なセル アドレスまたは領域アドレスでない場合に発生します。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[Occurs when format is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></en>
+          <ja><![CDATA[format が <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> 列挙体で定義されていない場合に発生します。]]></ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていない場合に発生します。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">
+        <en>The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</en>
+        <ja>相対参照の基準となるセルまたは領域のアドレスか、ワークシートの左上のセルを使用する場合は null。</ja>
+      </param>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">
+        <en>The workbook format with which to parse address.</en>
+        <ja>アドレスを解析するために使用するワークブック形式。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The cell reference mode with which to parse address.</en>
+        <ja>アドレスを解析するために使用するセル参照モード。</ja>
+      </param>
+      <param name="culture" type="string" optional="false">
+        <en>The culture to use when generating the formula string.</en>
+        <ja>数式文字列を生成するときに使用するカルチャー。</ja>
+      </param>
+      <returns returnType="string">
+        <en>A formula used to validate the value applied to a cell.</en>
+        <ja>セルに適用される値を検証するために使用する数式。</ja>
+      </returns>
+    </method>
+    <method name="setValues">
+      <description>
+        <en>Sets the list of accepted values the cell can accept.</en>
+        <ja>セルが受け付けることができる指定可能な値のリストを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If <a href="ig.excel.LimitedValueDataValidationRule.html#methods:allowNull.0">LimitedValueDataValidationRule.allowNull</a> is True, null values are allowed in addition to the list of accepted values.
+    </p>
+    <p class="body">
+    All values will have ToString called on them to covert the accepted values list to a formula.
+    </p>
+    <p class="note">
+    <b>Note:</b> the formula of accepted values is created by separating each value with a function parameter separator and concatenating 
+    them into a single string. So a list of 1, 2, and 3 would have the following formula created: ="1,2,3". However, if the decimal separator 
+    of the current culture is a comma (,) then a semicolon (;) will be used to separate the values instead. Because of this, if the ToString 
+    of a value returns a string which contains one of these separators, the value will be split into two or more allowed values.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    <a href="ig.excel.LimitedValueDataValidationRule.html#methods:allowNull.0">LimitedValueDataValidationRule.allowNull</a> が True の場合、指定可能な値のリストの他に、null 値が許可されます。
+    </p>
+    <p class="body">
+    指定可能な値のリストを数式に変換するため、すべての値に対して ToString が呼び出されます。
+    </p>
+    <p class="note">
+    <b>注記:</b> 指定可能な値の数式は、関数パラメーター セパレーターを使用して各値を分離し、1 つの文字列に連結することで作成されます。そのため、1、2、3 のリストに対しては数式 ="1,2,3" が作成されます。ただし、現在のカルチャーの小数点記号がカンマ (,) の場合、値を区切るために、代わりにセミコロンが使用されます。このため、値の ToString がこれらの区切り文字のいずれかを含む文字列を返す場合、値は 2 つ以上の指定可能な値に分割されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="0" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="1" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="0" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en><![CDATA[Occurs when values is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></en>
+          <ja><![CDATA[values が null でルールが現在 <a href="ig.excel.Worksheet.html">Worksheet</a> に適用されている場合に発生します。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the values array is empty.</en>
+          <ja>values 配列が空の場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="values" type="object[]" optional="false" isParams="true">
+        <en>The list of accepted values.</en>
+        <ja>指定可能な値のリスト。</ja>
+      </param>
+    </method>
+    <method name="setValuesFormula" overloadId="0">
+      <description>
+        <en>Sets the formula which specifies the accepted values.</en>
+        <ja>指定可能な値を指定する数式を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The formula must be a string containing the list of accepted values or a reference to a cell or region in the same Workbook 
+    which contains the accepted values.
+    </p>
+    <p class="body">
+    If a formula equaling a string is specified, it must be a string literal and it cannot be concatenated. For example, an 
+    acceptable formula would be ="A,B,C". If one of the values must contain a double quote ("), the character should be repeated 
+    in the list, like so: ="A,""B"",C". This will allow the values A, "B", and C. The separator between values must be a comma (,), 
+    unless the decimal separator for the current culture is a comma, in which case the separator must be a semicolon (;).
+    </p>
+    <p class="body">
+    If a formula equaling one or more references is specified, it must be a reference to a single cell or region in the same Workbook. 
+    Union, intersection, and range operators are not allowed. An acceptable formula might be =$A$1 or =Sheet2!$A$1:$A$5. In addition 
+    to a single cell or region, a named reference can also be used, but only if it refers to a single cell or region. If a region is 
+    specified, or a named reference that refers to a region, the region must consist of a single row or column. A formula that equals 
+    an error value is also allowed, but will cause the cell to not accept any values and the drop down to be empty, so it is not very 
+    useful.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. When the data validation rule is 
+    applied to cells or regions, the references in the formula used by each individual cell will be shifted by the offset of
+    the cell to the passed in address. For example, consider the formula specified is =B1 and the specified 
+    address is A1. If the data validation rule is then applied to the A5 cell, the formula is will use is =B5. However, if the
+    references in the formula are absolute, such as =$B$1, the same formula will be applied regardless of the specified address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>
+    <p class="body">
+    The cell reference mode with which to parse address will be assumed to be A1, unless the data validation 
+    rule is applied to a worksheet which is in a workbook, in which case the <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> will be used.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    数式は指定可能な値のリストが格納された文字列か、同じブック内の指定可能な値が格納されたセルまたは領域の参照である必要があります。
+    </p>
+    <p class="body">
+    文字列に等しい数式が指定された場合、文字列リテラルでなくてはならず、連結できません。たとえば、指定可能な数式は ="A,B,C" です。いずれかの値に二重引用符 (") が含まれる場合、="A,""B"",C" のように、リスト中で二重引用符を繰り返します。これは、値 A、"B"、および C を許可します。現在のカルチャーの小数点記号がカンマ (,) でない限り、値の区切り文字はカンマである必要があります。現在のカルチャーの小数点記号がカンマである場合は、区切り文字はセミコロン (;) である必要があります。
+    </p>
+    <p class="body">
+    1 つ以上の参照に等しい数式が指定された場合、同じブック内の 1 つのセルまたは領域の参照である必要があります。 
+    和集合、論理積、範囲演算子は許可されません。指定可能な数式は =$A$1 または =Sheet2!$A$1:$A$5 のようになります。1 つのセルまたは領域を参照している場合、1 つのセルまたは領域に加えて、名前付き参照も使用できます。領域が指定された場合や、領域を参照する名前付き参照が指定された場合、領域は 1 つの行または列で構成されている必要があります。エラー値に等しい数式も許可されますが、セルはいずれの値も受け入れず、ドロップ ダウンは空になるため、あまり有用ではありません。
+    </p>
+    <p class="body">
+    渡されたアドレスは、数式中で相対アドレスを使用する場合にのみ必要です。データの入力規則ルールがセルまたは領域に適用されている場合、各個別のセルで使用されている数式内の参照は、渡されたアドレスに対するセルのオフセットによってシフトされます。たとえば、指定された式が =B1 で指定されたアドレスが A1 の場合を考えます。データの入力規則ルールが A5 セルに適用されている場合、使用される数式は =B5 になります。ただし、数式中の参照が =$B$1 のように絶対参照の場合、指定したアドレスにかかわらず同じ数式が適用されます。
+    </p>
+    <p class="body">
+    アドレスは、ワークシート上の任意の有効なセルまたは領域参照です。領域アドレスが指定された場合、左上のセルまたは領域が使用されます。指定されたセルまたは領域には、データの入力規則ルールが適用されている必要はありません。 
+    すべての参照が許可されます。
+    </p>
+    <p class="body">
+    データの入力規則ルールがブック内のワークシートに適用されていない限り、アドレスを解析するセル参照モードは A1 であると仮定されます。データの入力規則ルールがブック内のワークシートに適用されている場合は、<a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> が使用されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.ListDataValidationRule" method="setValues" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="0" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="1" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en><![CDATA[Occurs when valuesFormula is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></en>
+          <ja><![CDATA[valuesFormula が null でルールが現在 <a href="ig.excel.Worksheet.html">Worksheet</a> に適用されている場合に発生します。]]></ja>
+        </exception>
+        <exception name="ig.excel.FormulaParseException">
+          <en>Occurs when valuesFormula is not a valid formula.</en>
+          <ja>valuesFormula が有効な数式でない場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the specified value contains something other than a string or reference.</en>
+          <ja>指定した値に文字または参照以外のものが含まれている場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the specified value contains a region reference which has more than one row and column.</en>
+          <ja>指定した値に、複数の行と列がある領域参照が含まれている場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when address is not a valid cell or regions address.</en>
+          <ja>アドレスが有効なセル アドレスまたは領域アドレスでない場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="valuesFormula" type="string" optional="false">
+        <en>The formula which provides the accepted values for the rule.</en>
+        <ja>ルールの指定可能な値を提供する数式。</ja>
+      </param>
+      <param name="address" type="string" optional="false">
+        <en>The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</en>
+        <ja>相対参照の基準となるセルまたは領域のアドレスか、ワークシートの左上のセルを使用する場合は null。</ja>
+      </param>
+    </method>
+    <method name="setValuesFormula" overloadId="1">
+      <description>
+        <en>Sets the formula which specifies the accepted values.</en>
+        <ja>指定可能な値を指定する数式を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The formula must be a string containing the list of accepted values or a reference to a cell or region in the same Workbook 
+    which contains the accepted values.
+    </p>
+    <p class="body">
+    If a formula equaling a string is specified, it must be a string literal and it cannot be concatenated. For example, an 
+    acceptable formula would be ="A,B,C". If one of the values must contain a double quote ("), the character should be repeated 
+    in the list, like so: ="A,""B"",C". This will allow the values A, "B", and C. The separator between values must be a comma (,), 
+    unless the decimal separator for the current culture is a comma, in which case the separator must be a semicolon (;).
+    </p>
+    <p class="body">
+    If a formula equaling one or more references is specified, it must be a reference to a single cell or region in the same Workbook. 
+    Union, intersection, and range operators are not allowed. An acceptable formula might be =$A$1 or =Sheet2!$A$1:$A$5. In addition 
+    to a single cell or region, a named reference can also be used, but only if it refers to a single cell or region. If a region is 
+    specified, or a named reference that refers to a region, the region must consist of a single row or column. A formula that equals 
+    an error value is also allowed, but will cause the cell to not accept any values and the drop down to be empty, so it is not very 
+    useful.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. When the data validation rule is 
+    applied to cells or regions, the references in the formula used by each individual cell will be shifted by the offset of
+    the cell to the passed in address. For example, consider the formula specified is =B1 and the specified 
+    address is A1. If the data validation rule is then applied to the A5 cell, the formula is will use is =B5. However, if the
+    references in the formula are absolute, such as =$B$1, the same formula will be applied regardless of the specified address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    数式は指定可能な値のリストが格納された文字列か、同じブック内の指定可能な値が格納されたセルまたは領域の参照である必要があります。
+    </p>
+    <p class="body">
+    文字列に等しい数式が指定された場合、文字列リテラルでなくてはならず、連結できません。たとえば、指定可能な数式は ="A,B,C" です。いずれかの値に二重引用符 (") が含まれる場合、="A,""B"",C" のように、リスト中で二重引用符を繰り返します。これは、値 A、"B"、および C を許可します。現在のカルチャーの小数点記号がカンマ (,) でない限り、値の区切り文字はカンマである必要があります。現在のカルチャーの小数点記号がカンマである場合は、区切り文字はセミコロン (;) である必要があります。
+    </p>
+    <p class="body">
+    1 つ以上の参照に等しい数式が指定された場合、同じブック内の 1 つのセルまたは領域の参照である必要があります。 
+    和集合、論理積、範囲演算子は許可されません。指定可能な数式は =$A$1 または =Sheet2!$A$1:$A$5 のようになります。1 つのセルまたは領域を参照している場合、1 つのセルまたは領域に加えて、名前付き参照も使用できます。領域が指定された場合や、領域を参照する名前付き参照が指定された場合、領域は 1 つの行または列で構成されている必要があります。エラー値に等しい数式も許可されますが、セルはいずれの値も受け入れず、ドロップ ダウンは空になるため、あまり有用ではありません。
+    </p>
+    <p class="body">
+    渡されたアドレスは、数式中で相対アドレスを使用する場合にのみ必要です。データの入力規則ルールがセルまたは領域に適用されている場合、各個別のセルで使用されている数式内の参照は、渡されたアドレスに対するセルのオフセットによってシフトされます。たとえば、指定された式が =B1 で指定されたアドレスが A1 の場合を考えます。データの入力規則ルールが A5 セルに適用されている場合、使用される数式は =B5 になります。ただし、数式中の参照が =$B$1 のように絶対参照の場合、指定したアドレスにかかわらず同じ数式が適用されます。
+    </p>
+    <p class="body">
+    アドレスは、ワークシート上の任意の有効なセルまたは領域参照です。領域アドレスが指定された場合、左上のセルまたは領域が使用されます。指定されたセルまたは領域には、データの入力規則ルールが適用されている必要はありません。 
+    すべての参照が許可されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.ListDataValidationRule" method="setValues" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="0" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="1" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en><![CDATA[Occurs when valuesFormula is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></en>
+          <ja><![CDATA[valuesFormula が null でルールが現在 <a href="ig.excel.Worksheet.html">Worksheet</a> に適用されている場合に発生します。]]></ja>
+        </exception>
+        <exception name="ig.excel.FormulaParseException">
+          <en>Occurs when valuesFormula is not a valid formula.</en>
+          <ja>valuesFormula が有効な数式でない場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the specified value contains something other than a string or reference.</en>
+          <ja>指定した値に文字または参照以外のものが含まれている場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the specified value contains a region reference which has more than one row and column.</en>
+          <ja>指定した値に、複数の行と列がある領域参照が含まれている場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when address is not a valid cell or regions address.</en>
+          <ja>アドレスが有効なセル アドレスまたは領域アドレスでない場合に発生します。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[Occurs when format is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></en>
+          <ja><![CDATA[format が <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> 列挙体で定義されていない場合に発生します。]]></ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていない場合に発生します。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="valuesFormula" type="string" optional="false">
+        <en>The formula which provides the accepted values for the rule.</en>
+        <ja>ルールの指定可能な値を提供する数式。</ja>
+      </param>
+      <param name="address" type="string" optional="false">
+        <en>The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</en>
+        <ja>相対参照の基準となるセルまたは領域のアドレスか、ワークシートの左上のセルを使用する場合は null。</ja>
+      </param>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">
+        <en>The workbook format with which to parse address.</en>
+        <ja>アドレスを解析するために使用するワークブック形式。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The cell reference mode with which to parse address.</en>
+        <ja>アドレスを解析するために使用するセル参照モード。</ja>
+      </param>
+      <param name="culture" type="string" optional="false">
+        <en>The culture to use when parsing the formula string.</en>
+        <ja>数式文字列を解析するときに使用するカルチャー。</ja>
+      </param>
+    </method>
+    <method name="showDropdown" overloadId="0">
+      <description>
+        <en>Gets the value which indicates whether a drop down should be displayed in Microsoft Excel with the list of accepted values.</en>
+        <ja>指定可能な値のリストが格納されたドロップ ダウンを Microsoft Excel で表示する必要があるかどうかを示す値を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If this is True, a drop down arrow will be displayed next to the cell when it is selected. When the user clicks the drop down arrow,
+    a drop down will be displayed with the list of accepted values.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    True の場合、セルを選択したときに、ドロップ ダウン矢印がセルの横に表示されます。ユーザーがドロップ ダウン矢印をクリックすると、ドロップ ダウンに指定可能な値のリストが表示されます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="showDropdown" overloadId="1">
+      <description>
+        <en>Sets the value which indicates whether a drop down should be displayed in Microsoft Excel with the list of accepted values.</en>
+        <ja>指定可能な値のリストが格納されたドロップ ダウンを Microsoft Excel で表示する必要があるかどうかを示す値を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If this is True, a drop down arrow will be displayed next to the cell when it is selected. When the user clicks the drop down arrow,
+    a drop down will be displayed with the list of accepted values.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    True の場合、セルを選択したときに、ドロップ ダウン矢印がセルの横に表示されます。ユーザーがドロップ ダウン矢印をクリックすると、ドロップ ダウンに指定可能な値のリストが表示されます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+  </methods>
+</class>

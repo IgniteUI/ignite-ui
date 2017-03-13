@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.IExcelCalcReference" version="">
+  <overview>
+    <en>
+      <description>The Primary Reference Inteface.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>主要な参照インターフェイス。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="absoluteName">
+      <description>
+        <en>Gets the fully qualified unique name for the referenced element.  Read Only.</en>
+        <ja>被参照要素の一意の完全修飾名を取得します。読み取り専用。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="containsReference">
+      <description>
+        <en>Returns true if this reference contains inReference</en>
+        <ja>この参照が inReference を含む場合 true を返します。</ja>
+      </description>
+      <remarks>
+        <en>This method is used by the calculation engine to determine if the passed in reference
+    is either a child of this reference or a more fully scoped version of this reference.  
+    Each element in this reference is compared with the corresponding element in the input 
+    reference.  If the identifiers are the same, and if this scope contains the input scope, then
+    the input reference is contained by this reference.  If the input reference is longer than 
+    this reference and the common element are contained, then the input reference is contained.</en>
+        <ja>このメソッドは、パスイン参照の形態 (この参照の子項目であるか、この参照をフルスコープ化したものであるか) を判定するために計算エンジンで使用されるメソッドです。  
+    この参照内の各要素が入力参照内の対応する要素と比較されます。識別子が同じで、このスコープが入力スコープを含む場合、入力参照はこの参照に含まれています。識別子が同一で、このスコープが入力スコープを含む場合、 入力参照がこの参照によって含まれます。</ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="inReference" type="ig.excel.IExcelCalcReference" optional="false">
+        <en>The contained candidate.</en>
+        <ja>含まれている候補。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>true if inReference is contained by this reference.</en>
+        <ja>含まれている候補。</ja>
+      </returns>
+    </method>
+    <method name="context">
+      <description>
+        <en>Returns a context for the Reference.</en>
+        <ja>参照のコンテキストを返します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">Returns a meaningful object context for the reference. This could be an UltraGridCell, UltraGridColumn, NamedReference, Control, etc.</p>]]></en>
+        <ja><![CDATA[<p class="body">参照の有効なオブジェクトコンテキストを返します。これは、UltraGridCell、UltraGridColumn、NamedReference、Controlなどが可能です。</p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="createReference">
+      <description>
+        <en>Create a new reference relative to this reference.</en>
+        <ja>この参照に相対して、新しい参照を作成します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[A reference string may be external or internal.  
+    <p>A external reference has the form "//object_name/object_specific_part".  
+    The control identified by object_name must implement <a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a> and be able to 
+    parse object_specific_part.</p>
+    <p>An internal reference is a reference within the same control that implements this 
+    instance of the interface.  An internal reference can be absolute or relative.  Absolute 
+    references must begin with the "/" character.  Such references must be created relative to
+    the root object in the control.  Relative references are created relative to this reference.</p>
+    <p>Note that in complex reference models, multiple reference strings may point to the same
+    underlying object.  The reference string used to create the reference must be available to
+    other methods such as ResolveReference, References and MarkRelativeIndicies.  Consequently, if the reference 
+    string is relative, a proxy reference object should be returned that retains the relative
+    reference string.
+    </p>]]></en>
+        <ja><![CDATA[参照文字列は、外部と内部のどちらも可能です。  
+    <p>外部参照は、//object_name/object_specific_part の書式を持ちます。  
+    object_name で識別されるコントロールは、<a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a> を実装し、object_specific_part を解析できる必要があります。</p>
+    <p>内部参照は、インタフェースのこのインスタンスを実装している同一コントロール内の参照です。内部参照は、絶対と相対のどちらも可能です。絶対参照は、"/" 文字で始める必要があります。この参照は、コントロールのルートオブジェクトに相対して作成する必要があります。相対参照は、この参照に相対して作成されます。</p>
+    <p>複雑な参照モデルでは、複数の参照文字列が同一の元のオブジェクトを 指すことができることに注意してください。参照の作成に使用する参照文字列は、 ResolveReference、References、および MarkRelativeIndicies などの他のメソッドが 使用できる必要があります。したがって、参照文字列が相対の場合、 相対参照文字列を保持するプロキシ参照オブジェクトが返されます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="referenceString" type="string" optional="false">
+        <en>The reference string.</en>
+        <ja>参照文字列。</ja>
+      </param>
+      <returns returnType="ig.excel.IExcelCalcReference">
+        <en>The new reference.</en>
+        <ja>新しい参照。</ja>
+      </returns>
+    </method>
+    <method name="elementName">
+      <description>
+        <en>Gets the unqualified name of this referenced element.  Read Only.</en>
+        <ja>この参照要素の非修飾名を取得します。読み取り専用。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="formula">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.IExcelCalcFormula.html">IExcelCalcFormula</a>, if any, associated with this Reference.  If this reference 
+    can not contain a formula then null is returned.]]></en>
+        <ja><![CDATA[もしあれば、この Reference に関連付けられている <a href="ig.excel.IExcelCalcFormula.html">IExcelCalcFormula</a> を取得します。この参照に数式が含まれない場合は、null が返されます。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isEnumerable">
+      <description>
+        <en>Returns true if this reference is enumerable.</en>
+        <ja>この参照が列挙可能な場合 true を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isSubsetReference">
+      <description>
+        <en>Returns true if inReference is a proper subset of this reference</en>
+        <ja>inReference がこの参照の真のサブセットの場合、True を返します。</ja>
+      </description>
+      <remarks>
+        <en>This method is used by the calculation engine to determine if the passed in reference
+    is fully contained by this reference.  
+    Each element in this reference is compared with the corresponding element in the input 
+    reference.  If the identifiers are the same, and if this scope entirely contains the input scope, then
+    the input reference is a proper subset this reference.</en>
+        <ja>このメソッドは、この参照の完全性 (つまり、パスイン参照を完全に包含するものかどうか) を判定するために計算エンジンで使用されるメソッドです。  
+    この参照内の各要素が入力参照内の対応する要素と比較されます。識別子が同じで、このスコープが入力スコープを完全に含む場合、入力参照はこの参照の正しいサブセットです。</ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="inReference" type="ig.excel.IExcelCalcReference" optional="false">
+        <en>The subset candidate.</en>
+        <ja>サブセット候補。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>true if inReference is contained by this reference.</en>
+        <ja>含まれている候補。</ja>
+      </returns>
+    </method>
+    <method name="normalizedAbsoluteName">
+      <description>
+        <en>Returns the normalized absolute name. Calculation engine makes use of normalized
+    absolute names of references to compare two references and search for references.
+    This property should return the absolute name with case insensitive parts of
+    the absolute names converted to lower case.</en>
+        <ja>標準化された絶対名を返します。計算エンジンは参照の標準化された絶対名を使用して、２ つの参照の比較や参照の検索を行います。
+    このプロパティは、絶対名の大文字小文字が区別されない部分を小文字に変換した文字列を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="references">
+      <description>
+        <en>Return a collection of references if this Reference is enumerable.  An exception is
+    thrown if this reference is not enumerable.</en>
+        <ja>この参照が列挙可能の場合、参照のコレクションを返します。この参照が列挙不可能な場合、例外がスローされます。</ja>
+      </description>
+      <remarks>
+        <en>The collection returned by this method must be constrained to the scope specified by the 
+    original string used to create the reference.  For example, if the original reference string
+    was [Customers(State="MA")/Total], then the collection should be constrained to the Total cells
+    for all customers that have State = "MA".</en>
+        <ja>このメソッドによって返されたコレクションは、参照を作成するために使用された元の文字列に指定されたスコープに制限されます。たとえば、元に参照文字列が [Customers(State="MA")/Total] の場合、コレクションがすべての State = "MA" を持つ顧客の Total セルに制限されます。</ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IExcelCalcReferenceCollection">
+        <en>A Reference collection.</en>
+        <ja>参照コレクション。</ja>
+      </returns>
+    </method>
+    <method name="value" overloadId="0">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>, if any, associated with this Reference.  If this reference 
+    does not contain a Value then a <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> is returned.]]></en>
+        <ja><![CDATA[もしあれば、この Reference に関連付けられている <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> を取得します。この参照に値が含まれていない場合、<a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> が返されます。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="value" overloadId="1">
+      <description>
+        <en><![CDATA[Sets the <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>, if any, associated with this Reference.  If this reference 
+    does not contain a Value then a <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> is returned.]]></en>
+        <ja><![CDATA[もしあれば、この Reference に関連付けられている <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> を設定します。この参照に値が含まれていない場合、<a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> が返されます。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ExcelCalcValue" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+  </methods>
+</class>

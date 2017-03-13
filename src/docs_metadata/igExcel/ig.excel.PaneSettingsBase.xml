@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.PaneSettingsBase" version="">
+  <overview>
+    <en>
+      <description>Abstract base class for classes which control pane settings.</description>
+      <seealsos>
+        <seealso type="ig.excel.FrozenPaneSettings" />
+        <seealso type="ig.excel.UnfrozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ペイン設定を制御するクラスの抽象基本クラス。</description>
+      <seealsos>
+        <seealso type="ig.excel.FrozenPaneSettings" />
+        <seealso type="ig.excel.UnfrozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="firstColumnInRightPane" overloadId="0">
+      <description>
+        <en>Gets the first visible column in the right pane(s) of the worksheet.</en>
+        <ja>ワークシートの右ペインの最初の表示可能な列を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This affects the scroll position for the right pane(s) of the worksheet and 
+    is only used if the worksheet is split vertically.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これはワークシートの右ペインのスクロール位置に影響を及ぼし、ワークシートが垂直方向に分割される場合に限って使用されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[The assigned value is outside the valid column range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></en>
+          <ja><![CDATA[指定した値は有効な列範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> よりも 1 つ小さい)。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The zero-based index of the first visible column in the right pane(s).</en>
+        <ja>右ペインの最初の表示可能な列の 0 で始まるインデックス。</ja>
+      </returns>
+    </method>
+    <method name="firstColumnInRightPane" overloadId="1">
+      <description>
+        <en>Sets the first visible column in the right pane(s) of the worksheet.</en>
+        <ja>ワークシートの右ペインの最初の表示可能な列を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This affects the scroll position for the right pane(s) of the worksheet and 
+    is only used if the worksheet is split vertically.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これはワークシートの右ペインのスクロール位置に影響を及ぼし、ワークシートが垂直方向に分割される場合に限って使用されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[The assigned value is outside the valid column range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></en>
+          <ja><![CDATA[指定した値は有効な列範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> よりも 1 つ小さい)。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The zero-based index of the first visible column in the right pane(s).</en>
+        <ja>右ペインの最初の表示可能な列の 0 で始まるインデックス。</ja>
+      </returns>
+    </method>
+    <method name="firstRowInBottomPane" overloadId="0">
+      <description>
+        <en>Gets the first visible row in the bottom pane(s) of the worksheet.</en>
+        <ja>ワークシートの下ペインの最初の表示可能な行を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This affects the scroll position for the bottom pane(s) of the worksheet and 
+    is only used if the worksheet is split horizontally.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これはワークシートの下ペインのスクロール位置に影響を及ぼし、ワークシートが水平方向に分割される場合に限って使用されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[The assigned value is outside the valid row range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></en>
+          <ja><![CDATA[指定した値は有効な行範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> よりも 1 つ小さい)。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The zero-based index of the first visible row in the bottom pane(s).</en>
+        <ja>下ペインの最初の表示可能な行の 0 で始まるインデックス。</ja>
+      </returns>
+    </method>
+    <method name="firstRowInBottomPane" overloadId="1">
+      <description>
+        <en>Sets the first visible row in the bottom pane(s) of the worksheet.</en>
+        <ja>ワークシートの下ペインの最初の表示可能な行を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This affects the scroll position for the bottom pane(s) of the worksheet and 
+    is only used if the worksheet is split horizontally.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これはワークシートの下ペインのスクロール位置に影響を及ぼし、ワークシートが水平方向に分割される場合に限って使用されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[The assigned value is outside the valid row range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></en>
+          <ja><![CDATA[指定した値は有効な行範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> よりも 1 つ小さい)。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The zero-based index of the first visible row in the bottom pane(s).</en>
+        <ja>下ペインの最初の表示可能な行の 0 で始まるインデックス。</ja>
+      </returns>
+    </method>
+    <method name="reset">
+      <description>
+        <en>Resets the pane settings to their defaults.</en>
+        <ja>ペイン設定をデフォルトにリセットします。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank worksheet.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="resetCore">
+      <description>
+        <en>Resets the pane settings to their defaults.</en>
+        <ja>ペイン設定をデフォルトにリセットします。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank worksheet.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

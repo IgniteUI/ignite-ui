@@ -1,0 +1,419 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.Formula" version="">
+  <overview>
+    <en>
+      <description>Represents a formula for a cell or group of cells.</description>
+      <remarks><![CDATA[<p class="body">
+    Formulas provide a way to show dynamic values in a cell. The value could be based any number of factors, such as 
+    the values of other cells and the time of day.  Those alternate cells can even exist in different workbook files
+    on the user's machine or on the internet.
+    </p>
+    <p class="body">
+    See Microsoft Excel help for more information on formulas.
+    </p>
+    <p class="body">
+    Use one of the Parse or TryParse overloads to create a new formula.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セルまたはセルのグループの数式を表します。</description>
+      <remarks><![CDATA[<p class="body">
+    数式は、セルで動的な値を表示する方法を提供します。この値は、他のセルや時刻の値などの要素の数によって異なります。これらの隔行セルはユーザーのコンピュータまたはインターネット上の異なるワークブック ファイルにも存在可能です。
+    </p>
+    <p class="body">
+    数式の詳細は Microsoft Excel ヘルプを参照してください。
+    </p>
+    <p class="body">
+    Parse または TryParse オーバー読み込みの 1 つを使用して新しい数式を作成します。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="applyTo" overloadId="0">
+      <description>
+        <en>Applies the formula to all specified regions of cells.</en>
+        <ja>数式をセルのすべての指定した領域に適用します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This method, or one of the other ApplyTo overrides must be used to set the value of a cell to a formula.
+    </p>
+    <p class="body">
+    After this method returns, the <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> of all cells in all specified regions will
+    return the formula.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このメソッドまたは他の ApplyTo オーバーライドの 1 つは、セルの 1 つの値を数式に設定するために使用する必要があります。
+    </p>
+    <p class="body">
+    このメソッドが返された後、すべての指定した領域のすべてのセルの <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> は数式を返します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="2" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="3" />
+        <seealso type="ig.excel.WorksheetCell" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>regions is null.</en>
+          <ja>regions は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>regions has a length of 0.</en>
+          <ja>regions は 0 の長さを持ちます。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Not all regions specified are from the same worksheet.</en>
+          <ja>指定されたすべての領域は同じワークシートからではありません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>One or more regions specified contain array formulas or data tables which extend outside the region.</en>
+          <ja>指定された 1 つ以上の領域には、領域の外に広げられる配列数式またはデータ テーブルが含まれます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="regions" type="ig.excel.WorksheetRegion[]" optional="false">
+        <en>The regions of cells to apply the formula to.</en>
+        <ja>数式を適用するためのセルの領域。</ja>
+      </param>
+    </method>
+    <method name="applyTo" overloadId="2">
+      <description>
+        <en>Applies the formula to the specified cell.</en>
+        <ja>数式を指定したセルに適用します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This method, or one of the other ApplyTo overrides must be used to set the value of a cell to a formula.
+    </p>
+    <p class="body">
+    After this method returns, the <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> of the specified cell will return the formula.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このメソッドまたは他の ApplyTo オーバーライドの 1 つは、セルの 1 つの値を数式に設定するために使用する必要があります。
+    </p>
+    <p class="body">
+    このメソッドが返された後、指定したセルの <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> は数式を返します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="3" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyArrayFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>cell is null.</en>
+          <ja>cell は null です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>cell is part of an array formula or data table which is not confined to just the cell.</en>
+          <ja>cell は配列数式の一部またはセルに制限されないデータ テーブルです。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">
+        <en>The cell to apply the formula to.</en>
+        <ja>数式を適用するためのセル。</ja>
+      </param>
+    </method>
+    <method name="applyTo" overloadId="3">
+      <description>
+        <en>Applies the formula to the specified region of cells.</en>
+        <ja>数式をセルの指定した領域に適用します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This method, or one of the other ApplyTo overrides must be used to set the value of a cell to a formula.
+    </p>
+    <p class="body">
+    After this method returns, the <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> of all cells in the specified region will
+    return the formula.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このメソッドまたは他の ApplyTo オーバーライドの 1 つは、セルの 1 つの値を数式に設定するために使用する必要があります。
+    </p>
+    <p class="body">
+    このメソッドが返された後、指定した領域のすべてのセルの <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> は数式を返します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="2" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyArrayFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>region is null.</en>
+          <ja>region は null です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>region contains an array formula or data table which extends outside the region.</en>
+          <ja>この領域は、配列数式または領域の外に広がるデータ テーブルを含みます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">
+        <en>The region of cells to apply the formula to.</en>
+        <ja>数式を適用するためのセルの領域。</ja>
+      </param>
+    </method>
+    <method name="equalsStatic" isStatic="true">
+      <description>
+        <en><![CDATA[Determines whether two <a href="ig.excel.Formula.html">Formula</a> instances are equal using the specified cell reference mode.]]></en>
+        <ja><![CDATA[指定したセル参照モードを使用して2 つの <a href="ig.excel.Formula.html">Formula</a> インスタンスが等しいかどうかを決定します。]]></ja>
+      </description>
+      <remarks>
+        <en>This essentially performs a case-insensitive string comparison, ignoring the white space in the formula.</en>
+        <ja>これは数式の空スペースを無視して大文字と小文字を区別しない文字列比較を実行します。</ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="formulaA" type="ig.excel.Formula" optional="false">
+        <en>The first Formula to compare.</en>
+        <ja>比較する１つ目の数式。</ja>
+      </param>
+      <param name="formulaB" type="ig.excel.Formula" optional="false">
+        <en>The second Formula to compare.</en>
+        <ja>比較する２つ目の数式。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The cell reference mode to use when comparing the two formulas.</en>
+        <ja>2 つの数式を比較する時に使用するためのセル参照モード。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the formulas are both null or both equivalent; False otherwise.</en>
+        <ja>数式が両方とも null または両方が等しい場合は True、そうでなければ False。</ja>
+      </returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="0">
+      <description>
+        <en>Parses the specified formula value and returns the formula which was created from it.</en>
+        <ja>指定した数式値を解析し、それから作成した数式を返します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>value is null or empty.</en>
+          <ja>値は null または空です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.excel.FormulaParseException">
+          <en>value is not a valid formula.</en>
+          <ja>値は有効な数式ではありません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>The string which defines the formula to parse.</en>
+        <ja>解析するための数式を定義する文字列。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to interpret cell references in the formula.</en>
+        <ja>数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+      <returns returnType="ig.excel.Formula">
+        <en><![CDATA[A <a href="ig.excel.Formula.html">Formula</a> instance which represents the formula specified.]]></en>
+        <ja><![CDATA[指定した数式を表す <a href="ig.excel.Formula.html">Formula</a> インスタンス。]]></ja>
+      </returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="2">
+      <description>
+        <en>Parses the specified formula value and returns the formula which was created from it.</en>
+        <ja>指定した数式値を解析し、それから作成した数式を返します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>value is null or empty.</en>
+          <ja>値は null または空です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[fileFormat is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></en>
+          <ja><![CDATA[fileFormat が <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.excel.FormulaParseException">
+          <en>value is not a valid formula.</en>
+          <ja>値は有効な数式ではありません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>The string which defines the formula to parse.</en>
+        <ja>解析するための数式を定義する文字列。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to interpret cell references in the formula.</en>
+        <ja>数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+      <param name="fileFormat" type="ig.excel.WorkbookFormat" optional="false">
+        <en>The file format to use when parsing the formula. This will be used to determine certain limits which are format dependant.</en>
+        <ja>数式解析の時に使用するファイル形式です。形式に依存する制約を決定するのに使用されます。</ja>
+      </param>
+      <returns returnType="ig.excel.Formula">
+        <en><![CDATA[A <a href="ig.excel.Formula.html">Formula</a> instance which represents the formula specified.]]></en>
+        <ja><![CDATA[指定した数式を表す <a href="ig.excel.Formula.html">Formula</a> インスタンス。]]></ja>
+      </returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="3">
+      <description>
+        <en>Parses the specified formula value and returns the formula which was created from it.</en>
+        <ja>指定した数式値を解析し、それから作成した数式を返します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>value is null or empty.</en>
+          <ja>値は null または空です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[fileFormat is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></en>
+          <ja><![CDATA[fileFormat が <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.excel.FormulaParseException">
+          <en>value is not a valid formula.</en>
+          <ja>値は有効な数式ではありません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>The string which defines the formula to parse.</en>
+        <ja>解析するための数式を定義する文字列。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to interpret cell references in the formula.</en>
+        <ja>数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+      <param name="fileFormat" type="ig.excel.WorkbookFormat" optional="false">
+        <en>The file format to use when parsing the formula. This will be used to determine certain limits which are format dependant.</en>
+        <ja>数式解析の時に使用するファイル形式です。形式に依存する制約を決定するのに使用されます。</ja>
+      </param>
+      <param name="culture" type="string" optional="false">
+        <en>The culture used to parse the formula.</en>
+        <ja>数式を解析するために使用されるカルチャー。</ja>
+      </param>
+      <returns returnType="ig.excel.Formula">
+        <en><![CDATA[A <a href="ig.excel.Formula.html">Formula</a> instance which represents the formula specified.]]></en>
+        <ja><![CDATA[指定した数式を表す <a href="ig.excel.Formula.html">Formula</a> インスタンス。]]></ja>
+      </returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="4">
+      <description>
+        <en>Parses the specified formula value and returns the formula which was created from it.</en>
+        <ja>指定した数式値を解析し、それから作成した数式を返します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>value is null or empty.</en>
+          <ja>値は null または空です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.excel.FormulaParseException">
+          <en>value is not a valid formula.</en>
+          <ja>値は有効な数式ではありません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>The string which defines the formula to parse.</en>
+        <ja>解析するための数式を定義する文字列。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to interpret cell references in the formula.</en>
+        <ja>数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+      <param name="culture" type="string" optional="false">
+        <en>The culture used to parse the formula.</en>
+        <ja>数式を解析するために使用されるカルチャー。</ja>
+      </param>
+      <returns returnType="ig.excel.Formula">
+        <en><![CDATA[A <a href="ig.excel.Formula.html">Formula</a> instance which represents the formula specified.]]></en>
+        <ja><![CDATA[指定した数式を表す <a href="ig.excel.Formula.html">Formula</a> インスタンス。]]></ja>
+      </returns>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>
+        <en><![CDATA[Converts the formula to a string representation, similar to the string with which it was created. 
+    This uses the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> with which the formula was created to create cell
+    reference strings.]]></en>
+        <ja><![CDATA[数式を作成された文字列に似ている文字列表現に変換します。 
+    これはセル参照文字列を作成するために作成された数式で <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> を使用します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The string representing the formula.</en>
+        <ja>数式を表す文字列。</ja>
+      </returns>
+    </method>
+    <method name="toString" overloadId="1">
+      <description>
+        <en>Converts the formula to a string representation, similar to the string with which it was created.</en>
+        <ja>数式を作成された文字列に似ている文字列表現に変換します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The cell reference mode used to create cell reference strings.</en>
+        <ja>セル参照文字列を作成するために使用されるセル参照モード。</ja>
+      </param>
+      <returns returnType="string">
+        <en>The string representing the formula.</en>
+        <ja>数式を表す文字列。</ja>
+      </returns>
+    </method>
+    <method name="toString" overloadId="2">
+      <description>
+        <en>Converts the formula to a string representation, similar to the string with which it was created.</en>
+        <ja>数式を作成された文字列に似ている文字列表現に変換します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The cell reference mode used to create cell reference strings.</en>
+        <ja>セル参照文字列を作成するために使用されるセル参照モード。</ja>
+      </param>
+      <param name="culture" type="string" optional="false">
+        <en>The culture used to generate the formula string.</en>
+        <ja>数式文字列を生成するために使用されるカルチャー。</ja>
+      </param>
+      <returns returnType="string">
+        <en>The string representing the formula.</en>
+        <ja>数式を表す文字列。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

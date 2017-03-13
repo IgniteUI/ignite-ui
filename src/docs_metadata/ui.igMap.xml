@@ -1,0 +1,4572 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igMap" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description><![CDATA[
+        <p>The igMap control is a HTML5 jQuery map control based on the Infragistics Silverlight  xamMap™ control. The control plots generic map data from map providers (e.g. OpenStreetMap®, Bing® Maps, and CloudMade® Maps) and exposes the ability to render additional map layers. For example, you can mark specific map locations and display information on the map point, you can use shape files to draw shapes around geographical regions and use differing colors depending on data parameters attached to map regions. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+        <p>The following code snippet demonstrates how to initialize the igMap control.</p>
+        <p>For details on how to reference the required scripts and themes for the igMap control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.</p>
+      ]]></description>
+      <screenshot src="images/igMap.jpg" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <title>Ignite UI igMap</title>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Loader -->
+    <script type="text/javascript" src="http://localhost/ig_ui/js/infragistics.loader.js"></script>
+
+    <script type="text/javascript">
+        var data = [
+                { Name: "London", Country: "England", Latitude: 51.50, Longitude: 0.12 },
+                { Name: "Berlin", Country: "Germany", Latitude: 52.50, Longitude: 13.33 },
+                { Name: "Moscow", Country: "Russia", Latitude: 55.75, Longitude: 37.51 },
+                { Name: "Sydney", Country: "Australia", Latitude: -33.83, Longitude: 151.2 },
+                { Name: "Tokyo", Country: "Japan", Latitude: 35.6895, Longitude: 139.6917 },
+                { Name: "Shanghai", Country: "China", Latitude: 31.2244, Longitude: 121.4759 },
+                { Name: "New York", Country: "United States", Latitude: 40.7561, Longitude: -73.9870 },
+                { Name: "Sao Paulo", Country: "Brasil", Latitude: -23.5489, Longitude: -46.6388 },
+                { Name: "Los Angeles", Country: "United States", Latitude: 34.0522, Longitude: -118.2434 }
+            ];    
+    </script>
+
+    <script id="cityTemplate" type="text/x-jquery-tmpl">
+        <table>
+            <tr><td>${item.Name}, ${item.Country}</td></tr>
+            <tr><td>Latitude: ${item.Latitude}</td></tr>
+            <tr><td>Longitude: ${item.Longitude}</td></tr>
+        </table>
+    </script>
+
+    <script type="text/javascript">
+        $.ig.loader({
+            scriptPath: "http://localhost/ig_ui/js/",
+            cssPath: "http://localhost/ig_ui/css/",
+            resources: "igMap,igOverviewPlusDetailPane"
+        });
+
+        $(function () {
+            $("#map").igMap({
+                overviewPlusDetailPaneVisibility: "visible",
+                overviewPlusDetailPaneBackgroundImageUri: "http://www.igniteui.com/images/samples/maps/world.png",
+                backgroundContent: { type: "openStreet" },
+                series: [{
+                    type: "geographicSymbol",
+                    name: "worldCities",
+                    dataSource: data,
+                    latitudeMemberPath: "Latitude",
+                    longitudeMemberPath: "Longitude",
+                    markerType: "automatic",
+                    markerBrush: "olive",
+                    showTooltip: true,
+                    tooltipTemplate: "cityTemplate"
+                }],
+                windowResponse: "immediate",
+                windowRect: {
+                    left: 0.20,
+                    top: 0.20,
+                    height: 0.45,
+                    width: 0.45 
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="map"></div>
+</body>
+</html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Bing Maps" src="http://igniteui.com/map/bing-maps" />
+        <link title="CloudMade Maps" src="http://igniteui.com/map/cloudmade-maps" />
+        <link title="OpenStreet Maps" src="http://igniteui.com/map/openstreet-maps" />
+        <link title="JSON Binding" src="http://igniteui.com/map/json-binding" />
+        <link title="Binding to Collection" src="http://igniteui.com/map/binding-to-collection" />
+        <link title="Geographic High Density Scatter Series" src="http://igniteui.com/map/geo-high-density-scatter-series" />
+        <link title="Geographic Symbol Series" src="http://igniteui.com/map/geo-symbol-series" />
+        <link title="Geographic Shapes Series" src="http://igniteui.com/map/geo-shapes-series" />
+        <link title="Geographic Polyline Series" src="http://igniteui.com/map/geo-polyline-series" />
+        <link title="Geographic Scatter Area Series" src="http://igniteui.com/map/geo-scatter-area" />
+        <link title="Geographic Contour Line Series" src="http://igniteui.com/map/geo-contour-line" />
+        <link title="Map Tooltips" src="http://igniteui.com/map/map-tooltips" />
+        <link title="Marker Template" src="http://igniteui.com/map/marker-templates" />
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igMap Overview" src="http://www.igniteui.com/help/overview-igmap" />
+        <link title="Adding igMap" src="http://www.igniteui.com/help/adding-igmap" />
+        <link title="Configuring igMap" src="http://www.igniteui.com/help/configuring-igmap" />
+        <link title="Accessibility Compliance (igMap)" src="http://www.igniteui.com/help/igmap-accessibility-compliance" />
+        <link title="Known Issues And Limitations (igMap)" src="http://www.igniteui.com/help/igmap-known-issues-limitations" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[
+        <p>igMap コントロールは、Infragistics Silverlight xamMap™ コントロールに基づいた HTML5 jQuery マップ コントロールです。このコントロールは、マップ プロバイダー (OpenStreetMap®、Bing® Maps および CloudMade® Maps など) が提供する汎用のマップ データをプロットして、追加のマップ レイヤーを描画する機能を公開します。たとえば、特定のマップの位置をマークして、マップのポイントに情報を表示することができます。シェイプ ファイルを使用して地理的領域の周囲に図形を描画し、マップ領域に添付されたデータ パラメーターに応じて異なる色を使用できます。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>
+        <p>次のコード スニペットは igMap コントロールの初期化方法を示しています。</p>
+        <p>igMap コントロールに必要なスクリプトおよびテーマの参照方法についての詳細は、
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>をお読みください。</p>
+      ]]></description>
+      <screenshot src="images/igMap.jpg" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <title>Ignite UI igMap</title>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Loader -->
+    <script type="text/javascript" src="http://localhost/ig_ui/js/infragistics.loader.js"></script>
+
+    <script type="text/javascript">
+        var data = [
+                { Name: "London", Country: "England", Latitude: 51.50, Longitude: 0.12 },
+                { Name: "Berlin", Country: "Germany", Latitude: 52.50, Longitude: 13.33 },
+                { Name: "Moscow", Country: "Russia", Latitude: 55.75, Longitude: 37.51 },
+                { Name: "Sydney", Country: "Australia", Latitude: -33.83, Longitude: 151.2 },
+                { Name: "Tokyo", Country: "Japan", Latitude: 35.6895, Longitude: 139.6917 },
+                { Name: "Shanghai", Country: "China", Latitude: 31.2244, Longitude: 121.4759 },
+                { Name: "New York", Country: "United States", Latitude: 40.7561, Longitude: -73.9870 },
+                { Name: "Sao Paulo", Country: "Brasil", Latitude: -23.5489, Longitude: -46.6388 },
+                { Name: "Los Angeles", Country: "United States", Latitude: 34.0522, Longitude: -118.2434 }
+            ];    
+    </script>
+
+    <script id="cityTemplate" type="text/x-jquery-tmpl">
+        <table>
+            <tr><td>${item.Name}, ${item.Country}</td></tr>
+            <tr><td>Latitude: ${item.Latitude}</td></tr>
+            <tr><td>Longitude: ${item.Longitude}</td></tr>
+        </table>
+    </script>
+
+    <script type="text/javascript">
+        $.ig.loader({
+            scriptPath: "http://localhost/ig_ui/js/",
+            cssPath: "http://localhost/ig_ui/css/",
+            resources: "igMap,igOverviewPlusDetailPane"
+        });
+
+        $(function () {
+            $("#map").igMap({
+                overviewPlusDetailPaneVisibility: "visible",
+                overviewPlusDetailPaneBackgroundImageUri: "http://www.igniteui.com/images/samples/maps/world.png",
+                backgroundContent: { type: "openStreet" },
+                series: [{
+                    type: "geographicSymbol",
+                    name: "worldCities",
+                    dataSource: data,
+                    latitudeMemberPath: "Latitude",
+                    longitudeMemberPath: "Longitude",
+                    markerType: "automatic",
+                    markerBrush: "olive",
+                    showTooltip: true,
+                    tooltipTemplate: "cityTemplate"
+                }],
+                windowResponse: "immediate",
+                windowRect: {
+                    left: 0.20,
+                    top: 0.20,
+                    height: 0.45,
+                    width: 0.45 
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="map"></div>
+</body>
+</html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Bing Maps" src="http://jp.igniteui.com/map/bing-maps" />
+        <link title="CloudMade Maps" src="http://jp.igniteui.com/map/cloudmade-maps" />
+        <link title="OpenStreet Maps" src="http://jp.igniteui.com/map/openstreet-maps" />
+        <link title="JSON のバインド" src="http://jp.igniteui.com/map/json-binding" />
+        <link title="コレクションにバインド" src="http://jp.igniteui.com/map/binding-to-collection" />
+        <link title="地理高密度散布シリーズ" src="http://jp.igniteui.com/map/geo-high-density-scatter-series" />
+        <link title="地理シンボル シリーズ" src="http://jp.igniteui.com/map/geo-symbol-series" />
+        <link title="地理図形シリーズ" src="http://jp.igniteui.com/map/geo-shapes-series" />
+        <link title="地理的ポリライン シリーズ" src="http://jp.igniteui.com/map/geo-polyline-series" />
+        <link title="地理散布シリーズ" src="http://jp.igniteui.com/map/geo-scatter-area" />
+        <link title="地理等高線シリーズ" src="http://jp.igniteui.com/map/geo-contour-line" />
+        <link title="マップのツールチップ" src="http://jp.igniteui.com/map/map-tooltips" />
+        <link title="マーカー テンプレート" src="http://jp.igniteui.com/map/marker-templates" />
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igMap の概要" src="http://jp.igniteui.com/help/overview-igmap" />
+        <link title="igMap の追加" src="http://jp.igniteui.com/help/adding-igmap" />
+        <link title="igMap の構成" src="http://jp.igniteui.com/help/configuring-igmap" />
+        <link title="アクセシビリティの遵守 (igMap)" src="http://jp.igniteui.com/help/igmap-accessibility-compliance" />
+        <link title="既知の問題点と制限事項 (igMap)" src="http://jp.igniteui.com/help/igmap-known-issues-limitations" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.datachart_core.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.datachart_scatter.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_threading.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.dv_geo.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.geographicmap_core.js</dependency>
+  </dependencies>
+  <options>
+    <option name="autoMarginHeight" type="number" defValue="0">
+      <description>
+        <en>Sets or gets the automatic height to add when automatically adding margins to the map.</en>
+        <ja>自動的にマップにマージンを追加するときに追加する自動高さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    autoMarginHeight : 100
+});
+        
+//Get
+var height = $(".selector").igMap("option", "autoMarginHeight");
+        
+//Set
+$(".selector").igMap("option", "autoMarginHeight", 100);
+        ]]></codeSamples>
+    </option>
+    <option name="autoMarginWidth" type="number" defValue="20">
+      <description>
+        <en>Sets or gets the automatic width to add when automatically adding margins to the map.</en>
+        <ja>自動的にマップにマージンを追加するときに追加する自動幅を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    autoMarginWidth : 200
+});
+ 
+//Get
+var width = $(".selector").igMap("option", "autoMarginWidth");
+ 
+//Set
+$(".selector").igMap("option", "autoMarginWidth", 200);
+      ]]></codeSamples>
+    </option>
+    <option name="backgroundContent" type="object" defValue="{}">
+      <description>
+        <en>Background content object.</en>
+        <ja>背景コンテンツ オブジェクト。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    backgroundContent: {
+        type: "bing",
+        key: "abcdefghijk123456"
+    }
+});
+
+//Get
+var backgroundContent = $(".selector").igMap("option", "backgroundContent");
+
+//Set
+$(".selector").igMap("option", "backgroundContent", {
+    type: "bing",
+    key: "abcdefghijk123456"
+});
+      ]]></codeSamples>
+      <children>
+        <option name="bingUrl" type="string" defValue="http://dev.virtualearth.net/REST/v1/Imagery/Metadata/">
+          <description>
+            <en>Gets or sets the bing maps url.</en>
+            <ja>bing maps url を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    backgroundContent: {
+        type: "bing",
+        key: "abcdefghijk123456",
+		bingUrl: "http://dev.virtualearth.net/rest/v1/imagery/metadata/"
+    }
+});
+
+//Get
+var backgroundContent = $(".selector").igMap("option", "backgroundContent");
+backgroundContent.bingUrl;
+
+//Set
+$(".selector").igMap("option", "backgroundContent", {
+    type: "bing",
+    key: "abcdefghijk123456",
+	bingUrl: "http://dev.virtualearth.net/rest/v1/imagery/metadata/"
+});
+          ]]></codeSamples>
+        </option>
+        <option name="imagerySet" type="string" defValue="AerialWithLabels">
+          <description>
+            <en>Gets or sets the type of the imagery.</en>
+            <ja>画像のタイプを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    backgroundContent: {
+        type: "bing",
+        key: "abcdefghijk123456",
+		imagerySet: "aerial"
+    }
+});
+
+//Get
+var backgroundContent = $(".selector").igMap("option", "backgroundContent");
+backgroundContent.imagerySet;
+
+//Set
+$(".selector").igMap("option", "backgroundContent", {
+    type: "bing",
+    key: "abcdefghijk123456",
+	imagerySet: "aerial"
+});
+          ]]></codeSamples>
+        </option>
+        <option name="key" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the key.</en>
+            <ja>キーを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    backgroundContent: {
+        type: "bing",
+        key: "abcdefghijk123456"
+    }
+});
+
+//Get
+var backgroundContent = $(".selector").igMap("option", "backgroundContent");
+backgroundContent.key;
+
+//Set
+$(".selector").igMap("option", "backgroundContent", {
+    type: "bing",
+    key: "abcdefghijk123456"
+});
+          ]]></codeSamples>
+        </option>
+        <option name="parameter" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the parameter.</en>
+            <ja>パラメーターを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    backgroundContent: {
+        type: "bing",
+        key: "abcdefghijk123456",
+		parameter: 2
+    }
+});
+
+//Get
+var backgroundContent = $(".selector").igMap("option", "backgroundContent");
+backgroundContent.parameter;
+
+//Set
+$(".selector").igMap("option", "backgroundContent", {
+    type: "bing",
+    key: "abcdefghijk123456",
+	parameter: 2
+});
+          ]]></codeSamples>
+        </option>
+        <option name="tilePath" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the map tile image uri. This is a bing maps specific option.</en>
+            <ja>マップ タイル イメージの URI を取得または設定します。これは Bing Maps のみのオプションです。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    backgroundContent: {
+        type: "bing",
+        key: "abcdefghijk123456",
+		tilePath: "http://www.example.com/tiles/"
+    }
+});
+
+//Get
+var backgroundContent = $(".selector").igMap("option", "backgroundContent");
+backgroundContent.tilePath;
+
+//Set
+$(".selector").igMap("option", "backgroundContent", {
+    type: "bing",
+    key: "abcdefghijk123456",
+	tilePath: "http://www.example.com/tiles/"
+});
+          ]]></codeSamples>
+        </option>
+        <option name="type" type="enumeration" defValue="openStreet">
+          <choices>
+            <choice name="openStreet" type="string">
+              <description>
+                <en>Specify the background content to display OpenStreetMap geographic data. Set as default.</en>
+                <ja>OpenStreetMap 地理的データを表示するために背景コンテンツを指定します。デフォルトとして設定します。</ja>
+              </description>
+            </choice>
+            <choice name="cloudMade" type="string">
+              <description>
+                <en>Specify the background content to display CloudMade geographic data.</en>
+                <ja>CloudMade 地理的データを表示するために背景コンテンツを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="bing" type="string">
+              <description>
+                <en>Specify the background content to BingMaps geographic data.</en>
+                <ja>BingMaps 地理的データを表示するために背景コンテンツを指定します。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Type of the background content for the map.</en>
+            <ja>マップの背景コンテンツのタイプ。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    backgroundContent: {
+        type: "bing",
+        key: "abcdefghijk123456"
+    }
+});
+
+//Get
+var backgroundContent = $(".selector").igMap("option", "backgroundContent");
+backgroundContent.type;
+
+//Set
+$(".selector").igMap("option", "backgroundContent", {
+    type: "bing",
+    key: "abcdefghijk123456"
+});
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="circleMarkerTemplate" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the template to use for circle markers on the map.<![CDATA[<br/>]]>			Defines the marker template used for<![CDATA[<br/>]]>			series with a marker type of circle.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+        <ja>マップに円マーカーを使用するためのテンプレートを取得または設定します。<![CDATA[<br/>]]>			マーカー タイプが<![CDATA[<br/>]]>			circle のシリーズで使用されるマーカー テンプレートを定義します。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    circleMarkerTemplate: {
+        measure: function(measureInfo) {
+            measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+            measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+            measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+            measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+            measureInfo.data;       // if present, represents the contextual data for this template]
+        },
+        render: function (renderInfo) {
+            renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+            renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+            renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+            renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+            renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+            renderInfo.data;               //    if present, specifies the data that is in context for this content
+            renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+        }
+    }
+});
+      ]]></codeSamples>
+    </option>
+    <option name="crosshairPoint" type="object" defValue="{}">
+      <description>
+        <en>Gets or sets the cross hair point (in world coordinates)<![CDATA[<br/>]]>			Either or both of the crosshair point's X and Y may be set to double.NaN, in which<![CDATA[<br/>]]>			case the relevant crosshair line is hidden.</en>
+        <ja>十字線の位置 (ワールド座標値) を取得または設定します<![CDATA[<br/>]]>			十字線の X または Y のいずれかまたは両方を double.NaN に設定することができます。<![CDATA[<br/>]]>			その場合、該当する十字線は非表示になります。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    crosshairPoint: { x: 0.5, y: 0.5 }
+});
+ 
+//  Get
+var crosshairPoint = $(".selector").igMap("option", "crosshairPoint");
+
+//  Set
+$(".selector").igMap("option", "crosshairPoint", { x: 0.5, y: 0.5 });
+      ]]></codeSamples>
+      <children>
+        <option name="x" type="number" defValue="">
+          <description>
+            <en>The x coordinate.</en>
+            <ja>x 座標</ja>
+          </description>
+          <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    crosshairPoint: { x: 0.5, y: 0.5 }
+});
+ 
+//  Get
+var crosshairPoint = $(".selector").igMap("option", "crosshairPoint");
+var x =  crosshairPoint.x;
+
+//  Set
+$(".selector").igMap("option", "crosshairPoint", { x: 0.5, y: 0.5 });
+          ]]></codeSamples>
+        </option>
+        <option name="y" type="number" defValue="">
+          <description>
+            <en>The y coordinate.</en>
+            <ja>y 座標</ja>
+          </description>
+          <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    crosshairPoint: { x: 0.5, y: 0.5 }
+});
+ 
+//  Get
+var crosshairPoint = $(".selector").igMap("option", "crosshairPoint");
+var y =  crosshairPoint.y;
+
+//  Set
+$(".selector").igMap("option", "crosshairPoint", { x: 0.5, y: 0.5 });
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="crosshairVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>Crosshair should be visible.</en>
+            <ja>十字線を表示します。</ja>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>Crosshair should not be visible.</en>
+            <ja>十字線を表示しません。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the current Map's crosshair visibility override.</en>
+        <ja>現在の Map の十字線の表示/非表示のオーバーライドを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    crosshairVisibility: "collapsed"
+});
+ 
+//  Get
+var crosshairVisibility = $(".selector").igMap("option", "crosshairVisibility");
+ 
+//  Set
+$(".selector").igMap("option", "crosshairVisibility", "collapsed");
+      ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null">
+      <description>
+        <en>Can be any valid data source accepted by $.ig.DataSource, or an instance of an $.ig.DataSource itself.</en>
+        <ja>$.ig.DataSource が受け入れる有効なデータ ソースまたは $.ig.DataSource 自体のインスタンスが可能です。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+var data = [
+    { Name: "London", Country: "England", Latitude: 51.50, Longitude: 0.12 },
+    { Name: "Berlin", Country: "Germany", Latitude: 52.50, Longitude: 13.33 },
+    { Name: "Moscow", Country: "Russia", Latitude: 55.75, Longitude: 37.51 },
+    { Name: "Sydney", Country: "Australia", Latitude: -33.83, Longitude: 151.2 }
+];
+$(".selector").igMap({
+    dataSource: data
+});
+ 
+//  Get
+var dataSource = $(".selector").igMap("option", "dataSource");
+ 
+//  Set
+$(".selector").igMap("option", "dataSource", data);
+      ]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null">
+      <description>
+        <en>Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.</en>
+        <ja>データ ソースのタイプ ("json" など) を明示的に設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    dataSourceType: "array"
+});
+ 
+//  Get
+var dataSourceType = $(".selector").igMap("option", "dataSourceType");
+ 
+//  Set
+$(".selector").igMap("option", "dataSourceType", "array");
+      ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null">
+      <description>
+        <en>Specifies a remote URL accepted by $.ig.DataSource in order to request data from it.</en>
+        <ja>$.ig.DataSource からデータを要求するには、$.ig.DataSource により承諾されたリモート URL を指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    dataSourceUrl: "http://www.example.com"
+});
+ 
+//  Get
+var dataSourceUrl = $(".selector").igMap("option", "dataSourceUrl");
+ 
+//  Set
+$(".selector").igMap("option", "dataSourceUrl", "http://www.example.com");
+      ]]></codeSamples>
+    </option>
+    <option name="defaultInteraction" type="enumeration" defValue="dragPan">
+      <choices>
+        <choice name="none" type="string">
+          <description>
+            <en>User gesture will not change the state of the map.</en>
+            <ja>ユーザー動作はマップの状態を変更しません。</ja>
+          </description>
+        </choice>
+        <choice name="dragZoom" type="string">
+          <description>
+            <en>User gesture will start a drag rectangle to zoom the map.</en>
+            <ja>ユーザー動作はマップをズームするために矩形のドラッグを開始します。</ja>
+          </description>
+        </choice>
+        <choice name="dragPan" type="string">
+          <description>
+            <en>User gesture will start a pan action to move the map's window.</en>
+            <ja>マップのウインドウを移動するためにユーザー操作でパン操作を開始します。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the DefaultInteraction property. The default interaction state defines the map's response to mouse events.</en>
+        <ja>DefaultInteraction プロパティを取得または設定します。デフォルトの操作状態により、マウス イベントに対するマップの応答が定義されます。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    defaultInteraction: "dragZoom"
+});
+ 
+//  Get
+var defaultInteraction = $(".selector").igMap("option", "defaultInteraction");
+ 
+//  Set
+$(".selector").igMap("option", "defaultInteraction", "dragZoom");
+      ]]></codeSamples>
+    </option>
+    <option name="diamondMarkerTemplate" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the template to use for diamond markers on the map.<![CDATA[<br/>]]>			Defines the marker template used for<![CDATA[<br/>]]>			series with a marker type of diamond.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+        <ja>マップにひし形マーカーを使用するためのテンプレートを取得または設定します。<![CDATA[<br/>]]>			マーカー タイプが<![CDATA[<br/>]]>			diamond のシリーズで使用されるマーカー テンプレートを定義します。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    diamondMarkerTemplate: {
+        measure: function(measureInfo) {
+            measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+            measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+            measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+            measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+            measureInfo.data;       // if present, represents the contextual data for this template]
+        },
+        render: function (renderInfo) {
+            renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+            renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+            renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+            renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+            renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+            renderInfo.data;               //    if present, specifies the data that is in context for this content
+            renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+        }
+    }
+});
+      ]]></codeSamples>
+    </option>
+    <option name="dragModifier" type="enumeration" defValue="none">
+      <choices>
+        <choice name="none" type="string">
+          <description>
+            <en>No modifier key is set.</en>
+            <ja>修飾キーが設定されません。</ja>
+          </description>
+        </choice>
+        <choice name="alt" type="string">
+          <description>
+            <en>The modifier is set to alt key.</en>
+            <ja>修飾キーは alt キーに設定されます。</ja>
+          </description>
+        </choice>
+        <choice name="control" type="string">
+          <description>
+            <en>The modifier is set to control key.</en>
+            <ja>修飾キーは control キーに設定されます。</ja>
+          </description>
+        </choice>
+        <choice name="shift" type="string">
+          <description>
+            <en>The modifier is set to shift key.</en>
+            <ja>修飾キーは shift キーに設定されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the current Map's DragModifier property.</en>
+        <ja>現在の Map の DragModifier プロパティを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    dragModifier: "control"
+});
+ 
+//  Get
+var dragModifier = $(".selector").igMap("option", "dragModifier");
+ 
+//  Set
+$(".selector").igMap("option", "dragModifier", "control");
+      ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The widget height can be set in pixels (px) and percentage (%).</en>
+            <ja>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</ja>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The widget height can be set as a number.</en>
+            <ja>ウィジェットの高さは数値として設定できます。</ja>
+          </description>
+        </type>
+      </choices>
+      <description>
+        <en>The height of the map. It can be set as a number in pixels, string (px) or percentage (%).</en>
+        <ja>マップの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    height: 250
+});
+ 
+//  Get
+var height = $(".selector").igMap("option", "height");
+ 
+//  Set
+$(".selector").igMap("option", "height", 250);
+      ]]></codeSamples>
+    </option>
+    <option name="hexagonMarkerTemplate" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the template to use for hexagon markers on the map.<![CDATA[<br/>]]>			Defines the marker template used for<![CDATA[<br/>]]>			series with a marker type of hexagon.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+        <ja>マップに六角形マーカーを使用するためのテンプレートを取得または設定します。<![CDATA[<br/>]]>			マーカー タイプが<![CDATA[<br/>]]>			hexagon のシリーズで使用されるマーカー テンプレートを定義します。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    hexagonMarkerTemplate: {
+        measure: function(measureInfo) {
+            measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+            measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+            measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+            measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+            measureInfo.data;       // if present, represents the contextual data for this template]
+        },
+        render: function (renderInfo) {
+            renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+            renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+            renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+            renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+            renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+            renderInfo.data;               //    if present, specifies the data that is in context for this content
+            renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+        }
+    }
+});
+      ]]></codeSamples>
+    </option>
+    <option name="hexagramMarkerTemplate" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the template to use for hexagram markers on the map.<![CDATA[<br/>]]>			Defines the marker template used for<![CDATA[<br/>]]>			series with a marker type of hexagram.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+        <ja>マップに六線星形マーカーを使用するためのテンプレートを取得または設定します。<![CDATA[<br/>]]>			マーカー タイプが<![CDATA[<br/>]]>			hexagram のシリーズで使用されるマーカー テンプレートを定義します。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    hexagramMarkerTemplate: {
+        measure: function(measureInfo) {
+            measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+            measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+            measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+            measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+            measureInfo.data;       // if present, represents the contextual data for this template]
+        },
+        render: function (renderInfo) {
+            renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+            renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+            renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+            renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+            renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+            renderInfo.data;               //    if present, specifies the data that is in context for this content
+            renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+        }
+    }
+});
+      ]]></codeSamples>
+    </option>
+    <option name="overviewPlusDetailPaneBackgroundImageUri" type="string" defValue="null">
+      <description>
+        <en>The background image uri use in the overview detail pane.</en>
+        <ja>概要詳細ペインで使用する背景画像 uri。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    overviewPlusDetailPaneBackgroundImageUri: "Content/img/World.png"
+});
+ 
+//  Get
+var OPDImageUri = $(".selector").igMap("option", 
+    "overviewPlusDetailPaneBackgroundImageUri");
+ 
+//  Set
+$(".selector").igMap("option", "overviewPlusDetailPaneBackgroundImageUri", 
+    "Content/img/World.png");
+      ]]></codeSamples>
+    </option>
+    <option name="panModifier" type="enumeration" defValue="shift">
+      <choices>
+        <choice name="none" type="string">
+          <description>
+            <en>No modifier key is set.</en>
+            <ja>修飾キーが設定されません。</ja>
+          </description>
+        </choice>
+        <choice name="alt" type="string">
+          <description>
+            <en>The modifier is set to alt key.</en>
+            <ja>修飾キーは alt キーに設定されます。</ja>
+          </description>
+        </choice>
+        <choice name="control" type="string">
+          <description>
+            <en>The modifier is set to control key.</en>
+            <ja>修飾キーは control キーに設定されます。</ja>
+          </description>
+        </choice>
+        <choice name="shift" type="string">
+          <description>
+            <en>The modifier is set to shift key.</en>
+            <ja>修飾キーは shift キーに設定されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the current Map's PanModifier property.</en>
+        <ja>現在の Map の PanModifier プロパティを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    panModifier: "control"
+});
+ 
+//  Get
+var panModifier = $(".selector").igMap("option", "panModifier");
+ 
+//  Set
+$(".selector").igMap("option", "panModifier", "control");
+]]></codeSamples>
+    </option>
+    <option name="pentagonMarkerTemplate" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the template to use for pentagon markers on the map.<![CDATA[<br/>]]>			Defines the marker template used for<![CDATA[<br/>]]>			series with a marker type of pentagon.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+        <ja>マップに五角形マーカーを使用するためのテンプレートを取得または設定します。<![CDATA[<br/>]]>			マーカー タイプが<![CDATA[<br/>]]>			pentagon のシリーズで使用されるマーカー テンプレートを定義します。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    pentagonMarkerTemplate: {
+        measure: function(measureInfo) {
+            measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+            measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+            measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+            measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+            measureInfo.data;       // if present, represents the contextual data for this template]
+        },
+        render: function (renderInfo) {
+            renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+            renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+            renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+            renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+            renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+            renderInfo.data;               //    if present, specifies the data that is in context for this content
+            renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+        }
+    }
+});
+      ]]></codeSamples>
+    </option>
+    <option name="pentagramMarkerTemplate" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the template to use for pentragram markers on the map.<![CDATA[<br/>]]>			Defines the marker template used for<![CDATA[<br/>]]>			series with a marker type of pentagram.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+        <ja>マップに星形五角形マーカーを使用するためのテンプレートを取得または設定します。<![CDATA[<br/>]]>			マーカー タイプが<![CDATA[<br/>]]>			pentagram のシリーズで使用されるマーカー テンプレートを定義します。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    pentagramMarkerTemplate: {
+        measure: function(measureInfo) {
+            measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+            measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+            measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+            measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+            measureInfo.data;       // if present, represents the contextual data for this template]
+        },
+        render: function (renderInfo) {
+            renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+            renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+            renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+            renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+            renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+            renderInfo.data;               //    if present, specifies the data that is in context for this content
+            renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+        }
+    }
+});
+      ]]></codeSamples>
+    </option>
+    <option name="plotAreaBackground" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the brush used as the background for the current Map object's plot area.</en>
+        <ja>現在の Map オブジェクトのプロット領域の背景として使用するブラシを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    plotAreaBackground: "grey"
+});
+ 
+//Get
+var plotAreaBackground = $(".selector").igMap("option", "plotAreaBackground");
+
+//Set
+var plotAreaBackground = $(".selector").igMap("option", "plotAreaBackground", "grey");
+      ]]></codeSamples>
+    </option>
+    <option name="preferHigherResolutionTiles" type="bool" defValue="false">
+      <description>
+        <en>Sets whether the series viewer should prefer selecting higher resolution tiles over lower resolution tiles when performing tile zooming. Setting this to true will lower performance but increase quality.</en>
+        <ja>タイル ズーム時にシリーズ ビューアーがより高い解像度のタイルに適しているかどうかを設定します。これを true に設定すると、パフォーマンスは低下しますが描画品質が高まります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igMap({
+    preferHigherResolutionTiles: true
+});
+ 
+//Get
+var preferHighResTiles = $(".selector").igMap("option", "preferHigherResolutionTiles");
+
+//Set
+$(".selector").igMap("option", "preferHigherResolutionTiles", true);
+      ]]></codeSamples>
+    </option>
+    <option name="previewRect" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the preview rectangle.<![CDATA[<br/>]]>			The preview rectangle may be set to Rect.Empty, in which case the visible preview<![CDATA[<br/>]]>			strokePath is hidden.<![CDATA[<br/>]]>			The provided object should have numeric properties called left, top, width and height.</en>
+        <ja>プレビュー矩形を設定または取得します。<![CDATA[<br/>]]>			プレビュー矩形は Rect.Empty に設定することができます。その場合、表示されているプレビューの<![CDATA[<br/>]]>			strokePath は非表示になります。<![CDATA[<br/>]]>			提供されたオブジェクトは、left、top、width および height と呼ばれる数値プロパティを持っている必要があります。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+  previewRect: 
+    {
+        left: 0.3,
+        top: 0.3,
+        width: 0.5,
+        height: 0.5
+    }
+});
+ 
+//  Get
+var previewRect = $(".selector").igMap("option", "previewRect");
+ 
+//  Set
+$(".selector").igMap("option", "previewRect", {
+    left: 0.3,
+    top: 0.3,
+    width: 0.5,
+    height: 0.5
+});
+      ]]></codeSamples>
+    </option>
+    <option name="pyramidMarkerTemplate" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the template to use for pyramid markers on the map.<![CDATA[<br/>]]>			Defines the marker template used for<![CDATA[<br/>]]>			series with a marker type of pyramid.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+        <ja>マップにピラミッド マーカーを使用するためのテンプレートを取得または設定します。<![CDATA[<br/>]]>			マーカー タイプが<![CDATA[<br/>]]>			pyramid のシリーズで使用されるマーカー テンプレートを定義します。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    pyramidMarkerTemplate: {
+        measure: function(measureInfo) {
+            measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+            measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+            measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+            measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+            measureInfo.data;       // if present, represents the contextual data for this template]
+        },
+        render: function (renderInfo) {
+            renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+            renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+            renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+            renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+            renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+            renderInfo.data;               //    if present, specifies the data that is in context for this content
+            renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+        }
+    }
+});
+      ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null">
+      <description>
+        <en>See $.ig.DataSource. Specifies the name of the property in which data records are held if the response is wrapped.</en>
+        <ja>$.ig.DataSource を参照してください。応答がラップされる場合に、データ レコードが保持されるプロパティの名前を指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    responseDataKey: "Records"
+});
+ 
+//Get
+var responseDataKey = $(".selector").igMap("option", "responseDataKey");
+
+//Set
+var responseDataKey = $(".selector").igMap("option", "responseDataKey", "Records");
+      ]]></codeSamples>
+    </option>
+    <option name="series" type="array" elementType="object" defValue="[]">
+      <description>
+        <en>An array of series objects.</en>
+        <ja>シリーズ オブジェクトの配列。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialization
+var data = [
+    { Name: "London", Country: "England", Latitude: 51.50, Longitude: 0.12 },
+    { Name: "Berlin", Country: "Germany", Latitude: 52.50, Longitude: 13.33 }
+];
+
+$("#map").igMap({
+    series: [{
+        type: "geographicSymbol",
+        name: "worldCities",
+        dataSource: data,
+        latitudeMemberPath: "Latitude",
+        longitudeMemberPath: "Longitude"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0];
+
+//Set
+$(".selector").igMap("option", "series", [{
+        type: "geographicSymbol",
+        name: "worldCities",
+        latitudeMemberPath: "Latitude",
+        longitudeMemberPath: "Longitude"
+    }]
+);
+      ]]></codeSamples>
+      <children>
+        <option name="angleMemberPath" type="number" defValue="null">
+          <description>
+            <en>Gets or sets the x-radius of the ellipse that is used to round the corners of the column.</en>
+            <ja>列の角を丸めるために使用される楕円の x 半径を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$(".selector").igMap({
+    series: [{
+        angleMemberPath: "Index"
+    }]
+});
+ 
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].angleMemberPath;
+ 
+//Set
+$(".selector").igMap("option", "series", [{
+    angleMemberPath: "Index"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="brush" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the brush to use for the series.</en>
+            <ja>シリーズに使用するブラシを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        brush: "blue"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].brush;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    brush: "blue"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="clipSeriesToBounds" type="bool" defValue="null">
+          <description>
+            <en>Gets or sets whether to clip the series to the bounds.<![CDATA[<br/>]]>				Setting this to true can affect performance.</en>
+            <ja>シリーズを境界線でクリップするかどうかを設定または取得します。<![CDATA[<br/>]]>				これを true に設定するとパフォーマンスに影響を及ぼします。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        clipSeriesToBounds: true
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].clipSeriesToBounds;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    clipSeriesToBounds: true
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="closeMemberPath" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the close mapping property for the current series object.</en>
+            <ja>現在のシリーズ オブジェクトの終値マッピング プロパティを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        closeMemberPath: "Close"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].closeMemberPath;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    closeMemberPath: "Close"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="colorMemberPath" type="string" defValue="null">
+          <description>
+            <en>The name of the property on each data item containing a numeric value which can be converted to a color by the ColorScale.</en>
+            <ja>ColorScale によって色に変換できる数値を含むを各データ項目のプロパティの名前。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        colorMemberPath: "Temperature"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].colorMemberPath;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    colorMemberPath: "Temperature"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="colorScale" type="object" defValue="null">
+          <description>
+            <en>The ColorScale used to resolve the color values of points in the series.</en>
+            <ja>シリーズ内のポイントの色の値を解決するために使用する ColorScale。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        name: "sampleSeries",
+        type: "geographicScatterArea",
+        colorScale: {
+            type: "customPalette",
+            interpolationMode: "interpolateRGB",
+            palette: [
+                "#3300CC", 
+                "#4775FF"
+            ]
+        }
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].colorScale;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    name: "sampleSeries",
+    colorScale: {
+        type: "customPalette",
+        interpolationMode: "interpolateRGB",
+        palette: [
+            "#3300CC", 
+            "#4775FF"
+        ]
+    }
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="databaseSource" type="string" defValue="null">
+          <description>
+            <en>String The database source URI.</en>
+            <ja>文字列、データベース ソース URI</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        name: "sampleSeries",
+        type: "geographicShape",
+        databaseSource: "ShapeData.dbf"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].databaseSource;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    name: "sampleSeries",
+    databaseSource: "ShapeData.dbf"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="dataSource" type="object" defValue="null">
+          <description>
+            <en>Can be any valid data source accepted by $.ig.DataSource, or an instance of an $.ig.DataSource itself.</en>
+            <ja>$.ig.DataSource が受け入れる有効なデータ ソースまたは $.ig.DataSource 自体のインスタンスが可能です。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        dataSource: data
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].dataSource;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    dataSource: data
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="dataSourceType" type="string" defValue="null">
+          <description>
+            <en>Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.</en>
+            <ja>データ ソースのタイプ ("json" など) を明示的に設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        dataSourceType: "array"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].dataSourceType;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    dataSourceType: "array"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="dataSourceUrl" type="string" defValue="null">
+          <description>
+            <en>Specifies a remote URL accepted by $.ig.DataSource in order to request data from it.</en>
+            <ja>$.ig.DataSource からデータを要求するには、$.ig.DataSource により承諾されたリモート URL を指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        dataSourceUrl: "http://www.example.com/map-data"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].dataSourceUrl;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    dataSourceUrl: "http://www.example.com/map-data"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="discreteLegendItemTemplate" type="object" defValue="null">
+          <description>
+            <en>Gets or sets the DiscreteLegendItemTemplate property.<![CDATA[<br/>]]>				The legend item control content is created according to the DiscreteLegendItemTemplate on-demand by<![CDATA[<br/>]]>				the series object itself.<![CDATA[<br/>]]>				The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+            <ja>DiscreteLegendItemTemplate プロパティを取得または設定します。<![CDATA[<br/>]]>				凡例項目コントロール コンテンツは、DiscreteLegendItemTemplate に従って、シリーズ オブジェクト自身によって <![CDATA[<br/>]]>				オンデマンドで作成されます。<![CDATA[<br/>]]>				提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        discreteLegendItemTemplate: {
+                measure: function(measureInfo) {
+                    measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+                    measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+                    measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+                    measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+                    measureInfo.data;       // if present, represents the contextual data for this template]
+                },
+                render: function (renderInfo) {
+                    renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+                    renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+                    renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+                    renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+                    renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+                    renderInfo.data;               //    if present, specifies the data that is in context for this content
+                    renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+                }
+            }
+    }]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="fillMemberPath" type="string" defValue="null">
+          <description>
+            <en>The name of the property on data source items which contains a numeric value to convert to a Brush using the FillScale.</en>
+            <ja>FillScale を使用するブラシに変換される数値を含む、データ ソース項目のプロパティ名。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$(".selector").igMap({
+    series: [{
+        name: "sampleSeries",
+        type: "geographicContourLine",
+        fillMemberPath: "Temperature"
+    }]
+});
+ 
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].fillMemberPath;
+ 
+//Set
+$(".selector").igMap("option", "series", [{
+    name: "series1",
+    fillMemberPath: "Temperature"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="fillScale" type="object" defValue="null">
+          <description>
+            <en>The ValueBrushScale to use when determining Brushes for each Shape, based on the values found in FillMemberPath.</en>
+            <ja>FillMemberPath にある値に基づいて各 Shape のブラシを決定するときに使用する ValueBrushScale。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$(".selector").igMap({
+    series: [{
+        name: "sampleSeries",
+        type: "geographicContourLine",
+        fillScale: {
+                type: "value",
+                brushes: ["#3300CC", "#4775FF", "#0099CC", "#00CC99", "#33CC00", "#99CC00", "#CC9900", "#FFC20A", "#CC3300"]
+            }
+    }]
+});
+ 
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].fillScale;
+ 
+//Set
+$(".selector").igMap("option", "series", [{
+    name: "series1",
+    fillScale: {
+            type: "value",
+            brushes: ["#3300CC", "#4775FF", "#0099CC", "#00CC99", "#33CC00", "#99CC00", "#CC9900", "#FFC20A", "#CC3300"]
+        }
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="heatMaximum" type="number" defValue="50">
+          <description>
+            <en>Gets or sets the value that maps to the maximum heat color.</en>
+            <ja>最高熱色にマップする値を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        heatMaximum: 100
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].heatMaximum;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    heatMaximum: 100
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="heatMinimum" type="number" defValue="0">
+          <description>
+            <en>Gets or sets the density value that maps to the minimum heat color.</en>
+            <ja>最低熱色にマップする密度値を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        heatMinimum: 5
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].heatMinimum;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    heatMinimum: 5
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="highMemberPath" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the value mapping property for the current series object.</en>
+            <ja>現在のシリーズ オブジェクトの値マッピング プロパティを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        highMemberPath: "High"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].highMemberPath;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    highMemberPath: "High"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="ignoreFirst" type="number" defValue="0">
+          <description>
+            <en>Gets or sets the number of values to hide at the beginning of the indicator.</en>
+            <ja>インジケータの開始を非表示にするための値の数を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        ignoreFirst: 5
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].ignoreFirst;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    ignoreFirst: 5
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="labelMemberPath" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the Label mapping property for the current series object.</en>
+            <ja>現在のシリーズ オブジェクトのラベル マッピング プロパティを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        labelMemberPath: "Name"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].labelMemberPath;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    labelMemberPath: "Name"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="latitudeMemberPath" type="string" defValue="null">
+          <description>
+            <en>The name of the property of data source items which contains the latitude coordinate of the symbol.</en>
+            <ja>シンボルの緯度座標を含む、データ ソース項目のプロパティ名。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        latitudeMemberPath: "Latitude"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].latitudeMemberPath;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    latitudeMemberPath: "Latitude"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="legendItemBadgeTemplate" type="object" defValue="null">
+          <description>
+            <en>Gets or sets the LegendItemBadgeTemplate property.<![CDATA[<br/>]]>				The legend item badge is created according to the LegendItemBadgeTemplate on-demand by<![CDATA[<br/>]]>				the series object itself.<![CDATA[<br/>]]>				The provided object should have properties called render and optionally measure.<![CDATA[<br/>]]>				These are functions which will be called that will be called to handle the user specified custom rendering.<![CDATA[<br/>]]>				measure will be passed an object that looks like this:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					context: [either a DOM element or a CanvasContext2D depending on the particular template scenario],<![CDATA[<br/>]]>					width: [if value is present, specifies the available width, user may set to desired width for content],<![CDATA[<br/>]]>					height: [if value is present, specifies the available height, user may set to desired height for content],<![CDATA[<br/>]]>					isConstant: [user should set to true if desired with and height will always be the same for this template],<![CDATA[<br/>]]>					data: [if present, represents the contextual data for this template]<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>				render will be passed an object that looks like this:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					context: [either a DOM element or a CanvasContext2D depending on the particular template scenario],<![CDATA[<br/>]]>					xPosition: [if present, specifies the x position at which to render the content],<![CDATA[<br/>]]>					yPosition: [if present, specifies the y position at which to render the content],<![CDATA[<br/>]]>					availableWidth: [if present, specifies the available width in which to render the content],<![CDATA[<br/>]]>					availableHeight: [if present, specifies the available height in which to render the content],<![CDATA[<br/>]]>					data: [if present, specifies the data that is in context for this content],<![CDATA[<br/>]]>					isHitTestRender: [if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used]<![CDATA[<br/>]]>				}.</en>
+            <ja>LegendItemBadgeTemplate プロパティを取得または設定します。<![CDATA[<br/>]]>				凡例項目バッジは、LegendItemBadgeTemplate に従って、シリーズ オブジェクト自身によってオンデマンドで作成されます。 <![CDATA[<br/>]]>				オンデマンドで作成されます。<![CDATA[<br/>]]>				提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。<![CDATA[<br/>]]>				これらはユーザー指定のカスタム描画を処理するために呼び出される関数です。<![CDATA[<br/>]]>				measure は以下のようなオブジェクトを渡されます:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					context: [特定のテンプレートのシナリオに基づいて DOM 要素または CanvasContext2D のいずれか],<![CDATA[<br/>]]>					width: [値が存在する場合、使用可能な幅を指定します。ユーザーはコンテンツのために希望の幅を設定できます],<![CDATA[<br/>]]>					height: [値が存在する場合、使用可能な高さを指定します。ユーザーはコンテンツのために希望の高さを設定できます],<![CDATA[<br/>]]>					isConstant: [希望の幅と高さが常にこのテンプレートに対して同じである場合には、ユーザーは True に設定する必要があります],<![CDATA[<br/>]]>					data: [存在する場合、このテンプレートのコンテキストでを表します]<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>				render は以下のようなオブジェクトを渡されます:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					context: [特定のテンプレートのシナリオに基づいて DOM 要素または CanvasContext2D のいずれか],<![CDATA[<br/>]]>					xPosition: [存在する場合、コンテンツを描画する x 位置を指定します],<![CDATA[<br/>]]>					yPosition: [存在する場合、コンテンツを描画する y 位置を指定します],<![CDATA[<br/>]]>					availableWidth: [存在する場合、コンテンツを描画する使用可能な幅を指定します],<![CDATA[<br/>]]>					availableHeight: [存在する場合、コンテンツを描画する使用可能な高さを指定します],<![CDATA[<br/>]]>					data: [存在する場合、このコンテキストのためにコンテキストにあるデータを指定します],<![CDATA[<br/>]]>					isHitTestRender: [true の場合、これがヒットテストのために特別な描画パスであることを指定します。この場合データからのブラシを使用する必要があります]<![CDATA[<br/>]]>				}。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        legendItemBadgeTemplate: {
+            measure: function(measureInfo) {
+                measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+                measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+                measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+                measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+                measureInfo.data;       // if present, represents the contextual data for this template]
+            },
+            render: function (renderInfo) {
+                renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+                renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+                renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+                renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+                renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+                renderInfo.data;               //    if present, specifies the data that is in context for this content
+                renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+            }
+        }
+    }]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="legendItemTemplate" type="object" defValue="null">
+          <description>
+            <en>Gets or sets the LegendItemTemplate property.<![CDATA[<br/>]]>				The legend item control content is created according to the LegendItemTemplate on-demand by<![CDATA[<br/>]]>				the series object itself.<![CDATA[<br/>]]>				The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+            <ja>LegendItemTemplate プロパティを取得または設定します。<![CDATA[<br/>]]>				凡例項目コントロール コンテンツは、LegendItemTemplate に従って、シリーズ オブジェクト自身によってオンデマンドで作成されます。 <![CDATA[<br/>]]>				オンデマンドで作成されます。<![CDATA[<br/>]]>				提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        legendItemTemplate: {
+            measure: function(measureInfo) {
+                measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+                measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+                measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+                measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+                measureInfo.data;       // if present, represents the contextual data for this template]
+            },
+            render: function (renderInfo) {
+                renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+                renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+                renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+                renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+                renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+                renderInfo.data;               //    if present, specifies the data that is in context for this content
+                renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+            }
+        }
+    }]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="longitudeMemberPath" type="string" defValue="null">
+          <description>
+            <en>The name of the property of data source items which contains the longitude coordinate of the symbol.</en>
+            <ja>シンボルの経度座標を含む、データ ソース項目のプロパティ名。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        longitudeMemberPath: "Longitude"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].longitudeMemberPath;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    longitudeMemberPath: "Longitude"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="longPeriod" type="number" defValue="0">
+          <description>
+            <en>Gets or sets the short moving average period for the current AbsoluteVolumeOscillatorIndicator object.<![CDATA[<br/>]]>				The typical, and initial, value for long AVO periods is 30.</en>
+            <ja>現在の AbsoluteVolumeOscillatorIndicator オブジェクトの短い移動平均期間を取得または設定します。<![CDATA[<br/>]]>				長い AVO 期間の一般的な値かつ初期値は 30 です。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        longPeriod: 50
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].longPeriod;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    longPeriod: 50
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="lowMemberPath" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the value mapping property for the current series object.</en>
+            <ja>現在のシリーズ オブジェクトの値マッピング プロパティを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        lowMemberPath: "Low"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].lowMemberPath;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    lowMemberPath: "Low"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="markerBrush" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the brush that specifies how the current series object's marker interiors are painted.</en>
+            <ja>現在の系列オブジェクトのマーカーの内部をペイントする方法を指定するブラシを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        markerBrush: "blue"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].markerBrush;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    markerBrush: "blue"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="markerCollisionAvoidance" type="enumeration" defValue="none">
+          <choices>
+            <choice name="none" type="string">
+              <description>
+                <en>No collision avoidance is attempted.</en>
+                <ja>競合回避がありません。</ja>
+              </description>
+            </choice>
+            <choice name="omit" type="string">
+              <description>
+                <en>Markers that collide will be omitted.</en>
+                <ja>競合するマーカーを表示しません。</ja>
+              </description>
+            </choice>
+            <choice name="fade" type="string">
+              <description>
+                <en>Markers that collide will be faded in opacity.</en>
+                <ja>競合するマーカーの不透明度をフォードします。</ja>
+              </description>
+            </choice>
+            <choice name="omitAndShift" type="string">
+              <description>
+                <en>Markers that collide may be shifted or omitted.</en>
+                <ja>競合するマーカーを移動するか、表示しません。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets or sets the MarkerCollisionAvoidance.</en>
+            <ja>MarkerCollisionAvoidance を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        markerCollisionAvoidance: "fadeAndShift"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].markerCollisionAvoidance;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    markerCollisionAvoidance: "fadeAndShift"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="markerOutline" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the brush that specifies how the current series object's marker outlines are painted.</en>
+            <ja>現在のシリーズ オブジェクトのマーカーのアウトラインを塗りつぶす方法を指定するブラシを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        markerOutline: "black"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].markerOutline;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    markerOutline: "black"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="markerTemplate" type="object" defValue="null">
+          <description>
+            <en>Gets or sets the MarkerTemplate for the current series object.<![CDATA[<br/>]]>				The provided object should have properties called render and optionally measure.<![CDATA[<br/>]]>				These are functions which will be called that will be called to handle the user specified custom rendering.<![CDATA[<br/>]]>				measure will be passed an object that looks like this:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					context: [either a DOM element or a CanvasContext2D depending on the particular template scenario],<![CDATA[<br/>]]>					width: [if value is present, specifies the available width, user may set to desired width for content],<![CDATA[<br/>]]>					height: [if value is present, specifies the available height, user may set to desired height for content],<![CDATA[<br/>]]>					isConstant: [user should set to true if desired with and height will always be the same for this template],<![CDATA[<br/>]]>					data: [if present, represents the contextual data for this template]<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>				render will be passed an object that looks like this:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					context: [either a DOM element or a CanvasContext2D depending on the particular template scenario],<![CDATA[<br/>]]>					xPosition: [if present, specifies the x position at which to render the content],<![CDATA[<br/>]]>					yPosition: [if present, specifies the y position at which to render the content],<![CDATA[<br/>]]>					availableWidth: [if present, specifies the available width in which to render the content],<![CDATA[<br/>]]>					availableHeight: [if present, specifies the available height in which to render the content],<![CDATA[<br/>]]>					data: [if present, specifies the data that is in context for this content],<![CDATA[<br/>]]>					isHitTestRender: [if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used]<![CDATA[<br/>]]>				}.</en>
+            <ja>現在のシリーズ オブジェクトの MarkerTemplate を取得または設定します。<![CDATA[<br/>]]>				提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。<![CDATA[<br/>]]>				これらはユーザー指定のカスタム描画を処理するために呼び出される関数です。<![CDATA[<br/>]]>				measure は以下のようなオブジェクトを渡されます:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					context: [特定のテンプレートのシナリオに基づいて DOM 要素または CanvasContext2D のいずれか],<![CDATA[<br/>]]>					width: [値が存在する場合、使用可能な幅を指定します。ユーザーはコンテンツのために希望の幅を設定できます],<![CDATA[<br/>]]>					height: [値が存在する場合、使用可能な高さを指定します。ユーザーはコンテンツのために希望の高さを設定できます],<![CDATA[<br/>]]>					isConstant: [希望の幅と高さが常にこのテンプレートに対して同じである場合には、ユーザーは True に設定する必要があります],<![CDATA[<br/>]]>					data: [存在する場合、このテンプレートのコンテキストでを表します]<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>				render は以下のようなオブジェクトを渡されます:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					context: [特定のテンプレートのシナリオに基づいて DOM 要素または CanvasContext2D のいずれか],<![CDATA[<br/>]]>					xPosition: [存在する場合、コンテンツを描画する x 位置を指定します],<![CDATA[<br/>]]>					yPosition: [存在する場合、コンテンツを描画する y 位置を指定します],<![CDATA[<br/>]]>					availableWidth: [存在する場合、コンテンツを描画する使用可能な幅を指定します],<![CDATA[<br/>]]>					availableHeight: [存在する場合、コンテンツを描画する使用可能な高さを指定します],<![CDATA[<br/>]]>					data: [存在する場合、このコンテキストのためにコンテキストにあるデータを指定します],<![CDATA[<br/>]]>					isHitTestRender: [true の場合、これがヒットテストのために特別な描画パスであることを指定します。この場合データからのブラシを使用する必要があります]<![CDATA[<br/>]]>				}。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        markerTemplate: {
+            measure: function(measureInfo) {
+                measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+                measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+                measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+                measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+                measureInfo.data;       // if present, represents the contextual data for this template]
+            },
+            render: function (renderInfo) {
+                renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+                renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+                renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+                renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+                renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+                renderInfo.data;               //    if present, specifies the data that is in context for this content
+                renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+            }
+        }
+    }]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="markerType" type="enumeration" defValue="none">
+          <choices>
+            <choice name="unset" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+            <choice name="none" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+            <choice name="automatic" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+            <choice name="circle" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+            <choice name="triangle" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+            <choice name="pyramid" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+            <choice name="square" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+            <choice name="diamond" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+            <choice name="pentagon" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+            <choice name="hexagon" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+            <choice name="tetragram" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+            <choice name="pentagram" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+            <choice name="hexagram" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets or sets the marker type for the current series object.				If the MarkerTemplate property is set, the setting of the MarkerType property will be ignored.</en>
+            <ja>現在のシリーズ オブジェクトにマーカー タイプを取得または設定します。MarkerTemplate プロパティが設定された場合、MarkerType プロパティの設定は無視されます。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        markerType: "square"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].markerType;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    markerType: "square"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="maximumMarkers" type="number" defValue="400">
+          <description>
+            <en>Gets or sets the maximum number of markerItems displayed by the current series.<![CDATA[<br/>]]>				If more than the specified number of markerItems are visible, the series will automatically<![CDATA[<br/>]]>				choose a representative set.</en>
+            <ja>現在の系列によって表示される markerItems の最大数を取得または設定します。<![CDATA[<br/>]]>				指定した数を超える markerItems が表示されている場合、シリーズは代表的なセットを<![CDATA[<br/>]]>				自動的に選択します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        maximumMarkers: 150
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].maximumMarkers;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    maximumMarkers: 150
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="mouseOverEnabled" type="bool" defValue="false">
+          <description>
+            <en>Gets or sets the whether the map reacts to mouse move events.</en>
+            <ja>マップがマウス移動イベントに反応するかどうかを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        mouseOverEnabled: true
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].mouseOverEnabled;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    mouseOverEnabled: true
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="name" type="string" defValue="null">
+          <description>
+            <en>The unique identifier of the series.</en>
+            <ja>シリーズの一意の識別子。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        name: "seriesName"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].name;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    name: "seriesName"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="negativeBrush" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the brush to use for negative portions of the series.</en>
+            <ja>系列の負の領域を描画するブラシを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        negativeBrush: "red"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].negativeBrush;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    negativeBrush: "red"
+}]);
+
+          ]]></codeSamples>
+        </option>
+        <option name="openMemberPath" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the value mapping property for the current series object.</en>
+            <ja>現在のシリーズ オブジェクトの値マッピング プロパティを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        openMemberPath: "Open"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].openMemberPath;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    openMemberPath: "Open"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="outline" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the brush to use for the outline of the series.<![CDATA[<br/>]]>				Some series types, such as LineSeries, do not display outlines.</en>
+            <ja>シリーズのアウトラインを描画するブラシを取得または設定します。<![CDATA[<br/>]]>				LineSeries など、一部の Series タイプでは、輪郭が表示されません。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        outline: "black"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].outline;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    outline: "black"
+}]);
+
+          ]]></codeSamples>
+        </option>
+        <option name="period" type="number" defValue="0">
+          <description>
+            <en>Gets or sets the moving average period for the current AverageDirectionalIndexIndicator object.<![CDATA[<br/>]]>				The typical, and initial, value for AverageDirectionalIndexIndicator periods is 14.</en>
+            <ja>現在の AverageDirectionalIndexIndicator オブジェクトの移動平均期間を取得または設定します。<![CDATA[<br/>]]>				AverageDirectionalIndexIndicator 期間の一般的な値かつ初期値は 14 です。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        period: 45
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].period;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    period: 45
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="progressiveLoad" type="bool" defValue="true">
+          <description>
+            <en>Gets or sets the whether to progressively load the data into the map.</en>
+            <ja>マップへデータを徐々に読み込むかどうかを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        progressiveLoad: false
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].progressiveLoad;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    progressiveLoad: false
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="radiusMemberPath" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the radius mapping property for the current series object.</en>
+            <ja>現在の系列オブジェクトの半径マッピング プロパティを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        radiusMemberPath: "Sales"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].radiusMemberPath;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    radiusMemberPath: "Sales"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="radiusScale" type="object" defValue="null">
+          <description>
+            <en>Gets or sets the radius size scale for the bubbles.</en>
+            <ja>バブルの半径サイズ スケールを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        radiusScale: 0.8
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].radiusScale;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    radiusScale: 0.8
+}]);
+
+          ]]></codeSamples>
+        </option>
+        <option name="remove" type="bool" defValue="false">
+          <description>
+            <en>Set to true in order to have an existing series removed from the map, by name.</en>
+            <ja>マップから依存のシリーズを名前によって削除するには、true に設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "series1",
+    remove: true
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="resolution" type="number" defValue="1">
+          <description>
+            <en>Gets or sets the current series object's rendering resolution.</en>
+            <ja>現在のシリーズ オブジェクトのレンダリング解像度を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        resolution: 300
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].resolution;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    resolution: true
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="responseDataKey" type="string" defValue="null">
+          <description>
+            <en>See $.ig.DataSource. Specifies the name of the property in which data records are held if the response is wrapped.</en>
+            <ja>$.ig.DataSource を参照してください。応答がラップされる場合に、データ レコードが保持されるプロパティの名前を指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        responseDataKey: "Results"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].responseDataKey;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    responseDataKey: "Results"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="shapeDataSource" type="string" defValue="null">
+          <description>
+            <en>The triangulated file source URI or an instance of $.ig.ShapeDataSource.</en>
+            <ja>三通貨換算されたファイル ソース URI または $.ig.ShapeDataSource のインスタンス。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        shapeDataSource: "ShapeData.shp"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].shapeDataSource;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    shapeDataSource: "ShapeData.shp"
+}]);
+
+          ]]></codeSamples>
+        </option>
+        <option name="shapeFilterResolution" type="number" defValue="2">
+          <description>
+            <en>Gets or sets the resolution at which to filter out shapes in the series.<![CDATA[<br/>]]>				For example, if the shapeFilterResolution is set to 3, then elements with a bounding rectangle smaller than 3 X 3 pixels will be filtered out.</en>
+            <ja>シリーズの図形をフィルターする解像度を取得または設定します。  <![CDATA[<br/>]]>				たとえば、shapeFilterResolution を 3 に設定すると、 3 X 3 ピクセルより小さい境界四角形の要素がフィルターされます。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        shapeFilterResolution: 50
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].shapeFilterResolution;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    shapeFilterResolution: 50
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="shapeMemberPath" type="string" defValue="null">
+          <description>
+            <en>The name of the property on data source items which, for each shape, contains a list of points to be converted to a polygon.<![CDATA[<br/>]]>				To be consistent with the Shapefile technical description, it is expected that each list of points is defined as an IEnumerable of IEnumerable of Point, or in other words, a list of lists of points.</en>
+            <ja>各形状に対して、多角形に変換されるポイントのリストを含むデータ ソース項目のプロパティ名。<![CDATA[<br/>]]>				シェイプ ファイルに関する詳細説明に一致するように、ポイントの各リストを Point の IEnumerable の IEnumerable、言い換えれば、ポイント リストのリストとして定義します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        shapeMemberPath: "points"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].shapeMemberPath;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    shapeMemberPath: "points"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="shapeStyle" type="object" defValue="null">
+          <description>
+            <en>The default style to apply to all Shapes in the series.</en>
+            <ja>系列のすべての図形に適用するデフォルト スタイル。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        shapeStyle: {
+            fill: "blue",
+            stroke: "black"
+        }
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].shapeStyle;
+
+//Set
+$(".selector").igMap("option", "series", [{
+    name: "seriesName",
+    shapeStyle: {
+        fill: "blue",
+        stroke: "black"
+    }
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="shapeStyleSelector" type="object" defValue="null">
+          <description>
+            <en>The StyleSelector which is used to select a style for each Shape.</en>
+            <ja>各図形のスタイルを選択するために使用される StyleSelector。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        shapeStyleSelector: {
+			selectStyle = function (shapeData, o) {
+                var shapeID = shapeData.fields.item("ID");
+				return {
+					fill: "blue",
+					stroke: "black"
+				};
+            }
+		}
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].shapeStyleSelector;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    shapeStyleSelector: {
+		selectStyle = function (shapeData, o) {
+			var shapeID = shapeData.fields.item("ID");
+			return {
+				fill: "blue",
+				stroke: "black"
+			};
+		}
+	}
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="shortPeriod" type="number" defValue="0">
+          <description>
+            <en>Gets or sets the short moving average period for the current AbsoluteVolumeOscillatorIndicator object.<![CDATA[<br/>]]>				The typical, and initial, value for short AVO periods is 10.</en>
+            <ja>現在の AbsoluteVolumeOscillatorIndicator オブジェクトの短い移動平均期間を取得または設定します。<![CDATA[<br/>]]>				短い AVO 期間の一般的な値かつ初期値は 10 です。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        shortPeriod: 15
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].shortPeriod;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    shortPeriod: 15
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="showTooltip" type="bool" defValue="false">
+          <description>
+            <en>Whether the map should render a tooltip.</en>
+            <ja>マップがツールチップを描画するかどうか。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        showTooltip: true
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].showTooltip;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    showTooltip: true
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="splineType" type="enumeration" defValue="natural">
+          <choices>
+            <choice name="natural" type="string">
+              <description>
+                <en>Calculates the spline using a natural spline calculation formula.</en>
+                <ja>自然スプライン計算数式を使用することによってスプラインを計算します。</ja>
+              </description>
+            </choice>
+            <choice name="clamped" type="string">
+              <description>
+                <en>Calculated the spline using a clamped spline calculation formula.</en>
+                <ja>固定スプライン計算数式を使用することによってスプラインを計算します。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets or sets the type of spline to be rendered.</en>
+            <ja>描画されるスプラインのタイプを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        splineType: "clamped"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].splineType;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    splineType: "clamped"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="stiffness" type="number" defValue="0.5">
+          <description>
+            <en>Gets or sets the Stiffness property.</en>
+            <ja>Stiffness プロパティを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        stiffness: 0.8
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].stiffness;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    stiffness: 0.8
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="thickness" type="number" defValue="0">
+          <description>
+            <en>Gets or sets the width of the current series object's line thickness.</en>
+            <ja>現在のシリーズ オブジェクトの線の太さの幅を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        thickness: 2
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].thickness;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    thickness: 2
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="title" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the Title property.<![CDATA[<br/>]]>				The legend item control is created according to the Title on-demand by<![CDATA[<br/>]]>				the series object itself.</en>
+            <ja>Title プロパティを取得または設定します。<![CDATA[<br/>]]>				凡例項目コントロールは、Title に従って、シリーズ オブジェクト自身によってオンデマンドで作成されます。 <![CDATA[<br/>]]>				オンデマンドで作成されます。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        title: "Sales"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].title;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    title: "Sales"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="transitionDuration" type="number" defValue="0">
+          <description>
+            <en>Gets or sets the duration of the current series's morph.</en>
+            <ja>現在の系列のモーフィングの期間を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        transitionDuration: 500
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].transitionDuration;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    transitionDuration: 500
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="trendLineBrush" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the brush to use to draw the trend line.</en>
+            <ja>トレンドラインを描画するブラシを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        trendLineBrush: "green"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].trendLineBrush;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    trendLineBrush: "green"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="trendLinePeriod" type="number" defValue="7">
+          <description>
+            <en>Gets or sets the moving average period for the current scatter series object.<![CDATA[<br/>]]>				The typical, and initial, value for trend line period is 7.</en>
+            <ja>現在の散布シリーズ オブジェクトの移動平均期間を取得または設定します。<![CDATA[<br/>]]>				トレンド折れ線の範囲の標準/初期値は 7 です。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        trendLinePeriod: 20
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].trendLinePeriod;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    trendLinePeriod: 20
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="trendLineThickness" type="number" defValue="1.5">
+          <description>
+            <en>Gets or sets the thickness of the current scatter series object's trend line.</en>
+            <ja>現在の散布シリーズ オブジェクトのトレンド ラインの太さを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        trendLineThickness: 3
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].trendLineThickness;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    trendLineThickness: 3
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="trendLineType" type="enumeration" defValue="none">
+          <choices>
+            <choice name="none" type="string">
+              <description>
+                <en>No trendline should display.</en>
+                <ja>トレンド折れ線を表示しません。</ja>
+              </description>
+            </choice>
+            <choice name="linearFit" type="string">
+              <description>
+                <en>Linear fit.</en>
+                <ja>リニア フィット。</ja>
+              </description>
+            </choice>
+            <choice name="quadraticFit" type="string">
+              <description>
+                <en>Quadratic polynomial fit.</en>
+                <ja>二次多項式フィット。</ja>
+              </description>
+            </choice>
+            <choice name="cubicFit" type="string">
+              <description>
+                <en>Cubic polynomial fit.</en>
+                <ja>三次多項式フィット。</ja>
+              </description>
+            </choice>
+            <choice name="quarticFit" type="string">
+              <description>
+                <en>Quartic polynomial fit.</en>
+                <ja>四次多項式フィット。</ja>
+              </description>
+            </choice>
+            <choice name="quinticFit" type="string">
+              <description>
+                <en>Quintic polynomial fit.</en>
+                <ja>五次多項式フィット。</ja>
+              </description>
+            </choice>
+            <choice name="logarithmicFit" type="string">
+              <description>
+                <en>Logarithmic fit.</en>
+                <ja>対数フィット。</ja>
+              </description>
+            </choice>
+            <choice name="exponentialFit" type="string">
+              <description>
+                <en>Exponential fit.</en>
+                <ja>指数フィット。</ja>
+              </description>
+            </choice>
+            <choice name="powerLawFit" type="string">
+              <description>
+                <en>Powerlaw fit.</en>
+                <ja>べき乗フィット。</ja>
+              </description>
+            </choice>
+            <choice name="simpleAverage" type="string">
+              <description>
+                <en>Simple moving average.</en>
+                <ja>単純移動平均。</ja>
+              </description>
+            </choice>
+            <choice name="exponentialAverage" type="string">
+              <description>
+                <en>Exponential moving average.</en>
+                <ja>指数移動平均。</ja>
+              </description>
+            </choice>
+            <choice name="modifiedAverage" type="string">
+              <description>
+                <en>Modified moving average.</en>
+                <ja>変更された移動平均。</ja>
+              </description>
+            </choice>
+            <choice name="cumulativeAverage" type="string">
+              <description>
+                <en>Cumulative moving average.</en>
+                <ja>累積移動平均。</ja>
+              </description>
+            </choice>
+            <choice name="weightedAverage" type="string">
+              <description>
+                <en>Weighted moving average.</en>
+                <ja>加重移動平均。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets or sets the trend type for the current scatter series.</en>
+            <ja>現在の散布シリーズのトレンド タイプを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        trendLineType: "logarithmicFit"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].trendLineType;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    trendLineType: "logarithmicFit"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="trendLineZIndex" type="number" defValue="1001">
+          <description>
+            <en>Gets or sets the Z-Index of the trend line.  Values greater than 1000 will result in the trend line being rendered in front of the series data.</en>
+            <ja>近似曲線の z インデックスを取得または設定します。1000 より大きい値を指定すると、トレンド折れ線が系列データの前に描画されます。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        trendLineZIndex: 500
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].trendLineZIndex;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    trendLineZIndex: 500
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="trianglesSource" type="object" defValue="null">
+          <description>
+            <en>The source of triangulation data.<![CDATA[<br/>]]>				This property is optional.  If it is left as null, the triangulation will be created based on the items in the data source.  Triangulation is a demanding operation, so the runtime performance will be better when specifying a TriangulationSource, especially when a large number of data items are present.</en>
+            <ja>三角形分割データのソース。<![CDATA[<br/>]]>				このプロパティはオプションです。これが null として残された場合、三角形分割はデータ ソースの項目に基づいて作成されます。三角形分割は要求の厳しい操作であるため、特に多数のデータ項目が存在する場合に TriangulationSource を指定するとランタイムの実行が改善されます。</ja>
+          </description>
+          <codeSamples><![CDATA[
+var data = [
+    { longitude: 0, latitude: 0, value: 1 },
+    { longitude: 50, latitude: 0, value: 2 },
+    { longitude: 50, latitude: 50, value: 3 },
+    { longitude: 0, latitude: 50, value: 1 }
+];
+
+// Initialization
+$("#map").igMap({
+    series: [{
+        name: "series1",
+        type: "geographicScatterArea",
+        latitudeMemberPath: "latitude",
+        longitudeMemberPath: "longitude",
+        colorMemberPath: "value",
+        colorScale: {
+            minimumValue: 1,
+            interpolationMode: "select",
+            palette: ["darkgreen", "green", 'limegreen', 'lightgreen']
+        },
+        trianglesSource: data
+    }]
+});
+
+// Get
+var series = $(".selector").igMap("option", "series");
+series[0].trianglesSource;
+
+// Set
+$(".selector").igMap("option", "series", [{
+    name: "series1",
+    type: "geographicScatterArea",
+    latitudeMemberPath: "latitude",
+    longitudeMemberPath: "longitude",
+    colorMemberPath: "value",
+    colorScale: {
+        minimumValue: 1,
+        interpolationMode: "select",
+        palette: ["darkgreen", "green", 'limegreen', 'lightgreen']
+    },
+    trianglesSource: data
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="triangleVertexMemberPath1" type="string" defValue="null">
+          <description>
+            <en>The name of the property of the TrianglesSource items which, for each triangle, contains the index of the first vertex point in the data source.</en>
+            <ja>各三角形に対してデータ ソースの最初の頂点のインデックスを含む、TrianglesSource 項目のプロパティ名。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        triangleVertexMemberPath1: "v1"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].triangleVertexMemberPath1;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    triangleVertexMemberPath1: "v1"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="triangleVertexMemberPath2" type="string" defValue="null">
+          <description>
+            <en>The name of the property of the TrianglesSource items which, for each triangle, contains the index of the second vertex point in the data source.</en>
+            <ja>各三角形に対してデータ ソースの 2 番目の頂点のインデックスを含む、TrianglesSource 項目のプロパティ名。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        triangleVertexMemberPath2: "v2"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].triangleVertexMemberPath2;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    triangleVertexMemberPath2: "v2"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="triangleVertexMemberPath3" type="string" defValue="null">
+          <description>
+            <en>The name of the property of the TrianglesSource items which, for each triangle, contains the index of the third vertex point in the data source.</en>
+            <ja>各三角形に対してデータ ソースの 3 番目の頂点のインデックスを含む、TrianglesSource 項目のプロパティ名。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        triangleVertexMemberPath3: "v3"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].triangleVertexMemberPath3;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    triangleVertexMemberPath3: "v3"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="triangulationDataSource" type="string" defValue="null">
+          <description>
+            <en>The triangulated file source URI or an instance of $.ig.TriangulationDataSource.</en>
+            <ja>三通貨換算されたファイル ソース URI または $.ig.TriangulationDataSource のインスタンス。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        triangulationDataSource: "Triangulation.itf"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].triangulationDataSource;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    triangulationDataSource: "Triangulation.itf"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="type" type="enumeration" defValue="null">
+          <choices>
+            <choice name="geographicSymbolSeries" type="string">
+              <description>
+                <en>Specify the series as geographic Symbol Series series.</en>
+                <ja>地理的シンボル シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="geographicPolyLine" type="string">
+              <description>
+                <en>Specify the series as geographic Polyline series.</en>
+                <ja>地理的ポリライン シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="geographicScatterArea" type="string">
+              <description>
+                <en>Specify the series as geographic Scatter Area series.</en>
+                <ja>地理的スキャッター エリア シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="geographicShape" type="string">
+              <description>
+                <en>Specify the series as geographic Shape series.</en>
+                <ja>地理的図形シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="geographicContourLine" type="string">
+              <description>
+                <en>Specify the series as geographic Contour Line series.</en>
+                <ja>地理的等高線シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="geographicHighDensityScatter" type="string">
+              <description>
+                <en>Specify the series as geographic High Density Scatter series.</en>
+                <ja>地理的高密度散布シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+            <choice name="geographicProportionalSymbol" type="string">
+              <description>
+                <en>Specify the series as geographic Proportional Symbol series.</en>
+                <ja>地理的比例記号シリーズとしてシリーズを指定します。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Type of the series.</en>
+            <ja>シリーズのタイプ。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        type: "geographicPolyLine"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].type;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    type: "geographicPolyLine"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="unknownValuePlotting" type="enumeration" defValue="dontPlot">
+          <choices>
+            <choice name="linearInterpolate" type="string">
+              <description>
+                <en>Plot the unknown value as the midpoint between surrounding known values using linear interpolation.</en>
+                <ja>線形補間を使用すると、不明な値を囲む定義した値の中にプロットします。</ja>
+              </description>
+            </choice>
+            <choice name="dontPlot" type="string">
+              <description>
+                <en>Do not plot the unknown value on the map.</en>
+                <ja>不明な値はマップにプロットしません。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Determines how unknown values will be plotted on the map. Null and Double.NaN are two examples of unknown values.</en>
+            <ja>不明な値をマップでプロットする方法を決定します。null および Double.NaN は不明な値の例です。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        unknownValuePlotting: "linearInterpolate"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].unknownValuePlotting;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    unknownValuePlotting: "linearInterpolate"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="useBruteForce" type="bool" defValue="false">
+          <description>
+            <en>Gets or sets the whether to use use brute force mode.</en>
+            <ja>ブルート フォース モードを使用するかどうかを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        useBruteForce: true
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].useBruteForce;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    useBruteForce: true
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="useCartesianInterpolation" type="bool" defValue="true">
+          <description>
+            <en>Gets or sets whether Cartesian Interpolation should be used rather than Archimedian<![CDATA[<br/>]]>				spiral based interpolation.</en>
+            <ja>Archimedian の代わりにデカルト補間を使用するかどうかを取得または設定します <![CDATA[<br/>]]>				スパイラル ベース補間。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        useCartesianInterpolation: false
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].useCartesianInterpolation;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    useCartesianInterpolation: false
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="useSquareCutoffStyle" type="bool" defValue="false">
+          <description>
+            <en>Gets or sets the whether to use squares when halting a render traversal rather than the shape of the coalesced area.</en>
+            <ja>描画トラバーサルを中止する際に、結合領域の図形の代わりに四角を使用するかどうかを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        useSquareCutoffStyle: true
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].useSquareCutoffStyle;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    useSquareCutoffStyle: true
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="valueMemberPath" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the item path that provides the values for the current series.</en>
+            <ja>現在のシリーズの値を提供する項目パスを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        valueMemberPath: "Population"
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].valueMemberPath;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    valueMemberPath: "Population"
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="valueResolver" type="object" defValue="null">
+          <description>
+            <en>Gets or sets the ContourValueResolver used to determine the numeric values of contours.</en>
+            <ja>等高線の数値を決定するために使用される ContourValueResolver を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: {
+        valueResolver: {
+            type: "linear",
+            valueCount: 300
+        }
+    }
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series.valueResolver;
+
+//Set
+$(".selector").igMap("option", "series", {
+    valueResolver: {
+            type: "linear",
+            valueCount: 300
+        }
+});
+          ]]></codeSamples>
+        </option>
+        <option name="visibleFromScale" type="number" defValue="0">
+          <description>
+            <en>The minimum scale at which this series becomes visible.<![CDATA[<br/>]]>				The default value for this property is 1.0, which means the series will always be visible.  At a VisibleFromScale setting of 0.0, the series will never be visible.  At a VisibleFromScale setting of 0.5, the series will be visible as long as the map is zoomed in to at least 200%.</en>
+            <ja>このシリーズが表示される最小スケール。<![CDATA[<br/>]]>				このプロパティのデフォルト値は 1.0 で、シリーズが常に表示されることを示します。VisibleFromScale の設定が 0.0 の場合、シリーズは決して表示されません。VisibleFromScale の設定が 0.5 の場合、マップが少なくとも 200% まで拡大表示されている限りシリーズは表示されます。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        visibleFromScale: 0.5
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].visibleFromScale;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    visibleFromScale: 0.5
+}]);
+          ]]></codeSamples>
+        </option>
+        <option name="volumeMemberPath" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the volume mapping property for the current series object.</en>
+            <ja>現在のシリーズ オブジェクトの出来高マッピング プロパティを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialization
+$("#map").igMap({
+    series: [{
+        volumeMemberPath: Sales
+    }]
+});
+
+//Get
+var series = $(".selector").igMap("option", "series");
+series[0].volumeMemberPath;
+
+//Set
+$(".selector").igMap("option", "series", [{
+	name: "seriesName",
+    volumeMemberPath: Sales
+}]);
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="squareMarkerTemplate" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the template to use for square markers on the map.<![CDATA[<br/>]]>			Defines the marker template used for<![CDATA[<br/>]]>			series with a marker type of square.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+        <ja>マップに四角マーカーを使用するためのテンプレートを取得または設定します。<![CDATA[<br/>]]>			マーカー タイプが<![CDATA[<br/>]]>			square のシリーズで使用されるマーカー テンプレートを定義します。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    squareMarkerTemplate: {
+        measure: function(measureInfo) {
+            measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+            measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+            measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+            measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+            measureInfo.data;       // if present, represents the contextual data for this template]
+        },
+        render: function (renderInfo) {
+            renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+            renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+            renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+            renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+            renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+            renderInfo.data;               //    if present, specifies the data that is in context for this content
+            renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+        }
+    }
+});
+      ]]></codeSamples>
+    </option>
+    <option name="tetragramMarkerTemplate" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the template to use for tetragram markers on the map.<![CDATA[<br/>]]>			Defines the marker template used for<![CDATA[<br/>]]>			series with a marker type of tetragram.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+        <ja>マップに星形四角形マーカーを使用するためのテンプレートを取得または設定します。<![CDATA[<br/>]]>			マーカー タイプが<![CDATA[<br/>]]>			tetragram のシリーズで使用されるマーカー テンプレートを定義します。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    tetragramMarkerTemplate: {
+        measure: function(measureInfo) {
+            measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+            measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+            measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+            measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+            measureInfo.data;       // if present, represents the contextual data for this template]
+        },
+        render: function (renderInfo) {
+            renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+            renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+            renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+            renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+            renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+            renderInfo.data;               //    if present, specifies the data that is in context for this content
+            renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+        }
+    }
+});
+      ]]></codeSamples>
+    </option>
+    <option name="theme" type="string" defValue="c">
+      <description>
+        <en>The swatch used to style this widget.</en>
+        <ja>このウィジェットをスタイルするために使用される見本。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    theme: "metro"
+});
+ 
+//Get
+var theme = $(".selector").igMap("option", "theme");
+      ]]></codeSamples>
+    </option>
+    <option name="triangleMarkerTemplate" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the template to use for triangle markers on the map.<![CDATA[<br/>]]>			Defines the marker template used for<![CDATA[<br/>]]>			series with a marker type of triangle.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+        <ja>マップに三角形マーカーを使用するためのテンプレートを取得または設定します。<![CDATA[<br/>]]>			マーカー タイプが<![CDATA[<br/>]]>			triangle のシリーズで使用されるマーカー テンプレートを定義します。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igMap({
+    triangleMarkerTemplate: {
+        measure: function(measureInfo) {
+            measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+            measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+            measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+            measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+            measureInfo.data;       // if present, represents the contextual data for this template]
+        },
+        render: function (renderInfo) {
+            renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+            renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+            renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+            renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+            renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+            renderInfo.data;               //    if present, specifies the data that is in context for this content
+            renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+        }
+    }
+});
+      ]]></codeSamples>
+    </option>
+    <option name="useTiledZooming" type="bool" defValue="false">
+      <description>
+        <en>Sets whether the series viewer should use cached tiles during zooms rather than the default live content.</en>
+        <ja>シリーズ ビューアーがデフォルト ライブ コンテンツではなくキャッシュ タイルを使用するどうかを設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igMap({
+    useTiledZooming: true
+});
+ 
+//Get
+var useTiledZooming = $(".selector").igMap("option", "useTiledZooming");
+
+//Set
+$(".selector").igMap("option", "useTiledZooming", true);
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The widget width can be set in pixels (px) and percentage (%).</en>
+            <ja>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The widget width can be set as a number.</en>
+            <ja>ウィジェット幅は数値として設定できます。</ja>
+          </description>
+        </type>
+      </choices>
+      <description>
+        <en>The width of the map. It can be set as a number in pixels, string (px) or percentage (%).</en>
+        <ja>マップの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    width: 250
+});
+ 
+//  Get
+var width = $(".selector").igMap("option", "width");
+ 
+//  Set
+$(".selector").igMap("option", "width", 250);
+      ]]></codeSamples>
+    </option>
+    <option name="windowPositionHorizontal" type="number" defValue="0">
+      <description>
+        <en>A number between 0 and 1 determining the position of the horizontal scroll.<![CDATA[<br/>]]>			This property is effectively a shortcut to the X position of the WindowRect property.</en>
+        <ja>水平スクロールの位置を決定する 0 ～ 1 の数。<![CDATA[<br/>]]>			このプロパティは WindowRect プロパティの X 位置へのショートカットと同じです。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    windowPositionHorizontal: 0.25
+});
+ 
+//  Get
+var windowPositionHorizontal = $(".selector").igMap("option", "windowPositionHorizontal");
+ 
+//  Set
+$(".selector").igMap("windowPositionHorizontal", 0.25);
+      ]]></codeSamples>
+    </option>
+    <option name="windowPositionVertical" type="number" defValue="0">
+      <description>
+        <en>A number between 0 and 1 determining the position of the vertical scroll.<![CDATA[<br/>]]>			This property is effectively a shortcut to the Y position of the WindowRect property.</en>
+        <ja>垂直スクロールの位置を決定する 0 ～ 1 の数。<![CDATA[<br/>]]>			このプロパティは WindowRect プロパティの Y 位置へのショートカットと同じです。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    windowPositionVertical: 0.25
+});
+ 
+//  Get
+var windowPositionVertical = $(".selector").igMap("option", "windowPositionVertical");
+ 
+//  Set
+$(".selector").igMap("windowPositionVertical", 0.25);
+      ]]></codeSamples>
+    </option>
+    <option name="windowRect" type="object" defValue="null">
+      <description>
+        <en>A rectangle representing the portion of the map currently in view.<![CDATA[<br/>]]>			A rectangle at X=0, Y=0 with a Height and Width of 1 implies the entire plotting area is in view.  A Height and Width of .5 would imply that the view is halfway zoomed in.<![CDATA[<br/>]]>			The provided object should have numeric properties called left, top, width and height.</en>
+        <ja>現在表示されているマップ部分を表す矩形。<![CDATA[<br/>]]>			X = 0、Y = 0、Height および Width が 1 に設定される矩形の場合、プロット可能な領域はすべて表示されていることを意味します。Height および Width は .5 に設定される場合、表示は半分ズームしています。<![CDATA[<br/>]]>			提供されたオブジェクトは、left、top、width および height と呼ばれる数値プロパティを持っている必要があります。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//    Initialization
+$(".selector").igMap({
+  windowRect: 
+      {
+          left: 0,
+          top: 0,
+          width: 0.5,
+          height: 0.5
+      }
+});
+   
+//    Get
+var windowRect = $(".selector").igMap("option", "windowRect");
+   
+//    Set
+$(".selector").igMap("windowRect", 
+  {
+    left: 0,
+    top: 0,
+    width: 0.5,
+    height: 0.5
+});
+      ]]></codeSamples>
+    </option>
+    <option name="windowRectMinWidth" type="number" defValue="0">
+      <description>
+        <en>Sets or gets the minimum width that the window rect is allowed to reach before being clamped.<![CDATA[<br/>]]>			Decrease this value if you want to allow for further zooming into the viewer.<![CDATA[<br/>]]>			If this value is lowered too much it can cause graphical corruption due to floating point arithmetic inaccuracy.</en>
+        <ja>ウィンドウ矩形が固定される前に到達できる最低幅を設定または取得します。<![CDATA[<br/>]]>			ビューアーにさらにズームできるようにする場合はこの値を減らします。<![CDATA[<br/>]]>			この値が低すぎると、浮動小数点演算が正確でなくなるため、グラフィックが破損する場合があります。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Initialization
+$(".selector").igMap({
+    windowRectMinWidth: 0.5
+});
+
+// Get
+var windowRectMinWidth = $(".selector").igMap("option", "windowRectMinWidth");
+
+// Set
+$(".selector").igMap("option", "windowRectMinWidth", 0.5);
+      ]]></codeSamples>
+    </option>
+    <option name="windowResponse" type="enumeration" defValue="null">
+      <choices>
+        <choice name="deferred" type="string">
+          <description>
+            <en>Defer the view update until after the user action is complete.</en>
+            <ja>ユーザー アクションが完了してからビューの更新を開始します。</ja>
+          </description>
+        </choice>
+        <choice name="immediate" type="string">
+          <description>
+            <en>Update the view immediately while the user action is happening.</en>
+            <ja>ユーザー アクションの発生と同時にビューを更新します。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>			The response to user panning and zooming: whether to update the view immediately while the user action is happening, or to defer the update to after the user action is complete.  The user action will be an action such as a mouse drag which causes panning and/or zooming to occur.</en>
+        <ja>			ユーザー パンニングおよびズーミングに応答します。ユーザー操作が発生しているときにビューを直ちに更新、あるいはユーザー操作が完了した後まで遅延するかどうか。ユーザー操作は、パンニングやズームを発生させるマウスドラッグなどの操作です。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialization
+$(".selector").igMap({
+    windowResponse: "immediate"
+});
+ 
+//  Get
+var windowResponse = $(".selector").igMap("option", "windowResponse");
+ 
+//  Set
+$(".selector").igMap("option", "windowResponse", "immediate");
+      ]]></codeSamples>
+    </option>
+    <option name="windowScale" type="number" defValue="1">
+      <description>
+        <en>Gets or sets the current Map's zoom scale.</en>
+        <ja>現在のマップのズーム スケールを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//  Initialization
+$(".selector").igMap({
+    windowScale: "0.5"
+});
+ 
+//  Get
+var windowScale = $(".selector").igMap("option", "windowScale");
+ 
+//  Set
+$(".selector").igMap("option", "windowScale", "0.5");
+      ]]></codeSamples>
+    </option>
+    <option name="zoomable" type="bool" defValue="true">
+      <description>
+        <en>Gets or sets the current Map's zoomability.</en>
+        <ja>現在のマップのズーム可否を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//  Initialization
+$(".selector").igMap({
+    zoomable: "0.5"
+});
+ 
+//  Get
+var zoomable = $(".selector").igMap("option", "zoomable");
+ 
+//  Set
+$(".selector").igMap("option", "zoomable", "0.5");
+      ]]></codeSamples>
+    </option>
+    <option name="zoomTileCacheSize" type="number" defValue="30">
+      <description>
+        <en>Sets the maximum number of zoom tiles that the series viewer should cache while in tiled zooming mode.</en>
+        <ja>シリーズ ビューアーがタイル ズーム モードでキャッシュするズーム タイルの最大数を設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//  Initialization
+$(".selector").igMap({
+    zoomTileCacheSize: "15"
+});
+ 
+//  Get
+var zoomTileCacheSize = $(".selector").igMap("option", "zoomTileCacheSize");
+ 
+//  Set
+$(".selector").igMap("option", "zoomTileCacheSize", "15");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="browserNotSupported" cancel="false">
+      <description>
+        <en>Event fired when the control is displayed on a non HTML5 compliant browser.</en>
+        <ja>HTML5 非互換のブラウザでコントロールを表示したときに発生するイベント。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmapbrowsernotsupported", function (evt, ui) {
+         
+});
+ 
+// Initialize
+$(".selector").igMap({
+    browserNotSupported: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="gridAreaRectChanged" cancel="false">
+      <description>
+        <en>Occurs just after the current Map's grid area rectangle is changed.<![CDATA[<br/>]]>			The grid area may change as the result of the Map being resized.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.newHeight to get new height value.<![CDATA[<br/>]]>			Use ui.newLeft to get new left value.<![CDATA[<br/>]]>			Use ui.newTop to get new top value.<![CDATA[<br/>]]>			Use ui.newWidth to get new top value.<![CDATA[<br/>]]>			Use ui.oldHeight to get old height value.<![CDATA[<br/>]]>			Use ui.oldLeft to get old left value.<![CDATA[<br/>]]>			Use ui.oldTop to get old top value.<![CDATA[<br/>]]>			Use ui.oldWidth to get old top value.</en>
+        <ja>現在の Map のグリッド領域の矩形が変わった直後に発生します。<![CDATA[<br/>]]>			マップをサイズ変更すると、グリッドの領域を変更する可能性があります。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			新しい高さ値を取得するには ui.newHeight を使用します。<![CDATA[<br/>]]>			新しい左値を取得するには ui.newLeft を使用します。<![CDATA[<br/>]]>			新しい上値を取得するには ui.newTop を使用します。<![CDATA[<br/>]]>			新しい幅値を取得するには ui.newWidth を使用します。<![CDATA[<br/>]]>			以前の高さ値を取得するには ui.oldHeight を使用します。<![CDATA[<br/>]]>			以前の左値を取得するには ui.oldLeft を使用します。<![CDATA[<br/>]]>			以前の上値を取得するには ui.oldTop を使用します。<![CDATA[<br/>]]>			以前の幅値を取得するには ui.oldWidth を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmapgridarearectchanged", function (evt, ui) {
+    // Get reference to map object.    
+    ui.map;
+     
+    // Get new height value.
+    ui.newHeight;
+     
+    // Get new left value.
+    ui.newLeft;
+     
+    // Get new top value.
+    ui.newTop;
+     
+    // Get new top value.
+    ui.newWidth;
+     
+    // Get old height value.
+    ui.oldHeight;
+     
+    // Get old left value.
+    ui.oldLeft;
+     
+    // Get old top value.
+    ui.oldTop;
+     
+    // Get old top value.
+    ui.oldWidth;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    gridAreaRectChanged: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="refreshCompleted" cancel="false">
+      <description>
+        <en>Raised when the map's processing for an update has completed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.</en>
+        <ja>マップの更新処理が完了すると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmaprefreshcompleted", function (evt, ui) {
+    // Get reference to map object.    
+    ui.map;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    refreshCompleted: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="seriesCursorMouseMove" cancel="false">
+      <description>
+        <en>Occurs when the cursors are moved over a series in this map.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.<![CDATA[<br/>]]>			Use ui.positionX to get mouse X position.<![CDATA[<br/>]]>			Use ui.positionY to get mouse Y position.</en>
+        <ja>カーソルがこのマップのシリーズの上に移動したときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmapseriescursormousemove", function (evt, ui) {
+    // Get reference to current series item object.
+    ui.item;
+     
+    // Get reference to chart object.
+    ui.map;
+     
+    // Get reference to current series object.
+    ui.series;
+     
+    // Get item brush.
+    ui.actualItemBrush;
+     
+    // Get series brush. 
+    ui.actualSeriesBrush;
+     
+    // Get mouse X position.
+    ui.positionX;
+     
+    // Get mouse Y position.
+    ui.positionY;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    seriesCursorMouseMove: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="seriesMouseEnter" cancel="false">
+      <description>
+        <en>Occurs when the left mouse pointer enters an element of this map.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.<![CDATA[<br/>]]>			Use ui.positionX to get mouse X position.<![CDATA[<br/>]]>			Use ui.positionY to get mouse Y position.</en>
+        <ja>マウス ポインターがこのマップの要素に入ったときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmapseriesmouseenter", function (evt, ui) {
+    // Get reference to current series item object.
+    ui.item;
+     
+    // Get reference to map object.
+    ui.map;
+     
+    // Get reference to current series object.
+    ui.series;
+     
+    // Get item brush.
+    ui.actualItemBrush;
+     
+    // Get series brush. 
+    ui.actualSeriesBrush;
+     
+    // Get mouse X position.
+    ui.positionX;
+     
+    // Get mouse Y position.
+    ui.positionY;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    seriesMouseEnter: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="seriesMouseLeave" cancel="false">
+      <description>
+        <en>Occurs when the left mouse pointer leaves an element of this map.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.<![CDATA[<br/>]]>			Use ui.positionX to get mouse X position.<![CDATA[<br/>]]>			Use ui.positionY to get mouse Y position.</en>
+        <ja>マウス ポインターがこのマップの要素から離れたときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmapseriesmouseleave", function (evt, ui) {
+    // Get reference to current series item object.
+    ui.item;
+     
+    // Get reference to map object.
+    ui.map;
+     
+    // Get reference to current series object.
+    ui.series;
+     
+    // Get item brush.
+    ui.actualItemBrush;
+     
+    // Get series brush. 
+    ui.actualSeriesBrush;
+     
+    // Get mouse X position.
+    ui.positionX;
+     
+    // Get mouse Y position.
+    ui.positionY;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    seriesMouseLeave: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="seriesMouseLeftButtonDown" cancel="false">
+      <description>
+        <en>Occurs when the left mouse button is pressed while the mouse pointer is over an element of this map.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.<![CDATA[<br/>]]>			Use ui.positionX to get mouse X position.<![CDATA[<br/>]]>			Use ui.positionY to get mouse Y position.</en>
+        <ja>マウス ポインターがこのマップの要素の上にある間に左のマウス ボタンが押されると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmapseriesmouseleftbuttondown", function (evt, ui) {
+    // Get reference to current series item object.
+    ui.item;
+     
+    // Get reference to map object.
+    ui.map;
+     
+    // Get reference to current series object.
+    ui.series;
+     
+    // Get item brush.
+    ui.actualItemBrush;
+     
+    // Get series brush. 
+    ui.actualSeriesBrush;
+     
+    // Get mouse X position.
+    ui.positionX;
+     
+    // Get mouse Y position.
+    ui.positionY;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    seriesMouseLeftButtonDown: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="seriesMouseLeftButtonUp" cancel="false">
+      <description>
+        <en>Occurs when the left mouse button is released while the mouse pointer is over an element of this map.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.<![CDATA[<br/>]]>			Use ui.positionX to get mouse X position.<![CDATA[<br/>]]>			Use ui.positionY to get mouse Y position.</en>
+        <ja>マウス ポインターがこのマップの要素の上にある間に左のマウス ボタンが離されたと発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmapseriesmouseleftbuttonup", function (evt, ui) {
+    // Get reference to current series item object.
+    ui.item;
+     
+    // Get reference to map object.
+    ui.map;
+     
+    // Get reference to current series object.
+    ui.series;
+     
+    // Get item brush.
+    ui.actualItemBrush;
+     
+    // Get series brush. 
+    ui.actualSeriesBrush;
+     
+    // Get mouse X position.
+    ui.positionX;
+     
+    // Get mouse Y position.
+    ui.positionY;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    seriesMouseLeftButtonUp: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="seriesMouseMove" cancel="false">
+      <description>
+        <en>Occurs when the left mouse pointer moves while over an element of this map.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.<![CDATA[<br/>]]>			Use ui.positionX to get mouse X position.<![CDATA[<br/>]]>			Use ui.positionY to get mouse Y position.</en>
+        <ja>マウスのポインターがこのマップの要素の上にある間にマウス ポインターが移動すると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			マウス X 位置を取得するには ui.positionX を使用します。<![CDATA[<br/>]]>			マウス Y 位置を取得するには ui.positionY を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmapseriesmousemove", function (evt, ui) {
+    // Get reference to current series item object.
+    ui.item;
+     
+    // Get reference to map object.
+    ui.map;
+     
+    // Get reference to current series object.
+    ui.series;
+     
+    // Get item brush.
+    ui.actualItemBrush;
+     
+    // Get series brush. 
+    ui.actualSeriesBrush;
+     
+    // Get mouse X position.
+    ui.positionX;
+     
+    // Get mouse Y position.
+    ui.positionY;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    seriesMouseMove: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipHidden" cancel="false">
+      <description>
+        <en>Event fired after a tooltip is hidden<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</en>
+        <ja>ツールチップが非表示になった後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmaptooltiphidden", function (evt, ui) {
+    // Get reference to tooltip DOM element.
+    ui.element;
+     
+    // Get reference to current series item object.
+    ui.item;
+     
+    // Get reference to map object.
+    ui.map;
+     
+    // Get reference to current series object.
+    ui.series;
+     
+    // Get item brush.
+    ui.actualItemBrush;
+     
+    // Get series brush. 
+    ui.actualSeriesBrush;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    tooltipHidden: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipHiding" cancel="true">
+      <description>
+        <en>Event fired when the mouse has left a series and the tooltip is about to hide<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</en>
+        <ja>マウスが系列から離れ、ツールチップが非表示になりそうなときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmaptooltiphiding", function (evt, ui) {
+    // Get reference to tooltip DOM element.
+    ui.element;
+     
+    // Get reference to current series item object.
+    ui.item;
+     
+    // Get reference to map object.
+    ui.map;
+     
+    // Get reference to current series object.
+    ui.series;
+     
+    // Get item brush.
+    ui.actualItemBrush;
+     
+    // Get series brush. 
+    ui.actualSeriesBrush;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    tooltipHiding: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipShowing" cancel="true">
+      <description>
+        <en>Event fired when the mouse has hovered on a series and the tooltip is about to show<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</en>
+        <ja>マウスがシリーズにホバーされ、ツールチップが表示されるときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmaptooltipshowing", function (evt, ui) {
+    // Get reference to tooltip DOM element.
+    ui.element;
+     
+    // Get reference to current series item object.
+    ui.item;
+     
+    // Get reference to chart object.
+    ui.map;
+     
+    // Get reference to current series object.
+    ui.series;
+     
+    // Get item brush.
+    ui.actualItemBrush;
+     
+    // Get series brush. 
+    ui.actualSeriesBrush;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    tooltipShowing: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipShown" cancel="false">
+      <description>
+        <en>Event fired after a tooltip is shown<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</en>
+        <ja>ツールチップが表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmaptooltipshown", function (evt, ui) {
+    // Get reference to tooltip DOM element.
+    ui.element;
+     
+    // Get reference to current series item object.
+    ui.item;
+     
+    // Get reference to map object.
+    ui.map;
+     
+    // Get reference to current series object.
+    ui.series;
+     
+    // Get item brush.
+    ui.actualItemBrush;
+     
+    // Get series brush. 
+    ui.actualSeriesBrush;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    tooltipShown: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="triangulationStatusChanged" cancel="false">
+      <description>
+        <en>Event fired when the status of an ongoing Triangulation has changed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.currentStatus to get current status.</en>
+        <ja>実行している Triangulation の状態が変更されたときに発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			現在の状態を取得するには ui.currentStatus を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmaptriangulationstatuschanged", function (evt, ui) {
+    // Get reference to chart object.    
+    ui.map;
+     
+    // Get the current series object.
+    ui.series;
+     
+    // Get the current triangulation status.
+    ui.currentStatus;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    triangulationStatusChanged: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="windowRectChanged" cancel="false">
+      <description>
+        <en>Occurs just after the current Map's window rectangle is changed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.newHeight to get new height value.<![CDATA[<br/>]]>			Use ui.newLeft to get new left value.<![CDATA[<br/>]]>			Use ui.newTop to get new top value.<![CDATA[<br/>]]>			Use ui.newWidth to get new top value.<![CDATA[<br/>]]>			Use ui.oldHeight to get old height value.<![CDATA[<br/>]]>			Use ui.oldLeft to get old left value.<![CDATA[<br/>]]>			Use ui.oldTop to get old top value.<![CDATA[<br/>]]>			Use ui.oldWidth to get old top value.</en>
+        <ja>現在の Map のウィンドウ矩形が変わった直後に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			マップ オブジェクトへの参照を取得するには ui.map を使用します。<![CDATA[<br/>]]>			新しい高さ値を取得するには ui.newHeight を使用します。<![CDATA[<br/>]]>			新しい左値を取得するには ui.newLeft を使用します。<![CDATA[<br/>]]>			新しい上値を取得するには ui.newTop を使用します。<![CDATA[<br/>]]>			新しい幅値を取得するには ui.newWidth を使用します。<![CDATA[<br/>]]>			以前の高さ値を取得するには ui.oldHeight を使用します。<![CDATA[<br/>]]>			以前の左値を取得するには ui.oldLeft を使用します。<![CDATA[<br/>]]>			以前の上値を取得するには ui.oldTop を使用します。<![CDATA[<br/>]]>			以前の幅値を取得するには ui.oldWidth を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igmapwindowrectchanged", function (evt, ui) {
+    // Get reference to chart object.    
+    ui.map;
+     
+    // Get new height value.
+    ui.newHeight;
+     
+    // Get new left value.
+    ui.newLeft;
+     
+    // Get new top value.
+    ui.newTop;
+     
+    // Get new top value.
+    ui.newWidth;
+     
+    // Get old height value.
+    ui.oldHeight;
+     
+    // Get old left value.
+    ui.oldLeft;
+     
+    // Get old top value.
+    ui.oldTop;
+     
+    // Get old top value.
+    ui.oldWidth;
+});
+ 
+// Initialize
+$(".selector").igMap({
+    windowRectChanged: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="map" value="ui-corner-all ui-widget-content">
+      <en>Get or set the class applied on a div element.</en>
+      <ja>div 要素に適用されるクラスを取得または設定します。</ja>
+    </class>
+    <class name="tooltip" value="ui-chart-tooltip ui-widget-content ui-corner-all">
+      <en>Get or set the class applied to the tooltip div element.</en>
+      <ja>ツールチップ div 要素に適用されるクラスを取得または設定します。</ja>
+    </class>
+    <class name="unsupportedBrowserClass" value="ui-chart-non-html5-supported-message ui-helper-clearfix">
+      <en>Get or set the class applied on a div element, shown when the map is opened in a non HTML5 compatible browser.</en>
+      <ja>マップが HTML5 の互換性のないブラウザーで開いた場合に div 要素に適用されるクラスを取得または設定します。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="addItem">
+      <description>
+        <en>Adds a new item to the data source and notifies the map.</en>
+        <ja>新しい項目をデータ ソースに追加し、マップに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+$(".selector").igMap("addItem", {"Latitude": 42.2, "Longitude": 22.5 }, "series1" );
+      ]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				The item that we want to add to the data source.</en>
+        <ja>				データ ソースに追加する必要がある項目。</ja>
+      </param>
+      <param name="targetName" type="string" optional="false">
+        <en>				The name of the series bound to the data source.</en>
+        <ja>				データ ソースにバインドされたシリーズの名前。</ja>
+      </param>
+    </method>
+    <method name="clearTileZoomCache">
+      <description>
+        <en>Clears the tile zoom tile cache so that new tiles will be generated. Only applies if the viewer is using a tile based zoom..</en>
+        <ja>新しいタイルが生成されるためにタイル ズームのタイル キャッシュをクリアします。ビューアーがタイル ズームを使用している場合のみ影響します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igMap("clearTileZoomCache");
+ ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>
+        <en>Destroys the widget.</en>
+        <ja>ウィジェットを破棄します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+$(".selector").igMap("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="endTiledZoomingIfRunning">
+      <description>
+        <en>Manually ends a tiled zoom if one is running.</en>
+        <ja>実行されている場合、タイル ズームを手動的に終了します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igMap("endTiledZoomingIfRunning");
+ ]]></codeSamples>
+    </method>
+    <method name="exportImage">
+      <description>
+        <en>Exports the map to a PNG image.</en>
+        <ja>マップを PNG 画像にエクスポートします。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var pngImage = $(".selector").igMap("exportImage", 200, 100);
+      ]]></codeSamples>
+      <param name="width" type="object" optional="true">
+        <en>The width of the image.</en>
+        <ja>				画像の幅。</ja>
+      </param>
+      <param name="height" type="object" optional="true">
+        <en>The height of the image.</en>
+        <ja>				画像の高さ。</ja>
+      </param>
+      <returns returnType="object">
+        <en>Returns a IMG DOM element.</en>
+        <ja>				IMG DOM 要素を返します。</ja>
+      </returns>
+    </method>
+    <method name="exportVisualData">
+      <description>
+        <en>Exports visual data from the map to aid in unit testing.</en>
+        <ja>ユニット テストのためにマップの視覚的なデータをエクスポートします。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var data = $(".selector").igMap("exportVisualData");
+      ]]></codeSamples>
+    </method>
+    <method name="flush">
+      <description>
+        <en>Forces any pending deferred work to render on the map before continuing.</en>
+        <ja>続行する前に、マップの保留中の操作を描画します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+$(".selector").igMap("flush");
+      ]]></codeSamples>
+    </method>
+    <method name="getActualMaximumValue">
+      <description>
+        <en>Gets the actual maximum value of the target xAxis or yAxis.</en>
+        <ja>ターゲットの xAxis または yAxis の実際の最大値を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//	Get maximum value for geographic latitude
+var maxLat = $(".selector").igMap("getActualMaximumValue", "yAxis");
+
+//	Get maximum value for geographic longitude
+var maxLon = $(".selector").igMap("getActualMaximumValue", "xAxis");
+      ]]></codeSamples>
+      <param name="targetName" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="getActualMinimumValue">
+      <description>
+        <en>Gets the actual minimum value of the target xAxis or yAxis.</en>
+        <ja>ターゲットの xAxis または yAxis の実際の最小値を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//	Get minimum value for geographic latitude
+var maxLat = $(".selector").igMap("getActualMinimumValue", "yAxis");
+
+//	Get minimum value for geographic longitude
+var maxLon = $(".selector").igMap("getActualMinimumValue", "xAxis");
+      ]]></codeSamples>
+      <param name="targetName" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="getGeographicFromZoom">
+      <description>
+        <en>Given the current plot area of the control and a geographic region, get the WindowRect that would encompass that geographic region.</en>
+        <ja>コントロールの現在のプロット エリアと地理的領域を指定して、その地理的領域を含む WindowRect を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var geographic = $(".selector").igMap("getGeographicFromZoom", {
+    left: 0,
+    top: 0,
+    width: 0.5,
+    height: 0.5
+});
+      ]]></codeSamples>
+      <param name="rect" type="object" optional="false">
+        <en>The geographic area rectangle.</en>
+        <ja>				地理的領域の四角形。</ja>
+      </param>
+      <returns returnType="object">
+        <en>The window zoom area.</en>
+        <ja>				ウィンドウ ズーム領域。</ja>
+      </returns>
+    </method>
+    <method name="getZoomFromGeographic">
+      <description>
+        <en>Given the current plot area of the control and a geographic region, get the WindowRect that would encompass that geographic region.</en>
+        <ja>コントロールの現在のプロット エリアと地理的領域を指定して、その地理的領域を含む WindowRect を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var zoom = $(".selector").igMap("getZoomFromGeographic", {
+    left: 10,
+    top: 10,
+    width: 3,
+    height: 3
+});
+      ]]></codeSamples>
+      <param name="rect" type="object" optional="false">
+        <en>The geographic area rectangle.</en>
+        <ja>				地理的領域の四角形。</ja>
+      </param>
+      <returns returnType="object">
+        <en>The window zoom area.</en>
+        <ja>				ウィンドウ ズーム領域。</ja>
+      </returns>
+    </method>
+    <method name="id">
+      <description>
+        <en>Returns the ID of parent element holding the map.</en>
+        <ja>マップを保持する親要素の ID を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var dataContainerElement = $(".selector").igMap("id");
+      ]]></codeSamples>
+      <returns returnType="string">
+        <en>.</en>
+        <ja>				.</ja>
+      </returns>
+    </method>
+    <method name="insertItem">
+      <description>
+        <en>Inserts a new item to the data source and notifies the map.</en>
+        <ja>新しい項目をデータ ソースに挿入し、マップに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+$(".selector").igMap("insertItem", {"Latitude": 42.2, "Longitude": 22.5 }, 1, "series1" );
+      ]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				the new item that we want to insert in the data source.</en>
+        <ja>				データ ソースに挿入する必要がある新規項目。</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the data source where the new item will be inserted.</en>
+        <ja>				新しい項目が挿入されるデータ ソースのインデックス。</ja>
+      </param>
+      <param name="targetName" type="string" optional="false">
+        <en>				The name of the series bound to the data source.</en>
+        <ja>				データ ソースにバインドされたシリーズの名前。</ja>
+      </param>
+    </method>
+    <method name="notifyClearItems">
+      <description>
+        <en>Notifies the the map that the items have been cleared from an associated data source.<![CDATA[<br/>]]>                It's not necessary to notify more than one target of a change if they share the same items source.</en>
+        <ja>項目が関連付けられたデータ ソースからクリアされたことをマップに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var response = $(".selector").igMap("notifyClearItems", series1DataSource);
+      ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>The data source in which the change happened.</en>
+        <ja>				変更が発生したデータ ソース。</ja>
+      </param>
+      <returns returnType="object">
+        <en>Returns a reference to this igMap.</en>
+        <ja>				この igMap への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="notifyContainerResized">
+      <description>
+        <en>Notifies the map that the container was resized.</en>
+        <ja>コンテナーのサイズが変更されたことをマップに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+$(".selector").igMap("notifyContainerResized");
+      ]]></codeSamples>
+    </method>
+    <method name="notifyInsertItem">
+      <description>
+        <en>Notifies the the target series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>                It's not necessary to notify more than one target of a change if they share the same items source.</en>
+        <ja>項目がデータ ソースの指定されたインデックスに挿入されたことを対象シリーズに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var response = $(".selector").igMap("notifyInsertItem", series1DataSource, 1,  
+    {"Latitude": 42.2, "Longitude": 22.5 });
+      ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>The data source in which the change happened.</en>
+        <ja>				変更が発生したデータ ソース。</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>The index in the items source where the new item has been inserted.</en>
+        <ja>				新しい項目が挿入された項目ソースのインデックス。</ja>
+      </param>
+      <param name="newItem" type="object" optional="false">
+        <en>The new item that has been set in the collection.</en>
+        <ja>				コレクションに設定された新しい項目。</ja>
+      </param>
+      <returns returnType="object">
+        <en>Returns a reference to this igMap.</en>
+        <ja>				この igMap への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="notifyRemoveItem">
+      <description>
+        <en>Notifies the the target series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>                It's not necessary to notify more than one target of a change if they share the same items source.</en>
+        <ja>項目がデータ ソースの指定されたインデックスから削除されたことを対象シリーズに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var response = $(".selector").igMap("notifyRemoveItem", series1DataSource, 1, 
+    {"Latitude": 42.2, "Longitude": 22.5 });
+      ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>The data source in which the change happened.</en>
+        <ja>				変更が発生したデータ ソース。</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>The index in the items source from where the old item has been removed.</en>
+        <ja>				旧項目の削除元となった項目ソースのインデックス。</ja>
+      </param>
+      <param name="oldItem" type="object" optional="false">
+        <en>The old item that has been removed from the collection.</en>
+        <ja>				コレクションから削除された旧項目。</ja>
+      </param>
+      <returns returnType="object">
+        <en>Returns a reference to this igMap.</en>
+        <ja>				この igMap への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="notifySetItem">
+      <description>
+        <en>Notifies the the map that an item has been set in an associated data source.</en>
+        <ja>項目が関連付けられたデータ ソースに設定されたことをマップに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var response = $(".selector").igMap("notifySetItem", series1DataSource, 1, 
+    {"Latitude": 42.2, "Longitude": 22.5 });
+      ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>The data source in which the change happened.</en>
+        <ja>				変更が発生したデータ ソース。</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>The index in the items source that has been changed.</en>
+        <ja>				変更された項目ソースのインデックス。</ja>
+      </param>
+      <param name="newItem" type="object" optional="false">
+        <en>The new item that has been set in the collection.</en>
+        <ja>				コレクションに設定された新しい項目。</ja>
+      </param>
+      <param name="oldItem" type="object" optional="false">
+        <en>The old item that has been overwritten in the collection.</en>
+        <ja>				コレクションで上書きされた旧項目。</ja>
+      </param>
+      <returns returnType="object">
+        <en>Returns a reference to this igMap.</en>
+        <ja>				この igMap への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="option">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igMap("option");
+ ]]></codeSamples>
+    </method>
+    <method name="print">
+      <description>
+        <en>Creates a print preview page with the map, hiding all other elements on the page.</en>
+        <ja>ページのすべての他の要素を非表示してマップの印刷プレビュー ページを作成します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+$(".selector").igMap("print");
+      ]]></codeSamples>
+    </method>
+    <method name="removeItem">
+      <description>
+        <en>Deletes an item from the data source and notifies the map.</en>
+        <ja>項目をデータ ソースから削除し、マップに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+$(".selector").igMap("removeItem", 1, "series1");
+      ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the data source from where the item will be been removed.</en>
+        <ja>				項目が削除されるデータ ソースのインデックス。</ja>
+      </param>
+      <param name="targetName" type="string" optional="false">
+        <en>				The name of the series bound to the data source.</en>
+        <ja>				データ ソースにバインドされたシリーズの名前。</ja>
+      </param>
+    </method>
+    <method name="renderSeries">
+      <description>
+        <en>Indicates that a series should render, even though no option has been modified that would normally cause it to refresh.</en>
+        <ja>更新を実行するオプションが変更されなくても、シリーズを描画することを示します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+$(".selector").igMap("renderSeries", "xAxis", true);
+      ]]></codeSamples>
+      <param name="targetName" type="string" optional="false">
+        <en>				The name of the series to render.</en>
+        <ja>				描画するシリーズの名前。</ja>
+      </param>
+      <param name="animate" type="bool" optional="false">
+        <en>				Whether the change should be animated, if possible.</en>
+        <ja>				可能な場合、変更をアニメーション化するかどうか。</ja>
+      </param>
+    </method>
+    <method name="resetZoom">
+      <description>
+        <en>Resets the zoom level of the map to default.</en>
+        <ja>マップのズーム レベルをデフォルト値にリセットします。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var response = $(".selector").igMap("resetZoom");
+      ]]></codeSamples>
+      <returns returnType="object">
+        <en>Returns a reference to this igMap.</en>
+        <ja>				この igMap への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="scaleValue">
+      <description>
+        <en>Either xAxis or yAxis (longitude or latitude) that it should scale the requested value into map space from axis space.<![CDATA[<br/>]]>				For example you can use this method if you want to find where longitude 50 stands scaled to map's width.</en>
+        <ja>軸スペースからマップ スペースに要求された値をスケールする xAxis または yAxis (経度または緯度)。<![CDATA[<br/>]]>たとえば、マップの幅にスケールされた経度 50 の位置を表示するには、このメソッドを使用できます。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var scaled = $(".selector").igMap("scaleValue", "series1", 250);
+      ]]></codeSamples>
+      <param name="targetName" type="string" optional="false">
+        <en>Either xAxis or yAxis to notify.</en>
+        <ja>				通知する xAxis または yAxis。</ja>
+      </param>
+      <param name="unscaledValue" type="number" optional="false">
+        <en>The value in axis space to translate into map space.</en>
+        <ja>				マップ スペースに変換する軸スペースの値。</ja>
+      </param>
+      <returns returnType="number">
+        <en>Returns the scaled value.</en>
+        <ja>				スケールされた値を返します。</ja>
+      </returns>
+    </method>
+    <method name="scrollIntoView">
+      <description>
+        <en>Notifies the target series or axis that it should scroll the requested data item into view.</en>
+        <ja>対象のシリーズまたは軸に要求されたデータ項目をビューにスクロールすることを通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var response = $(".selector").igMap("scrollIntoView", 5);
+      ]]></codeSamples>
+      <param name="targetName" type="string" optional="false">
+        <en>The name of the series or axis notify.</en>
+        <ja>				通知するシリーズまたは軸の名前。</ja>
+      </param>
+      <param name="item" type="object" optional="false">
+        <en>The data item to bring into view, if possible.</en>
+        <ja>				可能な場合、ビューに入れるデータ項目。</ja>
+      </param>
+      <returns returnType="object">
+        <en>Returns a reference to this igMap.</en>
+        <ja>				この igMap への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="setItem">
+      <description>
+        <en>Updates an item in the data source and notifies the map.</en>
+        <ja>データ ソース内の項目を更新し、マップに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+$(".selector").igMap("setItem", 5, {"Latitude": 42.2, "Longitude": 22.5 }, "series1");
+      ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				The index of the item in the data source that we want to change.</en>
+        <ja>				変更する必要があるデータ ソース内の項目のインデックス。</ja>
+      </param>
+      <param name="item" type="object" optional="false">
+        <en>				The new item object that will be set in the data source.</en>
+        <ja>				データ ソース内で設定する新規項目オブジェクト。</ja>
+      </param>
+      <param name="targetName" type="string" optional="false">
+        <en>				The name of the series bound to the data source.</en>
+        <ja>				データ ソースにバインドされたシリーズの名前。</ja>
+      </param>
+    </method>
+    <method name="startTiledZoomingIfNecessary">
+      <description>
+        <en>Manually starts a tiled zoom if one isn't already running.</en>
+        <ja>実行されていない場合、タイル ズームを手動的に開始します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igMap("startTiledZoomingIfNecessary");
+ ]]></codeSamples>
+    </method>
+    <method name="styleUpdated">
+      <description>
+        <en>Notify the map that styles it draws colors from may have been updated.</en>
+        <ja>色の描画元になるスタイルが更新された可能性があることをマップに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var response = $(".selector").igMap("styleUpdated");
+      ]]></codeSamples>
+      <returns returnType="object">
+        <en>Returns a reference to this igMap.</en>
+        <ja>				この igMap への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="unscaleValue">
+      <description>
+        <en>Either xAxis or yAxis (longitude or latitude) that it should unscale the requested value into axis space from map space.<![CDATA[<br/>]]>				For example you can use this method if you want to find what is the longitude unscaled from 0 width of the map.</en>
+        <ja>マップ スペースから軸スペースに要求された値をスケール解除する xAxis または yAxis (経度または緯度)。<![CDATA[<br/>]]>たとえば、マップの 0 幅にスケール解除された経度の値を決定するには、このメソッドを使用できます。</ja>
+      </description>
+      <codeSamples><![CDATA[
+var unscaled = $(".selector").igMap("unscaleValue", "series1", 50);
+      ]]></codeSamples>
+      <param name="targetName" type="string" optional="false">
+        <en>Either xAxis or yAxis to notify.</en>
+        <ja>				通知する xAxis または yAxis。</ja>
+      </param>
+      <param name="scaledValue" type="number" optional="false">
+        <en>The value in map space to translate into axis space.</en>
+        <ja>				軸スペースに変換するマップ スペースの値。</ja>
+      </param>
+      <returns returnType="number">
+        <en>Returns the unscaled value.</en>
+        <ja>				スケールされていない値を返します。</ja>
+      </returns>
+    </method>
+    <method name="zoomToGeographic">
+      <description>
+        <en>Zoom in to the geographic region specified, when possible (may need to wait fior map to be initialized).</en>
+        <ja>指定した地理領域にズームインします。マップの初期化を完了するまでに待つ必要があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igMap("zoomToGeographic", { 
+	left: 10,
+	top: 10,
+	width: 3,
+	height: 3
+});
+ ]]></codeSamples>
+      <param name="rect" type="object" optional="false">
+        <en>The geographic area rectangle.</en>
+        <ja>				地理的領域の四角形。</ja>
+      </param>
+      <returns returnType="object">
+        <en>Returns a reference to this igMap.</en>
+        <ja>				この igMap への参照を返します。</ja>
+      </returns>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,1648 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igPieChart" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description><![CDATA[
+                <p>The igPieChart control is a HTML 5 jQuery Chart. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+            
+        <p>The following code snippet demonstrates how to initialize the igPieChart control.</p>
+        For details on how to reference the required scripts and themes for the igPieChart control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+      <screenshot src="images/igPieChart.png" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <title>Ignite UI igPieChart</title>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.dv.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+        $(function () {
+            var data = [
+                    { "Budget": 60, "Label": "Administration" },
+                    { "Budget": 40, "Label": "Sales" },
+                    { "Budget": 60, "Label": "IT" },
+                    { "Budget": 40, "Label": "Marketing" },
+                    { "Budget": 60, "Label": "Development" },
+                    { "Budget": 20, "Label": "Support" }
+                ];
+
+            $("#chart").igPieChart({
+                dataSource: data,
+                width: "500px",
+                height: "500px",
+                dataValue: "Budget",
+                dataLabel: "Label",
+                explodedSlices: "0 1",
+                radiusFactor: .8,
+                legend: {
+                    element: "legend",
+                    type: "item"
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="chart"></div>
+	<div id="legend"></div>
+</body>
+</html>
+	  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="JSON Binding" src="http://www.igniteui.com/pie-chart/json-binding" />
+        <link title="XML Binding" src="http://www.igniteui.com/pie-chart/xml-binding" />
+        <link title="ASP.NET MVC Helper" src="http://www.igniteui.com/pie-chart/aspnet-mvc-helper" />
+        <link title="Layout Configuration" src="http://www.igniteui.com/pie-chart/layout-configuration" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igPieChart Overview" src="http://www.igniteui.com/help/igpiechart-overview" />
+        <link title="Adding an igPieChart" src="http://www.igniteui.com/help/igpiechart-adding" />
+        <link title="Styling igPieChart with Themes" src="http://www.igniteui.com/help/igpiechart-styling-themes" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[
+                <p>igPieChart コントロールは HTML 5 jQuery チャートです。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>
+        <p>次のコード スニペットは igPieChart コントロールの初期化方法を示しています。</p>
+        igPieChart コントロールに必要なスクリプトおよびテーマの参照方法についての詳細は、
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>をお読みください。<p></p>
+      ]]></description>
+      <screenshot src="images/igPieChart.png" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <title>Ignite UI igPieChart</title>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.dv.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+        $(function () {
+            var data = [
+                    { "Budget": 60, "Label": "Administration" },
+                    { "Budget": 40, "Label": "Sales" },
+                    { "Budget": 60, "Label": "IT" },
+                    { "Budget": 40, "Label": "Marketing" },
+                    { "Budget": 60, "Label": "Development" },
+                    { "Budget": 20, "Label": "Support" }
+                ];
+
+            $("#chart").igPieChart({
+                dataSource: data,
+                width: "500px",
+                height: "500px",
+                dataValue: "Budget",
+                dataLabel: "Label",
+                explodedSlices: "0 1",
+                radiusFactor: .8,
+                legend: {
+                    element: "legend",
+                    type: "item"
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="chart"></div>
+	<div id="legend"></div>
+</body>
+</html>
+	  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="JSON のバインド" src="http://jp.igniteui.com/pie-chart/json-binding" />
+        <link title="XML のバインド" src="http://jp.igniteui.com/pie-chart/xml-binding" />
+        <link title="ASP.NET MVC ヘルパー" src="http://jp.igniteui.com/pie-chart/aspnet-mvc-helper" />
+        <link title="レイアウトの構成" src="http://jp.igniteui.com/pie-chart/layout-configuration" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igPieChart 概要" src="http://jp.igniteui.com/help/igpiechart-overview" />
+        <link title="igPieChart の追加" src="http://jp.igniteui.com/help/igpiechart-adding" />
+        <link title="igPieChart にテーマを設定する" src="http://jp.igniteui.com/help/igpiechart-styling-themes" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.datachart_core.js</dependency>
+    <dependency>infragistics.piechart.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.datachart_categorycore.js</dependency>
+    <dependency>infragistics.datachart_category.js</dependency>
+    <dependency>infragistics.datachart_rangecategory.js</dependency>
+    <dependency>infragistics.datachart_verticalcategory.js</dependency>
+    <dependency>infragistics.datachart_financial.js</dependency>
+    <dependency>infragistics.datachart_extendedfinancial.js</dependency>
+    <dependency>infragistics.datachart_extendedaxes.js</dependency>
+    <dependency>infragistics.datachart_polar.js</dependency>
+    <dependency>infragistics.datachart_radial.js</dependency>
+    <dependency>infragistics.datachart_scatter.js</dependency>
+    <dependency>infragistics.datachart_stacked.js</dependency>
+    <dependency>infragistics.datachart_annotation.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowSliceExplosion" type="bool" defValue="true">
+      <description>
+        <en>Gets or sets whether the slices can be exploded.</en>
+        <ja>スライスを展開できるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  allowSliceExplosion : true
+});
+        
+//Get
+var allowSliceExplosion = $(".selector").igPieChart("option", "allowSliceExplosion");
+        
+//Set
+$(".selector").igPieChart("option", "allowSliceExplosion", true);
+	    ]]></codeSamples>
+    </option>
+    <option name="allowSliceSelection" type="bool" defValue="true">
+      <description>
+        <en>Gets or sets whether the slices can be selected.</en>
+        <ja>スライスを選択できるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  allowSliceSelection : true
+});
+        
+//Get
+var allowSliceSelection = $(".selector").igPieChart("option", "allowSliceSelection");
+        
+//Set
+$(".selector").igPieChart("option", "allowSliceSelection", true);
+	    ]]></codeSamples>
+    </option>
+    <option name="brushes" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the Brushes property.<![CDATA[<br/>]]>			The brushes property defines the palette from which automatically assigned slice brushes are selected.<![CDATA[<br/>]]>			The value provided should be an array of css color strings. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>Brushes プロパティを取得または設定します。<![CDATA[<br/>]]>			ブラシ プロパティは自動的に割り当てられるブラシを選択するパレットを定義します。<![CDATA[<br/>]]>			提供された値は、css 色文字列の配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  brushes: [ "#ff0000", "#ffff00", "#00ffff" ]
+});
+        
+//Get
+var brushes = $(".selector").igPieChart("option", "brushes");
+        
+//Set
+$(".selector").igPieChart("option", "brushes", [ "#ff0000", "#ffff00", "#00ffff" ]);
+	    ]]></codeSamples>
+    </option>
+    <option name="dataLabel" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the property name that contains the labels.</en>
+        <ja>ラベルを含むプロパティ名を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Given this data...
+var data1 = [
+  { "Department": "Accounting", "Cost": 12.5 }, 
+  { "Department": "Marketing", "Cost": 18.56 }, 
+  { "Department": "R&D", "Cost": 22.18 }
+];
+
+// Initialize
+$(".selector").igPieChart({
+  dataLabel: "Department"
+});
+
+// Get
+var dataLabel = $(".selector").igPieChart("option", "dataLabel");
+
+// Set
+$(".selector").igPieChart("option", "dataLabel", "Department");
+	  ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null">
+      <description>
+        <en>Can be any valid data source accepted by $.ig.DataSource, or an instance of an $.ig.DataSource itself.</en>
+        <ja>$.ig.DataSource が受け入れる有効なデータ ソースまたは $.ig.DataSource 自体のインスタンスが可能です。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+var data1 = [
+  { "ID": 1, "Cost": 12.5 }, 
+  { "ID": 2, "Cost": 18.56 }, 
+  { "ID": 3, "Cost": 22.18 }
+];
+$(".selector").igPieChart({
+  dataSource: data1
+});
+
+//Get
+var dataSource = $(".selector").igPieChart("option", "dataSource");
+
+//Set
+var data1 = [
+  { "ID": 1, "Cost": 12.5 }, 
+  { "ID": 2, "Cost": 18.56 }, 
+  { "ID": 3, "Cost": 22.18 }
+];
+$(".selector").igPieChart("option", "dataSource", data1);
+]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null">
+      <description>
+        <en>Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.</en>
+        <ja>データ ソースのタイプ ("json" など) を明示的に設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  dataSourceType: "array"
+});
+        
+//Get
+var dataSourceType = $(".selector").igPieChart("option", "dataSourceType");
+        
+//Set
+$(".selector").igPieChart("option", "dataSourceType", "array");
+	    ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null">
+      <description>
+        <en>Specifies a remote URL accepted by $.ig.DataSource in order to request data from it.</en>
+        <ja>$.ig.DataSource からデータを要求するには、$.ig.DataSource により承諾されたリモート URL を指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  dataSourceUrl: "http://www.example.com"
+});
+        
+//Get
+var dataSourceUrl = $(".selector").igPieChart("option", "dataSourceUrl");
+        
+//Set
+$(".selector").igPieChart("option", "dataSourceUrl", "http://www.example.com");
+	    ]]></codeSamples>
+    </option>
+    <option name="dataValue" type="string" defValue="null">
+      <description>
+        <en>Gets or Sets the property name that contains the values.</en>
+        <ja>値を含むプロパティ名を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Given this data...
+var data1 = [
+  { "Department": "Accounting", "Cost": 12.5 }, 
+  { "Department": "Marketing", "Cost": 18.56 }, 
+  { "Department": "R&D", "Cost": 22.18 }
+];
+
+// Initialize
+$(".selector").igPieChart({
+  dataValue: "Cost"
+});
+
+// Get
+var dataValue = $(".selector").igPieChart("option", "dataValue");
+
+// Set
+$(".selector").igPieChart("option", "dataValue", "Cost");
+	  ]]></codeSamples>
+    </option>
+    <option name="explodedRadius" type="number" defValue="0.2">
+      <description>
+        <en>Determines how much the exploded slice is offset from the center. Value between 0 and 1.</en>
+        <ja>展開されたスライスが中央からオフセットされる量を決定します。0 と 1 の間の値。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  explodedRadius: 0.35
+});
+        
+//Get
+var explodedRadius = $(".selector").igPieChart("option", "explodedRadius");
+        
+//Set
+$(".selector").igPieChart("option", "explodedRadius", 0.35);
+	    ]]></codeSamples>
+    </option>
+    <option name="explodedSlices" type="array" defValue="null">
+      <description>
+        <en>Gets or sets the collection of exploded slice indices.<![CDATA[<br/>]]>			Should be an array of integers that indicate the indexes of the slices to explode.</en>
+        <ja>展開したスライスのインデックスのコレクションを取得または設定します。<![CDATA[<br/>]]>			展開するスライスのインデックスを示す整数の配列です。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igPieChart({
+    explodedSlices: [0, 1, 5]
+});
+        
+// Get
+var explodedSlices = $(".selector").igPieChart("option", "explodedSlices");
+
+// Set
+$(".selector").igPieChart("option", "explodedSlices", [0, 1, 5]);
+      ]]></codeSamples>
+    </option>
+    <option name="formatLabel" type="function" defValue="null">
+      <description>
+        <en>Gets or sets the function to use to transform a pie slice data context into a label for the slice. Function takes one argument of type object.<![CDATA[<br/>]]>			Use context.item to get the item associated with the slice, if any.<![CDATA[<br/>]]>			Use context.outline to get the outline brush used to paint the slice.<![CDATA[<br/>]]>			Use context.itemLabel to get the label object that would be used for the slice.<![CDATA[<br/>]]>			Use context.percentValue to see the percentage value that is associated with the slice.<![CDATA[<br/>]]>			Use context.isOthersSlice to tell if the associated slice is the others slice.<![CDATA[<br/>]]>			Should return a string value that should be used for the label.</en>
+        <ja>円スライスのデータ コンテキストをスライスのラベルに変換するために使用される関数を取得または設定します。関数は object 型の 1 つの引数を受けます。<![CDATA[<br/>]]>			context.item を使用して、スライスと関連する項目を取得します。<![CDATA[<br/>]]>			context.outline を使用して、スライスを描画するために使用されたアウトライン ブラシを取得します。<![CDATA[<br/>]]>			context.itemLabel を使用して、スライスで使用されるラベル オブジェクトを取得します。<![CDATA[<br/>]]>			context.percentValue を使用して、スライスと関連するパーセント値を取得します。<![CDATA[<br/>]]>			context.isOthersSlice を使用して、関連するスライスは「その他」のスライスかどうかを取得します。<![CDATA[<br/>]]>			ラベルで使用する文字列値を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igPieChart({
+    formatLabel: function (context) { ... }
+});
+	  ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The widget height can be set in pixels (px) and percentage (%).</en>
+            <ja>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</ja>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The widget height can be set as a number.</en>
+            <ja>ウィジェットの高さは数値として設定できます。</ja>
+          </description>
+        </type>
+      </choices>
+      <description>
+        <en>The height of the chart. It can be set as a number in pixels, string (px) or percentage (%).</en>
+        <ja>チャートの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Initialize
+$(".selector").igPieChart({
+    height: 250
+});
+        
+//  Get
+var height = $(".selector").igPieChart("option", "height");
+
+//  Set
+$(".selector").igPieChart("option", "height", 250);
+      ]]></codeSamples>
+    </option>
+    <option name="labelExtent" type="number" defValue="10">
+      <description>
+        <en>Gets or sets the pixel amount, by which the labels are offset from the edge of the slices.</en>
+        <ja>スライスの端からラベルをオフセットするピクセル量を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  labelExtent: 15
+});
+        
+//Get
+var labelExtent = $(".selector").igPieChart("option", "labelExtent");
+        
+//Set
+$(".selector").igPieChart("option", "labelExtent", 15);
+	    ]]></codeSamples>
+    </option>
+    <option name="labelInnerColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color for labels rendered inside of the pie chart.  If no color is provided then<![CDATA[<br/>]]>            the chart will attempt to find the colors in CSS.  If that is not available it will use a default color.</en>
+        <ja>円チャート内に描画されるラベルの色を取得または設定します。色が設定されない場合、チャートは CSS で色を検索します。色が設定されない場合、デフォルト色を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igPieChart({
+  labelInnerColor: "white"
+});
+
+// Get
+var labelInnerColor = $(".selector").igPieChart("option", "labelInnerColor");
+
+// Set
+$(".selector").igPieChart("option", "labelInnerColor", "white");
+	  ]]></codeSamples>
+    </option>
+    <option name="labelMemberPath" type="string" defValue="null" deprecated="true">
+      <description>
+        <en>Gets or sets the property name that contains the labels.  This option is deprecated - please use `dataLabel` instead.</en>
+        <ja>ラベルを含むプロパティ名を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+var data = [
+  { "Department": "Accounting", "Cost": 12.5 }, 
+  { "Department": "Marketing", "Cost": 18.56 }, 
+  { "Department": "R&D", "Cost": 22.18 }
+];
+
+$(".selector").igPieChart({
+  labelMemberPath: "Department"
+});
+
+//Get
+var opValue = $(".selector").igPieChart("option", "labelMemberPath");
+
+//Set
+$(".selector").igPieChart("option", "labelMemberPath", "Department");
+	    ]]></codeSamples>
+    </option>
+    <option name="labelOuterColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color for labels rendered outside of the pie chart.  If no color is provided then<![CDATA[<br/>]]>            the chart will attempt to find the colors in CSS.  If that is not available it will use a default color.</en>
+        <ja>円チャートの外に描画されるラベルの色を取得または設定します。色が設定されない場合、チャートは CSS で色を検索します。色が設定されない場合、デフォルト色を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igPieChart({
+  labelOuterColor: "black"
+});
+
+// Get
+var labelOuterColor = $(".selector").igPieChart("option", "labelOuterColor");
+
+// Set
+$(".selector").igPieChart("option", "labelOuterColor", "black");
+	  ]]></codeSamples>
+    </option>
+    <option name="labelsPosition" type="enumeration" defValue="center">
+      <choices>
+        <choice name="none" type="string">
+          <description>
+            <en>No labels will be displayed.</en>
+            <ja>ラベルは表示されません。</ja>
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>Labels will be displayed in the center.</en>
+            <ja>ラベルは中央に表示されます。</ja>
+          </description>
+        </choice>
+        <choice name="insideEnd" type="string">
+          <description>
+            <en>Labels will be displayed inside and by the edge of the container.</en>
+            <ja>ラベルはコンテナーの内側と端の近くに表示されます。</ja>
+          </description>
+        </choice>
+        <choice name="outsideEnd" type="string">
+          <description>
+            <en>Labels will be displayed outside the container.</en>
+            <ja>ラベルはコンテナーの外に表示されます。</ja>
+          </description>
+        </choice>
+        <choice name="bestFit" type="string">
+          <description>
+            <en>Labels will automatically decide their location.</en>
+            <ja>ラベルの場所は自動的に決まります。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>			Gets or sets the position of chart labels.</en>
+        <ja>			チャート ラベルの位置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  labelsPosition: "bestFit"
+});
+        
+//Get
+var opValue = $(".selector").igPieChart("option", "labelsPosition");
+        
+//Set
+$(".selector").igPieChart("option", "labelsPosition", "bestFit");
+	    ]]></codeSamples>
+    </option>
+    <option name="leaderLineMargin" type="number" defValue="6.0">
+      <description>
+        <en>Gets or sets the margin between a label and the end of its leader line.</en>
+        <ja>ラベルおよびその引き出し線の終了の間のマージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igPieChart({
+  leaderLineMargin: 3
+});
+        
+//Get
+var leaderLineMargin = $(".selector").igPieChart("option", "leaderLineMargin");
+        
+//Set
+$(".selector").igPieChart("option", "leaderLineMargin", 3);
+	  ]]></codeSamples>
+    </option>
+    <option name="leaderLineType" type="enumeration" defValue="straight">
+      <choices>
+        <choice name="straight" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+        <choice name="arc" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+        <choice name="spline" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>			Gets or sets what type of leader lines will be used for the outside end labels.</en>
+        <ja>			外側の終了ラベルに使用されるリーダー線のタイプを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igPieChart({
+  leaderLineType: "arc"
+});
+        
+//Get
+var leaderLineType = $(".selector").igPieChart("option", "leaderLineType");
+        
+//Set
+$(".selector").igPieChart("option", "leaderLineType", "arc");
+	  ]]></codeSamples>
+    </option>
+    <option name="leaderLineVisibility" type="enumeration" defValue="visible">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>			Gets or sets whether the leader lines are visible.</en>
+        <ja>			引き出し線が表示されるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  leaderLineVisibility: "collapsed"
+});
+        
+//Get
+var opValue = $(".selector").igPieChart("option", "leaderLineVisibility");
+        
+//Set
+$(".selector").igPieChart("option", "leaderLineVisibility", "collapsed");
+	    ]]></codeSamples>
+    </option>
+    <option name="legend" type="object" defValue="{}">
+      <description>
+        <en>Can be any valid options accepted by $.ig.ChartLegend, or an instance of an $.ig.ChartLegend itself.</en>
+        <ja>$.ig.ChartLegend が受け入れる有効なオプションまたは $.ig.ChartLegend 自体のインスタンスが可能です。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  legend: { element: 'legend', type: 'item' }
+});
+
+//Get
+var legend = $(".selector").igPieChart("option", "legend");
+      ]]></codeSamples>
+      <children>
+        <option name="element" type="string" defValue="null">
+          <description>
+            <en>The name of the element to turn into a legend.</en>
+            <ja>凡例に変更する要素の名前。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  legend: { element: "legend", type: "item" }
+});
+
+//Get
+var legend = $(".selector").igPieChart("option", "legend");
+//  Get legend element on page
+legend.element;
+          ]]></codeSamples>
+        </option>
+        <option name="height" type="number" defValue="null">
+          <description>
+            <en>The height of the legend. It can be set as a number in pixels, string (px) or percentage (%).</en>
+            <ja>凡例の高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  legend: { element: "legend", type: "item", height: "100px" }
+});
+
+//Get
+var legend = $(".selector").igPieChart("option", "legend");
+//  Get legend height
+legend.height;
+          ]]></codeSamples>
+        </option>
+        <option name="type" type="enumeration" defValue="item">
+          <choices>
+            <choice name="item" type="string">
+              <description>
+                <en>Specify the legend as item legend. It displays a legend item for each pie in the igPieChart control.</en>
+                <ja>凡例を項目の凡例として指定します。igPieChart コントロール内の各パイに対して凡例の項目を表示します。</ja>
+              </description>
+            </choice>
+            <choice name="legend" type="string">
+              <description>
+                <en>Specify the legend as legend. It is supported by all types of series in the igDataChart control.</en>
+                <ja>凡例を凡例として指定します。これは、igDataChart コントロールのすべてのタイプのシリーズによってサポートされます。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Type of the legend.</en>
+            <ja>凡例のタイプ。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  legend: { element: "legend", type: "item" }
+});
+
+//Get
+var legend = $(".selector").igPieChart("option", "legend");
+//  Get legend type
+legend.type;
+          ]]></codeSamples>
+        </option>
+        <option name="width" type="number" defValue="null">
+          <description>
+            <en>The width of the legend. It can be set as a number in pixels, string (px) or percentage (%).</en>
+            <ja>凡例の幅。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</ja>
+          </description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  legend: { element: "legend", type: "item", width: "100px" }
+});
+
+//Get
+var legend = $(".selector").igPieChart("option", "legend");
+//  Get legend width
+legend.width;
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="legendItemBadgeTemplate" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the LegendItemBadgeTemplate property.<![CDATA[<br/>]]>			The legend item badge is created according to the LegendItemBadgeTemplate on-demand by<![CDATA[<br/>]]>			the chart object itself.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+        <ja>LegendItemBadgeTemplate プロパティを取得または設定します。<![CDATA[<br/>]]>			凡例項目バッジは、LegendItemBadgeTemplate に従って、シリーズ オブジェクト自身によってオンデマンドで作成されます。<![CDATA[<br/>]]>			チャート オブジェクト自体。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  legendItemBadgeTemplate: {
+    measure: function(measureInfo) {
+      measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+      measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+      measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+      measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+      measureInfo.data;       // if present, represents the contextual data for this template]
+    },
+    render: function (renderInfo) {
+      measureInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+      measureInfo.xPosition;          //    if present, specifies the x position at which to render the content
+      measureInfo.yPosition;          //    if present, specifies the y position at which to render the content
+      measureInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+      measureInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+      measureInfo.data;               //    if present, specifies the data that is in context for this content
+      measureInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+    }
+  }
+});
+      ]]></codeSamples>
+    </option>
+    <option name="legendItemTemplate" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the LegendItemTemplate property.<![CDATA[<br/>]]>			The legend item control content is created according to the LegendItemTemplate on-demand by<![CDATA[<br/>]]>			the chart object itself.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</en>
+        <ja>LegendItemTemplate プロパティを取得または設定します。<![CDATA[<br/>]]>			凡例項目コントロール コンテンツは、LegendItemTemplate に従って、シリーズ オブジェクト自身によってオンデマンドで作成されます。<![CDATA[<br/>]]>			チャート オブジェクト自体。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  legendItemTemplate: {
+    measure: function(measureInfo) {
+      measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+      measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+      measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+      measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+      measureInfo.data;       // if present, represents the contextual data for this template]
+    },
+    render: function (renderInfo) {
+      measureInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+      measureInfo.xPosition;          //    if present, specifies the x position at which to render the content
+      measureInfo.yPosition;          //    if present, specifies the y position at which to render the content
+      measureInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+      measureInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+      measureInfo.data;               //    if present, specifies the data that is in context for this content
+      measureInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+    }
+  }
+});
+      ]]></codeSamples>
+    </option>
+    <option name="othersCategoryStyle" type="object" defValue="null">
+      <description>
+        <en>Gets or sets a style object that can be used to override the style settings on the others category slice.</en>
+        <ja>「その他」のカテゴリ スライスでスタイル設定をオーバーライドするために使用されるスタイル オブジェクトを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Given the following style...
+var style = {
+  fill: "red",
+  stroke: "black",
+  strokeThickness: 3,
+  opacity: 0
+};
+
+// Initialize
+$(".selector").igPieChart({
+  othersCategoryStyle: style
+});
+        
+// Get
+var othersCategoryStyle = $(".selector").igPieChart("option", "othersCategoryStyle");
+        
+// Set
+$(".selector").igPieChart("option", "othersCategoryStyle", style);
+	  ]]></codeSamples>
+    </option>
+    <option name="othersCategoryText" type="string" defValue="Others">
+      <description>
+        <en>Gets or sets the label of the Others slice.</en>
+        <ja>その他のスライスのラベルを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  othersCategoryText: "Other Countries"
+});
+        
+//Get
+var opValue = $(".selector").igPieChart("option", "othersCategoryText");
+        
+//Set
+$(".selector").igPieChart("option", "othersCategoryText", "Other Countries");
+	    ]]></codeSamples>
+    </option>
+    <option name="othersCategoryThreshold" type="number" defValue="3">
+      <description>
+        <en>Gets or sets the threshold value that determines if slices are grouped into the Others slice.</en>
+        <ja>スライスがその他のスライスにグループ化されるかを決定するしきい値を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  othersCategoryThreshold: 8
+});
+        
+//Get
+var opValue = $(".selector").igPieChart("option", "othersCategoryThreshold");
+        
+//Set
+$(".selector").igPieChart("option", "othersCategoryThreshold", 8);
+	    ]]></codeSamples>
+    </option>
+    <option name="othersCategoryType" type="enumeration" defValue="percent">
+      <choices>
+        <choice name="number" type="string">
+          <description>
+            <en>Data value is compared directly to the value of OthersCategoryThreshold.</en>
+            <ja>データ値は OthersCategoryThreshold の値と直接比較されます。</ja>
+          </description>
+        </choice>
+        <choice name="percent" type="string">
+          <description>
+            <en>Data value is compared to OthersCategoryThreshold as a percentage of the total.</en>
+            <ja>データ値は合計のパーセンテージとして OthersCategoryThreshold と比較されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets whether to use numeric or percent-based threshold value.</en>
+        <ja>数値ベースのしきい値を使用するかパーセント ベースのしきい値を使用するかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  othersCategoryType: "percent"
+});
+        
+//Get
+var opValue = $(".selector").igPieChart("option", "othersCategoryType");
+        
+//Set
+$(".selector").igPieChart("option", "othersCategoryType", "percent");
+	    ]]></codeSamples>
+    </option>
+    <option name="outlines" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the Outlines property.<![CDATA[<br/>]]>			The Outlines property defines the palette from which automatically assigned slice outlines are selected.<![CDATA[<br/>]]>			The value provided should be an array of css color strings. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>Outlines プロパティを取得または設定します。<![CDATA[<br/>]]>			Outlines プロパティは自動的に割り当てられるスライス アウトラインを選択するパレットを定義します。<![CDATA[<br/>]]>			提供された値は、css 色文字列の配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  outlines: [ "#ff0000", "#ffff00", "#00ffff" ]
+});
+        
+//Get
+var opValue = $(".selector").igPieChart("option", "outlines");
+        
+//Set
+$(".selector").igPieChart("option", "outlines", [ "#ff0000", "#ffff00", "#00ffff" ]);
+	    ]]></codeSamples>
+    </option>
+    <option name="radiusFactor" type="number" defValue="0.9">
+      <description>
+        <en>Gets or sets the scaling factor of the chart's radius. Value between 0 and 1.</en>
+        <ja>チャートの半径のスケール率を取得または設定します。0 と 1 の間の値。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  radiusFactor: 0.75
+});
+        
+//Get
+var opValue = $(".selector").igPieChart("option", "radiusFactor");
+        
+//Set
+$(".selector").igPieChart("option", "radiusFactor", 0.75);
+	    ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null">
+      <description>
+        <en>See $.ig.DataSource. Specifies the name of the property in which data records are held if the response is wrapped.</en>
+        <ja>$.ig.DataSource を参照してください。応答がラップされる場合に、データ レコードが保持されるプロパティの名前を指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  responseDataKey: "Records"
+});
+
+//Get
+var responseDataKey = $(".selector").igPieChart("option", "responseDataKey");
+      ]]></codeSamples>
+    </option>
+    <option name="selectedItem" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the currently selected data item.  If a different data item is provided the pie chart<![CDATA[<br/>]]>            will select the slice associated with the new item.</en>
+        <ja>現在選択しているデータ項目を取得または設定します。異なるデータ項目が提供される場合、円チャートは新しい項目と関連づけされたスライスを選択します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igPieChart({
+  selectedItem: dataItem1
+});
+
+// Get
+var selectedItem = $(".selector").igPieChart("option", "selectedItem");
+
+// Set
+$(".selector").igPieChart("option", "selectedItem", dataItem1);
+	  ]]></codeSamples>
+    </option>
+    <option name="selectedItems" type="array" defValue="null">
+      <description>
+        <en>Gets or sets the currently selected data items.  Adding or removing data items from this array will<![CDATA[<br/>]]>            select or deselect the slices associated with those items.</en>
+        <ja>現在選択しているデータ項目を取得または設定します。この配列からデータ項目を追加または削除すると、その項目に関連付けられたスライスを選択または選択解除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igPieChart({
+  selectedItems: [dataItem1, dataItem2, dataItem3]
+});
+
+// Get
+var selectedItems = $(".selector").igPieChart("option", "selectedItems");
+
+// Set
+$(".selector").igPieChart("option", "selectedItems", [dataItem1, dataItem2, dataItem3]);
+	  ]]></codeSamples>
+    </option>
+    <option name="selectedSlices" type="array" defValue="null">
+      <description>
+        <en>Sets the collection of selected slice indices.<![CDATA[<br/>]]>            Should be an array of integers that indicate the indexes of the slices to select.</en>
+        <ja>選択したスライスのインデックスのコレクションを設定します。<![CDATA[<br/>]]>            選択するスライスのインデックスを示す整数の配列です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igPieChart({
+    selectedSlices: [0, 1, 5]
+});
+        
+// Get
+var selectedSlices = $(".selector").igPieChart("option", "selectedSlices");
+
+// Set
+$(".selector").igPieChart("option", "selectedSlices", [0, 1, 5]);
+      ]]></codeSamples>
+    </option>
+    <option name="selectedStyle" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the style used when a slice is selected.</en>
+        <ja>スライスを選択するときに使用するスタイルを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Given the following style...
+var style = {
+  fill: "red",
+  stroke: "black",
+  strokeThickness: 3,
+  opacity: 0
+};
+	  
+// Initialize
+$(".selector").igPieChart({
+	  selectedStyle: style
+});
+
+// Get
+var selectedStyle = $(".selector").igPieChart("option", "selectedStyle");
+
+// Set
+$(".selector").igPieChart("option", "selectedStyle", style);
+      ]]></codeSamples>
+    </option>
+    <option name="selectionMode" type="enumeration" defValue="single">
+      <choices>
+        <choice name="single" type="string">
+          <description>
+            <en>A single slice is allowed to be selected.</en>
+            <ja>単一のスライスを選択できます。</ja>
+          </description>
+        </choice>
+        <choice name="multiple" type="string">
+          <description>
+            <en>Multiple slices are allowed to be selected.</en>
+            <ja>複数のスライスを選択できます。</ja>
+          </description>
+        </choice>
+        <choice name="manual" type="string">
+          <description>
+            <en>Slices can only be selected programmatically.</en>
+            <ja>スライスをコードでのみ選択できます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the type of selection the pie chart allows.</en>
+        <ja>円チャートの許可される選択タイプを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igPieChart({
+  selectionMode: "multiple"
+});
+
+// Get
+var mode = $(".selector").igPieChart("option", "selectionMode");
+
+// Set
+$(".selector").igPieChart("option", "selectionMode", "multiple");
+	  ]]></codeSamples>
+    </option>
+    <option name="showTooltip" type="bool" defValue="false">
+      <description>
+        <en>Whether the chart should render a tooltip.</en>
+        <ja>チャートがツールチップを描画すべきかどうか。</ja>
+      </description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igPieChart({
+    showTooltip: true
+});
+
+// Get
+var showTooltip = $(".selector").igPieChart("option", "showTooltip");
+
+// Set
+$(".selector").igPieChart("option", "showTooltip", true);
+      ]]></codeSamples>
+    </option>
+    <option name="startAngle" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the starting angle of the chart.<![CDATA[<br/>]]>			The default zero value is equivalent to 3 o'clock.</en>
+        <ja>チャートの開始角度を取得または設定します。<![CDATA[<br/>]]>			デフォルト値 0 は、時計の 3 時に相当します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  startAngle: 3
+});
+        
+//Get
+var opValue = $(".selector").igPieChart("option", "startAngle");
+        
+//Set
+$(".selector").igPieChart("option", "startAngle", 3);
+	    ]]></codeSamples>
+    </option>
+    <option name="sweepDirection" type="enumeration" defValue="clockwise">
+      <choices>
+        <choice name="counterclockwise" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+        <choice name="clockwise" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>			Gets or sets the rotational direction of the chart.</en>
+        <ja>			チャートの回転方向を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  sweepDirection: "counterclockwise"
+});
+        
+//Get
+var opValue = $(".selector").igPieChart("option", "sweepDirection");
+        
+//Set
+$(".selector").igPieChart("option", "sweepDirection", "counterclockwise");
+	    ]]></codeSamples>
+    </option>
+    <option name="textStyle" type="string" defValue="null">
+      <description>
+        <en>Overrides the style used for text in the pie chart.</en>
+        <ja>円チャートのテキストのスタイル設定をオーバーライドします。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  textStyle: "pieLabel"
+});
+        
+//Get
+var opValue = $(".selector").igPieChart("option", "textStyle");
+        
+//Set
+$(".selector").igPieChart("option", "textStyle", "pieLabel");
+	    ]]></codeSamples>
+    </option>
+    <option name="theme" type="string" defValue="c">
+      <description>
+        <en>The swatch used to style this widget.</en>
+        <ja>このウィジェットをスタイルするために使用される見本。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+    theme: "metro"
+});
+ 
+//Get
+var theme = $(".selector").igPieChart("option", "theme");
+      ]]></codeSamples>
+    </option>
+    <option name="tooltipTemplate" type="string" defValue="null">
+      <description>
+        <en>The name of template or the template itself that chart tooltip will use to render.</en>
+        <ja>チャート ツールチップが描画するために使用するテンプレートの名前またはテンプレート。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+    tooltipTemplate: "salesTooltip"
+});
+
+//Get
+var tooltipTemplate = $(".selector").igPieChart("option", "tooltipTemplate");
+
+//Set
+$(".selector").igPieChart("option", "tooltipTemplate", "salesTooltip");
+      ]]></codeSamples>
+    </option>
+    <option name="valueMemberPath" type="string" defValue="null" deprecated="true">
+      <description>
+        <en>Gets or Sets the property name that contains the values.  This option is deprecated - please use `dataValue` instead.</en>
+        <ja>値を含むプロパティ名を取得または設定します。このオプションは非推奨です。`dataValue` オプションを使用してください。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+var data1 = [
+  { "Department": "Accounting", "Cost": 12.5 }, 
+  { "Department": "Marketing", "Cost": 18.56 }, 
+  { "Department": "R&D", "Cost": 22.18 }
+];
+$(".selector").igPieChart({
+  valueMemberPath: "Cost"
+});
+
+//Get
+var opValue = $(".selector").igPieChart("option", "valueMemberPath");
+
+//Set
+var data1 = [
+  { "Department": "Accounting", "Cost": 12.5 }, 
+  { "Department": "Marketing", "Cost": 18.56 }, 
+  { "Department": "R&D", "Cost": 22.18 }
+];
+$(".selector").igPieChart("option", "valueMemberPath", "Cost");
+	      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The widget width can be set in pixels (px) and percentage (%).</en>
+            <ja>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The widget width can be set as a number.</en>
+            <ja>ウィジェット幅は数値として設定できます。</ja>
+          </description>
+        </type>
+      </choices>
+      <description>
+        <en>The width of the chart. It can be set as a number in pixels, string (px) or percentage (%).</en>
+        <ja>チャートの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igPieChart({
+  width: 250
+});
+        
+//Get
+var opValue = $(".selector").igPieChart("option", "width");
+	    ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="browserNotSupported" cancel="false">
+      <description>
+        <en>Event fired when the control is displayed on a non HTML5 compliant browser.</en>
+        <ja>HTML5 非互換のブラウザでコントロールを表示したときに発生するイベント。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Bind
+$(document).delegate(".selector", "igpiechartbrowsernotsupported", function () {
+
+});
+ 
+//Initialize
+$(".selector").igPieChart({
+    browserNotSupported: function () { ... }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="labelClick" cancel="false">
+      <description>
+        <en>Raised when a slice's label is clicked.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.item to get reference to the slice object.<![CDATA[<br/>]]>            Use ui.allowSliceClick to determine whether or not the label click should fire slice click event.</en>
+        <ja>スライスのラベルがクリックされたときに発生します。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            スライス オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>            ui.allowSliceClick を使用すると、ラベルのクリックがスライスの click イベントを発生するかどうかを決定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Bind
+$(document).delegate(".selector", "igpiechartlabelclick", function (evt, ui) {      
+  // Use ui.item to get reference to the slice object.
+  ui.item;
+  
+  // Use ui.allowSliceClick to determine whether or not the label click should fire slice click event.
+  ui.allowSliceClick;
+});
+ 
+// Initialize
+$(".selector").igPieChart({
+  labelClick: function (evt, ui) { ... }
+});
+	  ]]></codeSamples>
+    </event>
+    <event name="selectedItemChanged" cancel="false">
+      <description>
+        <en>Event fired when the selectedItem option has changed.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.oldItem to get a reference to the previous selected data item.<![CDATA[<br/>]]>            Use ui.newItem to get a reference to the current selected data item.</en>
+        <ja>selectedItem オプションが変更したときに発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.oldItem を使用して、以前選択されたデータ項目への参照を取得します。<![CDATA[<br/>]]>            ui.newItem を使用して、現在選択されたデータ項目への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Bind
+$(document).delegate(".selector", "igpiechartselecteditemchanged", function (evt, ui) {      
+  // Use ui.oldItem to get a reference to the previous selected data item.
+  ui.oldItem;
+      
+  // Use ui.newItem to get a reference to the current selected data item.
+  ui.newItem;
+});
+ 
+// Initialize
+$(".selector").igPieChart({
+  selectedItemChanged: function (evt, ui) { ... }
+});
+	  ]]></codeSamples>
+    </event>
+    <event name="selectedItemChanging" cancel="true">
+      <description>
+        <en>Event fired when the selectedItem option is about to change.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.oldItem to get a reference to the current selected data item.<![CDATA[<br/>]]>            Use ui.newItem to get a reference to the newly selected data item.<![CDATA[<br/>]]>            Use ui.cancel to stop the selected item from changing.</en>
+        <ja>selectedItem オプションが変更するときに発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.oldItem を使用して、現在選択されたデータ項目への参照を取得します。<![CDATA[<br/>]]>            ui.newItem を使用して、新しく選択されたデータ項目への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Bind
+$(document).delegate(".selector", "igpiechartselecteditemchanging", function (evt, ui) {      
+  // Use ui.oldItem to get a reference to the current selected data item.
+  ui.oldItem;
+      
+  // Use ui.newItem to get a reference to the newly selected data item.
+  ui.newItem;
+  
+  // Use ui.cancel to stop the selected item from changing.
+  ui.cancel;
+});
+ 
+// Initialize
+$(".selector").igPieChart({
+  selectedItemChanging: function (evt, ui) { ... }
+});
+	  ]]></codeSamples>
+    </event>
+    <event name="selectedItemsChanged" cancel="false">
+      <description>
+        <en>Event fired when the selectedItems array has changed.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.oldItems to get a reference to the previous selected data items.<![CDATA[<br/>]]>            Use ui.newItems to get a reference to the current selected data items.</en>
+        <ja>selectedItems 配列が変更したときに発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.oldItems を使用して、以前選択されたデータ項目への参照を取得します。<![CDATA[<br/>]]>            ui.newItems を使用して、現在選択されたデータ項目への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Bind
+$(document).delegate(".selector", "igpiechartselecteditemschanged", function (evt, ui) {      
+  // Use ui.oldItems to get a reference to the previous selected data item.
+  ui.oldItems;
+      
+  // Use ui.newItems to get a reference to the current selected data item.
+  ui.newItems;
+});
+ 
+// Initialize
+$(".selector").igPieChart({
+  selectedItemsChanged: function (evt, ui) { ... }
+});
+	  ]]></codeSamples>
+    </event>
+    <event name="selectedItemsChanging" cancel="true">
+      <description>
+        <en>Event fired when the selectedItems array is about to change.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.oldItems to get a reference to the current selected data items.<![CDATA[<br/>]]>            Use ui.newItems to get a reference to the newly selected data items.<![CDATA[<br/>]]>            Use ui.cancel to stop the selected items from changing.</en>
+        <ja>selectedItems 配列が変更するときに発生するイベント。<![CDATA[<br/>]]>            関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            ui.oldItems を使用して、現在選択されたデータ項目への参照を取得します。<![CDATA[<br/>]]>            ui.newItems を使用して、新しく選択されたデータ項目への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Bind
+$(document).delegate(".selector", "igpiechartselecteditemschanging", function (evt, ui) {      
+  // Use ui.oldItems to get a reference to the current selected data items.
+  ui.oldItems;
+      
+  // Use ui.newItems to get a reference to the newly selected data items.
+  ui.newItems;
+  
+  // Use ui.cancel to stop the selected items from changing.
+  ui.cancel;
+});
+ 
+// Initialize
+$(".selector").igPieChart({
+  selectedItemsChanging: function (evt, ui) { ... }
+});
+	  ]]></codeSamples>
+    </event>
+    <event name="sliceClick" cancel="false">
+      <description>
+        <en>Raised when the slice is clicked.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.slice to get reference to slice object.<![CDATA[<br/>]]>			Use ui.slice.item to get reference to current pie chart item.<![CDATA[<br/>]]>			Use ui.slice.isExploded to get is the slice exploded.<![CDATA[<br/>]]>			Use ui.slice.isSelected to get is the slice selected.</en>
+        <ja>スライスがクリックされたときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			スライス オブジェクトへの参照を取得するには ui.slice を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.slice.item を使用します。<![CDATA[<br/>]]>			スライスが展開されるかどうかを決定するには ui.slice.isExploded を使用します。<![CDATA[<br/>]]>			スライスが選択されるかどうかを決定するには ui.slice.isSelected を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Bind
+$(document).delegate(".selector", "igpiechartsliceclick", function (evt, ui) {      
+	  //Use ui.chart to get reference to chart object.
+      ui.chart;
+      
+	  //Use ui.slice to get reference to slice object.
+      ui.slice;
+      
+	  //Use ui.slice.item to get reference to current pie chart item.
+      ui.slice.item;
+      
+	  //Use ui.slice.isExploded to get is the slice exploded.
+      ui.slice.isExploded;
+      
+      //Use ui.slice.isSelected to get is the slice selected.
+      ui.slice.isSelected;
+});
+ 
+//Initialize
+$(".selector").igPieChart({
+    sliceClick: function (evt, ui) { ... }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipHidden" cancel="false">
+      <description>
+        <en>Event fired after a tooltip is hidden<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current pie chart item.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.</en>
+        <ja>ツールチップが非表示になった後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Bind
+$(document).delegate(".selector", "igpiecharttooltiphidden", function (evt, ui) {
+      //Use ui.element to get reference to tooltip DOM element.
+      ui.element;
+      
+      //Use ui.item to get reference to current series item object.
+      ui.item;
+      
+	  //Use ui.chart to get reference to chart object.
+      ui.chart;
+});
+ 
+//Initialize
+$(".selector").igPieChart({
+    tooltipHidden: function (evt, ui) { ... }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipHiding" cancel="true">
+      <description>
+        <en>Event fired when the mouse has left an element and the tooltip is about to hide<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current pie chart item.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.</en>
+        <ja>マウスが要素から離れ、ツールチップが非表示になるときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Bind
+$(document).delegate(".selector", "igpiecharttooltiphiding", function (evt, ui) {
+      //Use ui.element to get reference to tooltip DOM element.
+      ui.element;
+      
+      //Use ui.item to get reference to current series item object.
+      ui.item;
+      
+	  //Use ui.chart to get reference to chart object.
+      ui.chart;
+});
+ 
+//Initialize
+$(".selector").igPieChart({
+    tooltipHiding: function (evt, ui) { ... }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipShowing" cancel="true">
+      <description>
+        <en>Event fired when the mouse has hovered on an element long enough to display a tooltip<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current pie chart item.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.</en>
+        <ja>ツールチップを表示するためにマウスが十分な期間要素上をホバーしたときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Bind
+$(document).delegate(".selector", "igpiecharttooltipshowing", function (evt, ui) {
+      //Use ui.element to get reference to tooltip DOM element.
+      ui.element;
+      
+      //Use ui.item to get reference to current series item object.
+      ui.item;
+      
+	  //Use ui.chart to get reference to chart object.
+      ui.chart;
+});
+ 
+//Initialize
+$(".selector").igPieChart({
+    tooltipShowing: function (evt, ui) { ... }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipShown" cancel="false">
+      <description>
+        <en>Event fired after a tooltip is shown<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current pie chart item.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.</en>
+        <ja>ツールチップが表示された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在の円チャート項目への参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+//  Bind
+$(document).delegate(".selector", "igpiecharttooltipshown", function (evt, ui) {
+      //Use ui.element to get reference to tooltip DOM element.
+      ui.element;
+      
+      //Use ui.item to get reference to current series item object.
+      ui.item;
+      
+	  //Use ui.chart to get reference to chart object.
+      ui.chart;
+});
+ 
+//Initialize
+$(".selector").igPieChart({
+    tooltipShown: function (evt, ui) { ... }
+});
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="chart" value="ui-corner-all ui-widget-content ui-chart-piechart-container">
+      <en>Get or set the class applied on a div element.</en>
+      <ja>div 要素に適用されるクラスを取得または設定します。</ja>
+    </class>
+    <class name="tooltip" value="ui-chart-tooltip ui-widget-content ui-corner-all">
+      <en>Get or set the class applied to the tooltip div element.</en>
+      <ja>ツールチップ div 要素に適用されるクラスを取得または設定します。</ja>
+    </class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">
+      <en>Get or set the class applied on a div element, shown when the chart is opened in a non HTML5 compatible browser.</en>
+      <ja>HTML 5 非互換のブラウザでチャートが開かれたときに表示される div 要素に適用されるクラスを取得または設定します。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="addItem">
+      <description>
+        <en>Adds a new item to the data source and notifies the chart.</en>
+        <ja>新しい項目をデータ ソースに追加し、チャートに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+		    $(".selector").igPieChart("addItem", {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75} );
+	    ]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				the new item that will be added to the data source.</en>
+        <ja>				データ ソースに追加される新しい項目。</ja>
+      </param>
+    </method>
+    <method name="destroy">
+      <description>
+        <en>Destroys the widget.</en>
+        <ja>ウィジェットを破棄します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+		    $(".selector").igPieChart("destroy");
+	    ]]></codeSamples>
+    </method>
+    <method name="exportImage">
+      <description>
+        <en>Exports the chart to a PNG image.</en>
+        <ja>チャートを PNG 画像にエクスポートします。</ja>
+      </description>
+      <codeSamples><![CDATA[
+        var image = $(".selector").igPieChart("exportImage", "500", "500");
+      ]]></codeSamples>
+      <param name="width" type="object" optional="true">
+        <en>				The width of the image.</en>
+        <ja>				画像の幅。</ja>
+      </param>
+      <param name="height" type="object" optional="true">
+        <en>				The height of the image.</en>
+        <ja>				画像の高さ。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a IMG DOM element.</en>
+        <ja>				IMG DOM 要素を返します。</ja>
+      </returns>
+    </method>
+    <method name="exportVisualData">
+      <description>
+        <en>Exports visual data from the pie chart to aid in unit testing.</en>
+        <ja>ユニット テストで支援するために円チャートからビジュアル データをエクスポートします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+var visualData = $(".selector").igPieChart("exportVisualData");
+ ]]></codeSamples>
+    </method>
+    <method name="id">
+      <description>
+        <en>Returns the ID of parent element holding the chart.</en>
+        <ja>チャートを含む親要素の ID を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+		    var containerElement = $(".selector").igPieChart("id");
+	    ]]></codeSamples>
+      <returns returnType="string">
+        <en>.</en>
+        <ja>				.</ja>
+      </returns>
+    </method>
+    <method name="insertItem">
+      <description>
+        <en>Inserts a new item to the data source and notifies the chart.</en>
+        <ja>新しい項目をデータ ソースに挿入し、チャートに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[
+		    $(".selector").igPieChart("insertItem", {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75}, 5 );
+	    ]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				the new item that will be inserted in the data source.</en>
+        <ja>				データ ソースに挿入される新しい項目。.</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the data source where the new item will be inserted.</en>
+        <ja>				新しい項目が挿入されるデータ ソースのインデックス。</ja>
+      </param>
+    </method>
+    <method name="option">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="print">
+      <description>
+        <en>Creates a print preview page with the chart, hiding all other elements on the page.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[
+$(".selector").igDataChart("print");
+      ]]></codeSamples>
+    </method>
+    <method name="removeItem">
+      <description>
+        <en>Deletes an item from the data source and notifies the chart.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[
+		    $(".selector").igPieChart("removeItem", 5 );
+	    ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the data source from where the item will be been removed.</en>
+        <ja />
+      </param>
+    </method>
+    <method name="setItem">
+      <description>
+        <en>Updates an item in the data source and notifies the chart.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[
+		    $(".selector").igPieChart("setItem", 5, {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75} );
+	    ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the data source that we want to change.</en>
+        <ja />
+      </param>
+      <param name="item" type="object" optional="false">
+        <en>				the new item that we want to set in the data source.</en>
+        <ja />
+      </param>
+    </method>
+    <method name="widget">
+      <description>
+        <en>Returns the element holding the chart.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[
+        var widget = $(".selector").igPieChart("widget");
+      ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

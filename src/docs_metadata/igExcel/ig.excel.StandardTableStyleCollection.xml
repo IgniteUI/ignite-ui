@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.StandardTableStyleCollection" version="">
+  <overview>
+    <en>
+      <description><![CDATA[A collection of standard <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> instances which can be applied to a <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> in a 
+    <a href="ig.excel.Workbook.html">Workbook</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.Workbook.html">Workbook</a> 内の <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> に適用できる、標準の <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> インスタンスのコレクション。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="count">
+      <description>
+        <en><![CDATA[Gets the number of custom <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> instances in the collection.]]></en>
+        <ja><![CDATA[コレクションに含まれているカスタム <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> インスタンスの数を取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="item">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> at the specified index.]]></en>
+        <ja><![CDATA[指定したインデックスにある <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> を取得します。]]></ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.StandardTableStyleCollection.html#methods:count">StandardTableStyleCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.StandardTableStyleCollection.html#methods:count">StandardTableStyleCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The index at which to get the WorksheetTableStyle.</en>
+        <ja>取得したい WorksheetTableStyle の位置を示すインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetTableStyle">
+        <en>The WorksheetTableStyle instance at the specified index.</en>
+        <ja>指定したインデックスにある WorksheetTableStyle インスタンス。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> with the specified name.]]></en>
+        <ja><![CDATA[指定した名前を持つ <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> を取得します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Table style names are compared case-insensitively.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    テーブル スタイル名は大文字と小文字を区別せずに比較されます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">
+        <en>The name of the WorksheetTableStyle to find.</en>
+        <ja>調べたい WorksheetTableStyle の名前。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetTableStyle">
+        <en>The WorksheetTableStyle instance with the specified name or null if a table style with that name does not exist.</en>
+        <ja>指定した名前の WorksheetTableStyle インスタンスが返されます。この名前のテーブル スタイルが存在しない場合には null 値が返されます。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

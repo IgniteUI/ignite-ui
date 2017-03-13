@@ -1,0 +1,3646 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igCategoryChart" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description><![CDATA[ 
+<p>The igCategoryChart is a lightweight, highly performant chart. This chart can be easily configured to display category data using an extremely simple and intuitive API. All you need to do is bind your data (a collection or a collection of collections) and the chart takes care of everything else.</p>
+<p>The following code snippet demonstrates how to initialize the igCategoryChart control.</p>
+<p>For details on how to reference the required scripts and themes for the igPieChart control read, <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.</p>
+	]]></description>
+      <screenshot src="images/igCategoryChart.png" />
+      <codeSamples><![CDATA[ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ignite UI igCategoryChart</title>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.dv.js" type="text/javascript"></script>
+	
+	<script type="text/javascript">
+		$(function () {
+			var tabularData = [
+				{ "Label": "1995", "Brazil": 161, "Indonesia": 197, "United States": 266, "India": 920, "China": 1297 },
+				{ "Label": "2005", "Brazil": 186, "Indonesia": 229, "United States": 295, "India": 1090, "China": 1216 },
+				{ "Label": "2015", "Brazil": 204, "Indonesia": 256, "United States": 322, "India": 1251, "China": 1361 },
+				{ "Label": "2025", "Brazil": 218, "Indonesia": 277, "United States": 351, "India": 1396, "China": 1394 }];
+			tabularData.__dataIntents = new Array();
+			tabularData.__dataIntents["Brazil"] = ["DontPlot"];
+
+			$("#chart").igCategoryChart({
+				dataSource: tabularData
+			});
+        });
+	</script>
+</head>
+<body>
+    <div id="chart"></div>
+</body>
+</html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Data Binding" src="http://www.igniteui.com/category-chart/databinding" />
+        <link title="Chart Types" src="http://www.igniteui.com/category-chart/charttypes" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="Adding igCategoryChart" src="http://www.igniteui.com/help/categorychart-walkthrough" />
+        <link title="Binding to Data" src="http://www.igniteui.com/help/categorychart-binding-to-data" />
+        <link title="Why use igCategoryChart instead of igDataChart" src="http://www.igniteui.com/help/categorychart-why-use" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[ 
+<p>igCategoryChart は軽量で高パフォーマンスなチャートです。このチャートは、簡易な API を使用してカテゴリ データを表示するために構成できます。データ (コレクションまたはコレクションのコレクション) をバインドした後、チャートは構成を実行します。</p>
+<p>以下のコード スニペットは、igCategoryChart コントロールを初期化する方法を示します。</p>
+<p>igCategoryChart コントロールに必要なスクリプトとテーマを参照する方法については、<a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI の JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイリングとテーマ</a>をご覧ください。</p>
+	]]></description>
+      <screenshot src="images/igCategoryChart.png" />
+      <codeSamples><![CDATA[ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ignite UI igCategoryChart</title>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.dv.js" type="text/javascript"></script>
+	
+	<script type="text/javascript">
+		$(function () {
+			var tabularData = [
+				{ "Label": "1995", "Brazil": 161, "Indonesia": 197, "United States": 266, "India": 920, "China": 1297 },
+				{ "Label": "2005", "Brazil": 186, "Indonesia": 229, "United States": 295, "India": 1090, "China": 1216 },
+				{ "Label": "2015", "Brazil": 204, "Indonesia": 256, "United States": 322, "India": 1251, "China": 1361 },
+				{ "Label": "2025", "Brazil": 218, "Indonesia": 277, "United States": 351, "India": 1396, "China": 1394 }];
+			tabularData.__dataIntents = new Array();
+			tabularData.__dataIntents["Brazil"] = ["DontPlot"];
+
+			$("#chart").igCategoryChart({
+				dataSource: tabularData
+			});
+        });
+	</script>
+</head>
+<body>
+    <div id="chart"></div>
+</body>
+</html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="データ バインディング" src="http://jp.igniteui.com/category-chart/databinding" />
+        <link title="チャート タイプ" src="http://jp.igniteui.com/category-chart/charttypes" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igCategoryChart の追加" src="http://jp.igniteui.com/help/categorychart-adding" />
+        <link title="データ バインド" src="http://jp.igniteui.com/help/categorychart-binding-to-data" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_datasource.js</dependency>
+    <dependency>infragistics.dv_dataseriesadapter.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.datachart_core.js</dependency>
+    <dependency>infragistics.datachart_categorycore.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.ui.basechart.js</dependency>
+    <dependency>infragistics.datachart_category.js</dependency>
+    <dependency>infragistics.categorychart.js</dependency>
+  </dependencies>
+  <options>
+    <option name="alignsGridLinesToPixels" type="bool" defValue="true">
+      <description>
+        <en>Gets or sets a value indicating whether grid and tick lines are aligned to device pixels.</en>
+        <ja>グリッドと目盛線がデバイス ピクセルに調整されるかどうかを示す値を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="bottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin around the chart content in the canvas.</en>
+        <ja>キャンバスでチャート コンテンツの周囲の下マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	bottomMargin: 20
+});
+        
+// Get
+var margin = $(".selector").igCategoryChart("option", "bottomMargin");
+        
+// Set
+$(".selector").igCategoryChart("option", "bottomMargin", 20);
+]]></codeSamples>
+    </option>
+    <option name="brushes" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the palette of brushes to use for coloring the chart series. The value provided should be an array of CSS color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>チャート シリーズの色設定に使用するブラシのパレットを取得または設定します。提供された値は、CSS 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	brushes: [ "#ff0000", "#ffff00", "#00ffff" ]
+});
+        
+// Get
+var brushes = $(".selector").igCategoryChart("option", "brushes");
+        
+// Set
+$(".selector").igCategoryChart("option", "brushes", [ "#ff0000", "#ffff00", "#00ffff" ]);
+]]></codeSamples>
+    </option>
+    <option name="chartType" type="enumeration" defValue="line">
+      <choices>
+        <choice name="line" type="string">
+          <description>
+            <en>Specifies category line series with markers at each data point.</en>
+            <ja>各データ ポイントにマーカーがあるカテゴリ折れ線シリーズを指定します。</ja>
+          </description>
+        </choice>
+        <choice name="area" type="string">
+          <description>
+            <en>Specifies category area series.</en>
+            <ja>カテゴリ エリア シリーズを指定します。</ja>
+          </description>
+        </choice>
+        <choice name="column" type="string">
+          <description>
+            <en>Specifies category column chart with vertical rectangles at each data point.</en>
+            <ja>各データ ポイントに垂直矩形があるカテゴリ柱状チャートを指定します。</ja>
+          </description>
+        </choice>
+        <choice name="point" type="string">
+          <description>
+            <en>Specifies category point chart with markers at each data point.</en>
+            <ja>各データ ポイントにマーカーがあるカテゴリ ポイント チャートを指定します。</ja>
+          </description>
+        </choice>
+        <choice name="stepLine" type="string">
+          <description>
+            <en>Specifies category step line chart.</en>
+            <ja>カテゴリ ステップ折れ線チャートを指定します。</ja>
+          </description>
+        </choice>
+        <choice name="stepArea" type="string">
+          <description>
+            <en>Specifies category step area chart.</en>
+            <ja>カテゴリ ステップ エリア チャートを指定します。</ja>
+          </description>
+        </choice>
+        <choice name="spline" type="string">
+          <description>
+            <en>Specifies category spline line series with markers at each data point.</en>
+            <ja>各データ ポイントにマーカーがあるカテゴリ スプライン折れ線シリーズを指定します。</ja>
+          </description>
+        </choice>
+        <choice name="splineArea" type="string">
+          <description>
+            <en>Specifies category spline area series.</en>
+            <ja>カテゴリ スプライン エリア シリーズを指定します。</ja>
+          </description>
+        </choice>
+        <choice name="waterfall" type="string">
+          <description>
+            <en>Specifies category waterfall chart.</en>
+            <ja>カテゴリ ウォーターフォール チャートを指定します。</ja>
+          </description>
+        </choice>
+        <choice name="auto" type="string">
+          <description>
+            <en>Specifies automatic selection of chart type based on suggestions from Data Adapter.</en>
+            <ja>データ アダプターからの提案に基づいてチャート タイプの自動選択を指定します。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the type of chart series to generate from the data.</en>
+        <ja>データから生成するチャート シリーズの型を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	chartType: "area"
+});
+        
+// Get
+var chartType = $(".selector").igCategoryChart("option", "chartType");
+        
+// Set
+$(".selector").igCategoryChart("option", "chartType", "area");
+]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</en>
+        <ja>有効なデータ ソースを取得または設定します。<![CDATA[<br/>]]>				配列またはプリミティブのインスタンス、オブジェクトの配列、$.ig.DataSource のインスタンス、または $.ig.DataSource で有効なデータが可能です。<![CDATA[<br/>]]>				注: これが文字列に設定され、「dataSourceType」オプションが設定されていない場合、$.ig.JSONPDataSource が使用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Given the following data...
+var data1 = [
+	{ "ID": 1, "Cost": 12.5 },
+	{ "ID": 2, "Cost": 18.56 },
+	{ "ID": 3, "Cost": 22.18 }];
+	
+// Initialize
+$(".selector").igCategoryChart({
+	dataSource: data1
+});
+        
+// Get
+var dataSource = $(".selector").igCategoryChart("option", "dataSource");
+        
+// Set
+$(".selector").igCategoryChart("option", "dataSource", data1);
+]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</en>
+        <ja>データ ソースのタイプ (「json」、「xml」など) を取得または設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	dataSourceType: "array"
+});
+        
+// Get
+var dataSourceType = $(".selector").igCategoryChart("option", "dataSourceType");
+        
+// Set
+$(".selector").igCategoryChart("option", "dataSourceType", "array");
+]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Gets sets url which is used for sending JSON on request for remote data.</en>
+        <ja>リモート データの要求で JSON を送信するために使用される URL を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	dataSourceUrl: "http://www.example.com"
+});
+        
+// Get
+var dataUrl = $(".selector").igCategoryChart("option", "dataSourceUrl");
+        
+// Set
+$(".selector").igCategoryChart("option", "dataSourceUrl", "http://www.example.com");
+]]></codeSamples>
+    </option>
+    <option name="excludedProperties" type="object" defValue="null">
+      <description>
+        <en>Gets or sets a set of property paths that should be excluded from consideration by the category chart.</en>
+        <ja>カテゴリ チャートから除外されるプロパティ パスのセットを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Given the following data bound to the chart...
+var data1 = [
+	{ "ID": 1, "Cost": 12.5, "Discount": 0.5, "ProductName": "Shirts" },
+	{ "ID": 2, "Cost": 18.56, "Discount": 0.25, "ProductName": "Hats" },
+	{ "ID": 3, "Cost": 22.18, "Discount": 0.1, "ProductName": "Shoes" }];
+	
+// Initialize
+$(".selector").igCategoryChart({
+	excludedProperties: [ "ID", "Discount" ]
+});
+        
+// Get
+var excludedProps = $(".selector").igCategoryChart("option", "excludedProperties");
+        
+// Set
+$(".selector").igCategoryChart("option", "excludedProperties", [ "ID", "Discount" ]);
+]]></codeSamples>
+    </option>
+    <option name="height" type="number" defValue="null" inherited="true">
+      <description>
+        <en>The height of the chart.</en>
+        <ja>チャートの高さ。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+    height: 250
+});
+
+// Get
+var height = $(".selector").igCategoryChart("option", "height");
+ 
+// Set
+$(".selector").igCategoryChart("option", "height", 250);
+]]></codeSamples>
+    </option>
+    <option name="includedProperties" type="object" defValue="null">
+      <description>
+        <en>Gets or sets a set of property paths that should be included for consideration by the category chart, leaving the remaineder excluded. If null, all properties will be considered.</en>
+        <ja>カテゴリ チャートに含まれる (その他のパスは除外) プロパティ パスのセットを取得または設定します。null の場合、すべてのプロパティが含まれます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Given the following data bound to the chart...
+var data1 = [
+	{ "ID": 1, "Cost": 12.5, "Discount": 0.5, "ProductName": "Shirts" },
+	{ "ID": 2, "Cost": 18.56, "Discount": 0.25, "ProductName": "Hats" },
+	{ "ID": 3, "Cost": 22.18, "Discount": 0.1, "ProductName": "Shoes" }];
+	
+// Initialize
+$(".selector").igCategoryChart({
+	includedProperties: [ "ProductName", "Cost" ]
+});
+        
+// Get
+var includedProps = $(".selector").igCategoryChart("option", "includedProperties");
+        
+// Set
+$(".selector").igCategoryChart("option", "includedProperties", [ "ProductName", "Cost" ]);
+]]></codeSamples>
+    </option>
+    <option name="isHorizontalZoomEnabled" type="bool" defValue="false">
+      <description>
+        <en>Gets or sets whether the chart should perform horizontal zoom when the user initiates a mouse wheel or mouse drag operation.</en>
+        <ja>ユーザーがマウス ホイールまたはマウス ドラッグ操作を開始するときにチャートが水平ズームを実行するかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+    isHorizontalZoomEnabled: true
+});
+
+// Get
+var zoomEnabled = $(".selector").igCategoryChart("option", "isHorizontalZoomEnabled");
+ 
+// Set
+$(".selector").igCategoryChart("option", "isHorizontalZoomEnabled", true);
+]]></codeSamples>
+    </option>
+    <option name="isTransitionInEnabled" type="bool" defValue="false">
+      <description>
+        <en>Gets or sets whether animation of series plots is enabled when the chart is loading into view.</en>
+        <ja>チャートがビューに読み込まれているときにシリーズ プロットのアニメーションが有効されるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+    isTransitionInEnabled: true
+});
+
+// Get
+var transitionEnabled = $(".selector").igCategoryChart("option", "isTransitionInEnabled");
+ 
+// Set
+$(".selector").igCategoryChart("option", "isTransitionInEnabled", true);
+]]></codeSamples>
+    </option>
+    <option name="isVerticalZoomEnabled" type="bool" defValue="false">
+      <description>
+        <en>Gets or sets whether the chart should perform vertical zoom when the user initiates a mouse wheel or mouse drag operation.</en>
+        <ja>ユーザーがマウス ホイールまたはマウス ドラッグ操作を開始するときにチャートが垂直ズームを実行するかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+    isVerticalZoomEnabled: true
+});
+
+// Get
+var zoomEnabled = $(".selector").igCategoryChart("option", "isVerticalZoomEnabled");
+ 
+// Set
+$(".selector").igCategoryChart("option", "isVerticalZoomEnabled", true);
+]]></codeSamples>
+    </option>
+    <option name="itemsSource" type="object" defValue="null">
+      <description>
+        <en>Gets or sets a collection of data items used to generate the chart.<![CDATA[<br/>]]>	Value of this property can be a list of objects containing one or more numeric properties.  Additionally, if the objects in the list implement the IEnumerable interface, the Category Chart will attempt to delve into the sub-collections when reading through the data source.  Databinding can be further configured by attributing the data item classes with the DataSeriesMemberIntentAttribute.</en>
+        <ja>チャートを生成するために使用されるデータ項目のコレクションを取得または設定します。<![CDATA[<br/>]]>	このプロパティの値が数値プロパティを 1 つ以上含むオブジェクトのリストに設定できます。また、リストのオブジェクトが IEnumerable インターフェイスを実装する場合、カテゴリ チャートは、データソースを読み込むときにサブコレクションも使用します。データ項目クラスに DataSeriesMemberIntentAttribute 属性を追加すると、データ バインディングを構成できます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Given the following data...
+var data1 = [
+	{ "ID": 1, "Cost": 12.5 },
+	{ "ID": 2, "Cost": 18.56 },
+	{ "ID": 3, "Cost": 22.18 }];
+	
+// Initialize
+$(".selector").igCategoryChart({
+	itemsSource: data1
+});
+        
+// Get
+var itemsSource = $(".selector").igCategoryChart("option", "itemsSource");
+        
+// Set
+$(".selector").igCategoryChart("option", "itemsSource", data1);
+]]></codeSamples>
+    </option>
+    <option name="leftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of the chart content in the canvas.</en>
+        <ja>キャンバスでチャート コンテンツの左マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	leftMargin: 20
+});
+        
+// Get
+var margin = $(".selector").igCategoryChart("option", "leftMargin");
+        
+// Set
+$(".selector").igCategoryChart("option", "leftMargin", 20);
+]]></codeSamples>
+    </option>
+    <option name="legend" type="object" defValue="null">
+      <description>
+        <en>Sets the legend to connect this chart to.<![CDATA[<br/>]]>	When the legend property is set, the chart will use it to display information about its series.  Legends can be shared by multiple chart controls.</en>
+        <ja>このチャートに接続する凡例を設定します。<![CDATA[<br/>]]>	legend プロパティが設定される場合、チャートは凡例を使用してシリーズについての情報を表示します。凡例は複数のチャート コントロールに共有できます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+    legend: { element: 'legend', type: 'legend' }
+});
+ 
+// Get
+var legend = $(".selector").igCategoryChart("option", "legend");
+ 
+// Set
+$(".selector").igCategoryChart("option", "legend", { element: 'legend', type: 'legend' });
+]]></codeSamples>
+    </option>
+    <option name="markerBrushes" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the palette of brushes used for coloring fill of data point markers.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>データ ポイント マーカーの塗りつぶしの色を設定するために使用されるブラシのパレットを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	markerBrushes: [ "#ff0000", "#ffff00", "#00ffff" ]
+});
+ 
+// Get
+var brushes = $(".selector").igCategoryChart("option", "markerBrushes");
+ 
+// Set
+$(".selector").igCategoryChart("option", "markerBrushes", [ "#ff0000", "#ffff00", "#00ffff" ]);
+]]></codeSamples>
+    </option>
+    <option name="markerCollisionAvoidance" type="enumeration" defValue="omit">
+      <choices>
+        <choice name="none" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="omit" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets behavior for markers in each series which are placed too close together for the current view, resulting in a collision.</en>
+        <ja>現在のビューで配置が近すぎるため接触している各シリーズのマーカーの動作を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	markerCollisionAvoidance: "omit"
+});
+ 
+// Get
+var collisionAvoidance = $(".selector").igCategoryChart("option", "markerCollisionAvoidance");
+ 
+// Set
+$(".selector").igCategoryChart("option", "markerCollisionAvoidance", "omit");
+]]></codeSamples>
+    </option>
+    <option name="markerOutlines" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the palette of brushes used for coloring outline of data point markers.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>データ ポイント マーカーのアウトラインの色を設定するために使用されるブラシのパレットを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	markerOutlines: [ "#ff0000", "#ffff00", "#00ffff" ]
+});
+ 
+// Get
+var outlines = $(".selector").igCategoryChart("option", "markerOutlines");
+ 
+// Set
+$(".selector").igCategoryChart("option", "markerOutlines", [ "#ff0000", "#ffff00", "#00ffff" ]);
+]]></codeSamples>
+    </option>
+    <option name="markerTypes" type="object" defValue="null">
+      <description>
+        <en>Gets or sets collection of marker shapes used for representing data points of series in this chart.<![CDATA[<br/>]]>	When MarkerTypes is null or empty, each series' marker type will be set to none or automatic, depending on the series type.</en>
+        <ja>このチャートでシリーズのデータ ポイントを表すマーカー図形のコレクションを取得または設定します。<![CDATA[<br/>]]>	MarkerTypes が null 値または空の場合、シリーズ型に基づいて各シリーズのマーカー型が none または automatic に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	markerTypes: [ "triangle", "pentagon", "diamond" ]
+});
+ 
+// Get
+var markerTypes = $(".selector").igCategoryChart("option", "markerTypes");
+ 
+// Set
+$(".selector").igCategoryChart("option", "markerTypes", [ "triangle", "pentagon", "diamond" ]);
+]]></codeSamples>
+    </option>
+    <option name="maxRecCount" type="number" defValue="0" inherited="true">
+      <description>
+        <en>Gets sets maximum number of displayed records in chart.</en>
+        <ja>チャートに表示されるレコードの最大数を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	maxRecCount: 1000
+});
+ 
+// Get
+var maxRecCount = $(".selector").igCategoryChart("option", "maxRecCount");
+ 
+// Set
+$(".selector").igCategoryChart("option", "maxRecCount", 1000);
+]]></codeSamples>
+    </option>
+    <option name="negativeBrushes" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the palette used for coloring negative items of Waterfall chart type.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>ウォーターフォール チャート型の負の項目に色を設定するためのパレットを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	negativeBrushes: [ "#ff0000", "#ffff00", "#00ffff" ]
+});
+ 
+// Get
+var brushes = $(".selector").igCategoryChart("option", "negativeBrushes");
+ 
+// Set
+$(".selector").igCategoryChart("option", "negativeBrushes", [ "#ff0000", "#ffff00", "#00ffff" ]);
+]]></codeSamples>
+    </option>
+    <option name="negativeOutlines" type="object" defValue="null">
+      <description>
+        <en>Brushes to use for drawing negative elements, when using a chart type with contextual coloring, such as Waterfall.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>ウォーターフォールなどのコンテキスト色を持つチャート型の使用で負の要素の描画に使用するブラシ。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="outlines" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the palette of brushes to use for outlines on the chart series. The value provided should be an array of CSS color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>チャート シリーズのアウトラインに使用するブラシのパレットを取得または設定します。提供された値は、CSS 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	outlines: [ "#ff0000", "#ffff00", "#00ffff" ]
+});
+ 
+// Get
+var outlines = $(".selector").igCategoryChart("option", "outlines");
+ 
+// Set
+$(".selector").igCategoryChart("option", "outlines", [ "#ff0000", "#ffff00", "#00ffff" ]);
+]]></codeSamples>
+    </option>
+    <option name="resolution" type="number" defValue="1">
+      <description>
+        <en>Gets or sets the rendering resolution for series in this chart.<![CDATA[<br/>]]>	Where n = Resolution, for every n horizontal pixels, combine all items into a single datapoint.  When Resolution = 0, all datapoints will be rendered as graphical objects.  Charts with a higher resolution will have faster performance.</en>
+        <ja>このチャートのシリーズの描画解像度を取得または設定します。<![CDATA[<br/>]]>	n = 解像度で、各 n 水平ピクセルのすべての項目を単一のデータポイントに結合します。解像度 = 0 の場合、すべてのデータポイントがグラフィッカル オブジェクトとして描画されます。チャートの解像度が高くなるとパフォーマンスが向上します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	resolution: 2
+});
+ 
+// Get
+var resolution = $(".selector").igCategoryChart("option", "resolution");
+ 
+// Set
+$(".selector").igCategoryChart("option", "resolution", 2);
+]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null" inherited="true">
+      <description>
+        <en>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</en>
+        <ja>$.ig.DataSource を参照してください。応答がラップされる場合、これは基本的にデータ レコードが保持される応答内のプロパティです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igDataChart({
+    responseDataKey: "Records"
+});
+ 
+// Get
+var responseDataKey = $(".selector").igDataChart("option", "responseDataKey");
+
+// Set
+$(".selector").igDataChart("option", "responseDataKey", "Records");
+]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
+      <description>
+        <en>See $.ig.DataSource. property in the response specifying the total number of records on the server.</en>
+        <ja>$.ig.DataSource を参照してください。サーバー上のレコードの総数を指定する応答内のプロパティ。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igDataChart({
+    responseTotalRecCountKey: "RecordCount"
+});
+ 
+// Get
+var responseTotalRecCountKey = $(".selector").igDataChart("option", "responseTotalRecCountKey");
+
+// Set
+$(".selector").igDataChart("option", "responseTotalRecCountKey", "RecordCount");
+]]></codeSamples>
+    </option>
+    <option name="rightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of the chart content in the canvas.</en>
+        <ja>キャンバスでチャート コンテンツの右マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	rightMargin: 20
+});
+        
+// Get
+var margin = $(".selector").igCategoryChart("option", "rightMargin");
+        
+// Set
+$(".selector").igCategoryChart("option", "rightMargin", 20);
+]]></codeSamples>
+    </option>
+    <option name="subtitle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets text to display below the chart Title, above the plot area.</en>
+        <ja>チャート タイトルの下でプロット エリアの上に表示するテキストを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	subtitle: "This is a subtitle"
+});
+        
+// Get
+var subtitle = $(".selector").igCategoryChart("option", "subtitle");
+        
+// Set
+$(".selector").igCategoryChart("option", "subtitle", "This is a subtitle");
+]]></codeSamples>
+    </option>
+    <option name="subtitleAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="left" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets horizontal alignment which determines the subtitle position, relative to the left and right edges of the chart.</en>
+        <ja>チャートの左右端に相対するサブタイトルの配置を決定する水平配置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	subtitleAlignment: "center"
+});
+        
+// Get
+var alignment = $(".selector").igCategoryChart("option", "subtitleAlignment");
+        
+// Set
+$(".selector").igCategoryChart("option", "subtitleAlignment", "center");
+]]></codeSamples>
+    </option>
+    <option name="subtitleBottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin of chart subtitle.</en>
+        <ja>チャート サブタイトルの下マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	subtitleBottomMargin: 10
+});
+        
+// Get
+var margin = $(".selector").igCategoryChart("option", "subtitleBottomMargin");
+        
+// Set
+$(".selector").igCategoryChart("option", "subtitleBottomMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="subtitleLeftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of chart subtitle.</en>
+        <ja>チャート サブタイトルの左マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	subtitleLeftMargin: 10
+});
+        
+// Get
+var margin = $(".selector").igCategoryChart("option", "subtitleLeftMargin");
+        
+// Set
+$(".selector").igCategoryChart("option", "subtitleLeftMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="subtitleRightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of chart subtitle.</en>
+        <ja>チャート サブタイトルの右マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	subtitleRightMargin: 10
+});
+        
+// Get
+var margin = $(".selector").igCategoryChart("option", "subtitleRightMargin");
+        
+// Set
+$(".selector").igCategoryChart("option", "subtitleRightMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="subtitleTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets color of chart subtitle.</en>
+        <ja>チャート サブタイトルの色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	subtitleTextColor: "blue"
+});
+        
+// Get
+var color = $(".selector").igCategoryChart("option", "subtitleTextColor");
+        
+// Set
+$(".selector").igCategoryChart("option", "subtitleTextColor", "blue");
+]]></codeSamples>
+    </option>
+    <option name="subtitleTextStyle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets CSS font property for the chart subtitle.</en>
+        <ja>チャート サブタイトルの CSS フォント プロパティを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	subtitleTextStyle: "16pt Verdona"
+});
+        
+// Get
+var textStyle = $(".selector").igCategoryChart("option", "subtitleTextStyle");
+        
+// Set
+$(".selector").igCategoryChart("option", "subtitleTextStyle", "16pt Verdona");
+]]></codeSamples>
+    </option>
+    <option name="subtitleTopMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of chart subtitle.</en>
+        <ja>チャート サブタイトルの上マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	subtitleTopMargin: 10
+});
+        
+// Get
+var margin = $(".selector").igCategoryChart("option", "subtitleTopMargin");
+        
+// Set
+$(".selector").igCategoryChart("option", "subtitleTopMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="thickness" type="number" defValue="1">
+      <description>
+        <en>Gets or sets the thickness of the chart series. Depending on the ChartType, this can be the main brush used, or just the outline.</en>
+        <ja>チャート シリーズの太さを取得または設定します。ChartType に基づいて、これは使用されるメイン ブラシ、またはアウトラインのみです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	thickness: 5
+});
+        
+// Get
+var thickness = $(".selector").igCategoryChart("option", "thickness");
+        
+// Set
+$(".selector").igCategoryChart("option", "thickness", 5);
+]]></codeSamples>
+    </option>
+    <option name="title" type="string" defValue="null">
+      <description>
+        <en>Gets or sets text to display above the plot area.</en>
+        <ja>プロット エリアの上に表示するテキストを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	title: "This is a title"
+});
+        
+// Get
+var title = $(".selector").igCategoryChart("option", "title");
+        
+// Set
+$(".selector").igCategoryChart("option", "title", "This is a title");
+]]></codeSamples>
+    </option>
+    <option name="titleAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="left" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets horizontal alignment which determines the title position, relative to the left and right edges of the chart.</en>
+        <ja>チャートの左右端に相対するタイトルの配置を決定する水平配置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	titleAlignment: "center"
+});
+        
+// Get
+var alignment = $(".selector").igCategoryChart("option", "titleAlignment");
+        
+// Set
+$(".selector").igCategoryChart("option", "titleAlignment", "center");
+]]></codeSamples>
+    </option>
+    <option name="titleBottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin of chart title.</en>
+        <ja>チャート タイトルの下マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	titleBottomMargin: 10
+});
+        
+// Get
+var margin = $(".selector").igCategoryChart("option", "titleBottomMargin");
+        
+// Set
+$(".selector").igCategoryChart("option", "titleBottomMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="titleLeftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of chart title.</en>
+        <ja>チャート タイトルの左マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	titleLeftMargin: 10
+});
+        
+// Get
+var margin = $(".selector").igCategoryChart("option", "titleLeftMargin");
+        
+// Set
+$(".selector").igCategoryChart("option", "titleLeftMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="titleRightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of chart title.</en>
+        <ja>チャート タイトルの右マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	titleRightMargin: 10
+});
+        
+// Get
+var margin = $(".selector").igCategoryChart("option", "titleRightMargin");
+        
+// Set
+$(".selector").igCategoryChart("option", "titleRightMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="titleTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets color of chart title.</en>
+        <ja>チャート タイトルの色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	titleTextColor: "red"
+});
+        
+// Get
+var color = $(".selector").igCategoryChart("option", "titleTextColor");
+        
+// Set
+$(".selector").igCategoryChart("option", "titleTextColor", "red");
+]]></codeSamples>
+    </option>
+    <option name="titleTextStyle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets CSS font property for the chart title.</en>
+        <ja>チャート タイトルの CSS フォント プロパティを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	titleTextStyle: "24pt Verdona"
+});
+        
+// Get
+var textStyle = $(".selector").igCategoryChart("option", "titleTextStyle");
+        
+// Set
+$(".selector").igCategoryChart("option", "titleTextStyle", "24pt Verdona");
+]]></codeSamples>
+    </option>
+    <option name="titleTopMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of chart title.</en>
+        <ja>チャート タイトルの上マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	titleTopMargin: 10
+});
+        
+// Get
+var margin = $(".selector").igCategoryChart("option", "titleTopMargin");
+        
+// Set
+$(".selector").igCategoryChart("option", "titleTopMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="tooltipTemplate" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the id of a template element to use for tooltips, or markup representing the tooltip template.</en>
+        <ja>ツールチップに使用するテンプレート要素の ID、またはツールチップ テンプレートを表すマークアップを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Given the following data...
+var data1 = [
+	{ "ID": 1, "Cost": 12.5 },
+	{ "ID": 2, "Cost": 18.56 },
+	{ "ID": 3, "Cost": 22.18 }];
+
+// And the following template...
+<script id="chartTooltip" type="text/x-jquery-tmpl">
+	<div>
+		This is custom tooltip content.<br />
+		<span>${item.ID}</span><br />
+		<span>${item.Cost}</span><br />
+	</div>
+</script>
+	
+// Initialize
+$(".selector").igCategoryChart({
+	tooltipTemplate: chartTooltip
+});
+        
+// Get
+var template = $(".selector").igCategoryChart("option", "tooltipTemplate");
+        
+// Set
+$(".selector").igCategoryChart("option", "tooltipTemplate", chartTooltip);
+]]></codeSamples>
+    </option>
+    <option name="topMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of the chart content in the canvas.</en>
+        <ja>キャンバスでチャート コンテンツの上マージンを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	topMargin: 20
+});
+        
+// Get
+var margin = $(".selector").igCategoryChart("option", "topMargin");
+        
+// Set
+$(".selector").igCategoryChart("option", "topMargin", 20);
+]]></codeSamples>
+    </option>
+    <option name="transitionDuration" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the duration used for animating series plots when the data is changing.</en>
+        <ja>データが変更されているときにシリーズ プロットのアニメーションに使用される期間を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	transitionDuration: 500
+});
+        
+// Get
+var duration = $(".selector").igCategoryChart("option", "transitionDuration");
+        
+// Set
+$(".selector").igCategoryChart("option", "transitionDuration", 500);
+]]></codeSamples>
+    </option>
+    <option name="transitionEasingFunction" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the easing function used for animating series plots when the data is changing.<![CDATA[<br/>]]>	This can be set to one of the known values "linear" or "cubic," or it can be set to an easing function which takes a single numeric parameter and returns a number.</en>
+        <ja>データが変更されているときにシリーズ プロットのアニメーションに使用されるイージング関数を取得または設定します。<![CDATA[<br/>]]>	既知の値 linear または cubic のいずれかに設定することができます。または、単一の数値パラメーターを取り、数値を返すイージング関数に設定することもできます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	transitionEasingFunction: "cubic"
+});
+        
+// Get
+var easingFunc = $(".selector").igCategoryChart("option", "transitionEasingFunction");
+        
+// Set
+$(".selector").igCategoryChart("option", "transitionEasingFunction", "cubic");
+]]></codeSamples>
+    </option>
+    <option name="transitionInDuration" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the duration used for animating series plots when the chart is loading into view.</en>
+        <ja>チャートがビューに読み込まれているときにシリーズ プロットのアニメーションに使用される期間を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	transitionInDuration: 500
+});
+        
+// Get
+var duration = $(".selector").igCategoryChart("option", "transitionInDuration");
+        
+// Set
+$(".selector").igCategoryChart("option", "transitionInDuration", 500);
+]]></codeSamples>
+    </option>
+    <option name="transitionInEasingFunction" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the easing function used for animating series plots when the chart is loading into view<![CDATA[<br/>]]>	This can be set to one of the known values "linear" or "cubic," or it can be set to an easing function which takes a single numeric parameter and returns a number.</en>
+        <ja>チャートがビューに読み込まれているときにシリーズ プロットのアニメーションに使用されるイージング関数を取得または設定します。<![CDATA[<br/>]]>	既知の値 linear または cubic のいずれかに設定することができます。または、単一の数値パラメーターを取得し、数値を返すイージング関数に設定することもできます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	transitionInEasingFunction: "cubic"
+});
+        
+// Get
+var easingFunc = $(".selector").igCategoryChart("option", "transitionInEasingFunction");
+        
+// Set
+$(".selector").igCategoryChart("option", "transitionInEasingFunction", "cubic");
+]]></codeSamples>
+    </option>
+    <option name="transitionInMode" type="enumeration" defValue="auto">
+      <choices>
+        <choice name="auto" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="fromZero" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="sweepFromLeft" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="sweepFromRight" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="sweepFromTop" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="sweepFromBottom" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="sweepFromCenter" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="accordionFromLeft" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="accordionFromRight" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="accordionFromTop" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="accordionFromBottom" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="expand" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="sweepFromCategoryAxisMinimum" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="sweepFromCategoryAxisMaximum" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="sweepFromValueAxisMinimum" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="sweepFromValueAxisMaximum" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="accordionFromCategoryAxisMinimum" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="accordionFromCategoryAxisMaximum" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="accordionFromValueAxisMinimum" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="accordionFromValueAxisMaximum" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the method that determines how to animate series plots when the chart is loading into view.</en>
+        <ja>チャートがビューに読み込まれているときにシリーズ プロットのアニメーション方法を決定するメソッドを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	transitionInMode: "sweepFromRight"
+});
+        
+// Get
+var mode = $(".selector").igCategoryChart("option", "transitionInMode");
+        
+// Set
+$(".selector").igCategoryChart("option", "transitionInMode", "sweepFromRight");
+]]></codeSamples>
+    </option>
+    <option name="transitionInSpeedType" type="enumeration" defValue="auto">
+      <choices>
+        <choice name="auto" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="normal" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="valueScaled" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="indexScaled" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="random" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the arrival speed used for animating series plots when the chart is loading into view.</en>
+        <ja>チャートがビューに読み込まれているときにシリーズ プロットのアニメーションに使用される入り速度を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	transitionInSpeedType: "indexScaled"
+});
+        
+// Get
+var speedType = $(".selector").igCategoryChart("option", "transitionInSpeedType");
+        
+// Set
+$(".selector").igCategoryChart("option", "transitionInSpeedType", "indexScaled");
+]]></codeSamples>
+    </option>
+    <option name="trendLineBrushes" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the palette of brushes to used for coloring trend lines in this chart. The value provided should be an array of CSS color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>このチャートでトレンドラインの色に使用されるブラシのパレットを取得または設定します。提供された値は、CSS 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	trendLineBrushes: [ "#ff0000", "#ffff00", "#00ffff" ]
+});
+        
+// Get
+var brushes = $(".selector").igCategoryChart("option", "trendLineBrushes");
+        
+// Set
+$(".selector").igCategoryChart("option", "trendLineBrushes", [ "#ff0000", "#ffff00", "#00ffff" ]);
+]]></codeSamples>
+    </option>
+    <option name="trendLineThickness" type="number" defValue="1.5">
+      <description>
+        <en>Gets or sets the thickness of the trend lines in this chart.</en>
+        <ja>このチャートのトレンドラインの太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	trendLineThickness: 5
+});
+        
+// Get
+var thickness = $(".selector").igCategoryChart("option", "trendLineThickness");
+        
+// Set
+$(".selector").igCategoryChart("option", "trendLineThickness", 5);
+]]></codeSamples>
+    </option>
+    <option name="trendLineType" type="enumeration" defValue="null">
+      <choices>
+        <choice name="none" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="linearFit" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="quadraticFit" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="cubicFit" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="quarticFit" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="quinticFit" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="logarithmicFit" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="exponentialFit" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="powerLawFit" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="simpleAverage" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="exponentialAverage" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="modifiedAverage" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="cumulativeAverage" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="weightedAverage" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the formula used for calculating trend lines in this chart.</en>
+        <ja>このチャートでトレンドラインを計算するために使用される数式を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	trendLineType: "simpleAverage"
+});
+        
+// Get
+var trendLineType = $(".selector").igCategoryChart("option", "trendLineType");
+        
+// Set
+$(".selector").igCategoryChart("option", "trendLineType", "simpleAverage");
+]]></codeSamples>
+    </option>
+    <option name="unknownValuePlotting" type="enumeration" defValue="null">
+      <choices>
+        <choice name="linearInterpolate" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="dontPlot" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets behavior that determines how unknown values will be plotted on the chart.	Null and Double.NaN are two examples of unknown values.</en>
+        <ja>不明な値がチャートにプロットされる方法を決定する動作を取得または設定します。	Null および Double.NaN は不明な値の 2 つの例です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	unknownValuePlotting: "linearInterpolate"
+});
+        
+// Get
+var unknownValuePlotting = $(".selector").igCategoryChart("option", "unknownValuePlotting");
+        
+// Set
+$(".selector").igCategoryChart("option", "unknownValuePlotting", "linearInterpolate");
+]]></codeSamples>
+    </option>
+    <option name="widget" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="width" type="number" defValue="null" inherited="true">
+      <description>
+        <en>The width of the chart.</en>
+        <ja>チャートの幅。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	width: 250
+});
+        
+// Get
+var width = $(".selector").igCategoryChart("option", "width");
+        
+// Set
+$(".selector").igCategoryChart("option", "width", 250);
+]]></codeSamples>
+    </option>
+    <option name="windowRect" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the rectangle representing the current scroll and zoom state of the chart.<![CDATA[<br/>]]>	WindowRect is expressed as a Rectangle with coordinates and sizes between 0 and 1.<![CDATA[<br/>]]>	The provided object should have numeric properties called left, top, width and height.</en>
+        <ja>チャートの現在スクロールおよびズーム状態を表す矩形を取得または設定します。<![CDATA[<br/>]]>	WindowRect は、 0 ~ 1 の間の座標およびサイズの Rectangle として表現されます。<![CDATA[<br/>]]>	提供されたオブジェクトは、left、top、width および height と呼ばれる数値プロパティを持っている必要があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	windowRect: { left: 0, top: 0, width: 0.5, height: 0.5 }
+});
+   
+// Get
+var windowRect = $(".selector").igCategoryChart("option", "windowRect");
+   
+// Set
+$(".selector").igCategoryChart("option", "windowRect", { left: 0, top: 0, width: 0.5, height: 0.5 });
+]]></codeSamples>
+    </option>
+    <option name="xAxisExtent" type="number" defValue="">
+      <description>
+        <en>Gets or sets the distance between the X-axis and the bottom of the chart.</en>
+        <ja>X 軸およびチャートの下端の間の距離を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisExtent: 10
+});
+   
+// Get
+var extent = $(".selector").igCategoryChart("option", "xAxisExtent");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisExtent", 10);
+]]></codeSamples>
+    </option>
+    <option name="xAxisFormatLabel" type="object" defValue="null">
+      <description>
+        <en>Gets or sets function which takes an context object and returns a formatted label for the X-axis.</en>
+        <ja>コンテキスト オブジェクトを受けて、X 軸の書式設定されたラベルを返す関数を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Given the following data where ID is the X axis...
+var data1 = [
+	{ "ID": 1, "Cost": 12.5 },
+	{ "ID": 2, "Cost": 18.56 },
+	{ "ID": 3, "Cost": 22.18 }];
+	
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisFormatLabel: function (item) {
+		return "ID " + item; // results: "ID 1", "ID 2" & "ID 3" labels
+	}
+});
+]]></codeSamples>
+    </option>
+    <option name="xAxisGap" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the amount of space between adjacent categories for the X-axis.<![CDATA[<br/>]]>	The gap is silently clamped to the range [0, 1] when used.</en>
+        <ja>X 軸の隣接カテゴリ間のスペースの量を取得または設定します。<![CDATA[<br/>]]>	間隔は範囲 [0, 1] にサイレントで固定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisGap: 0.5
+});
+   
+// Get
+var gap = $(".selector").igCategoryChart("option", "xAxisGap");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisGap", 0.5);
+]]></codeSamples>
+    </option>
+    <option name="xAxisInterval" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the frequency of displayed labels along the X-axis.<![CDATA[<br/>]]>	Gets or sets the set value is a factor that determines which labels will be hidden. For example, an interval of 2 will display every other label.</en>
+        <ja>X 軸に表示されるラベルの間隔を取得または設定します。<![CDATA[<br/>]]>	設定値が非表示になるラベルを決定するかどうかを取得または設定します。たとえば、間隔が 2 の場合は 1 つおきのラベルを表示します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisInterval: 2
+});
+   
+// Get
+var interval = $(".selector").igCategoryChart("option", "xAxisInterval");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisInterval", 2);
+]]></codeSamples>
+    </option>
+    <option name="xAxisInverted" type="bool" defValue="null">
+      <description>
+        <en>Gets or sets whether the direction of the X-axis is inverted, placing the first data items on the right side instead of left side.</en>
+        <ja>最初のデータ項目を左側の代わりに右側に配置して X 軸の方向が反転されるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisInverted: true
+});
+   
+// Get
+var isInverted = $(".selector").igCategoryChart("option", "xAxisInverted");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisInverted", true);
+]]></codeSamples>
+    </option>
+    <option name="xAxisLabel" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the format for labels along the X-axis.</en>
+        <ja>X 軸にラベルの書式設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Given the following data bound to the chart...
+var data1 = [
+	{ "ID": 1, "Cost": 12.5, "Discount": 0.5, "ProductName": "Shirts" },
+	{ "ID": 2, "Cost": 18.56, "Discount": 0.25, "ProductName": "Hats" },
+	{ "ID": 3, "Cost": 22.18, "Discount": 0.1, "ProductName": "Shoes" }];
+	
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisLabel: "ProductName"
+});
+   
+// Get
+var label = $(".selector").igCategoryChart("option", "xAxisLabel");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisLabel", "ProductName");
+]]></codeSamples>
+    </option>
+    <option name="xAxisLabelAngle" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the angle of rotation for labels along the X-axis.</en>
+        <ja>X 軸にラベルの回転の角度を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisLabelAngle: 30
+});
+   
+// Get
+var angle = $(".selector").igCategoryChart("option", "xAxisLabelAngle");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisLabelAngle", 30);
+]]></codeSamples>
+    </option>
+    <option name="xAxisLabelBottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin of labels on the X-axis.</en>
+        <ja>X 軸のラベルの下余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisLabelBottomMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "xAxisLabelBottomMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisLabelBottomMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="xAxisLabelHorizontalAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="left" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the horizontal alignment of X-axis labels.</en>
+        <ja>X 軸ラベルの水平方向の配置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisLabelHorizontalAlignment: "center"
+});
+   
+// Get
+var alignment = $(".selector").igCategoryChart("option", "xAxisLabelHorizontalAlignment");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisLabelHorizontalAlignment", "center");
+]]></codeSamples>
+    </option>
+    <option name="xAxisLabelLeftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of labels on the X-axis.</en>
+        <ja>X 軸のラベルの左余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisLabelLeftMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "xAxisLabelLeftMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisLabelLeftMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="xAxisLabelRightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of labels on the X-axis.</en>
+        <ja>X 軸のラベルの右余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisLabelRightMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "xAxisLabelRightMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisLabelRightMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="xAxisLabelTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets color of labels on the X-axis.</en>
+        <ja>X 軸のラベルの色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisLabelTextColor: "blue"
+});
+   
+// Get
+var textColor = $(".selector").igCategoryChart("option", "xAxisLabelTextColor");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisLabelTextColor", "blue");
+]]></codeSamples>
+    </option>
+    <option name="xAxisLabelTextStyle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets CSS font property for labels on X-axis.</en>
+        <ja>X 軸のラベルに CSS フォント プロパティを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisLabelTextStyle: "16pt Verdona"
+});
+        
+// Get
+var textStyle = $(".selector").igCategoryChart("option", "xAxisLabelTextStyle");
+        
+// Set
+$(".selector").igCategoryChart("option", "xAxisLabelTextStyle", "16pt Verdona");
+]]></codeSamples>
+    </option>
+    <option name="xAxisLabelTopMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of labels on the X-axis.</en>
+        <ja>X 軸のラベルの上余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisLabelTopMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "xAxisLabelTopMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisLabelTopMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="xAxisLabelVerticalAlignment" type="enumeration" defValue="top">
+      <choices>
+        <choice name="top" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the vertical alignment of X-axis labels.</en>
+        <ja>X 軸ラベルの垂直方向の配置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisLabelVerticalAlignment: "center"
+});
+   
+// Get
+var alignment = $(".selector").igCategoryChart("option", "xAxisLabelVerticalAlignment");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisLabelVerticalAlignment", "center");
+]]></codeSamples>
+    </option>
+    <option name="xAxisLabelVisibility" type="enumeration" defValue="null">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the visibility of X-axis labels.</en>
+        <ja>X 軸ラベルの可視性を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisLabelVisibility: "visible"
+});
+   
+// Get
+var visibility = $(".selector").igCategoryChart("option", "xAxisLabelVisibility");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisLabelVisibility", "visible");
+]]></codeSamples>
+    </option>
+    <option name="xAxisMajorStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to major gridlines along the X-axis.</en>
+        <ja>X 軸の主グリッド線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisMajorStroke: "blue"
+});
+   
+// Get
+var stroke = $(".selector").igCategoryChart("option", "xAxisMajorStroke");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisMajorStroke", "blue");
+]]></codeSamples>
+    </option>
+    <option name="xAxisMajorStrokeThickness" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the thickness to apply to major gridlines along the X-axis.</en>
+        <ja>X 軸の主グリッド線に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisMajorStrokeThickness: 5
+});
+   
+// Get
+var thickness = $(".selector").igCategoryChart("option", "xAxisMajorStrokeThickness");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisMajorStrokeThickness", 5);
+]]></codeSamples>
+    </option>
+    <option name="xAxisMinorInterval" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the frequency of displayed minor lines along the X-axis.<![CDATA[<br/>]]>	Gets or sets the set value is a factor that determines how the minor lines will be displayed.</en>
+        <ja>X 軸に表示される副線の間隔を取得または設定します。<![CDATA[<br/>]]>	設定値によって副線の表示方法が決定されるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisMinorInterval: 1
+});
+   
+// Get
+var interval = $(".selector").igCategoryChart("option", "xAxisMinorInterval");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisMinorInterval", 1);
+]]></codeSamples>
+    </option>
+    <option name="xAxisMinorStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to minor gridlines along the X-axis.</en>
+        <ja>X 軸の副グリッド線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisMinorStroke: "grey"
+});
+   
+// Get
+var stroke = $(".selector").igCategoryChart("option", "xAxisMinorStroke");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisMinorStroke", "grey");
+]]></codeSamples>
+    </option>
+    <option name="xAxisMinorStrokeThickness" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the thickness to apply to minor gridlines along the X-axis.</en>
+        <ja>X 軸の副グリッド線に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisMinorStrokeThickness: 5
+});
+   
+// Get
+var thickness = $(".selector").igCategoryChart("option", "xAxisMinorStrokeThickness");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisMinorStrokeThickness", 5);
+]]></codeSamples>
+    </option>
+    <option name="xAxisOverlap" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the amount of overlap between adjacent categories for the X-axis.<![CDATA[<br/>]]>	Gets or sets the overlap is silently clamped to the range [-1, 1] when used.</en>
+        <ja>X 軸の隣接カテゴリ間で重複する量を取得または設定します。<![CDATA[<br/>]]>	重複は範囲 [-1, 1] にサイレントで固定されるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisOverlap: 0.5
+});
+   
+// Get
+var overlap = $(".selector").igCategoryChart("option", "xAxisOverlap");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisOverlap", 0.5);
+]]></codeSamples>
+    </option>
+    <option name="xAxisStrip" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to stripes along the X-axis.</en>
+        <ja>X 軸のストライプ線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisStrip: "grey"
+});
+   
+// Get
+var strip = $(".selector").igCategoryChart("option", "xAxisStrip");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisStrip", "grey");
+]]></codeSamples>
+    </option>
+    <option name="xAxisStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to the X-axis line.</en>
+        <ja>X 軸線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisStroke: "blue"
+});
+   
+// Get
+var stroke = $(".selector").igCategoryChart("option", "xAxisStroke");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisStroke", "blue");
+]]></codeSamples>
+    </option>
+    <option name="xAxisStrokeThickness" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the thickness to apply to the X-axis line.</en>
+        <ja>X 軸線に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisStrokeThickness: 5
+});
+   
+// Get
+var thickness = $(".selector").igCategoryChart("option", "xAxisStrokeThickness");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisStrokeThickness", 5);
+]]></codeSamples>
+    </option>
+    <option name="xAxisTickLength" type="number" defValue="5">
+      <description>
+        <en>Gets or sets the length of tickmarks along the X-axis.</en>
+        <ja>X 軸に目盛の長さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTickLength: 5
+});
+   
+// Get
+var tickLength = $(".selector").igCategoryChart("option", "xAxisTickLength");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTickLength", 5);
+]]></codeSamples>
+    </option>
+    <option name="xAxisTickStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to tickmarks along the X-axis.</en>
+        <ja>X 軸の目盛に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTickStroke: "blue"
+});
+   
+// Get
+var stroke = $(".selector").igCategoryChart("option", "xAxisTickStroke");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTickStroke", "blue");
+]]></codeSamples>
+    </option>
+    <option name="xAxisTickStrokeThickness" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the thickness to apply to tickmarks along the X-axis.</en>
+        <ja>X 軸の目盛に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTickStrokeThickness: 5
+});
+   
+// Get
+var thickness = $(".selector").igCategoryChart("option", "xAxisTickStrokeThickness");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTickStrokeThickness", 5);
+]]></codeSamples>
+    </option>
+    <option name="xAxisTitle" type="string" defValue="null">
+      <description>
+        <en>Text to display below the X-axis.</en>
+        <ja>X 軸の下に表示するテキスト。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTitle: "This is an axis title"
+});
+   
+// Get
+var title = $(".selector").igCategoryChart("option", "xAxisTitle");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTitle", "This is an axis title");
+]]></codeSamples>
+    </option>
+    <option name="xAxisTitleAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="left" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the horizontal alignment of the X-axis title.</en>
+        <ja>X 軸タイトルの水平方向の配置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTitleAlignment: "center"
+});
+   
+// Get
+var alignment = $(".selector").igCategoryChart("option", "xAxisTitleAlignment");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTitleAlignment", "center");
+]]></codeSamples>
+    </option>
+    <option name="xAxisTitleAngle" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the angle of rotation for the X-axis title.</en>
+        <ja>X 軸タイトルの回転の角度を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTitleAngle: 30
+});
+   
+// Get
+var angle = $(".selector").igCategoryChart("option", "xAxisTitleAngle");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTitleAngle", 30);
+]]></codeSamples>
+    </option>
+    <option name="xAxisTitleBottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin of a title on the X-axis.</en>
+        <ja>X 軸のタイトルの下余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTitleBottomMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "xAxisTitleBottomMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTitleBottomMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="xAxisTitleExtent" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the extent area dedicated to the a title on the X-axis. If unspecified, this value is auto-calculated.</en>
+        <ja>X 軸のタイトルの範囲領域を取得または設定します。指定されない場合、この値が自動的に計算されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTitleExtent: 10
+});
+   
+// Get
+var extent = $(".selector").igCategoryChart("option", "xAxisTitleExtent");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTitleExtent", 10);
+]]></codeSamples>
+    </option>
+    <option name="xAxisTitleLeftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of a title on the X-axis.</en>
+        <ja>X 軸のタイトルの左余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTitleLeftMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "xAxisTitleLeftMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTitleLeftMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="xAxisTitleMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the margin around a title on the X-axis.</en>
+        <ja>X 軸のタイトルの周りの余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTitleMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "xAxisTitleMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTitleMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="xAxisTitleRightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of a title on the X-axis.</en>
+        <ja>X 軸のタイトルの右余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTitleRightMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "xAxisTitleRightMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTitleRightMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="xAxisTitleTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets color of title on the X-axis.</en>
+        <ja>X 軸のタイトルの色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTitleTextColor: "blue"
+});
+   
+// Get
+var color = $(".selector").igCategoryChart("option", "xAxisTitleTextColor");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTitleTextColor", "blue");
+]]></codeSamples>
+    </option>
+    <option name="xAxisTitleTextStyle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets CSS font property for title on X-axis.</en>
+        <ja>X 軸のタイトルに CSS フォント プロパティを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTitleTextStyle: "26pt Times New Roman|Georgia|Serif"
+});
+   
+// Get
+var textStyle = $(".selector").igCategoryChart("option", "xAxisTitleTextStyle");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTitleTextStyle", "26pt Times New Roman|Georgia|Serif");
+]]></codeSamples>
+    </option>
+    <option name="xAxisTitleTopMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of a title on the X-axis.</en>
+        <ja>X 軸のタイトルの上余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisTitleTopMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "xAxisTitleTopMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "xAxisTitleTopMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="yAxisExtent" type="number" defValue="">
+      <description>
+        <en>Gets or sets the distance between the Y-axis and the left edge of the chart.</en>
+        <ja>Y 軸およびチャートの左端の間の距離を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisExtent: 10
+});
+   
+// Get
+var extent = $(".selector").igCategoryChart("option", "yAxisExtent");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisExtent", 10);
+]]></codeSamples>
+    </option>
+    <option name="yAxisFormatLabel" type="object" defValue="null">
+      <description>
+        <en>Gets or sets function which takes a context object and returns a formatted label for the Y-axis.</en>
+        <ja>コンテキスト オブジェクトを受けて、Y 軸の書式設定されたラベルを返す関数を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Given the following data where Cost is the Y axis...
+var data1 = [
+	{ "ID": 1, "Cost": 12.5 },
+	{ "ID": 2, "Cost": 18.56 },
+	{ "ID": 3, "Cost": 22.18 }];
+	
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisFormatLabel: function (item) {
+		return item.toFixed(2).replace(/(\d)(?=(\d{3})+\.)/g, "$1,");
+	}
+});
+]]></codeSamples>
+    </option>
+    <option name="yAxisInterval" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the distance between each labels and grid line along the Y-axis.</en>
+        <ja>Y 軸に各ラベルおよびグリッド線の間の距離を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisInterval: 2
+});
+   
+// Get
+var interval = $(".selector").igCategoryChart("option", "yAxisInterval");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisInterval", 2);
+]]></codeSamples>
+    </option>
+    <option name="yAxisInverted" type="bool" defValue="null">
+      <description>
+        <en>Gets or sets whether the direction of the Y-axis is inverted, placing minimum numeric value at the top of the axis instead of bottom.</en>
+        <ja>最小の数値を軸の上側に配置して Y 軸の方向が反転されるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisInverted: true
+});
+   
+// Get
+var isInverted = $(".selector").igCategoryChart("option", "yAxisInverted");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisInverted", true);
+]]></codeSamples>
+    </option>
+    <option name="yAxisIsLogarithmic" type="bool" defValue="null">
+      <description>
+        <en>Gets or sets whether the Y-axis should use a logarithmic scale instead of a linear one.<![CDATA[<br/>]]>	Since log(-1) is imaginary and log(0) is undefined, it is recommended to enable this property only when the Y-axis minimum is greater than zero.</en>
+        <ja>Y 軸がリニア スケールの代わりに対数目盛を使用するかどうかを取得または設定します。<![CDATA[<br/>]]>	log(-1) が仮想で、log(0) が undefined のため、Y 軸の最小値が 0 より大きい場合のみにこのプロパティを有効にします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisIsLogarithmic: true
+});
+   
+// Get
+var isInverted = $(".selector").igCategoryChart("option", "yAxisIsLogarithmic");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisIsLogarithmic", true);
+]]></codeSamples>
+    </option>
+    <option name="yAxisLabel" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the format for labels along the Y-axis.</en>
+        <ja>Y 軸にラベルの書式設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLabel: "{0:n}"
+});
+   
+// Get
+var label = $(".selector").igCategoryChart("option", "yAxisLabel");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisLabel", "{0:n}");
+]]></codeSamples>
+    </option>
+    <option name="yAxisLabelAngle" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the angle of rotation for labels along the Y-axis.</en>
+        <ja>Y 軸にラベルの回転の角度を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLabelAngle: 30
+});
+   
+// Get
+var angle = $(".selector").igCategoryChart("option", "yAxisLabelAngle");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisLabelAngle", 30);
+]]></codeSamples>
+    </option>
+    <option name="yAxisLabelBottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin of labels on the Y-axis.</en>
+        <ja>Y 軸のラベルの下余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLabelBottomMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "yAxisLabelBottomMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisLabelBottomMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="yAxisLabelHorizontalAlignment" type="enumeration" defValue="right">
+      <choices>
+        <choice name="left" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the horizontal alignment of Y-axis labels.</en>
+        <ja>Y 軸ラベルの水平方向の配置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLabelHorizontalAlignment: "center"
+});
+   
+// Get
+var alignment = $(".selector").igCategoryChart("option", "yAxisLabelHorizontalAlignment");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisLabelHorizontalAlignment", "center");
+]]></codeSamples>
+    </option>
+    <option name="yAxisLabelLeftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of labels on the Y-axis.</en>
+        <ja>Y 軸のラベルの左余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLabelLeftMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "yAxisLabelLeftMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisLabelLeftMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="yAxisLabelRightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of labels on the Y-axis.</en>
+        <ja>Y 軸のラベルの右余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLabelRightMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "yAxisLabelRightMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisLabelRightMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="yAxisLabelTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets color of labels on the Y-axis.</en>
+        <ja>Y 軸のラベルの色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLabelTextColor: "blue"
+});
+   
+// Get
+var textColor = $(".selector").igCategoryChart("option", "yAxisLabelTextColor");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisLabelTextColor", "blue");
+]]></codeSamples>
+    </option>
+    <option name="yAxisLabelTextStyle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets CSS font property for labels on Y-axis.</en>
+        <ja>Y 軸のラベルに CSS フォント プロパティを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLabelTextStyle: "16pt Verdona"
+});
+        
+// Get
+var textStyle = $(".selector").igCategoryChart("option", "yAxisLabelTextStyle");
+        
+// Set
+$(".selector").igCategoryChart("option", "yAxisLabelTextStyle", "16pt Verdona");
+]]></codeSamples>
+    </option>
+    <option name="yAxisLabelTopMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of labels on the Y-axis.</en>
+        <ja>Y 軸のラベルの上余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLabelTopMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "yAxisLabelTopMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisLabelTopMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="yAxisLabelVerticalAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="top" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the vertical alignment of Y-axis labels.</en>
+        <ja>Y 軸ラベルの垂直方向の配置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLabelVerticalAlignment: "center"
+});
+   
+// Get
+var alignment = $(".selector").igCategoryChart("option", "yAxisLabelVerticalAlignment");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisLabelVerticalAlignment", "center");
+]]></codeSamples>
+    </option>
+    <option name="yAxisLabelVisibility" type="enumeration" defValue="null">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the visibility of Y-axis labels.</en>
+        <ja>Y 軸ラベルの可視性を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLabelVisibility: "visible"
+});
+   
+// Get
+var visibility = $(".selector").igCategoryChart("option", "yAxisLabelVisibility");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisLabelVisibility", "visible");
+]]></codeSamples>
+    </option>
+    <option name="yAxisLogarithmBase" type="number" defValue="10">
+      <description>
+        <en>Gets or sets the base value to use in the log function when mapping the position of data items along the Y-axis.<![CDATA[<br/>]]>	This property is effective only when YAxisIsLogarithmic is true.</en>
+        <ja>Y 軸にデータ項目の位置をマップするときに log 関数で使用する基本値を取得または設定します。<![CDATA[<br/>]]>	このプロパティは YAxisIsLogarithmic が True の場合のみ結果的です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLogarithmBase: 10
+});
+   
+// Get
+var logBase = $(".selector").igCategoryChart("option", "yAxisLogarithmBase");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisLogarithmBase", 10);
+]]></codeSamples>
+    </option>
+    <option name="yAxisMajorStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to major gridlines along the Y-axis.</en>
+        <ja>Y 軸の主グリッド線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisMajorStroke: "blue"
+});
+   
+// Get
+var stroke = $(".selector").igCategoryChart("option", "yAxisMajorStroke");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisMajorStroke", "blue");
+]]></codeSamples>
+    </option>
+    <option name="yAxisMajorStrokeThickness" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the thickness to apply to major gridlines along the Y-axis.</en>
+        <ja>Y 軸の主グリッド線に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisMajorStrokeThickness: 5
+});
+   
+// Get
+var thickness = $(".selector").igCategoryChart("option", "yAxisMajorStrokeThickness");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisMajorStrokeThickness", 5);
+]]></codeSamples>
+    </option>
+    <option name="yAxisMaximumValue" type="number" defValue="">
+      <description>
+        <en>Gets or sets the data value corresponding to the maximum value of the Y-axis.</en>
+        <ja>Y 軸の最大値と関連するデータ値を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisMaximumValue: 100
+});
+   
+// Get
+var maxValue = $(".selector").igCategoryChart("option", "yAxisMaximumValue");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisMaximumValue", 100);
+]]></codeSamples>
+    </option>
+    <option name="yAxisMinimumValue" type="number" defValue="">
+      <description>
+        <en>Gets or sets the data value corresponding to the minimum value of the Y-axis.</en>
+        <ja>Y 軸の最小値と関連するデータ値を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisMinimumValue: 0
+});
+   
+// Get
+var minValue = $(".selector").igCategoryChart("option", "yAxisMinimumValue");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisMinimumValue", 0);
+]]></codeSamples>
+    </option>
+    <option name="yAxisMinorInterval" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the frequency of displayed minor lines along the Y-axis.</en>
+        <ja>Y 軸に表示される副線の間隔を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisMinorInterval: 1
+});
+   
+// Get
+var interval = $(".selector").igCategoryChart("option", "yAxisMinorInterval");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisMinorInterval", 1);
+]]></codeSamples>
+    </option>
+    <option name="yAxisMinorStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to minor gridlines along the Y-axis.</en>
+        <ja>Y 軸の副グリッド線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisMinorStroke: "grey"
+});
+   
+// Get
+var stroke = $(".selector").igCategoryChart("option", "yAxisMinorStroke");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisMinorStroke", "grey");
+]]></codeSamples>
+    </option>
+    <option name="yAxisMinorStrokeThickness" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the thickness to apply to minor gridlines along the Y-axis.</en>
+        <ja>Y 軸の副グリッド線に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisMinorStrokeThickness: 5
+});
+   
+// Get
+var thickness = $(".selector").igCategoryChart("option", "yAxisMinorStrokeThickness");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisMinorStrokeThickness", 5);
+]]></codeSamples>
+    </option>
+    <option name="yAxisStrip" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to stripes along the Y-axis.</en>
+        <ja>Y 軸のストライプ線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisStrip: "grey"
+});
+   
+// Get
+var strip = $(".selector").igCategoryChart("option", "yAxisStrip");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisStrip", "grey");
+]]></codeSamples>
+    </option>
+    <option name="yAxisStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to the Y-axis line.</en>
+        <ja>Y 軸線に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisStroke: "blue"
+});
+   
+// Get
+var stroke = $(".selector").igCategoryChart("option", "yAxisStroke");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisStroke", "blue");
+]]></codeSamples>
+    </option>
+    <option name="yAxisStrokeThickness" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the thickness to apply to the Y-axis line.</en>
+        <ja>Y 軸線に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisStrokeThickness: 5
+});
+   
+// Get
+var thickness = $(".selector").igCategoryChart("option", "yAxisStrokeThickness");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisStrokeThickness", 5);
+]]></codeSamples>
+    </option>
+    <option name="yAxisTickLength" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the length of tickmarks along the Y-axis.</en>
+        <ja>Y 軸に目盛の長さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTickLength: 5
+});
+   
+// Get
+var tickLength = $(".selector").igCategoryChart("option", "yAxisTickLength");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTickLength", 5);
+]]></codeSamples>
+    </option>
+    <option name="yAxisTickStroke" type="string" defValue="null">
+      <description>
+        <en>Gets or sets the color to apply to tickmarks along the Y-axis.</en>
+        <ja>Y 軸の目盛に適用する色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTickStroke: "blue"
+});
+   
+// Get
+var stroke = $(".selector").igCategoryChart("option", "yAxisTickStroke");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTickStroke", "blue");
+]]></codeSamples>
+    </option>
+    <option name="yAxisTickStrokeThickness" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the thickness to apply to tickmarks along the Y-axis.</en>
+        <ja>Y 軸の目盛に適用する太さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTickStrokeThickness: 5
+});
+   
+// Get
+var thickness = $(".selector").igCategoryChart("option", "yAxisTickStrokeThickness");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTickStrokeThickness", 5);
+]]></codeSamples>
+    </option>
+    <option name="yAxisTitle" type="string" defValue="null">
+      <description>
+        <en>Text to display to the left of the Y-axis.</en>
+        <ja>Y 軸の左に表示するテキスト。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTitle: "This is an axis title"
+});
+   
+// Get
+var title = $(".selector").igCategoryChart("option", "yAxisTitle");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTitle", "This is an axis title");
+]]></codeSamples>
+    </option>
+    <option name="yAxisTitleAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="top" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>
+            <en>.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets or sets the vertical alignment of the Y-axis title.</en>
+        <ja>Y 軸タイトルの垂直方向の配置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTitleAlignment: "center"
+});
+   
+// Get
+var alignment = $(".selector").igCategoryChart("option", "yAxisTitleAlignment");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTitleAlignment", "center");
+]]></codeSamples>
+    </option>
+    <option name="yAxisTitleAngle" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the angle of rotation for the Y-axis title.</en>
+        <ja>Y 軸タイトルの回転の角度を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTitleAngle: 30
+});
+   
+// Get
+var angle = $(".selector").igCategoryChart("option", "yAxisTitleAngle");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTitleAngle", 30);
+]]></codeSamples>
+    </option>
+    <option name="yAxisTitleBottomMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the bottom margin of a title on the Y-axis.</en>
+        <ja>Y 軸のタイトルの下余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTitleBottomMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "yAxisTitleBottomMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTitleBottomMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="yAxisTitleExtent" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the extent area dedicated to the a title on the Y-axis. If unspecified, this value is auto-calculated.</en>
+        <ja>Y 軸のタイトルの範囲領域を取得または設定します。指定されない場合、この値が自動的に計算されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTitleExtent: 10
+});
+   
+// Get
+var extent = $(".selector").igCategoryChart("option", "yAxisTitleExtent");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTitleExtent", 10);
+]]></codeSamples>
+    </option>
+    <option name="yAxisTitleLeftMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the left margin of a title on the Y-axis.</en>
+        <ja>Y 軸のタイトルの左余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTitleLeftMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "yAxisTitleLeftMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTitleLeftMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="yAxisTitleMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the margin around a title on the Y-axis.</en>
+        <ja>Y 軸のタイトルの周りの余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTitleMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "yAxisTitleMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTitleMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="yAxisTitleRightMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the right margin of a title on the Y-axis.</en>
+        <ja>Y 軸のタイトルの右余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTitleRightMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "yAxisTitleRightMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTitleRightMargin", 10);
+]]></codeSamples>
+    </option>
+    <option name="yAxisTitleTextColor" type="string" defValue="null">
+      <description>
+        <en>Gets or sets color of title on the Y-axis.</en>
+        <ja>Y 軸のタイトルの色を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTitleTextColor: "blue"
+});
+   
+// Get
+var color = $(".selector").igCategoryChart("option", "yAxisTitleTextColor");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTitleTextColor", "blue");
+]]></codeSamples>
+    </option>
+    <option name="yAxisTitleTextStyle" type="string" defValue="null">
+      <description>
+        <en>Gets or sets CSS font property for title on Y-axis.</en>
+        <ja>Y 軸のタイトルに CSS フォント プロパティを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTitleTextStyle: "26pt Times New Roman|Georgia|Serif"
+});
+   
+// Get
+var textStyle = $(".selector").igCategoryChart("option", "yAxisTitleTextStyle");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTitleTextStyle", "26pt Times New Roman|Georgia|Serif");
+]]></codeSamples>
+    </option>
+    <option name="yAxisTitleTopMargin" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the top margin of a title on the Y-axis.</en>
+        <ja>Y 軸のタイトルの上余白を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisTitleTopMargin: 10
+});
+   
+// Get
+var margin = $(".selector").igCategoryChart("option", "yAxisTitleTopMargin");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisTitleTopMargin", 10);
+]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataBinding" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised before data binding.<![CDATA[<br/>]]>				Return false in order to cancel data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</en>
+        <ja>データ バインド前に発生するイベント。<![CDATA[<br/>]]>				データ バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				$.ig.DataSource のインスタンスへの参照を取得するために ui.dataSource を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Delegate
+$(document).delegate(".selector", "igcategorychartdatabinding", function (evt, ui) {
+    // Get reference to igCategoryChart.
+    ui.owner;
+     
+    // Get reference to instance of $.ig.DataSource.
+    ui.dataSource;
+});
+  
+// Initialize
+$(".selector").igCategoryChart({
+    dataBinding: function(evt, ui) {...}
+});
+]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</en>
+        <ja>データ バインド後に発生するイベント。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				チャートで表示される実際のデータの配列への参照を取得するために ui.data を使用します。<![CDATA[<br/>]]>				$.ig.DataSource のインスタンスへの参照を取得するために ui.dataSource を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Delegate
+$(document).delegate(".selector", "igcategorychartdatabound", function (evt, ui) {
+    // Get reference to igCategoryChart.
+    ui.owner;
+     
+    // Get reference to igCategoryChart's array data.
+    ui.data;
+     
+    // Get reference to instance of $.ig.DataSource.
+    ui.dataSource;
+});
+  
+// Initialize
+$(".selector").igCategoryChart({
+    dataBound: function(evt, ui) {...}
+});
+]]></codeSamples>
+    </event>
+    <event name="hideTooltip" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</en>
+        <ja>ツールチップが非表示になる前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの非表示をキャンセルして表示するために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>				前回の updateTooltip イベントの更新またはツールチップから ui.element 値を表す jquery オブジェクトへの参照を取得するために ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Delegate
+$(document).delegate(".selector", "igcategorycharthidetooltip", function (evt, ui) {
+    // Get reference to igCategoryChart.
+    ui.owner;
+     
+    // Get reference to the data object.
+    ui.item;
+     
+    // Get or set the jQuery object representing the tooltip.
+    ui.element;
+});
+  
+// Initialize
+$(".selector").igCategoryChart({
+    hideTooltip: function(evt, ui) {...}
+});
+]]></codeSamples>
+    </event>
+    <event name="propertyChanged" cancel="false">
+      <description>
+        <en>Event raised when a property value is changed.</en>
+        <ja>プロパティ値が変化した時に発生されるイベント。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Delegate
+$(document).delegate(".selector", "igcategorychartpropertychanged", function (evt, ui) {
+     
+    // Gets the name of the property that changed.
+    ui.propertyName;
+});
+ 
+// Initialize
+$(".selector").igCategoryChart({
+    propertyChanged: function (evt, ui) {...}
+});
+]]></codeSamples>
+    </event>
+    <event name="updateTooltip" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</en>
+        <ja>ツールチップが更新される前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの更新および非表示をキャンセルするために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				ツールチップの html を取得するために ui.text を使用します。変更可能なメンバーの値。変更された値が null または空値の場合、現在のツールチップ コンテンツは古い値を保持します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。変更可能またはカスタム項目で置き換えられるメンバーの値。<![CDATA[<br/>]]>				ウィジェットに関連するツールチップの左位置をピクセルで取得するために ui.x を使用します。変更可能なメンバーの値。<![CDATA[<br/>]]>				ウィジェットに関連するツールチップの上位置をピクセルで取得するために ui.y を使用します。変更可能なメンバーの値。<![CDATA[<br/>]]>				ツールチップを表す jquery オブジェクトへの参照を取得するための ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Delegate
+$(document).delegate(".selector", "igcategorychartupdatetooltip", function (evt, ui) {
+    // Get reference to igCategoryChart.
+    ui.owner;
+     
+    // Get or set the tooltip HTML.
+    ui.text;
+     
+    // Get reference to the data object.
+    ui.item;
+     
+    // Get or set the tooltip's left position relative to the widget in pixels.
+    ui.x;
+     
+    // Get or set the tooltip's top position relative to the widget in pixels.
+    ui.y;
+     
+    // Get or set the jQuery object representing the tooltip.
+    ui.element;
+});
+  
+// Initialize
+$(".selector").igCategoryChart({
+    updateTooltip: function(evt, ui) {...}
+});
+]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="chart" value="ui-category ui-corner-all ui-widget-content ui-categorychart-container">
+      <en>Get the class applied to main element: ui-category ui-corner-all ui-widget-content.</en>
+      <ja>メイン要素に適用されるクラスを取得します: ui-category ui-corner-all ui-widget-content。</ja>
+    </class>
+    <class name="tooltip" value="ui-category-tooltip ui-widget-content ui-corner-all">
+      <en>Get the class applied to the tooltip element: ui-category-tooltip ui-widget-content ui-corner-all.</en>
+      <ja>ツールチップ要素 (ui-category-tooltip ui-widget-content ui-corner-all) に適用されるクラスを取得します。</ja>
+    </class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">
+      <en>Get the class applied to main element, shown when the chart is opened in a non HTML5 compatible browser.</en>
+      <ja>チャートを HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラスを取得します。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="addItem" inherited="true">
+      <description>
+        <en>Adds a new item to the data source and notifies the chart.</en>
+        <ja>新しい項目をデータ ソースに追加し、チャートに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCategoryChart("addItem", dataItem);
+]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				The item that we want to add to the data source.</en>
+        <ja>				データ ソースに追加する必要がある項目。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="chart" inherited="true">
+      <description>
+        <en>Get reference to chart object.</en>
+        <ja>チャート オブジェクトへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Not intended for use with derived widget       
+var chart = $(".selector").igCategoryChart("chart");
+]]></codeSamples>
+      <returns returnType="object">
+        <en>				Returns reference to chart.</en>
+        <ja>				チャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="dataBind" inherited="true">
+      <description>
+        <en>Binds data to the chart.</en>
+        <ja>データをチャートにバインドします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCategoryChart("dataBind");
+]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCategoryChart("destroy");
+]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+var visualData = $(".selector").igCategoryChart("exportVisualData");
+]]></codeSamples>
+    </method>
+    <method name="findIndexOfItem" inherited="true">
+      <description>
+        <en>Find index of item within actual data used by chart.</en>
+        <ja>チャートに使用される実際のデータ内の項目のインデックスを検索します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+var index = $(".selector").igCategoryChart("findIndexOfItem", item);
+]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				The reference to item.</en>
+        <ja>				項目への参照。</ja>
+      </param>
+      <returns returnType="number">
+        <en>				Returns -1 or index of item.</en>
+        <ja>				-1 または項目のインデックスを返します。</ja>
+      </returns>
+    </method>
+    <method name="getData" inherited="true">
+      <description>
+        <en>Get reference of actual data used by chart.</en>
+        <ja>チャートに使用される実際のデータへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+var data = $(".selector").igCategoryChart("getData");
+]]></codeSamples>
+      <returns returnType="array">
+        <en>				Returns null or reference to data.</en>
+        <ja>				null またはデータへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="getDataItem" inherited="true">
+      <description>
+        <en>Get item within actual data used by chart. That is similar to this.getData()[ index ].</en>
+        <ja>チャートに使用される実際のデータの項目を取得します。this.getData()[ index ] に似ています。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+var item = $(".selector").igCategoryChart("getDataItem", 0);
+]]></codeSamples>
+      <param name="index" type="object" optional="false">
+        <en>				Index of data item.</en>
+        <ja>				データ項目のインデックス。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns null or reference to data item.</en>
+        <ja>				null またはデータ項目への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="id">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+var id = $(".selector").igCategoryChart("id");
+]]></codeSamples>
+    </method>
+    <method name="insertItem" inherited="true">
+      <description>
+        <en>Inserts a new item to the data source and notifies the chart.</en>
+        <ja>新しい項目をデータ ソースに挿入し、チャートに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+var chart = $(".selector").igCategoryChart("insertItem", item, 9);
+]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				the new item that we want to insert in the data source.</en>
+        <ja>				データ ソースに挿入する必要がある新規項目。</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the data source where the new item will be inserted.</en>
+        <ja>				新しい項目が挿入されるデータ ソースのインデックス。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="notifyClearItems" inherited="true">
+      <description>
+        <en>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</en>
+        <ja>項目が関連付けられたデータ ソースからクリアされたことをチャートに通知します。<![CDATA[<br/>]]>				同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+var chart = $(".selector").igCategoryChart("notifyClearItems", dataSource);
+]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>				The data source in which the change happened.</en>
+        <ja>				変更が発生したデータ ソース。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="notifyInsertItem" inherited="true">
+      <description>
+        <en>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</en>
+        <ja>項目がそのデータ ソースの指定されたインデックスに挿入されたことを対象の軸またはシリーズに通知します。<![CDATA[<br/>]]>				同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+var chart = $(".selector").igCategoryChart("notifyInsertItem", dataSource, 9, newItem);
+]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>				The data source in which the change happened.</en>
+        <ja>				変更が発生したデータ ソース。</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the items source where the new item has been inserted.</en>
+        <ja>				新しい項目が挿入された項目ソースのインデックス。</ja>
+      </param>
+      <param name="newItem" type="object" optional="false">
+        <en>				the new item that has been set in the collection.</en>
+        <ja>				コレクションに設定された新しい項目。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="notifyRemoveItem" inherited="true">
+      <description>
+        <en>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</en>
+        <ja>項目がそのデータ ソースの指定されたインデックスから削除されたことを対象の軸またはシリーズに通知します。<![CDATA[<br/>]]>				同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+var chart = $(".selector").igBaseChart("notifyRemoveItem", dataSource, 0, oldItem);
+]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>				The data source in which the change happened.</en>
+        <ja>				変更が発生したデータ ソース。</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the items source from where the old item has been removed.</en>
+        <ja>				旧項目の削除元となった項目ソースのインデックス。</ja>
+      </param>
+      <param name="oldItem" type="object" optional="false">
+        <en>				the old item that has been removed from the collection.</en>
+        <ja>				コレクションから削除された旧項目。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="notifySetItem" inherited="true">
+      <description>
+        <en>Notifies the chart that an item has been set in an associated data source.</en>
+        <ja>項目が関連付けられたデータ ソースに設定されたことをチャートに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCategoryChart("notifySetItem", dataSource, 1, {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75}, {"Item1": "Value2", "Item2": 500, "Item3": 156.22});
+]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>				The data source in which the change happened.</en>
+        <ja>				変更が発生したデータ ソース。</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the items source that has been changed.</en>
+        <ja>				変更された項目ソースのインデックス。</ja>
+      </param>
+      <param name="newItem" type="object" optional="false">
+        <en>				the new item that has been set in the collection.</en>
+        <ja>				コレクションに設定された新しい項目。</ja>
+      </param>
+      <param name="oldItem" type="object" optional="false">
+        <en>				the old item that has been overwritten in the collection.</en>
+        <ja>				コレクションで上書きされた旧項目。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="removeItem" inherited="true">
+      <description>
+        <en>Deletes an item from the data source and notifies the chart.</en>
+        <ja>項目をデータ ソースから削除し、チャートに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCategoryChart("removeItem", 0);
+]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the data source from where the item will be been removed.</en>
+        <ja>				項目が削除されるデータ ソースのインデックス。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="setItem" inherited="true">
+      <description>
+        <en>Updates an item in the data source and notifies the chart.</en>
+        <ja>データ ソース内の項目を更新し、チャートに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCategoryChart("setItem", 0, item);
+]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				The index of the item in the data source that we want to change.</en>
+        <ja>				変更する必要があるデータ ソース内の項目のインデックス。</ja>
+      </param>
+      <param name="item" type="object" optional="false">
+        <en>				The new item object that will be set in the data source.</en>
+        <ja>				データ ソース内で設定する新規項目オブジェクト。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+  </methods>
+</widget>

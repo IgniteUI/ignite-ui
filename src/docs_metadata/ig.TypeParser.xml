@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.TypeParser" version="">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+  </dependencies>
+  <methods>
+    <method name="empty">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="isNullOrUndefined">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="num">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="toBool">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="toDate">
+      <description>
+        <en>L.A. 18 June 2012 Fixing bug #113265 Column 'date' shows empty values as 'NaN'.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="pk" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="key" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="toNumber">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="toStr">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+  </methods>
+</class>

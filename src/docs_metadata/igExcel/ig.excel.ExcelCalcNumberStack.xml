@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ExcelCalcNumberStack" version="">
+  <overview>
+    <en>
+      <description><![CDATA[Stack of <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> instances used to evaluate formulas.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The number stack is used for evaluating formulas.  When formulas are compiled, the formula tokens are 
+    placed in a collection in post-fix, or Reverse Polish Notation (RPN) format.  RPN format arranges the formula token list so each 
+    sub-expressions's terms are placed before their operator, and sub-expressions are ordered to enforce correct operator precedence.
+    This format allows the formula evaluate method to loop through the formula token collection front to back pushing an operator's terms onto 
+    the number stack until an operator is reached.  Each time an operator is reached, it's subexpression is computed and resulting value pushed 
+    onto the number stack.  Once the end of the end of the formula collection is reached, the formulas calculated value is at the top of the 
+    number stack.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[数式の評価に使用される <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> インスタンスのスタック。]]></description>
+      <remarks><![CDATA[<p class="body">
+    番号スタックは式の評価に使用されます。数式がコンパイルされると、数式トークンがポストフィックス表記（逆ポーランド記法）でコレクションに格納されます。逆ポーランド記法の数式トークンリストでは、各部分式の項の後に演算子が置かれ、演算子の優先順位に従って部分式が並べられます。
+    数式評価メソッドは数式トークンコレクションを前から順にループ処理し、演算子の項を数値スタックにプッシュします。演算子に達すると部分式が計算され、その結果が数値スタックにプッシュされます。数式コレクションの末尾に達したときに数値スタックの最上位にある値が、数式の計算値になります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ExcelCalcNumberStack" isConstructor="true" overloadId="1">
+      <description>
+        <en><![CDATA[Initializes a new <a href="ig.excel.ExcelCalcNumberStack.html">ExcelCalcNumberStack</a>]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.ExcelCalcNumberStack.html">ExcelCalcNumberStack</a> を初期化します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Remove all values from number stack.</en>
+        <ja>数値スタックからすべての値を削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="count">
+      <description>
+        <en>Return the number of values on number stack</en>
+        <ja>スタックの存在する値の数。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>Number of stack values</en>
+        <ja>スタックの存在する値の数。</ja>
+      </returns>
+    </method>
+    <method name="owningCell">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance whose formula is currently being solved.]]></en>
+        <ja><![CDATA[数式が現在解決中の <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="peek">
+      <description>
+        <en>Return value off top of the number stack.</en>
+        <ja>数値スタックの最上位にある値を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ExcelCalcValue">
+        <en><![CDATA[<a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> that is at the top of the number stack.]]></en>
+        <ja><![CDATA[数値スタックの最上位にある <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>。]]></ja>
+      </returns>
+    </method>
+    <method name="pop">
+      <description>
+        <en>Pop value off top of the number stack.</en>
+        <ja>数値スタックの最上位から値をポップします。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ExcelCalcValue">
+        <en><![CDATA[<a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> that was at the top of the number stack.]]></en>
+        <ja><![CDATA[数値スタックの最上位からポップされた <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>。]]></ja>
+      </returns>
+    </method>
+    <method name="push">
+      <description>
+        <en>Push a value onto number stack.</en>
+        <ja>数値スタックに値をプッシュします。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ExcelCalcValue" optional="false">
+        <en>Value to push onto the number stack</en>
+        <ja>数値スタックにプッシュする値。</ja>
+      </param>
+    </method>
+    <method name="reset">
+      <description>
+        <en>Clear elements off top of number stack until it contains given number of elements</en>
+        <ja>数値スタックの要素数が指定した数になるまで、スタックの最上位から要素を除去します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="elements" type="number" optional="false">
+        <en>Denotes the desired stack level</en>
+        <ja>目的のスタックレベルを指定します。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

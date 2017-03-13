@@ -1,0 +1,813 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.GridExcelExporter" version="">
+  <overview>
+    <en>
+      <description>
+      The igGridExcelExporter allows you to export the igGrid, igTreeGrid and igHierarchicalGrid control to Excel with different settings and features specified by the developer.
+      The igGridExcelExporter supports the igGrid Filtering, Hiding, Paging, Sorting, Summaries, ColumnFixing and Virtualization features.
+      It exposes a rich client-side API to work with, in order to interact with the workbook that being produced throughout the export process.
+      The igGridExcelExporter supports Infragistics themes.
+    </description>
+      <screenshot src="images/igGridExcelExporter.png" />
+      <codeSamples><![CDATA[
+        <!DOCTYPE html>
+        <html lang="en">
+          <head>
+            <meta charset="UTF-8" />
+            <title>GridExcelExporter</title>
+            
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+            
+            <!-- jQuery Core and jQuery UI -->
+            <script type="text/javascript" src="http://code.jquery.com/jquery-1.9.1.min.js"></script>
+            <script type="text/javascript" src="http://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
+
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+            <script src="js/infragistics.lob.js" type="text/javascript"></script>
+            
+            <!-- Required for igGridExcelExporter -->
+	          <script type="text/javascript" src="/js/modules/infragistics.documents.core.js"></script>
+	          <script type="text/javascript" src="/js/modules/infragistics.excel.js"></script>
+	          <script type="text/javascript" src="/js/modules/infragistics.gridexcelexporter.js"></script>
+            
+            <!-- External files for exporting -->
+            <script src="http://www.igniteui.com/js/external/FileSaver.js"></script>
+            <script src="http://www.igniteui.com/js/external/Blob.js"></script>
+
+          </head>
+          <body>
+            <table id="grid"></table>
+            <script type="text/javascript">
+              $(function () {
+                $("#grid").igGrid({
+                  columns: [
+                    { key: "ProductID", headerText: "Product ID" },
+                    { key: "Name", headerText: "Name" },
+                    { key: "ProductNumber", headerText: "Product number" },
+                    { key: "SafetyStockLevel", headerText: "Safety stock level" }
+                  ],
+                  autoGenerateColumns: false,
+                  primaryKey: "ProductID",
+                  dataSource: [
+                    { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381", "SafetyStockLevel": 1000 },
+                    { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327", "SafetyStockLevel": 1000 },
+                    { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349", "SafetyStockLevel": 800 },
+                    { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908", "SafetyStockLevel": 800 },
+                    { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036", "SafetyStockLevel": 800 },
+                    { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965", "SafetyStockLevel": 500 },
+                    { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738", "SafetyStockLevel": 500 },
+                    { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457", "SafetyStockLevel": 500 },
+                    { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903", "SafetyStockLevel": 1000 },
+                    { "ProductID": 321, "Name": "Chainring Nut", "ProductNumber": "CN-6137", "SafetyStockLevel": 1000 }
+                  ],
+                  width: "500px",
+                });
+
+                $.ig.GridExcelExporter.exportGrid($("#grid") {
+                  fileName: "igGrid"
+                });
+              })
+            </script>
+          </body>
+        </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Export Basic Grid to Excel" src="http://www.igniteui.com/grid/export-basic-grid" />
+        <link title="Exporting Grid to Excel with Features" src="http://www.igniteui.com/grid/export-feature-rich-grid" />
+        <link title="Customizing Grid Excel Export" src="http://www.igniteui.com/grid/export-client-events" />
+        <link title="Exporting Grid to Excel with Progress Indicator" src="http://www.igniteui.com/grid/export-grid-loading-indicator" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="Grid Help Overview" src="http://www.igniteui.com/help/iggrid" />
+        <link title="igGridExcelExporter Overview" src="http://www.igniteui.com/help/iggridexcelexporter-overview" />
+        <link title="JavaScript Excel Library Overview" src="http://www.igniteui.com/help/javascript-excel-library-overview" />
+        <link title="Using the JavaScript Excel Library" src="http://www.igniteui.com/help/using-the-javascript-excel-library" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>
+      igGridExcelExporter は、igGrid、igTreeGrid、および igHierarchicalGrid コントロールを Excel にエクスポートします。設定および機能は開発者によって指定されます。
+      igGridExcelExporter は igGrid のフィルター、非表示、ページング、並べ替え、集計、列固定、および仮想化機能をサポートします。
+      エクスポート処理で作成されるワークブックと操作するクライアント側 API を公開します。
+      igGridExcelExporter は Infragistics テーマをサポートします。
+    </description>
+      <screenshot src="images/igGridExcelExporter.png" />
+      <codeSamples><![CDATA[
+        <!DOCTYPE html>
+        <html lang="en">
+          <head>
+            <meta charset="UTF-8" />
+            <title>GridExcelExporter</title>
+            
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+            
+            <!-- jQuery Core and jQuery UI -->
+            <script type="text/javascript" src="http://code.jquery.com/jquery-1.9.1.min.js"></script>
+            <script type="text/javascript" src="http://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
+
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+            <script src="js/infragistics.lob.js" type="text/javascript"></script>
+            
+            <!-- Required for igGridExcelExporter -->
+	          <script type="text/javascript" src="/js/modules/infragistics.documents.core.js"></script>
+	          <script type="text/javascript" src="/js/modules/infragistics.excel.js"></script>
+	          <script type="text/javascript" src="/js/modules/infragistics.gridexcelexporter.js"></script>
+            
+            <!-- External files for exporting -->
+            <script src="http://www.igniteui.com/js/external/FileSaver.js"></script>
+            <script src="http://www.igniteui.com/js/external/Blob.js"></script>
+
+          </head>
+          <body>
+            <table id="grid"></table>
+            <script type="text/javascript">
+              $(function () {
+                $("#grid").igGrid({
+                  columns: [
+                    { key: "ProductID", headerText: "Product ID" },
+                    { key: "Name", headerText: "Name" },
+                    { key: "ProductNumber", headerText: "Product number" },
+                    { key: "SafetyStockLevel", headerText: "Safety stock level" }
+                  ],
+                  autoGenerateColumns: false,
+                  primaryKey: "ProductID",
+                  dataSource: [
+                    { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381", "SafetyStockLevel": 1000 },
+                    { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327", "SafetyStockLevel": 1000 },
+                    { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349", "SafetyStockLevel": 800 },
+                    { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908", "SafetyStockLevel": 800 },
+                    { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036", "SafetyStockLevel": 800 },
+                    { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965", "SafetyStockLevel": 500 },
+                    { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738", "SafetyStockLevel": 500 },
+                    { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457", "SafetyStockLevel": 500 },
+                    { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903", "SafetyStockLevel": 1000 },
+                    { "ProductID": 321, "Name": "Chainring Nut", "ProductNumber": "CN-6137", "SafetyStockLevel": 1000 }
+                  ],
+                  width: "500px",
+                });
+
+                $.ig.GridExcelExporter.exportGrid($("#grid") {
+                  fileName: "igGrid"
+                });
+              })
+            </script>
+          </body>
+        </html>
+
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="基本グリッドを Excel にエクスポート" src="http://jp.igniteui.com/grid/export-basic-grid" />
+        <link title="機能とグリッドを Excel へエクスポート" src="http://jp.igniteui.com/grid/export-feature-rich-grid" />
+        <link title="グリッド Excel エクスポートのカスタマイズ" src="http://jp.igniteui.com/grid/export-client-events" />
+        <link title="進行状況インジケーターとグリッドを Excel へエクスポート" src="http://jp.igniteui.com/grid/export-grid-loading-indicator" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="グリッド ヘルプ概要" src="http://jp.igniteui.com/help/iggrid" />
+        <link title="igGridExcelExporter の概要" src="http://jp.igniteui.com/help/iggridexcelexporter-overview" />
+        <link title="JavaScript Excel ライブラリの概要" src="http://jp.igniteui.com/help/javascript-excel-library-overview" />
+        <link title="JavaScript Excel ライブラリの使用" src="http://jp.igniteui.com/help/using-the-javascript-excel-library" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>filesaver.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.grid.columnfixing.js</dependency>
+    <dependency>infragistics.ui.grid.filtering.js</dependency>
+    <dependency>infragistics.ui.grid.hiding.js</dependency>
+    <dependency>infragistics.ui.grid.paging.js</dependency>
+    <dependency>infragistics.ui.grid.sorting.js</dependency>
+    <dependency>infragistics.ui.grid.summaries.js</dependency>
+    <dependency>infragistics.excel.js</dependency>
+  </dependencies>
+  <options>
+    <option name="callbacks" type="object" defValue="{}">
+      <description>
+        <en>Callback for the exporter events.</en>
+        <ja>エクスポーター イベントのコールバック。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="cellExported" type="function" defValue="null">
+          <description>
+            <en>Set a callback that is fired after the cell is exported.           <![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key of the cell.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index of the cell.<![CDATA[<br/>]]>			Use args.cellValue to get the igGrid cell value.<![CDATA[<br/>]]>			Use args.rowId to get key or index of row.<![CDATA[<br/>]]>			Use args.xlRow to get reference to the worksheet row.<![CDATA[<br/>]]>			Use args.grid to get reference to the igGrid widget.</en>
+            <ja>セルがエクスポートされた後に発生するコールバックを設定します。<![CDATA[<br/>]]>            関数は引数 sender および args 取得します。<![CDATA[<br/>]]>            args.columnKey を使用してセルの igGrid 列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用してセルの igGrid 列インデックスを取得します。<![CDATA[<br/>]]>            args.cellValue を使用して igGrid セル値を取得します。<![CDATA[<br/>]]>            args.rowId を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>            args.xlRow を使用して、セルの Excel 表現への参照を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
+              cellExported: function(sender, args) {
+                //returns the column key of the grid cell
+                args.columnKey
+                //returns the column index of the grid cell
+                args.columnIndex
+                //returns the value of the grid cell
+                args.cellValue
+                //returns the row's key or index
+                args.rowId
+                //returns reference to the current xlRow
+                args.xlRow 
+              }
+            });
+             ]]></codeSamples>
+        </option>
+        <option name="cellExporting" type="function" defValue="null">
+          <description>
+            <en>Cancel="true" Set a callback that is fired before the cell exporting.            <![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key of the cell.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index of the cell.<![CDATA[<br/>]]>			Use args.cellValue to get or set the igGrid cell value.<![CDATA[<br/>]]>			Use args.rowId to get key or index of row.<![CDATA[<br/>]]>			Use args.xlRow to get reference to the worksheet row.<![CDATA[<br/>]]>			Use args.grid to get reference to the igGrid widget.</en>
+            <ja>Cancel="true" セルをエクスポートする前に発生するコールバックを設定します。<![CDATA[<br/>]]>			関数は引数 sender および args を取得します。<![CDATA[<br/>]]>			args.columnKey を使用してセルの igGrid 列キーを取得します。<![CDATA[<br/>]]>			args.columnIndex を使用してセルの igGrid 列インデックスを取得します。<![CDATA[<br/>]]>			args.cellValue を使用して igGrid セル値を取得します。<![CDATA[<br/>]]>            args.rowId を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			args.xlRow を使用して、セルの Excel 表現への参照を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
+            cellExporting: function(sender, args) {
+                //returns the column key of the grid cell
+                args.columnKey
+                //returns the column index of the grid cell
+                args.columnIndex
+                //returns the value of the grid cell
+                args.cellValue
+                //returns the row's key or index
+                args.rowId
+                //returns reference to the current xlRow
+                args.xlRow 
+            }
+            });
+             ]]></codeSamples>
+        </option>
+        <option name="error" type="function" defValue="null">
+          <description>
+            <en>Set a callback that is fired when exporting fails.<![CDATA[<br/>]]>			Use error to get the reference of error object.</en>
+            <ja>エクスポートの失敗で発生するコールバックを設定します。<![CDATA[<br/>]]>            error を使用して、エラー オブジェクトへの参照を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
+              error: function(error) {
+                //returns reference to the error object
+                error;
+              }
+            });
+             ]]></codeSamples>
+        </option>
+        <option name="exportEnding" type="function" defValue="null">
+          <description>
+            <en>Cancel="true" Set a callback that is fired when export is ending, but the document is not saved.            <![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.grid to get reference to the igGrid widget.<![CDATA[<br/>]]>			Use args.workbook to get reference to the excel workbook.<![CDATA[<br/>]]>			Use args.worksheet to get reference to the excel worksheet.</en>
+            <ja>Cancel="true" エクスポートが終了して、ドキュメントが保存されていないときに発生されるコールバックを設定します。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            args.workbook を使用して、Excel ワークブックへの参照を取得します。<![CDATA[<br/>]]>            args.worksheet を使用して、Excel ワークシートへの参照を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
+              exportEnding: function(sender, args) {
+                //returns reference to the grid widget
+                args.grid
+                //returns reference to the excel workbook.
+                args.workbook
+                //returns reference to the excel worksheet.
+                args.worksheet
+                //returns the igGridExcelExporter settings object
+                sender.settings
+              }
+            });
+             ]]></codeSamples>
+        </option>
+        <option name="exportStarting" type="function" defValue="null">
+          <description>
+            <en>Cancel="true" Set a callback that is fired when the exporting has started.            <![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.grid to get reference to igGrid widget.</en>
+            <ja>Cancel="true" エクスポートが開始したときに発生するコールバックを設定します。<![CDATA[<br/>]]>			関数は引数 sender および args を取得します。<![CDATA[<br/>]]>			args.grid を使用して、igGrid ウィジェットへの参照を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
+              exportStarting: function(sender, args) {
+                //returns reference to the grid widget
+                args.grid
+                //returns the igGridExcelExporter settings object
+                sender.settings
+              }
+            });
+             ]]></codeSamples>
+        </option>
+        <option name="headerCellExported" type="function" defValue="null">
+          <description>
+            <en>Set a callback that is fired after the header cell is exported.            <![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.headerText to get the igGrid column key of the header cell.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key of the header cell.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index of the header cell.</en>
+            <ja>ヘッダー セルがエクスポートされた後に発生するコールバックを設定します。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.headerText を使用してヘッダー セルのテキストを取得します。<![CDATA[<br/>]]>            args.columnKey を使用してヘッダー セルの igGrid 列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用してヘッダー セルの igGrid 列インデックスを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
+              headerCellExported: function(sender, args) {
+                //returns the header text of the igGrid column
+                args.headerText
+                //returns the column key of the grid cell
+                args.columnKey
+                //returns the column index of the igGrid cell
+                args.columnIndex
+              }
+            });
+             ]]></codeSamples>
+        </option>
+        <option name="headerCellExporting" type="function" defValue="null">
+          <description>
+            <en>Cancel="true" Set a callback that is fired before the header cell exporting.            <![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.headerText to get or set the igGrid column key of the header cell.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key of the header cell.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index of the header cell.</en>
+            <ja>Cancel="true" ヘッダー セルをエクスポートする前に発生するコールバックを設定します。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.headerText を使用してヘッダー セルのテキストを取得します。<![CDATA[<br/>]]>            args.columnKey を使用してヘッダー セルの igGrid 列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用してヘッダー セルの igGrid 列インデックスを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
+                headerCellExporting: function(sender, args) {
+                //returns the header text of the igGrid column
+                args.headerText
+                //returns the column key of the grid cell
+                args.columnKey
+                //returns the column index of the igGrid cell
+                args.columnIndex
+                }
+            });
+             ]]></codeSamples>
+        </option>
+        <option name="rowExported" type="function" defValue="null">
+          <description>
+            <en>Cancel="true" Set a callback that is fired after the row is exported.            <![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.rowId to get key or index of row.<![CDATA[<br/>]]>			Use args.element to get row TR element.<![CDATA[<br/>]]>			Use args.xlRow to get reference to the worksheet row.<![CDATA[<br/>]]>			Use args.grid to get reference to the igGrid widget.<![CDATA[<br/>]]>			Note: When exporting an igHierarchicalGrid this callback is available only for the root grid rows.</en>
+            <ja>Cancel="true" 行がエクスポートされた後に発生するコールバックを設定します。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>           args.rowId を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>            args.element を使用して、行の TR 要素を取得します。<![CDATA[<br/>]]>            args.xlRow を使用して、Excel 行への参照を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            注: igHierarchicalGrid をエクスポートする場合、このコールバックはルート グリッドの行でのみで利用可能です。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
+                rowExported: function(sender, args) {
+                    //returns igGrid row key or id.
+                    args.rowId;
+                    //returns the row <tr> element.
+                    args.element; 
+                    //returns reference to the worksheet row.
+                    args.xlRow;
+                    //retruns reference to the 
+                    Use args.grid to get reference to the grid widget.
+                    args.grid
+                }
+            });
+             ]]></codeSamples>
+        </option>
+        <option name="rowExporting" type="function" defValue="null">
+          <description>
+            <en>Cancel="true" Set a callback that is fired before the row exporting.            <![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.rowId to get key or index of row.<![CDATA[<br/>]]>			Use args.element to get row TR element.<![CDATA[<br/>]]>			Use args.xlRow to get reference to the worksheet row.<![CDATA[<br/>]]>			Use args.grid to get reference to the igGrid widget.<![CDATA[<br/>]]>			Note: When exporting an igHierarchicalGrid this callback is available only for the root grid rows.</en>
+            <ja>Cancel="true" 行をエクスポートする前に発生するコールバックを設定します。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.rowId を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>            args.element を使用して、行の TR 要素を取得します。<![CDATA[<br/>]]>            args.xlRow を使用して、Excel 行への参照を取得します。<![CDATA[<br/>]]>            args.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            注: igHierarchicalGrid をエクスポートする場合、このコールバックはルート グリッドの行でのみで利用可能です。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
+              rowExporting: function(sender, args) {
+                //returns igGrid row key or id.
+                args.rowId;
+                //returns the row <tr> element.
+                args.element; 
+                //returns reference to the worksheet row.
+                args.xlRow;
+                // returns reference to the grid widget.
+                args.grid
+              }
+            });
+             ]]></codeSamples>
+        </option>
+        <option name="success" type="function" defValue="null">
+          <description>
+            <en>Set a callback that is fired when exporting is successful.<![CDATA[<br/>]]>			Use data to get the reference of saved object.</en>
+            <ja>エクスポートの成功で発生するコールバックを設定します。<![CDATA[<br/>]]>            data を使用して、保存されたオブジェクトへの参照を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
+              success: function(sender, data) {
+                //returns a reference to the igGridExporter class
+                sender
+                //returns exported data
+                data
+              }
+            });
+             ]]></codeSamples>
+        </option>
+        <option name="summaryExported" type="function" defValue="null">
+          <description>
+            <en>Set a callback that is fired after the summary is exported.            <![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.headerText to get the igGrid column header text.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index.<![CDATA[<br/>]]>			Use args.summary to get a reference to the summary object.<![CDATA[<br/>]]>			Use args.xlRowIndex to get the worksheet row index.</en>
+            <ja>集計がエクスポートされた後に発生するコールバックを設定します。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.headerText を使用して igGrid の列ヘッダーのテキストを取得します。<![CDATA[<br/>]]>            args.columnKey を使用して igGrid の列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用して igGrid 列インデックスを取得します。 <![CDATA[<br/>]]>            args.summary を使用して、集計オブジェクトへの参照を取得します。<![CDATA[<br/>]]>            args.xlRowIndex を使用して、ワークシート行インデックスを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
+                summaryExported: function(sender, args) {
+                //returns reference to the igGrid column header text.
+                args.headerText;
+                //returns reference to the igGrid column key.
+                args.columnKey;
+                //returns the the igGrid column index.
+                args.columnIndex;
+                //returns a reference to the summary object.
+                args.summary;
+                //returns a reference to the summary row index.
+                args.summaryRowIndex;
+                //returns the excel row index.
+                args.xlRowIndex
+                }
+            });
+             ]]></codeSamples>
+        </option>
+        <option name="summaryExporting" type="function" defValue="null">
+          <description>
+            <en>Cancel="true" Set a callback that is fired before the summary exporting.            <![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.headerText to get the igGrid column header text.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index.<![CDATA[<br/>]]>			Use args.summary to get a reference to the summary object.<![CDATA[<br/>]]>			Use args.xlRowIndex to get reference to worksheet row index.</en>
+            <ja>Cancel="true" 集計をエクスポートする前に発生するコールバックを設定します。<![CDATA[<br/>]]>            関数は引数 sender および args を取得します。<![CDATA[<br/>]]>            args.headerText を使用して igGrid の列ヘッダーのテキストを取得します。<![CDATA[<br/>]]>            args.columnKey を使用して igGrid の列キーを取得します。<![CDATA[<br/>]]>            args.columnIndex を使用して igGrid 列インデックスを取得します。 <![CDATA[<br/>]]>            args.summary を使用して、集計オブジェクトへの参照を取得します。<![CDATA[<br/>]]>            args.xlRowIndex を使用して、ワークシート行インデックスへの参照を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
+              summaryExporting: function(sender, args) {
+                //returns reference to the igGrid column header text.
+                args.headerText;
+                //returns reference to the igGrid column key.
+                args.columnKey;
+                //returns the the igGrid column index.
+                args.columnIndex;
+                //returns a reference to the summary object.
+                args.summary;
+                //returns a reference to the summary row index.
+                args.summaryRowIndex;
+                //returns the excel row index.
+                args.xlRowIndex
+              }
+            });
+             ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="settings" type="object" defValue="{}">
+      <description>
+        <en>The Infragistics Grid Excel exporter client-side component is implemented as a class, and exports the igGrid control with the columnfixing, filtering, hiding, paging, sorting, and summaries features.</en>
+        <ja>Infragistics グリッド Excel エクスポーター クライアント側コンポーネントはクラスとして実装されます。列固定、フィルター、非表示、ページング、並べ替え、および集計の機能と igGrid コントロールをエクスポートします。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <children>
+        <option name="columnsToSkip" type="array" elementType="object" defValue="[]">
+          <description>
+            <en>List of strings containing the keys for the columns that will not be exported.</en>
+            <ja>エクスポートされない列のキーを含む文字列のリスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                //Set
+                $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                  // The keys of the columns that will not be exported
+                  columnsToSkip: ["column1", "column2", "column3"]
+                });
+                 ]]></codeSamples>
+        </option>
+        <option name="dataExportMode" type="enumeration" defValue="allRows">
+          <choices>
+            <choice name="allRows" type="string">
+              <description>
+                <en>All sublevel data will be exported.</en>
+                <ja>すべてのサブレベル データがエクスポートされます。</ja>
+              </description>
+            </choice>
+            <choice name="expandedRows" type="string">
+              <description>
+                <en>Only data under expanded rows will be exported.</en>
+                <ja>展開行の下のデータのみがエクスポートされます。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Indicates whether all sublevel data will be exported, or only data under expanded rows.</en>
+            <ja>すべてのサブレベル データがエクスポートされるか、あるいは展開行の下のデータのみをエクスポートするかどうかを示します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                //Set
+                $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                  //Setting the dataExportMode option
+                  dataExportMode: "expandedRows",
+                });
+                 ]]></codeSamples>
+        </option>
+        <option name="fileName" type="string" defValue="document">
+          <description>
+            <en>Specifies the name of the excel file that will be generated.</en>
+            <ja>生成される Excel ファイルの名前を指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                //Set
+                $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                  //Setting the file name
+                  fileName: "Document",
+                });
+                 ]]></codeSamples>
+        </option>
+        <option name="gridFeatureOptions" type="object" defValue="{}">
+          <description>
+            <en>List of export settings which can be used with Grid Excel exporter.</en>
+            <ja>グリッドの Excel エクスポーターと使用可能なエクスポート設定のリスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ ]]></codeSamples>
+          <children>
+            <option name="columnfixing" type="enumeration" defValue="none">
+              <choices>
+                <choice name="none" type="string">
+                  <description>
+                    <en>No column fixing will be applied in the excel document.</en>
+                    <ja>列固定は Excel 文書に適用されません。</ja>
+                  </description>
+                </choice>
+                <choice name="applied" type="string">
+                  <description>
+                    <en>Column fixing will be applied in the excel document.</en>
+                    <ja>列固定は Excel 文書に適用されます。</ja>
+                  </description>
+                </choice>
+              </choices>
+              <description>
+                <en>Indicates whether fixed columns will be applied in the exported table. This is set to none by default, but will change to applied if column fixing feature is defined in the igGrid.</en>
+                <ja>エクスポートされた表で固定列が適用されるかどうかを示します。これはデフォルトで none に設定されますが、列固定機能が igGrid で定義される場合、applied に設定されます。</ja>
+              </description>
+              <codeSamples><![CDATA[ 
+                    //Set
+                    $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                        gridFeatureOptions: {
+                            // Exports without columnFixing enabled in the excel document
+                            columnFixing: "none"
+                        }
+                    });
+                     ]]></codeSamples>
+            </option>
+            <option name="filtering" type="enumeration" defValue="none">
+              <choices>
+                <choice name="none" type="string">
+                  <description>
+                    <en>No filtering will be applied in the excel document.</en>
+                    <ja>フィルターは Excel 文書に適用されません。</ja>
+                  </description>
+                </choice>
+                <choice name="applied" type="string">
+                  <description>
+                    <en>Filtering will be applied in the excel document.</en>
+                    <ja>フィルターは Excel 文書に適用されます。</ja>
+                  </description>
+                </choice>
+                <choice name="filteredRowsOnly" type="string">
+                  <description>
+                    <en>Filtering will be exported in the excel document.</en>
+                    <ja>フィルターは Excel 文書にエクスポートされます。</ja>
+                  </description>
+                </choice>
+              </choices>
+              <description>
+                <en>Indicates whether filtering will be applied in the exported table. this is set to none by default, but will change to applied if filtering feature is defined in the igGrid.</en>
+                <ja>エクスポートされた表でフィルターが適用されるかどうかを示します。これはデフォルトで none に設定されますが、フィルター機能が igGrid で定義される場合、applied に設定されます。</ja>
+              </description>
+              <codeSamples><![CDATA[ 
+                    //Set
+                    $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                        gridFeatureOptions: {
+                            // Exports without filtering enabled in the excel document
+                            filtering: "none"
+                        }
+                    });
+                     ]]></codeSamples>
+            </option>
+            <option name="hiding" type="enumeration" defValue="none">
+              <choices>
+                <choice name="none" type="string">
+                  <description>
+                    <en>All hidden columns will be exported to the excel document.</en>
+                    <ja>すべての非表示列は Excel 文書にエクスポートされます。</ja>
+                  </description>
+                </choice>
+                <choice name="applied" type="string">
+                  <description>
+                    <en>Hidden columns will be exported as hidden in the excel document.</en>
+                    <ja>非表示列は Excel 文書に非表示としてエクスポートされます。</ja>
+                  </description>
+                </choice>
+                <choice name="visibleColumnsOnly" type="string">
+                  <description>
+                    <en>Only visible columns will be exported.</en>
+                    <ja>表示列のみエクスポートされます。</ja>
+                  </description>
+                </choice>
+              </choices>
+              <description>
+                <en>Indicates whether hidden columns will be removed from the exported table. This is set to none by default, but will change to applied if hiding feature is defined in the igGrid.</en>
+                <ja>エクスポートされた表で非表示列が削除されるかどうかを示します。これはデフォルトで none に設定されますが、非表示機能が igGrid で定義される場合、applied に設定されます。</ja>
+              </description>
+              <codeSamples><![CDATA[ 
+                    //Set
+                    $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                        gridFeatureOptions: {
+                            // No columns will be hidden in the excel document
+                            hiding: "none"
+                        }
+                    });
+                     ]]></codeSamples>
+            </option>
+            <option name="paging" type="enumeration" defValue="allRows">
+              <choices>
+                <choice name="currentPage" type="string">
+                  <description>
+                    <en>Only current page will be exported to the excel document.</en>
+                    <ja>現在のページのみは Excel 文書にエクスポートされます。</ja>
+                  </description>
+                </choice>
+                <choice name="allRows" type="string">
+                  <description>
+                    <en>All pages will be exported to the excel document.</en>
+                    <ja>すべてのページは Excel 文書にエクスポートされます。</ja>
+                  </description>
+                </choice>
+              </choices>
+              <description>
+                <en>Indicates whether the rows on the current page or entire data will exported.</en>
+                <ja>現在のページの行またはすべてのデータがエクスポートされるかどうかを示します。</ja>
+              </description>
+              <codeSamples><![CDATA[ 
+                    //Set
+                    $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                        gridFeatureOptions: {
+                            // Exports the currentPage in the excel document
+                            paging: "currentPage"
+                        }
+                    });
+                     ]]></codeSamples>
+            </option>
+            <option name="sorting" type="enumeration" defValue="none">
+              <choices>
+                <choice name="none" type="string">
+                  <description>
+                    <en>No sorting will be applied in the excel document.</en>
+                    <ja>並べ替えは Excel 文書に適用されません。</ja>
+                  </description>
+                </choice>
+                <choice name="applied" type="string">
+                  <description>
+                    <en>Sorting will be applied in the excel document.</en>
+                    <ja>並べ替えは Excel 文書に適用されます。</ja>
+                  </description>
+                </choice>
+              </choices>
+              <description>
+                <en>Indicates whether sorting will be applied in the exported table. This is set_ to none by default, but will change to applied if sorting feature is defined in the igGrid.</en>
+                <ja>エクスポートされた表で並べ替えが適用されるかどうかを示します。これはデフォルトで none に設定されますが、並べ替え機能が igGrid で定義される場合、applied に設定されます。</ja>
+              </description>
+              <codeSamples><![CDATA[ 
+                    //Set
+                    $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                        gridFeatureOptions: {
+                            // No sorting will be applied to the excel document
+                            sorting: "none"
+                        }
+                    });
+                     ]]></codeSamples>
+            </option>
+            <option name="summaries" type="enumeration" defValue="none">
+              <choices>
+                <choice name="none" type="string">
+                  <description>
+                    <en>No summaries will be exported to the excel document.</en>
+                    <ja>集計は Excel 文書にエクスポートされません。</ja>
+                  </description>
+                </choice>
+                <choice name="applied" type="string">
+                  <description>
+                    <en>Summaries will be exported to the excel document.</en>
+                    <ja>集計は Excel 文書にエクスポートされます。</ja>
+                  </description>
+                </choice>
+              </choices>
+              <description>
+                <en>Indicates whether summaries will be added in the exported table. This is set to none by default, but will change to applied if summaries feature is defined in the igGrid.</en>
+                <ja>エクスポートされた表に集計が追加されるかどうかを示します。これはデフォルトで none に設定されますが、集計機能が igGrid で定義される場合、applied に設定されます。</ja>
+              </description>
+              <codeSamples><![CDATA[ 
+                    //Set
+                    $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                        gridFeatureOptions: {
+                            // No summaries will be applied to the excel document
+                            summaries: "none"
+                        }
+                    });
+                     ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="gridStyling" type="enumeration" defValue="applied">
+          <choices>
+            <choice name="none" type="string">
+              <description>
+                <en>The styles from the grid are not applied to the table region.</en>
+                <ja>グリッドのスタイル設定は表領域に適用されません。</ja>
+              </description>
+            </choice>
+            <choice name="applied" type="string">
+              <description>
+                <en>The styles from the grid are applied to the table region.</en>
+                <ja>グリッドのスタイル設定は表領域に適用されます。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Indicates whether excel table styles will be the same as grid styles. This is set to applied by default. Custom grid themes are not supported.</en>
+            <ja>Excel 表スタイル設定はグリッドのスタイル設定と同じに設定されるかどうかを示します。これはデフォルトで applied に設定されています。カスタム グリッド テーマはサポートされません。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                //Set
+                $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                        // Grid style will be exported to the excel table
+                        gridStyling: "applied"
+                });
+                 ]]></codeSamples>
+        </option>
+        <option name="skipFilteringOn" type="array" elementType="object" defValue="[]">
+          <description>
+            <en>List of strings containing the keys for the worksheet columns which will not be applied any filtering.</en>
+            <ja>フィルターが適用されないワークシート列のキーを含む文字列のリスト。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                //Set
+                $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                    // The keys of columns that filtering will skip
+                    skipFilteringOn: ["column1", "column2", "column3"],
+                 });
+                 ]]></codeSamples>
+        </option>
+        <option name="tableStyle" type="string" defValue="TableStyleMedium1">
+          <description>
+            <en>Specifies the excel table style region.                <![CDATA[<br/>]]>				You can set the following table style<![CDATA[<br/>]]>				TableStyleMedium[1-28]<![CDATA[<br/>]]>				TableStyleLight[1-21]<![CDATA[<br/>]]>				TableStyleDark[1-11].</en>
+            <ja>Excel 表のスタイル領域を指定します。 <![CDATA[<br/>]]>               以下の表スタイルを設定できます。<![CDATA[<br/>]]>               TableStyleMedium[1-28]<![CDATA[<br/>]]>               TableStyleLight[1-21]<![CDATA[<br/>]]>               TableStyleDark[1-11].</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                //Set
+                $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                    gridStyling: "none",
+                    //Setting the table style to TableStyleDark
+                    tableStyle: "TableStyleDark2"
+                 });
+                 ]]></codeSamples>
+        </option>
+        <option name="worksheetName" type="string" defValue="Sheet1">
+          <description>
+            <en>Specifies the name of workbook where the igGrid will be exported.</en>
+            <ja>igGrid がエクスポートされるワークブックの名前を指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                //Set
+                $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                  //Setting the name of the worksheet
+                  worksheetName: "Worksheet1",
+                });
+                 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.GridExcelExporter" isConstructor="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="exportGrid">
+      <description>
+        <en>Exports the provided igGrid to Excel document.</en>
+        <ja>提供された igGrid を Excel 文書にエクスポートします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                //Set
+                var exp = new $.ig.GridExcelExporter();
+                exp.exportGrid($(".selector"), {
+                  fileName: "igGrid",
+                  gridFeatureOptions: {"sorting": "applied", "filtering": "applied", "paging": "currentPage"}
+                });
+                 ]]></codeSamples>
+      <param name="grid" type="object" optional="false">
+        <en>				Grid to be exported.</en>
+        <ja>				エクスポートするグリッド。</ja>
+      </param>
+      <param name="userSettings" type="object" optional="false">
+        <en>				Settings for exporting the grid.</en>
+        <ja>				グリッドのエクスポートの設定。</ja>
+      </param>
+      <param name="userCallbacks" type="object" optional="false">
+        <en>				Callbacks for the events.</en>
+        <ja>				イベントのコールバック。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

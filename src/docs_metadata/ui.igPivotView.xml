@@ -1,0 +1,1427 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igPivotView" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description>
+      The igPivotView is a two-panel control that combines a pivot grid and a data selector separated with a splitter. The view is a composite of three individual components: <a href="ui.igpivotgrid.html">igPivotGrid</a> , <a href="ui.igpivotdataselector.html">igPivotDataSelector</a>, and <a href="ui.igsplitter.html">igSplitter</a> assembled together to provide in one place as needed tools for manipulating multidimensional (OLAP data) in a pivot grid.
+    </description>
+      <screenshot src="images/igPivotView.png" />
+      <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        var data =
+                [{ "ProductCategory": "Clothing", "UnitPrice": 12.81, "SellerName": "Stanley Brooker", "Country": "Bulgaria", "City": "Plovdiv", "Date": "01/01/2012", "UnitsSold": 282 },
+                { "ProductCategory": "Clothing", "UnitPrice": 49.57, "SellerName": "Elisa Longbottom", "Country": "US", "City": "New York", "Date": "01/05/2013", "UnitsSold": 296 },
+                { "ProductCategory": "Bikes", "UnitPrice": 3.56, "SellerName": "Lydia Burson", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "01/06/2011", "UnitsSold": 68 },
+                { "ProductCategory": "Accessories", "UnitPrice": 85.58, "SellerName": "David Haley", "Country": "UK", "City": "London", "Date": "04/07/2012", "UnitsSold": 293 },
+                { "ProductCategory": "Components", "UnitPrice": 18.13, "SellerName": "John Smith", "Country": "Japan", "City": "Yokohama", "Date": "12/08/2012", "UnitsSold": 240 },
+                { "ProductCategory": "Clothing", "UnitPrice": 68.33, "SellerName": "Larry Lieb", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "05/12/2011", "UnitsSold": 456 },
+                { "ProductCategory": "Components", "UnitPrice": 16.05, "SellerName": "Walter Pang", "Country": "Bulgaria", "City": "Sofia", "Date": "02/19/2013", "UnitsSold": 492 }];
+
+        $(function () {
+            $('#pivotView').igPivotView({
+                dataSourceOptions: {
+                    flatDataOptions:
+                        {
+                            dataSource: data,
+                            metadata: {
+                                cube: {
+                                    name: "Sales",
+                                    caption: "Sales",
+                                    measuresDimension: {
+                                        caption: "Measures",
+                                        measures: [ //for each measure, name and aggregator are required
+                                            {
+                                                caption: "Units Sold", name: "UnitsSold",
+                                                // returns a function that will be used as sum aggregatro on the 'UnitsSold property' of the data objects
+                                                aggregator: $.ig.OlapUtilities.prototype.sumAggregator('UnitsSold')
+                                            }]
+                                    },
+                                    dimensions: [ // for each dimension name and hierarchies are required
+                                        {
+                                            caption: "Seller", name: "Seller", hierarchies: [{
+                                                caption: "Seller", name: "Seller", levels: [
+                                                    {
+                                                        name: "AllSellers", caption: "All Sellers",
+                                                        memberProvider: function (item) { return "All Sellers"; }
+                                                    },
+                                                    {
+                                                        name: "SellerName", caption: "Seller",
+                                                        memberProvider: function (item) { return item.SellerName; }
+                                                    }]
+                                            }]
+                                        },
+                                        {
+                                            caption: "Date", name: "Date", /*displayFolder: "Folder1\\Folder2",*/ hierarchies: [
+                                                $.ig.OlapUtilities.prototype.getDateHierarchy(
+                                                    "Date", // the source property name
+                                                    ["year", "quarter", "month", "date"], // the date parts for which levels will be generated (optional)
+                                                    "Dates", // The name for the hierarchy (optional)
+                                                    "Date", // The caption for the hierarchy (optional)
+                                                    ["Year", "Quarter", "Month", "Day"], // the captions for the levels (optional)
+                                                    "All Periods") // the root level caption (optional)
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                    // Preload hiearhies for the rows, columns, filters and measures
+                    rows: "[Date].[Dates]",
+                    columns: "[Seller].[Seller]",
+                    measures: "[Measures].[UnitsSold]"
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="pivotView"></div>
+</body>
+</html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Binding to Flat Data Source" src="http://igniteui.com/pivot-view/binding-to-flat-data-source" />
+        <link title="Binding to XMLA to Show KPIs" src="http://igniteui.com/pivot-view/binding-to-xmla-data-source" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igPivotView Overview" src="http://www.igniteui.com/help/igpivotview-overview" />
+        <link title="Adding igPivotGrid to an HTML Page" src="http://www.igniteui.com/help/igpivotview-adding-to-html-page" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>igPivotView は 2 つのパネルを含むコントロールです。ピボット グリッドおよびデータ セレクターを結合し、スプリッターによって分割されています。ビューは 3 つのコンポーネントを結合します: <a href="ui.igpivotgrid.html">igPivotGrid</a>、<a href="ui.igpivotdataselector.html">igPivotDataSelector</a>、および <a href="ui.igsplitter.html">igSplitter</a>。ピボット グリッドに多次元 (OLAP データ) を処理するためのコントロールです。</description>
+      <screenshot src="images/igPivotView.png" />
+      <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        var data =
+                [{ "ProductCategory": "Clothing", "UnitPrice": 12.81, "SellerName": "Stanley Brooker", "Country": "Bulgaria", "City": "Plovdiv", "Date": "01/01/2012", "UnitsSold": 282 },
+                { "ProductCategory": "Clothing", "UnitPrice": 49.57, "SellerName": "Elisa Longbottom", "Country": "US", "City": "New York", "Date": "01/05/2013", "UnitsSold": 296 },
+                { "ProductCategory": "Bikes", "UnitPrice": 3.56, "SellerName": "Lydia Burson", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "01/06/2011", "UnitsSold": 68 },
+                { "ProductCategory": "Accessories", "UnitPrice": 85.58, "SellerName": "David Haley", "Country": "UK", "City": "London", "Date": "04/07/2012", "UnitsSold": 293 },
+                { "ProductCategory": "Components", "UnitPrice": 18.13, "SellerName": "John Smith", "Country": "Japan", "City": "Yokohama", "Date": "12/08/2012", "UnitsSold": 240 },
+                { "ProductCategory": "Clothing", "UnitPrice": 68.33, "SellerName": "Larry Lieb", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "05/12/2011", "UnitsSold": 456 },
+                { "ProductCategory": "Components", "UnitPrice": 16.05, "SellerName": "Walter Pang", "Country": "Bulgaria", "City": "Sofia", "Date": "02/19/2013", "UnitsSold": 492 }];
+
+        $(function () {
+            $('#pivotView').igPivotView({
+                dataSourceOptions: {
+                    flatDataOptions:
+                        {
+                            dataSource: data,
+                            metadata: {
+                                cube: {
+                                    name: "Sales",
+                                    caption: "Sales",
+                                    measuresDimension: {
+                                        caption: "Measures",
+                                        measures: [ //for each measure, name and aggregator are required
+                                            {
+                                                caption: "Units Sold", name: "UnitsSold",
+                                                // returns a function that will be used as sum aggregatro on the 'UnitsSold property' of the data objects
+                                                aggregator: $.ig.OlapUtilities.prototype.sumAggregator('UnitsSold')
+                                            }]
+                                    },
+                                    dimensions: [ // for each dimension name and hierarchies are required
+                                        {
+                                            caption: "Seller", name: "Seller", hierarchies: [{
+                                                caption: "Seller", name: "Seller", levels: [
+                                                    {
+                                                        name: "AllSellers", caption: "All Sellers",
+                                                        memberProvider: function (item) { return "All Sellers"; }
+                                                    },
+                                                    {
+                                                        name: "SellerName", caption: "Seller",
+                                                        memberProvider: function (item) { return item.SellerName; }
+                                                    }]
+                                            }]
+                                        },
+                                        {
+                                            caption: "Date", name: "Date", /*displayFolder: "Folder1\\Folder2",*/ hierarchies: [
+                                                $.ig.OlapUtilities.prototype.getDateHierarchy(
+                                                    "Date", // the source property name
+                                                    ["year", "quarter", "month", "date"], // the date parts for which levels will be generated (optional)
+                                                    "Dates", // The name for the hierarchy (optional)
+                                                    "Date", // The caption for the hierarchy (optional)
+                                                    ["Year", "Quarter", "Month", "Day"], // the captions for the levels (optional)
+                                                    "All Periods") // the root level caption (optional)
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                    // Preload hiearhies for the rows, columns, filters and measures
+                    rows: "[Date].[Dates]",
+                    columns: "[Seller].[Seller]",
+                    measures: "[Measures].[UnitsSold]"
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="pivotView"></div>
+</body>
+</html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="フラット データ ソースへのバインド" src="http://jp.igniteui.com/pivot-view/binding-to-flat-data-source" />
+        <link title="XMLA データ ソースにバインド" src="http://jp.igniteui.com/pivot-view/binding-to-xmla-data-source" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igPivotView 概要" src="http://jp.igniteui.com/help/igpivotview-overview" />
+        <link title="igPivotGrid を HTML ページに追加" src="http://jp.igniteui.com/help/igpivotview-adding-to-html-page" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.ui.mouse.js</dependency>
+    <dependency>jquery.ui.draggable.js</dependency>
+    <dependency>jquery.ui.droppable.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.olapxmladatasource.js</dependency>
+    <dependency>infragistics.olapflatdatasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.scroll.js</dependency>
+    <dependency>infragistics.ui.splitter.js</dependency>
+    <dependency>infragistics.ui.tree.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.grid.multicolumnheaders.js</dependency>
+    <dependency>infragistics.ui.pivot.shared.js</dependency>
+    <dependency>infragistics.ui.pivotdataselector.js</dependency>
+    <dependency>infragistics.ui.pivotgrid.js</dependency>
+  </dependencies>
+  <options>
+    <option name="dataSelectorOptions" type="object" defValue="{}">
+      <description>
+        <en>Configuration settings that will be assigned to the igPivotDataSelector widget.</en>
+        <ja>igPivotDataSelector ウィジェットに割り当てられる構成設定。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igPivotView({
+            dataSelectorOptions : {
+                customMoveValidation: function(location, itemType, uniqueName) {
+                    // disable moving of any element to the columns
+                    if (location == 'columns') {
+                        return false;
+                    }
+                    // if the current item is a hierarchy containing the word "Seller" in its uniqueName, disable the move
+                    if (itemType == 'Hierarchy'
+                        && uniqueName.indexOf("Seller") !== -1) {
+                        return false;
+                    }
+                
+                    // in all other cases allow the move
+                    return true;
+                },
+                dragAndDropSettings : {
+                    appendTo : $("element"),
+                    containment : true,
+                    zIndex : 10
+                }
+            }
+        });
+        
+        //Get
+        $(".selector").igPivotView("option", "dataSelectorOptions");
+        
+        //Set
+        $(".selector").igPivotView("option", "dataSelectorOptions", options);
+      ]]></codeSamples>
+      <children>
+        <option name="customMoveValidation" type="function" defValue="null">
+          <description>
+            <en>A function that will be called to determine if an item can be moved in or dropped on an area of the data selector.<![CDATA[<br/>]]>					paramType="string" The location where the item will be moved - igPivotGrid, igPivotDataSelector, filters, rows, columns or measures.<![CDATA[<br/>]]>					paramType="string" The type of the item - Hierarchy, Measure or MeasureList.<![CDATA[<br/>]]>					paramType="string" The unique name of the item.<![CDATA[<br/>]]>					returnType="bool"  The function must return true if the item should be accepted.</en>
+            <ja>項目をデータ セレクターの領域に移動するかドロップするかどうかを決定するために呼び出される関数。<![CDATA[<br/>]]>					paramType="string" 項目に移動する位置 - igPivotGrid、igPivotDataSelector、フィルター、行、列、またはメジャー。<![CDATA[<br/>]]>					paramType="string" 項目のタイプ - Hierarchy、Measure、または MeasureList。<![CDATA[<br/>]]>					paramType="string" 項目の一意の名前。<![CDATA[<br/>]]>					returnType="bool"  項目が有効の場合、関数は True を返します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="dragAndDropSettings" type="object" defValue="{}">
+          <description>
+            <en>Settings for the drag and drop functionality of the igPivotDataSelector.</en>
+            <ja>igPivotDataSelector のドラッグ アンド ドロップ機能の設定。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+          <children>
+            <option name="appendTo" type="enumeration" defValue="body">
+              <choices>
+              </choices>
+              <description>
+                <en>Which element the draggable helper should be appended to while dragging.</en>
+                <ja>ドラッグ操作でドラッグ可能なヘルパーに追加する要素。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="containment" type="enumeration" defValue="false">
+              <choices>
+              </choices>
+              <description>
+                <en>Specifies the containment for the drag helper. The area inside of which the 										helper is contained would be scrollable while dragging.</en>
+                <ja>ドラッグ ヘルパーのコンテナーを指定します。ドラッグ操作でスクロール可能なヘルパーに含まれる領域。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="zIndex" type="number" defValue="10">
+              <description>
+                <en>Specifies z-index that would be set for the drag helper.</en>
+                <ja>ドラッグ ヘルパーの z-index を指定します。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="dropDownParent" type="enumeration" defValue="body">
+          <choices>
+          </choices>
+          <description>
+            <en>Specifies the parent for the drop downs.</en>
+            <ja>ドロップダウンの親を指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="dataSelectorPanel" type="object" defValue="{}">
+      <description>
+        <en>Configuration settings for the panel containing the igPivotDataSelector.</en>
+        <ja>igPivotDataSelector を含むパネルの構成設定。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPivotView({
+            dataSelectorPanel : {
+                collapsed : false,
+                collapsible : true,
+                location : "left",
+                resizable : false,
+                size : 250
+            }
+        });
+        
+        //Get
+        $(".selector").igPivotView("option", "dataSelectorPanel");
+        
+        //Set
+        $(".selector").igPivotView("option", "dataSelectorPanel", object);
+      ]]></codeSamples>
+      <children>
+        <option name="collapsed" type="bool" defValue="false">
+          <description>
+            <en>Determines if the panel containing the igPivotDataSelector will initially collapsed.</en>
+            <ja>igPivotDataSelector を含むパネルが縮小として初期化するかどうかを決定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="collapsible" type="bool" defValue="true">
+          <description>
+            <en>Determines if the panel containing the igPivotDataSelector will be collapsible.</en>
+            <ja>igPivotDataSelector を含むパネルが縮小可能かどうかを決定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="location" type="enumeration" defValue="right">
+          <choices>
+          </choices>
+          <description>
+            <en>Determines the position of the data selector panel inside the igPivotView widget.</en>
+            <ja>igPivotView ウィジェット内のデータ セレクター パネルの位置を決定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="resizable" type="bool" defValue="true">
+          <description>
+            <en>Determines if the panel containing the igPivotDataSelector will be resizable.</en>
+            <ja>igPivotDataSelector を含むパネルがサイズ変更可能かどうかを決定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="size" type="enumeration" defValue="250">
+          <choices>
+            <choice name="string" type="string">
+              <description>
+                <en>The panel size can be set in pixels (px).</en>
+                <ja>パネル サイズはピクセル (px) で設定できます。</ja>
+              </description>
+            </choice>
+            <choice name="number" type="number">
+              <description>
+                <en>The size can be set as a number.</en>
+                <ja>サイズは数値として設定できます。</ja>
+              </description>
+            </choice>
+            <choice name="null" type="object">
+              <description>
+                <en>will automatically size the panel.</en>
+                <ja>パネルを自動的にサイズを設定します。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Determines the size of the igPivotDataSelector  panel. The recommended value is 250px.</en>
+            <ja>igPivotDataSelector パネルのサイズを決定します。推薦される値は 250px です。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="dataSource" type="object" defValue="null">
+      <description>
+        <en>An instance of $.ig.OlapXmlaDataSource or $.ig.OlapFlatDataSource.</en>
+        <ja>$.ig.OlapXmlaDataSource または $.ig.OlapFlatDataSource のインスタンス。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPivotView({
+            dataSource : ds
+        });
+        
+        //Get
+        var ds = $(".selector").igPivotView("option", "dataSource");
+        
+        //Set
+        $(".selector").igPivotView("option", "dataSource", ds);
+      ]]></codeSamples>
+    </option>
+    <option name="dataSourceOptions" type="object" defValue="{}">
+      <description>
+        <en>An object that will be used to create an instance of $.ig.OlapXmlaDataSource or $.ig.OlapFlatDataSource.<![CDATA[<br/>]]>				The provided value must contain an object with settings for one of the data source types - xmlaOptions or flatDataOptions.</en>
+        <ja>$.ig.OlapXmlaDataSource または $.ig.OlapFlatDataSource のインスタンスを作成するオブジェクト。<![CDATA[<br/>]]>				提供される値は xmlaOptions または flatDataOptions のデータ ソース タイプのための設定を含むオブジェクトを含む必要があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igPivotView({
+            dataSourceOptions: {
+                flatDataOptions:
+                    {
+                        dataSource:
+                        [{ "ProductCategory": "Clothing", "UnitPrice": 12.81, "SellerName": "Stanley Brooker", "Country": "Bulgaria", "City": "Plovdiv", "Date": "01/01/2012", "UnitsSold": 282 },
+                        { "ProductCategory": "Clothing", "UnitPrice": 49.57, "SellerName": "Elisa Longbottom", "Country": "US", "City": "New York", "Date": "01/05/2013", "UnitsSold": 296 },
+                        { "ProductCategory": "Bikes", "UnitPrice": 3.56, "SellerName": "Lydia Burson", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "01/06/2011", "UnitsSold": 68 },
+                        { "ProductCategory": "Accessories", "UnitPrice": 85.58, "SellerName": "David Haley", "Country": "UK", "City": "London", "Date": "04/07/2012", "UnitsSold": 293 },
+                        { "ProductCategory": "Components", "UnitPrice": 18.13, "SellerName": "John Smith", "Country": "Japan", "City": "Yokohama", "Date": "12/08/2012", "UnitsSold": 240 },
+                        { "ProductCategory": "Clothing", "UnitPrice": 68.33, "SellerName": "Larry Lieb", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "05/12/2011", "UnitsSold": 456 },
+                        { "ProductCategory": "Components", "UnitPrice": 16.05, "SellerName": "Walter Pang", "Country": "Bulgaria", "City": "Sofia", "Date": "02/19/2013", "UnitsSold": 492 }],
+                        metadata: {
+                            cube: {
+                                name: "Sales",
+                                caption: "Sales",
+                                measuresDimension: {
+                                    caption: "Measures",
+                                    measures: [ //for each measure, name and aggregator are required
+                                        { caption: "UnitsSold", name: "UnitsSold", aggregator: $.ig.OlapUtilities.prototype.sumAggregator('UnitsSold') }]
+                                },
+                                dimensions: [ // for each dimension name and hierarchies are required
+                                    {
+                                        caption: "Seller", name: "Seller", hierarchies: [{
+                                            caption: "Seller", name: "Seller", levels: [
+                                                {
+                                                    name: "AllSellers", caption: "All Sellers",
+                                                    memberProvider: function (item) { return "All Sellers"; }
+                                                },
+                                                {
+                                                    name: "SellerName", caption: "Seller",
+                                                    memberProvider: function (item) { return item.SellerName; }
+                                                }]
+                                        }]
+                                    },
+                                    {
+                                        caption: "Date", name: "Date", /*displayFolder: "Folder1\\Folder2",*/ hierarchies: [
+                                            $.ig.OlapUtilities.prototype.getDateHierarchy(
+                                                "Date", // the source property name
+                                                ["year", "quarter", "month", "date"], // the date parts for which levels will be generated (optional)
+                                                "Dates", // The name for the hierarchy (optional)
+                                                "Date", // The caption for the hierarchy (optional)
+                                                ["Year", "Quarter", "Month", "Day"], // the captions for the levels (optional)
+                                                "AllPeriods") // the root level caption (optional)
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                // Preload hiearhies for the rows, columns, filters and measures
+                rows: "[Date].[Dates]",
+                columns: "[Seller].[Seller]",
+                measures: "[Measures].[UnitsSold]"
+            }
+        });
+        
+        //Get
+        $(".selector").igPivotView("option", "dataSourceOptions");
+        
+        //Set
+        $(".selector").igPivotView("option", "dataSourceOptions", dataOptions);
+      ]]></codeSamples>
+      <children>
+        <option name="columns" type="string" defValue="null">
+          <description>
+            <en>A list of hierarchy names separated by comma (,). These will be the hierarchies in the columns of the data source.</en>
+            <ja>コンマ (,) で区切られた階層名のリスト。データ ソースの列に階層ができます。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="filters" type="string" defValue="null">
+          <description>
+            <en>A list of hierarchy names separated by comma (,). These will be hierarchies in the filters of the data source.</en>
+            <ja>コンマ (,) で区切られた階層名のリスト。データ ソースのフィルターに階層ができます。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="flatDataOptions" type="object" defValue="{}">
+          <description>
+            <en>Settings for creating an instance of $.ig.OlapFlatDataSource.</en>
+            <ja>$.ig.OlapFlatDataSource のインスタンスを作成するための設定。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+          <children>
+            <option name="dataSource" type="object" defValue="null">
+              <description>
+                <en>Specifies any valid data source accepted by $.ig.DataSource, or an instance of an $.ig.DataSource itself.</en>
+                <ja>$.ig.DataSource が受け入れる有効なデータ ソース、または $.ig.DataSource 自体のインスタンスを指定します。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="dataSourceType" type="string" defValue="null">
+              <description>
+                <en>Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.</en>
+                <ja>データ ソースのタイプ ("json" など) を明示的に設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="dataSourceUrl" type="string" defValue="null">
+              <description>
+                <en>Specifies a remote URL accepted by $.ig.DataSource in order to request data from it.</en>
+                <ja>$.ig.DataSource からデータを要求するには、$.ig.DataSource により承諾されたリモート URL を指定します。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="metadata" type="object" defValue="{}">
+              <description>
+                <en>Optional="false" An object containing processing instructions for the $.ig.DataSource data.</en>
+                <ja>Optional="false" $.ig.DataSource データの処理命令を含むオブジェクト。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+              <children>
+                <option name="cube" type="object" defValue="{}">
+                  <description>
+                    <en>Optional="false" Metadata used for the creation of the cube.</en>
+                    <ja>Optional="false" キューブの作成に使用されるメタデータ。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                  <children>
+                    <option name="caption" type="string" defValue="null">
+                      <description>
+                        <en>A caption for the cube.</en>
+                        <ja>キューブのキャプション。</ja>
+                      </description>
+                      <codeSamples><![CDATA[  ]]></codeSamples>
+                    </option>
+                    <option name="dimensions" type="array" elementType="object" defValue="[]">
+                      <description>
+                        <en>An array of dimension metadata objects.</en>
+                        <ja>ディメンション メタデータ オブジェクトの配列。</ja>
+                      </description>
+                      <codeSamples><![CDATA[  ]]></codeSamples>
+                      <children>
+                        <option name="caption" type="string" defValue="null">
+                          <description>
+                            <en>A caption for the dimension.</en>
+                            <ja>ディメンションのキャプション。</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                        </option>
+                        <option name="hierarchies" type="array" elementType="object" defValue="[]">
+                          <description>
+                            <en>An array of hierarchy metadata objects.</en>
+                            <ja>階層メタデータ オブジェクトの配列。</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                          <children>
+                            <option name="caption" type="string" defValue="null">
+                              <description>
+                                <en>A caption for the hierarchy.</en>
+                                <ja>階層のキャプション。</ja>
+                              </description>
+                              <codeSamples><![CDATA[  ]]></codeSamples>
+                            </option>
+                            <option name="displayFolder" type="string" defValue="null">
+                              <description>
+                                <en>The path to be used when displaying the hierarchy in the user interface. <![CDATA[<br/>]]>										Nested folders are indicated by a backslash (\). <![CDATA[<br/>]]>										The folder hierarchy will appear under parent dimension node.</en>
+                                <ja>ユーザーインターフェイスで階層を表示する際に使用されるパス。 <![CDATA[<br/>]]>										入れ子になったフォルダーはバックスラッシュ (\) で示されます。 <![CDATA[<br/>]]>										フォルダー階層は親ディメンション ノードの下に表示されます。</ja>
+                              </description>
+                              <codeSamples><![CDATA[  ]]></codeSamples>
+                            </option>
+                            <option name="levels" type="array" elementType="object" defValue="[]">
+                              <description>
+                                <en>An array of level metadata objects.</en>
+                                <ja>レベル メタデータ オブジェクトの配列。</ja>
+                              </description>
+                              <codeSamples><![CDATA[  ]]></codeSamples>
+                              <children>
+                                <option name="caption" type="string" defValue="null">
+                                  <description>
+                                    <en>A caption for the level.</en>
+                                    <ja>レベルのキャプション。</ja>
+                                  </description>
+                                  <codeSamples><![CDATA[  ]]></codeSamples>
+                                </option>
+                                <option name="memberProvider" type="function" defValue="null">
+                                  <description>
+                                    <en>A function called for each item of the data source array when level members are created.<![CDATA[<br/>]]>											Based on the item parameter the function should return a value that will form the $.ig.Member’s name and caption.</en>
+                                    <ja>レベル メンバーが作成されたときに、データ ソース配列の各項目のために呼び出される関数。<![CDATA[<br/>]]>											項目パラメーターに基づいて、関数は $.ig.Member 名前とキャプションを形成する値を返します。</ja>
+                                  </description>
+                                  <codeSamples><![CDATA[  ]]></codeSamples>
+                                </option>
+                                <option name="name" type="string" defValue="null">
+                                  <description>
+                                    <en>Optional="false" A name for the level.<![CDATA[<br/>]]>											The unique name of the level is formed using the following pattern:<![CDATA[<br/>]]>											{&amp;lt;hierarchy.uniqueName&amp;gt;}.[&amp;lt;levelMetadata.name&amp;gt;].</en>
+                                    <ja>Optional="false" レベルの名前。<![CDATA[<br/>]]>											以下のパターンを使用して形成するレベルの一意の名前。<![CDATA[<br/>]]>											{&amp;lt;hierarchy.uniqueName&amp;gt;}.[&amp;lt;levelMetadata.name&amp;gt;].</ja>
+                                  </description>
+                                  <codeSamples><![CDATA[  ]]></codeSamples>
+                                </option>
+                              </children>
+                            </option>
+                            <option name="name" type="string" defValue="null">
+                              <description>
+                                <en>Optional="false" A name for the hierarchy.<![CDATA[<br/>]]>										The unique name of the hierarchy is formed using the following pattern:<![CDATA[<br/>]]>										[&amp;lt;parentDimension.name&amp;gt;].[&amp;lt;hierarchyMetadata.name&amp;gt;].</en>
+                                <ja>Optional="false" 階層の名前。<![CDATA[<br/>]]>										以下のパターンを使用して形成する階層の一意の名前。<![CDATA[<br/>]]>										[&amp;lt;parentDimension.name&amp;gt;].[&amp;lt;hierarchyMetadata.name&amp;gt;].</ja>
+                              </description>
+                              <codeSamples><![CDATA[  ]]></codeSamples>
+                            </option>
+                          </children>
+                        </option>
+                        <option name="name" type="string" defValue="null">
+                          <description>
+                            <en>Optional="false" A unique name for the dimension.</en>
+                            <ja>Optional="false" ディメンションの一意の名前。</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                        </option>
+                      </children>
+                    </option>
+                    <option name="measuresDimension" type="object" defValue="{}">
+                      <description>
+                        <en>An object providing information about the measures' root node.</en>
+                        <ja>メジャーのルート ノードについての情報を提供するオブジェクト。</ja>
+                      </description>
+                      <codeSamples><![CDATA[  ]]></codeSamples>
+                      <children>
+                        <option name="caption" type="string" defValue="null">
+                          <description>
+                            <en>A caption for the measures dimension.<![CDATA[<br/>]]>									The default value is "Measures".</en>
+                            <ja>メジャー ディメンションのキャプション。<![CDATA[<br/>]]>									デフォルト値は "Measures" です。</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                        </option>
+                        <option name="measures" type="array" elementType="object" defValue="[]">
+                          <description>
+                            <en>An array of measure metadata objects.</en>
+                            <ja>メジャー メタデータ オブジェクトの配列。</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                          <children>
+                            <option name="aggregator" type="function" defValue="null">
+                              <description>
+                                <en>Optional="false" An aggregator function called when each cell is evaluated.<![CDATA[<br/>]]>										Returns a value for the cell. If the returned value is null, no cell will be created in for the data source result.</en>
+                                <ja>Optional="false" アグリゲーター関数は、各セルが評価されるときに呼び出されます。<![CDATA[<br/>]]>										セルの値を返します。返された値が nul の場合、データ ソースの結果にセルは作成されません。</ja>
+                              </description>
+                              <codeSamples><![CDATA[  ]]></codeSamples>
+                            </option>
+                            <option name="caption" type="string" defValue="null">
+                              <description>
+                                <en>A caption for the measure.</en>
+                                <ja>メジャーのキャプション。</ja>
+                              </description>
+                              <codeSamples><![CDATA[  ]]></codeSamples>
+                            </option>
+                            <option name="displayFolder" type="string" defValue="null">
+                              <description>
+                                <en>The path used when displaying the measure in the user interface. Nested folders are indicated by a backslash (\).</en>
+                                <ja>ユーザーインターフェイスで階層を表示する際に使用されるパス。入れ子になったフォルダーはバックスラッシュ (\) で示されます。</ja>
+                              </description>
+                              <codeSamples><![CDATA[  ]]></codeSamples>
+                            </option>
+                            <option name="name" type="string" defValue="null">
+                              <description>
+                                <en>Optional="false" A unique name for the measure.</en>
+                                <ja>Optional="false" メジャーの一意の名前。</ja>
+                              </description>
+                              <codeSamples><![CDATA[  ]]></codeSamples>
+                            </option>
+                          </children>
+                        </option>
+                        <option name="name" type="string" defValue="null">
+                          <description>
+                            <en>A unique name for the measures dimension.<![CDATA[<br/>]]>									The default value is "Measures". This name is used to create the names of dimensions using the following pattern:<![CDATA[<br/>]]>									[&amp;lt;measuresDimensionMetadata.name&amp;gt;].[&amp;lt;measureMetadata.name&amp;gt;].</en>
+                            <ja>メジャー ディメンションの一意の名前。<![CDATA[<br/>]]>									デフォルト値は "Measures" です。この名前は、以下のパターンを使用してディメンションの名前を作成するために使用されます。<![CDATA[<br/>]]>									[&amp;lt;measuresDimensionMetadata.name&amp;gt;].[&amp;lt;measureMetadata.name&amp;gt;].</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                        </option>
+                      </children>
+                    </option>
+                    <option name="name" type="string" defValue="null">
+                      <description>
+                        <en>Optional="false" A unique name for the cube.</en>
+                        <ja>Optional="false" キューブの一意の名前。</ja>
+                      </description>
+                      <codeSamples><![CDATA[  ]]></codeSamples>
+                    </option>
+                  </children>
+                </option>
+              </children>
+            </option>
+            <option name="responseDataKey" type="string" defValue="null">
+              <description>
+                <en>See $.ig.DataSource. <![CDATA[<br/>]]>						string  Specifies the name of the property in which data records are held if the response is wrapped. <![CDATA[<br/>]]>						null  Option is ignored.</en>
+                <ja>$.ig.DataSource を参照してください。 <![CDATA[<br/>]]>						応答がラップされる場合には、この文字列で指定したプロパティにデータ レコードが保持されることになります。 <![CDATA[<br/>]]>						null 値の Option は無視されます。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="responseDataType" type="string" defValue="null">
+              <description>
+                <en>String  Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.<![CDATA[<br/>]]>						null  Option is ignored.</en>
+                <ja>この文字列でデータ ソースのデータ型 (JSON など) を明示的に設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。<![CDATA[<br/>]]>						null 値の Option は無視されます。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="measures" type="string" defValue="null">
+          <description>
+            <en>A list of measure names separated by comma (,). These will be the measures of the data source.</en>
+            <ja>コンマ (,) で区切られたメジャー名のリスト。データ ソースのメジャーになります。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="rows" type="string" defValue="null">
+          <description>
+            <en>A list of hierarchy names separated by comma (,). These will be the hierarchies in the rows of the data source.</en>
+            <ja>コンマ (,) で区切られた階層名のリスト。データ ソースの行に階層ができます。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="xmlaOptions" type="object" defValue="{}">
+          <description>
+            <en>Settings for creating an instance of $.ig.OlapXmlaDataSource.</en>
+            <ja>$.ig.OlapXmlaDataSource のインスタンスを作成するための設定。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+          <children>
+            <option name="catalog" type="string" defValue="null">
+              <description>
+                <en>The catalog name.</en>
+                <ja>カタログ名。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="cube" type="string" defValue="null">
+              <description>
+                <en>The name of the cube in the data source.</en>
+                <ja>データ ソース内のキューブの名前。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="discoverProperties" type="object" defValue="null">
+              <description>
+                <en>Additional properties sent with every discover request.<![CDATA[<br/>]]>						The object is treated as a key/value store where each property name is used as the key and the property value as the value.</en>
+                <ja>追加のプロパティは各ディスカバー要求と送信されます。<![CDATA[<br/>]]>						オブジェクトはキー/値ストアとして保存されます。各プロパティ名はキーで、プロパティ値は値です。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="enableResultCache" type="bool" defValue="true">
+              <description>
+                <en>Enables/disables caching of the XMLA result object.</en>
+                <ja>XMLA 結果オブジェクトのキャッシュを有効/無効にします。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="executeProperties" type="object" defValue="null">
+              <description>
+                <en>Additional properties sent with every execute request.<![CDATA[<br/>]]>						The object is treated as a key/value store where each property name is used as the key and the property value as the value.</en>
+                <ja>追加のプロパティは各実行要求と共に送信されます。<![CDATA[<br/>]]>						オブジェクトはキー/値ストアとして保存されます。各プロパティ名はキーで、プロパティ値は値です。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="mdxSettings" type="object" defValue="{}">
+              <description>
+                <en>Optional="true" a javascript object containing information about how the request to the xmla server should be processed.</en>
+                <ja>Optional="true" XMLA サーバーへの要求を処理する方法についての情報を含む javascript オブジェクト。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+              <children>
+                <option name="addCalculatedMembersOnColumns" type="bool" defValue="true">
+                  <description>
+                    <en>Optional="true" a value indicating whether a members' set expressions on COLUMNS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true.</en>
+                    <ja>Optional="true" COLUMNS 軸に対するメンバーのセットの式を AddCalculatedMembers MDX メソッドでラップするどうかを示す値。デフォルト値は true です。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                </option>
+                <option name="addCalculatedMembersOnRows" type="bool" defValue="true">
+                  <description>
+                    <en>Optional="true" a value indicating whether a members' set expressions on ROWS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true.</en>
+                    <ja>Optional="true" ROWS 軸に対するメンバーのセットの式を AddCalculatedMembers MDX メソッドでラップするどうかを示す値。デフォルト値は true です。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                </option>
+                <option name="dimensionPropertiesOnColumns" type="array" elementType="object" defValue="[]">
+                  <description>
+                    <en>Optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on COLUMNS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES.</en>
+                    <ja>Optional="true" COLUMNS 軸に適用される非コンテキスト機密メンバー プロパティの名前を持つ文字列配列。デフォルトでは、CHILDREN_CARDINALITY および PARENT_UNIQUE_NAME プロパティは常に次元プロパティに適用されます。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                </option>
+                <option name="dimensionPropertiesOnRows" type="array" elementType="object" defValue="[]">
+                  <description>
+                    <en>Optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on ROWS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES.</en>
+                    <ja>Optional="true" ROWS 軸に適用される非コンテキスト機密メンバー プロパティの名前を持つ文字列配列。デフォルトでは、CHILDREN_CARDINALITY および PARENT_UNIQUE_NAME プロパティは常に次元プロパティに適用されます。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                </option>
+                <option name="nonEmptyOnColumns" type="bool" defValue="true">
+                  <description>
+                    <en>Optional="true" a value indicating whether a NON EMPTY clause is present on COLUMNS axis. Default value is true.</en>
+                    <ja>Optional="true" NON EMPTY 句が COLUMNS 軸にあるかどうかを示す値。デフォルト値は true です。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                </option>
+                <option name="nonEmptyOnRows" type="bool" defValue="true">
+                  <description>
+                    <en>Optional="true" a value indicating whether a NON EMPTY clause is present on ROWS axis. Default value is true.</en>
+                    <ja>Optional="true" NON EMPTY 句が ROWS 軸にあるかどうかを示す値。デフォルト値は true です。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                </option>
+              </children>
+            </option>
+            <option name="measureGroup" type="string" defValue="null">
+              <description>
+                <en>The name of the measure group in the data source.</en>
+                <ja>データ ソース内のメジャー グループの名前。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="requestOptions" type="object" defValue="{}">
+              <description>
+                <en>An object containing information about how the request to the XMLA server should be processed.</en>
+                <ja>XMLA サーバーへの要求を処理する方法についての情報を含むオブジェクト。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+              <children>
+                <option name="beforeSend" type="function" defValue="null">
+                  <description>
+                    <en>A callback to be invoked right before the request is send to the server. Extends beforeSend callback of jQuery.ajax’s options object.</en>
+                    <ja>サーバーに要求が送信される直前に呼び出されるコールバック。jQuery.ajax の options オブジェクトの beforeSend コールバックを拡張します。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                </option>
+                <option name="withCredentials" type="bool" defValue="false">
+                  <description>
+                    <en>The value is applied to XmlHttpRequest.withCredentials if supported by the user agent.<![CDATA[<br/>]]>							Setting this property to true will allow IE8/IE9 to make authenticated cross-origin requests to tusted domains through XmlHttpRequest instead of XDomainRequest<![CDATA[<br/>]]>							and will prompt the user for credentials.</en>
+                    <ja>ユーザー エージェントによってサポートされる場合、値は XmlHttpRequest.withCredentials に適用されます。<![CDATA[<br/>]]>							このプロパティを true に設定すると、IE8/IE9 が、XDomainRequest ではなく XmlHttpRequest を使用して認証済みの同一発信元要求を信頼されるドメインに対して実行できるように、<![CDATA[<br/>]]>							ユーザーに資格情報を入力するよう求めるプロンプトを出します。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                </option>
+              </children>
+            </option>
+            <option name="serverUrl" type="string" defValue="null">
+              <description>
+                <en>Optional="false" The URL of the XMLA server.</en>
+                <ja>Optional="false" XMLA サーバーの URL。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+      </children>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>The widget height can be set in pixels (px) and percentage (%).</en>
+            <ja>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</ja>
+          </description>
+        </choice>
+        <choice name="number" type="number">
+          <description>
+            <en>The widget height can be set as a number.</en>
+            <ja>幅の高さは数値 (25) として設定できます。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>will stretch vertically to fit the parent, if no other heights are defined.</en>
+            <ja>他の高さが定義されない場合、親に合わせるために拡大します。</ja>
+          </description>
+        </choice>
+      </choices>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPivotView({
+            height : "640px"
+        });
+        
+        //Get
+        var height = $(".selector").igPivotView("option", "height");
+        
+        //Set
+        $(".selector").igPivotView("option", "height", 640);
+      ]]></codeSamples>
+    </option>
+    <option name="pivotGridOptions" type="object" defValue="{}">
+      <description>
+        <en>Configuration settings that will be assigned to the igPivotGrid widget.</en>
+        <ja>igPivotGrid ウィジェットに割り当てられる構成設定。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igPivotView({
+            pivotGridOptions : {
+                allowHeaderColumnsSorting : true,
+                allowHeaderRowsSorting : true,
+                allowSorting: true,
+                compactColumnHeaderIndentation: 20,
+                compactColumnHeaders : true,
+                compactRowHeaderIndentation : 30,
+                compactRowHeaders : true,
+                customMoveValidation: function(location, itemType, uniqueName) {
+                    // disable moving of any element to the columns
+                    if (location == 'columns') {
+                        return false;
+                    }
+                    // if the current item is a hierarchy containing the word "Seller" in its uniqueName, disable the move
+                    if (itemType == 'Hierarchy'
+                        && uniqueName.indexOf("Seller") !== -1) {
+                        return false;
+                    }
+                
+                    // in all other cases allow the move
+                    return true;
+                },
+                defaultRowHeaderWidth : 180,
+                disableColumnsDropArea : false,
+                disableFiltersDropArea : false,
+                disableMeasuresDropArea : false,
+                disableRowsDropArea : false,
+                dragAndDropSettings : {
+                    appendTo : $("element"),
+                    containment : true,
+                    zIndex : 10
+                },
+                firstLevelSortDirection : "descending",
+                firstSortDirection : "descending",
+                gridOptions: {
+                    alternateRowStyles: true,
+                    caption: "My pivot grid",
+                    defaultColumnWidth: 150,
+                    enableHoverStyles: true
+                },
+                hideColumnsDropArea : false,
+                hideFiltersDropArea : false,
+                hideMeasuresDropArea : false,
+                hideRowsDropArea : false,
+                isParentInFrontForColumns : true,
+                isParentInFrontForRows : true,
+                levelSortDirections : [
+                    { levelUniqueName: "[Date].[Dates].[year]", sortDirection: "descending" },
+                    { levelUniqueName: "[Product].[Product].[ProductCategory]" }
+                ]
+            }
+        });
+        
+        //Get
+        $(".selector").igPivotView("option", "pivotGridOptions");
+        
+        //Set
+        $(".selector").igPivotView("option", "pivotGridOptions", options);
+      ]]></codeSamples>
+      <children>
+        <option name="allowHeaderColumnsSorting" type="bool" defValue="false">
+          <description>
+            <en>Enables sorting of the header cells in columns.</en>
+            <ja>列にヘッダー セルの並べ替えを有効にします。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="allowHeaderRowsSorting" type="bool" defValue="false">
+          <description>
+            <en>Enables sorting of the header cells in rows.</en>
+            <ja>行にヘッダー セルの並べ替えを有効にします。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="allowSorting" type="bool" defValue="false">
+          <description>
+            <en>Enables sorting of the value cells in columns.</en>
+            <ja>列に値セルの並べ替えを有効にします。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="compactColumnHeaderIndentation" type="number" defValue="30">
+          <description>
+            <en>The indentation for every level column when the compactColumnHeaders is set to true.</en>
+            <ja>compactColumnHeaders が true に設定される場合、各のレベル列のインデント。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="compactColumnHeaders" type="bool" defValue="false">
+          <description>
+            <en>A boolean value indicating wheter the column headers should be arranged for compact header layout – each hieararchy is in a single row.</en>
+            <ja>列ヘッダーがコンパクト ヘッダー レイアウト (各階層が単一の行で表示されるレイアウト) で配置するかどうかを示すブール値。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="compactRowHeaderIndentation" type="number" defValue="20">
+          <description>
+            <en>The indentation for every level row when the rowHeadersLayout is set to 'compact'.</en>
+            <ja>rowHeadersLayout が 'compact' に設定される場合、各のレベル行のインデント。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="customMoveValidation" type="function" defValue="null">
+          <description>
+            <en>A function that will be called to determine if an item can be moved in or dropped on an area of the pivot grid.<![CDATA[<br/>]]>					paramType="string" The location where the item will be moved - igPivotGrid, igPivotDataSelector, filters, rows, columns or measures.<![CDATA[<br/>]]>					paramType="string" The type of the item - Hierarchy, Measure or MeasureList.<![CDATA[<br/>]]>					paramType="string" The unique name of the item.<![CDATA[<br/>]]>					returnType="bool"  The function must return true if the item should be accepted.</en>
+            <ja>項目をピボット グリッドの領域に移動するかドロップするかどうかを決定するために呼び出される関数。<![CDATA[<br/>]]>					paramType="string" 項目に移動する位置 - igPivotGrid、igPivotDataSelector、フィルター、行、列、またはメジャー。<![CDATA[<br/>]]>					paramType="string" 項目のタイプ - Hierarchy、Measure、または MeasureList。<![CDATA[<br/>]]>					paramType="string" 項目の一意の名前。<![CDATA[<br/>]]>					returnType="bool"  項目が有効の場合、関数は True を返します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="defaultRowHeaderWidth" type="number" defValue="200">
+          <description>
+            <en>Typle="number" Specifies the width of the row headers.</en>
+            <ja>Type="number" 行ヘッダーの幅を指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="disableColumnsDropArea" type="bool" defValue="false">
+          <description>
+            <en>Disable the drag and drop for the columns drop area and the ability to use filtering and remove items from it.</en>
+            <ja>列のドロップ領域のドラッグ アンド ドロップ、フィルタリング、および項目の削除を無効にします。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="disableFiltersDropArea" type="bool" defValue="false">
+          <description>
+            <en>Disable the drag and drop for the filters drop area and the ability to use filtering and remove items from it.</en>
+            <ja>フィルターのドロップ領域のドラッグ アンド ドロップ、フィルタリング、および項目の削除を無効にします。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="disableMeasuresDropArea" type="bool" defValue="false">
+          <description>
+            <en>Disable the drag and drop for the measures drop area and the ability to use filtering and remove items from it.</en>
+            <ja>メジャーのドロップ領域のドラッグ アンド ドロップ、フィルタリング、および項目の削除を無効にします。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="disableRowsDropArea" type="bool" defValue="false">
+          <description>
+            <en>Disable the drag and drop for the rows drop area and the ability to use filtering and remove items from it.</en>
+            <ja>行のドロップ領域のドラッグ アンド ドロップ、フィルタリング、および項目の削除を無効にします。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="dragAndDropSettings" type="object" defValue="{}">
+          <description>
+            <en>Settings for the drag and drop functionality of the igPivotDataSelector.</en>
+            <ja>igPivotDataSelector のドラッグ アンド ドロップ機能の設定。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+          <children>
+            <option name="appendTo" type="enumeration" defValue="body">
+              <choices>
+              </choices>
+              <description>
+                <en>Which element the draggable helper should be appended to while dragging.</en>
+                <ja>ドラッグ操作でドラッグ可能なヘルパーに追加する要素。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="containment" type="enumeration" defValue="false">
+              <choices>
+              </choices>
+              <description>
+                <en>Specifies the containment for the drag helper. The area inside of which the 										helper is contained would be scrollable while dragging.</en>
+                <ja>ドラッグ ヘルパーのコンテナーを指定します。ドラッグ操作でスクロール可能なヘルパーに含まれる領域。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="zIndex" type="number" defValue="10">
+              <description>
+                <en>Specifies z-index that would be set for the drag helper.</en>
+                <ja>ドラッグ ヘルパーの z-index を指定します。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="dropDownParent" type="enumeration" defValue="body">
+          <choices>
+          </choices>
+          <description>
+            <en>Specifies the parent for the drop downs.</en>
+            <ja>ドロップダウンの親を指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="firstLevelSortDirection" type="enumeration" defValue="ascending">
+          <choices>
+          </choices>
+          <description>
+            <en>Spefies the default sort direction for the levels if no sort direction is specified in an item from the levelSortDirections option.</en>
+            <ja>levelSortDirections オプションの項目に並べ替え方向が指定されていない場合、レベルのデフォルトの並べ替え方向を指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="firstSortDirection" type="enumeration" defValue="ascending">
+          <choices>
+          </choices>
+          <description>
+            <en>Spefies the default sort direction for the rows.</en>
+            <ja>行のデフォルトの並べ替え方向を指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="gridOptions" type="object" defValue="{}">
+          <description>
+            <en>Options specific to the igGrid that will render the pivot grid view.</en>
+            <ja>ピボット グリッド ビューを描画する igGrid のオプション。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+          <children>
+            <option name="alternateRowStyles" type="bool" defValue="true">
+              <description>
+                <en>Enables/disables rendering of alternating row styles (odd and even rows receive different styling). Note that if a custom jQuery template is set, this has no effect and CSS for the row should be adjusted manually in the template contents.</en>
+                <ja>交互行スタイル (奇数行と偶数行で異なるスタイルになる) のレンダリングを有効または無効にします。カスタムの jQuery テンプレートが設定されている場合、これは効果がなく、テンプレート コンテンツ内で行の CSS を手作業で調整する必要があることに注意してください。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="caption" type="string" defValue="null">
+              <description>
+                <en>Caption text that will be shown above the pivot grid header.</en>
+                <ja>ピボット グリッド ヘッダーの上に表示されるキャプション テキスト。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="defaultColumnWidth" type="enumeration" defValue="null">
+              <choices>
+                <choice name="string" type="string">
+                  <description>
+                    <en>The default column width can be set in pixels (px).</en>
+                    <ja>デフォルトの列幅はピクセル (px) で設定できます。</ja>
+                  </description>
+                </choice>
+                <choice name="number" type="number">
+                  <description>
+                    <en>The default column width can be set as a number.</en>
+                    <ja>デフォルトの列幅は数字で設定できます。</ja>
+                  </description>
+                </choice>
+              </choices>
+              <description>
+                <en>Default column width that will be set for all columns.</en>
+                <ja>すべての列で設定されるデフォルトの列幅。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="enableHoverStyles" type="bool" defValue="false">
+              <description>
+                <en>Enables/disables rendering of ui-state-hover classes when the mouse is over a record. This can be useful in templating scenarios, for example, where we don't want to apply hover styling to templated content.</en>
+                <ja>マウスがレコードの上にある場合に ui-state-hover クラスの描画を有効/無効にするします。テンプレートされたコンテンツにホバー スタイル設定を適用しないなどのテンプレート シナリオに便利です。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="features" type="object" elementType="object" defValue="[]">
+              <description>
+                <en>A list of grid features definitions. The supported features are Resizing and Tooltips. Each feature goes with its separate options that are documented for the feature accordingly.</en>
+                <ja>グリッド機能定義のリスト。サポートされる機能はサイズ変更とツールチップです。各の機能は別のオプションを含みます。その機能にドキュメントされています。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="fixedHeaders" type="bool" defValue="true">
+              <description>
+                <en>Headers will be fixed if this option is set to true, and only the grid data will be scrollable.</en>
+                <ja>このオプションが True の場合、ヘッダーが固定されるので、グリッド データのみがスクロール可能です。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="tabIndex" type="number" defValue="0">
+              <description>
+                <en>Initial tabIndex attribute that will be set on the container element.</en>
+                <ja>コンテナー要素に設定される初期 tabIndex 属性。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="hideColumnsDropArea" type="bool" defValue="false">
+          <description>
+            <en>Hide the columns drop area.</en>
+            <ja>列のドロップ領域を非表示にします。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="hideFiltersDropArea" type="bool" defValue="false">
+          <description>
+            <en>Hide the filters drop area.</en>
+            <ja>フィルターのドロップ領域を非表示にします。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="hideMeasuresDropArea" type="bool" defValue="false">
+          <description>
+            <en>Hide the measures drop area.</en>
+            <ja>メジャーのドロップ領域を非表示にします。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="hideRowsDropArea" type="bool" defValue="false">
+          <description>
+            <en>Hide the rows drop area.</en>
+            <ja>行のドロップ領域を非表示にします。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="isParentInFrontForColumns" type="bool" defValue="false">
+          <description>
+            <en>A boolean value indicating whether a parent in the columns is in front of its children.<![CDATA[<br/>]]>								If set to true, the query set sorts members in a level in their natural order - child members immediately follow their parent members.<![CDATA[<br/>]]>								If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.</en>
+            <ja>列の親が子の前にあるかどうかを示すブール値。<![CDATA[<br/>]]>								True に設定される場合、クエリ セットはレベル中のメンバーをそのナチュラル オーダーに並べ替えます。子メンバーは親メンバーのすぐ後にあります。<![CDATA[<br/>]]>								False に設定される場合、クエリ セットはレベル中のメンバーをそのポストナチュラル オーダーを使用して並べ替えます。言い換えれば、子メンバーはその親の前に並べ替えられます。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="isParentInFrontForRows" type="bool" defValue="true">
+          <description>
+            <en>A boolean value indicating whether a parent in the rows is in front of its children.<![CDATA[<br/>]]>									If set to true, the query set sorts members in a level in their natural order - child members immediately follow their parent members.<![CDATA[<br/>]]>									If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.</en>
+            <ja>行の親が子の前にあるかどうかを示すブール値。<![CDATA[<br/>]]>									True に設定される場合、クエリ セットはレベル中のメンバーをそのナチュラル オーダーに並べ替えます。子メンバーは親メンバーのすぐ後にあります。<![CDATA[<br/>]]>									False に設定される場合、クエリ セットはレベル中のメンバーをそのポストナチュラル オーダーを使用して並べ替えます。言い換えれば、子メンバーはその親の前に並べ替えられます。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="levelSortDirections" type="array" elementType="object" defValue="[]">
+          <description>
+            <en>An array of level sort direction items, which predefine the sorted header cells.</en>
+            <ja>並べ替えたヘッダー セルを事前に定義するレベルの並べ替え方向項目の配列。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+          <children>
+            <option name="levelUniqueName" type="string" defValue="null">
+              <description>
+                <en>Specifies the unique name of the level, which will be sorted.</en>
+                <ja>並べ替えるレベルの一意の名を指定します。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="sortDirection" type="enumeration" defValue="null">
+              <choices>
+              </choices>
+              <description>
+                <en>optional="true" Specifies the sort direction. If no direction is specified,										the level is going to be sorted in the direction specified by the firstLevelSortDirection option.</en>
+                <ja>optional="true" 並べ替え方向を指定します。方向が指定されていない場合、レベルの並べ替え方向は firstLevelSortDirection オプションに設定されます。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="rowHeadersLayout" type="enumeration" defValue="compact">
+          <choices>
+          </choices>
+          <description>
+            <en>A value indicating wheter the layout that row headers should be arranged. For compact header layout – each hieararchy is in a single column.</en>
+            <ja>レイアウトで行ヘッダーを配置する方法を示す値。compact ヘッダー レイアウトの場合、各階層は単一の列にあります。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="pivotGridPanel" type="object" defValue="{}">
+      <description>
+        <en>Configuration settings for the panel containing the igPivotGrid.</en>
+        <ja>igPivotGrid を含むパネルの構成設定。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPivotView({
+            pivotGridPanel : {
+                collapsed : false,
+                collapsible : true,
+                resizable : false,
+                size : 250
+            }
+        });
+        
+        //Get
+        $(".selector").igPivotView("option", "pivotGridPanel");
+        
+        //Set
+        $(".selector").igPivotView("option", "pivotGridPanel", object);
+      ]]></codeSamples>
+      <children>
+        <option name="collapsed" type="bool" defValue="false">
+          <description>
+            <en>Determines if the panel containing the igPivotGrid will initially collapsed.</en>
+            <ja>igPivotGrid を含むパネルが縮小として初期化するかどうかを決定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="collapsible" type="bool" defValue="false">
+          <description>
+            <en>Determines if the panel containing the igPivotGrid will be collapsible.</en>
+            <ja>igPivotGrid を含むパネルが縮小可能かどうかを決定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="resizable" type="bool" defValue="true">
+          <description>
+            <en>Determines if the panel containing the igPivotGrid will be resizable.</en>
+            <ja>igPivotGrid を含むパネルがサイズ変更可能かどうかを決定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="size" type="enumeration" defValue="null">
+          <choices>
+            <choice name="string" type="string">
+              <description>
+                <en>The panel size can be set in pixels (px).</en>
+                <ja>パネル サイズはピクセル (px) で設定できます。</ja>
+              </description>
+            </choice>
+            <choice name="number" type="number">
+              <description>
+                <en>The size can be set as a number.</en>
+                <ja>サイズは数値として設定できます。</ja>
+              </description>
+            </choice>
+            <choice name="null" type="object">
+              <description>
+                <en>will automatically size the panel.</en>
+                <ja>パネルを自動的にサイズを設定します。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Determines the size of the igPivotGrid panel.</en>
+            <ja>igPivotGrid パネルのサイズを決定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>The widget width can be set in pixels (px) and percentage (%).</en>
+            <ja>ウィジェットの幅はピクセル (px) およびパーセント (%) で設定できます (%)。</ja>
+          </description>
+        </choice>
+        <choice name="number" type="number">
+          <description>
+            <en>The widget width can be set as a number.</en>
+            <ja>ウィジェット幅は数値として設定できます。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>will stretch to fit the parent, if no other widths are defined.</en>
+            <ja>他の幅が定義されていない場合、親に合わせて引き伸ばされます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPivotView({
+            width : "700px"
+        });
+        
+        //Get
+        $(".selector").igPivotView("option", "width");
+        
+        //Set
+        $(".selector").igPivotView("option", "width", 700);
+      ]]></codeSamples>
+    </option>
+  </options>
+  <methods>
+    <method name="dataSelector">
+      <description>
+        <en>Returns the igPivotDataSelector instance of the pivot view.</en>
+        <ja>ピボット ビューの igPivotDataSelector インスタンスを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      var dataSelector = $(".selector").igPivotView("dataSelector");
+      ]]></codeSamples>
+      <returns returnType="object">
+        <en>.</en>
+        <ja>				.</ja>
+      </returns>
+    </method>
+    <method name="destroy">
+      <description>
+        <en>Destroy is part of the jQuery UI widget API and does the following:<![CDATA[<br/>]]>				1. Remove custom CSS classes that were added.<![CDATA[<br/>]]>				2. Unwrap any wrapping elements such as scrolling divs and other containers.<![CDATA[<br/>]]>				3. Unbind all events that were bound.</en>
+        <ja>破棄は jQuery UI ウィジェット API の一部であり、以下を行います。<![CDATA[<br/>]]>1.追加されたカスタム CSS クラスを削除します。<![CDATA[<br/>]]>2.スクロール div または他のコンテナーなどのラッピング要素をアンラップします。<![CDATA[<br/>]]>3.バインドされたイベントを解除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igPivotView("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="pivotGrid">
+      <description>
+        <en>Returns the igPivotGrid instance of the pivot view.</en>
+        <ja>ピボット ビューの igPivotGrid インスタンスを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      var pivotGrid = $(".selector").igPivotView("pivotGrid");
+      ]]></codeSamples>
+      <returns returnType="object">
+        <en>.</en>
+        <ja>				.</ja>
+      </returns>
+    </method>
+    <method name="splitter">
+      <description>
+        <en>Returns the igSplitter instance used to separate the pivot grid and the data selector.</en>
+        <ja>ピボット グリッドおよびデータ セレクターを分割するために使用される igSplitter インスタンスを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      var splitter = $(".selector").igPivotView("splitter");
+      ]]></codeSamples>
+      <returns returnType="object">
+        <en>.</en>
+        <ja>				.</ja>
+      </returns>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,259 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormattedText" version="">
+  <overview>
+    <en>
+      <description>Represents text with multiple paragraphs and mixed formatting in a shape.</description>
+      <remarks><![CDATA[<p class="body">
+    The formatting of the string is controlled in a similar fashion as it would be in Microsoft Excel. In Excel, the user
+    must select a portion of the text and set the various formatting properties of that selected text. 
+    </p>
+    <p class="body">
+    With the FormattedText, a portion of the text is "selected" by calling either <a href="ig.excel.FormattedText.html#methods:getFont.0">FormattedText.getFont</a> 
+    or <a href="ig.excel.FormattedText.html#methods:getFont.1">FormattedText.getFont</a>. Formatting properties are then set on the returned 
+    <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> and all characters in the font's selection range are given these properties.
+    </p>
+    <p class="body">
+    Getting the formatting properties of a <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> will return the formatting of the first 
+    character in font's selection range.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShapeWithText" method="text" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>1 つのシェイプで複数の段落と複合型の書式設定を備えたテキストです。</description>
+      <remarks><![CDATA[<p class="body">
+    文字列の書式は、Microsoft Excel と同様の方式で制御されます。Excel では、ユーザーはテキストの一部分を選択し、選択したテキストのさまざまな書式プロパティを設定します。 
+    </p>
+    <p class="body">
+    FormattedText では、<a href="ig.excel.FormattedText.html#methods:getFont.0">FormattedText.getFont</a> または <a href="ig.excel.FormattedText.html#methods:getFont.1">FormattedText.getFont</a> を呼び出すことによってテキストの一部分を「selected」(選択状態) に設定します。その後、返された <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> に対して書式のプロパティが設定され、こうしたプロパティはフォントの選択範囲に含まれるすべての文字に設定されます。
+    </p>
+    <p class="body">
+    <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> の書式設定プロパティを取得すると、フォントの選択範囲にある最初の文字の書式が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShapeWithText" method="text" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FormattedText" isConstructor="true" overloadId="1">
+      <description>
+        <en><![CDATA[Creates a new instance of the <a href="ig.excel.FormattedText.html">FormattedText</a> class.]]></en>
+        <ja><![CDATA[<a href="ig.excel.FormattedText.html">FormattedText</a> クラスの新しいインスタンスを作成します。]]></ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>unformattedString is null.</en>
+          <ja>unformattedString は null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="unformattedString" type="string" optional="false">
+        <en><![CDATA[The string that will be displayed in the shape. Each line of the string will be placed in a separate paragraph of the 
+    <a href="ig.excel.FormattedText.html#methods:paragraphs.0">FormattedText.paragraphs</a> collection.]]></en>
+        <ja><![CDATA[このシェイプに表示される文字列です。文字列の各行は、<a href="ig.excel.FormattedText.html#methods:paragraphs.0">FormattedText.paragraphs</a> コレクションの別個の段落に配置されます。]]></ja>
+      </param>
+    </method>
+    <method name="clone">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.FormattedText.html">FormattedText</a> that is a copy of this one.]]></en>
+        <ja><![CDATA[このコピーである新しい <a href="ig.excel.FormattedText.html">FormattedText</a> を作成します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This should be used if the same formatted text needs to be used in multiple shapes.
+    The FormattedText class can only exist as the <a href="ig.excel.WorksheetShapeWithText.html#methods:text.0">WorksheetShapeWithText.text</a>
+    of one shape at a time. If the FormattedText is already the text of a shape, and needs
+    to be set as the text of another shape, clone the FormattedText and set the returned
+    clone as text of the shape.
+    </p>
+    <p class="body">
+    The cloned FormattedText only takes its original configuration for this instance.
+    If this instance is cloned and than changed, the clone will not be changed as well; it will
+    remain as it was when it was cloned.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    同じ書式付きテキストを複数のシェイプで使用する必要がある場合にはこれを使用します。
+    FormattedText クラスを同時に複数のシェイプの <a href="ig.excel.WorksheetShapeWithText.html#methods:text.0">WorksheetShapeWithText.text</a> として使用することはできません。すでに特定のシェイプのテキストとして使用されている FormattedText を別のシェイプのテキストとして使用する必要がある場合には、その FormattedText のクローンを作成し、そのクローンを当該のシェイプのテキストとして指定してください。
+    </p>
+    <p class="body">
+    FormattedText のクローンは、複製元の FormattedText の設定値をコピーしただけものです。
+    このインスタンスがクローンされて変更されると、クローンは変更されず、これがクローンされた時の状態のままになります。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FormattedText">
+        <en>A new FormattedText that is a copy of this one.</en>
+        <ja>この FormattedText をコピーして新規に作成した FormattedText インスタンス。</ja>
+      </returns>
+    </method>
+    <method name="getFont" overloadId="0">
+      <description>
+        <en>Gets the font which controls the formatting properties in the string from the specified start index to 
+    the end of the string.</en>
+        <ja>指定した開始インデックスから文字列の終わりまでの文字列の書式プロパティを制御するフォントを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the start index is greater than or equal to the length of the unformatted string, no exception 
+    will be thrown. It will be thrown later when one of the formatting properties of the returned
+    <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> is set.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    開始インデックスが書式化されていない文字列の長さ以上の場合、例外はスローされません。返された <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> の書式プロパティのひとつが設定されると後で例外がスローされます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>startIndex is less than zero.</en>
+          <ja>startIndex はゼロ未満です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">
+        <en>The index of the first character the returned font controls.</en>
+        <ja>返されるフォント制御の最初の文字のインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.FormattedTextFont">
+        <en>A FormattedTextFont instance which controls the formatting of the end portion of the string.</en>
+        <ja>この文字列の末尾部分の書式を決定する FormattedTextFont インスタンス。</ja>
+      </returns>
+    </method>
+    <method name="getFont" overloadId="1">
+      <description>
+        <en>Gets the font which controls the formatting properties in the string from the specified start index for
+    the specified number of characters.</en>
+        <ja>指定した文字数の指定した開始インデックスから文字列の書式プロパティを制御するフォントを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the start index is greater than or equal to the length of the unformatted string, no exception 
+    will be thrown. It will be thrown later when one of the formatting properties of the returned
+    <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> is set.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    開始インデックスが書式化されていない文字列の長さ以上の場合、例外はスローされません。返された <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> の書式プロパティのひとつが設定されると後で例外がスローされます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>startIndex is less than zero.</en>
+          <ja>startIndex はゼロ未満です。</ja>
+        </exception>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>length is less than one. A zero length string cannot be controlled by a formatting font.</en>
+          <ja>length は 1 より小さいです。ゼロの長さの文字列は書式化されたフォントによって制御できません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">
+        <en>The index of the first character the returned font controls.</en>
+        <ja>返されるフォント制御の最初の文字のインデックス。</ja>
+      </param>
+      <param name="length" type="number" optional="false">
+        <en>The number of characters after the start index controlled by the returned font.</en>
+        <ja>返されるフォントによって制御される開始インデックスの後の文字数。</ja>
+      </param>
+      <returns returnType="ig.excel.FormattedTextFont">
+        <en>A FormattedTextFont instance which controls the formatting of a portion of the string.</en>
+        <ja>この文字列の一部分の書式を決定する FormattedTextFont インスタンス。</ja>
+      </returns>
+    </method>
+    <method name="getFormattingRuns">
+      <description>
+        <en>Gets the collection of formatting runs representing contiguous blocks of similar formatting starting at the beginning of the string.</en>
+        <ja>文字列の最初文字に開始する同様な書式設定の接続ブロックを表す書式設定ランのコレクションを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="paragraphs" overloadId="0">
+      <description>
+        <en>Gets the paragraphs in the formatted text.</en>
+        <ja>書式付きテキストの段落を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="paragraphs" overloadId="1">
+      <description>
+        <en>Gets the paragraph at the specified zero-based index.</en>
+        <ja>0 から始まるインデックスを指定して段落を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>index is less than zero or greater than or equal to the number of paragraphs in the collection.</en>
+          <ja>index が 0 未満、またはコレクションに含まれる段落数以上の値です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the paragraph to get.</en>
+        <ja>取得する段落の 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.FormattedTextParagraph">
+        <en><![CDATA[The <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> representing the paragraph at the specified index.]]></en>
+        <ja><![CDATA[指定されたインデックスにある段落を表す <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a>。]]></ja>
+      </returns>
+    </method>
+    <method name="toString">
+      <description>
+        <en><![CDATA[Returns the string that represents the <a href="ig.excel.FormattedText.html">FormattedText</a>, which is the unformatted string.]]></en>
+        <ja><![CDATA[<a href="ig.excel.FormattedText.html">FormattedText</a> を表す文字列を返します。この文字列は書式設定のない文字列です。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The string that represents the FormattedText.</en>
+        <ja>この FormattedText を表す文字列です。</ja>
+      </returns>
+    </method>
+    <method name="verticalAlignment" overloadId="0">
+      <description>
+        <en>Gets the vertical alignment of the formatted text in the owning shape.</en>
+        <ja>親シェイプ内における書式付きテキストの垂直方向の配置を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The specified value is not defined in the <a href="ig.excel.VerticalTextAlignment.html">VerticalTextAlignment</a> enumeration.]]></en>
+          <ja><![CDATA[指定した値が <a href="ig.excel.VerticalTextAlignment.html">VerticalTextAlignment</a> 列挙体に定義されていません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="verticalAlignment" overloadId="1">
+      <description>
+        <en>Sets the vertical alignment of the formatted text in the owning shape.</en>
+        <ja>親シェイプ内における書式付きテキストの垂直方向の配置を設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The specified value is not defined in the <a href="ig.excel.VerticalTextAlignment.html">VerticalTextAlignment</a> enumeration.]]></en>
+          <ja><![CDATA[指定した値が <a href="ig.excel.VerticalTextAlignment.html">VerticalTextAlignment</a> 列挙体に定義されていません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.VerticalTextAlignment" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+  </methods>
+</class>

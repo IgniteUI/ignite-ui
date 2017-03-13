@@ -1,0 +1,163 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.Catalog" version="">
+  <overview>
+    <en>
+      <description>
+      Represents the catalog metadata.
+    </description>
+      <screenshot src="images/clear.png" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll"            
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                var catalog = dataSource.catalog();
+                var catalogs = dataSource.catalogs();
+            
+                dataSource.setCatalog(catalogs[0].uniqueName())
+                    .done(function (metadataTree){
+                        // metadata tree is now updated to reflect selected catalog structure		
+                    });
+            });
+        });
+    </script>
+</head>
+<body>
+</body>
+</html>    
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igOlapXmlaDataSource Overview" src="http://www.igniteui.com/help/igolapxmladatasource-overview" />
+        <link title="igOlapFlatDataSource Overview" src="http://www.igniteui.com/help/igolapflatdatasource-overview" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>カタログ メタデータを表します。</description>
+      <screenshot src="images/clear.png" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll"            
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                var catalog = dataSource.catalog();
+                var catalogs = dataSource.catalogs();
+            
+                dataSource.setCatalog(catalogs[0].uniqueName())
+                    .done(function (metadataTree){
+                        // metadata tree is now updated to reflect selected catalog structure		
+                    });
+            });
+        });
+    </script>
+</head>
+<body>
+</body>
+</html>    
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igOlapXmlaDataSource の概要" src="http://jp.igniteui.com/help/igolapxmladatasource-overview" />
+        <link title="igOlapFlatDataSource の概要" src="http://jp.igniteui.com/help/igolapflatdatasource-overview" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <methods>
+    <method name="caption">
+      <description>
+        <en>Returns the caption of the catalog used when displaying the name of the catalog to the user.</en>
+        <ja>カタログの名前をユーザーに表示する際に使用されるカタログのキャプションを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The caption of the catalog.</en>
+        <ja>カタログのキャプション。</ja>
+      </returns>
+    </method>
+    <method name="description">
+      <description>
+        <en>Returns the description of the catalog which is a human-readable description of the catalog.</en>
+        <ja>カタログの人間が認識できる説明であるカタログの説明を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The description of the catalog.</en>
+        <ja>カタログの説明。</ja>
+      </returns>
+    </method>
+    <method name="name">
+      <description>
+        <en>Returns the name of the catalog.</en>
+        <ja>カタログの名前を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The name of the catalog.</en>
+        <ja>カタログの名前。</ja>
+      </returns>
+    </method>
+    <method name="uniqueName">
+      <description>
+        <en>Returns the unique name of the catalog.</en>
+        <ja>カタログの一意の名前を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The unique name of the catalog.</en>
+        <ja>カタログの一意の名前。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

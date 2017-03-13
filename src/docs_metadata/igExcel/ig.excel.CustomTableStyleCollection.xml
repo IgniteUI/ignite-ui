@@ -1,0 +1,235 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CustomTableStyleCollection" version="">
+  <overview>
+    <en>
+      <description><![CDATA[A collection of custom <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> instances which can be applied to a <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> in the 
+    <a href="ig.excel.CustomTableStyleCollection.html#methods:workbook">CustomTableStyleCollection.workbook</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.CustomTableStyleCollection.html#methods:workbook">CustomTableStyleCollection.workbook</a> 内の <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> に適用できる、カスタムの <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> インスタンスのコレクション。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>
+        <en><![CDATA[Adds a custom <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> to the collection.]]></en>
+        <ja><![CDATA[このコレクションにカスタムの <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> を追加します。]]></ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="isCustom" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="name" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>style is null.</en>
+          <ja>style は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>style is a standard table style.</en>
+          <ja>style は標準のテーブル スタイルです。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>style is already in a CustomTableStyleCollection.</en>
+          <ja>style は既に CustomTableStyleCollection にあります。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>style has a name which matches one of the other custom table styles in the collection.
+    Names are compared case-insensitively.</en>
+          <ja>style の名前は、このコレクション内にある他のカスタム テーブル スタイルの名前としてすでに使用されています。
+    名前は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorksheetTableStyle" optional="false">
+        <en>The custom table style to add to the collection.</en>
+        <ja>コレクションに追加するカスタムのテーブル スタイル。</ja>
+      </param>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Clears the collection.</en>
+        <ja>コレクションを消去します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If any <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> instances in the workbook have their style removed due to this operation, their style 
+    will be set to the <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a>.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    ワークブックにある <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> インスタンスのスタイルをこの操作によって削除した場合、そのインスタンスのスタイルは <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a> に設定されることになります。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>
+        <en><![CDATA[Determines whether the specified <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> is contained in the collection.]]></en>
+        <ja><![CDATA[指定した <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> がコレクションに含まれているかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorksheetTableStyle" optional="false">
+        <en>The table style to find in the collection.</en>
+        <ja>このコレクションに含まれているかどうかを調べたいテーブル スタイル。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the style is in the collection; False otherwise.</en>
+        <ja>このスタイルがコレクションに含まれている場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="count">
+      <description>
+        <en><![CDATA[Gets the number of custom <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> instances in the collection.]]></en>
+        <ja><![CDATA[コレクションに含まれているカスタム <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> インスタンスの数を取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="indexOf">
+      <description>
+        <en>Gets the index of the specified style in the collection.</en>
+        <ja>コレクション内の指定したスタイルのインデックスを取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>style is null.</en>
+          <ja>style は null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorksheetTableStyle" optional="false">
+        <en>The style to find in the collection.</en>
+        <ja>このコレクションで見つけ出すスタイル。</ja>
+      </param>
+      <returns returnType="number">
+        <en>The 0-based index of the specified style in the collection or -1 if the style is not in the collection.</en>
+        <ja>コレクション内における指定したスタイルのインデックス (ゼロを基準とした数値) が返されます。スタイルがこのコレクションに含まれていない場合は -1 が返されます。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> at the specified index.]]></en>
+        <ja><![CDATA[指定したインデックスにある <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> を取得します。]]></ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.CustomTableStyleCollection.html#methods:count">CustomTableStyleCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.CustomTableStyleCollection.html#methods:count">CustomTableStyleCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The index at which to get the WorksheetTableStyle.</en>
+        <ja>取得したい WorksheetTableStyle の位置を示すインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetTableStyle">
+        <en>The WorksheetTableStyle instance at the specified index.</en>
+        <ja>指定したインデックスにある WorksheetTableStyle インスタンス。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> with the specified name.]]></en>
+        <ja><![CDATA[指定した名前を持つ <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> を取得します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Table style names are compared case-insensitively.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    テーブル スタイル名は大文字と小文字を区別せずに比較されます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">
+        <en>The name of the WorksheetTableStyle to find.</en>
+        <ja>調べたい WorksheetTableStyle の名前。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetTableStyle">
+        <en>The WorksheetTableStyle instance with the specified name or null if a table style with that name does not exist.</en>
+        <ja>指定した名前の WorksheetTableStyle インスタンスが返されます。この名前のテーブル スタイルが存在しない場合には null 値が返されます。</ja>
+      </returns>
+    </method>
+    <method name="remove">
+      <description>
+        <en><![CDATA[Removes the specified <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> from the collection.]]></en>
+        <ja><![CDATA[指定した <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> をコレクションから削除します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If any <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> instances in the workbook have their style removed due to this operation, their style 
+    will be set to the <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a>.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    ワークブックにある <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> インスタンスのスタイルをこの操作によって削除した場合、そのインスタンスのスタイルは <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a> に設定されることになります。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>style is null.</en>
+          <ja>style は null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorksheetTableStyle" optional="false">
+        <en>The table style to remove from the collection.</en>
+        <ja>コレクションから削除するテーブル スタイル。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the style was in the collection and therefore removed; False otherwise.</en>
+        <ja>指定したスタイルがコレクションに含まれていて削除された場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="removeAt">
+      <description>
+        <en><![CDATA[Removes the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> at the specified index.]]></en>
+        <ja><![CDATA[指定したインデックスにある <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> を削除します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If any <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> instances in the workbook have their style removed due to this operation, their style 
+    will be set to the <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a>.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    ワークブックにある <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> インスタンスのスタイルをこの操作によって削除した場合、そのインスタンスのスタイルは <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a> に設定されることになります。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.CustomTableStyleCollection.html#methods:count">CustomTableStyleCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.CustomTableStyleCollection.html#methods:count">CustomTableStyleCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The index of the table style to remove.</en>
+        <ja>削除するテーブル スタイルのインデックス。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

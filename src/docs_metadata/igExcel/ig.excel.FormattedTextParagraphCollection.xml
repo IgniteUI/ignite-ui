@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormattedTextParagraphCollection" version="">
+  <overview>
+    <en>
+      <description><![CDATA[A collection of <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> instances in FormattedText.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FormattedText" method="paragraphs" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[FormattedText の <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> インスタンスのコレクション。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FormattedText" method="paragraphs" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>
+        <en><![CDATA[Adds a paragraph with the specified text and returns the <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> 
+    representing the new paragraph.]]></en>
+        <ja><![CDATA[指定されたテキストからなる段落を追加し、新たに追加された段落を表す <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> を返します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paragraphText" type="string" optional="false">
+        <en>The text in the paragraph.</en>
+        <ja>この段落に含まれるテキスト。</ja>
+      </param>
+      <returns returnType="ig.excel.FormattedTextParagraph">
+        <en>The FormattedTextParagraph representing the new paragraph.</en>
+        <ja>新たに追加された段落を表す FormattedTextParagraph。</ja>
+      </returns>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Removes all paragraphs from the formatted text.</en>
+        <ja>この書式付きテキストから段落をすべて削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>
+        <en>Determines whether the specified paragraph exists in the collection.</en>
+        <ja>指定した段落がコレクションに含まれているかどうかを調べます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paragraph" type="ig.excel.FormattedTextParagraph" optional="false">
+        <en>The paragraph to find in the collection.</en>
+        <ja>コレクションに含まれているかどうかを調べたい段落。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the paragraph exists in the collection; False otherwise.</en>
+        <ja>指定した段落がコレクションに含まれている場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="count">
+      <description>
+        <en>Gets the number of paragraphs in the collection.</en>
+        <ja>このコレクションに含まれる段落の数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getEnumerator">
+      <description>
+        <en>Gets the enumerator to iterate over all paragraphs.</en>
+        <ja>すべての段落を繰り返し走査する列挙体を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="indexOf">
+      <description>
+        <en>Gets the zero-based index of the specified paragraph in the collection.</en>
+        <ja>コレクション内における指定した段落の 0 から始まるインデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paragraph" type="ig.excel.FormattedTextParagraph" optional="false">
+        <en>The paragraph to find in the collection.</en>
+        <ja>コレクションに含まれているかどうかを調べたい段落。</ja>
+      </param>
+      <returns returnType="number">
+        <en>The zero-based index of the paragraph in the collection or -1 if the paragraph doesn't exist in the collection.</en>
+        <ja>コレクション内における指定した段落の位置が 0 から始まるインデックスとして返されます。指定した段落がコレクション内に存在しない場合は -1 が返されます。</ja>
+      </returns>
+    </method>
+    <method name="insert">
+      <description>
+        <en><![CDATA[Inserts a paragraph with the specified text and returns the <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> 
+    representing the new paragraph.]]></en>
+        <ja><![CDATA[指定されたテキストからなる段落を挿入し、新たに追加された段落を表す <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> を返します。]]></ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>index is less than zero or greater than the number of paragraphs in the collection.</en>
+          <ja>index が 0 未満、またはこのコレクションに含まれる段落の数を超える値です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index in the collection where the paragraph should be inserted.</en>
+        <ja>コレクション内での段落の挿入位置を表す 0 から始まるインデックス。</ja>
+      </param>
+      <param name="paragraphText" type="string" optional="false">
+        <en>The text in the paragraph.</en>
+        <ja>この段落に含まれるテキスト。</ja>
+      </param>
+      <returns returnType="ig.excel.FormattedTextParagraph">
+        <en>The FormattedTextParagraph representing the new paragraph.</en>
+        <ja>新たに追加された段落を表す FormattedTextParagraph。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en>Gets the paragraph at the specified zero-based index.</en>
+        <ja>0 から始まるインデックスを指定して段落を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>index is less than zero or greater than or equal to the number of paragraphs in the collection.</en>
+          <ja>index が 0 未満、またはコレクションに含まれる段落数以上の値です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the paragraph to get.</en>
+        <ja>取得する段落の 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.FormattedTextParagraph">
+        <en><![CDATA[The <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> representing the paragraph at the specified index.]]></en>
+        <ja><![CDATA[指定されたインデックスにある段落を表す <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a>。]]></ja>
+      </returns>
+    </method>
+    <method name="remove">
+      <description>
+        <en>Removes the specified paragraph from the collection.</en>
+        <ja>指定した段落をコレクションから削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paragraph" type="ig.excel.FormattedTextParagraph" optional="false">
+        <en>The paragraph to remove from the collection.</en>
+        <ja>コレクションから削除する段落。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the paragraph was in the collection and was removed; False otherwise.</en>
+        <ja>指定した段落がコレクションに含まれている、あるいは削除された場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="removeAt">
+      <description>
+        <en>Removes the paragraph at the specified zero-based index in the collection.</en>
+        <ja>0 から始まるインデックス値によって段落の位置を指定し、その段落をコレクションから削除します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>index is less than zero or greater than or equal to the number of paragraphs in the collection.</en>
+          <ja>index が 0 未満、またはコレクションに含まれる段落数以上の値です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the paragraph to remove.</en>
+        <ja>削除する段落の 0 から始まるインデックス。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

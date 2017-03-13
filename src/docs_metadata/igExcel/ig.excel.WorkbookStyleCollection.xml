@@ -1,0 +1,260 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorkbookStyleCollection" version="">
+  <overview>
+    <en>
+      <description>A collection of workbook styles, or complex formats which can be easily applied to cells in Microsoft Excel.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyle" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ワークブック スタイルのコレクション、または Microsoft Excel でセルに簡単に適用可能な複雑な書式。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyle" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="addUserDefinedStyle" overloadId="0">
+      <description>
+        <en>Adds new user defined style to the workbook.</en>
+        <ja>ユーザー定義の新しいスタイルをワークブックに追加します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>name is null or empty.</en>
+          <ja>名前は null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>name is longer than 255 characters.</en>
+          <ja>name は 255 文字よりも長いです。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>A style already exists with the a name of name. Names are compared case-insensitively.</en>
+          <ja>スタイルは name の名前で既に存在します。名前は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="styleFormat" type="ig.excel.IWorksheetCellFormat" optional="false">
+        <en>A cell format of the style.</en>
+        <ja>スタイルのセル書式。</ja>
+      </param>
+      <param name="name" type="string" optional="false">
+        <en>The name which will identify the style in Microsoft Excel.</en>
+        <ja>Microsoft Excel でスタイルを識別する名前。</ja>
+      </param>
+      <returns returnType="ig.excel.WorkbookStyle">
+        <en><![CDATA[The added user defined style as a <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> instance.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> インスタンスとして追加されたユーザー定義スタイル。]]></ja>
+      </returns>
+    </method>
+    <method name="addUserDefinedStyle" overloadId="1">
+      <description>
+        <en>Adds new user defined style to the workbook.</en>
+        <ja>ユーザー定義の新しいスタイルをワークブックに追加します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>name is null or empty.</en>
+          <ja>名前は null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>name is longer than 255 characters.</en>
+          <ja>name は 255 文字よりも長いです。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>A style already exists with the a name of name. Names are compared case-insensitively.</en>
+          <ja>スタイルは name の名前で既に存在します。名前は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">
+        <en>The name which will identify the style in Microsoft Excel.</en>
+        <ja>Microsoft Excel でスタイルを識別する名前。</ja>
+      </param>
+      <returns returnType="ig.excel.WorkbookStyle">
+        <en><![CDATA[The added user defined style as a <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> instance.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> インスタンスとして追加されたユーザー定義スタイル。]]></ja>
+      </returns>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Clears all styles, other than the Normal style, from the collection.</en>
+        <ja>コレクションから Normal スタイル以外のすべてのスタイルをクリアします。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyleCollection" method="normalStyle" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>
+        <en>Determines whether a style is in the collection.</en>
+        <ja>スタイルがコレクションにあるかどうかを決定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorkbookStyle" optional="false">
+        <en>The style to locate in the collection.</en>
+        <ja>このコレクションで見つけ出すスタイル。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the style is found; False otherwise.</en>
+        <ja>スタイルが見つかった場合は True、そうでなければ False。</ja>
+      </returns>
+    </method>
+    <method name="count">
+      <description>
+        <en>Gets the number of styles in the collection.</en>
+        <ja>このコレクション内のスタイルの数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The number of styles in the collection.</en>
+        <ja>このコレクション内のスタイルの数。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en>Gets the style at the specified index.</en>
+        <ja>指定したインデックスでスタイルを取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorkbookStyleCollection.html#methods:count">WorkbookStyleCollection.count</a>.]]></en>
+          <ja><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorkbookStyleCollection.html#methods:count">WorkbookStyleCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the style to get.</en>
+        <ja>取得するスタイルの 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorkbookStyle">
+        <en>The style at the specified index.</en>
+        <ja>指定されたインデックスにあるスタイル。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en>Gets the style with the specified name.</en>
+        <ja>指定した名前のスタイルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Style names are compared case-insensitively.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    スタイル名は大文字と小文字を区別せずに比較されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>name is null.</en>
+          <ja>name は null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">
+        <en>The name of the style to get.</en>
+        <ja>取得するスタイルの名前。</ja>
+      </param>
+      <returns returnType="ig.excel.WorkbookStyle">
+        <en>The style with the specified name or null if no style with that name exists.</en>
+        <ja>指定した名前のスタイルが存在する場合にはそのスタイルが返され、その名前のスタイルが存在しない場合には null 値が返されます。</ja>
+      </returns>
+    </method>
+    <method name="normalStyle">
+      <description>
+        <en>Gets the default style for the workbook.</en>
+        <ja>このワークブックの既定スタイルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The normal style is the parent style for all cell and differential formats in the workbook, unless another parent style is specified.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    別の親スタイルが指定されていない限り、標準スタイルがワークブックのすべてのセルおよび差分書式の親スタイルになります。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="style" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="remove">
+      <description>
+        <en>Removes the specified style from the collection.</en>
+        <ja>指定したスタイルをコレクションから削除します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyleCollection" method="normalStyle" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>style is the Normal style.</en>
+          <ja>style は Normal スタイルです。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorkbookStyle" optional="false">
+        <en>The style to remove from the collection.</en>
+        <ja>コレクションから削除するスタイル。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the style was successfully removed; False if the style was not 
+    in the collection.</en>
+        <ja>スタイルの削除に成功した場合は True、スタイルがコレクションになかった場合は False。</ja>
+      </returns>
+    </method>
+    <method name="removeAt" overloadId="0">
+      <description>
+        <en>Removes the style at the specified index from the collection.</en>
+        <ja>指定したインデックスにあるスタイルをコレクションから削除します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyleCollection" method="normalStyle" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorkbookStyleCollection.html#methods:count">WorkbookStyleCollection.count</a>.]]></en>
+          <ja><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorkbookStyleCollection.html#methods:count">WorkbookStyleCollection.count</a> 以上です。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The style to remove at index is the Normal style.</en>
+          <ja>index で削除しようとしているスタイルは Normal スタイルです。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the style in the collection.</en>
+        <ja>コレクションに含まれるスタイルの 0 から始まるインデックス番号。</ja>
+      </param>
+    </method>
+    <method name="reset" overloadId="0">
+      <description>
+        <en>Resets the collection to its original state by clearing all styles and adding in preset built in styles.</en>
+        <ja>スタイルをすべてクリアしてプリセット組み込みスタイルで追加することによって、このコレクションを元の状態にリセットします。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,232 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FixedDateGroupCollection" version="">
+  <overview>
+    <en>
+      <description>A collection of fixed date groups.</description>
+      <seealsos>
+        <seealso type="ig.excel.FixedValuesFilter" method="dateGroups" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>指定日グループのコレクション。</description>
+      <seealsos>
+        <seealso type="ig.excel.FixedValuesFilter" method="dateGroups" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>
+        <en>Adds a fixed date group to the collection.</en>
+        <ja>このコレクションに指定日グループを追加します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>item is null.</en>
+          <ja>item は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>item is already in the collection.</en>
+          <ja>item がすでにコレクション内に存在します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="ig.excel.FixedDateGroup" optional="false">
+        <en>The fixed date group to add to the collection.</en>
+        <ja>このコレクションに追加する指定日グループ。</ja>
+      </param>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Clears the collection.</en>
+        <ja>コレクションを消去します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The collection is owned by a <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> which only allowed the values in the collection.
+    Clearing the collection would prevent the filter from including any values, which is not allowed for a FixedValuesFilter.]]></en>
+          <ja><![CDATA[コレクションは、そのコレクション内の値のみを許可した <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> によって所有されます。
+    コレクションをクリアするとフィルターが値を含まないようにします。これは FixedValuesFilter には許可されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>
+        <en>Determines whether the specified fixed date group is in the collection.</en>
+        <ja>指定した指定日グループがこのコレクションに含まれているかどうかを調べます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="ig.excel.FixedDateGroup" optional="false">
+        <en>The fixed date group to find in the collection.</en>
+        <ja>このコレクションに含まれているかどうかを調べたい指定日グループ。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the item is in the collection; False otherwise.</en>
+        <ja>この項目がコレクションに含まれている場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="count">
+      <description>
+        <en>Gets the number of fixed date groups in the collection.</en>
+        <ja>このコレクションに含まれている指定日グループの数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="indexOf">
+      <description>
+        <en>Gets the index of the specified fixed date group in the collection.</en>
+        <ja>このコレクション内における指定した指定日グループのインデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="ig.excel.FixedDateGroup" optional="false">
+        <en>The fixed date group to find in the collection.</en>
+        <ja>このコレクションに含まれているかどうかを調べたい指定日グループ。</ja>
+      </param>
+      <returns returnType="number">
+        <en>The 0-based index of the specified fixed date group in the collection or -1 if the item is not in the collection.</en>
+        <ja>このコレクション内における指定した指定日グループのインデックス (ゼロを基準とした数値) が返されます。指定した項目がこのコレクションに含まれていない場合は -1 が返されます。</ja>
+      </returns>
+    </method>
+    <method name="insert">
+      <description>
+        <en>Inserts a fixed date group into the collection.</en>
+        <ja>このコレクションに指定日グループを挿入します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>item is null.</en>
+          <ja>item は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>item is already in the collection.</en>
+          <ja>item がすでにコレクション内に存在します。</ja>
+        </exception>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a>.]]></en>
+          <ja><![CDATA[index が、0 未満、または <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a> を超える値です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index where the value should be inserted.</en>
+        <ja>値の挿入位置を表す 0 から始まるインデックス。</ja>
+      </param>
+      <param name="item" type="ig.excel.FixedDateGroup" optional="false">
+        <en>The fixed date group to insert into the collection.</en>
+        <ja>このコレクションに挿入する指定日グループ。</ja>
+      </param>
+    </method>
+    <method name="item" overloadId="0">
+      <description>
+        <en>Gets the fixed date group at the specified index.</en>
+        <ja>指定したインデックスにある指定日グループを取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is already in the collection.</en>
+          <ja>割り当てられた値はすでにこのコレクションにあります。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index of the value to get or set.</en>
+        <ja>取得または設定する値の 0 から始まるインデックス。</ja>
+      </param>
+    </method>
+    <method name="item" overloadId="1">
+      <description>
+        <en>Sets the fixed date group at the specified index.</en>
+        <ja>指定したインデックスにある指定日グループを設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is already in the collection.</en>
+          <ja>割り当てられた値はすでにこのコレクションにあります。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index of the value to get or set.</en>
+        <ja>取得または設定する値の 0 から始まるインデックス。</ja>
+      </param>
+      <param name="value" type="ig.excel.FixedDateGroup" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="remove">
+      <description>
+        <en>Removes the fixed date group from the collection.</en>
+        <ja>このコレクションから指定日グループを削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="ig.excel.FixedDateGroup" optional="false">
+        <en>The fixed date group to remove from the collection.</en>
+        <ja>このコレクションに削除する指定日グループ。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the value was found and removed; False otherwise.</en>
+        <ja>指定した値が見つかり削除された場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="removeAt">
+      <description>
+        <en>Removes the fixed date group at the specified index.</en>
+        <ja>指定したインデックスにある指定日グループを削除します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[This operation removes the last item in the collection and it is owned by a <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> which only 
+    allowed the values in the collection. Clearing the collection would prevent the filter from including any values, which 
+    is not allowed for a FixedValuesFilter.]]></en>
+          <ja><![CDATA[この操作はコレクション内の最後の項目を削除し、コレクション内の値のみを許可した <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> によって所有されます。コレクションをクリアするとフィルターが値を含まないようにします。これは FixedValuesFilter には許可されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index of the value to remove.</en>
+        <ja>削除する値の 0 から始まるインデックス。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

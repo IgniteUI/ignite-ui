@@ -1,0 +1,206 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ExcelCalcFunction" version="">
+  <overview>
+    <en>
+      <description>Base class for formula functions.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>数式関数の基本クラス。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ExcelCalcFunction" isConstructor="true">
+      <description>
+        <en><![CDATA[Initializes a new <a href="ig.excel.ExcelCalcFunction.html">ExcelCalcFunction</a>]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.ExcelCalcFunction.html">ExcelCalcFunction</a> を初期化します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="canParameterBeEnumerable">
+      <description>
+        <en>Determines whether the parameter at the specified index will accept an enumerable reference.</en>
+        <ja>指定したインデックスのパラメーターが列挙可能な参照を承諾するかどうかを決定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="parameterIndex" type="number" optional="false">
+        <en>In 0-based index of the parameter.</en>
+        <ja>パラメーターの 0 から開始するインデックス</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the parameter at the specified index can accept enumerable references; False otherwise or if the parameter is out of range for this function.</en>
+        <ja>指定したインデックスのパラメーターが列挙可能な参照を承諾する場合は True。そうでない場合、またはパラメーターがこの関数の範囲外の場合は False。</ja>
+      </returns>
+    </method>
+    <method name="doesParameterAllowIntermediateResultArray">
+      <description>
+        <en>Determines whether the function accepts an intermediate result array created by evaluating a nested function
+    on a per-element basis of an array or region parameter when a single value is expected.</en>
+        <ja>単一値が期待される領域パラメーターまたは配列の要素毎に入れ子になった関数を評価することによって作成される関数が中間結果配列を許可するかどうかを決定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    An intermediate result array will be generated when multiple values are specified where a single value is expected.
+    For example, the following formula will generate the value 15: =SUM(10/{1,2}). This is because "10/{1,2}" will 
+    result in an intermediate result array of {10/1,10/2}, or {10,5}. Then each element is summed up to result in the 
+    value 15. However, the SUM function does not allow intermediate result arrays for region references. So a function
+    such as =SUM(10/D6:E7) will result in a #VALUE! error. Unlike the SUM function, the LOOKUP function allows intermediate 
+    result arrays from region references. So a formula like LOOKUP(10,D6:E7*2) will return a correct result if the value 10 
+    can be found in the following intermediate result array when using the normal LOOKUP function logic: {D6*2,E6*2; D7*2,E7*2}.
+    Therefore, SUM would return True from this method only when isCreatedFromRegionReference is False 
+    and LOOKUP would return True from this method always (for a parameterIndex value of 1 in this example).
+    </p>
+    <p class="note">
+    <b>Note:</b> if this function is being called in an array formula, the restrictions are relaxed in the following way: 
+    if the function supports intermediate result arrays created from constant array, it will also support intermediate 
+    result arrays created from region references, so the isCreatedFromRegionReference value will always 
+    be passed in as False.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    単一値が期待される複数の値が指定される場合、中間結果配列が生成されます。
+    たとえば、次の式は値 15 を生成します: =SUM(10/{1,2})。これは、10/{1,2} が {10/1,10/2}、または {10,5} の中間結果配列になるためです。各要素の結果は、値 15 になります。ただし、SUM 関数は領域参照の中間結果配列を許可しません。=SUM(10/D6:E7)  などの関数は、#VALUE! エラーになります。SUM 関数とは異なり、LOOKUP 関数は常に領域参照の中間結果配列を許可します。通常の LOOKUP 関数ロジック: {D6*2,E6*2; D7*2,E7*2} を使用した場合に値 10 が以下の中間結果配列で見つかると、LOOKUP(10,D6:E7*2) などの関数が正しい結果を返します。
+    したがって、isCreatedFromRegionReference が False の場合に限り、SUM はこのメソッドから True を返し、LOOKUP はこのメソッドから常に True を返します ( この例では、1 の parameterIndex 値)。
+    </p>
+    <p class="note">
+    <b>注:</b> 関数が関数式で呼び出されていると、制限が次の方法で緩和されます。関数が中間結果配列をサポートする場合、領域参照で作成された中間結果配列をサポートします。その結果、isCreatedFromRegionReference 値は常に False として渡されます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="parameterIndex" type="number" optional="false">
+        <en>The 0-based index of parameter in which the intermediate array will be passed.</en>
+        <ja>中間配列でパラメーターの 0 から始まるインデックスが渡されます。</ja>
+      </param>
+      <param name="isCreatedFromRegionReference" type="boolean" optional="false">
+        <en>True if the value which will generate the intermediate result array is a region reference; False if it is a constant array.</en>
+        <ja>生成する値の結果配列が領域参照の場合 True。定配列の場合 False。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True to allow intermediate result arrays for the specified parameter; False otherwise.</en>
+        <ja>指定したパラメーターの中間結果配列を許可する場合 True。そうでない場合 False。</ja>
+      </returns>
+    </method>
+    <method name="evaluate">
+      <description>
+        <en>Evaluates the function against the arguments on the number stack.</en>
+        <ja>数値スタックの引数に対して関数を評価します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="numberStack" type="ig.excel.ExcelCalcNumberStack" optional="false">
+        <en>Formula number stack containing function arguments.</en>
+        <ja>関数の引数を含む、数式の数値スタック。</ja>
+      </param>
+      <param name="argumentCount" type="number" optional="false">
+        <en>Denotes the number of function arguments pushed onto the number stack.</en>
+        <ja>数値スタックにプッシュされた関数の引数の数を表します。</ja>
+      </param>
+      <returns returnType="ig.excel.ExcelCalcValue">
+        <en><![CDATA[An <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> that represents the result of the function evaluation.]]></en>
+        <ja><![CDATA[関数の評価結果を表す <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>。]]></ja>
+      </returns>
+    </method>
+    <method name="getArguments" overloadId="0">
+      <description>
+        <en><![CDATA[A helper method for extracting the <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> instances from the stack.]]></en>
+        <ja><![CDATA[<a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> インスタンスをスタックから抽出するためのヘルパー メソッド。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="numberStack" type="ig.excel.ExcelCalcNumberStack" optional="false">
+        <en>Number stack whose values should be popped.</en>
+        <ja>値をポップする数値スタック。</ja>
+      </param>
+      <param name="argumentCount" type="number" optional="false">
+        <en>Number of items to pop/evaluate from the number stack</en>
+        <ja>数値スタックからポップ／評価する項目の数。</ja>
+      </param>
+      <param name="skipEmptyValues" type="boolean" optional="false">
+        <en>True to ignore values whose IsNull returns true; otherwise false to include empty items in the list.</en>
+        <ja>IsNull が True を返す値を無視する場合はTrue。リスト中の空の項目を含める場合はFalse。</ja>
+      </param>
+      <returns returnType="ig.excel.ExcelCalcValue[]">
+        <en><![CDATA[An array of <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> instances removed from the number stack.]]></en>
+        <ja><![CDATA[数値スタックから取り出された <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> インスタンスの配列。]]></ja>
+      </returns>
+    </method>
+    <method name="getArguments" overloadId="1">
+      <description>
+        <en><![CDATA[A helper method for extracting the <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> instances from the stack.]]></en>
+        <ja><![CDATA[ExcelCalcValue インスタンスをスタックから抽出するためのヘルパー メソッド。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="numberStack" type="ig.excel.ExcelCalcNumberStack" optional="false">
+        <en>Number stack whose values should be popped.</en>
+        <ja>値をポップする数値スタック。</ja>
+      </param>
+      <param name="argumentCount" type="number" optional="false">
+        <en>Number of items to pop/evaluate from the number stack</en>
+        <ja>数値スタックからポップ／評価する項目の数。</ja>
+      </param>
+      <param name="skipEmptyValues" type="boolean" optional="false">
+        <en>True to ignore values whose IsNull returns true; otherwise false to include empty items in the list.</en>
+        <ja>IsNull が True を返す値を無視する場合はTrue。リスト中の空の項目を含める場合はFalse。</ja>
+      </param>
+      <param name="skipHiddenCells" type="boolean" optional="false">
+        <en>True to ignore values from hidden cells.</en>
+        <ja>非表示のセルの値を無視するには True。</ja>
+      </param>
+      <returns returnType="ig.excel.ExcelCalcValue[]">
+        <en>An array of UltraCalcValue instances removed from the number stack.</en>
+        <ja>数値スタックから取り出されたUltraCalcValueインスタンスの配列。</ja>
+      </returns>
+    </method>
+    <method name="maxArgs">
+      <description>
+        <en>Maximum number of arguments required for the function</en>
+        <ja>関数に必要な引数の最大数。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="minArgs">
+      <description>
+        <en>Minimum number of arguments required for the function</en>
+        <ja>関数に必要な引数の最小数</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="name">
+      <description>
+        <en>Function name used to reference the function in a formula</en>
+        <ja>数式内で関数を参照するときに使用される関数名</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="performEvaluation">
+      <description>
+        <en>Evaluates the function against the arguments on the number stack.</en>
+        <ja>数値スタックの引数に対して関数を評価します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="numberStack" type="ig.excel.ExcelCalcNumberStack" optional="false">
+        <en>Formula number stack containing function arguments.</en>
+        <ja>関数の引数を含む、数式の数値スタック。</ja>
+      </param>
+      <param name="argumentCount" type="number" optional="false">
+        <en>Denotes the number of function arguments pushed onto the number stack.</en>
+        <ja>数値スタックにプッシュされた関数の引数の数を表します。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

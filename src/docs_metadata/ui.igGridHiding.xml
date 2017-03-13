@@ -1,0 +1,1415 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igGridHiding" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description><![CDATA[
+        <p>Both the igGrid and igHierarchicalGrid controls feature column hiding in the grid. The column hiding feature allows users to remove and restore columns from the visible layout of the grid. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+            
+        <p>The following code snippet demonstrates how to initialize the igGrid control.</p>
+        <a href="http://www.igniteui.com/help/iggrid-configure-column-hiding" target="_blank">Click here for more information
+        on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igGrid control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+      <screenshot src="images/igGridHiding.png" />
+      <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+	  <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function () {
+            var ds = [
+    	        { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+    	        { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+    	        { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+    	        { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+    	        { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036" },
+    	        { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+    	        { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+    	        { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+    	        { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+            ];
+
+            $("#gridHiding").igGrid({
+                autoGenerateColumns: false,
+                columns: [
+		        { headerText: "Product ID", key: "ProductID", dataType: "number" },
+		        { headerText: "Product Name", key: "Name", dataType: "string" },
+		        { headerText: "Product Number", key: "ProductNumber", dataType: "string" }
+	        ],
+                dataSource: ds,
+                features: [
+	        {
+	            name: "Hiding",
+	            columnSettings: [
+			        { columnKey: "ProductID", allowHiding: true, hidden: true },
+                    { columnKey: "ProductNumber", allowHiding: false }
+		        ]
+	        }]
+            });
+        });
+    </script>
+</head>
+<body>
+	<table id="gridHiding"></table>
+</body>
+</html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Column Hiding (igGrid)" src="http://www.igniteui.com/grid/column-hiding" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="Enable Column Hiding" src="http://www.igniteui.com/help/iggrid-column-hiding-enabling-column-hiding" />
+        <link title="Column Hiding igGrid Events" src="http://www.igniteui.com/help/iggrid-column-hiding-grid-events" />
+        <link title="Configure Column Hiding" src="http://www.igniteui.com/help/iggrid-configure-column-hiding" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[
+        <p>igGrid コントロールおよび igHierarchicalGrid コントロールはどちらもグリッド内の列の非表示機能を備えています。列の非表示機能を使用すると、ユーザーは、グリッドの表示レイアウトから列を削除および復元できます。この API のクラス、オプション、イベント、メソッド、およびテーマに関するさらに詳しい情報は上の関連するタブの下で入手可能です。</p>
+            
+        <p>次のコード スニペットは、igGrid コントロールを初期化する方法を示します。</p>
+        この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/iggrid-configure-column-hiding" target="_blank">ここ</a>をクリックしてください。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+      ]]></description>
+      <screenshot src="images/igGridHiding.png" />
+      <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+	  <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function () {
+            var ds = [
+    	        { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+    	        { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+    	        { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+    	        { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+    	        { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036" },
+    	        { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+    	        { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+    	        { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+    	        { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+            ];
+
+            $("#gridHiding").igGrid({
+                autoGenerateColumns: false,
+                columns: [
+		        { headerText: "Product ID", key: "ProductID", dataType: "number" },
+		        { headerText: "Product Name", key: "Name", dataType: "string" },
+		        { headerText: "Product Number", key: "ProductNumber", dataType: "string" }
+	        ],
+                dataSource: ds,
+                features: [
+	        {
+	            name: "Hiding",
+	            columnSettings: [
+			        { columnKey: "ProductID", allowHiding: true, hidden: true },
+                    { columnKey: "ProductNumber", allowHiding: false }
+		        ]
+	        }]
+            });
+        });
+    </script>
+</head>
+<body>
+	<table id="gridHiding"></table>
+</body>
+</html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="列の非表示 (igGrid)" src="http://jp.igniteui.com/grid/column-hiding" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="列の非表示を有効にする" src="http://jp.igniteui.com/help/iggrid-column-hiding-enabling-column-hiding" />
+        <link title="列の非表示 - igGrid イベント" src="http://jp.igniteui.com/help/iggrid-column-hiding-grid-events" />
+        <link title="列の非表示を構成する" src="http://jp.igniteui.com/help/iggrid-configure-column-hiding" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.shared.js</dependency>
+    <dependency>infragistics.ui.grid.featurechooser.js</dependency>
+  </dependencies>
+  <options>
+    <option name="columnChooserAnimationDuration" type="number" defValue="200">
+      <description>
+        <en>Specifies time of milliseconds for animation duration to show/hide modal dialog.</en>
+        <ja>モーダル ダイアログを表示/非表示にするためにアニメーション期間のミリ秒の時間を指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserAnimationDuration: 300
+						}
+					]
+				});
+				//Get
+				var duration = $(".selector").igGridHiding("option", "columnChooserAnimationDuration");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnChooserButtonApplyText" type="string" defValue="">
+      <description>
+        <en>Specifies text of button which apply changes in modal dialog.</en>
+        <ja>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserButtonApplyText: "Apply"
+						}
+					]
+				});
+				//Get
+				var text = $(".selector").igGridHiding("option", "columnChooserButtonApplyText");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnChooserButtonCancelText" type="string" defValue="">
+      <description>
+        <en>Specifies text of button which cancel changes in modal dialog.</en>
+        <ja>モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserButtonCancelText: "Cancel"
+						}
+					]
+				});
+				//Get
+				var text = $(".selector").igGridHiding("option", "columnChooserButtonCancelText");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnChooserCaptionText" type="string" defValue="">
+      <description>
+        <en>The caption of the column chooser dialog.</en>
+        <ja>列チューザー ダイアログのキャプション。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserCaptionText: "New Caption"
+						}
+					]
+				});
+				//Get
+				var columnChooserCaptionText = $(".selector").igGridHiding("option", "columnChooserCaptionText");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnChooserContainment" type="string" defValue="owner">
+      <description>
+        <en>Controls containment behavior.<![CDATA[<br/>]]><![CDATA[<br/>]]>				owner  The column chooser dialog will be draggable only in the grid area<![CDATA[<br/>]]>				window  The column chooser dialog will be draggable in the whole window area.</en>
+        <ja>コンテインメント動作を制御します。 <![CDATA[<br/>]]>				owner  列選択ダイアログはグリッド領域のみにドラッグ可能です。<![CDATA[<br/>]]>				window  列選択ダイアログはウィンドウ領域の全体にドラッグ可能です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserContainment: "window"
+						}
+					]
+				});
+
+				//Get
+				var columnChooserContainment = $(".selector").igGridHiding("option", "columnChooserContainment");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnChooserDisplayText" type="string" defValue="">
+      <description>
+        <en>The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog.</en>
+        <ja>列チューザー ダイアログを開始するために、ドロップ ダウンのツール メニュー (機能選択) で使用されるテキスト。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserDisplayText: "New Text"
+						}
+					]
+				});
+
+				//Get
+				var columnChooserDisplayText = $(".selector").igGridHiding("option", "columnChooserDisplayText");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnChooserHeight" type="string" defValue="">
+      <description>
+        <en>The default column chooser height.</en>
+        <ja>デフォルトの列セレクターの高さ。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserHeight: 100
+						}
+					]
+				});
+				//Get
+				var columnChooserHeight = $(".selector").igGridHiding("option", "columnChooserHeight");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnChooserHideOnClick" type="bool" defValue="false">
+      <description>
+        <en>Specifies on click show/hide directly to be shown/hidden columns. If columnChooserHideOnClick is false then Apply and Cancel Buttons are shown on the bottom of modal dialog. Columns are Shown/Hidden after the Apply button is clicked.</en>
+        <ja>列を表示/非表示にするためにクリックして直接表示するか、それとも非表示にするかを指定します。columnChooserHideOnClick が false の場合、適用ボタンとキャンセルボタンがモーダル ダイアログの下側に表示されます。[適用] ボタンがクリックされた後で列が表示/非表示になります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserHideOnClick: true
+						}
+					]
+				});
+				//Get
+				var onClick = $(".selector").igGridHiding("option", "columnChooserHideOnClick");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnChooserHideText" type="string" defValue="">
+      <description>
+        <en>The text used in the column chooser to hide column.</en>
+        <ja>列を非表示にするために列選択で使用されるテキスト。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserHideText: "Hide column"
+						}
+					]
+				});
+				//Get
+				var text = $(".selector").igGridHiding("option", "columnChooserHideText");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnChooserResetButtonLabel" type="string" defValue="">
+      <description>
+        <en>Text label for reset button.</en>
+        <ja>リセット ボタン用のテキストラベル。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserResetButtonLabel: "Reset"
+						}
+					]
+				});
+				//Get
+				var text = $(".selector").igGridHiding("option", "columnChooserResetButtonLabel");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnChooserShowText" type="string" defValue="">
+      <description>
+        <en>The text used in the column chooser to show column.</en>
+        <ja>列を表示するために列選択で使用されるテキスト</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserShowText: "Show Column"
+						}
+					]
+				});
+				//Get
+				var text = $(".selector").igGridHiding("option", "columnChooserShowText");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnChooserWidth" type="string" defValue="350">
+      <description>
+        <en>The default column chooser width.</en>
+        <ja>デフォルトの列セレクターの幅。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserWidth: 100
+						}
+					]
+				});
+				//Get
+				var columnChooserWidth = $(".selector").igGridHiding("option", "columnChooserWidth");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnHideText" type="string" defValue="">
+      <description>
+        <en>The text used in the drop down tools menu(Feature Chooser) to hide a column.</en>
+        <ja>列を非表示にするために、ドロップ ダウンのツール メニュー (機能選択) で使用されるテキスト。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnHideText: "Functionallity to hide the column"
+						}
+					]
+				});
+				//Get
+				var columnHideText = $(".selector").igGridHiding("option", "columnHideText");
+			 ]]></codeSamples>
+    </option>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]">
+      <description>
+        <en>A list of column settings that specifies hiding options on a per column basis.</en>
+        <ja>非表示オプションを列ごとに指定する列設定のリスト。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+			columnSettings: [
+								{ columnKey: "ProductID", allowHiding: true },
+							]
+						}
+					]
+				});
+				//Get
+				var columnSettings = $(".selector").igGridHiding("option", "columnSettings");
+			 ]]></codeSamples>
+      <children>
+        <option name="allowHiding" type="bool" defValue="true">
+          <description>
+            <en>Allows the column to be hidden.</en>
+            <ja>列の非表示を許可します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Hiding",
+									columnSettings: [
+										{ columnIndex: 0, allowHiding: true },
+									]
+								}
+							]
+						});
+						//Get
+						var columnSettings = $(".selector").igGridHiding("option", "columnSettings");
+						var allowHiding = columnSettings[0].allowHiding;
+					 ]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="null">
+          <description>
+            <en>Column index. Can be used in place of column key. the preferred way of populating a column setting is to always use the column keys as identifiers.</en>
+            <ja>列インデックス。列キーの代わりに使用できます。列設定の生成には列を常に識別子として使用することを推奨します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Hiding",
+									columnSettings: [
+										{ columnIndex: 0, allowHiding: true },
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>
+            <en>Column key. this is a required property in every column setting if columnIndex is not set.</en>
+            <ja>列キー。これは、columnIndex が設定されていない場合に各列設定で必要なプロパティです。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Hiding",
+									columnSettings: [
+										{ columnKey: "ProductID", allowHiding: true },
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
+        </option>
+        <option name="hidden" type="bool" defValue="false">
+          <description>
+            <en>Sets the initial visibility of the column.</en>
+            <ja>列の初期表示状態 (表示/非表示) を設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Hiding",
+									columnSettings: [
+										{ columnKey: "ProductID", hidden: true },
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="dialogWidget" type="string" defValue="igGridModalDialog">
+      <description>
+        <en>Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.</en>
+        <ja>使用するダイアログ ウィジェットの名前。 $.ui.igGridModalDialog から継承します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//create dialog widget that inherits from $.ui.igGridModalDialog
+				$.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							dialogWidget: "CustomDialog"
+						}
+					]
+				});
+
+					//Get
+				var dialogWidget = $(".selector").igGridHiding("option", "dialogWidget");
+			 ]]></codeSamples>
+    </option>
+    <option name="dropDownAnimationDuration" type="number" defValue="500">
+      <description>
+        <en>The duration of the dropdown animation in milliseconds.</en>
+        <ja>ドロップダウン アニメーションの時間 (ミリ秒)。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							dropDownAnimationDuration: 500
+						}
+					]
+				});
+				//Get
+				var dropDownAnimationDuration = $(".selector").igGridHiding("option", "dropDownAnimationDuration");
+			 ]]></codeSamples>
+    </option>
+    <option name="hiddenColumnIndicatorHeaderWidth" type="number" defValue="7">
+      <description>
+        <en>The width in pixels of the hidden column indicator in the header.</en>
+        <ja>ヘッダー内の非表示の列インジケーターの幅 (ピクセル)。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							hiddenColumnIndicatorHeaderWidth: 15
+						}
+					]
+				});
+				//Get
+				var hiddenColumnIndicatorHeaderWidth = $(".selector").igGridHiding("option", "hiddenColumnIndicatorHeaderWidth");
+			 ]]></codeSamples>
+    </option>
+    <option name="hiddenColumnIndicatorTooltipText" type="string" defValue="">
+      <description>
+        <en>The text displayed in the tooltip of the hidden column indicator.</en>
+        <ja>非表示の列インジケーターのツールチップに表示されるテキスト。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							hiddenColumnIndicatorTooltipText: "New Tooltip Text"
+						}
+					]
+				});
+				//Get
+				var hiddenColumnIndicatorTooltipText = $(".selector").igGridHiding("option", "hiddenColumnIndicatorTooltipText");
+			 ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false">
+      <description>
+        <en>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</en>
+        <ja>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnchooserbuttonapplyclick", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igGridHiding widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// reference to the Column Chooser jQuery element.
+					ui.columnChooserElement;
+
+					// reference to array of columns identifiers which should be shown.
+					ui.columnsToShow;
+
+					// reference to array of columns identifiers which should be hidden.
+					ui.columnsToHide;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserButtonApplyClick: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="columnChooserButtonApplyClick" cancel="false">
+      <description>
+        <en>Event fired when button Apply in column chooser is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnsToShow to get array of columns identifiers which should be shown<![CDATA[<br/>]]>			Use ui.columnsToHide to get array of columns identifiers which should be hidden.</en>
+        <ja>列選択の [適用] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnsToShow を使用して表示する列識別子の配列を取得します。<![CDATA[<br/>]]>			ui.columnsToHide を使用して非表示にする列識別子の配列を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridhidingcolumnchooserbuttonapplyclick", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the igGridHiding widget.
+            ui.owner; 
+            
+            // reference to the grid widget.
+            ui.owner.grid; 
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;  
+            
+            // reference to array of columns identifiers which should be shown.
+            ui.columnsToShow; 
+            
+            // reference to array of columns identifiers which should be hidden.
+            ui.columnsToHide; 
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserButtonApplyClick: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnChooserButtonResetClick" cancel="false">
+      <description>
+        <en>Event fired when button Reset in column chooser is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
+        <ja>列セレクターの Reset ボタンをクリックすると、イベントが開始します<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnchooserbuttonresetclick", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igGridHiding widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// reference to the Column Chooser jQuery element.
+					ui.columnChooserElement;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserButtonResetClick: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnChooserClosed" cancel="false">
+      <description>
+        <en>Event fired after the column chooser has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
+        <ja>列選択が閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnchooserclosed", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the Column Chooser jQuery element.
+					ui.columnChooserElement;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserClosed: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnChooserClosing" cancel="true">
+      <description>
+        <en>Event fired before the column chooser is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
+        <ja>列選択が閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnchooserclosing", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the Column Chooser jQuery element.
+					ui.columnChooserElement;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserClosing: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnChooserContentsRendered" cancel="false">
+      <description>
+        <en>Event fired after the contents of the column chooser are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
+        <ja>列選択のコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnchoosercontentsrendered", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the Column Chooser jQuery element.
+					ui.columnChooserElement;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserContentsRendered: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnChooserContentsRendering" cancel="true">
+      <description>
+        <en>Event fired before the contents of the column chooser are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
+        <ja>列選択のコンテンツが描画される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnchoosercontentsrendering", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the Column Chooser jQuery element.
+					ui.columnChooserElement;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserContentsRendering: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnChooserMoving" cancel="true">
+      <description>
+        <en>Event fired every time the column chooser changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the column chooser div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the column chooser div as { top, left } object, relative to the page.</en>
+        <ja>列選択の位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.originalPosition を使用して、ページを基準とした列の選択 DIV の元の位置を { top, left } として取得します。<![CDATA[<br/>]]>			ui.position を使用して、ページを基準とした列の選択 DIV の現在の位置を { top, left } として取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnchoosermoving", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the Column Chooser jQuery element.
+					ui.columnChooserElement;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+
+					// current postion
+					ui.position;
+
+					// previous position
+					ui.originalPosition;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserMoving: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnChooserOpened" cancel="false">
+      <description>
+        <en>Event fired after the column chooser is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
+        <ja>列選択が既に開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnchooseropened", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the Column Chooser jQuery element.
+					ui.columnChooserElement;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserOpened: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnChooserOpening" cancel="true">
+      <description>
+        <en>Event fired before the column chooser is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
+        <ja>Column Chooser が開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnchooseropening", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the Column Chooser jQuery element.
+					ui.columnChooserElement;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserOpening: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnHidden" cancel="false">
+      <description>
+        <en>Event fired after the hiding has been executed and results are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</en>
+        <ja>非表示が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnhidden", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// the index of the column, which is hidden
+					ui.columnIndex;
+
+					// the key of the column, which is hidden
+					ui.columnKey;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnHidden: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnHiding" cancel="true">
+      <description>
+        <en>Event fired before a hiding operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</en>
+        <ja>非表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnhiding", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// the index of the column, which is going to be hidden
+					ui.columnIndex;
+
+					// the key of the column, which is going to be hidden
+					ui.columnKey;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnHiding: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnHidingRefused" cancel="false">
+      <description>
+        <en>Event fired when trying to hide all columns in fixed or unfixed area.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.</en>
+        <ja>固定または固定解除領域ですべての列を非表示するときに発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnKeys を使用して、列キーの配列を取得します。列のキーは文字列の場合のみに値があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnhidingrefused", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// array of column keys, which are refused to hide
+					ui.columnKeys;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnHidingRefused: function(evt, ui){ ... }
+						},
+						{
+							name: "ColumnFixing"
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnShowing" cancel="true">
+      <description>
+        <en>Event fired before a showing operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the shown column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the shown column key.</en>
+        <ja>表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnshowing", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// the index of the column, which is going to be shown
+					ui.columnIndex;
+
+					// the key of the column, which is going to be shown
+					ui.columnKey;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnShowing: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnShowingRefused" cancel="false">
+      <description>
+        <en>Event fired when trying to show column(s) in fixed area and total width of fixed are will be larger than whole grid width.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.</en>
+        <ja>固定領域に列を表示し、固定領域の幅はグリッドの幅より大きい場合に発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnKeys を使用して、列キーの配列を取得します。列のキーは文字列の場合のみに値があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnshowingrefused", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// array of column keys, which are refused to show
+					ui.columnKeys;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnShowingRefused: function(evt, ui){ ... }
+						},
+						{
+							name: "ColumnFixing"
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnShown" cancel="false">
+      <description>
+        <en>Event fired after the showing has been executed and results are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the shown column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the shown column key.</en>
+        <ja>表示が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnshown", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// the index of the column, which is shown
+					ui.columnIndex;
+
+					// the key of the column, which is shown
+					ui.columnKey;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnShown: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="multiColumnHiding" cancel="true">
+      <description>
+        <en>Event fired before a hiding operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnKeys to get array of the hidden column keys. In case when click on Reset button in column chooser then this is an array of column keys.</en>
+        <ja>非表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			非表示される列キーの配列を取得するには ui.columnKeys を使用します。列選択で [リセット] ボタンをクリックする場合、これは列キーの配列です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingmulticolumnhiding", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igGridHiding widget
+					ui.owner;
+
+					// reference to the igGrid widget
+					ui.owner.grid;
+
+					// array of the hidden column keys
+					ui.columnKeys;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+									multiColumnHiding: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="columnChooser" value="ui-dialog ui-draggable ui-resizable ui-iggrid-dialog ui-widget ui-widget-content ui-corner-all">
+      <en>Classes applied to the column chooser element.</en>
+      <ja>列選択要素に適用されるクラス。</ja>
+    </class>
+    <class name="columnChooserContent" value="ui-dialog-content ui-iggrid-columnchooser-content">
+      <en>Classes applied to the column chooser dialog content.</en>
+      <ja>列選択のダイアログ コンテンツに適用されるクラス。</ja>
+    </class>
+    <class name="columnChooserHandleBar" value="ui-iggrid-columnchooser-handlebar">
+      <en>Classes applied to the column chooser handlebar at the bottom.</en>
+      <ja>下部にある列チューザーのハンドルバーに適用されるクラス。</ja>
+    </class>
+    <class name="columnChooserHeaderCaption" value="ui-dialog-titlebar ui-iggrid-columnchooser-caption ui-widget-header ui-corner-top ui-helper-reset ui-helper-clearfix">
+      <en>Classes applied to the column chooser dialog header caption area.</en>
+      <ja>列選択ダイアログのヘッダー キャプション領域に適用されるクラス。</ja>
+    </class>
+    <class name="columnChooserHeaderCaptionTitle" value="ui-dialog-title ui-iggrid-columnchooser-caption-title">
+      <en>Classes applied to the column chooser dialog header caption title.</en>
+      <ja>列選択ダイアログのヘッダー キャプション タイトルに適用されるクラス。</ja>
+    </class>
+    <class name="columnChooserHideButton" value="ui-iggrid-columnchooser-hidebutton">
+      <en>Classes applied to hide button in list item(which shows single column) in column chooser.</en>
+      <ja>列選択の (単一の列を表示する) リスト項目の [非表示] ボタンに適用されるクラス。</ja>
+    </class>
+    <class name="columnChooserItem" value="ui-iggrid-columnchooser-item ui-widget-content">
+      <en>Classes applied to list item(which shows single column) in column chooser.</en>
+      <ja>列選択の (単一の列を表示する) リスト項目に適用されるクラス。</ja>
+    </class>
+    <class name="columnChooserItemHidden" value="ui-iggrid-columnchooser-itemhidden">
+      <en>Classes applied to list item(which shows single column) in column chooser when column is hidden.</en>
+      <ja>列が非表示される場合、列選択の (単一の列を表示する) リスト項目に適用されるクラス。</ja>
+    </class>
+    <class name="columnChooserItemText" value="ui-iggrid-dialog-text">
+      <en>Classes applied to show button in list item(which shows single column) in column chooser.</en>
+      <ja>列選択の (単一の列を表示する) リスト項目の [表示] ボタンに適用されるクラス。</ja>
+    </class>
+    <class name="columnChooserListItems" value="ui-iggrid-columnchooser-listitems">
+      <en>Classes applied to list(which shows all columns) in column chooser.</en>
+      <ja>列選択の (すべての列を表示する) リストに適用されるクラス。</ja>
+    </class>
+    <class name="featureChooserHidingIcon" value="ui-icon ui-iggrid-icon-hide">
+      <en>Classes applied to the feature chooser icon for hiding feature.</en>
+      <ja>非表示機能の機能選択アイコンに適用されるクラス。</ja>
+    </class>
+    <class name="featureChooserModalDialogIcon" value="ui-icon ui-iggrid-icon-column-chooser">
+      <en>Classes applied to the feature chooser icon for column chooser feature.</en>
+      <ja>列選択機能の機能選択アイコンに適用されるクラス。</ja>
+    </class>
+    <class name="hiddenColumnIndicator" value="ui-iggrid-hiding-hiddencolumnindicator">
+      <en>Classes applied to the hidden column indicator in the header.</en>
+      <ja>ヘッダーの非表示の列インジケーターに適用されるクラス。</ja>
+    </class>
+    <class name="hiddenColumnIndicatorMouseOver" value="ui-iggrid-hiding-indicator-mouseover">
+      <en>Classes applied to the hidden column indicator in the header when the mouse is over it.</en>
+      <ja>マウスがその上にある時に、ヘッダーの非表示の列インジケーターに適用されるクラス。</ja>
+    </class>
+    <class name="hiddenColumnIndicatorSelected" value="ui-iggrid-hiding-indicator-selected">
+      <en>Classes applied to the hidden column indicator in the header when it is selected(user has clicked and the dropdown is visible).</en>
+      <ja>選択された (ユーザーがクリックし、ドロップダウンが表示されている) ときに、ヘッダーの非表示の列インジケーターに適用されるクラス。</ja>
+    </class>
+    <class name="hiddenColumnsDropDown" value="ui-iggrid-hiding-dropdown-dialog ui-widget ui-widget-content ui-corner-all">
+      <en>Classes applied to the hidden columns dropdown div.</en>
+      <ja>非表示の列のドロップダウン div に適用されるクラス。</ja>
+    </class>
+    <class name="hiddenColumnsDropDownItem" value="ui-iggrid-hiding-dropdown-ddlistitemicons ui-state-default">
+      <en>Classes applied to the hidden columns dropdown li.</en>
+      <ja>非表示の列のドロップダウン li に適用されるクラス。</ja>
+    </class>
+    <class name="hiddenColumnsDropDownItemHover" value="ui-iggrid-hiding-dropdown-listitem-hover ui-state-active ui-state-hover">
+      <en>Classes applied to the hidden columns dropdown li when hovered.</en>
+      <ja>ホバー状態のときに、非表示の列のドロップダウン li に適用されるクラス。</ja>
+    </class>
+    <class name="hiddenColumnsDropDownItemText" value="ui-iggrid-hiding-dropdown-ddlistitemtext">
+      <en>Classes applied to the hidden columns dropdown span inside the li.</en>
+      <ja>li 内の非表示の列のドロップダウン スパンに適用されるクラス。</ja>
+    </class>
+    <class name="hiddenColumnsDropDownList" value="ui-iggrid-hiding-dropdown-list ui-menu">
+      <en>Classes applied to the hidden columns dropdown ul.</en>
+      <ja>非表示の列のドロップダウン ul に適用されるクラス。</ja>
+    </class>
+    <class name="hidingHeaderIndicator" value="ui-iggrid-hiding-indicator">
+      <en>Classes applied to the hiding header icon.</en>
+      <ja>非表示のヘッダー アイコンに適用されるクラス。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>
+        <en>Destroys the hiding widget.</en>
+        <ja>非表示ウィジェットを破棄します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridHiding("destroy");
+			 ]]></codeSamples>
+    </method>
+    <method name="hideColumn">
+      <description>
+        <en>Hides a visible column. If the column is hidden the method does nothing.<![CDATA[<br/>]]>			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</en>
+        <ja>表示される列を非表示にします。列が非表示の場合、このメソッドは何もしません。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。ランタイム エラーを発生する場合があります。エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Hide column with columnIndex 0
+				$(".selector").igGridHiding("hideColumn", 0);
+
+				//Hide multicolumnheader with key 'Root'
+				$(".selector").igGridHiding("hideColumn", 'Root', true);
+
+				//Hide column with key 'Name' with a callback function which executes after the column is hidden (hiding column operation is asynchronous)
+				$(".selector").igGridHiding("hideColumn", 'Name', false, function () {
+					// Custom code which executes after the hide column operation is complete.
+				});
+			 ]]></codeSamples>
+      <param name="column" type="object" optional="false">
+        <en>			An identifier for the column. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.</en>
+        <ja>			列の識別子。数が提供した場合、列インデックスとして使用され、文字列が提供した場合、列キーとして使用されます。</ja>
+      </param>
+      <param name="isMultiColumnHeader" type="bool" optional="true">
+        <en>			If it is true then the column is of type multicolumnheader. An identifier for the column should be of type string.</en>
+        <ja>			true お場合、列は multicolumnheader タイプです。列の識別子は文字列タイプです。</ja>
+      </param>
+      <param name="callback" type="function" optional="true">
+        <en>			Specifies a custom function to be called when the column is hidden(optional).</en>
+        <ja>			列を非表示したときに呼び出すカスタム関数を指定します (オプション)。</ja>
+      </param>
+    </method>
+    <method name="hideColumnChooser">
+      <description>
+        <en>Hides the Column Chooser dialog. If it is not visible the method does nothing.</en>
+        <ja>列選択ダイアログを非表示にします。非表示の場合、メソッドは何も行いません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridHiding("hideColumnChooser");
+			 ]]></codeSamples>
+    </method>
+    <method name="hideMultiColumns">
+      <description>
+        <en>Hides visible columns specified by the array. If the column is hidden the method does nothing.<![CDATA[<br/>]]>			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</en>
+        <ja>配列によって指定される表示列を非表示にします。列が非表示の場合、このメソッドは何もしません。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。ランタイム エラーを発生する場合があります。エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// the parameter is an array of the column keys
+				$(".selector").igGridHiding("hideMultiColumns", ['FirstName', 'Address', 'PhoneNumber'] );
+
+				// the parameter is an array of the column index
+				$(".selector").igGridHiding("hideMultiColumns", [1, 3, 4] );
+
+				// the parameters are an array of column keys and a callback function which executes after the columns are hidden
+				$(".selector").igGridHiding("hideMultiColumns", ['FirstName', 'Address', 'PhoneNumber'], function () {
+					// Custom code which executes after the hide columns operation is complete.
+				});
+			 ]]></codeSamples>
+      <param name="columns" type="array" optional="false">
+        <en>			An array of identifiers for the columns. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.</en>
+        <ja>			列の識別子の配列。数が提供した場合、列インデックスとして使用され、文字列が提供した場合、列キーとして使用されます。</ja>
+      </param>
+      <param name="callback" type="function" optional="true">
+        <en>			Specifies a custom function to be called when all columns are hidden(optional).</en>
+        <ja>			すべての列が非表示したときに呼び出すカスタム関数を指定します (オプション)。</ja>
+      </param>
+    </method>
+    <method name="isToRenderButtonReset">
+      <description>
+        <en>Gets whether the reset button in the column chooser dialog is to be rendered or not.</en>
+        <ja>
+        列チューザー ダイアログのリセット ボタンが描画されるかどうかを取得します。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridHiding("isToRenderButtonReset");
+			 ]]></codeSamples>
+    </method>
+    <method name="removeColumnChooserResetButton">
+      <description>
+        <en>Remove Reset button in column chooser modal dialog.</en>
+        <ja>列選択のモーダル ダイアログから [リセット] ボタンを削除します</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridHiding("removeColumnChooserResetButton");
+			 ]]></codeSamples>
+    </method>
+    <method name="renderColumnChooserResetButton">
+      <description>
+        <en>Renders the Reset button in the Column Chooser dialog.</en>
+        <ja>
+        列チューザー ダイアログのリセット ボタンを描画します。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridHiding("renderColumnChooserResetButton");
+			 ]]></codeSamples>
+    </method>
+    <method name="resetHidingColumnChooser">
+      <description>
+        <en>Reset hidden/shown column to initial state of dialog(when it is opened).</en>
+        <ja>非表示 / 表示した列を、ダイアログの初期状態 (開いた状態) にリセットします 。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridHiding("resetHidingColumnChooser");
+			 ]]></codeSamples>
+    </method>
+    <method name="showColumn">
+      <description>
+        <en>Shows a hidden column. If the column is not hidden the method does nothing.<![CDATA[<br/>]]>			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</en>
+        <ja>非表示の列を表示します。列が非表示でない場合、このメソッドは何もしません。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。ランタイム エラーを発生する場合があります。エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Show column with columnIndex 0
+				$(".selector").igGridHiding("showColumn", 0);
+
+				//Show multicolumnheader with key 'Root'
+				$(".selector").igGridHiding("showColumn", 'Root', true);
+
+				//Show column with key 'Name' with a callback function which executes after the column is shown (showing column operation is asynchronous)
+				$(".selector").igGridHiding("showColumn", 'Name', false, function () {
+					// Custom code which executes after the show column operation is complete.
+				});
+			 ]]></codeSamples>
+      <param name="column" type="object" optional="false">
+        <en>			An identifier for the column. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.</en>
+        <ja>			列の識別子。数が提供した場合、列インデックスとして使用され、文字列が提供した場合、列キーとして使用されます。</ja>
+      </param>
+      <param name="isMultiColumnHeader" type="bool" optional="true">
+        <en>			If it is true then the column is of type multicolumnheader. An identifier for the column should be of type string.</en>
+        <ja>			true の場合、列は multicolumnheader タイプです。列の識別子は文字列タイプです。</ja>
+      </param>
+      <param name="callback" type="function" optional="true">
+        <en>			Specifies a custom function to be called when the column(s) is shown(optional).</en>
+        <ja>			列が表示したときに呼び出すカスタム関数を指定します (オプション)。</ja>
+      </param>
+    </method>
+    <method name="showColumnChooser">
+      <description>
+        <en>Shows the Column Chooser dialog. If it is visible the method does nothing.</en>
+        <ja>列選択ダイアログを表示します。表示されている場合、メソッドは何も行いません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridHiding("showColumnChooser");
+			 ]]></codeSamples>
+    </method>
+    <method name="showMultiColumns">
+      <description>
+        <en>Show visible columns specified by the array. If the column is shown the method does nothing.<![CDATA[<br/>]]>			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</en>
+        <ja>配列によって指定される表示列を表示にします。列が表示される場合、このメソッドは何もしません。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。ランタイム エラーを発生する場合があります。エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// the parameter is an array of the column keys
+				$(".selector").igGridHiding("showMultiColumns", ['FirstName', 'Address', 'PhoneNumber'] );
+
+				// the parameter is an array of the column index
+				$(".selector").igGridHiding("showMultiColumns", [1, 3, 4] );
+
+				// the parameters are an array of column keys and a callback function which executes after the columns are shown
+				$(".selector").igGridHiding("showMultiColumns", ['FirstName', 'Address', 'PhoneNumber'], function () {
+					// Custom code which executes after the show columns operation is complete.
+				});
+			 ]]></codeSamples>
+      <param name="columns" type="array" optional="false">
+        <en>			An array of identifiers for the columns. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.</en>
+        <ja>			列の識別子の配列。数が提供した場合、列インデックスとして使用され、文字列が提供した場合、列キーとして使用されます。</ja>
+      </param>
+      <param name="callback" type="function" optional="true">
+        <en>			Specifies a custom function to be called when all columns are shown(optional).</en>
+        <ja>			すべての列が表示したときに呼び出すカスタム関数を指定します (オプション)。</ja>
+      </param>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.mouseWrapper" version="">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja />
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.2.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="cancel" type="string" defValue=":input,option">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="delay" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="distance" type="number" defValue="1">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="capture" cancel="false">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="drag" cancel="false">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="start" cancel="false">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="stop" cancel="false">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <methods>
+    <method name="destroy">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,452 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igTreeGridMultiColumnHeaders" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description><![CDATA[
+      <p>The igTreeGrid includes the multi-column headers feature which provides header grouping that integrates with the Hiding, Resizing and ColumnMoving features. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+      <p>
+          <a href="http://www.igniteui.com/help/igtreegrid-overview" target="_blank">Click here for more information on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igGrid control read,
+          <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.
+      </p>
+    ]]></description>
+      <screenshot src="images/igTreeGridMultiColumnHeaders.png" />
+      <codeSamples><![CDATA[ 
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+            <script src="js/infragistics.lob.js" type="text/javascript"></script>
+
+            <script type="text/javascript">
+                var employees = [
+                    { "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller" },
+                    { "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith" },
+                    { "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio" },
+                    { "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan" },
+
+                    // Andrew Fuller's direct reports
+                    { "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling" },
+                    { "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan" },
+                    { "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock" },
+                    { "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama" },
+
+                    // Janet Leverling's direct reports
+                    { "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth" },
+                    { "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis" },
+                    { "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King" },
+
+                    // Nancy Davolio's direct reports
+                    { "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis" },
+                    { "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida" },
+                    { "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes" },
+
+                    // Steve Buchanan's direct reports
+                    { "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia" },
+                    { "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau" },
+
+                    // Lacota Mufutau's direct reports
+                    { "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott" },
+                    { "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross" },
+                    { "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez" },
+
+                    // Dane Rodriquez's direct reports
+                    { "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester" },
+                    { "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis" },
+
+                    // Bernard Jarvis' direct report
+                    { "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson" }
+                ];
+
+               $(function () {
+                   $("#treegrid").igTreeGrid({
+                       dataSource: employees,
+                       primaryKey: "employeeId",
+                       foreignKey: "supervisorId",
+                       autoGenerateColumns: false,
+                       columns: [
+                            { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                            {
+                                headerText: "Name", key: "fullName", datatype: "string", group: [
+                                    { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                                    { headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+                                ]
+                            }],
+                       featues: [{
+                           name: "MultiColumnHeaders"
+                       }]
+                   });
+               });
+            </script>
+        </head>
+        <body>
+            <table id="treegrid"></table>
+        </body>
+        </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igTreeGrid Overview" src="http://www.igniteui.com/help/igtreegrid-overview" />
+        <link title="Features Overview (igTreeGrid)" src="http://www.igniteui.com/help/igtreegrid-features-overview" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[
+      <p>igTreeGrid で複数列ヘッダー機能があります。非表示、サイズ変更、および列移動機能と結合するヘッダー グループ化を提供します。この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>
+      <p>
+          <a href="http://jp.igniteui.com/help/igtreegrid-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください</a>。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+          <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">「Ignite UI で JavaScript リソースを使用する」</a>および<a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">「Ignite UI のスタイル設定とテーマ」</a>を参照してください。
+      </p>
+    ]]></description>
+      <screenshot src="images/igTreeGridMultiColumnHeaders.png" />
+      <codeSamples><![CDATA[ 
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+            <script src="js/infragistics.lob.js" type="text/javascript"></script>
+
+            <script type="text/javascript">
+                var employees = [
+                    { "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller" },
+                    { "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith" },
+                    { "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio" },
+                    { "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan" },
+
+                    // Andrew Fuller's direct reports
+                    { "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling" },
+                    { "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan" },
+                    { "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock" },
+                    { "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama" },
+
+                    // Janet Leverling's direct reports
+                    { "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth" },
+                    { "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis" },
+                    { "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King" },
+
+                    // Nancy Davolio's direct reports
+                    { "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis" },
+                    { "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida" },
+                    { "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes" },
+
+                    // Steve Buchanan's direct reports
+                    { "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia" },
+                    { "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau" },
+
+                    // Lacota Mufutau's direct reports
+                    { "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott" },
+                    { "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross" },
+                    { "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez" },
+
+                    // Dane Rodriquez's direct reports
+                    { "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester" },
+                    { "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis" },
+
+                    // Bernard Jarvis' direct report
+                    { "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson" }
+                ];
+
+               $(function () {
+                   $("#treegrid").igTreeGrid({
+                       dataSource: employees,
+                       primaryKey: "employeeId",
+                       foreignKey: "supervisorId",
+                       autoGenerateColumns: false,
+                       columns: [
+                            { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                            {
+                                headerText: "Name", key: "fullName", datatype: "string", group: [
+                                    { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                                    { headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+                                ]
+                            }],
+                       featues: [{
+                           name: "MultiColumnHeaders"
+                       }]
+                   });
+               });
+            </script>
+        </head>
+        <body>
+            <table id="treegrid"></table>
+        </body>
+        </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igTreeGrid の概要" src="http://jp.igniteui.com/help/igtreegrid-overview" />
+        <link title="機能の概要 (igTreeGrid)" src="http://jp.igniteui.com/help/igtreegrid-features-overview" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.treegrid.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.grid.multicolumnheaders.js</dependency>
+  </dependencies>
+  <options>
+    <option name="inherit" type="bool" defValue="false" inherited="true">
+      <description>
+        <en>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</en>
+        <ja>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="groupCollapsed" cancel="false" inherited="true">
+      <description>
+        <en>Event fired after the group collapsing has been executed and results are rendered.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is collapsed.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being collapsed (th).</en>
+        <ja>グループの縮小が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、縮小されたグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、縮小されている列の jQuery オブジェクト (th) への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridmulticolumnheadersgroupcollapsed", function (evt, ui) {
+					// return the triggered event
+					evt;
+
+					// a reference to the igTreeGridMultiColumnHeaders widget
+					ui.owner;
+
+					// the column object for the current group that is collapsed
+					ui.column;
+
+					// a reference to the jQuery object for the column being collapsed (th)
+					ui.element
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "MultiColumnHeaders",
+							groupCollapsed: function (evt, ui) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="groupCollapsing" cancel="true" inherited="true">
+      <description>
+        <en>Event fired before a group collapsing operation is executed.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is collapsing.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being collapsing (th).</en>
+        <ja>グループの縮小操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、縮小されているグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、縮小されている列の jQuery オブジェクト (th) への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridmulticolumnheadersgroupcollapsing", function (evt, ui) {
+					// return the triggered event
+					evt;
+
+					// a reference to the igTreeGridMultiColumnHeaders widget
+					ui.owner;
+
+					// the column object for the current group that is collapsing
+					ui.column;
+
+					// a reference to the jQuery object for the column being collapsing (th)
+					ui.element
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "MultiColumnHeaders",
+							groupCollapsing: function (evt, ui) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="groupExpanded" cancel="false" inherited="true">
+      <description>
+        <en>Event fired after the group expanding has been executed and results are rendered.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is expanded.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being expanded (th).</en>
+        <ja>グループの展開が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、展開されたグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、展開されている列の jQuery オブジェクト (th) への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridmulticolumnheadersgroupexpanded", function (evt, ui) {
+					// return the triggered event
+					evt;
+
+					// a reference to the igTreeGridMultiColumnHeaders widget
+					ui.owner;
+
+					// the column object for the current group that is expanded
+					ui.column;
+
+					// a reference to the jQuery object for the column being expanded (th)
+					ui.element
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "MultiColumnHeaders",
+							groupExpanded: function (evt, ui) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="groupExpanding" cancel="true" inherited="true">
+      <description>
+        <en>Event fired before a group expanding operation is executed.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is expanding.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being expanded (th).</en>
+        <ja>グループの展開操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、展開されているグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、展開されている列の jQuery オブジェクト (th) への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridmulticolumnheadersgroupexpanded", function (evt, ui) {
+					// return the triggered event
+					evt;
+
+					// a reference to the igTreeGridMultiColumnHeaders widget
+					ui.owner;
+
+					// the column object for the current group that is expanding
+					ui.column;
+
+					// a reference to the jQuery object for the column being expanded (th)
+					ui.element
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "MultiColumnHeaders",
+							groupExpanded: function (evt, ui) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="collapsedHeaderIndicator" value="ui-iggrid-multiheader-collapsed">
+      <en>Classes applied to collapsed header button.</en>
+      <ja>縮小された [ヘッダー] ボタンに適用されるクラス。</ja>
+    </class>
+    <class name="collapsibleIndicatorContainer" value="ui-iggrid-indicatorcontainer ui-iggrid-collapsibleindicatorcontainer">
+      <en>Classes applied to the container of the collapsible header button.</en>
+      <ja>縮小可能な [ヘッダー] ボタンのコンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="expandedHeaderIndicator" value="ui-iggrid-multiheader-expanded">
+      <en>Classes applied to expanded header button.</en>
+      <ja>展開済み [ヘッダー] ボタンに適用されるクラス。</ja>
+    </class>
+    <class name="multiHeaderCell" value="ui-iggrid-multiheader-cell">
+      <en>Classes applied to the multi-column header cell(group header cell which has children in the multi-column headers).</en>
+      <ja>複数列ヘッダー セル (複数列ヘッダーに子があるグループ ヘッダー セル) に適用されるクラス。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="collapseGroup" inherited="true">
+      <description>
+        <en>Collapses an expanded group. If the group is collapsed, the method does nothing.<![CDATA[<br/>]]>            Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</en>
+        <ja>展開されたグループを縮小します。 グループが縮小される場合、このメソッドは何もしません。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。 ランタイム エラーを発生する場合があります。 エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridMultiColumnHeaders("collapseGroup", "groupKey");
+			 ]]></codeSamples>
+      <param name="groupKey" type="string" optional="false">
+        <en>Group key.</en>
+        <ja>グループのキー。</ja>
+      </param>
+      <param name="callback" type="function" optional="true">
+        <en>Specifies a custom function to be called when the group is collapsed.</en>
+        <ja>グループを縮小したときに呼び出すカスタム関数を指定します。</ja>
+      </param>
+    </method>
+    <method name="destroy">
+      <description>
+        <en />
+        <ja>複数列ウィジェットを破棄します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igTreeGridHiding("destroy");
+		 ]]></codeSamples>
+    </method>
+    <method name="expandGroup" inherited="true">
+      <description>
+        <en>Expands a collapsed group. If the group is expanded, the method does nothing.<![CDATA[<br/>]]>            Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</en>
+        <ja>縮小されたグループを展開します。 グループが展開される場合、このメソッドは何もしません。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。 ランタイム エラーを発生する場合があります。 エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridMultiColumnHeaders("expandGroup", "groupKey");
+			 ]]></codeSamples>
+      <param name="groupKey" type="string" optional="false">
+        <en>			Group key.</en>
+        <ja>			グループのキー。</ja>
+      </param>
+      <param name="callback" type="function" optional="true">
+        <en>Specifies a custom function to be called when the group is expanded.</en>
+        <ja>グループを展開したときに呼び出すカスタム関数を指定します。</ja>
+      </param>
+    </method>
+    <method name="getMultiColumnHeaders" inherited="true">
+      <description>
+        <en>Returns multicolumn headers array. if there aren"t multicolumn headers returns undefined.</en>
+        <ja>複数ヘッダーの配列を返します。複数ヘッダーがない場合、undefined を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var columns = $(".selector").igTreeGridMultiColumnHeaders("getMultiColumnHeaders");
+			 ]]></codeSamples>
+      <returns returnType="array">
+        <en>				array of columns.</en>
+        <ja>				列の配列。</ja>
+      </returns>
+    </method>
+    <method name="toggleGroup" inherited="true">
+      <description>
+        <en>Toggles a collapsible group.<![CDATA[<br/>]]>            Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</en>
+        <ja>グループを切り替えます。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。 ランタイム エラーを発生する場合があります。 エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridMultiColumnHeaders("toggleGroup", "groupKey");
+			 ]]></codeSamples>
+      <param name="groupKey" type="string" optional="false">
+        <en>Group key.</en>
+        <ja>グループのキー。</ja>
+      </param>
+      <param name="callback" type="function" optional="true">
+        <en>Specifies a custom function to be called when the group is toggled.</en>
+        <ja>グループを切り替えたときに呼び出すカスタム関数を指定します。</ja>
+      </param>
+    </method>
+  </methods>
+</widget>

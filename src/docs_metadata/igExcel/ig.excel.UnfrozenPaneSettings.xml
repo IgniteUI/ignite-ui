@@ -1,0 +1,302 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.UnfrozenPaneSettings" version="">
+  <overview>
+    <en>
+      <description>Class which controls the way unfrozen panes are arranged and used for a worksheet.</description>
+      <remarks><![CDATA[<p class="note">
+    <B>Note:</B> Frozen and unfrozen panes cannot be used simultaneously, so depending whether the panes are 
+    frozen or unfrozen, these settings may not be used or saved.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="panesAreFrozen" overloadId="0" />
+        <seealso type="ig.excel.FrozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>固定されていないペインがワークシートで整理および使用される方法を制御するクラス。</description>
+      <remarks><![CDATA[<p class="note">
+    <B>注:</B> 固定されたペインと固定されていないペインは同時に使用できないので、ペインが固定されているどうかによって、これらの設定が使用されない、または保存されない場合があります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="panesAreFrozen" overloadId="0" />
+        <seealso type="ig.excel.FrozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="firstColumnInLeftPane" overloadId="0">
+      <description>
+        <en>Gets the first visible column in the left pane(s) of the worksheet.</en>
+        <ja>ワークシートの左ペインの最初の表示可能な列を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This affects the scroll position for the left pane(s) of the worksheet and is used regardless of whether or not the 
+    worksheet is split vertically.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これはワークシートの左ペインのスクロール位置に影響を及ぼし、ワークシートが垂直方向に分割されるかどうかに関係なく使用されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[The assigned value is outside the valid column range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></en>
+          <ja><![CDATA[指定した値は有効な列範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> よりも 1 つ小さい)。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The zero-based index of the first visible column in the left pane(s).</en>
+        <ja>左ペインの最初の表示可能な列の 0 で始まるインデックス。</ja>
+      </returns>
+    </method>
+    <method name="firstColumnInLeftPane" overloadId="1">
+      <description>
+        <en>Sets the first visible column in the left pane(s) of the worksheet.</en>
+        <ja>ワークシートの左ペインの最初の表示可能な列を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This affects the scroll position for the left pane(s) of the worksheet and is used regardless of whether or not the 
+    worksheet is split vertically.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これはワークシートの左ペインのスクロール位置に影響を及ぼし、ワークシートが垂直方向に分割されるかどうかに関係なく使用されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[The assigned value is outside the valid column range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></en>
+          <ja><![CDATA[指定した値は有効な列範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> よりも 1 つ小さい)。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The zero-based index of the first visible column in the left pane(s).</en>
+        <ja>左ペインの最初の表示可能な列の 0 で始まるインデックス。</ja>
+      </returns>
+    </method>
+    <method name="firstRowInTopPane" overloadId="0">
+      <description>
+        <en>Gets the first visible row in the top pane(s) of the worksheet.</en>
+        <ja>ワークシートの上ペインの最初の表示可能な行を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This affects the scroll position for the top pane(s) of the worksheet and is used regardless of whether or not 
+    the worksheet is split horizontally.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これはワークシートの上ペインのスクロール位置に影響を及ぼし、ワークシートが水平方向に分割されるかどうかに関係なく使用されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[The assigned value is outside the valid row range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></en>
+          <ja><![CDATA[指定した値は有効な行範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> よりも 1 つ小さい)。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The zero-based index of the first visible row in the top pane(s).</en>
+        <ja>上ペインの最初の表示可能な行の 0 で始まるインデックス。</ja>
+      </returns>
+    </method>
+    <method name="firstRowInTopPane" overloadId="1">
+      <description>
+        <en>Sets the first visible row in the top pane(s) of the worksheet.</en>
+        <ja>ワークシートの上ペインの最初の表示可能な行を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This affects the scroll position for the top pane(s) of the worksheet and is used regardless of whether or not 
+    the worksheet is split horizontally.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これはワークシートの上ペインのスクロール位置に影響を及ぼし、ワークシートが水平方向に分割されるかどうかに関係なく使用されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[The assigned value is outside the valid row range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></en>
+          <ja><![CDATA[指定した値は有効な行範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> よりも 1 つ小さい)。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The zero-based index of the first visible row in the top pane(s).</en>
+        <ja>上ペインの最初の表示可能な行の 0 で始まるインデックス。</ja>
+      </returns>
+    </method>
+    <method name="leftPaneWidth" overloadId="0">
+      <description>
+        <en>Gets the width of the left pane in twips (1/20th of a point).</en>
+        <ja>左ペインの幅をトゥイップで取得します（ポイントの 1/20）。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If this value is zero, the left pane occupies the entire visible area of the worksheet.
+    Otherwise, the left pane occupies the specified width and the right pane occupies
+    the remaining area of the worksheet.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    値がゼロの場合、左ペインはワークシートの表示可能なすべての領域を占有します。
+    そうでなければ、左ペインは指定した幅を占有し、右ペインはワークシートの残りの領域を占有します。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>Thrown when the width specified is outside the valid width range (0 to 65535).</en>
+          <ja>指定した幅が有効な幅の範囲（0 から 65535）の外である場合はスローされます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The width of the left pane, or zero if there is no horizontal pane split.</en>
+        <ja>左ペインの幅、または水平のペイン分割がなければゼロ。</ja>
+      </returns>
+    </method>
+    <method name="leftPaneWidth" overloadId="1">
+      <description>
+        <en>Sets the width of the left pane in twips (1/20th of a point).</en>
+        <ja>左ペインの幅をトゥイップで設定します（ポイントの 1/20）。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If this value is zero, the left pane occupies the entire visible area of the worksheet.
+    Otherwise, the left pane occupies the specified width and the right pane occupies
+    the remaining area of the worksheet.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    値がゼロの場合、左ペインはワークシートの表示可能なすべての領域を占有します。
+    そうでなければ、左ペインは指定した幅を占有し、右ペインはワークシートの残りの領域を占有します。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>Thrown when the width specified is outside the valid width range (0 to 65535).</en>
+          <ja>指定した幅が有効な幅の範囲（0 から 65535）の外である場合はスローされます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The width of the left pane, or zero if there is no horizontal pane split.</en>
+        <ja>左ペインの幅、または水平のペイン分割がなければゼロ。</ja>
+      </returns>
+    </method>
+    <method name="resetCore">
+      <description>
+        <en>Resets the unfrozen pane settings to their defaults.</en>
+        <ja>固定されていないペイン設定をデフォルトにリセットします。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank worksheet.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="topPaneHeight" overloadId="0">
+      <description>
+        <en>Gets the height of the top pane in twips (1/20th of a point).</en>
+        <ja>上ペインの高さをトゥイップで取得します (ポイントの 1/20)。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If this value is zero, the top pane occupies the entire visible area of the worksheet.
+    Otherwise, the top pane occupies the specified height and the bottom pane occupies
+    the remaining area of the worksheet.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    値がゼロの場合、上ペインはワークシートの表示可能なすべての領域を占有します。
+    そうでなければ、上ペインは指定した高さを占有し、下ペインはワークシートの残りの領域を占有します。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>Thrown when the height specified is outside the valid height range (0 to 65535).</en>
+          <ja>指定した高さが有効な高さの範囲（0 から 65535）の外である場合はスローされます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The height of the top pane, or zero if there is no vertical pane split.</en>
+        <ja>上ペインの高さ、または垂直のペイン分割がなければゼロ。</ja>
+      </returns>
+    </method>
+    <method name="topPaneHeight" overloadId="1">
+      <description>
+        <en>Sets the height of the top pane in twips (1/20th of a point).</en>
+        <ja>上ペインの高さをトゥイップで設定します (ポイントの 1/20)。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If this value is zero, the top pane occupies the entire visible area of the worksheet.
+    Otherwise, the top pane occupies the specified height and the bottom pane occupies
+    the remaining area of the worksheet.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    値がゼロの場合、上ペインはワークシートの表示可能なすべての領域を占有します。
+    そうでなければ、上ペインは指定した高さを占有し、下ペインはワークシートの残りの領域を占有します。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>Thrown when the height specified is outside the valid height range (0 to 65535).</en>
+          <ja>指定した高さが有効な高さの範囲（0 から 65535）の外である場合はスローされます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The height of the top pane, or zero if there is no vertical pane split.</en>
+        <ja>上ペインの高さ、または垂直のペイン分割がなければゼロ。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

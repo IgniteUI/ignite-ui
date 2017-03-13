@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.Measure" version="">
+  <overview>
+    <en>
+      <description>
+      Represents a measure within a cube.
+    </description>
+      <screenshot src="images/clear.png" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll",
+                catalog: "Adventure Works DW Standard Edition",
+                cube: "Adventure Works"
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                // get given measure by its unique name
+                var mInternetTaxAmount = dataSource.getMeasure("[Measures].[Internet Tax Amount]");
+            });
+        });            
+    </script>
+</head>
+<body>
+</body>
+</html>    
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igOlapXmlaDataSource Overview" src="http://www.igniteui.com/help/igolapxmladatasource-overview" />
+        <link title="igOlapFlatDataSource Overview" src="http://www.igniteui.com/help/igolapflatdatasource-overview" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>キューブ内のメジャーを表します。</description>
+      <screenshot src="images/clear.png" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll",
+                catalog: "Adventure Works DW Standard Edition",
+                cube: "Adventure Works"
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                // get given measure by its unique name
+                var mInternetTaxAmount = dataSource.getMeasure("[Measures].[Internet Tax Amount]");
+            });
+        });            
+    </script>
+</head>
+<body>
+</body>
+</html>    
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igOlapXmlaDataSource の概要" src="http://jp.igniteui.com/help/igolapxmladatasource-overview" />
+        <link title="igOlapFlatDataSource の概要" src="http://jp.igniteui.com/help/igolapflatdatasource-overview" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <methods>
+    <method name="aggregatorType">
+      <description>
+        <en>Returns the aggregator type that identifies how a measure was derived. It is a value from the $.ig.AggregatorType enumeration.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.unknown = 0;<![CDATA[<br/>]]>            The aggregated function is undefined.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.sum = 1;<![CDATA[<br/>]]>            The aggregated function adds all values.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.count = 2;<![CDATA[<br/>]]>            The aggregated function will count the number of the values.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.min = 3;<![CDATA[<br/>]]>            The aggregated function will returns the smallest value.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.max = 4;<![CDATA[<br/>]]>            The aggregated function will returns the largest value.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.average = 5;<![CDATA[<br/>]]>            The aggregated function will returns the average of cells value.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.variance = 6;<![CDATA[<br/>]]>            The aggregated function will estimates variance based on the sample.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.std = 7;<![CDATA[<br/>]]>            The aggregated function will estimates the standart deviation based on sample.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.distinctCount = 8;<![CDATA[<br/>]]>            The aggregated function will returns the number of distinct, nonempty tuples in a set.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.none = 9;<![CDATA[<br/>]]>            No aggregation performed.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.averageOfChildren = 10;<![CDATA[<br/>]]>            The aggregated function will returns the average of the measure's children.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.firstNonEmpty = 13;<![CDATA[<br/>]]>            The aggregated function will returns the measure's first nonempty member.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.lastNonEmpty = 14;<![CDATA[<br/>]]>            The aggregated function will returns the measure's last nonempty member.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.byAccount = 15;<![CDATA[<br/>]]>            Aggregated by the aggregation function associated with the specified account type of an attribute in an account dimension.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.AggregatorType.prototype.calculated = 127;<![CDATA[<br/>]]>            The aggregated function will returns the result derived from a formula.</en>
+        <ja>メジャーが取得される方法を識別するアグリゲーター タイプを返します。$.ig.AggregatorType 列挙型の値。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.unknown = 0;<![CDATA[<br/>]]>集計関数が未定義です。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.sum = 1;<![CDATA[<br/>]]>集計関数はすべての値を追加します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.count = 2;<![CDATA[<br/>]]>集計関数は値の数を計算します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.min = 3;<![CDATA[<br/>]]>集計関数は最小値を返します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.max = 4;<![CDATA[<br/>]]>集計関数は最大値を返します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.average = 5;<![CDATA[<br/>]]>集計関数はセル値の平均値を返します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.variance = 6;<![CDATA[<br/>]]>集計関数はサンプルに基づいてバリアンスを計算します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.std = 7;<![CDATA[<br/>]]>集計関数はサンプルに基づいて標準偏差を計算します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.distinctCount = 8;<![CDATA[<br/>]]>集計関数は、個別の空以外のタプルの数をセットで返します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.none = 9;<![CDATA[<br/>]]>実行された集計はありません。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.averageOfChildren = 10;<![CDATA[<br/>]]>集計関数はメジャーの子の平均値を返します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.firstNonEmpty = 13;<![CDATA[<br/>]]>集計関数はメジャーの最初の空以外のメンバーを返します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.lastNonEmpty = 14;<![CDATA[<br/>]]>集計関数はメジャーの最後の空以外のメンバーを返します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.byAccount = 15;<![CDATA[<br/>]]>アカウント ディメンションで属性の指定されたアカウントタイプに関連付けられた集計関数によって集計されます。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.AggregatorType.prototype.calculated = 127;<![CDATA[<br/>]]>集計関数は数式から派生した結果を返します。<![CDATA[]]></ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>A value from the $.ig.AggregatorType enumeration.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="caption">
+      <description>
+        <en>Returns the caption of the measure used when displaying the name of the measure to the user.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The caption of the measure.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="defaultFormatString">
+      <description>
+        <en>Returns the default format string for the measure.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The default format string for the measure.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="description">
+      <description>
+        <en>Returns a user-friendly description of the measure.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The description of the measure.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="measureDisplayFolder">
+      <description>
+        <en>Returns the measure display folder path to be used when displaying the measure in the user interface. <![CDATA[<br/>]]>            Folder names will be separated by a semicolon (;). Nested folders are indicated by a backslash (\).</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The measure display folder path.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="measureGroupName">
+      <description>
+        <en>Returns the name of the measure group this measure belongs to.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The name of the measure group.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="name">
+      <description>
+        <en>Returns the name of the measure.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The name of the measure.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="uniqueName">
+      <description>
+        <en>Returns the unique name of the measure.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The unique name of the measure.</en>
+        <ja />
+      </returns>
+    </method>
+  </methods>
+</class>

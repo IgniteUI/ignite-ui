@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetProtectedSelectionMode" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Enumeration used to indicate which cells may be selected when the Worksheet is protected.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetProtection" method="selectionMode" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>Worksheet が保護される場合、選択可能なセルを示すための列挙体。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetProtection" method="selectionMode" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allCells" type="ig.excel.WorksheetProtectedSelectionMode" isStatic="true" defValue="0">
+      <description>
+        <en>All cells including locked cells may be selected.</en>
+        <ja>ロックされたセルを含んですべてのセルは選択可能です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="noCells" type="ig.excel.WorksheetProtectedSelectionMode" isStatic="true" defValue="2">
+      <description>
+        <en>The selection cannot be change.</en>
+        <ja>選択は変更できません。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="unlockedCells" type="ig.excel.WorksheetProtectedSelectionMode" isStatic="true" defValue="1">
+      <description>
+        <en>Only cells that are unlocked may be selected via the keyboard or mouse. Note a cell that is locked may be selected if a range selection is created between 2 unlocked cells.</en>
+        <ja>ロック解除されたセルのみはキーボードまたはマウスによって選択可能です。2 つのロック解除されたセルの間に範囲選択が作成された場合、ロックされたセルは選択可能です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

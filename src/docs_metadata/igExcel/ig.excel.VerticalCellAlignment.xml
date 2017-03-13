@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.VerticalCellAlignment" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Enumeration for vertical alignment styles. Default value is used in property override situations.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>垂直方向の配置スタイルの列挙体。プロパティをオーバーライドする状況では、Default値を使用します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="bottom" type="ig.excel.VerticalCellAlignment" isStatic="true" defValue="2">
+      <description>
+        <en>Bottom alignment.</en>
+        <ja>下詰め</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="center" type="ig.excel.VerticalCellAlignment" isStatic="true" defValue="1">
+      <description>
+        <en>Center alignment.</en>
+        <ja>中央揃え</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="default" type="ig.excel.VerticalCellAlignment" isStatic="true" defValue="-1">
+      <description>
+        <en>Use the current default.</en>
+        <ja>現在のデフォルトを使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="distributed" type="ig.excel.VerticalCellAlignment" isStatic="true" defValue="4">
+      <description>
+        <en>Distributed alignment.</en>
+        <ja>分散型の配置です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="justify" type="ig.excel.VerticalCellAlignment" isStatic="true" defValue="3">
+      <description>
+        <en>Justify alignment.</en>
+        <ja>両端揃え</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="top" type="ig.excel.VerticalCellAlignment" isStatic="true" defValue="0">
+      <description>
+        <en>Top alignment.</en>
+        <ja>上詰め</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

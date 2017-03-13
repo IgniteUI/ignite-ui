@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetTableColumnCollection" version="">
+  <overview>
+    <en>
+      <description><![CDATA[A read-only collection of all <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> instances which exist in a <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="columns" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.WorksheetTable.html">WorksheetTable</a> に存在する全 <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> インスタンスの読み取り専用コレクション。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="columns" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="contains">
+      <description>
+        <en><![CDATA[Determines whether the specified <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> is in the collection.]]></en>
+        <ja><![CDATA[指定した <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> がこのコレクションに含まれているかどうかを調べます。]]></ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="column" type="ig.excel.WorksheetTableColumn" optional="false">
+        <en>The column to find in the collection.</en>
+        <ja>コレクションに含まれているかどうかを調べたい列。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the specified column is in the collection; False otherwise.</en>
+        <ja>指定した列がコレクションに含まれている場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="count">
+      <description>
+        <en><![CDATA[Gets the number of <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> instances in the collection.]]></en>
+        <ja><![CDATA[コレクション内の <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> インスタンスの数を取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The number of columns in the collection.</en>
+        <ja>このコレクション内の列の数。</ja>
+      </returns>
+    </method>
+    <method name="indexOf">
+      <description>
+        <en><![CDATA[Gets the index of the specified <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> in the collection.]]></en>
+        <ja><![CDATA[コレクション内の指定した <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> のインデックスを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="column" type="ig.excel.WorksheetTableColumn" optional="false">
+        <en>The WorksheetTableColumn to find in the collection.</en>
+        <ja>コレクションに含まれているかどうかを調べたい WorksheetTableColumn。</ja>
+      </param>
+      <returns returnType="number">
+        <en>The 0-based index of the specified WorksheetTableColumn in the collection or -1 if the item is not in the collection.</en>
+        <ja>コレクション内における指定した WorksheetTableColumn のインデックス (ゼロを基準とした数値) が返されます。指定した項目がこのコレクションに含まれていない場合は -1 が返されます。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> at the specified index.]]></en>
+        <ja><![CDATA[指定したインデックスにある <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> を取得します。]]></ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>index is less than 0 or greater than or equal to the number of columns in the collection.</en>
+          <ja>インデックスが、ゼロ未満、またはコレクションに含まれる列数以上の値です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index of the column to get.</en>
+        <ja>取得する列のインデックス (ゼロを基準とした数値)。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetTableColumn">
+        <en>The WorksheetTableColumn at the specified index.</en>
+        <ja>指定されたインデックスにある WorksheetTableColumn 。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> with the specified name or null if it doesn't exist.]]></en>
+        <ja><![CDATA[指定した名前の <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> が返されます。この列が存在しない場合は null が返されます。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Column names are compared case-insensitively.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    列名は大文字と小文字を区別せずに比較されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">
+        <en>The name of the column to get.</en>
+        <ja>取得する列の名前。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetTableColumn">
+        <en>The WorksheetTableColumn with the specified name or null a column with the specified name doesn't exist.</en>
+        <ja>指定した名前の WorksheetTableColumn が返されます。指定した名前の列が存在しない場合は null 値が返されます。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

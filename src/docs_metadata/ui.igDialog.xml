@@ -1,0 +1,1332 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igDialog" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description><![CDATA[
+					<p>The igDialogWindow is a component which allows you to open both modal and non-modal dialogs on a page. Behaviors like close, pin, maximize and minimize are available for each dialog.</p>
+					<p>Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+					<p>The following code snippet demonstrates how to initialize the igDialogWindow control.</p>
+					<p>
+							For details on how to reference the required scripts and themes for the igDialogWindow control read, <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using  JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling  and Theming Ignite UI</a>.
+					</p>
+			]]></description>
+      <screenshot src="images/igDialog.jpg" />
+      <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+		<!-- jQuery Core -->
+		<script src="js/jquery.js" type="text/javascript"></script>
+		<!-- jQuery UI -->
+		<script src="js/jquery-ui.js" type="text/javascript"></script>
+		<!-- Infragistics Loader Script -->
+		<script src="js/infragistics.loader.js" type="text/javascript"></script>
+		<!-- Infragistics Loader Initialization -->
+		<script type="text/javascript">
+				$.ig.loader({
+						scriptPath: "js/",
+						cssPath: "css/",
+						resources: "igDialog"
+				});
+				
+				$.ig.loader(function () {
+				// Initialize the igDialog
+						$("#dialog").igDialog({
+								state: "opened",
+								height: 460,
+								width: 440
+						});
+				});
+		</script>
+</head>
+<body>
+		<div id="dialog"></div>
+</body>
+</html>
+			]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Basic Usage" src="http://www.igniteui.com/dialog-window/basic-usage" />
+        <link title="API and Events" src="http://www.igniteui.com/dialog-window/api-and-events" />
+        <link title="ASP.NET MVC Basic Usage" src="http://www.igniteui.com/dialog-window/aspnet-mvc-helper" />
+        <link title="Icons" src="http://www.igniteui.com/dialog-window/icons" />
+        <link title="Modal Dialog" src="http://www.igniteui.com/dialog-window/modal-dialog" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igDialog Overview" src="http://www.igniteui.com/help/igdialog-overview" />
+        <link title="Adding igDialog" src="http://www.igniteui.com/help/adding-igdialog" />
+        <link title="Configuring igDialog" src="http://www.igniteui.com/help/configuring-igdialog" />
+        <link title="igDialog API Reference" src="http://www.igniteui.com/help/igdialog-api-reference" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[
+          <p>igDialogWindow は、ページでモダルおよび非モダル ダイアログを開くことが可能なコンポーネントです。各ダイアログで閉じる、固定、最大化、最小化などの動作が利用可能です。</p>
+<p>この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>
+        <p>次のコード スニペットは igDialogWindow コントロールの初期化方法を示しています。</p>
+        <p>igDialogWindow コントロールに必要なスクリプトおよびテーマの参照方法についての詳細は、
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>をお読みください。
+          </p>
+      ]]></description>
+      <screenshot src="images/igDialog.jpg" />
+      <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Loader Script -->
+    <script src="js/infragistics.loader.js" type="text/javascript"></script>
+    <!-- Infragistics Loader Initialization -->
+    <script type="text/javascript">
+        $.ig.loader({
+            scriptPath: "js/",
+            cssPath: "css/",
+            resources: "igDialog"
+        });
+        
+        $.ig.loader(function () {
+		    // Initialize the igDialog
+            $("#dialog").igDialog({
+                state: "opened",
+                height: 460,
+                width: 440
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="dialog"></div>
+</body>
+</html>
+      ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="基本的な使用方法" src="http://jp.igniteui.com/dialog-window/basic-usage" />
+        <link title="API およびイベント" src="http://jp.igniteui.com/dialog-window/api-and-events" />
+        <link title="ASP.NET MVC の基本的な使用方法" src="http://jp.igniteui.com/dialog-window/aspnet-mvc-helper" />
+        <link title="アイコン" src="http://jp.igniteui.com/dialog-window/icons" />
+        <link title="モーダル ダイアログ" src="http://jp.igniteui.com/dialog-window/modal-dialog" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igDialog の概要" src="http://jp.igniteui.com/help/igdialog-overview.html" />
+        <link title="igDialog の追加" src="http://jp.igniteui.com/help/adding-igdialog.html" />
+        <link title="igDialog の構成" src="http://jp.igniteui.com/help/configuring-igdialog.html" />
+        <link title="igDialog の API リファレンス" src="http://jp.igniteui.com/help/igdialog-api-reference.html" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jqueryui/1.8.11/jquery-ui.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.ui.mouse.js</dependency>
+    <dependency>jquery.ui.draggable.js</dependency>
+    <dependency>jquery.ui.resizable.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+  </dependencies>
+  <options>
+    <option name="closeAnimation" type="object" defValue="null">
+      <description>
+        <en>Gets/Sets the animation applied to the dialog when it is closed. That can be any object supported by the jquery hide(param) method.</en>
+        <ja>閉じている時にダイアログに適用されるアニメーションを設定、取得します。これは、jquery hide(param) メソッドがサポートする任意のオブジェクトになり得ます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					closeAnimation : "slide"
+				});
+
+				//Get
+				var animation = $(".selector").igDialog("option", "closeAnimation");
+
+				//Set
+				$(".selector").igDialog("option", "closeAnimation", "slide");
+				 ]]></codeSamples>
+    </option>
+    <option name="closeButtonTitle" type="string" defValue="null">
+      <description>
+        <en>Gets/Sets the title/tooltip for the close button in the dialog. That is an override for $.ig.Dialog.locale.closeButtonTitle.</en>
+        <ja>ダイアログの閉じるボタンのタイトル / ツールチップを設定、取得します。$.ig.Dialog.locale.closeButtonTitle のオーバーライドです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					closeButtonTitle : "X"
+				});
+
+				//Get
+				var title = $(".selector").igDialog("option", "closeButtonTitle");
+
+				//Set
+				$(".selector").igDialog("option", "closeButtonTitle", "X");
+				 ]]></codeSamples>
+    </option>
+    <option name="closeOnEscape" type="bool" defValue="true">
+      <description>
+        <en>Gets/Sets whether the dialog should close when Esc key is pressed.</en>
+        <ja>Esc キーが押されたときにダイアログを閉じるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					closeOnEscape : false
+				});
+
+				//Get
+				var closeDialogOnEscape = $(".selector").igDialog("option", "closeOnEscape");
+
+				//Set
+				$(".selector").igDialog("option", "closeOnEscape", false);
+				 ]]></codeSamples>
+    </option>
+    <option name="container" type="object" defValue="null">
+      <description>
+        <en>Gets/Sets the container html element for the dialog.<![CDATA[<br/>]]>				That can be reference to html element, jquery selector or jquery object.<![CDATA[<br/>]]>				By default the parent form of the original target element is used. If a form is not found, then the body is used.<![CDATA[<br/>]]>				Note: If the "position" of the container is not set or it is "static", then the position is set to "relative".</en>
+        <ja>ダイアログのコンテナ HTML 要素を設定、取得します。<![CDATA[<br/>]]>				これは、HTML 要素、jquery セレクター、または jquery オブジェクトへの参照になり得ます。<![CDATA[<br/>]]>				デフォルトでは、元のターゲット要素の親フォームが使用されます。フォームが見つからない場合は、ボディが使用されます。<![CDATA[<br/>]]>				注: コンテナーの position が設定されないか、static に設定される場合、position は relative に設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					container : objContainer
+				});
+
+				//Get
+				var objContainer = $(".selector").igDialog("option", "container");
+				 ]]></codeSamples>
+    </option>
+    <option name="dialogClass" type="string" defValue="null">
+      <description>
+        <en>Gets the name of the css class which is applied to the main DIV element of the dialog.</en>
+        <ja>ダイアログの DIV 要素に適用される css クラスの名前を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					dialogClass : "myClass"
+				});
+
+				//Get
+				var myClass = $(".selector").igDialog("option", "dialogClass");
+				 ]]></codeSamples>
+    </option>
+    <option name="draggable" type="bool" defValue="true">
+      <description>
+        <en>Gets/Sets whether the dialog can be dragged by the user.</en>
+        <ja>エンド ユーザーによるダイアログのドラッグ機能を設定、取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					draggable : false
+				});
+
+				//Get
+				var isDraggable = $(".selector").igDialog("option", "draggable");
+
+				//Set
+				$(".selector").igDialog("option", "draggable", false);
+				 ]]></codeSamples>
+    </option>
+    <option name="enableDblclick" type="enumeration" defValue="auto">
+      <choices>
+      </choices>
+      <description>
+        <en>Gets/Sets the processing of the double-click on the dialog-header.				If this option is not false and dialog was minimized, then its state will be set to normal.
+				If this option is set to "auto" and showMaximizeButton is enabled or if this option is set to true, then the dialog will be maximized when it was in normal state,
+				and dialog-state will be set to normal if it was maximized.</en>
+        <ja>dialog-header で dblclick の処理を取得または設定します。				オプションが false ではなく、ダイアログが最小化された場合、状態を標準に設定します。				オプションが 'auto' に設定されていて、showMaximizeButton が有効またはオプションを true に設定する場合、ダイアログが標準状態の場合は最大化され、最大状態の場合は標準状態になります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					enableDblclick : false
+				});
+				//Get
+				var doubleClick = $(".selector").igDialog("option", "enableDblclick");
+				//Set
+				$(".selector").igDialog("option", "enableDblclick", false);
+				 ]]></codeSamples>
+    </option>
+    <option name="enableHeaderFocus" type="bool" defValue="true">
+      <description>
+        <en>Gets/Sets the ability to adjust the state of the header depending on focused and not-focused states. Note: the "trackFocus" option should be enabled.</en>
+        <ja>フォーカスあり、およびフォーカスなしの状態によって、ヘッダーの状態を調整する機能を設定、取得します。注: 「trackFocus」オプションを有効にします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					enableHeaderFocus : false
+				});
+
+				//Get
+				var hasHeaderFocus = $(".selector").igDialog("option", "enableHeaderFocus");
+
+				//Set
+				$(".selector").igDialog("option", "enableHeaderFocus", false);
+				 ]]></codeSamples>
+    </option>
+    <option name="footerText" type="string" defValue="null">
+      <description>
+        <en>Gets/Sets the text which appears in the footer of the dialog.</en>
+        <ja>ダイアログのフッターに現れるテキストを設定、取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					footerText : "FOOTER"
+				});
+
+				//Get
+				var text = $(".selector").igDialog("option", "footerText");
+
+				//Set
+				$(".selector").igDialog("option", "footerText", "FOOTER");
+				 ]]></codeSamples>
+    </option>
+    <option name="headerText" type="string" defValue="null">
+      <description>
+        <en>Gets/Sets the text which appears in the header of the dialog.</en>
+        <ja>ダイアログのヘッダーに現れるテキストを設定、取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					headerText : "HEADER"
+				});
+
+				//Get
+				var text = $(".selector").igDialog("option", "headerText");
+
+				//Set
+				$(".selector").igDialog("option", "headerText", "HEADER");
+				 ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>
+        <en>Gets/Sets the initial height of the dialog in pixels for normal state.				Besides numeric values, following units are supported: "px", "em" and "%".
+				In case of "%", the size of browser window is used and it has effect only on open action.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					height : 500
+				});
+				//Get
+				var height = $(".selector").igDialog("option", "height");
+				//Set
+				$(".selector").igDialog("option", "height", 500);
+				 ]]></codeSamples>
+    </option>
+    <option name="imageClass" type="string" defValue="null">
+      <description>
+        <en>Gets the name of the css class which is applied to the SPAN element located on the left side of the header.</en>
+        <ja>ヘッダーの左端に配置される SPAN 要素に適用される css クラスの名前を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					imageClass : "dialog-header-image"
+				});
+
+				//Get
+				var class = $(".selector").igDialog("option", "imageClass");
+				 ]]></codeSamples>
+    </option>
+    <option name="mainElement" type="domelement" defValue="null">
+      <description>
+        <en>Gets the jquery DIV object which is used as the main container for the dialog.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				1. That object is optional and it should not contain any children.<![CDATA[<br/>]]>				2. It should not have parent.<![CDATA[<br/>]]>				3. It should not contain attributes which might destroy layout or appearance of the dialog.<![CDATA[<br/>]]>				4. Change of that option is not supported.</en>
+        <ja>ダイアログのメイン コンテナーとして使用される jQuery DIV オブジェクトを取得します。<![CDATA[<br/>]]>				注:<![CDATA[<br/>]]>				1.オブジェクトはオプションで、子を含みません。<![CDATA[<br/>]]>				2.親はありません。<![CDATA[<br/>]]>				3.ダイアログのレイアウトまたは外観を変更する属性を含みません。<![CDATA[<br/>]]>				4.オプションの変更はサポートされません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					mainElement : objContainer
+				});
+
+				//Get
+				var objContainer = $(".selector").igDialog("option", "mainElement");
+				 ]]></codeSamples>
+    </option>
+    <option name="maxHeight" type="number" defValue="null">
+      <description>
+        <en>Gets/Sets the maximal height of the dialog in normal state. Note: that option has effect only while resizing the dialog by the end user.</en>
+        <ja>通常の状態でのダイアログの最大高さを設定、取得します。注: このオプションは、エンド ユーザーがダイアログのサイズを変更する時にのみ有効です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					maxHeight : 1000
+				});
+
+				//Get
+				var maxHeight = $(".selector").igDialog("option", "maxHeight");
+
+				//Set
+				$(".selector").igDialog("option", "maxHeight", 1000);
+				 ]]></codeSamples>
+    </option>
+    <option name="maximizeButtonTitle" type="string" defValue="null">
+      <description>
+        <en>Gets/Sets the title/tooltip for the maximize button in the dialog. That is an override for $.ig.Dialog.locale.maximizeButtonTitle.</en>
+        <ja>ダイアログの最大化ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.maximizeButtonTitle のオーバーライドです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					maximizeButtonTitle : "MAX"
+				});
+
+				//Get
+				var title = $(".selector").igDialog("option", "maximizeButtonTitle");
+
+				//Set
+				$(".selector").igDialog("option", "maximizeButtonTitle", "MAX");
+				 ]]></codeSamples>
+    </option>
+    <option name="maxWidth" type="number" defValue="null">
+      <description>
+        <en>Gets/Sets the maximal width of the dialog in normal state. Note: that option has effect only while resizing the dialog by the end user.</en>
+        <ja>通常の状態でのダイアログの最大幅を設定、取得します。注: このオプションは、エンド ユーザーがダイアログのサイズを変更する時にのみ有効です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					maxWidth : 1000
+				});
+
+				//Get
+				var maxWidth = $(".selector").igDialog("option", "maxWidth");
+
+				//Set
+				$(".selector").igDialog("option", "maxWidth", 1000);
+				 ]]></codeSamples>
+    </option>
+    <option name="minHeight" type="number" defValue="100">
+      <description>
+        <en>Gets/Sets the minimal height of the dialog in normal state.</en>
+        <ja>通常の状態でのダイアログの最小高さを設定、取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					minHeight : 100
+				});
+
+				//Get
+				var minHeight = $(".selector").igDialog("option", "minHeight");
+
+				//Set
+				$(".selector").igDialog("option", "minHeight", 100);
+				 ]]></codeSamples>
+    </option>
+    <option name="minimizeButtonTitle" type="string" defValue="null">
+      <description>
+        <en>Gets/Sets the title/tooltip for the minimize button in the dialog. That is an override for $.ig.Dialog.locale.minimizeButtonTitle.</en>
+        <ja>ダイアログの最小化ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.minimizeButtonTitle のオーバーライドです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					minimizeButtonTitle : "MIN"
+				});
+
+				//Get
+				var title = $(".selector").igDialog("option", "minimizeButtonTitle");
+
+				//Set
+				$(".selector").igDialog("option", "minimizeButtonTitle", "MIN");
+				 ]]></codeSamples>
+    </option>
+    <option name="minWidth" type="number" defValue="150">
+      <description>
+        <en>Gets/Sets the minimal width of the dialog in normal state.</en>
+        <ja>通常の状態でのダイアログの最小幅を設定、取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					minWidth : 100
+				});
+
+				//Get
+				var minWidth = $(".selector").igDialog("option", "minWidth");
+
+				//Set
+				$(".selector").igDialog("option", "minWidth", 100);
+				 ]]></codeSamples>
+    </option>
+    <option name="modal" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets the modal state of the dialog.<![CDATA[<br/>]]>				If there are more than 1 modal igDialog, then the last opened dialog wins and becomes on the top.<![CDATA[<br/>]]>				Note: the modal functionality is not supported when the dialog is minimized or pinned, because that will trigger misbehavior.</en>
+        <ja>ダイアログのモード状態を設定、取得します。<![CDATA[<br/>]]>				2 つ以上のモーダル igDialog がある場合、最後に開いたダイアログは前景に表示されます。<![CDATA[<br/>]]>				注: モーダル機能は、ダイアログが最小化またはピン固定された場合に正しく動作しないため、サポートされません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					modal : true
+				});
+
+				//Get
+				var isModal = $(".selector").igDialog("option", "modal");
+
+				//Set
+				$(".selector").igDialog("option", "modal", true);
+				 ]]></codeSamples>
+    </option>
+    <option name="openAnimation" type="object" defValue="null">
+      <description>
+        <en>Gets/Sets the animation applied to the dialog when it is opened. That can be any object supported by the jquery show(param) method.</en>
+        <ja>開いている時にダイアログに適用されるアニメーションを設定、取得します。これは、jquery show(param) メソッドがサポートする任意のオブジェクトになり得ます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					openAnimation : "explode"
+				});
+
+				//Get
+				var animation = $(".selector").igDialog("option", "openAnimation");
+
+				//Set
+				$(".selector").igDialog("option", "openAnimation", "explode");
+				 ]]></codeSamples>
+    </option>
+    <option name="pinButtonTitle" type="string" defValue="null">
+      <description>
+        <en>Gets/Sets the title/tooltip for the pin button in the dialog. That is an override for $.ig.Dialog.locale.pinButtonTitle.</en>
+        <ja>ダイアログの固定ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.pinButtonTitle のオーバーライドです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					pinButtonTitle : "PIN"
+				});
+
+				//Get
+				var tilte = $(".selector").igDialog("option", "pinButtonTitle");
+
+				//Set
+				$(".selector").igDialog("option", "pinButtonTitle", "PIN");
+				 ]]></codeSamples>
+    </option>
+    <option name="pinned" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets whether the dialog is pinned.<![CDATA[<br/>]]>				When the dialog is pinned, then the html element of the dialog is moved to the original container where the target element was located and position:absolute is removed.<![CDATA[<br/>]]>				The pinned dialog does not support modal state, maximized state and it can not be moved.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				1. If the parent element of the original target-element is invisible, then the pinned dialog becomes invisible as well.<![CDATA[<br/>]]>				2. Pinned state is not supported for modal dialog.</en>
+        <ja>ダイアログの固定状態を設定、取得します。<![CDATA[<br/>]]>				ダイアログが固定される場合、ダイアログの HTML 要素は、ターゲット要素が配置される元のコンテナーに移動され、position:absolute は削除されます。<![CDATA[<br/>]]>				固定されたダイアログはモーダル状態および最大化された状態をサポートせず、またこれは移動できません。<![CDATA[<br/>]]>				注:<![CDATA[<br/>]]>				1.元の target-element の親要素が非表示の場合、固定ダイアログも非表示になります。<![CDATA[<br/>]]>				2.固定状態はモーダル ダイアログでサポートされません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					pinned : true
+				});
+
+				//Get
+				var isPinned = $(".selector").igDialog("option", "pinned");
+
+				//Set
+				$(".selector").igDialog("option", "pinned", true);
+				 ]]></codeSamples>
+    </option>
+    <option name="pinOnMinimized" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets whether the dialog will be pinned on minimize.</en>
+        <ja>ダイアログは最小化でピン固定されるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					pinOnMinimized : true
+				});
+
+				//Get
+				var pinDialogOnMinimized = $(".selector").igDialog("option", "pinOnMinimized");
+
+				//Set
+				$(".selector").igDialog("option", "pinOnMinimized", true);
+				 ]]></codeSamples>
+    </option>
+    <option name="position" type="object" defValue="null">
+      <description>
+        <en>Gets/Sets the initial position of the dialog. That should be an object, which contains "top" and "left" members or an object<![CDATA[<br/>]]>				supported by jquery.position(param) method. Examples: { left: 100, top: 200 }, { my: "left top", at: "left top", offset: "100 200" }.</en>
+        <ja>ダイアログの初期位置を設定、取得します。「top」および「left」メンバーを含むオブジェクトです。<![CDATA[<br/>]]>				jquery.position(param) メソッドによってサポートされます。例: { left: 100, top: 200 }、{ my: "left top", at: "left top", offset: "100 200" }。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					position : { left: 100, top: 200 }
+				});
+
+				//Get
+				var position = $(".selector").igDialog("option", "position");
+
+				//Set
+				$(".selector").igDialog("option", "position", { left: 100, top: 200 });
+				 ]]></codeSamples>
+    </option>
+    <option name="resizable" type="bool" defValue="true">
+      <description>
+        <en>Gets/Sets whether the dialog can be resized by the user.</en>
+        <ja>エンド ユーザーによるダイアログのサイズ変更機能を設定、取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					resizable : false
+				});
+
+				//Get
+				var isResizable = $(".selector").igDialog("option", "resizable");
+
+				//Set
+				$(".selector").igDialog("option", "resizable", false);
+				 ]]></codeSamples>
+    </option>
+    <option name="restoreButtonTitle" type="string" defValue="null">
+      <description>
+        <en>Gets/Sets the title/tooltip for the restore button in the dialog. That is an override for $.ig.Dialog.locale.restoreButtonTitle.</en>
+        <ja>ダイアログの復元ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.restoreButtonTitle のオーバーライドです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					restoreButtonTitle : "RESTORE"
+				});
+
+				//Get
+				var title = $(".selector").igDialog("option", "restoreButtonTitle");
+
+				//Set
+				$(".selector").igDialog("option", "restoreButtonTitle", "RESTORE");
+				 ]]></codeSamples>
+    </option>
+    <option name="showCloseButton" type="bool" defValue="true">
+      <description>
+        <en>Gets/Sets whether the close button in the dialog header should be visible.</en>
+        <ja>ダイアログ ヘッダーの閉じるボタンを表示するかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					showCloseButton : false
+				});
+
+				//Get
+				var showDialogCloseButton = $(".selector").igDialog("option", "showCloseButton");
+
+				//Set
+				$(".selector").igDialog("option", "showCloseButton", false);
+				 ]]></codeSamples>
+    </option>
+    <option name="showFooter" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets whether the dialog footer should be visible.</en>
+        <ja>ダイアログ フッターを表示するかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					showFooter : true
+				});
+
+				//Get
+				var showDialogFooter = $(".selector").igDialog("option", "showFooter");
+
+				//Set
+				$(".selector").igDialog("option", "showFooter", true);
+				 ]]></codeSamples>
+    </option>
+    <option name="showHeader" type="bool" defValue="true">
+      <description>
+        <en>Gets/Sets whether the dialog header should be visible.</en>
+        <ja>ダイアログ ヘッダーを表示するかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					showHeader : false
+				});
+
+				//Get
+				var showDialogHeader = $(".selector").igDialog("option", "showHeader");
+
+				//Set
+				$(".selector").igDialog("option", "showHeader", false);
+				 ]]></codeSamples>
+    </option>
+    <option name="showMaximizeButton" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets whether the maximize button in the dialog header should be visible.</en>
+        <ja>ダイアログ ヘッダーの最大化ボタンを表示するかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					showMaximizeButton : true
+				});
+
+				//Get
+				var showDialogMaximizeButton = $(".selector").igDialog("option", "showMaximizeButton");
+
+				//Set
+				$(".selector").igDialog("option", "showMaximizeButton", true);
+				 ]]></codeSamples>
+    </option>
+    <option name="showMinimizeButton" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets whether the minimize button in the dialog header should be visible.</en>
+        <ja>ダイアログ ヘッダーの最小化ボタンを表示するかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					showMinimizeButton : true
+				});
+
+				//Get
+				var showDialogMinimizeButton = $(".selector").igDialog("option", "showMinimizeButton");
+
+				//Set
+				$(".selector").igDialog("option", "showMinimizeButton", true);
+				 ]]></codeSamples>
+    </option>
+    <option name="showPinButton" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets whether the pin button in the dialog header should be visible.</en>
+        <ja>ダイアログ ヘッダーのピン固定ボタンを表示するかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					showPinButton : true
+				});
+
+				//Get
+				var showDialogPinButton = $(".selector").igDialog("option", "showPinButton");
+
+				//Set
+				$(".selector").igDialog("option", "showPinButton", true);
+				 ]]></codeSamples>
+    </option>
+    <option name="state" type="enumeration" defValue="opened">
+      <choices>
+        <choice name="opened" type="string">
+          <description>
+            <en>The dialog is opened.</en>
+            <ja>ダイアログが開きます。</ja>
+          </description>
+        </choice>
+        <choice name="minimized" type="string">
+          <description>
+            <en>The dialog is minimized.</en>
+            <ja>ダイアログが最小化されます。</ja>
+          </description>
+        </choice>
+        <choice name="maximized" type="string">
+          <description>
+            <en>The dialog is maximized.</en>
+            <ja>ダイアログが最大化されます。</ja>
+          </description>
+        </choice>
+        <choice name="closed" type="string">
+          <description>
+            <en>The dialog is closed.</en>
+            <ja>ダイアログが閉じます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the state of the dialog.				Note: when the dialog is modal, then pinned and minimized states are not supported, because that will trigger misbehavior.</en>
+        <ja>ダイアログの状態を取得または設定します。				注: ダイアログがモーダルの場合、誤った動作をトリガーするため、ピン固定および最小化状態はサポートされません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					state : "maximized"
+				});
+				//Get
+				var state = $(".selector").igDialog("option", "state");
+				//Set
+				$(".selector").igDialog("option", "state", "maximized");
+				 ]]></codeSamples>
+    </option>
+    <option name="tabIndex" type="number" defValue="0">
+      <description>
+        <en>Gets/Sets the value for the tabIndex attribute applied to the main html element of the dialog.</en>
+        <ja>ダイアログのメイン HTML 要素に適用される tabIndex 属性の値を設定、取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					tabIndex : 1
+				});
+
+				//Get
+				var state = $(".selector").igDialog("option", "tabIndex");
+
+				//Set
+				$(".selector").igDialog("option", "tabIndex", 1);
+				 ]]></codeSamples>
+    </option>
+    <option name="temporaryUrl" type="string" defValue="null">
+      <description>
+        <en>Gets/Sets the temporary value for src, which is used while changing the parent of the base element if it is an instance of IFRAME. That allows getting around possible JavaScript exceptions under IE.</en>
+        <ja>src の一時的な値を設定、取得します。IFRAME のインスタンスの場合に、ベース要素の親を変更する間に使用されます。IE で発生する可能性のある javascript 例外を回避できます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					temporaryUrl : "http://infragistics.com"
+				});
+
+				//Get
+				var url = $(".selector").igDialog("option", "http://infragistics.com");
+				 ]]></codeSamples>
+    </option>
+    <option name="trackFocus" type="bool" defValue="true">
+      <description>
+        <en>Gets/Sets the ability to process focus and blur events of the child elements located in the dialog in order to maintain the focused state.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If that option is enabled, then focus and blur event handlers are added to all the child elements of the dialog.<![CDATA[<br/>]]>				If the dialog is modal or it can be maximized, then it is not recommended to disable that option.<![CDATA[<br/>]]>				If that option is modified after the igDialog was already created, then depending on current state of the dialog, it will be temporary closed-opened or opened-closed.</en>
+        <ja>フォーカスがある状態を維持するために、ダイアログに配置された子要素の focus および blur イベントを処理する機能を設定、取得します。<![CDATA[<br/>]]>				注:<![CDATA[<br/>]]>				このオプションが有効な場合、focus および blur イベント ハンドラーが、ダイアログのすべての子要素に追加されます。<![CDATA[<br/>]]>				ダイアログがモーダルである、または最大化できる場合、このオプションの無効化は推奨されません。<![CDATA[<br/>]]>				このオプションは、igDialog が作成した後に変更された場合、ダイアログの現在状態に基づいて、一時的に closed-opened または opened-closed になります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					trackFocus : false
+				});
+
+				//Get
+				var trackDialogFocus = $(".selector").igDialog("option", "trackFocus");
+
+				//Set
+				$(".selector").igDialog("option", "trackFocus", false);
+				 ]]></codeSamples>
+    </option>
+    <option name="unpinButtonTitle" type="string" defValue="null">
+      <description>
+        <en>Gets/Sets the title/tooltip for the unpin button in the dialog. That is an override for $.ig.Dialog.locale.unpinButtonTitle.</en>
+        <ja>ダイアログの固定の解除ボタンのタイトル/ツールチップを設定、取得します。$.ig.Dialog.locale.unpinButtonTitle のオーバーライドです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					unpinButtonTitle : "UNPIN"
+				});
+
+				//Get
+				var title = $(".selector").igDialog("option", "unpinButtonTitle");
+
+				//Set
+				$(".selector").igDialog("option", "unpinButtonTitle", "UNPIN");
+				 ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="300">
+      <choices>
+      </choices>
+      <description>
+        <en>Gets/Sets the initial width of the dialog in pixels for normal state.				Besides numeric values, following units are supported: "px", "em" and "%".
+				In case of "%", the size of browser window is used and it has effect only on open action.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					width : 500
+				});
+				//Get
+				var width = $(".selector").igDialog("option", "width");
+				//Set
+				$(".selector").igDialog("option", "width", 500);
+				 ]]></codeSamples>
+    </option>
+    <option name="zIndex" type="number" defValue="null">
+      <description>
+        <en>Gets/Sets the value of zIndex applied to the main html element of the dialog. If value is not set, then 1000 is used.</en>
+        <ja>ダイアログのメイン HTML 要素に適用される zIndex の値を設定、取得します。値が設定されていない場合は、1000 が使用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					zIndex : 1001
+				});
+
+				//Get
+				var zIndex = $(".selector").igDialog("option", "zIndex");
+
+				//Set
+				$(".selector").igDialog("option", "zIndex", 1001);
+				 ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="animationEnded" cancel="false">
+      <description>
+        <en>Event which is raised after the end of the animation when the dialod was closed or opened.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.<![CDATA[<br/>]]>				Use ui.action to obtain the name of the action, which triggered the animation.<![CDATA[<br/>]]>				"open" - the dialog was opened<![CDATA[<br/>]]>				"close" - the dialog was closed.</en>
+        <ja>ダイアログが閉じていた、または開いていた時の、最後のアニメーションの後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。<![CDATA[<br/>]]>				ui.action を使用して、アニメーションを起動させたアクション名を取得します。<![CDATA[<br/>]]>				「open」- ダイアログが開きました<![CDATA[<br/>]]>				「close」- ダイアログが閉じました。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igdialoganimationended", function (evt, ui) {
+					//return the triggered browser event
+					evt;
+
+					// Reference to the igDialog widget.
+					ui.owner
+
+					// Obtain one of the following dialog actions:
+					//  - "open"
+					//  - "close"
+					ui.action
+				});
+
+				//Initialize
+				$(".selector").igDialog({
+					animationEnded : function(evt, ui) {...}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="blur" cancel="false">
+      <description>
+        <en>Event which is raised when the dialog or its content loses focus.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain the browser event.<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.</en>
+        <ja>ダイアログまたはそのコンテンツがフォーカスを失ったとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt を使用してブラウザ イベントを取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igdialogblur", function (evt, ui) {
+					//return the triggered browser event
+					evt;
+
+					// Reference to the igDialog widget.
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igDialog({
+					blur : function(evt, ui) {...}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="focus" cancel="false">
+      <description>
+        <en>Event which is raised when the dialog or its content gets focus.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain the browser event.<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.</en>
+        <ja>ダイアログまたはそのコンテンツがフォーカスを得たとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt を使用してブラウザ イベントを取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igdialogfocus", function (evt, ui) {
+					//return the triggered browser event
+					evt;
+
+					// Reference to the igDialog widget.
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igDialog({
+					focus : function(evt, ui) {...}
+				 ]]></codeSamples>
+    </event>
+    <event name="stateChanged" cancel="false">
+      <description>
+        <en>Event which is raised after the state of the dialog was changed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.<![CDATA[<br/>]]>				Use ui.button to obtain the name of the button, which triggered the event. Note: if the state was modified from the code, then "button" is undefined.<![CDATA[<br/>]]>				Use ui.oldState to obtain the old state of the dialog, which can be one of the following: "opened", "minimized", "maximized", "closed".<![CDATA[<br/>]]>				Use ui.oldPinned to obtain the boolean value of the old pin state of the dialog.<![CDATA[<br/>]]>				Use ui.action to obtain the name of the action. That can be one of the following:<![CDATA[<br/>]]>				"open" - the dialog was opened. Note: the event is raised before a possible "openAnimation" started.<![CDATA[<br/>]]>				"close" - the dialog was closed. Note: the event is raised before a possible "closeAnimation" started.<![CDATA[<br/>]]>				"minimize" - the dialog was minimized<![CDATA[<br/>]]>				"maximize" - the dialog was maximized<![CDATA[<br/>]]>				"restore" - the dialog was restored from minimized or maximized state<![CDATA[<br/>]]>				"pin" - the dialog was pinned<![CDATA[<br/>]]>				"unpin" - the dialog was unpinned.</en>
+        <ja>ダイアログの状態が変更された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt を使用してブラウザ イベントを取得します。状態がコードから修正された場合、このパラメーターは null になり得ます。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。<![CDATA[<br/>]]>				ui.button を使用して、イベントを発生させたボタン名を取得します。注: 状態がコードから修正された場合、「button」に下線が引かれます。<![CDATA[<br/>]]>				ui.oldState を使用して、ダイアログの古い状態を取得します。これは次のいずれかになり得ます: 「opened」、「minimized」、「maximized」、「closed」。<![CDATA[<br/>]]>				ui.oldPinned を使用して、ダイアログの古い固定状態のブール値を取得します。<![CDATA[<br/>]]>				ui.action を使用して、アクション名を取得します。これは以下の内のいずれかになり得ます。<![CDATA[<br/>]]>				「open」- ダイアログが開きました。注:  考えられる「openAnimation」の開始前にイベントが発生します。<![CDATA[<br/>]]>				「close」- ダイアログが閉じました。注:  考えられる「closeAnimation」の開始前にイベントが発生します。<![CDATA[<br/>]]>				「minimize」- ダイアログが最小化されました<![CDATA[<br/>]]>				「maximize」- ダイアログが最大化されました<![CDATA[<br/>]]>				「復元」 - 最小化または最大化の状態からダイアログが復元されました<![CDATA[<br/>]]>				「pin」- ダイアログが固定されました<![CDATA[<br/>]]>				「unpin」- ダイアログの固定が解除されました。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igdialogstatechanged", function (evt, ui) {
+					//return the triggered browser event
+					evt;
+
+					// Reference to the igDialog widget.
+					ui.owner
+
+					// Obtain the name of the button, which triggers the event. If the igDialog state was modified from the code, using the control API, then the "button" property is undefined.
+					ui.button
+
+					// Obtain the old state of the igDialog. The possible values are: "opened", "minimized", "maximized", "closed".
+					ui.oldState
+
+					// Obtain if the old state of the igDialog was pinned.
+					ui.oldPinned
+
+					// Obtain one of the following dialog actions:
+					//  - "open"
+					//  - "close"
+					//  - "minimize"
+					//  - "maximize"
+					//  - "restpore"
+					//  - "pin"
+					//  - "unpin"
+					ui.action
+				});
+
+				//Initialize
+				$(".selector").igDialog({
+					stateChanged : function(evt, ui) {...}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="stateChanging" cancel="true">
+      <description>
+        <en>Event which is raised before the state of dialog was changed.<![CDATA[<br/>]]>				Return false in order to cancel action.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.<![CDATA[<br/>]]>				Use ui.button to obtain the name of the button, which triggered the event. Note: if the state was modified from the code, then "button" is undefined.<![CDATA[<br/>]]>				Use ui.oldState to obtain the old state of the dialog, which can be one of the following: "opened", "minimized", "maximized", "closed".<![CDATA[<br/>]]>				Use ui.oldPinned to obtain the boolean value of the old pin state of the dialog.<![CDATA[<br/>]]>				Use ui.action to obtain the name of the action. That can be one of the following:<![CDATA[<br/>]]>				"open" - request to open the dialog<![CDATA[<br/>]]>				"close" - request to close the dialog<![CDATA[<br/>]]>				"minimize" - request to minimize the dialog<![CDATA[<br/>]]>				"maximize" - request to maximize the dialog<![CDATA[<br/>]]>				"restore" - request to restore the dialog from minimized or maximized state<![CDATA[<br/>]]>				"pin" - request to pin the dialog<![CDATA[<br/>]]>				"unpin" - request to unpin the dialog.</en>
+        <ja>ダイアログの状態が変更される前に発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt を使用してブラウザ イベントを取得します。状態がコードから修正された場合、このパラメーターは null になり得ます。<![CDATA[<br/>]]>				ui.owner を使用して、igDialog への参照を取得します。<![CDATA[<br/>]]>				ui.button を使用して、イベントを発生させたボタン名を取得します。注: 状態がコードから修正された場合、「button」に下線が引かれます。<![CDATA[<br/>]]>				ui.oldState を使用して、ダイアログの古い状態を取得します。これは次のいずれかになり得ます: 「opened」、「minimized」、「maximized」、「closed」。<![CDATA[<br/>]]>				ui.oldPinned を使用して、ダイアログの古い固定状態のブール値を取得します。<![CDATA[<br/>]]>				ui.action を使用して、アクション名を取得します。これは以下の内のいずれかになり得ます。<![CDATA[<br/>]]>				「open」 - ダイアログを開くリクエスト<![CDATA[<br/>]]>				「close」 - ダイアログを閉じるリクエスト<![CDATA[<br/>]]>				「minimize」 - ダイアログを最小化するリクエスト<![CDATA[<br/>]]>				「maximize」 - ダイアログを最大化するリクエスト<![CDATA[<br/>]]>				「復元」 - 最小化または最大化の状態からダイアログを復元するリクエスト<![CDATA[<br/>]]>				「pin」 - ダイアログを固定するリクエスト<![CDATA[<br/>]]>				「unpin」 - ダイアログの固定を解除するリクエスト</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igdialogstatechanging", function (evt, ui) {
+					//return the triggered browser event
+					evt;
+
+					// Reference to the igDialog widget.
+					ui.owner
+
+					// Obtain the name of button, which triggers the event. If the igDialog state was modified from the code, using control API, then the "button" property is undefined.
+					ui.button
+
+					// Obtain the old state of the igDialog. The possible values are: "opened", "minimized", "maximized", "closed".
+					ui.oldState
+
+					// Obtain if the old state of the igDialog was pinned.
+					ui.oldPinned
+
+					// Obtain one of the following dialog actions:
+					//  - "open"
+					//  - "close"
+					//  - "minimize"
+					//  - "maximize"
+					//  - "restpore"
+					//  - "pin"
+					//  - "unpin"
+					ui.action
+				});
+
+				//Initialize
+				$(".selector").igDialog({
+					stateChanging : function(evt, ui) {...}
+				});
+				 ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="close" value="ui-igdialog-buttonclose">
+      <en>Classes applied to the close button located in header.</en>
+      <ja>ヘッダーに配置された閉じるボタンに適用されるクラス。</ja>
+    </class>
+    <class name="closeIcon" value="ui-igdialog-close-icon ui-icon ui-icon-close">
+      <en>Classes applied to the icon of close button.</en>
+      <ja>閉じるボタンのアイコンに適用されるクラス。</ja>
+    </class>
+    <class name="content" value="ui-igdialog-content ui-widget-content ui-dialog-content">
+      <en>Classes applied to the content area of dialog.</en>
+      <ja>ダイアログのコンテンツ領域に適用されるクラス。</ja>
+    </class>
+    <class name="contentIframe" value="ui-igdialog-content-iframe">
+      <en>Classes applied to the content area of dialog when target element is IFRAME.</en>
+      <ja>ターゲット要素が IFRAME の場合、ダイアログのコンテンツ領域に適用されるクラス。</ja>
+    </class>
+    <class name="dialog" value="ui-igdialog ui-dialog ui-widget">
+      <en>Classes applied to the main/top element.</en>
+      <ja>メイン/最上位の要素に適用されるクラス。</ja>
+    </class>
+    <class name="dragging" value="ui-igdialog-dragging">
+      <en>Classes applied to dialog while dragging.</en>
+      <ja>ドラッグ中にダイアログに適用されるクラス。</ja>
+    </class>
+    <class name="footer" value="ui-igdialog-footer ui-widget-header ui-corner-bottom ui-helper-clearfix">
+      <en>Classes applied to the footer.</en>
+      <ja>フッターに適用されるクラス。</ja>
+    </class>
+    <class name="header" value="ui-igdialog-header ui-dialog-titlebar ui-widget-header">
+      <en>Classes applied to the header.</en>
+      <ja>ヘッダーに適用されるクラス。</ja>
+    </class>
+    <class name="headerButton" value="ui-igdialog-headerbutton ui-corner-all ui-state-default">
+      <en>Classes applied to the buttons located in header.</en>
+      <ja>ヘッダーに配置されたボタンに適用されるクラス。</ja>
+    </class>
+    <class name="headerButtonHover" value="ui-igdialog-headerbutton-hover ui-state-hover">
+      <en>Classes applied to the buttons located in header when mouse is moved over them.</en>
+      <ja>マウスがその上に移動した時に、ヘッダーに配置されたボタンに適用されるクラス。</ja>
+    </class>
+    <class name="headerFocus" value="ui-igdialog-header-focus ui-state-focus">
+      <en>Classes applied to the header in focused state.</en>
+      <ja>フォーカスがある状態のヘッダーに適用されるクラス。</ja>
+    </class>
+    <class name="headerImage" value="ui-igdialog-headerimage">
+      <en>Extra class applied to SPAN which represents image in header, when "image" option is set.</en>
+      <ja>「画像」オプションが設定されている時に、ヘッダー内の画像を表す SPAN に適用される追加クラス。</ja>
+    </class>
+    <class name="headerMinimized" value="ui-corner-bottom">
+      <en>Classes applied to the header in minimized state.</en>
+      <ja>最小化状態のヘッダーに適用されるクラス。</ja>
+    </class>
+    <class name="headerText" value="ui-igdialog-headertext ui-dialog-title">
+      <en>Classes applied to the header text.</en>
+      <ja>ヘッダー テキストに適用されるクラス。</ja>
+    </class>
+    <class name="headerTextMinimized" value="ui-igdialog-headertext-minimized">
+      <en>Classes applied to the header text when dialog is in minimized state.</en>
+      <ja>ダイアログが最小化状態の時にヘッダー テキストに適用されるクラス。</ja>
+    </class>
+    <class name="maximize" value="ui-igdialog-buttonmaximize">
+      <en>Classes applied to the maximize button located in header.</en>
+      <ja>ヘッダーに配置された最大化ボタンに適用されるクラス。</ja>
+    </class>
+    <class name="maximizeIcon" value="ui-igdialog-maximize-icon ui-icon ui-icon-extlink">
+      <en>Classes applied to the icon of maximize button.</en>
+      <ja>最大化ボタンのアイコンに適用されるクラス。</ja>
+    </class>
+    <class name="minimize" value="ui-igdialog-buttonminimize">
+      <en>Classes applied to the minimize button located in header.</en>
+      <ja>ヘッダーに配置された最小化ボタンに適用されるクラス。</ja>
+    </class>
+    <class name="minimizeIcon" value="ui-igdialog-minimize-icon ui-icon ui-icon-minus">
+      <en>Classes applied to the icon of minimize button.</en>
+      <ja>最小化ボタンのアイコンに適用されるクラス。</ja>
+    </class>
+    <class name="overlay" value="ui-igdialog-overlay ui-widget-overlay">
+      <en>Classes applied to the shell element when dialog is in modal state.</en>
+      <ja>ダイアログがモーダル状態の時にシェル要素に適用されるクラス。</ja>
+    </class>
+    <class name="pin" value="ui-igdialog-buttonpin">
+      <en>Classes applied to the pin button located in header.</en>
+      <ja>ヘッダーに配置された固定ボタンに適用されるクラス。</ja>
+    </class>
+    <class name="pinIcon" value="ui-igdialog-pin-icon ui-icon ui-icon-pin-s">
+      <en>Classes applied to the icon of pin button.</en>
+      <ja>固定ボタンのアイコンに適用されるクラス。</ja>
+    </class>
+    <class name="resizing" value="ui-igdialog-resizing">
+      <en>Classes applied to dialog while resizing.</en>
+      <ja>サイズ変更中にダイアログに適用されるクラス。</ja>
+    </class>
+    <class name="restoreIcon" value="ui-igdialog-restore-icon ui-icon ui-icon-newwin">
+      <en>Classes applied to the icon of restore button.</en>
+      <ja>復元ボタンのアイコンに適用されるクラス。</ja>
+    </class>
+    <class name="unmovable" value="ui-igdialog-unmovable">
+      <en>Classes applied to header when dialog is in unmovable state such as maximized of pinned.</en>
+      <ja>ダイアログが最大化または固定などの移動不可能な状態の時に、ヘッダーに適用されるクラス。</ja>
+    </class>
+    <class name="unpinIcon" value="ui-igdialog-unpin-icon ui-icon ui-icon-pin-w">
+      <en>Classes applied to the icon of unpin button.</en>
+      <ja>固定解除ボタンのアイコンに適用されるクラス。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="close">
+      <description>
+        <en>Closes the dialog if it is opened.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				1. If the state of the dialog changes, then stateChanging and stateChanged events are raised.<![CDATA[<br/>]]>				2. That method does not change minimized or maximized state of the dialog.<![CDATA[<br/>]]>				It means that method "open" will open the dialog and keep previous minimized or maximized state.</en>
+        <ja>開いている場合はダイアログを閉じます。<![CDATA[<br/>]]>注:<![CDATA[<br/>]]>1.ダイアログの状態が変更された場合、stateChanging および stateChanged イベントが発生されます。<![CDATA[<br/>]]>2.このメソッドによって、ダイアログの最小化または最大化の状態は変更されません。<![CDATA[<br/>]]>つまり、この「open」メソッドはダイアログを開き、以前の最小化または最大化の状態を保持します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("close", e);
+				 ]]></codeSamples>
+      <param name="e" type="object" optional="true">
+        <en>				Browser event: internal use only.</en>
+        <ja>				ブラウザ イベント: 内部使用のみ。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns reference to this igDialog.</en>
+        <ja>				この igDialog への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="content">
+      <description>
+        <en>Retrieves the igDialog content container or sets its content to be the new content provided.</en>
+        <ja>igDialog コンテンツのコンテナーを取得するか、提供された新しいコンテンツを設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Get
+				$(".selector").igDialog("content");
+
+				//Set
+				$(".selector").igDialog("content", "<div>New content</div>");
+				` ]]></codeSamples>
+      <param name="newContent" type="string" optional="true">
+        <en>				The new html content provided as a string. If the parameter is provided then the method acts as a setter.</en>
+        <ja>				文字列として提供される新しい HTML コンテンツ。パラメーターが提供された場合、メソッドはセッターとして操作します。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				If no parameter is provided then the method returns the container carrying the igDialog content. This is the inner container of the dialog window excluding headers, resizing handlers, etc.</en>
+        <ja>				パラメーターが提供されなかった場合、メソッドは igDialog コンテンツを含むコンテナーを返します。ヘッダー、サイズ変更のハンドルなど以外のダイアログ ウィンドウの内部コンテナーです。</ja>
+      </returns>
+    </method>
+    <method name="destroy">
+      <description>
+        <en>Destroys the igDialog and moves the target element to its original parent.</en>
+        <ja>igDialog を破棄し、ターゲット要素を元の親に移動します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("destroy");
+				 ]]></codeSamples>
+      <returns returnType="object">
+        <en>				Returns a reference to this igDialog.</en>
+        <ja>				この igDialog への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="getTopModal">
+      <description>
+        <en>Gets a reference to the top modal dialog.</en>
+        <ja>一番上のモーダル ダイアログへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("getTopModal");
+				 ]]></codeSamples>
+      <returns returnType="object">
+        <en>				reference to igDialog or null.</en>
+        <ja>				igDialog への参照または null。</ja>
+      </returns>
+    </method>
+    <method name="isTopModal">
+      <description>
+        <en>Checks if the dialog is modal and if it is currently active.</en>
+        <ja>ダイアログがモーダルであり、現在アクティブかどうかを確認します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("isTopModal");
+				 ]]></codeSamples>
+      <returns returnType="bool">
+        <en>				true: the dialog is on top.</en>
+        <ja>				true: ダイアログは上部にあります。</ja>
+      </returns>
+    </method>
+    <method name="mainElement">
+      <description>
+        <en>Gets reference to the dynamically created DIV element which represents the dialog.</en>
+        <ja>ダイアログを表す動的に作成された DIV 要素への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("mainElement");
+				 ]]></codeSamples>
+      <returns returnType="domelement">
+        <en>				Returns a reference to the jQuery object.</en>
+        <ja>				jQuery オブジェクトへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="maximize">
+      <description>
+        <en>Maximizes the dialog if it is not maximized.<![CDATA[<br/>]]>				Note: If the state of the dialog changes, then stateChanging and stateChanged events are raised.</en>
+        <ja>最大化されていない場合は、ダイアログを最大化します。<![CDATA[<br/>]]>注: ダイアログの状態が変更された場合、stateChanging および stateChanged イベントが発生されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("maximize");
+				 ]]></codeSamples>
+      <returns returnType="object">
+        <en>				Returns a reference to this igDialog.</en>
+        <ja>				この igDialog への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="minimize">
+      <description>
+        <en>Minimizes the dialog if it is not minimized.<![CDATA[<br/>]]>				Note: If the state of the dialog changes, then stateChanging and stateChanged events are raised.</en>
+        <ja>最小化されていない場合は、ダイアログを最小化します。<![CDATA[<br/>]]>注: ダイアログの状態が変更された場合、stateChanging および stateChanged イベントが発生されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("minimize");
+				 ]]></codeSamples>
+      <returns returnType="object">
+        <en>				Returns a reference to this igDialog.</en>
+        <ja>				この igDialog への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="moveToTop">
+      <description>
+        <en>Moves a not modal dialog to the top.</en>
+        <ja>モーダルでないダイアログを先頭に移動する</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("moveToTop", e);
+				 ]]></codeSamples>
+      <param name="e" type="object" optional="true">
+        <en>				Original event of browser.</en>
+        <ja>				ブラウザの元のイベント。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this igDialog.</en>
+        <ja>				この igDialog への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="open">
+      <description>
+        <en>Opens the dialog if it is closed. Notes:<![CDATA[<br/>]]>				1. If the state of the dialog changes, then stateChanging and stateChanged events are raised.<![CDATA[<br/>]]>				2. That method does not change minimized or maximized state of the dialog. It means that if the dialog was in minimized or maximized stated when closed by "close" method, then the dialog will open in minimized or maximized state respectively.</en>
+        <ja>閉じている場合はダイアログを開きます。注:<![CDATA[<br/>]]>1.ダイアログの状態が変更された場合、stateChanging および stateChanged イベントが発生されます。<![CDATA[<br/>]]>2.このメソッドによって、ダイアログの最小化または最大化の状態は変更されません。ダイアログが最小化または最大化状態で close メソッドにより閉じた場合、ダイアログがその状態で開かれます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("open");
+				 ]]></codeSamples>
+      <returns returnType="object">
+        <en>				Returns а reference to this igDialog.</en>
+        <ja>				この igDialog への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="pin">
+      <description>
+        <en>Pins the dialog if it is not pinned.<![CDATA[<br/>]]>				When the dialog is pinned, then the html element of the dialog is moved to the original container where the target element was located and position:absolute is removed.<![CDATA[<br/>]]>				The pinned dialog does not support modal state, maximized state and it can not be moved.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				1. If the parent element of the original target-element is invisible, then the pinned dialog becomes invisible as well.<![CDATA[<br/>]]>				2. If the state of the dialog changes, then stateChanging and stateChanged events are raised.</en>
+        <ja>固定されていない場合は、ダイアログを固定します。<![CDATA[<br/>]]>ダイアログが固定される場合、ダイアログの HTML 要素は、ターゲット要素が配置される元のコンテナーに移動され、position:absolute は削除されます。<![CDATA[<br/>]]>固定されたダイアログはモーダル状態および最大化された状態をサポートせず、またこれは移動できません。<![CDATA[<br/>]]>注:<![CDATA[<br/>]]>1.元の target-element の親要素が非表示の場合、固定ダイアログも非表示になります。<![CDATA[<br/>]]>2.ダイアログの状態が変更された場合、stateChanging および stateChanged イベントが発生されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("pin");
+				 ]]></codeSamples>
+      <returns returnType="object">
+        <en>				Returns a reference to this igDialog.</en>
+        <ja>				この igDialog への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="restore">
+      <description>
+        <en>Sets the normal state for the dialog if it was maximized or minimized.<![CDATA[<br/>]]>				Note: If the state of the dialog changes, then stateChanging and stateChanged events are raised.</en>
+        <ja>ダイアログの標準状態 (最大化または最小化) を設定します。<![CDATA[<br/>]]>注: ダイアログの状態が変更された場合、stateChanging および stateChanged イベントが発生されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("restore");
+				 ]]></codeSamples>
+      <returns returnType="object">
+        <en>				Returns a reference to this igDialog.</en>
+        <ja>				この igDialog への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="state">
+      <description>
+        <en>Gets/Sets the state of the editor.<![CDATA[<br/>]]>				Note: If the state of the dialog changes, then stateChanging and stateChanged events are raised.</en>
+        <ja>エディターの状態を取得、設定します。<![CDATA[<br/>]]>注: ダイアログの状態が変更された場合、stateChanging および stateChanged イベントが発生されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Get
+				$(".selector").igDialog("state");
+
+				// Set
+				$(".selector").igDialog("state", "minimized");
+				 ]]></codeSamples>
+      <param name="state" type="string" optional="true">
+        <en>				New state.</en>
+        <ja>				新しい状態。</ja>
+      </param>
+      <returns returnType="string">
+        <en>				Returns the state.</en>
+        <ja>				状態を返します。</ja>
+      </returns>
+    </method>
+    <method name="unpin">
+      <description>
+        <en>Unpins the dialog if it is pinned.<![CDATA[<br/>]]>				Note: If the state of the dialog changes, then stateChanging and stateChanged events are raised.</en>
+        <ja>固定されている場合は、固定を解除します。<![CDATA[<br/>]]>注: ダイアログの状態が変更された場合、stateChanging および stateChanged イベントが発生されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("unpin");
+				 ]]></codeSamples>
+      <returns returnType="object">
+        <en>				Returns a reference to this igDialog.</en>
+        <ja>				この igDialog への参照を返します。</ja>
+      </returns>
+    </method>
+  </methods>
+</widget>

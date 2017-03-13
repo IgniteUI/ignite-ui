@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DiagonalBorders" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Represents the diagonal borders which can be displayed in cells.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セルに表示できる斜線を表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="all" type="ig.excel.DiagonalBorders" isStatic="true" defValue="7">
+      <description>
+        <en>Both diagonal borders will be displayed in the cell.</en>
+        <ja>両方の斜線がセルに表示されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="default" type="ig.excel.DiagonalBorders" isStatic="true" defValue="0">
+      <description>
+        <en>The default value for the diagonal borders.</en>
+        <ja>斜線のデフォルト値。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="diagonalDown" type="ig.excel.DiagonalBorders" isStatic="true" defValue="3">
+      <description>
+        <en>A diagonal border going from the top-left to bottom-right corner will be displayed in the cell.</en>
+        <ja>左上から右下の角へ斜線がセルに表示されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="diagonalUp" type="ig.excel.DiagonalBorders" isStatic="true" defValue="5">
+      <description>
+        <en>A diagonal border going from the bottom-left to top-right corner will be displayed in the cell.</en>
+        <ja>左下から右上の角へ斜線がセルに表示されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="none" type="ig.excel.DiagonalBorders" isStatic="true" defValue="1">
+      <description>
+        <en>No diagonal borders will be displayed in the cell.</en>
+        <ja>セルに表示される斜線はありません。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

@@ -1,0 +1,598 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.PaperSize" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Represents the various paper sizes available for printing.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>印刷のために使用できるさまざまな用紙サイズを表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="a2" type="ig.excel.PaperSize" isStatic="true" defValue="66">
+      <description>
+        <en>A2 420mm x 594mm</en>
+        <ja>A2 420mm x 594mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a3" type="ig.excel.PaperSize" isStatic="true" defValue="8">
+      <description>
+        <en>A3 297mm x 420mm</en>
+        <ja>A3 297mm x 420mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a3Extra" type="ig.excel.PaperSize" isStatic="true" defValue="63">
+      <description>
+        <en>A3 Extra 322mm x 445mm</en>
+        <ja>A3 エクストラ 322mm x 445mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a3ExtraTransverse" type="ig.excel.PaperSize" isStatic="true" defValue="68">
+      <description>
+        <en>A3 Extra Transverse 322mm x 445mm</en>
+        <ja>A3 エクストラ トランスバース 322mm x 445mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a3Rotated" type="ig.excel.PaperSize" isStatic="true" defValue="76">
+      <description>
+        <en>A3 Rotated 420mm x 297mm</en>
+        <ja>A3 Rotated 420mm x 297mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a3Transverse" type="ig.excel.PaperSize" isStatic="true" defValue="67">
+      <description>
+        <en>A3 Transverse 297mm x 420mm</en>
+        <ja>A3 トランスバース 297mm x 420mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a4" type="ig.excel.PaperSize" isStatic="true" defValue="9">
+      <description>
+        <en>A4 210mm x 297mm</en>
+        <ja>A4 210mm x 297mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a4Extra" type="ig.excel.PaperSize" isStatic="true" defValue="53">
+      <description>
+        <en>A4 Extra 235mm x 322mm</en>
+        <ja>A4 エクストラ 235mm x 322mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a4Plus" type="ig.excel.PaperSize" isStatic="true" defValue="60">
+      <description>
+        <en>A4 Plus 210mm x 330mm</en>
+        <ja>A4 プラス 210mm x 330mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a4Rotated" type="ig.excel.PaperSize" isStatic="true" defValue="77">
+      <description>
+        <en>A4 Rotated 297mm x 210mm</en>
+        <ja>A4 Rotated 297mm x 210mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a4Small" type="ig.excel.PaperSize" isStatic="true" defValue="10">
+      <description>
+        <en>A4 small 210mm x 297mm</en>
+        <ja>A4（小）210mm x 297mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a4Transverse" type="ig.excel.PaperSize" isStatic="true" defValue="55">
+      <description>
+        <en>A4 Transverse 210mm x 297mm</en>
+        <ja>A4 トランスバース 210mm x 297mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a5" type="ig.excel.PaperSize" isStatic="true" defValue="11">
+      <description>
+        <en>A5 148mm x 210mm</en>
+        <ja>A5 148mm x 210mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a5Extra" type="ig.excel.PaperSize" isStatic="true" defValue="64">
+      <description>
+        <en>A5 Extra 174mm x 235mm</en>
+        <ja>A5 エクストラ 174mm x 235mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a5Rotated" type="ig.excel.PaperSize" isStatic="true" defValue="78">
+      <description>
+        <en>A5 Rotated 210mm x 148mm</en>
+        <ja>A5 Rotated 210mm x 148mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a5Transverse" type="ig.excel.PaperSize" isStatic="true" defValue="61">
+      <description>
+        <en>A5 Transverse 148mm x 210mm</en>
+        <ja>A5 トランスバース 148mm x 210mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a6" type="ig.excel.PaperSize" isStatic="true" defValue="70">
+      <description>
+        <en>A6 105mm x 148mm</en>
+        <ja>A6 105mm x 148mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a6Rotated" type="ig.excel.PaperSize" isStatic="true" defValue="83">
+      <description>
+        <en>A6 Rotated 148mm x 105mm</en>
+        <ja>A6 Rotated 148mm x 105mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b4ISO_1" type="ig.excel.PaperSize" isStatic="true" defValue="33">
+      <description>
+        <en>B4 (ISO) 250mm x 353mm</en>
+        <ja>B4 (ISO) 250mm x 353mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b4ISO_2" type="ig.excel.PaperSize" isStatic="true" defValue="42">
+      <description>
+        <en>B4 (ISO) 250mm x 353mm</en>
+        <ja>B4 (ISO) 250mm x 353mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b4JIS" type="ig.excel.PaperSize" isStatic="true" defValue="12">
+      <description>
+        <en>B4 (JIS) 257mm x 364mm</en>
+        <ja>B4 (JIS) 257mm x 364mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b4JISRotated" type="ig.excel.PaperSize" isStatic="true" defValue="79">
+      <description>
+        <en>B4 (JIS) Rotated 364mm x 257mm</en>
+        <ja>B4 (JIS) Rotated 364mm x 257mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b5ISO" type="ig.excel.PaperSize" isStatic="true" defValue="34">
+      <description>
+        <en>B5 (ISO) 176mm x 250mm</en>
+        <ja>B5 (ISO) 250mm x 353mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b5ISOExtra" type="ig.excel.PaperSize" isStatic="true" defValue="65">
+      <description>
+        <en>B5 (ISO) Extra 201mm x 276mm</en>
+        <ja>B5 (ISO) エクストラ 201mm x 276mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b5JIS" type="ig.excel.PaperSize" isStatic="true" defValue="13">
+      <description>
+        <en>B5 (JIS) 182mm x 257mm</en>
+        <ja>B5 (JIS) 257mm x 364mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b5JISRotated" type="ig.excel.PaperSize" isStatic="true" defValue="80">
+      <description>
+        <en>B5 (JIS) Rotated 257mm x 182mm</en>
+        <ja>B5 (JIS) Rotated 364mm x 257mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b5JISTransverse" type="ig.excel.PaperSize" isStatic="true" defValue="62">
+      <description>
+        <en>B5 (JIS) Transverse 182mm x 257mm</en>
+        <ja>B5 (JIS) トランスバース 182mm x 257mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b6ISO" type="ig.excel.PaperSize" isStatic="true" defValue="35">
+      <description>
+        <en>B6 (ISO) 125mm x 176mm</en>
+        <ja>B6 (ISO) 125mm x 176mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b6JIS" type="ig.excel.PaperSize" isStatic="true" defValue="88">
+      <description>
+        <en>B6 (JIS) 128mm x 182mm</en>
+        <ja>B6 (JIS) 128mm x 182mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b6JISRotated" type="ig.excel.PaperSize" isStatic="true" defValue="89">
+      <description>
+        <en>B6 (JIS) Rotated 182mm x 128mm</en>
+        <ja>B6 (JIS) Rotated 182mm x 128mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="c" type="ig.excel.PaperSize" isStatic="true" defValue="24">
+      <description>
+        <en>C 17\" x 22\"</en>
+        <ja>C 17\" x 22\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="d" type="ig.excel.PaperSize" isStatic="true" defValue="25">
+      <description>
+        <en>D 22\" x 34\"</en>
+        <ja>D 22\" x 34\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dblJapanesePostcard" type="ig.excel.PaperSize" isStatic="true" defValue="69">
+      <description>
+        <en>Dbl. Japanese Postcard 200mm x 148mm</en>
+        <ja>Dbl.日本郵便ハガキ 200mm x 148mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dblJapanesePostcardRotated" type="ig.excel.PaperSize" isStatic="true" defValue="82">
+      <description>
+        <en>Dbl. Jap. Postcard Rot. 148mm x 200mm</en>
+        <ja>Dbl.Jap.郵便ハガキ Rot.148mm x 200mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="e" type="ig.excel.PaperSize" isStatic="true" defValue="26">
+      <description>
+        <en>E 34\" x 44\"</en>
+        <ja>E 34\" x 44\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelope10" type="ig.excel.PaperSize" isStatic="true" defValue="20">
+      <description>
+        <en>Envelope #10 4 1/8\" x 9 1/2\"</en>
+        <ja>封筒 #10 4 1/8\" x 9 1/2\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelope11" type="ig.excel.PaperSize" isStatic="true" defValue="21">
+      <description>
+        <en>Envelope #11 4 1/2\" x 10 3/8\"</en>
+        <ja>封筒 #11 4 1/2\" x 10 3/8\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelope12" type="ig.excel.PaperSize" isStatic="true" defValue="22">
+      <description>
+        <en>Envelope #12 4 3/4\" x 11\"</en>
+        <ja>封筒 #12 4 3/4\" x 11\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelope14" type="ig.excel.PaperSize" isStatic="true" defValue="23">
+      <description>
+        <en>Envelope #14 5\" x 11 1/2\"</en>
+        <ja>封筒 #14 5\" x 11 1/2\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelope9" type="ig.excel.PaperSize" isStatic="true" defValue="19">
+      <description>
+        <en>Envelope #9 3 7/8\" x 8 7/8\"</en>
+        <ja>封筒 #9 3 7/8\" x 8 7/8\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeC3" type="ig.excel.PaperSize" isStatic="true" defValue="29">
+      <description>
+        <en>Envelope C3 324mm x 458mm</en>
+        <ja>封筒 C3 324mm x 458mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeC4" type="ig.excel.PaperSize" isStatic="true" defValue="30">
+      <description>
+        <en>Envelope C4 229mm x 324mm</en>
+        <ja>封筒 C4 229mm x 324mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeC5" type="ig.excel.PaperSize" isStatic="true" defValue="28">
+      <description>
+        <en>Envelope C5 162mm x 229mm</en>
+        <ja>封筒 C5 162mm x 229mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeC6" type="ig.excel.PaperSize" isStatic="true" defValue="31">
+      <description>
+        <en>Envelope C6 114mm x 162mm</en>
+        <ja>封筒 C6 114mm x 162mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeC6C5" type="ig.excel.PaperSize" isStatic="true" defValue="32">
+      <description>
+        <en>Envelope C6/C5 114mm x 229mm</en>
+        <ja>封筒 C6/C5 114mm x 229mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeDL" type="ig.excel.PaperSize" isStatic="true" defValue="27">
+      <description>
+        <en>Envelope DL 110mm x 220mm</en>
+        <ja>封筒 DL 110mm x 220mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeInvite" type="ig.excel.PaperSize" isStatic="true" defValue="47">
+      <description>
+        <en>Envelope Invite 220mm x 220mm</en>
+        <ja>封筒招待 220mm x 220mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeItaly" type="ig.excel.PaperSize" isStatic="true" defValue="36">
+      <description>
+        <en>Envelope Italy 110mm x 230mm</en>
+        <ja>封筒 Italy 110mm x 230mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeMonarch" type="ig.excel.PaperSize" isStatic="true" defValue="37">
+      <description>
+        <en>Envelope Monarch 3 7/8\" x 7 1/2\"</en>
+        <ja>封筒 Monarch 3 7/8\" x 7 1/2\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="executive" type="ig.excel.PaperSize" isStatic="true" defValue="7">
+      <description>
+        <en>Executive 7 1/4\" x 10 1/2\"</en>
+        <ja>エグゼクティブ 7 1/4\" x 10 1/2\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="folio" type="ig.excel.PaperSize" isStatic="true" defValue="14">
+      <description>
+        <en>Folio 8 1/2\" x 13\"</en>
+        <ja>二つ折り 8 1/2\" x 13\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="germanLegalFanfold" type="ig.excel.PaperSize" isStatic="true" defValue="41">
+      <description>
+        <en>German Legal Fanfold 8 1/2\" x 13\"</en>
+        <ja>German リーガル ファンフォールド 8 1/2\" x 13\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="germanStandardFanfold" type="ig.excel.PaperSize" isStatic="true" defValue="40">
+      <description>
+        <en>German Std. Fanfold 8 1/2\" x 12\"</en>
+        <ja>German Std.ファンフォールド 8 1/2\" x 12\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="japanesePostcard" type="ig.excel.PaperSize" isStatic="true" defValue="43">
+      <description>
+        <en>Japanese Postcard 100mm x 148mm</en>
+        <ja>日本郵便ハガキ 100mm x 148mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="japanesePostcardRotated" type="ig.excel.PaperSize" isStatic="true" defValue="81">
+      <description>
+        <en>Japanese Postcard Rot. 148mm x 100mm</en>
+        <ja>日本郵便ハガキ Rot.148mm x 100mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="ledger" type="ig.excel.PaperSize" isStatic="true" defValue="4">
+      <description>
+        <en>Ledger 17\" x 11\"</en>
+        <ja>帳票 17\" x 11\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="legal" type="ig.excel.PaperSize" isStatic="true" defValue="5">
+      <description>
+        <en>Legal 8 1/2\" x 14\"</en>
+        <ja>リーガル 8 1/2\" x 14\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="legalExtra" type="ig.excel.PaperSize" isStatic="true" defValue="51">
+      <description>
+        <en>Legal Extra 9 1/2\" x 15\"</en>
+        <ja>リーガル エクストラ 9 1/2\" x 15\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letter" type="ig.excel.PaperSize" isStatic="true" defValue="1">
+      <description>
+        <en>Letter 8 1/2\" x 11\"</en>
+        <ja>レター 8 1/2\" x 11\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letterExtra" type="ig.excel.PaperSize" isStatic="true" defValue="50">
+      <description>
+        <en>Letter Extra 9 1/2\" x 12\"</en>
+        <ja>書簡エクストラ 9 1/2\" x 12\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letterExtraTransverse" type="ig.excel.PaperSize" isStatic="true" defValue="56">
+      <description>
+        <en>Letter Extra Transv. 9 1/2\" x 12\"</en>
+        <ja>レター エクストラ トランスバース9 1/2\" x 12\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letterPlus" type="ig.excel.PaperSize" isStatic="true" defValue="59">
+      <description>
+        <en>Letter Plus 8 1/2\" x 12 11/16\"</en>
+        <ja>レター プラス 8 1/2\" x 12 11/16\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letterRotated" type="ig.excel.PaperSize" isStatic="true" defValue="75">
+      <description>
+        <en>Letter Rotated 11\" x 8 1/2\"</en>
+        <ja>レター Rotated 11\" x 8 1/2\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letterSmall" type="ig.excel.PaperSize" isStatic="true" defValue="2">
+      <description>
+        <en>Letter small 8 1/2\" x 11\"</en>
+        <ja>レター（小） 8 1/2\" x 11\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letterTransverse" type="ig.excel.PaperSize" isStatic="true" defValue="54">
+      <description>
+        <en>Letter Transverse 8 1/2\" x 11\"</en>
+        <ja>レター トランスバース 8 1/2\" x 11\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="note" type="ig.excel.PaperSize" isStatic="true" defValue="18">
+      <description>
+        <en>Note 8 1/2\" x 11\"</en>
+        <ja>ノート 8 1/2\" x 11\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="quarto" type="ig.excel.PaperSize" isStatic="true" defValue="15">
+      <description>
+        <en>Quarto 215mm x 275mm</en>
+        <ja>四つ折り 215mm x 275mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size10x11" type="ig.excel.PaperSize" isStatic="true" defValue="45">
+      <description>
+        <en>10x11 10\" x 11\"</en>
+        <ja>10x11 10\" x 11\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size10x14" type="ig.excel.PaperSize" isStatic="true" defValue="16">
+      <description>
+        <en>10x14 10\" x 14\"</en>
+        <ja>10x14 10\" x 14\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size11x17" type="ig.excel.PaperSize" isStatic="true" defValue="17">
+      <description>
+        <en>11x17 11\" x 17\"</en>
+        <ja>11x17 11\" x 17\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size12x11" type="ig.excel.PaperSize" isStatic="true" defValue="90">
+      <description>
+        <en>12x11 12\" x 11\"</en>
+        <ja>12x11 12\" x 11\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size15x11" type="ig.excel.PaperSize" isStatic="true" defValue="46">
+      <description>
+        <en>15x11 15\" x 11\"</en>
+        <ja>15x11 15\" x 11\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size634Envelope" type="ig.excel.PaperSize" isStatic="true" defValue="38">
+      <description>
+        <en>6 3/4 Envelope 3 5/8\" x 6 1/2\"</en>
+        <ja>6 3/4 封筒 3 5/8\" x 6 1/2\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size9x11" type="ig.excel.PaperSize" isStatic="true" defValue="44">
+      <description>
+        <en>9x11 9\" x 11\"</en>
+        <ja>9x11 9\" x 11\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="statement" type="ig.excel.PaperSize" isStatic="true" defValue="6">
+      <description>
+        <en>Statement 5 1/2\" x 8 1/2\"</en>
+        <ja>計算書 5 1/2\" x 8 1/2\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="superAA4" type="ig.excel.PaperSize" isStatic="true" defValue="57">
+      <description>
+        <en>Super A/A4 227mm x 356mm</en>
+        <ja>スーパー A/A4 227mm x 356mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="superBA3" type="ig.excel.PaperSize" isStatic="true" defValue="58">
+      <description>
+        <en>Super B/A3 305mm x 487mm</en>
+        <ja>スーパー B/A3 305mm x 487mm</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="tabloid" type="ig.excel.PaperSize" isStatic="true" defValue="3">
+      <description>
+        <en>Tabloid 11\" x 17\"</en>
+        <ja>タブロイド 11\" x 17\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="tabloidExtra" type="ig.excel.PaperSize" isStatic="true" defValue="52">
+      <description>
+        <en>Tabloid Extra 11 11/16\" x 18\"</en>
+        <ja>タブロイド エクストラ 11 11/16\" x 18\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="undefined" type="ig.excel.PaperSize" isStatic="true" defValue="0">
+      <description>
+        <en>Undefined</en>
+        <ja>未定義</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="uSStandardFanfold" type="ig.excel.PaperSize" isStatic="true" defValue="39">
+      <description>
+        <en>US Standard Fanfold 14 7/8\" x 11\"</en>
+        <ja>US 標準ファンフォールド 14 7/8\" x 11\"</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

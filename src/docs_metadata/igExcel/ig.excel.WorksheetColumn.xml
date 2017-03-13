@@ -1,0 +1,214 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetColumn" version="">
+  <overview>
+    <en>
+      <description>Represents a column in a Microsoft Excel worksheet.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>Microsoft Excel ワークシート内の列を表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="getWidth">
+      <description>
+        <en>Gets the column width in the specified units, or NaN if the column has the default width.</en>
+        <ja>指定された単位で列幅を取得します。または列がデフォルト幅の場合 NaN になります。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If units is Character256th, the value returned will be the same as the value of the <a href="ig.excel.WorksheetColumn.html#methods:width.0">WorksheetColumn.width</a> 
+    property, with one exception: if the column has the default width, this method will return NaN and Width will return -1.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    units が Character256th の場合、返される値は 1 つの例外はありますが、<a href="ig.excel.WorksheetColumn.html#methods:width.0">WorksheetColumn.width</a> プロパティの値と同じになります。列がデフォルト幅の場合、このメソッドは NaN を返し、Width は -1 を返します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetColumn" method="width" overloadId="0" />
+        <seealso type="ig.excel.WorksheetColumn" method="setWidth" />
+        <seealso type="ig.excel.Worksheet" method="getDefaultColumnWidth" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[units is not defined in the <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> enumeration.]]></en>
+          <ja><![CDATA[units が <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> 列挙体で定義されていません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="units" type="ig.excel.WorksheetColumnWidthUnit" optional="false">
+        <en>The units in which the width should be returned.</en>
+        <ja>幅を返す単位。</ja>
+      </param>
+      <returns returnType="number">
+        <en>The column width in the specified units, or NaN if the column has the default width.</en>
+        <ja>指定された単位の列幅。または列がデフォルト幅の場合は NaN。</ja>
+      </returns>
+    </method>
+    <method name="index">
+      <description>
+        <en>Gets the 0-based index of the column in the worksheet.</en>
+        <ja>ワークシートの列の 0 から始まるインデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The 0-based index of the column in the worksheet.</en>
+        <ja>ワークシートの列の 0 から始まるインデックス。</ja>
+      </returns>
+    </method>
+    <method name="setWidth">
+      <description>
+        <en>Sets the column width in the specified units.</en>
+        <ja>指定された単位で列幅を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Setting a value of NaN will reset the column width so that the column uses the default column width of the worksheet.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    NaN という値を設定すると、列幅がリセットされ、列がワークシートのデフォルトの列幅を使用します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetColumn" method="width" overloadId="0" />
+        <seealso type="ig.excel.WorksheetColumn" method="getWidth" />
+        <seealso type="ig.excel.Worksheet" method="setDefaultColumnWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>value is infinity.</en>
+          <ja>value は無限です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[units is not defined in the <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> enumeration.]]></en>
+          <ja><![CDATA[units が <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> 列挙体で定義されていません。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the column was removed from the worksheet.</en>
+          <ja>列がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en>The width to set on the column, expressed in the specified units.</en>
+        <ja>その列に設定された幅で、指定した単位で表される。</ja>
+      </param>
+      <param name="units" type="ig.excel.WorksheetColumnWidthUnit" optional="false">
+        <en>The units in which the value is expressed.</en>
+        <ja>value が表される単位。</ja>
+      </param>
+    </method>
+    <method name="width" overloadId="0">
+      <description>
+        <en>Gets the column width including padding, in 256ths of the '0' digit character width in the workbook's default font.</en>
+        <ja>ワークシートのデフォルトのフォントで '0' 数字幅の 1/ 256 で、余白を含む、列幅を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the width of the column is less than zero, the <a href="ig.excel.Worksheet.html#methods:defaultColumnWidth.0">Worksheet.defaultColumnWidth</a> of the
+    owning worksheet will be used as the column's width.
+    </p>
+    <p class="body">
+    The value assigned must be between -1 and 65535. Invalid values will be automatically adjusted to valid values.
+    </p>
+    <p class="body">
+    Setting or getting this property is equivalent to calling <a href="ig.excel.WorksheetColumn.html#methods:setWidth">WorksheetColumn.setWidth</a> or <a href="ig.excel.WorksheetColumn.html#methods:getWidth">WorksheetColumn.getWidth</a> using the 
+    <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> value of Character256th.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    列の幅がゼロ未満である場合、所有するワークシートの <a href="ig.excel.Worksheet.html#methods:defaultColumnWidth.0">Worksheet.defaultColumnWidth</a> が列の幅として使用されます。
+    </p>
+    <p class="body">
+    指定される値は、-1 から 65535 の間でなければなりません。無効な値は自動的に有効値に調整されます。
+    </p>
+    <p class="body">
+    このプロパティを設定または取得することは、<a href="ig.excel.WorksheetColumn.html#methods:setWidth">WorksheetColumn.setWidth</a> または <a href="ig.excel.WorksheetColumn.html#methods:getWidth">WorksheetColumn.getWidth</a> を呼び出し、Character256th の <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> 値を使用すること同じ結果が得られます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetColumn" method="getWidth" />
+        <seealso type="ig.excel.WorksheetColumn" method="setWidth" />
+        <seealso type="ig.excel.Workbook" method="characterWidth256thsToPixels" />
+        <seealso type="ig.excel.Workbook" method="pixelsToCharacterWidth256ths" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>From the setter if the column was removed from the worksheet.</en>
+          <ja>セッターで列がワークシートから削除された場合、エラーは発生されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The column width including padding, in 256ths of the '0' digit character width in the workbook's default font.</en>
+        <ja>ワークブックのデフォルトのフォントで '0' 数字幅の 1/ 256 で、余白を含む列幅。</ja>
+      </returns>
+    </method>
+    <method name="width" overloadId="1">
+      <description>
+        <en>Sets the column width including padding, in 256ths of the '0' digit character width in the workbook's default font.</en>
+        <ja>ワークシートのデフォルトのフォントで '0' 数字幅の 1/ 256 で、余白を含む、列幅を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the width of the column is less than zero, the <a href="ig.excel.Worksheet.html#methods:defaultColumnWidth.0">Worksheet.defaultColumnWidth</a> of the
+    owning worksheet will be used as the column's width.
+    </p>
+    <p class="body">
+    The value assigned must be between -1 and 65535. Invalid values will be automatically adjusted to valid values.
+    </p>
+    <p class="body">
+    Setting or getting this property is equivalent to calling <a href="ig.excel.WorksheetColumn.html#methods:setWidth">WorksheetColumn.setWidth</a> or <a href="ig.excel.WorksheetColumn.html#methods:getWidth">WorksheetColumn.getWidth</a> using the 
+    <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> value of Character256th.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    列の幅がゼロ未満である場合、所有するワークシートの <a href="ig.excel.Worksheet.html#methods:defaultColumnWidth.0">Worksheet.defaultColumnWidth</a> が列の幅として使用されます。
+    </p>
+    <p class="body">
+    指定される値は、-1 から 65535 の間でなければなりません。無効な値は自動的に有効値に調整されます。
+    </p>
+    <p class="body">
+    このプロパティを設定または取得することは、<a href="ig.excel.WorksheetColumn.html#methods:setWidth">WorksheetColumn.setWidth</a> または <a href="ig.excel.WorksheetColumn.html#methods:getWidth">WorksheetColumn.getWidth</a> を呼び出し、Character256th の <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> 値を使用すること同じ結果が得られます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetColumn" method="getWidth" />
+        <seealso type="ig.excel.WorksheetColumn" method="setWidth" />
+        <seealso type="ig.excel.Workbook" method="characterWidth256thsToPixels" />
+        <seealso type="ig.excel.Workbook" method="pixelsToCharacterWidth256ths" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>From the setter if the column was removed from the worksheet.</en>
+          <ja>セッターで列がワークシートから削除された場合、エラーは発生されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The column width including padding, in 256ths of the '0' digit character width in the workbook's default font.</en>
+        <ja>ワークブックのデフォルトのフォントで '0' 数字幅の 1/ 256 で、余白を含む列幅。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

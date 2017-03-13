@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FillFilter" version="">
+  <overview>
+    <en>
+      <description>Represents a filter which will filter cells based on their background fills.</description>
+      <remarks><![CDATA[<p class="body">
+    This filter specifies a single <a href="ig.excel.CellFill.html">CellFill</a>. Cells of with this fill will be visible in the data range. 
+    All other cells will be hidden.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>背景の塗りつぶしに基づいてセルを絞り込むフィルターを表します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフィルターには 1 つの <a href="ig.excel.CellFill.html">CellFill</a> を指定します。この塗りつぶしのセルがデータ範囲に表示されることになります。 
+    他のセルはすべて非表示になります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="fill" overloadId="0">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.CellFill.html">CellFill</a> by which the cells should be filtered.]]></en>
+        <ja><![CDATA[セルの絞り込みに使用する <a href="ig.excel.CellFill.html">CellFill</a> を取得します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Cells of with this fill will be visible in the the data range. All other cells will be hidden.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この塗りつぶしのセルがデータ範囲に表示されることになります。他のセルはすべて非表示になります。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellFill">
+        <en>The CellFill by which the cells should be filtered.</en>
+        <ja>セルの絞り込みに使用する CellFill。</ja>
+      </returns>
+    </method>
+    <method name="fill" overloadId="1">
+      <description>
+        <en><![CDATA[Sets the <a href="ig.excel.CellFill.html">CellFill</a> by which the cells should be filtered.]]></en>
+        <ja><![CDATA[セルの絞り込みに使用する <a href="ig.excel.CellFill.html">CellFill</a> を設定します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Cells of with this fill will be visible in the the data range. All other cells will be hidden.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この塗りつぶしのセルがデータ範囲に表示されることになります。他のセルはすべて非表示になります。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellFill" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.CellFill">
+        <en>The CellFill by which the cells should be filtered.</en>
+        <ja>セルの絞り込みに使用する CellFill。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

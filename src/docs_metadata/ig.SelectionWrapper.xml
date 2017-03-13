@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.SelectionWrapper" version="&lt;build_number&gt;">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja />
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.combo.js</dependency>
+    <dependency>ig.ui.dialog.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.htmleditor-en.js</dependency>
+  </dependencies>
+  <options>
+    <option name="_document" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="_isIeOld" type="bool" defValue="false">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="_range" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="_selection" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.SelectionWrapper" isConstructor="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="window" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="applyStyle">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="execCommand">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="name" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="args" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="getSelectedItem">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getSelectionAsText">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="insertElement">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="element" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="select">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="element" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="surroundContents">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="wrapEl" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+  </methods>
+</class>

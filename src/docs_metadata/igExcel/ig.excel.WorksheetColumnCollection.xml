@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetColumnCollection" version="">
+  <overview>
+    <en>
+      <description>A collection of columns in a worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    Columns in this collection are lazily created (they are only created and added to the collection when they are accessed).
+    Therefore, if this collection is enumerated, it only enumerates the columns which were already accessed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetColumn" />
+        <seealso type="ig.excel.Worksheet" method="columns" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>このワークシート内の列のコレクション。</description>
+      <remarks><![CDATA[<p class="body">
+    このコレクションの列は遅延作成されます（アクセスされる時に作成されてコレクションに追加されます）。
+    したがって、このコレクションが列挙されると、すでにアクセスしている列だけが列挙されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetColumn" />
+        <seealso type="ig.excel.Worksheet" method="columns" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="insert">
+      <description>
+        <en>Inserts one or more columns into the collection</en>
+        <ja>1 つ以上の列をコレクションに挿入します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<para class="note"><b>Note:</b> An equal number of columns will be removed (i.e. bumped) off the end of the collection.</para>]]></en>
+        <ja><![CDATA[<para class="note"><b>注:</b> 列の等しい数がコレクションの終了から削除されます。</para>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>If the operation is not allowed, e.g. if it would cause data to be shifted off the worksheet.</en>
+          <ja>操作が許可されていない場合、例えばワークシートからデータが移動される恐れがある場合。</ja>
+        </exception>
+        <exception name="ig.IndexOutOfRangeException">
+          <en>If index is negative.</en>
+          <ja>指数が負の数の場合。</ja>
+        </exception>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>If count is less than 1.</en>
+          <ja>カウントが 1 より小さい場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>the insertion point</en>
+        <ja>挿入点</ja>
+      </param>
+      <param name="count" type="number" optional="true">
+        <en>The number of columns to insert</en>
+        <ja>挿入する列数</ja>
+      </param>
+    </method>
+    <method name="item">
+      <description>
+        <en>Gets the column at the specified index.</en>
+        <ja>指定したインデックスで列を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> Iterating the collection will not create all columns. It will only iterate the columns which have already 
+    been used.  To create and iterate all columns in the worksheet use a For loop, iterating from 0 to one less than 
+    the maximum column count, and pass in each index to the collection's indexer.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> コレクションの繰り返しは、すべての列を作成しません。これはすでに使用されている列を繰り返すだけです。ワークシートですべての列の作成および反復には、For ループを使用し、0 から最大列カウントより 1 つ少ない回数繰り返し、コレクションのインデクサーに各インデックスを渡します。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>index is less than zero.</en>
+          <ja>インデックスはゼロ未満です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[index is greater than or equal to <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a>
+    or <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>.]]></en>
+          <ja><![CDATA[<a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって、index は <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> 以上にします。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the column to get.</en>
+        <ja>取得する列の 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetColumn">
+        <en>The column at the specified index.</en>
+        <ja>指定されたインデックスにある列。</ja>
+      </returns>
+    </method>
+    <method name="maxCount">
+      <description>
+        <en>Gets the maximum number of items allowed in this collection.</en>
+        <ja>このコレクションの項目の最大数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="remove">
+      <description>
+        <en>Removes one or more columns from the collection</en>
+        <ja>1 つ以上の列をコレクションから削除します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>If the operation is not allowed, e.g. if it the range intersects with a protected region.</en>
+          <ja>操作が許可されていない場合、例えば範囲が保護された領域を交差する場合。</ja>
+        </exception>
+        <exception name="ig.IndexOutOfRangeException">
+          <en>If index is negative.</en>
+          <ja>指数が負の数の場合。</ja>
+        </exception>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>If count is less than 1.</en>
+          <ja>カウントが 1 より小さい場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>the index of the first column to remove point</en>
+        <ja>削除する最初の列のインデックス。</ja>
+      </param>
+      <param name="count" type="number" optional="true">
+        <en>The number of columns to remove</en>
+        <ja>削除する列の数。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

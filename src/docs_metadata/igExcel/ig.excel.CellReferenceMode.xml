@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CellReferenceMode" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Represents the various ways cells can be referenced in a formula.</description>
+      <remarks><![CDATA[<p class="body">
+    Setting this on the <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> will also affect the row and column labels.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>数式でセルを参照できる方法を表します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> でこれを設定すると、行および列ラベルにも影響します。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="a1" type="ig.excel.CellReferenceMode" isStatic="true" defValue="1">
+      <description>
+        <en>Cells are referenced by first specifying characters representing the column and a one-based number 
+    specifying the row (R54 or CA56). The dollar sign ($) can preface one or both identifiers to make them 
+    absolute references ($A$7). Without the dollar sign, references still use absolute row and column addresses,
+    although shifting a formula to a new cell will perform a similar shift on all relative references.</en>
+        <ja>セルは、最初に列および行を指定する基本番号 (R54 または CA56) を表す文字を指定することで参照されます。ドル記号 ($) は、1 つまたは両方の識別子の前に配置して、絶対参照にすることができます ($A$7)。ドル記号なしで、参照は絶対行および列アドレスを使用しますが、新しいセルに数式をシフトすると、すべての相対参照で同様のシフトが実行されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="r1C1" type="ig.excel.CellReferenceMode" isStatic="true" defValue="0">
+      <description>
+        <en>Cells are referenced in the following format R&lt;RowIndex&gt;C&lt;ColumnIndex&gt; (R34C5 or R2C345). 
+    These indices are one-based and represent absolute references. To create a relative reference in R1C1 mode, a relative
+    index must be placed inside square brackets following the R and/or C ( R[-1]C[5] or R9C[-3] ).  An R by itself 
+    also represents a relative reference and is equivalent to R[0]. Similarly, C is equivalent to C[0], which means a 
+    formula of =RC always references the cell which contains the formula.</en>
+        <ja>セルは以下の R&lt;RowIndex&gt;C&lt;ColumnIndex&gt; (R34C5 または R2C345) フォーマットで参照されます。 
+    これらのインデックスは 1 から始まり、絶対参照を表します。R1C1 モードで相対参照を作成するには、相対インデックスは以下の R および C (R[-1]C[5] または R9C[-3]) のようにかぎ括弧内に配置する必要があります。R はそれ自体が相対参照を表し、R[0] に相当します。同様に、C は C[0] に相当し、=RC の数式は常に数式を含むセルを参照します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

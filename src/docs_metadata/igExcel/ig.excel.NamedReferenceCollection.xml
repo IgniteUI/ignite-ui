@@ -1,0 +1,514 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.NamedReferenceCollection" version="">
+  <overview>
+    <en>
+      <description><![CDATA[A collection of <a href="ig.excel.NamedReference.html">NamedReference</a> instances in a workbook.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[ワークシートの <a href="ig.excel.NamedReference.html">NamedReference</a> インスタンスのコレクション。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="0">
+      <description>
+        <en><![CDATA[Adds a named reference with a scope of the collection's associated <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> to the collection.]]></en>
+        <ja><![CDATA[コレクションの関連する <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> のコレクションに対する範囲で名前付き参照を追加します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> of the owning <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> will be used to parse the formula.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    所有する <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> の <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> は、数式を解析するために使用されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="scope" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>name is null or empty.</en>
+          <ja>name が null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>formula is null or empty.</en>
+          <ja>formula は null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>name is longer than 255 characters.</en>
+          <ja>name は 255 文字よりも長いです。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>name is invalid. The name must begin with a letter, underscore (_), or a backslash (\).
+    All other characters in the name must be letters, numbers, periods, underscores (_), or backslashes (\).
+    The name cannot be a an A1 cell reference (1 to 3 letters followed by 1 to 6 numbers). In addition, the name
+    cannot be 'r', 'R', 'c', or 'C' or start with a row or column reference in R1C1 cell reference mode 
+    ('R' followed by 1 to 6 numbers or 'C' followed by 1 to 6 numbers).</en>
+          <ja>name は無効です。名前は文字、下線（_）、またはバックスラッシュ（\）で始まる必要があります。
+    名前のすべての他の文字は、文字、数字、ピリオド、下線（_）またはバックスラッシュ（\）でなければなりません。
+    名前は A1 セル参照にできません（1 から 3 文字が 1 から 6 の数によって続く）。さらに、名前は 'r', 'R', 'c', or 'C' または R1C1 セル参照モードで行または列参照で開始できません ('R' が 1 から 6 の数字によって続くか、'C' が 1 から 6 の数字によって続く)。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></en>
+          <ja><![CDATA[formula は有効な数式ではありません。内部例外には、数式が有効でなかった理由を説明する <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> が含まれます。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>name is used by another named reference which also has a scope of the workbook. 
+    Named reference names are compared case-insensitively.</en>
+          <ja>name は、ワークブックの範囲も持つ他の名前付き参照で使用されます。 
+    名前付き参照名は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">
+        <en>The name to give the named reference.</en>
+        <ja>名前付き参照を指定するための名前。</ja>
+      </param>
+      <param name="formula" type="string" optional="false">
+        <en>The formula to give the named reference.</en>
+        <ja>名前付き参照を指定するための数式。</ja>
+      </param>
+      <returns returnType="ig.excel.NamedReference">
+        <en>The named reference which was added to the collection.</en>
+        <ja>コレクションに追加された名前付き参照。</ja>
+      </returns>
+    </method>
+    <method name="add" overloadId="1">
+      <description>
+        <en><![CDATA[Adds a named reference with a scope of the collection's associated <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> to the collection.]]></en>
+        <ja><![CDATA[コレクションの関連する <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> のコレクションに対する範囲で名前付き参照を追加します。]]></ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="scope" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>name is null or empty.</en>
+          <ja>name が null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>formula is null or empty.</en>
+          <ja>formula は null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>name is longer than 255 characters.</en>
+          <ja>name は 255 文字よりも長いです。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>name is invalid. The name must begin with a letter, underscore (_), or a backslash (\).
+    All other characters in the name must be letters, numbers, periods, underscores (_), or backslashes (\).
+    The name cannot be a an A1 cell reference (1 to 3 letters followed by 1 to 6 numbers). In addition, the name
+    cannot be 'r', 'R', 'c', or 'C' or start with a row or column reference in R1C1 cell reference mode 
+    ('R' followed by 1 to 6 numbers or 'C' followed by 1 to 6 numbers).</en>
+          <ja>name は無効です。名前は文字、下線（_）、またはバックスラッシュ（\）で始まる必要があります。
+    名前のすべての他の文字は、文字、数字、ピリオド、下線（_）またはバックスラッシュ（\）でなければなりません。
+    名前は A1 セル参照にできません（1 から 3 文字が 1 から 6 の数によって続く）。さらに、名前は 'r', 'R', 'c', or 'C' または R1C1 セル参照モードで行または列参照で開始できません ('R' が 1 から 6 の数字によって続くか、'C' が 1 から 6 の数字によって続く)。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></en>
+          <ja><![CDATA[formula は有効な数式ではありません。内部例外には、数式が有効でなかった理由を説明する <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> が含まれます。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>name is used by another named reference which also has a scope of the workbook. 
+    Named reference names are compared case-insensitively.</en>
+          <ja>name は、ワークブックの範囲も持つ他の名前付き参照で使用されます。 
+    名前付き参照名は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">
+        <en>The name to give the named reference.</en>
+        <ja>名前付き参照を指定するための名前。</ja>
+      </param>
+      <param name="formula" type="string" optional="false">
+        <en>The formula to give the named reference.</en>
+        <ja>名前付き参照を指定するための数式。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to interpret cell references in the formula.</en>
+        <ja>数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+      <returns returnType="ig.excel.NamedReference">
+        <en>The named reference which was added to the collection.</en>
+        <ja>コレクションに追加された名前付き参照。</ja>
+      </returns>
+    </method>
+    <method name="add" overloadId="2">
+      <description>
+        <en>Adds a named reference with a scope of a worksheet to the collection.</en>
+        <ja>コレクションにワークシートの範囲の名前付き参照を追加します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="scope" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>name is null or empty.</en>
+          <ja>name が null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>formula is null or empty.</en>
+          <ja>formula は null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>worksheet is null.</en>
+          <ja>worksheet は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>name is longer than 255 characters.</en>
+          <ja>name は 255 文字よりも長いです。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>name is invalid. The name must begin with a letter, underscore (_), or a backslash (\).
+    All other characters in the name must be letters, numbers, periods, underscores (_), or backslashes (\).
+    The name cannot be a an A1 cell reference (1 to 3 letters followed by 1 to 6 numbers). In addition, the name
+    cannot be 'r', 'R', 'c', or 'C' or start with a row or column reference in R1C1 cell reference mode 
+    ('R' followed by 1 to 6 numbers or 'C' followed by 1 to 6 numbers).</en>
+          <ja>name は無効です。名前は文字、下線（_）、またはバックスラッシュ（\）で始まる必要があります。
+    名前のすべての他の文字は、文字、数字、ピリオド、下線（_）またはバックスラッシュ（\）でなければなりません。
+    名前は A1 セル参照にできません（1 から 3 文字が 1 から 6 の数によって続く）。さらに、名前は 'r', 'R', 'c', or 'C' または R1C1 セル参照モードで行または列参照で開始できません ('R' が 1 から 6 の数字によって続くか、'C' が 1 から 6 の数字によって続く)。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></en>
+          <ja><![CDATA[formula は有効な数式ではありません。内部例外には、数式が有効でなかった理由を説明する <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> が含まれます。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>worksheet does not belong to the workbook owning this collection.</en>
+          <ja>worksheet は、このコレクションを所有するワークブックに属しません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>name is used by another named reference which also has a scope of 
+    the specified worksheet. Named reference names are compared case-insensitively.</en>
+          <ja>name は、指定したワークシートの範囲も持つ他の名前付き参照で使用されます。名前付き参照名は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">
+        <en>The name to give the named reference.</en>
+        <ja>名前付き参照を指定するための名前。</ja>
+      </param>
+      <param name="formula" type="string" optional="false">
+        <en>The formula to give the named reference.</en>
+        <ja>名前付き参照を指定するための数式。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to interpret cell references in the formula.</en>
+        <ja>数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">
+        <en>The scope of the named reference.</en>
+        <ja>名前付き参照の範囲。</ja>
+      </param>
+      <returns returnType="ig.excel.NamedReference">
+        <en>The named reference which was added to the collection.</en>
+        <ja>コレクションに追加された名前付き参照。</ja>
+      </returns>
+    </method>
+    <method name="add" overloadId="3">
+      <description>
+        <en>Adds a named reference with a scope of a worksheet to the collection.</en>
+        <ja>コレクションにワークシートの範囲の名前付き参照を追加します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> of the owning <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> will be used to parse the formula.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    所有する <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> の <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> は、数式を解析するために使用されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="scope" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>name is null or empty.</en>
+          <ja>name が null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>formula is null or empty.</en>
+          <ja>formula は null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>worksheet is null.</en>
+          <ja>worksheet は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>name is longer than 255 characters.</en>
+          <ja>name は 255 文字よりも長いです。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>name is invalid. The name must begin with a letter, underscore (_), or a backslash (\).
+    All other characters in the name must be letters, numbers, periods, underscores (_), or backslashes (\).
+    The name cannot be a an A1 cell reference (1 to 3 letters followed by 1 to 6 numbers). In addition, the name
+    cannot be 'r', 'R', 'c', or 'C' or start with a row or column reference in R1C1 cell reference mode 
+    ('R' followed by 1 to 6 numbers or 'C' followed by 1 to 6 numbers).</en>
+          <ja>name は無効です。名前は文字、下線（_）、またはバックスラッシュ（\）で始まる必要があります。
+    名前のすべての他の文字は、文字、数字、ピリオド、下線（_）またはバックスラッシュ（\）でなければなりません。
+    名前は A1 セル参照にできません（1 から 3 文字が 1 から 6 の数によって続く）。さらに、名前は 'r', 'R', 'c', or 'C' または R1C1 セル参照モードで行または列参照で開始できません ('R' が 1 から 6 の数字によって続くか、'C' が 1 から 6 の数字によって続く)。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></en>
+          <ja><![CDATA[formula は有効な数式ではありません。内部例外には、数式が有効でなかった理由を説明する <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> が含まれます。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>worksheet does not belong to the workbook owning this collection.</en>
+          <ja>worksheet は、このコレクションを所有するワークブックに属しません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>name is used by another named reference which also has a scope of 
+    the specified worksheet. Named reference names are compared case-insensitively.</en>
+          <ja>name は、指定したワークシートの範囲も持つ他の名前付き参照で使用されます。名前付き参照名は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">
+        <en>The name to give the named reference.</en>
+        <ja>名前付き参照を指定するための名前。</ja>
+      </param>
+      <param name="formula" type="string" optional="false">
+        <en>The formula to give the named reference.</en>
+        <ja>名前付き参照を指定するための数式。</ja>
+      </param>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">
+        <en>The scope of the named reference.</en>
+        <ja>名前付き参照の範囲。</ja>
+      </param>
+      <returns returnType="ig.excel.NamedReference">
+        <en>The named reference which was added to the collection.</en>
+        <ja>コレクションに追加された名前付き参照。</ja>
+      </returns>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Clears all named references from the collection.</en>
+        <ja>コレクションからすべての名前付き参照をクリアします。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>
+        <en>Determines whether a named reference is in the collection.</en>
+        <ja>名前付き参照がコレクションにあるかどうかを決定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="namedReference" type="ig.excel.NamedReference" optional="false">
+        <en>The named reference to locate in the collection.</en>
+        <ja>このコレクションで見つけ出す名前付き参照。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the named reference is found; False otherwise.</en>
+        <ja>名前付き参照が見つかった場合は True、そうでなければ False。</ja>
+      </returns>
+    </method>
+    <method name="count">
+      <description>
+        <en>Gets the number of named references in the collection.</en>
+        <ja>コレクション内の名前付き参照の数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The number of named references in the collection.</en>
+        <ja>コレクション内の名前付き参照の数。</ja>
+      </returns>
+    </method>
+    <method name="find" overloadId="0">
+      <description>
+        <en><![CDATA[Finds a named reference in the collection with a scope of the collection's associated <a href="ig.excel.Workbook.html">Workbook</a>.]]></en>
+        <ja><![CDATA[コレクションの関連する <a href="ig.excel.Workbook.html">Workbook</a> でコレクションの名前付き参照を検索します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Named reference names are compared case-insensitively.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    名前付き参照名は大文字と小文字を区別せずに比較されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>name is null or empty.</en>
+          <ja>name が null または空です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">
+        <en>The name of the named reference to find.</en>
+        <ja>検索の名前付き参照の名前。</ja>
+      </param>
+      <returns returnType="ig.excel.NamedReference">
+        <en>The named reference with the specified name or null if the named reference was not found.</en>
+        <ja>指定した名前のある名前付き参照、または名前付き参照が見つからなかった場合は null。</ja>
+      </returns>
+    </method>
+    <method name="find" overloadId="1">
+      <description>
+        <en>Finds a named reference in the collection with a scope of the specified worksheet.</en>
+        <ja>指定したワークシートの範囲でコレクションの名前付き参照を検索します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Named reference names are compared case-insensitively.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    名前付き参照名は大文字と小文字を区別せずに比較されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>name is null or empty.</en>
+          <ja>name が null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>worksheetScope is null.</en>
+          <ja>worksheetScope は null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">
+        <en>The name of the named reference to find.</en>
+        <ja>検索の名前付き参照の名前。</ja>
+      </param>
+      <param name="worksheetScope" type="ig.excel.Worksheet" optional="false">
+        <en>The worksheet that the named reference found must have a scope of.</en>
+        <ja>見つかった名前付き参照が範囲を持つ必要があるワークシート。</ja>
+      </param>
+      <returns returnType="ig.excel.NamedReference">
+        <en>The named reference with the specified name or null if the named reference was not found.</en>
+        <ja>指定した名前のある名前付き参照、または名前付き参照が見つからなかった場合は null。</ja>
+      </returns>
+    </method>
+    <method name="findAll">
+      <description>
+        <en>Finds all named references in the collection with the specified name.</en>
+        <ja>指定した名前でコレクション内のすべての名前付き参照を検索します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Named reference names are compared case-insensitively.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    名前付き参照名は大文字と小文字を区別せずに比較されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>name is null or empty.</en>
+          <ja>name が null または空です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">
+        <en>The name of the named references to find.</en>
+        <ja>検索の名前付き参照の名前。</ja>
+      </param>
+      <returns returnType="ig.excel.NamedReference[]">
+        <en><![CDATA[An array of <a href="ig.excel.NamedReference.html">NamedReference</a> instances with the specified name.]]></en>
+        <ja><![CDATA[指定した名前のある <a href="ig.excel.NamedReference.html">NamedReference</a> インスタンスの配列。]]></ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en>Gets the named reference at the specified index.</en>
+        <ja>指定したインデックスにある名前付き参照を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or 
+    equal to <a href="ig.excel.NamedReferenceCollection.html#methods:count">NamedReferenceCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満であるか、または <a href="ig.excel.NamedReferenceCollection.html#methods:count">NamedReferenceCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the named reference to get.</en>
+        <ja>取得する名前付き参照の 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.NamedReference">
+        <en>The named reference at the specified index.</en>
+        <ja>指定したインデックスにある名前付き参照。</ja>
+      </returns>
+    </method>
+    <method name="remove">
+      <description>
+        <en>Removes the specified named reference from the collection.</en>
+        <ja>指定した名前付き参照をコレクションから削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="namedReference" type="ig.excel.NamedReference" optional="false">
+        <en>The named reference to remove fro the collection.</en>
+        <ja>このコレクションから削除するための名前付き参照。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the named reference existed in the collection and was removed; False otherwise.</en>
+        <ja>名前付き参照がコレクションに存在していたか削除された場合は True、そうでなければ False。</ja>
+      </returns>
+    </method>
+    <method name="removeAt">
+      <description>
+        <en>Removes the named reference at the specified index in the collection.</en>
+        <ja>コレクション内の指定したインデックスで名前付き参照を削除します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or 
+    equal to <a href="ig.excel.NamedReferenceCollection.html#methods:count">NamedReferenceCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満であるか、または <a href="ig.excel.NamedReferenceCollection.html#methods:count">NamedReferenceCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the named reference in the collection.</en>
+        <ja>コレクションに含まれる名前付き参照の 0 から始まるインデックス番号。</ja>
+      </param>
+    </method>
+    <method name="workbook">
+      <description>
+        <en>Gets the workbook associated with this collection.</en>
+        <ja>このコレクションに関連付けられたワークブックを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Workbook">
+        <en>The workbook associated with this collection.</en>
+        <ja>このコレクションに関連付けられたワークブック。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

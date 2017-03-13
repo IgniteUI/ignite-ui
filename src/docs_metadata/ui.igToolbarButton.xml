@@ -1,0 +1,356 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igToolbarButton" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="images/igToolbarButton.png" />
+      <codeSamples><![CDATA[
+	<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Toolbar Button Demos</title>
+
+    <!-- Infragistics Combined CSS -->   
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+			$(function () {
+                $("#toolbar-button-bold").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-bold",
+                        secondary: null
+                    }
+                });
+
+                $("#toolbar-button-justifyleft").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-justifyleft",
+                        secondary: null
+                    }
+                });
+
+                $("#toolbar-button-justifycenter").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-justifycenter",
+                        secondary: null
+                    }
+                });
+
+                $("#toolbar-button-justifyright").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-justifyright",
+                        secondary: null
+                    }
+                });
+
+                $("#toolbar-button-justifyfull").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-justifyfull",
+                        secondary: null
+                    }
+                });
+            });
+    </script>
+</head>
+<body>
+    <div id="toolbar-button-bold"></div>
+
+    <div id="toolbar-button-justifyleft"></div>
+
+    <div id="toolbar-button-justifycenter"></div>
+
+    <div id="toolbar-button-justifyright"></div>
+
+    <div id="toolbar-button-justifyfull"></div>
+</body>
+</html>
+	]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description />
+      <screenshot src="images/igToolbarButton.png" />
+      <codeSamples><![CDATA[
+	<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Toolbar Button Demos</title>
+
+    <!-- Infragistics Combined CSS -->   
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+			$(function () {
+                $("#toolbar-button-bold").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-bold",
+                        secondary: null
+                    }
+                });
+
+                $("#toolbar-button-justifyleft").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-justifyleft",
+                        secondary: null
+                    }
+                });
+
+                $("#toolbar-button-justifycenter").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-justifycenter",
+                        secondary: null
+                    }
+                });
+
+                $("#toolbar-button-justifyright").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-justifyright",
+                        secondary: null
+                    }
+                });
+
+                $("#toolbar-button-justifyfull").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-justifyfull",
+                        secondary: null
+                    }
+                });
+            });
+    </script>
+</head>
+<body>
+    <div id="toolbar-button-bold"></div>
+
+    <div id="toolbar-button-justifyleft"></div>
+
+    <div id="toolbar-button-justifycenter"></div>
+
+    <div id="toolbar-button-justifyright"></div>
+
+    <div id="toolbar-button-justifyfull"></div>
+</body>
+</html>
+	]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowToggling" type="bool" defValue="true">
+      <description>
+        <en>Enable/Disable the "Toggling" of a button.</en>
+        <ja>ボタンの切り替えを有効/無効にします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igToolbarButton({
+                    allowToggling: true
+                });
+
+                // Get
+                var allowedToggling = $(".selector").igToolbarButton("option", "allowToggling");
+
+                // Set
+                $(".selector").igToolbarButton("option", "allowToggling", false);
+             ]]></codeSamples>
+    </option>
+    <option name="isSelected" type="bool" defValue="false">
+      <description>
+        <en>Get/Set whether the toolbar button is selected.</en>
+        <ja>ツールバー ボタンが選択されるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igToolbarButton({
+                    isSelected: false
+                });
+
+                // Get
+                var isSelected = $(".selector").igToolbarButton("option", "isSelected");
+
+                // Set
+                $(".selector").igToolbarButton("option", "isSelected", true);
+             ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="activated" cancel="false">
+      <description>
+        <en>Event fired after the toolbar button is activated.<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get reference to this igToolbarButton.</en>
+        <ja>ツールバー ボタンのアクティブ化後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>               ui.owner を使用してこの igToolbarButton への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igtoolbarbuttonactivated", function(evt, ui) {
+                    //use to obtain reference to the event browser
+                    evt.originalEvent;
+                    //return reference to igToolbarButton
+                    ui.owner;
+                });
+
+                $(".selector").igToolbarButton({
+                    activated: function(evt, ui) {
+                    ...
+                    }
+                });
+             ]]></codeSamples>
+    </event>
+    <event name="activating" cancel="true">
+      <description>
+        <en>Event fired before the toolbar button is activated.<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get reference to this igToolbarButton.</en>
+        <ja>ツールバー ボタンのアクティブ化前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>               ui.owner を使用してこの igToolbarButton への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igtoolbarbuttonactivating", function(evt, ui) {
+                    //use to obtain reference to the event browser
+                    evt.originalEvent;
+                    //return reference to igToolbarButton
+                    ui.owner;
+                });
+
+                $(".selector").igToolbarButton({
+                    activating: function(evt, ui) {
+                    ...
+                    }
+                });
+             ]]></codeSamples>
+    </event>
+    <event name="deactivated" cancel="false">
+      <description>
+        <en>Event fired after the toolbar button is deactivated.<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get reference to this igToolbarButton.</en>
+        <ja>ツールバー ボタンの非アクティブ化後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                ui.owner を使用してこの igToolbarButton への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igToolbarButton({
+                    deactivated: function(evt, ui) {
+                        //use to obtain reference to the event browser
+                        evt.originalEvent;
+                        //return reference to igToolbarButton
+                        ui.owner;
+                    }
+                });
+
+                $(document).delegate(".selector", "igtoolbarbuttondeactivated", function(evt, ui) {
+                    //return reference to igToolbarButton
+                    ui.owner;
+                });
+             ]]></codeSamples>
+    </event>
+    <event name="deactivating" cancel="true">
+      <description>
+        <en>Event fired before the toolbar button is deactivated.<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get reference to this igToolbarButton.</en>
+        <ja>ツールバー ボタンの非アクティブ化前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                ui.owner を使用してこの igToolbarButton への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igToolbarButton({
+                    deactivating: function(evt, ui) {
+                        //use to obtain reference to the event browser
+                        evt.originalEvent;
+                        //return reference to igToolbarButton
+                        ui.owner;
+                    }
+                });
+
+                $(document).delegate(".selector", "igtoolbarbuttondeactivating", function(evt, ui) {
+                    //return reference to igToolbarButton
+                    ui.owner;
+                });
+             ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="toolbarButtonWidget" value="ui-igtoolbarbutton">
+      <en />
+      <ja />
+    </class>
+  </classes>
+  <methods>
+    <method name="activate">
+      <description>
+        <en>Activate toolbar button.</en>
+        <ja>ツールバー ボタンをアクティブにします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igToolbarButton("activate");
+             ]]></codeSamples>
+      <param name="event" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="deactivate">
+      <description>
+        <en>Deactivate toolbar button.</en>
+        <ja>ツールバー ボタンを非アクティブ化します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igToolbarButton("deactivate");
+             ]]></codeSamples>
+      <param name="event" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="destroy">
+      <description>
+        <en>Destroy the widget.</en>
+        <ja>ウィジェットを破棄します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igToolbarButton("destroy");
+             ]]></codeSamples>
+    </method>
+    <method name="toggle">
+      <description>
+        <en>Toggle toolbar button.</en>
+        <ja>ツールバー ボタンを切り替えします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igToolbarButton("toggle");
+             ]]></codeSamples>
+    </method>
+    <method name="widget">
+      <description>
+        <en>Returns the element that represents this widget.</en>
+        <ja>このウィジェットを表す要素を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                $('.selector').igToolbarButton("widget");
+             ]]></codeSamples>
+      <returns returnType="object">
+        <en>Returns the element that represents this widget.</en>
+        <ja>このウィジェットを表す要素を返します。</ja>
+      </returns>
+    </method>
+  </methods>
+</widget>

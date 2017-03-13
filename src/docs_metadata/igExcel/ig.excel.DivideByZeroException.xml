@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DivideByZeroException" version="">
+  <overview>
+    <en>
+      <description>Represents an error in which a division by zero occurred during calculations.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>計算でゼロの除算の結果として発生されたエラーを表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.DivideByZeroException" isConstructor="true">
+      <description>
+        <en><![CDATA[Creates an <a href="ig.excel.DivideByZeroException.html">DivideByZeroException</a> instance.]]></en>
+        <ja><![CDATA[<a href="ig.excel.DivideByZeroException.html">DivideByZeroException</a> インスタンスを作成します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="true">
+        <en>The message describing the error.</en>
+        <ja>エラーを説明するメッセージ。</ja>
+      </param>
+      <param name="innerException" type="ig.Error" optional="true">
+        <en>The nested error, if any, which caused this error.</en>
+        <ja>このエラーを発生したネスト エラー (ある場合)。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

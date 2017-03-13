@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetShapeGroup" version="">
+  <overview>
+    <en>
+      <description>Represents a group of shapes in a worksheet.  This group is also a shape which can be 
+    positioned and contained within another group or on a worksheet.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ワークシートの形状のグループを表します。このグループは、他のグループ内またはワークシートに配置および含むことができる形状でもあります。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetShapeGroup" isConstructor="true" overloadId="0">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> インスタンスを作成します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="shapes" overloadId="0">
+      <description>
+        <en>Gets the collection of shapes contained in the group.</en>
+        <ja>グループ内に含まれる形状のコレクションを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetShapeCollection">
+        <en>The collection of shapes contained in the group.</en>
+        <ja>グループ内に含まれる形状のコレクション。</ja>
+      </returns>
+    </method>
+    <method name="shapes" overloadId="1">
+      <description>
+        <en>Gets the shape at the specified index in the collection.</en>
+        <ja>指定したインデックスにある、コレクション内の形状を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a>.]]></en>
+          <ja><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the shape to get.</en>
+        <ja>取得する形状の 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetShape">
+        <en>The shape at the specified index.</en>
+        <ja>指定されたインデックスにある形状。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

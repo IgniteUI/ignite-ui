@@ -1,0 +1,882 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igTreeGridRowSelectors" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description>
+        <p> The rowSelectors feature widget provides the user with the functionality to select cell(s), or entire row(s) by clicking the row selector column placed on the left of the first column of the grid. In addition to that, the widget provides row numbering functionalities and checkboxes for row selection. Another advantage of Row Selectors is that they could be easily configured to decouple checkboxes from selection if you would like achieve a "tree-like" look and feel of the applications.</p>
+        <p> The following code snippet demonstrates how to initialize the igTreeGrid control with Row Selectors feature.</p>
+        <p>
+          <a href="http://www.igniteui.com/help/igtreegrid-overview" target="_blank">Click here for more information on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igTreeGrid control read,
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.
+      </p>
+      </description>
+      <screenshot src="images/igTreeGridRowSelectorsSelection.png" />
+      <codeSamples><![CDATA[ 
+          <!DOCTYPE html>
+      <html>
+      <head>
+          <!-- Infragistics Combined CSS -->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+          <!-- jQuery Core -->
+          <script src="js/jquery.js" type="text/javascript"></script>
+
+          <!-- jQuery UI -->
+          <script src="js/jquery-ui.js" type="text/javascript"></script>
+
+          <!-- Infragistics Combined Scripts -->
+          <script src="js/infragistics.core.js" type="text/javascript"></script>
+          <script src="js/infragistics.lob.js" type="text/javascript"></script>
+
+          <script type="text/javascript">
+              var employees = [
+                  { "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller" },
+                  { "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith" },
+                  { "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio" },
+                  { "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan" },
+
+                  // Andrew Fuller's direct reports
+                  { "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling" },
+                  { "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan" },
+                  { "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock" },
+                  { "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama" },
+
+                  // Janet Leverling's direct reports
+                  { "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth" },
+                  { "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis" },
+                  { "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King" },
+
+                  // Nancy Davolio's direct reports
+                  { "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis" },
+                  { "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida" },
+                  { "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes" },
+
+                  // Steve Buchanan's direct reports
+                  { "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia" },
+                  { "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau" },
+
+                  // Lacota Mufutau's direct reports
+                  { "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott" },
+                  { "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross" },
+                  { "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez" },
+
+                  // Dane Rodriquez's direct reports
+                  { "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester" },
+                  { "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis" },
+
+                  // Bernard Jarvis' direct report
+                  { "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson" }
+              ];
+
+             $(function () {
+                 $("#treegrid").igTreeGrid({
+                     dataSource: employees,
+                     primaryKey: "employeeId",
+                     foreignKey: "supervisorId",
+                     autoGenerateColumns: false,
+                     columns: [
+                         { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                         { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                         { headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+                     ],
+                     features: [
+                         {
+                            name: "Selection",
+                            multipleSelection: true
+                         },
+                         {
+                            name: "RowSelectors",
+                            rowSelectorColumnWidth: 100,
+                            rowSelectorNumberingMode: "hierarchical",
+                            enableCheckBoxes: true,
+                            checkBoxMode: "biState"
+                    }
+                     ]
+                 });
+             });
+          </script>
+      </head>
+      <body>
+          <table id="treegrid"></table>
+      </body>
+      </html>
+      ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Row Selectors (igTreeGrid)" src="http://igniteui.com/tree-grid/row-selectors" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igTreeGrid Overview" src="http://www.igniteui.com/help/igtreegrid-overview" />
+        <link title="Features Overview (igTreeGrid)" src="http://www.igniteui.com/help/igtreegrid-features-overview" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>
+        <p> rowSelectors 機能ウィジェットは、グリッドの最初の列の左側に配置された行セレクター列をクリックすることで、セルまたは行全体を選択する機能をユーザーに提供します。さらに、ウィジェットは行の番号付け機能や行を選択するためのチェックボックスを備えています。アプリケーションに「ツリーのような」ルック アンド フィールを実装するには、行セレクター機能は、選択とチェックボックスを分割するために構成できます。</p>
+        <p> 以下のコード スニペットは、igTreeGrid コントロールと行セレクター機能を初期化する方法を示します。</p>
+        <p>
+          <a href="http://jp.igniteui.com/help/igtreegrid-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください</a>。igTreeGrid コントロールに必要なスクリプトとテーマを参照する方法については、<a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI の JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイリングとテーマ</a>をご覧ください。</p>
+      </description>
+      <screenshot src="images/igTreeGridRowSelectorsSelection.png" />
+      <codeSamples><![CDATA[ 
+          <!DOCTYPE html>
+      <html>
+      <head>
+          <!-- Infragistics Combined CSS -->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+          <!-- jQuery Core -->
+          <script src="js/jquery.js" type="text/javascript"></script>
+
+          <!-- jQuery UI -->
+          <script src="js/jquery-ui.js" type="text/javascript"></script>
+
+          <!-- Infragistics Combined Scripts -->
+          <script src="js/infragistics.core.js" type="text/javascript"></script>
+          <script src="js/infragistics.lob.js" type="text/javascript"></script>
+
+          <script type="text/javascript">
+              var employees = [
+                  { "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller" },
+                  { "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith" },
+                  { "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio" },
+                  { "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan" },
+
+                  // Andrew Fuller's direct reports
+                  { "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling" },
+                  { "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan" },
+                  { "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock" },
+                  { "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama" },
+
+                  // Janet Leverling's direct reports
+                  { "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth" },
+                  { "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis" },
+                  { "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King" },
+
+                  // Nancy Davolio's direct reports
+                  { "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis" },
+                  { "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida" },
+                  { "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes" },
+
+                  // Steve Buchanan's direct reports
+                  { "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia" },
+                  { "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau" },
+
+                  // Lacota Mufutau's direct reports
+                  { "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott" },
+                  { "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross" },
+                  { "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez" },
+
+                  // Dane Rodriquez's direct reports
+                  { "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester" },
+                  { "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis" },
+
+                  // Bernard Jarvis' direct report
+                  { "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson" }
+              ];
+
+             $(function () {
+                 $("#treegrid").igTreeGrid({
+                     dataSource: employees,
+                     primaryKey: "employeeId",
+                     foreignKey: "supervisorId",
+                     autoGenerateColumns: false,
+                     columns: [
+                         { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                         { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                         { headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+                     ],
+                     features: [
+                         {
+                            name: "Selection",
+                            multipleSelection: true
+                         },
+                         {
+                            name: "RowSelectors",
+                            rowSelectorColumnWidth: 100,
+                            rowSelectorNumberingMode: "hierarchical",
+                            enableCheckBoxes: true,
+                            checkBoxMode: "biState"
+                    }
+                     ]
+                 });
+             });
+          </script>
+      </head>
+      <body>
+          <table id="treegrid"></table>
+      </body>
+      </html>
+      ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="行セレクター (igTreeGrid)" src="http://jp.igniteui.com/tree-grid/row-selectors" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igTreeGrid の概要" src="http://jp.igniteui.com/help/igtreegrid-overview" />
+        <link title="機能の概要 (igTreeGrid)" src="http://jp.igniteui.com/help/igtreegrid-features-overview" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.editors.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.treegrid.js</dependency>
+    <dependency>infragistics.ui.grid.rowselectors.js</dependency>
+  </dependencies>
+  <options>
+    <option name="checkBoxMode" type="enumeration" defValue="biState">
+      <choices>
+        <choice name="biState" type="string">
+          <description>
+            <en>Checkboxes are rendered and support two states(checked and unchecked). Checkboxes do not cascade down or up in this mode.</en>
+            <ja>チェックボックスが描画され、2 つの状態 (チェック付きとチェックなし) をサポートします。このモードでは、チェックボックスは上下にカスケード表示されません。</ja>
+          </description>
+        </choice>
+        <choice name="triState" type="string">
+          <description>
+            <en>Checkboxes are rendered and support three states(checked, partial and unchecked). Checkboxes cascade up and down in this mode.</en>
+            <ja>チェックボックスが描画され、3 つの状態 (チェック付き、部分チェック付き、チェックなし) をサポートします。このモードではチェックボックスは上下にカスケード表示されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets the type of checkboxes rendered in the row selector. Can be set only at initialization.</en>
+        <ja>行セレクターに描画されるチェックボックスのタイプを取得します。初期化のみに設定できます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+				//Get
+				var checkBoxMode = $(".selector").igTreeGridRowSelectors("option", "checkBoxMode");
+			 ]]></codeSamples>
+    </option>
+    <option name="deselectAllForPagingTemplate" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Custom template for "deselect all" overlay with paging<![CDATA[<br/>]]>				Element with attribute data-rs-deselect-all is used for sellecting all the records<![CDATA[<br/>]]>				Element with attribute data-rs-close-all is used for closing the overlay<![CDATA[<br/>]]>				The default template is "&amp;lt;div class='ui-widget-header ui-priority-secondary' tabindex='0'&amp;gt;&amp;lt;div&amp;gt;You have deselected ${unchecked} records. &amp;lt;a href='#' tabindex='0' data-rs-deselect-all&amp;gt;Deselect all ${totalRecordsCount} records&amp;lt;/a&amp;gt;&amp;lt;div style='float:right;'&amp;gt;&amp;lt;span data-rs-close-all class='ui-icon-close ui-icon ui-button' tabindex='0'&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/div&amp;gt;"<![CDATA[<br/>]]>				There is also ${allCheckedRecords} parameter which is not used in the default template, but it represents the checked records from all pages.</en>
+        <ja>ページングの「すべて選択解除」オーバーレイのカスタム テンプレート。<![CDATA[<br/>]]>				すべてのレコードを選択するために data-rs-deselect-all 属性を持つ要素が使用されます。<![CDATA[<br/>]]>				オーバーレイを閉じるために data-rs-close-all 属性を持つ要素が使用されます。<![CDATA[<br/>]]>				デフォルト テンプレートは 「&amp;lt;div class='ui-widget-header ui-priority-secondary' tabindex='0'&amp;gt;&amp;lt;div&amp;gt;${unchecked} レコードを選択解除しました。&amp;lt;a href='#' tabindex='0' data-rs-deselect-all&amp;gt;すべての ${totalRecordsCount} レコードを選択解除&amp;lt;/a&amp;gt;&amp;lt;div style='float:right;'&amp;gt;&amp;lt;span data-rs-close-all class='ui-icon-close ui-icon ui-button' tabindex='0'&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/div&amp;gt;」。<![CDATA[<br/>]]>				デフォルトのテンプレートで使用されていない ${allCheckedRecords} パラメーターもありますが、すべてのページのチェックしたレコードを表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							enableCheckBoxes: true,
+							enableSelectAllForPaging: true,
+							deselectAllForPagingTemplate: "<div class='ui-widget-header ui-priority-secondary' tabindex='0'><div><a href='#' tabindex='0' data-rs-deselect-all>Deselect all ${totalRecordsCount} records</a><div style='float:right;'><span data-rs-close-all class='ui-icon-close ui-icon ui-button' tabindex='0'></div></span></div></div>"
+						},
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: 'Paging',
+							type: "local",
+							pageSize: 10
+						}
+					]
+				});
+
+				//Get
+				var template = $(".selector").igTreeGridRowSelectors("option", "deselectAllForPagingTemplate");
+			 ]]></codeSamples>
+    </option>
+    <option name="enableCheckBoxes" type="bool" defValue="false" inherited="true">
+      <description>
+        <en>Determines whether the row selectors column should contain checkboxes.</en>
+        <ja>行セレクター列にチェックボックスを含めるかどうかを決定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							enableCheckBoxes: true
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+
+				//Get
+				var checkboxes = $(".selector").igTreeGridRowSelectors("option", "enableCheckBoxes");
+			 ]]></codeSamples>
+    </option>
+    <option name="enableRowNumbering" type="bool" defValue="true" inherited="true">
+      <description>
+        <en>Determines whether the row selectors column should contain row numbering.</en>
+        <ja>行セレクター列に行番号を含めるかどうかを決定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							enableRowNumbering: true
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+
+				//Get
+				var rowNumbering = $(".selector").igTreeGridRowSelectors("option", "enableRowNumbering");
+			 ]]></codeSamples>
+    </option>
+    <option name="enableSelectAllForPaging" type="bool" defValue="true" inherited="true">
+      <description>
+        <en>Enables/disables showing an overlay after clicking on the header checkbox, which allows selecting all records from all pages.</en>
+        <ja>ヘッダー チェックボックスをクリックした後、すべてのページからすべてのレコードの選択を許可するオーバーレイの表示を有効/無効にします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							enableCheckBoxes: true,
+							enableSelectAllForPaging: true
+						},
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: 'Paging',
+							type: "local",
+							pageSize: 10
+						}
+					]
+				});
+
+				//Get
+				var enableSelectAll = $(".selector").igTreeGridRowSelectors("option", "enableSelectAllForPaging");
+			 ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false" inherited="true">
+      <description>
+        <en>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</en>
+        <ja>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="requireSelection" type="bool" defValue="true" inherited="true">
+      <description>
+        <en>Determines whether the selection feature is required for the row selectors. If set to "false"<![CDATA[<br/>]]>			the widget will not check for Selection availability. If set to "true" an exception will be thrown if Selection is<![CDATA[<br/>]]>			not available.</en>
+        <ja>選択機能が行セレクターに必要かどうかを決定します。「false」に設定する場合、 <![CDATA[<br/>]]>			ウィジェットは Selection の可用性をチェックしません。「true」に設定する場合、Selection が使用できないと、<![CDATA[<br/>]]>			例外をスローします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							requireSelection: true
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+
+				//Get
+				var requireSelection = $(".selector").igTreeGridRowSelectors("option", "requireSelection");
+			 ]]></codeSamples>
+    </option>
+    <option name="rowNumberingSeed" type="number" defValue="0" inherited="true">
+      <description>
+        <en>The seed to be added to the default numbering.</en>
+        <ja>デフォルト ナンバリングに追加するシード。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							rowNumberingSeed: 5
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+
+				//Get
+				var rowNumberingSeed = $(".selector").igTreeGridRowSelectors("option", "rowNumberingSeed");
+			 ]]></codeSamples>
+    </option>
+    <option name="rowSelectorColumnWidth" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>The row selector column width can be set in pixels (px) and percentage (%).</en>
+            <ja>行セレクターの列幅はピクセル (px) およびパーセント (%) で設定できます。</ja>
+          </description>
+        </choice>
+        <choice name="number" type="number">
+          <description>
+            <en>The row selector width can be set as a number.</en>
+            <ja>行セレクターの幅は数値として設定できます。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>will let the feature decide the best width depending on enabled contents.</en>
+            <ja>機能が、有効なコンテンツに応じて最適な幅を決定します。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>defines width of the row selector`s column in pixels or percentage.</en>
+        <ja>行セレクターの列幅をピクセルまたはパーセントで定義します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							rowSelectorColumnWidth: 40
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+				//Get
+				var width = $(".selector").igTreeGridRowSelectors("option", "rowSelectorColumnWidth");
+			 ]]></codeSamples>
+    </option>
+    <option name="rowSelectorNumberingMode" type="enumeration" defValue="sequential">
+      <choices>
+        <choice name="sequential" type="string">
+          <description>
+            <en>Defines numbering format to be the index of the visible records.</en>
+            <ja>番号形式を表示可能なレコードのインデックスとして定義します。</ja>
+          </description>
+        </choice>
+        <choice name="hierarchical" type="string">
+          <description>
+            <en>Defines numbering format to be concatenation of the parent and children indexes.</en>
+            <ja>番号形式を親および子インデックスの結合として定義します。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Determines row numbering format.</en>
+        <ja>行番号の形式を決定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							rowSelectorNumberingMode: "hierarchical"
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+				//Get
+				var rowSelectorNumberingMode = $(".selector").igTreeGridRowSelectors("option", "requireSelection");
+			 ]]></codeSamples>
+    </option>
+    <option name="selectAllForPagingTemplate" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Custom template for "select all" overlay with paging<![CDATA[<br/>]]>				Element with attribute data-rs-select-all is used for sellecting all the records<![CDATA[<br/>]]>				Element with attribute data-rs-close-all is used for closing the overlay<![CDATA[<br/>]]>				The default template is "&amp;lt;div class='ui-widget-header ui-priority-secondary' tabindex='0'&amp;gt;&amp;lt;div&amp;gt;You have selected ${checked} records. &amp;lt;a href='#' tabindex='0' data-rs-select-all&amp;gt;Select all ${totalRecordsCount} records&amp;lt;/a&amp;gt;&amp;lt;div style='float:right;'&amp;gt;&amp;lt;span data-rs-close-all class='ui-icon-close ui-icon ui-button' tabindex='0'&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/div&amp;gt;"<![CDATA[<br/>]]>				There is also ${allCheckedRecords} parameter which is not used in the default template, but it represents the checked records from all pages.</en>
+        <ja>ページングの「すべて選択」オーバーレイのカスタム テンプレート。<![CDATA[<br/>]]>				すべてのレコードを選択するために data-rs-select-all 属性を持つ要素が使用されます。<![CDATA[<br/>]]>				オーバーレイを閉じるために data-rs-close-all 属性を持つ要素が使用されます。<![CDATA[<br/>]]>				デフォルト テンプレートは「&amp;lt;div class='ui-widget-header ui-priority-secondary' tabindex='0'&amp;gt;&amp;lt;div&amp;gt;${checked} レコードを選択しました。&amp;lt;a href='#' tabindex='0' data-rs-select-all&amp;gt;すべての ${totalRecordsCount} レコードを選択&amp;lt;/a&amp;gt;&amp;lt;div style='float:right;'&amp;gt;&amp;lt;span data-rs-close-all class='ui-icon-close ui-icon ui-button' tabindex='0'&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/div&amp;gt;」。<![CDATA[<br/>]]>				デフォルトのテンプレートで使用されていない ${allCheckedRecords} パラメーターもありますが、すべてのページのチェックしたレコードを表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							enableCheckBoxes: true,
+							enableSelectAllForPaging: true,
+							selectAllForPagingTemplate: "<a data-rs-select-all>Click here if you want to select all ${totalRecordsCount} records</a><span data-rs-close-all></span>"
+						},
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: 'Paging',
+							type: "local",
+							pageSize: 10
+						}
+					]
+				});
+
+				//Get
+				var template = $(".selector").igTreeGridRowSelectors("option", "selectAllForPagingTemplate");
+
+				//Set
+				var templateStr = "<a data-rs-select-all>Click here if you want to select all ${totalRecordsCount} records</a><span data-rs-close-all></span>";
+				$(".selector").igTreeGridRowSelectors("option", "selectAllForPagingTemplate", templateStr);
+			 ]]></codeSamples>
+    </option>
+    <option name="showCheckBoxesOnFocus" type="bool" defValue="false" inherited="true">
+      <description>
+        <en>Determines whether checkboxes will be shown only if row selectors are on focus/selected.</en>
+        <ja>行セレクターにフォーカスが置かれている/選択されている場合に限ってチェックボックスを表示するかどうかを決定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							showCheckBoxesOnFocus: true
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+
+				//Get
+				var showCheckboxes = $(".selector").igTreeGridRowSelectors("option", "showCheckBoxesOnFocus");
+			 ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="checkBoxStateChanged" cancel="false" inherited="true">
+      <description>
+        <en>Event fired after a row selector checkbox had changed state.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the grid the RowSelectors are initialized for.<![CDATA[<br/>]]>			Use ui.state to get the state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</en>
+        <ja>行セレクター チェックボックスの状態が変更した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.row を使用して、クリックされた行セレクターが置かれている行への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、クリックされた行セレクターが置かれている行インデックスを取得します。<![CDATA[<br/>]]>			ui.rowKey を使用して、クリックされた行セレクターが置かれている行キーを取得します。<![CDATA[<br/>]]>			ui.rowSelector を使用して、行セレクターのセルへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igRowSelectors への参照を取得します。<![CDATA[<br/>]]>			ui.grid を使用して igGridRowSelectors が初期化される igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.state を使用して、チェックボックスの状態 (「on」、「off」) を取得します。<![CDATA[<br/>]]>			ui.isHeader を使用して、ヘッダーのチェック ボックスがクリックされているかどうかを確認します。この場合、行に関連する引数は渡されません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridrowselectorscheckboxstatechanged", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the row the clicked row selector resides in
+					ui.row;
+
+					// get the index of the row the clicked row selector resides in
+					ui.rowIndex;
+
+					// get the key of the row the clicked row selector resides in
+					ui.rowKey;
+
+					// get reference to the row selector cell
+					ui.rowSelector;
+
+					// get reference to the grid the RowSelectors are initialized for
+					ui.grid;
+
+					// get the state of the checkbox ("on","off")
+					ui.state;
+
+					// check if the header row checkbox is clicked
+					ui.isHeader;
+
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							checkBoxStateChanged: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="checkBoxStateChanging" cancel="true" inherited="true">
+      <description>
+        <en>Event fired when a row selector checkbox is changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the grid the RowSelectors are initialized for.<![CDATA[<br/>]]>			Use ui.currentState to get the current state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.newState to get the new state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</en>
+        <ja>行セレクターのチェックボックスが変更しているときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.row を使用して、クリックされた行セレクターが置かれている行への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、クリックされた行セレクターが置かれている行インデックスを取得します。<![CDATA[<br/>]]>			ui.rowKey を使用して、クリックされた行セレクターが置かれている行キーを取得します。<![CDATA[<br/>]]>			ui.rowSelector を使用して、行セレクターのセルへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igRowSelectors への参照を取得します。<![CDATA[<br/>]]>			ui.grid を使用して igGridRowSelectors が初期化される igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentState を使用して、チェックボックスの現在の状態 (「on」、「off」) を取得します。<![CDATA[<br/>]]>			ui.newState を使用して、チェックボックスの新しい状態 (「on」、「off」) を取得します。<![CDATA[<br/>]]>			ui.isHeader を使用して、ヘッダーのチェック ボックスがクリックされているかどうかを確認します。この場合、行に関連する引数は渡されません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridrowselectorscheckboxstatechanging", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the row the clicked row selector resides in
+					ui.row;
+
+					// get the index of the row the clicked row selector resides in
+					ui.rowIndex;
+
+					// get the key of the row the clicked row selector resides in
+					ui.rowKey;
+
+					// get reference to the row selector cell
+					ui.rowSelector;
+
+					// get reference to the grid the RowSelectors are initialized for
+					ui.grid;
+
+					// get the current state of the checkbox ("on","off")
+					ui.currentState;
+
+					// get the new state of the checkbox ("on","off")
+					ui.newState;
+
+					// check if the header row checkbox is clicked
+					ui.isHeader;
+
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							checkBoxStateChanging: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="rowSelectorClicked" cancel="false" inherited="true">
+      <description>
+        <en>Event fired after a row selector is clicked.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.fixedRow to get reference to the fixed row the clicked row selector resides in(if there are fixed columns).<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to RowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the grid the RowSelectors are initialized for.</en>
+        <ja>行セレクターがクリックされた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.row を使用して、クリックされた行セレクターが置かれている行への参照を取得します。<![CDATA[<br/>]]>			ui.fixedRow を使用して、クリックした行セレクターの固定行 (固定行がある場合) への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、クリックされた行セレクターが置かれている行インデックスを取得します。<![CDATA[<br/>]]>			ui.rowKey を使用して、クリックされた行セレクターが置かれている行キーを取得します。<![CDATA[<br/>]]>			ui.rowSelector を使用して、行セレクターのセルへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igRowSelectors への参照を取得します。<![CDATA[<br/>]]>			ui.grid を使用して igGridRowSelectors が初期化される igGrid への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridrowselectorsrowselectorclicked", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the row the clicked row selector resides in
+					ui.row;
+
+					// get the index of the row the clicked row selector resides in
+					ui.rowIndex;
+
+					// get the key of the row the clicked row selector resides in
+					ui.rowKey;
+
+					// get reference to the row selector cell
+					ui.rowSelector;
+
+					// get reference to the grid the RowSelectors are initialized for
+					ui.grid;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							rowSelectorClicked: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="checkBox" value="ui-state-default ui-corner-all ui-igcheckbox-normal">
+      <en>Classes applied to the checkbox container.</en>
+      <ja>チェックボックス コンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="checkBoxF" value="ui-icon ui-icon-check-f ui-igcheckbox-normal-on">
+      <en>Classes defining the fully checked state of the checkbox. Used for tri-state mode.</en>
+      <ja>チェックボックスのすべてチェックされた状態を定義するクラス。tri-state モードで使用されます。</ja>
+    </class>
+    <class name="checkBoxOff" value="ui-icon ui-icon-check ui-igcheckbox-normal-off">
+      <en>Classes defining the unchecked state of the checkbox.</en>
+      <ja>チェックボックスのチェックされていない状態を定義するクラス。</ja>
+    </class>
+    <class name="checkBoxOn" value="ui-icon ui-icon-check ui-igcheckbox-normal-on">
+      <en>Classes defining the checked state of the checkbox.</en>
+      <ja>チェックボックスのチェックされた状態を定義するクラス。</ja>
+    </class>
+    <class name="checkBoxP" value="ui-icon ui-icon-check-p ui-igcheckbox-normal-on">
+      <en>Classes defining the partially checked state of the checkbox. Used for tri-state mode.</en>
+      <ja>チェックボックスの部分的にチェックされた状態を定義するクラス。tri-state モードで使用されます。</ja>
+    </class>
+    <class name="footerRowSelector" value="ui-iggrid-rowselector-footer">
+      <en>Classes applied to the row selectors footer cells.</en>
+      <ja>行セレクターのフッター セルに適用されるクラス。</ja>
+    </class>
+    <class name="headerRowSelector" value="ui-iggrid-rowselector-header">
+      <en>Classes applied to the row selectors header cells.</en>
+      <ja>行セレクターのヘッダー セルに適用されるクラス。</ja>
+    </class>
+    <class name="nodeHovered" value="ui-state-hover">
+      <en>Class defining the hover state style of the node.</en>
+      <ja>ノードのホバー状態のスタイルを定義するクラス。</ja>
+    </class>
+    <class name="rowSelector" value="ui-iggrid-rowselector-class">
+      <en>Classes applied to the row selectors grid cells.</en>
+      <ja>行セレクターのグリッド セルに適用されるクラス。</ja>
+    </class>
+    <class name="rowSelectorActivated" value="ui-iggrid-activecell ui-state-focus">
+      <en>Classes applied to the row selectors grid cells when they are activated.</en>
+      <ja>アクティブ化されている場合、行セレクターのグリッド セルに適用されるクラス。</ja>
+    </class>
+    <class name="rowSelectorChecked" value="ui-state-checked">
+      <en>Classes applied to the row selectors treegrid parent cells if they should be partially or fully selected. Only when checkBoxMode is triState.</en>
+      <ja>行セレクターの treegrid 親セルが部分的またはすべて選択された場合に適用されるクラス。checkBoxMode が triState の場合のみ。</ja>
+    </class>
+    <class name="rowSelectorSelected" value="ui-iggrid-selectedcell ui-state-active">
+      <en>Classes applied to the row selectors grid cells when they are selected.</en>
+      <ja>選択されている場合、行セレクターのグリッド セルに適用されるクラス。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="changeCheckState">
+      <description>
+        <en>Changes the check state of a row by index to specified value.</en>
+        <ja>インデックスにより指定された行のチェック状態を指定した値に変更します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridRowSelectors("changeCheckState", 2, true );
+			 ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				Row index.</en>
+        <ja>				行インデックス。</ja>
+      </param>
+      <param name="toCheck" type="bool" optional="false">
+        <en>				The new check state of the checkbox - true for checked or false for unchecked.</en>
+        <ja>				チェックボックスの新しいチェック状態 - チェック済みは true で、チェックなしは false です。</ja>
+      </param>
+    </method>
+    <method name="changeCheckStateById">
+      <description>
+        <en>Change the check state of a row by row id.</en>
+        <ja>行 ID により指定された行のチェック状態を変更します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridRowSelectors("changeCheckStateById", 1, true );
+			 ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">
+        <en>				Row Id.</en>
+        <ja>				行 ID。</ja>
+      </param>
+      <param name="toCheck" type="bool" optional="false">
+        <en>				The new check state of the checkbox - true for checked or false for unchecked.</en>
+        <ja>				チェックボックスの新しいチェック状態 - チェック済みは true で、チェックなしは false です。</ja>
+      </param>
+    </method>
+    <method name="checkedRows">
+      <description>
+        <en>Gets an array of all the checked rows. Every object from the array has the following format { element: , id: , index: }.</en>
+        <ja>すべてのチェックされた行の配列を取得します。配列の各オブジェクトは次の書式があります: { element: , id: , index: }。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var chechkedRows = $(".selector").igTreeGridRowSelectors("checkedRows");
+			 ]]></codeSamples>
+      <returns returnType="array">
+        <en>.</en>
+        <ja>				.</ja>
+      </returns>
+    </method>
+    <method name="checkStateById">
+      <description>
+        <en>Returns the check state of the row by id.</en>
+        <ja>ID により指定される行のチェック状態を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridRowSelectors("checkStateById", 1);
+			 ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>.</en>
+        <ja>				.</ja>
+      </returns>
+    </method>
+    <method name="destroy">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igTreeGridResizing("destroy");
+		 ]]></codeSamples>
+    </method>
+    <method name="partiallyCheckedRows">
+      <description>
+        <en>Gets an array of all the partially checked rows. Every object from the array has the following format { element: , id: , index: }.</en>
+        <ja>部分チェックされたすべての行の配列を取得します。配列の各オブジェクトは次の書式があります: { element: , id: , index: }。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var partiallyCheckedRows = $(".selector").igTreeGridRowSelectors("partiallyCheckedRows");
+			 ]]></codeSamples>
+      <returns returnType="array">
+        <en>.</en>
+        <ja>				.</ja>
+      </returns>
+    </method>
+    <method name="toggleCheckState">
+      <description>
+        <en>Toggles the check state of a row by index.</en>
+        <ja>インデックスにより指定される行のチェック状態を切り替えます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridRowSelectors("toggleCheckState", 2);
+			 ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				Row index.</en>
+        <ja>				行インデックス。</ja>
+      </param>
+    </method>
+    <method name="toggleCheckStateById">
+      <description>
+        <en>Toggles the check state of a row by row id.</en>
+        <ja>行 ID により指定された行のチェック状態を切り替えます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridRowSelectors("toggleCheckStateById",1);
+			 ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">
+        <en>				Row Id.</en>
+        <ja>				行 ID。</ja>
+      </param>
+    </method>
+    <method name="uncheckedRows">
+      <description>
+        <en>Gets an array of all the unchecked rows. Every object from the array has the following format { element: , id: , index: }.</en>
+        <ja>すべてのチェックされていない行の配列を取得します。配列の各オブジェクトは次の書式があります: { element: , id: , index: }。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var uncheckedRows = $(".selector").igTreeGridRowSelectors("uncheckedRows");
+			 ]]></codeSamples>
+      <returns returnType="array">
+        <en>.</en>
+        <ja>				.</ja>
+      </returns>
+    </method>
+  </methods>
+</widget>

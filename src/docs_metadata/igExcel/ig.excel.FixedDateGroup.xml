@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FixedDateGroup" version="">
+  <overview>
+    <en>
+      <description>Represents a fixed range of dates.</description>
+      <seealsos>
+        <seealso type="ig.excel.FixedValuesFilter" method="dateGroups" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>所定の日付範囲を表します。</description>
+      <seealsos>
+        <seealso type="ig.excel.FixedValuesFilter" method="dateGroups" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FixedDateGroup" isConstructor="true">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a> インスタンスを作成します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    type indicates the precision of value, which defines the range of accepted dates in the group.
+    For example, if the type is Hour and value is 12/19/2011 1:29:13 PM, the date range allowed by the <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a>
+    would be 12/19/2011 1:00:00 PM to 12/19/2011 1:59:59 PM.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    type は value の精度を示します。このグループで許容される日付範囲は、この値によって決まります。
+    たとえば、Type に Hour を使用し、Value を 12/19/2011 1:29:13 PM と指定した場合、<a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a> で許容される日付範囲は、12/19/2011 1:00:00 PM から 12/19/2011 1:59:59 PM までになります。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[type is not defined in the <a href="ig.excel.FixedDateGroupType.html">FixedDateGroupType</a> enumeration.]]></en>
+          <ja><![CDATA[type が <a href="ig.excel.FixedDateGroupType.html">FixedDateGroupType</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>value cannot be defined in the Excel.</en>
+          <ja>value は Excel で定義できません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="type" type="ig.excel.FixedDateGroupType" optional="false">
+        <en>The type, or precision, of the group.</en>
+        <ja>このグループのタイプ、つまり精度です。</ja>
+      </param>
+      <param name="value" type="ig.Date" optional="false">
+        <en>The reference date which determines range of accepted dates.</en>
+        <ja>許容される日付範囲を決定する基準日です。</ja>
+      </param>
+    </method>
+    <method name="end">
+      <description>
+        <en><![CDATA[Gets the exclusive end date of the accepted date range with a <a href="ig.excel.CalendarType.html">CalendarType</a> of None.]]></en>
+        <ja><![CDATA[None の <a href="ig.excel.CalendarType.html">CalendarType</a> で許容される日付範囲の排他的な最終日を取得します。]]></ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.FixedDateGroup" method="start" />
+        <seealso type="ig.excel.FixedDateGroup" method="getRange" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals">
+      <description>
+        <en><![CDATA[Determines whether the <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a> is equal to the specified object.]]></en>
+        <ja><![CDATA[<a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a> が指定されたオブジェクトと等しいかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The object to test for equality.</en>
+        <ja>等しいかどうかをテストするためのオブジェクト。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the object is equal to this instance; False otherwise.</en>
+        <ja>指定したオブジェクトがこのインスタンスと等しい場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Gets the hash code for the <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a> のハッシュ コードを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>A number which can be used to hash this instance.</en>
+        <ja>このインスタンスのハッシュに使用できる数値。</ja>
+      </returns>
+    </method>
+    <method name="getRange" overloadId="0">
+      <description>
+        <en>Gets the accepted date range based on the specified calendar type.</en>
+        <ja>指定された予定表タイプに基づいて許容される日付範囲を取得します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.FixedDateGroup" method="start" />
+        <seealso type="ig.excel.FixedDateGroup" method="end" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[calendarType is not defined in the <a href="ig.excel.CalendarType.html">CalendarType</a> enumeration.]]></en>
+          <ja><![CDATA[calendarType が <a href="ig.excel.CalendarType.html">CalendarType</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="calendarType" type="ig.excel.CalendarType" optional="false">
+        <en>The calendar type in which to get the accepted date range.</en>
+        <ja>許容される日付範囲を取得する予定表タイプ。</ja>
+      </param>
+      <returns returnType="ig.excel.DateRange">
+        <en><![CDATA[A <a href="ig.excel.DateRange.html">DateRange</a> where the start is the inclusive start date of the accepted date range and the end is 
+    the exclusive end date.]]></en>
+        <ja><![CDATA[開始日付が有効な日付範囲の両立的な開始日で、終了日が排他的な終了日である <a href="ig.excel.DateRange.html">DateRange</a>。]]></ja>
+      </returns>
+    </method>
+    <method name="start">
+      <description>
+        <en><![CDATA[Gets the inclusive start date of the accepted date range with a <a href="ig.excel.CalendarType.html">CalendarType</a> of None.]]></en>
+        <ja><![CDATA[None の <a href="ig.excel.CalendarType.html">CalendarType</a> で許容される日付範囲の両立的な開始日を取得します。]]></ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.FixedDateGroup" method="end" />
+        <seealso type="ig.excel.FixedDateGroup" method="getRange" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="type">
+      <description>
+        <en>Gets the type, or precision, of the group.</en>
+        <ja>このグループのタイプ、つまり精度を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The group type indicates the precision of the <a href="ig.excel.FixedDateGroup.html#methods:value">FixedDateGroup.value</a>, which defines the range of accepted dates in the group.
+    For example, if the Type is Hour and the Value is 12/19/2011 1:29:13 PM, the date range allowed by the <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a>
+    would be 12/19/2011 1:00:00 PM to 12/19/2011 1:59:59 PM.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このグループ タイプは、<a href="ig.excel.FixedDateGroup.html#methods:value">FixedDateGroup.value</a> の精度を示します。このグループで許容される日付範囲は、この値によって決まります。
+    たとえば、Type に Hour を使用し、Value を 12/19/2011 1:29:13 PM と指定した場合、<a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a> で許容される日付範囲は、12/19/2011 1:00:00 PM から 12/19/2011 1:59:59 PM までになります。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.FixedDateGroup" method="value" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="value">
+      <description>
+        <en>Gets the reference date which determines range of accepted dates.</en>
+        <ja>許容される日付範囲を決定する基準日を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    <a href="ig.excel.FixedDateGroup.html#methods:type">FixedDateGroup.type</a> indicates the precision of the Value, which defines the range of accepted dates in the group.
+    For example, if the Type is Hour and the Value is 12/19/2011 1:29:13 PM, the date range allowed by the <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a>
+    would be 12/19/2011 1:00:00 PM to 12/19/2011 1:59:59 PM.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    <a href="ig.excel.FixedDateGroup.html#methods:type">FixedDateGroup.type</a> は Value の精度を示します。このグループで許容される日付範囲は、この値によって決まります。
+    たとえば、Type に Hour を使用し、Value を 12/19/2011 1:29:13 PM と指定した場合、<a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a> で許容される日付範囲は、12/19/2011 1:00:00 PM から 12/19/2011 1:59:59 PM までになります。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.FixedDateGroup" method="type" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

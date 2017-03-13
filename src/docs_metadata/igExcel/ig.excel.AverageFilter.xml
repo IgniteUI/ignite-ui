@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.AverageFilter" version="">
+  <overview>
+    <en>
+      <description>Represents a filter which can filter data based on whether the data is below or above the average of the entire data range.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>データ範囲全体の平均を下回るデータであるか上回るデータであるかという条件に基づいてデータを絞り込むことのできるフィルターです。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="average">
+      <description>
+        <en>Gets the average that was computed the last time the filter was applied or 0 if any errors or all non-numeric values 
+    were found when applying the filter.</en>
+        <ja>前回フィルターが適用された時に計算された平均を取得します。フィルターを適用した時に何らかのエラーまたはすべての非数値が検出された場合は 0 を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="type" overloadId="0">
+      <description>
+        <en>Gets the value indicating whether to filter in values below or above the average of the data range.</en>
+        <ja>データ範囲の平均を下回るデータに絞り込むか、平均を上回るデータに絞り込むかを示す値を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.AverageFilterType.html">AverageFilterType</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.AverageFilterType.html">AverageFilterType</a> 列挙体で定義されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.AverageFilterType">
+        <en>AboveAverage to show cells above the average of the data range; BelowAverage to show cells below the average.</en>
+        <ja>セルを表示したい場合は AboveAverage を指定し、平均を下回るセルを表示したい場合は BelowAverage を指定します。</ja>
+      </returns>
+    </method>
+    <method name="type" overloadId="1">
+      <description>
+        <en>Sets the value indicating whether to filter in values below or above the average of the data range.</en>
+        <ja>データ範囲の平均を下回るデータに絞り込むか、平均を上回るデータに絞り込むかを示す値を設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.AverageFilterType.html">AverageFilterType</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.AverageFilterType.html">AverageFilterType</a> 列挙体で定義されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.AverageFilterType" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.AverageFilterType">
+        <en>AboveAverage to show cells above the average of the data range; BelowAverage to show cells below the average.</en>
+        <ja>セルを表示したい場合は AboveAverage を指定し、平均を下回るセルを表示したい場合は BelowAverage を指定します。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

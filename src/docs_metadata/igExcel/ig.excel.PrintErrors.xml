@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.PrintErrors" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Represents the various ways to print cell errors in a worksheet.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ワークシートのセル エラーを印刷するためのさまざまな方法を表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="dontPrint" type="ig.excel.PrintErrors" isStatic="true" defValue="1">
+      <description>
+        <en>Errors are not prints, as though the cells containing them have no value.</en>
+        <ja>セルに値がなければエラーは印刷されません。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="printAsDashes" type="ig.excel.PrintErrors" isStatic="true" defValue="2">
+      <description>
+        <en>Errors are printed as two dashes "--".</en>
+        <ja>エラーは 2 つのダッシュ "--" で印刷されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="printAsDisplayed" type="ig.excel.PrintErrors" isStatic="true" defValue="0">
+      <description>
+        <en>Errors are printed just as they are displayed on the worksheet.</en>
+        <ja>エラーはワークシートに表示されるように印刷されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="printAsNA" type="ig.excel.PrintErrors" isStatic="true" defValue="3">
+      <description>
+        <en>Errors are prints as "#N/A".</en>
+        <ja>エラーは "#N/A" として印刷されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

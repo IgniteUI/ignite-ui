@@ -1,0 +1,997 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igScroll" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description><![CDATA[ 
+			<p> The igScroll is a jQueryUI widget that features support for custom fluid scrolling functionality via custom or native scrollbars on all devices. It allows detailed customization of the look of the scrollbars and the scrolling behavior via the related options and css classes. ></p>
+			<p>You can find further information regarding the classes, options, events, methods and themes of this widget under the associated tabs above. </p>
+			
+			<p>The following code snippet demonstrates how to initialize the igScroll control.</p>
+			
+			 <a href="http://www.igniteui.com/help/igscroll-overview" target="_blank">Click here for more information
+				on how to get started using this API</a>. For details on how to reference the required scripts and themes for the controls read, 
+				<a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+			]]></description>
+      <screenshot src="images/igScroll.png" />
+      <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+	<script src="js/infragistics.core.js" type="text/javascript"></script>
+	<script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+    $(function () {
+	    $("#scrollableContent").igScroll({
+				alwaysVisible:true,
+				smoothing: true
+	    });
+    });
+    </script>
+</head>
+<body>
+	div id='scrContainerLeft' style="height:200px; width:500px; overflow: hidden;" tabIndex='0'>
+		<div style="width: 800px;">
+			<p>
+			Lorem ipsum dolor sit amet, dicat maluisset urbanitas has id, consul admodum contentiones mel te. Nam paulo utinam qualisque in, lorem definiebas theophrastus mea ex. <br/>
+			Scripta sanctus definitionem qui at. Erat fugit dicit at sea, ne quo alia illud viris. <br/>
+			Latine legendos ut eum. Usu purto nihil dolor ei, has et iriure scripta, ex antiopam electram duo. <br/>
+			</p>
+			Te ludus malorum periculis has, no veri dissentiet sea. <br/>
+			Probo lucilius an vel, his eu purto falli, populo graecis postulant has at. <br/>
+			Suas sale mediocritatem in vis. Has noster semper perpetua in. Sed ex nostrum temporibus, affert interpretaris no pro. <br/>
+			<p>
+			Cu eirmod omnesque offendit per, invidunt corrumpit intellegebat duo et. <br/>
+			Sed ne sonet apeirian. Cum at clita molestie democritum, diam expetenda ius ei. <br/>
+			In est sale tamquam reformidans, dolore ponderum ius et. Te sea mutat hendrerit, habeo noster vis ad. <br/>
+			Quem feugiat feugait usu id. His utinam apeirian in, repudiare accommodare ex mea, id qui modo mazim eleifend. <br/>
+			</p>
+			Cum elitr ludus ut. Eu mel aliquando conceptam adolescens. <br/>
+			Malis vitae labore vis ea, eam an error accumsan. <br/>
+			Ceteros sapientem assentior mel at, graeco ancillae moderatius ea eum. <br/>
+			Ei nam delenit admodum deterruisset. <br/>
+			<p>
+			Cum ad animal oblique, sensibus reprehendunt his te, quo ignota dictas no. <br/>
+			Eu congue lucilius mei, has ei invenire platonem. Cu nonumy tamquam moderatius cum. <br/>
+			At lucilius deterruisset vis, omnis minimum complectitur ea his. <br/>
+			</p>
+		</div>
+	</div>
+</body>
+</html>
+		]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Basic Usage" src="http://www.igniteui.com/scroll/basic-usage" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igScroll Overview" src="http://www.igniteui.com/help/igscroll-overview" />
+        <link title="Configuring igScroll" src="http://www.igniteui.com/help/igscroll-configuring" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[ 
+			<p> igScroll は、すべてのデバイスでカスタム スクロールバーまたはネイティブ スクロールバーによりスムーズなスクロールをサポートする機能を持つ jQueryUI ウィジェットです。スクロールバーの外観およびスクロール動作を関連するオプションおよび CSS クラスを使用してカスタマイズできます。</p><p>このウィジェットのクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>
+			
+			<p>以下のコード スニペットは、igScroll コントロールを初期化する方法を示します。</p>
+			
+			 <a href="http://jp.igniteui.com/help/igscroll-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください</a>。コントロールに必要なスクリプトとテーマを参照する方法については、<a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI の JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイリングとテーマ</a>をご覧ください。<p></p>
+			]]></description>
+      <screenshot src="images/igScroll.png" />
+      <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+	<script src="js/infragistics.core.js" type="text/javascript"></script>
+	<script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+    $(function () {
+	    $("#scrollableContent").igScroll({
+				alwaysVisible:true,
+				smoothing: true
+	    });
+    });
+    </script>
+</head>
+<body>
+	div id='scrContainerLeft' style="height:200px; width:500px; overflow: hidden;" tabIndex='0'>
+		<div style="width: 800px;">
+			<p>
+			Lorem ipsum dolor sit amet, dicat maluisset urbanitas has id, consul admodum contentiones mel te. Nam paulo utinam qualisque in, lorem definiebas theophrastus mea ex. <br/>
+			Scripta sanctus definitionem qui at. Erat fugit dicit at sea, ne quo alia illud viris. <br/>
+			Latine legendos ut eum. Usu purto nihil dolor ei, has et iriure scripta, ex antiopam electram duo. <br/>
+			</p>
+			Te ludus malorum periculis has, no veri dissentiet sea. <br/>
+			Probo lucilius an vel, his eu purto falli, populo graecis postulant has at. <br/>
+			Suas sale mediocritatem in vis. Has noster semper perpetua in. Sed ex nostrum temporibus, affert interpretaris no pro. <br/>
+			<p>
+			Cu eirmod omnesque offendit per, invidunt corrumpit intellegebat duo et. <br/>
+			Sed ne sonet apeirian. Cum at clita molestie democritum, diam expetenda ius ei. <br/>
+			In est sale tamquam reformidans, dolore ponderum ius et. Te sea mutat hendrerit, habeo noster vis ad. <br/>
+			Quem feugiat feugait usu id. His utinam apeirian in, repudiare accommodare ex mea, id qui modo mazim eleifend. <br/>
+			</p>
+			Cum elitr ludus ut. Eu mel aliquando conceptam adolescens. <br/>
+			Malis vitae labore vis ea, eam an error accumsan. <br/>
+			Ceteros sapientem assentior mel at, graeco ancillae moderatius ea eum. <br/>
+			Ei nam delenit admodum deterruisset. <br/>
+			<p>
+			Cum ad animal oblique, sensibus reprehendunt his te, quo ignota dictas no. <br/>
+			Eu congue lucilius mei, has ei invenire platonem. Cu nonumy tamquam moderatius cum. <br/>
+			At lucilius deterruisset vis, omnis minimum complectitur ea his. <br/>
+			</p>
+		</div>
+	</div>
+</body>
+</html>
+		]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="基本的な使用方法" src="http://jp.igniteui.com/scroll/basic-usage" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igScroll の概要" src="http://jp.igniteui.com/help/igscroll-overview" />
+        <link title="igScroll の構成" src="http://jp.igniteui.com/help/igscroll-configuring" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui-1.9.0.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>modernizr.js</dependency>
+  </dependencies>
+  <options>
+    <option name="alwaysVisible" type="bool" defValue="false">
+      <description>
+        <en>Sets or gets if the scrollbars should be always visible (on all environments). Otherwise it will be the default behavior. Note: this option is only for the custom scrollbars set through the scrollbarType option.</en>
+        <ja>スクロールバーがすべての環境で常に表示されるかどうかを取得または設定します。それ以外の場合、デフォルトの動作になります。注: このオプションは scrollbarType オプションによって設定されるカスタム スクロールバーのみに影響します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					alwaysVisible: true
+				});
+
+				//Get
+					var alwaysVisible = $(".selector").igScroll("option", "alwaysVisible");
+
+				//Set
+				$(".selector").igScroll("option", "alwaysVisible", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="bigIncrementStep" type="number" defValue="null">
+      <description>
+        <en>Sets gets the step of the default scrolling behavior when using any of the custom scrollbar track areas.</en>
+        <ja>カスタム スクロールバー トラック領域を使用する場合、デフォルトのスクロール動作のステップを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					bigIncrementStep: 200
+				});
+
+				//Get
+				var bigIncrementStep = $(".selector").igScroll("option", "bigIncrementStep");
+
+				//Set
+				$(".selector").igScroll("option", "bigIncrementStep", 200);
+			 ]]></codeSamples>
+    </option>
+    <option name="inertiaDeltaX" type="number" defValue="1.25">
+      <description>
+        <en>Sets gets at least how many times the horizontal speed should be bigger so the inertia proceeds only horizontally without scrolling vertically. This is to improve interactions due to not perfectly swiping left/right with some deviation down/up.</en>
+        <ja>慣性が垂直方向ではなく水平方向のみにスクロールするために、水平方向の速度を速くする最小回数を取得または設定します。これは完璧な左右のスワイプではなく多少の上/下の移動を含むスワイプ操作を向上するためです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					inertiaDeltaX: 1.5
+				});
+
+				//Get
+				var inertiaDeltaX = $(".selector").igScroll("option", "inertiaDeltaX");
+
+				//Set
+				$(".selector").igScroll("option", "inertiaDeltaX", 1.5);
+			 ]]></codeSamples>
+    </option>
+    <option name="inertiaDeltaY" type="number" defValue="2">
+      <description>
+        <en>Sets gets at least how many times the vertical speed should be bigger so the inertia proceeds only vertically without scrolling horizontally. This is to improve interactions due to not perfectly swiping down/up with some deviation left/right.</en>
+        <ja>慣性が水平方向ではなく垂直方向のみにスクロールするために、垂直方向の速度を速くする最小回数を取得または設定します。これは完璧な上下のスワイプではなく多少の左/右の移動を含むスワイプ操作を向上するためです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					inertiaDeltaY: 3
+				});
+
+				//Get
+				var inertiaDeltaY = $(".selector").igScroll("option", "inertiaDeltaY");
+
+				//Set
+				$(".selector").igScroll("option", "inertiaDeltaY", 3);
+			 ]]></codeSamples>
+    </option>
+    <option name="inertiaDuration" type="number" defValue="1">
+      <description>
+        <en>Sets gets the modifier for how long the inertia last on mobile devices.</en>
+        <ja>モバイル デバイスで慣性がどれぐらいかかる修飾子を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					inertiaDuration: 2
+				});
+
+				//Get
+				var inertiaDuration = $(".selector").igScroll("option", "inertiaDuration");
+
+				//Set
+				$(".selector").igScroll("option", "inertiaDuration", 2);
+			 ]]></codeSamples>
+    </option>
+    <option name="inertiaStep" type="number" defValue="1">
+      <description>
+        <en>Sets gets the modifier for how much the inertia scrolls on mobile devices.</en>
+        <ja>モバイル デバイスで慣性がスクロールする修飾子を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					inertiaStep: 2
+				});
+
+				//Get
+				var inertiaDuration = $(".selector").igScroll("option", "inertiaStep");
+
+				//Set
+				$(".selector").igScroll("option", "inertiaStep", 2);
+			 ]]></codeSamples>
+    </option>
+    <option name="modifyDOM" type="bool" defValue="true">
+      <description>
+        <en>Sets or gets if igScroll can modify the DOM when it is initialized on certain element so that the content can be scrollable.</en>
+        <ja>igScroll が特定の要素で初期化されてコンテンツがスクロール可能な場合に、DOM を変更できるかどうかを設定または取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					modifyDOM: false
+				});
+
+				//Get
+				var modifyDOM = $(".selector").igScroll("option", "modifyDOM");
+			 ]]></codeSamples>
+    </option>
+    <option name="scrollbarH" type="string" defValue="null">
+      <description>
+        <en>Sets gets html or jQuery element which is used for horizontal scrolling.</en>
+        <ja>水平スクロールで使用される HTML 要素または jQuery 要素を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				<div id='customHScroll' style='width:200px; overflow-x:auto;'>
+					<div style='width:500px; height:1px;'></div>
+				</div>
+
+				//Initialize
+				$(".selector").igScroll({
+					scrollbarType: "none",
+					scrollbarH: $("#customHScroll")
+				});
+
+				//Get
+				var scrollbarH = $(".selector").igScroll("option", "scrollbarH");
+			 ]]></codeSamples>
+    </option>
+    <option name="scrollbarHParent" type="string" defValue="null">
+      <description>
+        <en>Sets gets html or jQuery element to which the horizontal scrollbar will be appended to.</en>
+        <ja>水平スクロールバーが追加される HTML 要素または jQuery 要素を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				<div id='parentH'>
+				</div>
+
+				//Initialize
+				$(".selector").igScroll({
+					scrollbarHParent: $("#parentH")
+				});
+
+				//Get
+				var scrollbarHParent = $(".selector").igScroll("option", "scrollbarHParent");
+			 ]]></codeSamples>
+    </option>
+    <option name="scrollbarType" type="enumeration" defValue="custom">
+      <choices>
+        <choice name="custom" type="string">
+          <description>
+            <en>Custom scrollbars with custom ui and events.</en>
+            <ja>カスタム UI およびイベントを持つカスタム スクロールバー。</ja>
+          </description>
+        </choice>
+        <choice name="native" type="string">
+          <description>
+            <en>Native scrollbars.</en>
+            <ja>ネイティブなスクロールバー。</ja>
+          </description>
+        </choice>
+        <choice name="none" type="string">
+          <description>
+            <en>No scrollbars should be visible.</en>
+            <ja>スクロールバーが表示しません。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Sets or gets what type of scrollbars should be using the igScroll (on all environments).</en>
+        <ja>すべての環境で igScroll を使用するスクロールバーの型を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					scrollbarType: "native"
+				});
+				//Get
+					var scrollbarType = $(".selector").igScroll("option", "scrollbarType");
+				//Set
+				$(".selector").igScroll("option", "scrollbarType", "native");
+			 ]]></codeSamples>
+    </option>
+    <option name="scrollbarV" type="string" defValue="null">
+      <description>
+        <en>Sets gets html or jQuery element which is used for vertical scrolling.</en>
+        <ja>垂直スクロールで使用される HTML 要素または jQuery 要素を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				<div id='customVScroll' style='height:200px; overflow-y:auto; float:left; position:relative;'>
+					<div style='width:20px; height:500px;'></div>
+				</div>
+
+				//Initialize
+				$(".selector").igScroll({
+					scrollbarType: "none",
+					scrollbarV:  $("#customVScroll")
+				});
+
+				//Get
+				var scrollbarV = $(".selector").igScroll("option", "scrollbarV");
+			 ]]></codeSamples>
+    </option>
+    <option name="scrollbarVParent" type="string" defValue="null">
+      <description>
+        <en>Sets gets html or jQuery element to which the vertical scrollbar will be appended to.</en>
+        <ja>垂直スクロールバーが追加される HTML 要素または jQuery 要素を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				<div id='parentV'>
+				</div>
+
+				//Initialize
+				$(".selector").igScroll({
+					scrollbarVParent: $("#parentV")
+				});
+
+				//Get
+				var scrollbarVParent = $(".selector").igScroll("option", "scrollbarVParent");
+			 ]]></codeSamples>
+    </option>
+    <option name="scrollHeight" type="number" defValue="null">
+      <description>
+        <en>Sets custom value for how high is actually the content. Useful when wanting to scroll and update the shown content manually.</en>
+        <ja>コンテンツの実際の高さにカスタム値を設定します。スクロールで表示されるコンテンツを手動的に更新する場合に便利です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					scrollHeight: 1000
+				});
+
+				//Get
+				var scrollHeight = $(".selector").igScroll("option", "scrollHeight");
+
+				//Set
+				$(".selector").igScroll("option", "scrollHeight", 1000);
+			 ]]></codeSamples>
+    </option>
+    <option name="scrollLeft" type="number" defValue="0">
+      <description>
+        <en>Sets gets current horizontal position of the content.</en>
+        <ja>コンテンツの現在の水平位置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					scrollLeft: 200
+				});
+
+				//Get
+				var scrollLeft = $(".selector").igScroll("option", "scrollLeft");
+
+				//Set
+				$(".selector").igScroll("option", "scrollLeft", 200);
+			 ]]></codeSamples>
+    </option>
+    <option name="scrollOnlyHBar" type="bool" defValue="false">
+      <description>
+        <en>Sets gets if only the linked horizontal scrollbar should be used for horizontal scrolling. Note: The behavior when the linked scrollbar is scrolled in this case should be handled manually.</en>
+        <ja>リンクされた水平スクロールバーのみが水平スクロールで使用されるかどうかを取得または設定します。注: この場合、リンクされたスクロールバーがスクロールされる動作を手動的に処理します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					scrollOnlyHBar: true
+				});
+
+				//Get
+				var scrollOnlyHBar = $(".selector").igScroll("option", "scrollOnlyHBar");
+
+				//Set
+				$(".selector").igScroll("option", "scrollOnlyHBar", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="scrollOnlyVBar" type="bool" defValue="false">
+      <description>
+        <en>Sets gets if only the linked vertical scrollbar should be used for vertical scrolling. Note: The behavior when the linked scrollbar is scrolled in this case should be handled manually.</en>
+        <ja>リンクされた垂直スクロールバーのみが垂直スクロールで使用されるかどうかを取得または設定します。注: この場合、リンクされたスクロールバーがスクロールされる動作を手動的に処理します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					scrollOnlyVBar: true
+				});
+
+				//Get
+				var scrollOnlyVBar = $(".selector").igScroll("option", "scrollOnlyVBar");
+
+				//Set
+				$(".selector").igScroll("option", "scrollOnlyVBar", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="scrollTop" type="number" defValue="0">
+      <description>
+        <en>Sets gets current vertical position of the content.</en>
+        <ja>コンテンツの現在の垂直位置を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					scrollTop: 200
+				});
+
+				//Get
+				var scrollTop = $(".selector").igScroll("option", "scrollTop");
+
+				//Set
+				$(".selector").igScroll("option", "scrollTop", 200);
+			 ]]></codeSamples>
+    </option>
+    <option name="scrollWidth" type="number" defValue="null">
+      <description>
+        <en>Sets custom value for what width is actually the content. Useful when wanting to scroll and update the shown content manually.</en>
+        <ja>コンテンツの実際の幅にカスタム値を設定します。スクロールで表示されるコンテンツを手動的に更新する場合に便利です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					scrollWidth: 1200
+				});
+
+				//Get
+				var scrollWidth = $(".selector").igScroll("option", "scrollWidth");
+
+				//Set
+				$(".selector").igScroll("option", "scrollWidth", 1200);
+			 ]]></codeSamples>
+    </option>
+    <option name="smallIncrementStep" type="number" defValue="40">
+      <description>
+        <en>Sets gets the step of the default scrolling behavior when using any of the custom scrollbar arrows.</en>
+        <ja>カスタム スクロールバー矢印を使用する場合、デフォルトのスクロール動作のステップを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					smallIncrementStep: 25
+				});
+
+				//Get
+				var smallIncrementStep = $(".selector").igScroll("option", "smallIncrementStep");
+
+				//Set
+				$(".selector").igScroll("option", "smallIncrementStep", 25);
+			 ]]></codeSamples>
+    </option>
+    <option name="smoothing" type="bool" defValue="false">
+      <description>
+        <en>Sets gets if smoother scrolling with small intertia should be used when using mouse wheel.</en>
+        <ja>マウス ホイールを使用する場合、小さい慣性を持つスムーズ スクロールを使用するかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					smoothing: true
+				});
+
+				//Get
+				var smoothing = $(".selector").igScroll("option", "smoothing");
+
+				//Set
+				$(".selector").igScroll("option", "smoothing", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="smoothingDuration" type="number" defValue="1">
+      <description>
+        <en>Sets or gets the modifier for how long the scroll ‘animation’ lasts when using the mouse wheel once. This is used only for the smooth scrolling behavior.</en>
+        <ja>マウス ホイールを一度使用した場合にスクロールのアニメーションが持続する時間の修飾子を取得または設定します。スムーズ スクロール動作のみで使用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					smoothingDuration: 2
+				});
+
+				//Get
+				var smoothingDuration = $(".selector").igScroll("option", "smoothingDuration");
+
+				//Set
+				$(".selector").igScroll("option", "smoothingDuration", 2);
+			 ]]></codeSamples>
+    </option>
+    <option name="smoothingStep" type="number" defValue="1">
+      <description>
+        <en>Sets or gets the modifier for how many pixels will be scrolled when using the mouse wheel once. This is used only for the smooth scrolling behavior.</en>
+        <ja>マウス ホイールを一度使用した場合にスクロールするピクセルを決定する修飾子を取得または設定します。スムーズ スクロール動作のみで使用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					smoothingStep: 2
+				});
+
+				//Get
+				var smoothingStep = $(".selector").igScroll("option", "smoothingStep");
+
+				//Set
+				$(".selector").igScroll("option", "smoothingStep", 2);
+			 ]]></codeSamples>
+    </option>
+    <option name="swipeToleranceX" type="number" defValue="30">
+      <description>
+        <en>Sets gets how much pixels of toleration there will be when initially swiping horizontally. This is to improve swiping up/down without scrolling left/right when not intended due to small deviation left/right.</en>
+        <ja>最初に水平方向にスワイプすると、垂直方向移動で許可されるピクセル数を取得または設定します。上下にスワイプした際に多少の左/右の移動があっても左/右にスクロールしないためです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					swipeToleranceX: 20
+				});
+
+				//Get
+				var swipeToleranceX = $(".selector").igScroll("option", "swipeToleranceX");
+
+				//Set
+				$(".selector").igScroll("option", "swipeToleranceX", 20);
+			 ]]></codeSamples>
+    </option>
+    <option name="syncedElemsH" type="array" elementType="object" defValue="[]">
+      <description>
+        <en>Sets gets elements that are linked to the main content horizontally. When the content is scrolled on X axis the linked elements scroll accordingly.</en>
+        <ja>メイン コンテンツへ水平的にリンクされる要素を取得または設定します。コンテンツが X 軸でスクロールされる場合、それに応じてリンク要素がスクロールします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				<div id='scrContainerLeft' style="width:200px; height:200px; overflow: hidden;">
+					<div style="width:900px; height: 400px;">
+					</div>
+				<div>
+
+				//Initialize
+				$(".selector").igScroll({
+					syncedElemsH: [$("#scrContainerLeft")]
+				});
+
+				//Get
+				var syncedElemsH = $(".selector").igScroll("option", "syncedElemsH");
+
+				//Set
+				$(".selector").igScroll("option", "syncedElemsH", $("#scrContainerLeft"));
+			 ]]></codeSamples>
+    </option>
+    <option name="syncedElemsV" type="array" elementType="object" defValue="[]">
+      <description>
+        <en>Sets gets elements that are linked to the main content vertically. When the content is scrolled on Y axis the linked elements scroll accordingly.</en>
+        <ja>メイン コンテンツが垂直にリンクされる要素を取得または設定します。コンテンツが Y 軸でスクロールされる場合、それに応じてリンク要素がスクロールします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				<div id='scrContainerLeft' style="width:200px; height:200px; overflow: hidden;">
+					<div style="width:900px; height: 400px;">
+					</div>
+				<div>
+
+				//Initialize
+				$(".selector").igScroll({
+					syncedElemsV: [$("#scrContainerLeft")]
+				});
+
+				//Get
+				var syncedElemsV = $(".selector").igScroll("option", "syncedElemsV");
+
+				//Set
+				$(".selector").igScroll("option", "syncedElemsV", $("#scrContainerLeft"));
+			 ]]></codeSamples>
+    </option>
+    <option name="wheelStep" type="number" defValue="50">
+      <description>
+        <en>Sets gets the step of the default scrolling behavior when using mouse wheel.</en>
+        <ja>マウス ホイールを使用する場合、デフォルトのスクロール動作のステップを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					wheelStep: 200
+				});
+
+				//Get
+				var wheelStep = $(".selector").igScroll("option", "wheelStep");
+
+				//Set
+				$(".selector").igScroll("option", "wheelStep", 200);
+			 ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="rendered" cancel="false">
+      <description>
+        <en>Event which is raised after the scroller has been rendered fully<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.</en>
+        <ja>スクローラーがすべて描画された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igscrollrendered", function (evt, args) {
+					//return reference to igScroll
+					args.owner;
+				});
+
+				//Initialize
+				$(".selector").igScroll({
+					rendered: function(evt, args) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="resized" cancel="false">
+      <description>
+        <en>Event which is raised after the igScroll has finished resizing.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.</en>
+        <ja>igScroll のサイズ変更が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igscrollresized", function (evt, args) {
+					//return reference to igScroll
+					args.owner;
+				});
+
+				//Initialize
+				$(".selector").igScroll({
+					resized: function(evt, args) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="resizing" cancel="true">
+      <description>
+        <en>Event which is raised when the igScroll detects that the element is reizing.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.</en>
+        <ja>igScroll は要素がサイズ変更されていることを検出するときに発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igscrollresizing", function (evt, args) {
+					//return reference to igScroll
+					args.owner;
+				});
+
+				//Initialize
+				$(".selector").igScroll({
+					resizing: function(evt, args) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="scrolled" cancel="false">
+      <description>
+        <en>Event which is raised after scrolling has stopped.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.smallIncrement to obtain if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.<![CDATA[<br/>]]>				Use args.bigIncrement to obtain if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.<![CDATA[<br/>]]>				Use args.horizontal to obtain which axis is being used to scroll - horizontal(true) or vertical(false).</en>
+        <ja>スクロールが停止した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.smallIncrement を使用してコンテンツが矢印でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上矢印/左、1 - 下矢印/右。<![CDATA[<br/>]]>				args.bigIncrement を使用してコンテンツがスクロールバー トラック領域でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上スクロール/左、1 - 下スクロール/右。<![CDATA[<br/>]]>				args.horizontal を使用してスクロールに使用されている軸を取得します。horizontal(true) または vertical(false)。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igscrollscrolled", function (evt, args) {
+					//return reference to igScroll
+					args.owner;
+					//returns if the content is scrolled by the arrow : 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.
+					args.smallIncrement
+					//returns if the content is scrolled by the scrollbar track areas: 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.
+					args.bigIncrement
+					//returns which axis is being used to scroll - horizontal(true) or vertical(false).
+					args.horizontal
+				});
+
+				//Initialize
+				$(".selector").igScroll({
+					scrolled: function(evt, args) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="scrolling" cancel="true">
+      <description>
+        <en>Event which is raised before scrolling or before each step when having inertia.<![CDATA[<br/>]]>				Return false in order to cancel action.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.smallIncrement to obtain if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.<![CDATA[<br/>]]>				Use args.bigIncrement to obtain if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.<![CDATA[<br/>]]>				Use args.horizontal to obtain which axis is being used to scroll - horizontal(true) or vertical(false).<![CDATA[<br/>]]>				Use args.stepX to obtain how much the content will be scrolled horizontally<![CDATA[<br/>]]>				Use args.stepY to obtain how much the content will be scrolled vertically.</en>
+        <ja>スクロール慣性がある場合にスクロールの前または各ステップの前に発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.smallIncrement を使用してコンテンツが矢印でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上矢印/左、1 - 下矢印/右。<![CDATA[<br/>]]>				args.bigIncrement を使用してコンテンツがスクロールバー トラック領域でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上スクロール/左、1 - 下スクロール/右。<![CDATA[<br/>]]>				args.horizontal を使用してスクロールに使用されている軸を取得します。horizontal(true) または vertical(false)。<![CDATA[<br/>]]>				args.stepX を使用してコンテンツが水平にスクロールされる量を取得します。<![CDATA[<br/>]]>				args.stepY を使用してコンテンツが垂直にスクロールされる量を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igscrollscrolling", function (evt, args) {
+					//return reference to igScroll
+					args.owner;
+					//returns if the content is scrolled by the arrow : 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.
+					args.smallIncrement
+					//returns if the content is scrolled by the scrollbar track areas: 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.
+					args.bigIncrement
+					//returns which axis is being used to scroll - horizontal(true) or vertical(false).
+					args.horizontal
+					//returns how much the content will be scrolled horizontally
+					args.stepX
+					//returns how much the content will be scrolled vertically
+					args.stepY
+				});
+
+				//Initialize
+				$(".selector").igScroll({
+					scrolling: function(evt, args) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="thumbDragEnd" cancel="false">
+      <description>
+        <en>Event which is raised on mouse up from the scrollbar's thumb drag.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).</en>
+        <ja>スクロールバーのつまみドラッグからマウスアップを発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.horizontal を使用して使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igscrollthumbdragend", function (evt, args) {
+					//return reference to igScroll
+					args.owner;
+					//returns which axis is being used to scroll - horizontal(true) or vertical(false).
+					args.horizontal
+				});
+
+				//Initialize
+				$(".selector").igScroll({
+					thumbDragEnd: function(evt, args) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="thumbDragMove" cancel="true">
+      <description>
+        <en>Event which is raised when the thumb drag is being moved.<![CDATA[<br/>]]>				Return false in order to cancel action.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).<![CDATA[<br/>]]>				Use args.stepX to obtain how much the content will be scrolled horizontally<![CDATA[<br/>]]>				Use args.stepY to obtain how much the content will be scrolled vertically.</en>
+        <ja>つまみドラッグが移動しているときに発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.horizontal を使用して使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。<![CDATA[<br/>]]>				args.stepX を使用してコンテンツが水平にスクロールされる量を取得します。<![CDATA[<br/>]]>				args.stepY を使用してコンテンツが垂直にスクロールされる量を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igscrollthumbdragmove", function (evt, args) {
+					//return reference to igScroll
+					args.owner;
+					//returns which axis is being used to scroll - horizontal(true) or vertical(false).
+					args.horizontal
+					//returns how much the content will be scrolled horizontally
+					args.stepX
+					//returns how much the content will be scrolled vertically
+					args.stepY
+				});
+
+				//Initialize
+				$(".selector").igScroll({
+					thumbDragMove: function(evt, args) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="thumbDragStart" cancel="false">
+      <description>
+        <en>Event which is raised when there is mouse click on the scrollbar's thumb drag.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).</en>
+        <ja>スクロールバーのつまみドラッグからマウス クリックを発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.horizontal を使用して使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igscrollthumbdragstart", function (evt, args) {
+					//return reference to igScroll
+					args.owner;
+					//returns which axis is being used to scroll - horizontal(true) or vertical(false).
+					args.horizontal
+				});
+
+				//Initialize
+				$(".selector").igScroll({
+					thumbDragStart: function(evt, args) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="disabledSelection" value="igscroll-select-disabled">
+      <en>Classes applied to an element that prevents selection when dragging.</en>
+      <ja>ドラッグ操作で選択を回避する要素に適用されるクラス。</ja>
+    </class>
+    <class name="horizontalScrollArrow" value="igscroll-harrow">
+      <en>Classes applied to the arrows of the custom horizontal scrollbar.</en>
+      <ja>カスタム水平スクロールバーの矢印に適用されるクラス。</ja>
+    </class>
+    <class name="horizontalScrollArrowLeft" value="igscroll-leftarrow">
+      <en>Classes applied to the Arrow Left of the custom horizontal scrollbar.</en>
+      <ja>カスタム水平スクロールバーの左矢印に適用されるクラス。</ja>
+    </class>
+    <class name="horizontalScrollArrowLeftActive" value="igscroll-leftarrow-active">
+      <en>Classes applied to the Arrow Left of the custom horizontal scrollbar when it is active.</en>
+      <ja>カスタム水平スクロールバーの上矢印がアクティブなときにに適用されるクラス。</ja>
+    </class>
+    <class name="horizontalScrollArrowRight" value="igscroll-rightarrow">
+      <en>Classes applied  to the Arrow Right of the custom horizontal scrollbar.</en>
+      <ja>カスタム水平スクロールバーの右矢印に適用されるクラス。</ja>
+    </class>
+    <class name="horizontalScrollArrowRightActive" value="igscroll-rightarrow-active">
+      <en>Classes applied to the Arrow Right of the custom horizontal scrollbar when it is active.</en>
+      <ja>カスタム水平スクロールバーの右矢印がアクティブなときに適用されるクラス。</ja>
+    </class>
+    <class name="horizontalScrollContainer" value="igscroll-hcontainer">
+      <en>Classes applied to the container of the custom horizontal scrollbar.</en>
+      <ja>カスタム水平スクロールバーのコンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="horizontalScrollThumbDrag" value="igscroll-hdrag">
+      <en>Classes applied to the thumb drag of the custom horizontal scrollbar.</en>
+      <ja>カスタム水平スクロールバーのつまみドラッグに適用されるクラス。</ja>
+    </class>
+    <class name="horizontalScrollThumbDragBig" value="igscroll-hdrag-big">
+      <en>Classes applied to the thumb drag of the custom horizontal scrollbar when it is in big form.</en>
+      <ja>カスタム水平スクロールバーのつまみが大きいフォームであるときに適用されるクラス。</ja>
+    </class>
+    <class name="horizontalScrollThumbDragThin" value="igscroll-hdrag-thin">
+      <en>Classes applied to the thumb drag of the custom horizontal scrollbar when it is in thin form.</en>
+      <ja>カスタム水平スクロールバーのつまみが狭いフォームであるときに適用されるクラス。</ja>
+    </class>
+    <class name="horizontalScrollTrack" value="igscroll-htrack">
+      <en>Classes applied to the track of the custom horizontal scrollbar.</en>
+      <ja>カスタム水平スクロールバーのトラックに適用されるクラス。</ja>
+    </class>
+    <class name="nativeHScrollInner" value="igscroll-hnative-inner">
+      <en>Classes applied to the inner element of the native horizontal scrollbar.</en>
+      <ja>ネイティブ水平スクロールバーの内部要素に適用されるクラス。</ja>
+    </class>
+    <class name="nativeHScrollOuter" value="igscroll-hnative-outer">
+      <en>Classes applied to the outer element of the native horizontal scrollbar.</en>
+      <ja>ネイティブ水平スクロールバーの外部要素に適用されるクラス。</ja>
+    </class>
+    <class name="nativeScrollFiller" value="igscroll-filler">
+      <en>Classes applied to the fill element that cover the area between the scrollbars.</en>
+      <ja>スクロールバーの間の領域の塗りつぶし要素に適用されるクラス。</ja>
+    </class>
+    <class name="nativeVScrollInner" value="igscroll-vnative-inner">
+      <en>Classes applied to the inner element of the native vertical scrollbar.</en>
+      <ja>ネイティブ垂直スクロールバーの内部要素に適用されるクラス。</ja>
+    </class>
+    <class name="nativeVScrollOuter" value="igscroll-vnative-outer">
+      <en>Classes applied to the outer element of the native vertical scrollbar.</en>
+      <ja>ネイティブ垂直スクロールバーの外部要素に適用されるクラス。</ja>
+    </class>
+    <class name="scrollableElem" value="igscroll-scrollable">
+      <en>Classes applied to the element the igScroll is instantiated on.</en>
+      <ja>igScroll がインスタンスを作成する要素に適用されるクラス。</ja>
+    </class>
+    <class name="scrollContainer" value="igscroll-container">
+      <en>Classes applied to the scroll container.</en>
+      <ja>スクロール コンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="scrollContent" value="igscroll-content">
+      <en>Classes applied to the scroll content wrapper.</en>
+      <ja>スクロール コンテンツ ラッパーに適用されるクラス。</ja>
+    </class>
+    <class name="syncedElemContentH" value="igscroll-hsynced-content">
+      <en>Classes applied to an element that wraps the content of horizontally linked element.</en>
+      <ja>水平方向にリンクされる要素のコンテンツを折り返す要素に適用されるクラス。</ja>
+    </class>
+    <class name="syncedElemContentV" value="igscroll-vsynced-content">
+      <en>Classes applied to an element that wraps the content of vertically linked element.</en>
+      <ja>垂直方向にリンクされる要素のコンテンツを折り返す要素に適用されるクラス。</ja>
+    </class>
+    <class name="touchScrollableElem" value="igscroll-touchscrollable">
+      <en>Classes applied to the element the igScroll is instantiated on, related to touch scrolling.</en>
+      <ja>igScroll がインスタンスを作成する要素に適用されるタッチ スクロールに関連するクラス。</ja>
+    </class>
+    <class name="verticalScrollArrow" value="igscroll-varrow">
+      <en>Classes applied to the arrows of the custom vertical scrollbar.</en>
+      <ja>カスタム垂直スクロールバーの矢印に適用されるクラス。</ja>
+    </class>
+    <class name="verticalScrollArrowDown" value="igscroll-downarrow">
+      <en>Classes applied to the Arrow Down of the custom vertical scrollbar.</en>
+      <ja>カスタム垂直スクロールバーの下矢印に適用されるクラス。</ja>
+    </class>
+    <class name="verticalScrollArrowDownActive" value="igscroll-downarrow-active">
+      <en>Classes applied to the Arrow Down of the custom vertical scrollbar when it is active.</en>
+      <ja>カスタム垂直スクロールバーの下矢印がアクティブなときに適用されるクラス。</ja>
+    </class>
+    <class name="verticalScrollArrowUp" value="igscroll-uparrow">
+      <en>Classes applied to the Arrow Up of the custom vertical scrollbar.</en>
+      <ja>カスタム垂直スクロールバーの上矢印に適用されるクラス。</ja>
+    </class>
+    <class name="verticalScrollArrowUpActive" value="igscroll-uparrow-active">
+      <en>Classes applied to the Arrow Up of the custom vertical scrollbar when it is active.</en>
+      <ja>カスタム垂直スクロールバーの矢印がアクティブなときに適用されるクラス。</ja>
+    </class>
+    <class name="verticalScrollContainer" value="igscroll-vcontainer">
+      <en>Classes applied to the container of the custom vertical scrollbar.</en>
+      <ja>カスタム垂直スクロールバーのコンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="verticalScrollThumbDrag" value="igscroll-vdrag">
+      <en>Classes applied to the thumb drag of the custom vertical scrollbar.</en>
+      <ja>カスタム垂直スクロールバーのつまみドラッグに適用されるクラス。</ja>
+    </class>
+    <class name="verticalScrollThumbDragBig" value="igscroll-vdrag-big">
+      <en>Classes applied to the thumb drag of the custom vertical scrollbar when it is in big form.</en>
+      <ja>カスタム垂直スクロールバーのつまみが大きいフォームであるときに適用されるクラス。</ja>
+    </class>
+    <class name="verticalScrollThumbDragThin" value="igscroll-vdrag-thin">
+      <en>Classes applied to the thumb drag of the custom vertical scrollbar when it is in thin form.</en>
+      <ja>カスタム垂直スクロールバーのつまみが狭いフォームであるときに適用されるクラス。</ja>
+    </class>
+    <class name="verticalScrollTrack" value="igscroll-vtrack">
+      <en>Classes applied to the track of the custom vertical scrollbar.</en>
+      <ja>カスタム垂直スクロールバーのトラックに適用されるクラス。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igScroll("destroy");
+			 ]]></codeSamples>
+    </method>
+    <method name="option">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="optionName" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="refresh">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igScroll("refresh");
+			 ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

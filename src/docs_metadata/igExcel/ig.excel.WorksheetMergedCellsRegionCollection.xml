@@ -1,0 +1,226 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetMergedCellsRegionCollection" version="">
+  <overview>
+    <en>
+      <description><![CDATA[A collection of <a href="ig.excel.WorksheetMergedCellsRegion.html">WorksheetMergedCellsRegion</a> instances in a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" />
+        <seealso type="ig.excel.Worksheet" method="mergedCellsRegions" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> の <a href="ig.excel.WorksheetMergedCellsRegion.html">WorksheetMergedCellsRegion</a> インスタンスのコレクション。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" />
+        <seealso type="ig.excel.Worksheet" method="mergedCellsRegions" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>
+        <en>Creates new merged cell region and adds it to the collection.</en>
+        <ja>新しく結合されたセル領域を作成し、コレクションに追加します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The new merged cell region will take its value from the first cell containing a value, starting at the top-left and going across 
+    then down in the region. The value of all other cells will be lost. Similarly, the new region will initialize its cell format 
+    from the first cell containing a non-default cell format.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この新しく結合されたセル領域は、左上から開始し、領域の下に進み、値を含んでいる最初のセルから値をとります。他のすべてのセルの値は失われます。同様に、新しい領域は、非デフォルト セル書式を含んでいる最初のセルからセル書式を初期化します。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>firstRow is greater than lastRow or 
+    firstColumn is greater than lastColumn.</en>
+          <ja>firstRow が lastRow より大きいか、firstColumn が lastColumn より大きいです。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The new merged cell region overlaps with an existing merged cell region.</en>
+          <ja>新しく結合されたセル領域は、既存の結合されたセル領域でオーバーラップします。</ja>
+        </exception>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>Any row or column indices specified are outside the valid row or column ranges.</en>
+          <ja>指定された行または列インデックスは、有効な行または列領域の外にあります。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="firstRow" type="number" optional="false">
+        <en>The index of the first row of the merged cell region.</en>
+        <ja>結合されたセル領域の最初の行のインデックス。</ja>
+      </param>
+      <param name="firstColumn" type="number" optional="false">
+        <en>The index of the first column of the merged cell region.</en>
+        <ja>結合されたセル領域の最初の列のインデックス。</ja>
+      </param>
+      <param name="lastRow" type="number" optional="false">
+        <en>The index of the last row of the merged cell region.</en>
+        <ja>結合されたセル領域の最後の行のインデックス。</ja>
+      </param>
+      <param name="lastColumn" type="number" optional="false">
+        <en>The index of the last row column of the merged cell region.</en>
+        <ja>結合されたセル領域の最後の行のインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetMergedCellsRegion">
+        <en><![CDATA[The newly created <a href="ig.excel.WorksheetMergedCellsRegion.html">WorksheetMergedCellsRegion</a>.]]></en>
+        <ja><![CDATA[新しく作成した <a href="ig.excel.WorksheetMergedCellsRegion.html">WorksheetMergedCellsRegion</a>。]]></ja>
+      </returns>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Clears all merged cell regions from the collection.</en>
+        <ja>コレクションからのすべての結合されたセル領域をクリアします。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    When a merged cell region is removed, the top-left cell in the region will retain the region's value.
+    All other cells in the region will have a null value. In addition, all cells in the merged region will
+    have the region's cell format when it is removed.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    結合されたセル領域が削除されると、その領域の左上セルは、領域の値を保持します。
+    この領域のすべての他のセルは null 値を持ちます。さらに、結合された領域のすべてのセルは、それが削除されると、領域のセル書式を持ちます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="count">
+      <description>
+        <en>Gets the number of merged cell regions in the collection.</en>
+        <ja>このコレクション内の結合されたセル領域の数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The number of merged cell regions in the collection.</en>
+        <ja>このコレクション内の結合されたセル領域の数。</ja>
+      </returns>
+    </method>
+    <method name="isOverlappingWithMergedRegion">
+      <description>
+        <en>Checks if any part of specified region is already a part of a merged cell region.</en>
+        <ja>指定した範囲が結合セル範囲に一部でも含まれているかどうかをチェックします。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="firstRow" type="number" optional="false">
+        <en>The index of the first row of the merged cell region.</en>
+        <ja>結合されたセル領域の最初の行のインデックス。</ja>
+      </param>
+      <param name="firstColumn" type="number" optional="false">
+        <en>The index of the first column of the merged cell region.</en>
+        <ja>結合されたセル領域の最初の列のインデックス。</ja>
+      </param>
+      <param name="lastRow" type="number" optional="false">
+        <en>The index of the last row of the merged cell region.</en>
+        <ja>結合されたセル領域の最後の行のインデックス。</ja>
+      </param>
+      <param name="lastColumn" type="number" optional="false">
+        <en>The index of the last row column of the merged cell region.</en>
+        <ja>結合されたセル領域の最後の行のインデックス。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if any part of specified region is a part of merged cell region; False otherwise.</en>
+        <ja>指定した範囲が結合セル範囲に一部でも含まれている場合はTrue。そうでなければ False。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en>Gets the merged cell region at the specified index.</en>
+        <ja>指定したインデックスにある結合されたセル領域を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or 
+    equal to <a href="ig.excel.WorksheetMergedCellsRegionCollection.html#methods:count">WorksheetMergedCellsRegionCollection.count</a>.]]></en>
+          <ja><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetMergedCellsRegionCollection.html#methods:count">WorksheetMergedCellsRegionCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the merged cell region to get.</en>
+        <ja>取得する結合されたセル領域の 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetMergedCellsRegion">
+        <en>The merged cell region at the specified index.</en>
+        <ja>指定したインデックスにある結合されたセル領域。</ja>
+      </returns>
+    </method>
+    <method name="remove">
+      <description>
+        <en>Removes the specified merged cell region from the collection.</en>
+        <ja>指定した結合セル領域をコレクションから削除します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    When a merged cell region is removed, the top-left cell in the region will retain the region's value.
+    All other cells in the region will have a null value. In addition, all cells in the merged region will
+    have the region's cell format when it is removed.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    結合されたセル領域が削除されると、その領域の左上セルは、領域の値を保持します。
+    この領域のすべての他のセルは null 値を持ちます。さらに、結合された領域のすべてのセルは、それが削除されると、領域のセル書式を持ちます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetMergedCellsRegion" optional="false">
+        <en>The merged cell region to remove from the collection.</en>
+        <ja>コレクションから削除する結合されたセル領域。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the merged cell region was successfully removed; False if the merged cell region was not 
+    in the collection.</en>
+        <ja>結合されたセル領域の削除に成功した場合は True、結合されたセル領域がコレクションになかった場合は False。</ja>
+      </returns>
+    </method>
+    <method name="removeAt">
+      <description>
+        <en>Removes the merged cell region at the specified index from the collection.</en>
+        <ja>指定したインデックスで結合セル領域をコレクションから削除します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    When a merged cell region is removed, the top-left cell in the region will retain the region's value.
+    All other cells in the region will have a null value. In addition, all cells in the merged region will
+    have the region's cell format when it is removed.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    結合されたセル領域が削除されると、その領域の左上セルは、領域の値を保持します。
+    この領域のすべての他のセルは null 値を持ちます。さらに、結合された領域のすべてのセルは、それが削除されると、領域のセル書式を持ちます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or 
+    equal to <a href="ig.excel.WorksheetMergedCellsRegionCollection.html#methods:count">WorksheetMergedCellsRegionCollection.count</a>.]]></en>
+          <ja><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetMergedCellsRegionCollection.html#methods:count">WorksheetMergedCellsRegionCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the merged cell region in the collection.</en>
+        <ja>コレクションの結合されたセル領域の 0 で始まるインデックス。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

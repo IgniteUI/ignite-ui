@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorkbookStyle" version="">
+  <overview>
+    <en>
+      <description>Represents a complex format which can be applied to a cell's format.</description>
+      <remarks><![CDATA[<p class="body">
+    When a style is applied to a cell by setting its CellFormat.Style property, the cell's format will pick up subsequent
+    changes to the format properties set by the style when it was applied. This will continue to happen until those format
+    properties are set to other values on the cell format.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="style" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="styles" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セルの書式に適用できる複雑な書式を表します。</description>
+      <remarks><![CDATA[<p class="body">
+    CellFormat.Style プロパティの設定によりスタイルをセルに適用しても、そのセルはスタイルの適用を受けた書式プロパティに引き続き書式変更を受け入れることができます。これは、書式プロパティでセル書式に他の値が設定されるまで継続されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="style" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="styles" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="isBuiltIn">
+      <description>
+        <en>Gets the value indicating whether the style is a built in style in Microsoft Excel.</en>
+        <ja>このスタイルが Microsoft Excel の組み込みスタイルであるかどうかを示す値を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="name" overloadId="0">
+      <description>
+        <en>Gets the name of the workbook style.</en>
+        <ja>ワークブック スタイルの名前を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The style names must be case-insensitively unique and the names for built in styles cannot be changed.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    スタイルには大文字/小文字の区別なく一意の名前を付ける必要があります。組み込みスタイルの名前は変更できません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyle" method="isBuiltIn" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>The value is assigned and the style is a built.</en>
+          <ja>値が割り当てられ、スタイルが構築されます。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is null or empty.</en>
+          <ja>割り当てた値が null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is longer than 255 characters.</en>
+          <ja>割り当てた値の長さが 255 文字を超えています。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned matches the name of another style in the collection.</en>
+          <ja>このコレクションに含まれる別のスタイルに付けられている名前が指定されました。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The name of the workbook style.</en>
+        <ja>ワークブック スタイルの名前。</ja>
+      </returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>
+        <en>Sets the name of the workbook style.</en>
+        <ja>ワークブック スタイルの名前を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The style names must be case-insensitively unique and the names for built in styles cannot be changed.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    スタイルには大文字/小文字の区別なく一意の名前を付ける必要があります。組み込みスタイルの名前は変更できません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyle" method="isBuiltIn" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>The value is assigned and the style is a built.</en>
+          <ja>値が割り当てられ、スタイルが構築されます。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is null or empty.</en>
+          <ja>割り当てた値が null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is longer than 255 characters.</en>
+          <ja>割り当てた値の長さが 255 文字を超えています。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned matches the name of another style in the collection.</en>
+          <ja>このコレクションに含まれる別のスタイルに付けられている名前が指定されました。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The name of the workbook style.</en>
+        <ja>ワークブック スタイルの名前。</ja>
+      </returns>
+    </method>
+    <method name="reset">
+      <description>
+        <en>Resets the style to its original state.</en>
+        <ja>元の状態にスタイルをリセットします。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If this is a user defined style, the format of the style will be reset so that it provides no formatting properties. 
+    If this is a built in style, this format will revert back to its preset state if it has previously been changed.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    スタイルがユーザー定義の場合、スタイルの書式はリセットされますが、書式プロパティは影響を受けません。 
+    スタイルが組み込みで、変更履歴がある場合、この書式はプリセット状態に戻ります。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="styleFormat">
+      <description>
+        <en>Gets the cell format which applies to the workbook style.</en>
+        <ja>ワークブック スタイルに適用されるセル書式を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">
+        <en>The cell format which applies to the workbook style.</en>
+        <ja>ワークブック スタイルに適用されるセル書式。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

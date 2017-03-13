@@ -1,0 +1,243 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igGridModalDialog" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="animationDuration" type="number" defValue="200">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="buttonApplyDisabled" type="bool" defValue="false">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="buttonApplyText" type="string" defValue="Apply">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="buttonApplyTitle" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="buttonCancelText" type="string" defValue="Cancel">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="buttonCancelTitle" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="closeModalDialogOnEnter" type="bool" defValue="false">
+      <description>
+        <en>If true and Enter is pressed - close modal dialog(NOTE: buttonApplyDisabled should be set to false - otherwise this options is ignored).</en>
+        <ja>true で Enter が押下された場合、モーダル ダイアログを閉じます (注: buttonApplyDisabled は false に設定されます。そうでない場合、このオプションは無視されます)。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionText" type="string" defValue="Header">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="modalDialogHeight" type="number" defValue="">
+      <description>
+        <en>The default modal dialog height in pixels.</en>
+        <ja>デフォルトのモーダル ダイアログの高さ (ピクセル)。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="modalDialogWidth" type="number" defValue="250">
+      <description>
+        <en>The default modal dialog width in pixels.</en>
+        <ja>デフォルトのモーダル ダイアログの幅 (ピクセル)。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="renderFooterButtons" type="bool" defValue="true">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="tabIndex" type="number" defValue="null">
+      <description>
+        <en>Tab index to assign to containers and buttons inside the dialog.</en>
+        <ja>ダイアログ内のコンテナーとボタンに割り当てられるタブ インデックス。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="buttonCancelClick" cancel="true">
+      <description>
+        <en>Event fired when the button Cancel is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
+        <ja>[キャンセル] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="buttonOKClick" cancel="true">
+      <description>
+        <en>Event fired when the button OK/Apply is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
+        <ja>[OK]/[適用] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="modalDialogClosed" cancel="false">
+      <description>
+        <en>Event fired after the modal dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
+        <ja>モーダル ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="modalDialogClosing" cancel="true">
+      <description>
+        <en>Event fired before the modal dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
+        <ja>モーダル ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="modalDialogContentsRendered" cancel="false">
+      <description>
+        <en>Event fired after the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
+        <ja>モーダル ダイアログのコンテンツが描画された後に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="modalDialogContentsRendering" cancel="true">
+      <description>
+        <en>Event fired before the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
+        <ja>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="modalDialogMoving" cancel="true">
+      <description>
+        <en>Event fired every time the modal dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.</en>
+        <ja>モーダル ダイアログの位置が変更するたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します<![CDATA[<br/>]]>			モーダル ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>			モーダル ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="modalDialogOpened" cancel="false">
+      <description>
+        <en>Event fired after the modal dialog is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
+        <ja>モーダル ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="modalDialogOpening" cancel="true">
+      <description>
+        <en>Event fired before the modal dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.</en>
+        <ja>モーダル ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="blockArea" value="ui-widget-overlay ui-iggrid-blockarea">
+      <en>Classes applied to block area over which it is shown modal dialog.</en>
+      <ja>モーダル ダイアログが表示される領域をブロックするために適用されるクラス。</ja>
+    </class>
+    <class name="buttonset" value="ui-dialog-buttonset">
+      <en>Classes applied to button set in the footer.</en>
+      <ja>フッターに設定されるボタンに適用されるクラス。</ja>
+    </class>
+    <class name="captionButtonContainer" value="ui-iggrid-modaldialog-caption-buttoncontainer">
+      <en>Classes applied to button container at the caption.</en>
+      <ja>キャプションにあるボタン コンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="modalDialog" value="ui-dialog ui-draggable ui-resizable ui-iggrid-dialog ui-widget ui-widget-content ui-corner-all">
+      <en>Classes applied to the modal dialog element.</en>
+      <ja>モーダル ダイアログ要素に適用されるクラス。</ja>
+    </class>
+    <class name="modalDialogContent" value="ui-dialog-content ui-widget-content">
+      <en>Classes applied to the modal dialog dialog content.</en>
+      <ja>モーダル ダイアログのダイアログ コンテンツに適用されるクラス。</ja>
+    </class>
+    <class name="modalDialogFooter" value="ui-dialog-buttonpane ui-widget-content ui-helper-clearfix">
+      <en>Classes applied to the footer container at the bottom.</en>
+      <ja>下部にあるフッター コンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="modalDialogHandleBar" value="">
+      <en>Classes applied to the modal dialog handlebar at the bottom.</en>
+      <ja>下部にあるモーダル ダイアログのハンドルバーに適用されるクラス。</ja>
+    </class>
+    <class name="modalDialogHeaderCaption" value="ui-dialog-titlebar ui-widget-header ui-corner-top ui-helper-reset ui-corner-all ui-helper-clearfix">
+      <en>Classes applied to the modal dialog dialog header caption area.</en>
+      <ja>モーダル ダイアログのダイアログのヘッダー キャプション領域に適用されるクラス。</ja>
+    </class>
+    <class name="modalDialogHeaderCaptionTitle" value="ui-dialog-title">
+      <en>Classes applied to the modal dialog dialog header caption title.</en>
+      <ja>モーダル ダイアログのダイアログのヘッダー キャプション タイトルに適用されるクラス。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="closeModalDialog">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="accepted" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="fromUI" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="destroy">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getCaptionButtonContainer">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getContent">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getFooter">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="openModalDialog">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

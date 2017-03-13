@@ -1,0 +1,1169 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetCell" version="">
+  <overview>
+    <en>
+      <description>Represents a cell in a Microsoft Excel worksheet.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>Microsoft Excel ワークシート内のセルを表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="applyFormula">
+      <description>
+        <en>Applies a formula to the cell.</en>
+        <ja>数式をセルに適用します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    value is parsed based on the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> of the <a href="ig.excel.Workbook.html">Workbook</a>
+    to which the cell belongs. If the cell's <a href="ig.excel.WorksheetCell.html#methods:worksheet">WorksheetCell.worksheet</a> has been removed from its parent collection,
+    the A1 CellReferenceMode will be used to parse the formula.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:applyCellFormula">WorksheetRow.applyCellFormula</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this method is equivalent to using the WorksheetRow.ApplyCellFormula method.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    値は、セルが属する <a href="ig.excel.Workbook.html">Workbook</a> の <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> に基づいて解析されます。セルの <a href="ig.excel.WorksheetCell.html#methods:worksheet">WorksheetCell.worksheet</a> が親コレクションから削除された場合、A1 CellReferenceMode は数式を解析するために使用されます。
+    </p>
+    <p class="note">
+    <a href="ig.excel.WorksheetRow.html#methods:applyCellFormula">注:</a> <a href="ig.excel.WorksheetRow.html#methods:applyCellFormula">WorksheetRow.applyCellFormula</a> メソッドを使用するより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このメソッドを使用するのは、 WorksheetRow.ApplyCellFormula メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="formula" />
+        <seealso type="ig.excel.WorksheetRow" method="applyCellFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>value is null or empty.</en>
+          <ja>値は null または空です。</ja>
+        </exception>
+        <exception name="ig.excel.FormulaParseException">
+          <en>value is not a valid formula.</en>
+          <ja>値は有効な数式ではありません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The cell is part of an array formula or data table which is not confined to just the cell.</en>
+          <ja>セルは配列数式の一部またはセルに制限されないデータ テーブルです。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>The formula to parse and apply to the cell.</en>
+        <ja>解析およびセルに適用するための数式。</ja>
+      </param>
+    </method>
+    <method name="associatedDataTable">
+      <description>
+        <en>Gets the data table to which the cell belongs.</en>
+        <ja>セルが属するデータ テーブルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The cells in the left-most column and top-most row of the data table will return null for the associated data table.
+    </p>
+    <p class="body">
+    If a data table is associated with the cell, getting the <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> will return the calculated value for the cell.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedDataTable">WorksheetRow.getCellAssociatedDataTable</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellAssociatedDataTable method.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    一番左の列と一番上の行のセルは、関連するデータ テーブルに null  を返します。
+    </p>
+    <p class="body">
+    データ テーブルがセルに関連付けられている場合、<a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> は、セルの計算された値を返します。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedDataTable">WorksheetRow.getCellAssociatedDataTable</a> メソッドを使用するより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティを使用するのは WorksheetRow.GetBoundsInTwips メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataTables" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDataTableCollection" method="add" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedDataTable" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetDataTable">
+        <en>The data table to which the cell belongs or null if the cell does not belong to a data table.</en>
+        <ja>セルが属するデータ テーブル、またはセルがデータ テーブルに属さない場合は null。</ja>
+      </returns>
+    </method>
+    <method name="associatedMergedCellsRegion">
+      <description>
+        <en>Gets the merged cells region which contains the cell, or null if the cell is not merged.</en>
+        <ja>セルを含む結合されたセル領域を取得するか、セルが結合されない場合は null。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedMergedCellsRegion">WorksheetRow.getCellAssociatedMergedCellsRegion</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellAssociatedMergedCellsRegion method.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    注: <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedMergedCellsRegion">WorksheetRow.getCellAssociatedMergedCellsRegion</a> メソッドを使用するより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティを使用するのは WorksheetRow.GetCellAssociatedMergedCellsRegion メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedMergedCellsRegion" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetMergedCellsRegion">
+        <en>The merged cells region which contains the cell, or null if the cell is not merged.</en>
+        <ja>セルを含む結合されたセル領域、またはセルが結合されない場合は null。</ja>
+      </returns>
+    </method>
+    <method name="associatedTable">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> to which this cell belongs.]]></en>
+        <ja><![CDATA[このセルが属する <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> を取得します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    A cell belongs to a table if it exists in any area of the table. It can be a header cell, total cell, or a cell in the data area.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedTable">WorksheetRow.getCellAssociatedTable</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellAssociatedTable method.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    テーブル内のいずれかの領域に存在するセルをそのテーブルに所属するセルといいます。これは、ヘッダー セル、集計セル、またはデータ領域内のセルである場合もあります。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedTable">WorksheetRow.getCellAssociatedDataTable</a> メソッドを使用するより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合には、このプロパティを使用しても WorksheetRow.GetCellAssociatedTable メソッドを使用しても同じ結果が得られます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" />
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="cellFormat">
+      <description>
+        <en>Gets the cell formatting for this cell.</en>
+        <ja>このセルのセル書式を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Use this property to set cell formatting specific to the cell. If you will be applying the format to numerous cells, 
+    see the <a href="ig.excel.Workbook.html#methods:createNewWorksheetCellFormat">Workbook.createNewWorksheetCellFormat</a> method for performance considerations.
+    </p>
+    <p class="body">
+    If this cell belongs to a merged cell region, getting the CellFormat will get the CellFormat of the associated merged 
+    cell region.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellFormat">WorksheetRow.getCellFormat</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellFormat method.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このプロパティは、セルに固有のセル書式設定を設定するために使用します。多くのセルに書式を適用する場合、パフォーマンスの考慮点については <a href="ig.excel.Workbook.html#methods:createNewWorksheetCellFormat">Workbook.createNewWorksheetCellFormat</a> メソッドを参照してください。
+    </p>
+    <p class="body">
+    このセルが結合したセル領域に属する場合、CellFormat の取得は関連する結合したセル領域の CellFormat を取得します。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellFormat">WorksheetRow.getCellFormat</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティを使用するのは WorksheetRow.GetCellFormat メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="getResolvedCellFormat" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">
+        <en>The cell formatting for this cell.</en>
+        <ja>このセルのセル書式。</ja>
+      </returns>
+    </method>
+    <method name="clearComment">
+      <description>
+        <en>Removes the comment associated with the cell.</en>
+        <ja>セルに関連付けられたコメントを削除します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:setCellComment">WorksheetRow.setCellComment</a> method and pass in null as the 
+    comment parameter, which does not create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the 
+    WorksheetCell instance already exists, using this method is equivalent to using the WorksheetRow.SetCellComment method and
+    passing in null as the comment parameter.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <a href="ig.excel.WorksheetRow.html#methods:setCellComment">注:</a> <a href="ig.excel.WorksheetRow.html#methods:setCellComment">WorksheetRow.setCellComment</a> メソッドを使用するより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このメソッドを使用するのは WorksheetRow.SetCellComment メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="hasComment" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellComment" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columnIndex">
+      <description>
+        <en>Gets the column index of the cell.</en>
+        <ja>セルの列インデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The column index of the cell.</en>
+        <ja>セルの列インデックス。</ja>
+      </returns>
+    </method>
+    <method name="comment" overloadId="0">
+      <description>
+        <en>Gets the comment applied to the cell.</en>
+        <ja>セルに適用されるコメントを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellComment">WorksheetRow.getCellComment</a> or 
+    <a href="ig.excel.WorksheetRow.html#methods:setCellComment">WorksheetRow.setCellComment</a> methods, which do not create <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instances internally. However, 
+    if a reference to the WorksheetCell instance already exists, using this property is equivalent to using the 
+    WorksheetRow.GetCellComment or WorksheetRow.SetCellComment methods.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellComment">WorksheetRow.getCellComment</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetRow.html#methods:setCellComment">WorksheetRow.setCellComment</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティの使用は WorksheetRow.GetCellComment または WorksheetRow.SetCellComment メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellComment" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellComment" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>The value applied only has only one anchor cell set. It should have both or neither anchor cells set.</en>
+          <ja>適用された値には、アンカー セル セットが 1 つだけあります。アンカー セル セットを両方持つ、またはどちらもないか持たないかのどちらかです。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value has its <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> and <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> 
+    anchors set but they are from different worksheets.]]></en>
+          <ja><![CDATA[この値は、 <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> および <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a>  アンカー セットを持ちますが、それぞれ異なるワークシートからのものです。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCellComment">
+        <en>The comment applied to the cell.</en>
+        <ja>スタイルをセルに適用します。</ja>
+      </returns>
+    </method>
+    <method name="comment" overloadId="1">
+      <description>
+        <en>Sets the comment applied to the cell.</en>
+        <ja>セルに適用されるコメントを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellComment">WorksheetRow.getCellComment</a> or 
+    <a href="ig.excel.WorksheetRow.html#methods:setCellComment">WorksheetRow.setCellComment</a> methods, which do not create <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instances internally. However, 
+    if a reference to the WorksheetCell instance already exists, using this property is equivalent to using the 
+    WorksheetRow.GetCellComment or WorksheetRow.SetCellComment methods.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellComment">WorksheetRow.getCellComment</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetRow.html#methods:setCellComment">WorksheetRow.setCellComment</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティの使用は WorksheetRow.GetCellComment または WorksheetRow.SetCellComment メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellComment" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellComment" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>The value applied only has only one anchor cell set. It should have both or neither anchor cells set.</en>
+          <ja>適用された値には、アンカー セル セットが 1 つだけあります。アンカー セル セットを両方持つ、またはどちらもないか持たないかのどちらかです。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value has its <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> and <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> 
+    anchors set but they are from different worksheets.]]></en>
+          <ja><![CDATA[この値は、 <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> および <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a>  アンカー セットを持ちますが、それぞれ異なるワークシートからのものです。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCellComment" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.WorksheetCellComment">
+        <en>The comment applied to the cell.</en>
+        <ja>スタイルをセルに適用します。</ja>
+      </returns>
+    </method>
+    <method name="dataValidationRule" overloadId="0">
+      <description>
+        <en><![CDATA[Gets the data validation rule for the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> のデータの入力規則ルールを取得または設定します。]]></ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.AnyValueDataValidationRule" />
+        <seealso type="ig.excel.ListDataValidationRule" />
+        <seealso type="ig.excel.CustomDataValidationRule" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the value specified is already applied to cells in another worksheet.</en>
+          <ja>指定した値が別のワークシートのセルにすでに適用されている場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the value specified is invalid based on its rule type's requirements.</en>
+          <ja>ルール タイプの要件に基づいて、指定した値が無効な場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="dataValidationRule" overloadId="1">
+      <description>
+        <en><![CDATA[Sets the data validation rule for the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> のデータの入力規則ルールを設定します。]]></ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.AnyValueDataValidationRule" />
+        <seealso type="ig.excel.ListDataValidationRule" />
+        <seealso type="ig.excel.CustomDataValidationRule" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the value specified is already applied to cells in another worksheet.</en>
+          <ja>指定した値が別のワークシートのセルにすでに適用されている場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the value specified is invalid based on its rule type's requirements.</en>
+          <ja>ルール タイプの要件に基づいて、指定した値が無効な場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.DataValidationRule" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="equals">
+      <description>
+        <en><![CDATA[Determines whether the specified object is another <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance which refers 
+    to the same location on the same worksheet as this cell.]]></en>
+        <ja><![CDATA[指定したオブジェクトが、このセルの同じワークシートの同じ場所を参照する他の <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The instance to check for equality.</en>
+        <ja>等価をチェックするためのインスタンス。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the cells refer to the same location on the same worksheet; False otherwise.</en>
+        <ja>セルが同じワークシートの同じ場所を参照する場合 True。そうでない場合は False を返します。</ja>
+      </returns>
+    </method>
+    <method name="formula">
+      <description>
+        <en>Gets the formula which has been applied to the cell.</en>
+        <ja>セルに適用されているする式を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If a formula has been applied to the cell, getting the <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> will return the calculated value of the formula.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellFormula">WorksheetRow.getCellFormula</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellFormula method.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    数式がセルに関連付けられている場合、<a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> を取得すると数式の計算された値を返します。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellFormula">WorksheetRow.getCellFormat</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このメソッドの使用は WorksheetRow.GetCellFormula メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="2" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="3" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyArrayFormula" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormula" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Formula">
+        <en>The formula which has been applied to the cell or null if no formula has been applied.</en>
+        <ja>セルに適用されている数式、または適用されている数式がない場合は null。</ja>
+      </returns>
+    </method>
+    <method name="getBoundsInTwips" overloadId="0">
+      <description>
+        <en>Gets the bounds of the cell in twips (1/20th of a point).</en>
+        <ja>セルの境界をトゥイップで取得します（ポイントの 1/20）。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The bounds returned by this method are only valid with the current configuration of the worksheet.
+    If any rows or columns before the cell are resized, these bounds will no longer reflect the 
+    position of the cell.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellBoundsInTwips.0">WorksheetRow.getCellBoundsInTwips</a> method, which 
+    does not create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this method is equivalent to using the WorksheetRow.GetBoundsInTwips method.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このメソッドによって返される境界は、ワークシートの現在の構成に限って有効です。
+    セルの前の行または列のサイズが変更されると、これらの境界はセルの位置を反映しません。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellBoundsInTwips.0">WorksheetRow.getCellBoundsInTwips</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このメソッドを使用するのは WorksheetRow.GetBoundsInTwips メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellBoundsInTwips" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">
+        <en>The bounds of the cell on its worksheet. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</en>
+        <ja>ワークシートのセルの境界。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</ja>
+      </returns>
+    </method>
+    <method name="getBoundsInTwips" overloadId="1">
+      <description>
+        <en>Gets the bounds of the cell in twips (1/20th of a point).</en>
+        <ja>セルの境界をトゥイップで取得します（ポイントの 1/20）。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The bounds returned by this method are only valid with the current configuration of the worksheet.
+    If any rows or columns before the cell are resized, these bounds will no longer reflect the 
+    position of the cell.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellBoundsInTwips.1">WorksheetRow.getCellBoundsInTwips</a> method, 
+    which does not create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this method is equivalent to using the WorksheetRow.GetBoundsInTwips method.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このメソッドによって返される境界は、ワークシートの現在の構成に限って有効です。
+    セルの前の行または列のサイズが変更されると、これらの境界はセルの位置を反映しません。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellBoundsInTwips.1">WorksheetRow.getCellBoundsInTwips</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このメソッドを使用するのは WorksheetRow.GetBoundsInTwips メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellBoundsInTwips" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="options" type="ig.excel.PositioningOptions" optional="false">
+        <en>The options to use when getting the bounds of the cell.</en>
+        <ja>セルの境界線を取得するときに使用するオプション。</ja>
+      </param>
+      <returns returnType="object">
+        <en>The bounds of the cell on its worksheet. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</en>
+        <ja>ワークシートのセルの境界。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</ja>
+      </returns>
+    </method>
+    <method name="getCellAddressString" isStatic="true" overloadId="0">
+      <description>
+        <en>Gets the string representation of the address of the cell.</en>
+        <ja>セルのアドレスの文字列表現を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheetRow" type="ig.excel.WorksheetRow" optional="false">
+        <en>The WorksheetRow of the cell.</en>
+        <ja>セルの WorksheetRow。</ja>
+      </param>
+      <param name="columnIndex" type="number" optional="false">
+        <en>The index of the column of the cell.</en>
+        <ja>セルの列のインデックス。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to generate cell references.</en>
+        <ja>セル参照を生成するために使用されるモード。</ja>
+      </param>
+      <param name="includeWorksheetName" type="boolean" optional="false">
+        <en>The value indicating whether to include the worksheet name in the cell address.</en>
+        <ja>セル アドレスにワークシート名を含むかどうかを示す値。</ja>
+      </param>
+      <returns returnType="string">
+        <en>The string representation of the address of the cell.</en>
+        <ja>セルのアドレスの文字列表現。</ja>
+      </returns>
+    </method>
+    <method name="getCellAddressString" isStatic="true" overloadId="1">
+      <description>
+        <en>Gets the string representation of the address of the cell.</en>
+        <ja>セルのアドレスの文字列表現を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheetRow" type="ig.excel.WorksheetRow" optional="false">
+        <en>The WorksheetRow of the cell.</en>
+        <ja>セルの WorksheetRow。</ja>
+      </param>
+      <param name="columnIndex" type="number" optional="false">
+        <en>The index of the column of the cell.</en>
+        <ja>セルの列のインデックス。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to generate cell references.</en>
+        <ja>セル参照を生成するために使用されるモード。</ja>
+      </param>
+      <param name="includeWorksheetName" type="boolean" optional="false">
+        <en>The value indicating whether to include the worksheet name in the cell address.</en>
+        <ja>セル アドレスにワークシート名を含むかどうかを示す値。</ja>
+      </param>
+      <param name="useRelativeColumn" type="boolean" optional="false">
+        <en>The value indicating whether to use a relative column address.</en>
+        <ja>列アドレスを使用するかどうかを示す値。</ja>
+      </param>
+      <param name="useRelativeRow" type="boolean" optional="false">
+        <en>The value indicating whether to use a relative row address.</en>
+        <ja>行アドレスを使用するかどうかを示す値。</ja>
+      </param>
+      <returns returnType="string">
+        <en>The string representation of the address of the cell.</en>
+        <ja>セルのアドレスの文字列表現。</ja>
+      </returns>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Gets the hash code of the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> のハッシュ コードを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en><![CDATA[The hash code of the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> のハッシュ コード。]]></ja>
+      </returns>
+    </method>
+    <method name="getHyperlink">
+      <description>
+        <en>Gets the effective hyperlink on the cell.</en>
+        <ja>セルのハイパーリンクを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If multiple hyperlinks are applied to the cell, the last one in the <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> 
+    collection will be used.
+    </p>
+    <p class="body">
+    If the cell has one or more hyperlinks in the <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> collection as well 
+    as a formula containing a HYPERLINK function, the last hyperlink from the collection will be used.
+    </p>
+    <p class="body">
+    If the cell has a hyperlink due to the HYPERLINK function being used in a formula, the returned value will be sealed.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    複数のハイパーリンクがセルに適用される場合、<a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> コレクションの最後のハイパーリンクが使用されます。
+    </p>
+    <p class="body">
+    セルに 1 つ以上のハイパーリンクが <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> コレクションにあり、HYPERLINK 関数を含む数式がある場合、コレクションの最後のハイパーリンクが使用されます。
+    </p>
+    <p class="body">
+    数式で HYPERLINK 関数があるためセルがハイパーリンクを含む場合、返された値はシールドです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="hyperlinks" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="isSealed" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getResolvedCellFormat">
+      <description>
+        <en>Gets the resolved cell formatting for this cell.</en>
+        <ja>このセルの解決済みのセル書式を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If any cell format properties are the default values on the cell, the values from the owning row's cell format will be used.
+    If those are default, then the values from the owning column's cell format will be used. Otherwise, the workbook default values
+    will be used.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getResolvedCellFormat.1">WorksheetRow.getResolvedCellFormat</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this method is equivalent to using the WorksheetRow.GetResolvedCellFormat method.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    セルでデフォルト値であるセル書式プロパティがある場合、所有する行のセル書式の値が使用されます。
+    デフォルトの場合、所有する列のセル書式の値が使用されます。そうでない場合、ワークブックのデフォルト値が使用されます。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getResolvedCellFormat.1">WorksheetRow.getResolvedCellFormat</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このメソッドを使用するのは WorksheetRow.GetBoundsInTwips メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.RowColumnBase" method="cellFormat" />
+        <seealso type="ig.excel.WorksheetRow" method="getResolvedCellFormat" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">
+        <en>A format object describing the actual formatting that will be used when displayed this cell in Microsoft Excel.</en>
+        <ja>書式オブジェクトは、このセルが Microsoft Excel で表示されるときに使用される実際の書式を説明します。</ja>
+      </returns>
+    </method>
+    <method name="getText" overloadId="0">
+      <description>
+        <en>Gets the text displayed in the cell.</en>
+        <ja>このセルに表示されるテキストを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The display text is based on the value of the cell and the format string applied to the cell.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellText.0">WorksheetRow.getCellText</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetText method.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    表示テキストは、このセルの値と、このセルに適用される書式文字列によって異なったものになります。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellText.0">WorksheetRow.getCellText</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合には、このプロパティを使用しても WorksheetRow.GetText メソッドを使用しても同じ結果が得られます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatString" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getText" overloadId="1">
+      <description>
+        <en>Gets the text of the cell.</en>
+        <ja>セルのテキストを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The text is based on the value of the cell and the format string applied to the cell.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellText.1">WorksheetRow.getCellText</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetText method.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    テキストは、このセルの値と、このセルに適用される書式文字列によって異なったものになります。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellText.1">WorksheetRow.getCellText</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合には、このプロパティを使用しても WorksheetRow.GetText メソッドを使用しても同じ結果が得られます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatString" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[textFormatMode is not defined in the <a href="ig.excel.TextFormatMode.html">TextFormatMode</a> enumeration.]]></en>
+          <ja><![CDATA[textFormatMode が <a href="ig.excel.TextFormatMode.html">TextFormatMode</a> 列挙体で定義されていません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="textFormatMode" type="ig.excel.TextFormatMode" optional="false">
+        <en>The format mode to use when getting the cell text.</en>
+        <ja>セルのテキストを取得するときに使用するフォーマット モード。</ja>
+      </param>
+    </method>
+    <method name="hasCellFormat">
+      <description>
+        <en>Gets the value which indicates whether the cell's format has been initialized yet.</en>
+        <ja>セルの形式が初期化されたかどうかを示す値を取得します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="hasComment">
+      <description>
+        <en>Get the value indicating whether the cell has an associated comment.</en>
+        <ja>セルが関連するコメントを持つかどうかを示す値を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellComment">WorksheetRow.getCellComment</a> method and check for a non null 
+    return value, which does not create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the 
+    WorksheetCell instance already exists, using this property is equivalent to using the WorksheetRow.GetCellComment method 
+    and checking for a non null return value.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <a href="ig.excel.WorksheetRow.html#methods:getCellComment">注:</a> <a href="ig.excel.WorksheetRow.html#methods:getCellComment">WorksheetRow.getCellComment</a> メソッドを使用するより多少速くなり、null 以外の戻り値をチェックします。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティを使用するのは WorksheetRow.GetCellComment メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellComment" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en>True if the cell has an associated comment; False otherwise.</en>
+        <ja>セルが関連するコメントを持つ場合は True、そうでなければ False。</ja>
+      </returns>
+    </method>
+    <method name="isCellTypeSupported" isStatic="true">
+      <description>
+        <en>Returns True if a particular type of value can be exported to excel.</en>
+        <ja>特定の値型を Excel にエクスポートできる場合は True を返します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>cellType is null.</en>
+          <ja>cellType は null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellType" type="ig.Type" optional="false">
+        <en>The type to test.</en>
+        <ja>テストする型。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the type is supported as a cell value, False otherwise.</en>
+        <ja>型がセル値としてサポートされている場合はTrue、それ以外の場合はFalse。</ja>
+      </returns>
+    </method>
+    <method name="l_op_Equality" isStatic="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorksheetCell" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="b" type="ig.excel.WorksheetCell" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="l_op_Inequality" isStatic="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorksheetCell" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="b" type="ig.excel.WorksheetCell" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="op_Equality" isStatic="true">
+      <description>
+        <en>Determines whether two cell instances are equivalent.</en>
+        <ja>２ つのセル インスタンスが等しいかどうかを比較します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorksheetCell" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="b" type="ig.excel.WorksheetCell" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="boolean">
+        <en>True if the cells refer to the same location on the same worksheet; False otherwise.</en>
+        <ja>セルが同じワークシートの同じ場所を参照する場合 True。そうでない場合は False を返します。</ja>
+      </returns>
+    </method>
+    <method name="op_Inequality" isStatic="true">
+      <description>
+        <en>Determines whether two cell instances are not equivalent.</en>
+        <ja>２ つのセル インスタンスが等しいかどうかを決定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorksheetCell" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="b" type="ig.excel.WorksheetCell" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="boolean">
+        <en>False if the cells refer to the same location on the same worksheet; True otherwise.</en>
+        <ja>セルが同じワークシートの同じ場所を参照する場合 False。そうでない場合は True を返します。</ja>
+      </returns>
+    </method>
+    <method name="rowIndex">
+      <description>
+        <en>Gets the row index of the cell.</en>
+        <ja>セルの行インデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The row index of the cell.</en>
+        <ja>セルの行インデックス。</ja>
+      </returns>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>
+        <en>Gets the string representation of the address of the cell.</en>
+        <ja>セルのアドレスの文字列表現を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The string representation of the address of the cell.</en>
+        <ja>セルのアドレスの文字列表現。</ja>
+      </returns>
+    </method>
+    <method name="toString" overloadId="1">
+      <description>
+        <en>Gets the string representation of the address of the cell.</en>
+        <ja>セルのアドレスの文字列表現を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to generate cell references.</en>
+        <ja>セル参照を生成するために使用されるモード。</ja>
+      </param>
+      <param name="includeWorksheetName" type="boolean" optional="false">
+        <en>The value indicating whether to include the worksheet name in the cell address.</en>
+        <ja>セル アドレスにワークシート名を含むかどうかを示す値。</ja>
+      </param>
+      <returns returnType="string">
+        <en>The string representation of the address of the cell.</en>
+        <ja>セルのアドレスの文字列表現。</ja>
+      </returns>
+    </method>
+    <method name="toString" overloadId="2">
+      <description>
+        <en>Gets the string representation of the address of the cell.</en>
+        <ja>セルのアドレスの文字列表現を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to generate cell references.</en>
+        <ja>セル参照を生成するために使用されるモード。</ja>
+      </param>
+      <param name="includeWorksheetName" type="boolean" optional="false">
+        <en>The value indicating whether to include the worksheet name in the cell address.</en>
+        <ja>セル アドレスにワークシート名を含むかどうかを示す値。</ja>
+      </param>
+      <param name="useRelativeColumn" type="boolean" optional="false">
+        <en>The value indicating whether to use a relative column address.</en>
+        <ja>列アドレスを使用するかどうかを示す値。</ja>
+      </param>
+      <param name="useRelativeRow" type="boolean" optional="false">
+        <en>The value indicating whether to use a relative row address.</en>
+        <ja>行アドレスを使用するかどうかを示す値。</ja>
+      </param>
+      <returns returnType="string">
+        <en>The string representation of the address of the cell.</en>
+        <ja>セルのアドレスの文字列表現。</ja>
+      </returns>
+    </method>
+    <method name="validateValue">
+      <description>
+        <en><![CDATA[Returns a boolean indicating if the value of the cell is valid considering the associated <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a>]]></en>
+        <ja><![CDATA[関連付けられた <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a> に基づいてセルの値が有効かどうかを示すブール値を返します。]]></ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="dataValidationRule" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en><![CDATA[Returns false if the cell has an associated <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a> and the current <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> does not pass the validation defined by that rule; otherwise true is returned.]]></en>
+        <ja><![CDATA[セルに関連付けられた <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a> があり、現在の <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> がそのルールに定義された検証をパスしない場合、False を返します。それ以外の場合、True を返します。]]></ja>
+      </returns>
+    </method>
+    <method name="value" overloadId="0">
+      <description>
+        <en>Gets the value of the cell.</en>
+        <ja>セルの値を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If this cell belongs to a merged cell region and it is the top-left cell of the region, getting and setting the value 
+    will get and set the value of the associated merged cell region. Getting the value of other cells in a merged cell region
+    will always return null. Setting the value of other cells in a merged cell region will have no effect.
+    </p>
+    <p class="body">
+    If a formula has been applied to the cell or a data table is associated with the cell, getting the Value will return the 
+    calculated value of the cell.
+    </p>
+    <p class="body">
+    The types supported for the value are:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> or <a href="ig.excel.WorksheetRow.html#methods:setCellValue">WorksheetRow.setCellValue</a> 
+    methods, which do not create <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instances internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellComment or WorksheetRow.SetCellComment methods.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このセルが結合したセル領域に属す領域の左上のセルで、値を取得または設定する場合は、関連付けられた結合セルの領域の値を取得または設定します。結合したセル領域の他のセルの値を取得すると常に null を返します。結合したセル領域での他のセルの値を設定すると、効果がなくなります。
+    </p>
+    <p class="body">
+    数式がセルに適用されている場合、またはセルかデータテーブルにセルが関連付けられている場合に Value を取得するとセルの計算された値を返します。
+    </p>
+    <p class="body">
+    値でサポートされるタイプ:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> or <a href="ig.excel.WorksheetRow.html#methods:setCellValue">WorksheetRow.setCellValue</a> 
+    methods, which do not create <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instances internally.ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティの使用は WorksheetRow.GetCellComment または WorksheetRow.SetCellComment メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="associatedMergedCellsRegion" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="formula" />
+        <seealso type="ig.excel.WorksheetCell" method="associatedDataTable" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellValue" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.NotSupportedException">
+          <en>The assigned value's type is not supported and can't be exported to Excel.</en>
+          <ja>指定した値の型がサポートされておらず、Excel にエクスポートできません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value assigned is a <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a>. Instead, <a href="ig.excel.Formula.html#methods:applyTo.2">Formula.applyTo</a> 
+    should be called on the Formula, passing in the cell.]]></en>
+          <ja><![CDATA[割り当てた値は <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> です。その代わりに、<a href="ig.excel.Formula.html#methods:applyTo.3">Formula.applyTo</a> はセルで渡され数式で呼び出される必要があります。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value assigned is a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>. Instead, the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a>
+    should be set to a region containing the cell.]]></en>
+          <ja><![CDATA[割り当てた値が <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> です。その代わりに、<a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> はセルを含む領域に設定する必要があります。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is a FormattedString which is the value another cell or merged cell region.</en>
+          <ja>指定される値は、他のセルまたは結合されたセル領域の値である FormattedString です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value is assigned and this cell is part of an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> or WorksheetDataTable.]]></en>
+          <ja><![CDATA[値が指定され、このセルは <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> または WorksheetDataTable の一部です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">
+        <en>The value of the cell.</en>
+        <ja>セルの値。</ja>
+      </returns>
+    </method>
+    <method name="value" overloadId="1">
+      <description>
+        <en>Sets the value of the cell.</en>
+        <ja>セルの値を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If this cell belongs to a merged cell region and it is the top-left cell of the region, getting and setting the value 
+    will get and set the value of the associated merged cell region. Getting the value of other cells in a merged cell region
+    will always return null. Setting the value of other cells in a merged cell region will have no effect.
+    </p>
+    <p class="body">
+    If a formula has been applied to the cell or a data table is associated with the cell, getting the Value will return the 
+    calculated value of the cell.
+    </p>
+    <p class="body">
+    The types supported for the value are:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> or <a href="ig.excel.WorksheetRow.html#methods:setCellValue">WorksheetRow.setCellValue</a> 
+    methods, which do not create <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instances internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellComment or WorksheetRow.SetCellComment methods.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このセルが結合したセル領域に属す領域の左上のセルで、値を取得または設定する場合は、関連付けられた結合セルの領域の値を取得または設定します。結合したセル領域の他のセルの値を取得すると常に null を返します。結合したセル領域での他のセルの値を設定すると、効果がなくなります。
+    </p>
+    <p class="body">
+    数式がセルに適用されている場合、またはセルかデータテーブルにセルが関連付けられている場合に Value を取得するとセルの計算された値を返します。
+    </p>
+    <p class="body">
+    値でサポートされるタイプ:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> または <a href="ig.excel.WorksheetRow.html#methods:setCellValue">WorksheetRow.setCellValue</a> 
+    メソッドを使用すると多少速くなり、<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部的に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティの使用は WorksheetRow.GetCellComment または WorksheetRow.SetCellComment メソッドを使用するのと同じです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="associatedMergedCellsRegion" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="formula" />
+        <seealso type="ig.excel.WorksheetCell" method="associatedDataTable" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellValue" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.NotSupportedException">
+          <en>The assigned value's type is not supported and can't be exported to Excel.</en>
+          <ja>指定した値の型がサポートされておらず、Excel にエクスポートできません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value assigned is a <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a>. Instead, <a href="ig.excel.Formula.html#methods:applyTo.2">Formula.applyTo</a> 
+    should be called on the Formula, passing in the cell.]]></en>
+          <ja><![CDATA[割り当てた値は <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> です。その代わりに、<a href="ig.excel.Formula.html#methods:applyTo.3">Formula.applyTo</a> はセルで渡され数式で呼び出される必要があります。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value assigned is a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>. Instead, the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a>
+    should be set to a region containing the cell.]]></en>
+          <ja><![CDATA[割り当てた値が <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> です。その代わりに、<a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> はセルを含む領域に設定する必要があります。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is a FormattedString which is the value another cell or merged cell region.</en>
+          <ja>指定される値は、他のセルまたは結合されたセル領域の値である FormattedString です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value is assigned and this cell is part of an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> or WorksheetDataTable.]]></en>
+          <ja><![CDATA[値が指定され、このセルは <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> または WorksheetDataTable の一部です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="object">
+        <en>The value of the cell.</en>
+        <ja>セルの値。</ja>
+      </returns>
+    </method>
+    <method name="worksheet">
+      <description>
+        <en>Gets the worksheet to which the cell belongs.</en>
+        <ja>セルが属するワークシートを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">
+        <en>The worksheet to which the cell belongs.</en>
+        <ja>セルが属するワークシート。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

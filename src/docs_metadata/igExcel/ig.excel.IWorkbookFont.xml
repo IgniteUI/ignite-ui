@@ -1,0 +1,301 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.IWorkbookFont" version="">
+  <overview>
+    <en>
+      <description>Represents a font for the cell in the related context.</description>
+      <remarks><![CDATA[<p class="body">
+    If a property of a font has a default value, value of the previous font in resolution chain is used. The resolution priority 
+    is the following: 
+    <list type="number">
+    <item>Cell (highest priority)</item>
+    <item>Row</item>
+    <item>Column</item>
+    <item>Default Cell Format (lowest priority)</item>
+    </list>
+    For example, if a column font is set to blue and bold and a row font is set to italic and not bold, the font in the cell at 
+    the intersection of the row and column would have blue, italic text in the saved workbook.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>関連するコンテキストでセルのフォントを表します。</description>
+      <remarks><![CDATA[<p class="body">
+    フォントのプロパティがデフォルト値を持つ場合、解決チェインの前のフォントの値が使用されます。解決の優先度は次の通りです: 
+            <list type="number">
+            <item>セル (最高優先度)</item>
+            <item>行</item>
+            <item>列</item>
+            <item>デフォルトのセル書式 (最低優先度)</item>
+            </list>
+            たとえば、列のフォントが青、太字で、行のフォントが斜体、非太字の場合、行と列の交差セルのフォントは保存されたブックで青、斜体テキストになります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="bold" overloadId="0">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="bold" overloadId="1">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="colorInfo" overloadId="0">
+      <description>
+        <en>Gets the foreground color of the font.</en>
+        <ja>フォントの前景色を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">
+        <en>The foreground color of the font.</en>
+        <ja>フォントの前景色。</ja>
+      </returns>
+    </method>
+    <method name="colorInfo" overloadId="1">
+      <description>
+        <en>Sets the foreground color of the font.</en>
+        <ja>フォントの前景色を設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">
+        <en>The foreground color of the font.</en>
+        <ja>フォントの前景色。</ja>
+      </returns>
+    </method>
+    <method name="height" overloadId="0">
+      <description>
+        <en>Gets the font height in twips (1/20th of a point).</en>
+        <ja>フォントのトゥイップでの高さ（1 ポイントの 1/20）を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    A negative value indicates the default font height, in which case the default font height is used.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    負の値はデフォルト フォントの高さを示し、この場合はデフォルト フォントの高さが使用されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The value assigned is positive and outside the valid font height range of 20 and 8180.</en>
+          <ja>指定された値は正の数で、20 から 8180 の有効なフォントの高さ範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The font height in twips (1/20th of a point).</en>
+        <ja>フォントのトゥイップでの高さ（1 ポイントの 1/20）。</ja>
+      </returns>
+    </method>
+    <method name="height" overloadId="1">
+      <description>
+        <en>Sets the font height in twips (1/20th of a point).</en>
+        <ja>フォントのトゥイップでの高さ（1 ポイントの 1/20）を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    A negative value indicates the default font height, in which case the default font height is used.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    負の値はデフォルト フォントの高さを示し、この場合はデフォルト フォントの高さが使用されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The value assigned is positive and outside the valid font height range of 20 and 8180.</en>
+          <ja>指定された値は正の数で、20 から 8180 の有効なフォントの高さ範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The font height in twips (1/20th of a point).</en>
+        <ja>フォントのトゥイップでの高さ（1 ポイントの 1/20）。</ja>
+      </returns>
+    </method>
+    <method name="italic" overloadId="0">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="italic" overloadId="1">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="name" overloadId="0">
+      <description>
+        <en>Gets the font family name.</en>
+        <ja>フォント ファミリ名を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The font family name.</en>
+        <ja>フォント ファミリ名。</ja>
+      </returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>
+        <en>Sets the font family name.</en>
+        <ja>フォント ファミリ名を設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The font family name.</en>
+        <ja>フォント ファミリ名。</ja>
+      </returns>
+    </method>
+    <method name="setFontFormatting">
+      <description>
+        <en>Sets all font properties to specific font formatting.</en>
+        <ja>すべてのフォントプロパティを特定のフォント書式設定に設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="source" type="ig.excel.IWorkbookFont" optional="false">
+        <en>Source font format.</en>
+        <ja>ソースとなるフォント書式。</ja>
+      </param>
+    </method>
+    <method name="strikeout" overloadId="0">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="strikeout" overloadId="1">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="superscriptSubscriptStyle" overloadId="0">
+      <description>
+        <en>Gets the value which indicates whether the font is superscript or subscript.</en>
+        <ja>フォントが上付または下付であるかどうかを示す値を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> 列挙体で定義されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FontSuperscriptSubscriptStyle">
+        <en>The value which indicates whether the font is superscript or subscript.</en>
+        <ja>フォントが上付または下付であるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="superscriptSubscriptStyle" overloadId="1">
+      <description>
+        <en>Sets the value which indicates whether the font is superscript or subscript.</en>
+        <ja>フォントが上付または下付であるかどうかを示す値を設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> 列挙体で定義されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.FontSuperscriptSubscriptStyle" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.FontSuperscriptSubscriptStyle">
+        <en>The value which indicates whether the font is superscript or subscript.</en>
+        <ja>フォントが上付または下付であるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="underlineStyle" overloadId="0">
+      <description>
+        <en>Gets the underline style of the font.</en>
+        <ja>フォントの下線スタイルを取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> 列挙体で定義されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FontUnderlineStyle">
+        <en>The underline style of the font.</en>
+        <ja>フォントの下線スタイル。</ja>
+      </returns>
+    </method>
+    <method name="underlineStyle" overloadId="1">
+      <description>
+        <en>Sets the underline style of the font.</en>
+        <ja>フォントの下線スタイルを設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> 列挙体で定義されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.FontUnderlineStyle" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.FontUnderlineStyle">
+        <en>The underline style of the font.</en>
+        <ja>フォントの下線スタイル。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

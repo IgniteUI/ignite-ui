@@ -1,0 +1,2799 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igTree" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description><![CDATA[
+								<p>The igTree control is a jQuery tree control which supports node images, checkboxes, and load-on-demand functionality. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+						
+				<p>The following code snippet demonstrates how to initialize the igTree control.</p>
+				<a href="http://www.igniteui.com/help/igtree-overview" target="_blank">Click here for more information
+				on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igTree control read, 
+				<a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+			]]></description>
+      <screenshot src="images/igTree.jpg" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+		<!-- Infragistics Combined CSS -->
+		<link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+		<link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+		<!-- jQuery Core -->
+		<script src="js/jquery.js" type="text/javascript"></script>
+		<!-- jQuery UI -->
+		<script src="js/jquery-ui.js" type="text/javascript"></script>    
+		<!-- Infragistics Combined Scripts -->
+	<script src="js/infragistics.core.js" type="text/javascript"></script>
+	<script src="js/infragistics.lob.js" type="text/javascript"></script>
+	<script type="text/javascript">
+		var data = [
+		{ "Text": "IG Touring", "Value": "IG Touring", "Trips": [
+			{ "Text": "Rome", "Value": "Rome", "Packages": [
+				{ "Duration": "One Week", "Price": "$1178" }, 
+				{ "Duration": "Two Weeks", "Price": "$1997"}] }, 
+			{ "Text": "Paris", "Value": "Paris", "Packages": [
+				{ "Duration": "One Week", "Price": "$1549.99" }, 
+				{ "Duration": "Two Weeks", "Price": "$2799.99"}] 
+			} 
+		]}];
+		$(function () {
+			//tree initialization
+						$("#tree").igTree({
+								singleBranchExpand: true,
+								bindings: {
+										textKey: 'Text',
+										valueKey: 'Value',
+										childDataProperty: 'Trips',
+										bindings: {
+												textKey: 'Text',
+												valueKey: 'Value',
+												childDataProperty: 'Packages',
+												bindings: {
+														textKey: 'Duration',
+														valueKey: 'Price'
+												}
+										}
+								},
+								dataSource: data
+						});
+		});
+		</script>
+</head>
+<body>
+	<div id="tree"></div>
+</body>
+</html>
+	]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="JSON Binding" src="http://www.igniteui.com/tree/json-binding" />
+        <link title="HTML Binding" src="http://www.igniteui.com/tree/html-binding" />
+        <link title="XML Binding" src="http://www.igniteui.com/tree/xml-binding" />
+        <link title="ASP.NET MVC Helper" src="http://www.igniteui.com/tree/aspnet-mvc-helper" />
+        <link title="ASP.NET MVC Load-on-Demand" src="http://www.igniteui.com/tree/aspnet-mvc-load-on-demand" />
+        <link title="KnockoutJS Binding" src="http://www.igniteui.com/tree/bind-tree-with-ko" />
+        <link title="Drag and Drop - Single Tree" src="http://www.igniteui.com/tree/drag-and-drop-single-tree" />
+        <link title="Drag and Drop - Multiple Trees" src="http://www.igniteui.com/tree/drag-and-drop-multiple-trees" />
+        <link title="API and Events" src="http://www.igniteui.com/tree/api-and-events" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="Getting Started with igTree" src="http://www.igniteui.com/help/igtree-getting-started" />
+        <link title="Data Binding igTree" src="http://www.igniteui.com/help/igtree-data-binding" />
+        <link title="Configure Node Images in igTree" src="http://www.igniteui.com/help/igtree-configure-node-images" />
+        <link title="Configure Checkboxes and Selection in igTree" src="http://www.igniteui.com/help/igtree-configure-checkboxes-and-selection" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[
+                <p>igTree コントロールはノード画像、チェックボックス、ロードオンデマンド機能をサポートする jQuery ツリー コントロールです。この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>
+            
+        <p>以下のコード スニペットは、igTree コントロールを初期化する方法を示します。</p>
+        <a href="http://jp.igniteui.com/help/igtree-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください</a>。igTree コントロールに必要なスクリプトとテーマを参照する方法については、<a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI の JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイリングとテーマ</a>をご覧ください。<p></p>
+      ]]></description>
+      <screenshot src="images/igTree.jpg" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>    
+    <!-- Infragistics Combined Scripts -->
+	<script src="js/infragistics.core.js" type="text/javascript"></script>
+	<script src="js/infragistics.lob.js" type="text/javascript"></script>
+	<script type="text/javascript">
+		var data = [
+		{ "Text": "IG Touring", "Value": "IG Touring", "Trips": [
+			{ "Text": "Rome", "Value": "Rome", "Packages": [
+				{ "Duration": "One Week", "Price": "$1178" }, 
+				{ "Duration": "Two Weeks", "Price": "$1997"}] }, 
+			{ "Text": "Paris", "Value": "Paris", "Packages": [
+				{ "Duration": "One Week", "Price": "$1549.99" }, 
+				{ "Duration": "Two Weeks", "Price": "$2799.99"}] 
+			} 
+		]}];
+		$(function () {
+			//tree initialization
+            $("#tree").igTree({
+                singleBranchExpand: true,
+                bindings: {
+                    textKey: 'Text',
+                    valueKey: 'Value',
+                    childDataProperty: 'Trips',
+                    bindings: {
+                        textKey: 'Text',
+                        valueKey: 'Value',
+                        childDataProperty: 'Packages',
+                        bindings: {
+                            textKey: 'Duration',
+                            valueKey: 'Price'
+                        }
+                    }
+                },
+                dataSource: data
+            });
+		});
+    </script>
+</head>
+<body>
+	<div id="tree"></div>
+</body>
+</html>
+	]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="JSON のバインド" src="http://jp.igniteui.com/tree/json-binding" />
+        <link title="HTML のバインド" src="http://jp.igniteui.com/tree/html-binding" />
+        <link title="XML のバインド" src="http://jp.igniteui.com/tree/xml-binding" />
+        <link title="ASP.NET MVC ヘルパー" src="http://jp.igniteui.com/tree/aspnet-mvc-helper" />
+        <link title="ASP.NET MVC ロードオンデマンド" src="http://jp.igniteui.com/tree/aspnet-mvc-load-on-demand" />
+        <link title="KnockoutJS のバインド" src="http://jp.igniteui.com/tree/bind-tree-with-ko" />
+        <link title="ドラッグ アンド ドロップ - 単一のツリー" src="http://jp.igniteui.com/tree/drag-and-drop-single-tree" />
+        <link title="ドラッグ アンド ドロップ - 複数のツリー" src="http://jp.igniteui.com/tree/drag-and-drop-multiple-trees" />
+        <link title="API およびイベント" src="http://jp.igniteui.com/tree/api-and-events" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igTree のセットアップ" src="http://jp.igniteui.com/help/igtree-getting-started" />
+        <link title="データ バインディング igTree" src="http://jp.igniteui.com/help/igtree-data-binding" />
+        <link title="igTree におけるノード イメージの構成" src="http://jp.igniteui.com/help/igtree-configure-node-images" />
+        <link title="igTree のチェックボックスと選択の構成" src="http://jp.igniteui.com/help/igtree-configure-checkboxes-and-selection" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.ui.mouse.js</dependency>
+    <dependency>jquery.ui.draggable.js</dependency>
+    <dependency>jquery.ui.droppable.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.tree-en.js</dependency>
+  </dependencies>
+  <options>
+    <option name="animationDuration" type="number" defValue="200">
+      <description>
+        <en>Gets/Sets the duration of each animation such as the expand/collapse.</en>
+        <ja>展開/折り畳みなどの、各アニメーションの時間を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					animationDuration : 25
+				});
+
+				//Get
+				var animationDuration = $(".selector").igTree("option", "animationDuration");
+
+				//Set
+				$(".selector").igTree("option", "animationDuration", 25);
+			 ]]></codeSamples>
+    </option>
+    <option name="bindings" type="object" defValue="{}">
+      <description>
+        <en>Gets the data binding properties and keys. The igTree uses these to extract the corresponding data from the dataSource.</en>
+        <ja>データ バインディング プロパティおよびキーを取得します。igTree はこのプロパティおよびキーを使用して対応するデータを dataSource から抽出します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree({
+					bindings: {
+						textKey: 'Name',
+						valueKey: 'ID',
+						primaryKey: 'ID',
+						childDataProperty: 'Products',
+						bindings: {
+							textKey: 'Name',
+							valueKey: 'ID',
+							primaryKey: 'ID',
+							childDataProperty: 'Supplier',
+							bindings: {
+								textKey: 'Name',
+								valueKey: 'ID'
+							}
+						}
+					}
+				});
+			 ]]></codeSamples>
+      <children>
+        <option name="bindings" type="object" defValue="{}">
+          <description>
+            <en>Gets the next layer of bindings in a recursive fashion.</en>
+            <ja>バインドの次のレイヤーを再帰的に取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					$(".selector").igTree({
+						bindings: {
+							textKey: "Name",
+							valueKey: "ID",
+							primaryKey: "ID",
+							childDataProperty: "Products",
+							bindings: {
+								textKey: "Name",
+								valueKey: "ID",
+								primaryKey: "ID",
+								childDataProperty: "Supplier",
+								bindings: {
+									textKey: "Name",
+									valueKey: "ID"
+								}
+							}
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="childDataProperty" type="string" defValue="Nodes">
+          <description>
+            <en>Gets the name of the data source property that holds the child data of the current layer node.</en>
+            <ja>現在のレイヤー ノードの子データが格納されているデータ ソース プロパティの名前を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					$(".selector").igTree({
+						bindings: {
+							textKey: "Name",
+							valueKey: "ID",
+							primaryKey: "ID",
+							childDataProperty: "Products",
+							bindings: {
+								textKey: "Name",
+								valueKey: "ID",
+								primaryKey: "ID",
+								childDataProperty: "Supplier",
+								bindings: {
+									textKey: "Name",
+									valueKey: "ID"
+								}
+							}
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="childDataXPath" type="string" defValue="Children">
+          <description>
+            <en>Gets the XPath to the child data node. Used in client-only binding directly to XML.</en>
+            <ja>子データ ノードへの XPath を取得します。クライアントのみのXML への直接バインディングで使用されます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					$(".selector").igTree({
+						dataSource: data,
+							dataSourceType: "xml",
+							initialExpandDepth: 0,
+							pathSeparator: ".",
+							bindings: {
+								childDataXPath: "Folder"
+							}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="expandedKey" type="string" defValue="Expanded">
+          <description>
+            <en>Gets the name of the data source property the value of which would indicate that the<![CDATA[<br/>]]>								node is expanded on initial load.</en>
+            <ja>ノードが初期ロードで展開されたことを示す値のデータ ソース プロパティの名前を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					$(".selector").igTree({
+						dataSource: data,
+						dataSourceType: "xml",
+						initialExpandDepth: 0,
+						pathSeparator: ".",
+						bindings: {
+							expandedKey: "Expanded"
+						}
+					});
+					 ]]></codeSamples>
+        </option>
+        <option name="imageUrlKey" type="string" defValue="ImageUrl">
+          <description>
+            <en>Gets the name of the data source property the value of which would be used as a URL for the node image.</en>
+            <ja>その値がノード画像の URL として使用される、データ ソース プロパティの名前を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					$(".selector").igTree({
+						bindings: {
+							imageUrlKey: "ImageUrl"
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="imageUrlXPath" type="string" defValue="@ImageUrl">
+          <description>
+            <en>Gets the XPath to the image URL attribute/node. Used in client-only binding directly to XML.</en>
+            <ja>画像 URL 属性/ノードへの XPath を取得します。クライアントのみのXML への直接バインディングで使用されます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//XML node has the following structure:
+				//<Folder Text="Y.Malmsteen" ImageUrl="book.png" Value="Folder" NavigateUrl="http://www.infragistics.com">
+					$(".selector").igTree({
+						dataSource: data,
+						dataSourceType: "xml",
+						initialExpandDepth: 0,
+						pathSeparator: ".",
+						bindings: {
+							imageUrlXPath: "@ImageUrl"
+						}
+				});
+				 ]]></codeSamples>
+        </option>
+        <option name="navigateUrlKey" type="string" defValue="NavigateUrl">
+          <description>
+            <en>Gets the name of the data source property the value of which would be used as an href attribute for the node anchor.</en>
+            <ja>その値がノード アンカーの href 属性として使用される、データ ソース プロパティの名前を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					$(".selector").igTree({
+						bindings: {
+							navigateUrlKey: "NavigateUrl"
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="navigateUrlXPath" type="string" defValue="@NavigateUrl">
+          <description>
+            <en>Gets the XPath to the navigate URL attribute/node. Used in client-only binding directly to XML.</en>
+            <ja>ナビゲート URL 属性/ノードへの XPath を取得します。クライアントのみのXML への直接バインディングで使用されます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//XML node has the following structure:
+				//<Folder Text="Y.Malmsteen" ImageUrl="book.png" Value="Folder" NavigateUrl="http://www.infragistics.com">
+					$(".selector").igTree({
+						dataSource: data,
+						dataSourceType: "xml",
+						initialExpandDepth: 0,
+						pathSeparator: ".",
+						bindings: {
+							navigateUrlXPath: "@NavigateUrl"
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="nodeContentTemplate" type="string" defValue="null">
+          <description>
+            <en>Gets the node content template for the current layer of bindings. The igTree utilizes igTemplating<![CDATA[<br/>]]>								for generating node content templates. A good example of how to setup templating can be found here <![CDATA[<a href="http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/06/17/how-to-use-templates-to-style-the-different-nodes-of-the-ignite-ui-tree-control.aspx" target="_blank">http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/06/17/how-to-use-templates-to-style-the-different-nodes-of-the-ignite-ui-tree-control.aspx</a>]]>.</en>
+            <ja>現在のバインド レイヤーに関するノード コンテンツ テンプレートを取得します。igTree はノードのコンテンツ テンプレートを生成するために igTemplating を使用します。テンプレートのセットアップの例は以下のブログ (英語) に説明されます。 <![CDATA[<a href="http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/06/17/how-to-use-templates-to-style-the-different-nodes-of-the-ignite-ui-tree-control.aspx" target="_blank">http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/06/17/how-to-use-templates-to-style-the-different-nodes-of-the-ignite-ui-tree-control.aspx</a>]]>.</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					$(".selector").igTree({
+						dataSource: data,
+						dataSourceType: "xml",
+						initialExpandDepth: 0,
+						pathSeparator: ".",
+						bindings: {
+							nodeContentTemplate: "Stay: ${Duration}"
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="primaryKey" type="string" defValue="null">
+          <description>
+            <en>Gets the name of the data source property the value of which is the primary key attribute<![CDATA[<br/>]]>								for the data. This property is used when load on demand is enabled and if specified the node paths<![CDATA[<br/>]]>								would be generated using primary keys instead of indices.</en>
+            <ja>その値がデータのプライマリ キー属性として使用される、データ ソース プロパティの名前を取得します。ロードオンデマンドが有効であり、指定されたノードのパスがインデックスの代わりにプライマリ キーを使用して生成される場合に、このプロパティが使用されます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					$(".selector").igTree({
+						bindings: {
+							textKey: "Name",
+							valueKey: "ID",
+							primaryKey: "ID",
+							childDataProperty: "Products",
+							bindings: {
+								textKey: "Name",
+								valueKey: "ID",
+								primaryKey: "ID",
+								childDataProperty: "Supplier",
+								bindings: {
+									textKey: "Name",
+									valueKey: "ID"
+								}
+							}
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="searchFieldXPath" type="string" defValue="Nodes">
+          <description>
+            <en>Gets the XPath to the root data node. Used in client-only binding directly to XML.</en>
+            <ja>ルート データ ノードへの XPath を取得します。クライアントのみのXML への直接バインディングで使用されます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//XML node has the following structure:
+				//<Folder Text="Y.Malmsteen" ImageUrl="book.png" Value="Folder" NavigateUrl="http://www.infragistics.com">
+					$(".selector").igTree({
+						bindings: {
+							searchFieldXPath: "Folder"
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="targetKey" type="string" defValue="Target">
+          <description>
+            <en>Gets the name of the data source property the value of which would be used as a target<![CDATA[<br/>]]>								attribute for the node anchor.</en>
+            <ja>その値がノード アンカーの target 属性として使用される、データ ソース プロパティの名前を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					$(".selector").igTree({
+						bindings: {
+							targetKey: "Target"
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="textKey" type="string" defValue="Text">
+          <description>
+            <en>Gets the name of the data source property the value of which would be the node text.</en>
+            <ja>その値がノード テキストになる、データ ソース プロパティの名前を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					$(".selector").igTree({
+						bindings: {
+							textKey: "Name",
+							valueKey: "ID",
+							primaryKey: "ID"
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="textXPath" type="string" defValue="@Text">
+          <description>
+            <en>Gets the XPath to the text attribute/node. Used in client-only binding directly to XML.</en>
+            <ja>テキスト属性／ノードへの XPath を取得します。クライアントのみのXML への直接バインディングで使用されます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//XML nodes have this structure:
+				//<Folder Text="Y.Malmsteen" ImageUrl="book.png" Value="Folder" NavigateUrl="http://www.infragistics.com">
+					$(".selector").igTree({
+						dataSource: data,
+						dataSourceType: "xml",
+						initialExpandDepth: 0,
+						pathSeparator: ".",
+						bindings: {
+							textXPath: "@Text"
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="valueKey" type="string" defValue="Value">
+          <description>
+            <en>Gets the name of the data source property the value of which would be the node value.</en>
+            <ja>データ ソース プロパティの名前を取得します。このプロパティの値がノードの値として使用されます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					$(".selector").igTree({
+						bindings: {
+							textKey: "Name",
+							valueKey: "ID",
+							primaryKey: "ID"
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+        <option name="valueXPath" type="string" defValue="@Value">
+          <description>
+            <en>Gets the XPath to the value attribute/node. Used in client-only binding directly to XML.</en>
+            <ja>値属性/ノードへの XPath を取得します。クライアントのみのXML への直接バインディングで使用されます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+				//XML nodes have this structure:
+				//<Folder Text="Y.Malmsteen" ImageUrl="book.png" Value="Folder" NavigateUrl="http://www.infragistics.com">
+					$(".selector").igTree({
+						dataSource: data,
+						dataSourceType: "xml",
+						initialExpandDepth: 0,
+						pathSeparator: ".",
+						bindings: {
+							valueXPath: "@Value"
+						}
+					});
+				 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="checkboxMode" type="enumeration" defValue="off">
+      <choices>
+        <choice name="off" type="string">
+          <description>
+            <en>Checkboxes are turned off and are not rendered for the tree.</en>
+            <ja>チェックボックスはオフになり、ツリーに対して描画されません。</ja>
+          </description>
+        </choice>
+        <choice name="biState" type="string">
+          <description>
+            <en>Checkboxes are rendered and support two states (checked and unchecked). Checkboxes do not cascade down or up in this mode.</en>
+            <ja>チェックボックスは描画され、2 つの状態 (チェック付きとチェックなし) をサポートします。このモードでは、チェックボックスは上下にカスケード表示されません。</ja>
+          </description>
+        </choice>
+        <choice name="triState" type="string">
+          <description>
+            <en>Checkboxes are rendered and support three states (checked, partial and unchecked). Checkboxes cascade up and down in this mode.</en>
+            <ja>チェックボックスは描画され、3 つの状態 (チェック付き、部分チェック付き、チェックなし) をサポートします。このモードではチェックボックスは上下にカスケード表示されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets the behavior and type of the checkboxes rendered for the tree nodes. Can be set only at initialization.</en>
+        <ja>ツリー ノードのために描画されるチェックボックスの動作およびタイプを取得します。初期化のみに設定できます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					checkboxMode : "triState"
+				});
+				//Get
+				var checkboxMode = $(".selector").igTree("option", "checkboxMode");
+			 ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null">
+      <description>
+        <en>Gets/Sets the igTree data source. Accepts any valid data source accepted by $.ig.DataSource, or an instance of an $.ig.DataSource itself.<![CDATA[<br/>]]>				Once the data source is initialized, this option becomes an instance of the $.ig.HierarchicalDataSource.</en>
+        <ja>igTree データ ソースを取得または設定します。$.ig.DataSource が受け入れる有効なデータ ソース、または $.ig.DataSource 自体のインスタンスを使用できます。 <![CDATA[<br/>]]>				データ ソースが初期化された後、このオプションは $.ig.HierarchicalDataSource のインスタンスになります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dataSource : data
+					});
+
+					//Get
+					var dataSource = $(".selector").igTree("option", "dataSource");
+				 ]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>Specifies the data source type implicitly.</en>
+            <ja>データ ソースのタイプを暗示的に指定します。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>Type is inferred.</en>
+            <ja>型が推定されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets the type of the data source. Delegates the value to <![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">$.ig.DataSource.settings.type</a>]]>. Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource.settings.type.</en>
+        <ja>データ ソースのタイプを取得します。値を $.ig.DataSource.settings.type にデリゲートします。データ ソースのタイプ ("json" など) を明示的に設定します。$.ig.DataSource.settings.type のヘルプを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					dataSourceType : "xml"
+				});
+				//Get
+				var type = $(".selector").igTree("option", "dataSourceType");
+			 ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>Specifies the remote url.</en>
+            <ja>リモート URL を指定します。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>Option is ignored.</en>
+            <ja>このオプションは無視されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets a remote URL accepted by <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> in order to request data from it.</en>
+        <ja>$.ig.DataSource からデータを要求するには、$.ig.DataSource により承諾されたリモート URL を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					dataSourceUrl : "data.svc"
+				});
+				//Get
+				var url = $(".selector").igTree("option", "dataSourceUrl");
+			 ]]></codeSamples>
+    </option>
+    <option name="defaultNodeTarget" type="string" defValue="_self">
+      <description>
+        <en>Gets the default target attribute value for the node anchors.</en>
+        <ja>ノード アンカーのデフォルトのターゲット属性値を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					defaultNodeTarget : "_blank"
+				});
+
+				//Get
+				var target = $(".selector").igTree("option", "defaultNodeTarget");
+			 ]]></codeSamples>
+    </option>
+    <option name="dragAndDrop" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets whether drag and drop functionality is enabled.</en>
+        <ja>ドラッグ アンド ドロップ機能が有効かどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					dragAndDrop : true
+				});
+
+				//Get
+				var value = $(".selector").igTree("option", "dragAndDrop");
+
+				//Set
+				$(".selector").igTree("option", "dragAndDrop", false);
+			 ]]></codeSamples>
+    </option>
+    <option name="dragAndDropSettings" type="object" defValue="{}">
+      <description>
+        <en>Gets/Sets specific settings for the drag and drop functionality.</en>
+        <ja>ドラッグ アンド ドロップ機能の設定を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					dragAndDropSettings : {
+						allowDrop: true,
+						...
+					}
+				});
+
+				//Get
+				var settings = $(".selector").igTree("option", "dragAndDropSettings");
+
+				//Set
+				settings.allowDrop = {
+					allowDrop: false,
+					...
+					};
+				$(".selector").igTree("option", "dragAndDropSettings", settings);
+			 ]]></codeSamples>
+      <children>
+        <option name="allowDrop" type="bool" defValue="false">
+          <description>
+            <en>Gets whether the widget will accept drag and drop from other controls.</en>
+            <ja>ウィジェットが別のコントロールからドラッグ アンド ドロップを受け付けるかどうかを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							allowDrop: true
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var allowDrop = settings.allowDrop;
+
+					//Set
+					settings.allowDrop = false;
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="containment" type="enumeration" defValue="false">
+          <choices>
+            <choice name="boolean" type="bool">
+              <description>
+                <en>If set to false, then the draggable elements will be contained in their window.</en>
+                <ja>false に設定すると、ドラッグ可能な要素がウィンドウに含まれます。</ja>
+              </description>
+            </choice>
+            <choice name="selector" type="string">
+              <description>
+                <en>The draggable element will be contained to the bounding box of the first element found by the selector. If no element is found, no containment will be set.</en>
+                <ja />
+              </description>
+            </choice>
+            <choice name="element" type="object">
+              <description>
+                <en>The draggable element will be contained to the bounding box of this element.</en>
+                <ja />
+              </description>
+            </choice>
+            <choice name="string" type="string">
+              <description>
+                <en>Possible values: "parent", "document", "window".</en>
+                <ja>可能な値: "parent"、"document"、"window"。</ja>
+              </description>
+            </choice>
+            <choice name="array" type="array">
+              <description>
+                <en>An array defining a bounding box in the form [ x1, y1, x2, y2 ].</en>
+                <ja>[ x1, y1, x2, y2 ] の形式で境界ボックスを定義する配列。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets the containment for the drag helper. The area inside of which the					helper is contained would be scrollable while dragging.</en>
+            <ja>ドラッグ ヘルパーのコンテナーを取得します。ドラッグ操作でスクロール可能なヘルパーに含まれる領域。					selector ドラッグ可能な要素がセレクターによって検索された最初の要素の境界ボックスに含まれます。要素が見つからなかった場合、コンテナーが設定されません。					element ドラッグ可能な要素がこの要素の境界ボックスに含まれます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igTree({
+							dragAndDropSettings : {
+								containment: true
+							}
+						});
+						//Get
+						var settings = $(".selector").igTree("option", "dragAndDropSettings");
+						var containment = settings.containment;
+						//Set
+						settings.containment = false;
+						$(".selector").igTree("option", "dragAndDropSettings", settings);
+					 ]]></codeSamples>
+        </option>
+        <option name="copyAfterMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Copy after&lt;/strong&gt; {0}&lt;/p&gt;&lt;/div&gt;">
+          <description>
+            <en>Gets the HTML markup for the "copy after" helper.</en>
+            <ja>「次の項目の後へコピー:」ヘルパーの HTML マークアップを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							copyAfterMarkup: "<div class=\"message\"><h3>Copy After</h3><p> {0}</p></div>"
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var copyAfterMarkup = settings.copyAfterMarkup;
+
+					//Set
+					settings.copyAfterMarkup = "<div class=\"message\"><h3>Copy After</h3><p> {0}</p></div>";
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="copyBeforeMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Copy before&lt;/strong&gt; {0}&lt;/p&gt;&lt;/div&gt;">
+          <description>
+            <en>Gets the HTML markup for the "copy before" helper.</en>
+            <ja>「次の項目の前へコピー:」ヘルパーの HTML マークアップを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							copyBeforeMarkup: "<div class=\"message\"><h3>Copy Before</h3><p> {0}</p></div>"
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var copyBeforeMarkup = settings.copyBeforeMarkup;
+
+					//Set
+					settings.copyBeforeMarkup = "<div class=\"message\"><h3>Copy Before</h3><p> {0}</p></div>";
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="copyBetweenMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Copy between&lt;/strong&gt; {0} and {1}&lt;/p&gt;&lt;/div&gt;">
+          <description>
+            <en>Gets the HTML markup for the "copy between" helper.</en>
+            <ja>「次の 2 つの項目の間へコピー:」ヘルパーの HTML マークアップを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							copyBetweenMarkup: "<div class=\"message\"><h3>Copy Between</h3><p> {0} and {1}</p></div>"
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var copyBetweenMarkup = settings.copyBetweenMarkup;
+
+					//Set
+					settings.copyBetweenMarkup = "<div class=\"message\"><h3>Copy Between</h3><p> {0} and {1}</p></div>";
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="copyToMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Copy to&lt;/strong&gt; {0}&lt;/p&gt;&lt;/div&gt;">
+          <description>
+            <en>Gets the HTML markup for the "copy to" helper.</en>
+            <ja>「次の位置へコピー:」ヘルパーの HTML マークアップを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							copyToMarkup: "<div class=\"message\"><h3>Copy To</h3><p> {0}</p></div>"
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var copyToMarkup = settings.copyToMarkup;
+
+					//Set
+					settings.copyToMarkup = "<div class=\"message\"><h3>Copy To</h3><p> {0}</p></div>";
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="customDropValidation" type="enumeration" defValue="null">
+          <choices>
+            <choice name="function" type="function">
+              <description>
+                <en>A function that will be used for validating drop points.</en>
+                <ja>ドロップ ポイントを検証するために使用される関数。</ja>
+              </description>
+            </choice>
+            <choice name="null" type="object">
+              <description>
+                <en>Only built-in validation is applied.</en>
+                <ja>定義済みの検証のみが適用されます。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets the method for custom drop point validation. Returning true from this function would render the drop point valid, while false would make it invalid. The function has one parameter which is the current drop point and the context (this) of the function is the drag element.</en>
+            <ja>カスタム ドロップ ポイント検証のメソッドを取得します。この関数から True を返すと、ドロップ ポイントを有効にします。False を返すと、無効にします。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igTree({
+							dragAndDropSettings : {
+								customDropValidation: function() {}
+							}
+						});
+						//Get
+						var settings = $(".selector").igTree("option", "dragAndDropSettings");
+						var customDropValidation = settings.customDropValidation;
+						//Set
+						settings.customDropValidation = function() {};
+						$(".selector").igTree("option", "dragAndDropSettings", settings);
+					 ]]></codeSamples>
+        </option>
+        <option name="dragAndDropMode" type="enumeration" defValue="default">
+          <choices>
+            <choice name="default" type="string">
+              <description>
+                <en>Performs "copy" when holding the Ctrl key, otherwise "move" is performed.</en>
+                <ja>Ctrl キーを押すときに「コピー」を実行します。それ以外の場合、「移動」を実行します。</ja>
+              </description>
+            </choice>
+            <choice name="copy" type="string">
+              <description>
+                <en>Makes a copy of the dragged node at the drop location.</en>
+                <ja>ドラッグされたノードのコピーをドロップ位置に作成します。</ja>
+              </description>
+            </choice>
+            <choice name="move" type="string">
+              <description>
+                <en>Moves the dragged node at the drop location.</en>
+                <ja>ドラッグされたノードをドロップ位置に移動します。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets the drag and drop mode.</en>
+            <ja>ドラッグ アンド ドロップ モードを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							dragAndDropMode: "copy"
+						}
+					});
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var dragAndDropMode = settings.dragAndDropMode;
+					//Set
+					settings.dragAndDropMode = "copy";
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="dragOpacity" type="number" defValue="0.75">
+          <description>
+            <en>Gets the opacity of the drag helper: 0 is fully transparent while 1 is fully opaque.</en>
+            <ja>ドラッグ ヘルパーの不透明を取得します。0 は完全に透明で、1 は完全に不透です。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							dragOpacity: 0.25
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var dragOpacity = settings.dragOpacity;
+
+					//Set
+					settings.dragOpacity = 0.5;
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="dragStartDelay" type="number" defValue="200">
+          <description>
+            <en>Gets the delay between mousedown and the start of the actual drag. Smaller values make the nodes<![CDATA[<br/>]]>									more sensitive to drag and may interfere with selection.</en>
+            <ja>マウスダウンとドラッグの開始の遅延時間を取得します。より小さい値はノードでドラッグの精度を増加し、選択を妨げる可能性があります。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							dragStartDelay: 400
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var dragStartDelay = settings.dragStartDelay;
+
+					//Set
+					settings.dragStartDelay = 500;
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="expandDelay" type="number" defValue="1000">
+          <description>
+            <en>Gets the delay after hovering a parent node before expanding that node during drag when <![CDATA[<a href="ui.igtree#options:dragAndDropSettings.expandOnDragOver" target="_blank">expandOnDragOver</a>]]> is set to true.</en>
+            <ja>expandOnDragOver: true の場合、ドラッグでノードを展開するまでの親ノードをホバーした遅延を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							expandDelay: 1500
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var expandDelay = settings.expandDelay;
+
+					//Set
+					settings.expandDelay = 2000;
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="expandOnDragOver" type="bool" defValue="true">
+          <description>
+            <en>Gets whether when dragging over a collapsed node with children will trigger the node to expand.</en>
+            <ja>子を持つ縮小されたノードの上にドラッグすると、ノードが展開するかどうかを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							expandOnDragOver: false
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var expand = settings.expandOnDragOver;
+
+					//Set
+					settings.expandOnDragOver = false;
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="helper" type="enumeration" defValue="default">
+          <choices>
+            <choice name="function" type="function">
+              <description>
+                <en>A function that will return a DOMElement to use while dragging.</en>
+                <ja>ドラッグで使用する DOMElement を返す関数。</ja>
+              </description>
+            </choice>
+            <choice name="default" type="string">
+              <description>
+                <en>would render the default igTree helper.</en>
+                <ja>デフォルトの igTree ヘルパーを描画します。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets the type of helper to be rendered for the drag operation.</en>
+            <ja>ドラッグ操作で描画されるヘルパーのタイプを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							helper: "myHelper"
+						}
+					});
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var helper = settings.helper;
+					//Set
+					settings.helper = "myHelper";
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="invalidMoveToMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;{0}&lt;/strong&gt;&lt;/p&gt;&lt;/div&gt;">
+          <description>
+            <en>Gets the HTML markup for the invalid helper.</en>
+            <ja>無効なヘルパーの HTML マークアップを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							invalidMoveToMarkup: "<div class=\"message\">Invalid</div>"
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var invalidMoveToMarkup = settings.invalidMoveToMarkup;
+
+					//Set
+					settings.invalidMoveToMarkup = "<div class=\"message\">Invalid</div>";
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="moveAfterMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Move after&lt;/strong&gt; {0}&lt;/p&gt;&lt;/div&gt;">
+          <description>
+            <en>Gets the HTML markup for the "move after" helper.</en>
+            <ja>「次の項目の後へ移動:」ヘルパーの HTML マークアップを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							moveAfterMarkup: "<div class=\"message\"><h3>Move After</h3><p> {0}</p></div>"
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var moveAfterMarkup = settings.moveAfterMarkup;
+
+					//Set
+					settings.moveAfterMarkup = "<div class=\"message\"><h3>Move After</h3><p> {0}</p></div>";
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="moveBeforeMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Move before&lt;/strong&gt; {0}&lt;/p&gt;&lt;/div&gt;">
+          <description>
+            <en>Gets the HTML markup for the "move before" helper.</en>
+            <ja>「次の項目の前へ移動:」ヘルパーの HTML マークアップを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							moveBeforeMarkup: "<div class=\"message\"><h3>Move After</h3><p> {0}</p></div>"
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var moveBeforeMarkup = settings.moveBeforeMarkup;
+
+					//Set
+					settings.moveBeforeMarkup = "<div class=\"message\"><h3>Move Before</h3><p> {0}</p></div>";
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="moveBetweenMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Move between&lt;/strong&gt; {0} and {1}&lt;/p&gt;&lt;/div&gt;">
+          <description>
+            <en>Gets the HTML markup for the "move between" helper.</en>
+            <ja>「次の 2 つの項目の間へ移動:」ヘルパーの HTML マークアップを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							moveBetweenMarkup: "<div class=\"message\"><h3>Move Between</h3><p> {0}</p></div>"
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var moveBetweenMarkup = settings.moveBetweenMarkup;
+
+					//Set
+					settings.moveBetweenMarkup = "<div class=\"message\"><h3>Move Between</h3><p> {0} and {1}</p></div>";
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="moveToMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Move to&lt;/strong&gt; {0}&lt;/p&gt;&lt;/div&gt;">
+          <description>
+            <en>Gets the HTML markup for the "move to" helper.</en>
+            <ja>「次の位置へ移動:」ヘルパーの HTML マークアップを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							moveToMarkup: "<div class=\"message\"><h3>Move To</h3><p> {0}</p></div>"
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var moveBetweenMarkup = settings.moveBetweenMarkup;
+
+					//Set
+					settings.moveBetweenMarkup = "<div class=\"message\"><h3>Move Between</h3><p> {0} and {1}</p></div>";
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="revert" type="bool" defValue="true">
+          <description>
+            <en>Gets whether the helper would revert to its original position upon an invalid drop.</en>
+            <ja>無効なドロップの場合、ヘルパーを元の位置に戻すかどうかを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							revert: false
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var revert = settings.revert;
+
+					//Set
+					settings.revert = false;
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="revertDuration" type="number" defValue="500">
+          <description>
+            <en>Gets the duration of the revert animation.</en>
+            <ja>元に戻すアニメーションの期間を取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							revertDuration: 1000
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var revertDuration = settings.revertDuration;
+
+					//Set
+					settings.revertDuration = 1000;
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+        <option name="zIndex" type="number" defValue="10">
+          <description>
+            <en>Gets the z-index that would be set for the drag helper.</en>
+            <ja>ドラッグ ヘルパーの z インデックスを取得します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTree({
+						dragAndDropSettings : {
+							zIndex: 20
+						}
+					});
+
+					//Get
+					var settings = $(".selector").igTree("option", "dragAndDropSettings");
+					var zIndex = settings.zIndex;
+
+					//Set
+					settings.zIndex = 20;
+					$(".selector").igTree("option", "dragAndDropSettings", settings);
+				 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>The widget height can be set in pixels (px) and percentage (%).</en>
+            <ja>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</ja>
+          </description>
+        </choice>
+        <choice name="number" type="number">
+          <description>
+            <en>The widget height can be set as a number in pixels.</en>
+            <ja>ウィジェットの高さをピクセル単位の数値で設定できます。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>No height will be applied to the container and it will be rendered default for the browser rendering engine.</en>
+            <ja>コンテナーに高さが適用されていないし、ブラウザーの描画エンジンのデフォルトとして描画されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets how the height of of the control container.</en>
+        <ja>コントロール コンテナーの高さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					height : 400
+				});
+				//Get
+				var height = $(".selector").igTree("option", "height");
+				//Set
+				$(".selector").igTree("option", "height", 400);
+			 ]]></codeSamples>
+    </option>
+    <option name="hotTracking" type="bool" defValue="true">
+      <description>
+        <en>Gets/Sets whether nodes are hoverable. Setting this option to false would make the tree to not apply hover styles on the nodes when they are hovered.</en>
+        <ja>ノードがホバー可能かどうかを取得または設定します。このオプションを false に設定すると、ツリーはノードがホバーされたときにノードにホバー スタイルを適用しません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					hotTracking : false
+				});
+
+				//Get
+				var tracking = $(".selector").igTree("option", "hotTracking");
+
+				//Set
+				$(".selector").igTree("option", "hotTracking", false);
+			 ]]></codeSamples>
+    </option>
+    <option name="initialExpandDepth" type="number" defValue="-1">
+      <description>
+        <en>Gets the initial depth the igTree is going to be expanded to upon initial render.</en>
+        <ja>最初描画で igTree が展開される最初深さを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					initialExpandDepth : 1
+				});
+
+				//Get
+				var expandDepth = $(".selector").igTree("option", "initialExpandDepth");
+			 ]]></codeSamples>
+    </option>
+    <option name="leafNodeImageClass" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>Specified class with a CSS sprite that would be rendered for each node that has no children (If you define both leafNodeImageUrl and leafNodeImageClass the leafNodeImageUrl would take priority).</en>
+            <ja>子を持たない各ノードに対して描画される CSS スプライトを持つ指定されたクラス (leafNodeImageUrl と leafNodeImageClass の両方を定義した場合、leafNodeImageUrl に優先があります)。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>Option is ignored.</en>
+            <ja>
+            このオプションは無視されます。
+          </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the CSS class applied to all leaf nodes.</en>
+        <ja>すべてのリーフ ノードに適用される CSS クラスを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					leafNodeImageClass : "leafnodeimage"
+				});
+				//Get
+				var class = $(".selector").igTree("option", "leafNodeImageClass");
+				// Set - works only if an image was also set on initialization.
+				// Throws an error otherwise, as the element holding the image source is missing.
+				$(".selector").igTree("option", "leafNodeImageClass", "altleafnodeimage");
+			 ]]></codeSamples>
+    </option>
+    <option name="leafNodeImageTooltip" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>Specified a tooltip that would be rendered for each node that has no children.</en>
+            <ja>子を持たない各ノードに対して描画されるツールチップを指定します。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>Option is ignored.</en>
+            <ja>
+            このオプションは無視されます。
+          </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the tooltip applied to all leaf node images.</en>
+        <ja>すべてのリーフ ノード画像に適用されるツールチップを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					leafNodeImageTooltip : "Book"
+				});
+				//Get
+				var text = $(".selector").igTree("option", "leafNodeImageTooltip");
+				// Set - works only if an image was also set on initialization.
+				// Throws an error otherwise, as the element holding the image source is missing.
+				$(".selector").igTree("option", "leafNodeImageTooltip", "Magazine");
+			 ]]></codeSamples>
+    </option>
+    <option name="leafNodeImageUrl" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>Image with the specified URL will be rendered for each node that has no children (If you define both leafNodeImageUrl and leafNodeImageClass the leafNodeImageUrl would take priority).</en>
+            <ja>指定された URL を持つ画像が子を持たない各ノードに対して描画されます (leafNodeImageUrl と leafNodeImageClass の両方を定義した場合、leafNodeImageUrl に優先があります)。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>Option is ignored.</en>
+            <ja>
+            このオプションは無視されます。
+          </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the image url applied to all leaf nodes.</en>
+        <ja>すべてのリーフ ノードに適用される画像 URL を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					leafNodeImageUrl : "images/book.png"
+				});
+				//Get
+				var url = $(".selector").igTree("option", "leafNodeImageUrl");
+				// Set - works only if an image was also set on initialization.
+				// Throws an error otherwise, as the element holding the image source is missing.
+				$(".selector").igTree("option", "leafNodeImageUrl", "images/magazine.png");
+			 ]]></codeSamples>
+    </option>
+    <option name="loadOnDemand" type="bool" defValue="false">
+      <description>
+        <en>Gets whether all the data would be bound initially or each child collection would be bound upon expand.</en>
+        <ja>すべてのデータを最初にバインドするか、または各子コレクションを展開に応じてバインドするかどうかを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					loadOnDemand : true
+				});
+
+				//Get
+				var loadOnDemand = $(".selector").igTree("option", "loadOnDemand");
+			 ]]></codeSamples>
+    </option>
+    <option name="parentNodeImageClass" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>Specified class with a CSS sprite that would be rendered for each node that has children (If you define both parentNodeImageUrl and parentNodeImageClass the parentNodeImageUrl would take priority).</en>
+            <ja>子を持つ各ノードに対して描画される CSS スプライトを持つ指定されたクラス (parentNodeImageUrl と parentNodeImageClass の両方を定義した場合、parentNodeImageUrl に優先があります)。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>Option is ignored.</en>
+            <ja>
+            このオプションは無視されます。
+          </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the CSS class applied to all parent nodes.</en>
+        <ja>すべての親ノードに適用される CSS クラスを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					parentNodeImageClass : "folderimage"
+				});
+				//Get
+				var class = $(".selector").igTree("option", "parentNodeImageClass");
+				// Set - works only if an image was also set on initialization.
+				// Throws an error otherwise, as the element holding the image source is missing.
+				$(".selector").igTree("option", "parentNodeImageClass", "altfolderimage");
+			 ]]></codeSamples>
+    </option>
+    <option name="parentNodeImageTooltip" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>Specified a tooltip that would be rendered for each node that has children.</en>
+            <ja>子を持つ各ノードに対して描画されるツールチップを指定します。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>Option is ignored.</en>
+            <ja>
+            このオプションは無視されます。
+          </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the tooltip applied to all parent node images.</en>
+        <ja>すべての親ノード画像に適用されるツールチップを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					parentNodeImageTooltip : "Folder"
+				});
+				//Get
+				var text = $(".selector").igTree("option", "parentNodeImageTooltip");
+				// Set - works only if an image was also set on initialization.
+				// Throws an error otherwise, as the element holding the image source is missing.
+				$(".selector").igTree("option", "parentNodeImageTooltip", "rootFolder");
+			 ]]></codeSamples>
+    </option>
+    <option name="parentNodeImageUrl" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>Image with the specified URL will be rendered for each node that has children (If you define both parentNodeImageUrl and parentNodeImageClass the parentNodeImageUrl would take priority).</en>
+            <ja>指定された URL を持つ画像が子を持つ各ノードに対して描画されます (parentNodeImageUrl と parentNodeImageClass の両方を定義した場合、parentNodeImageUrl に優先があります)。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>Option is ignored.</en>
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the image url applied to all parent nodes.</en>
+        <ja>すべての親ノードに適用される画像 URL を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					parentNodeImageUrl : "images/folder.png"
+				});
+				//Get
+				var url = $(".selector").igTree("option", "parentNodeImageUrl");
+				// Set - works only if an image was also set on initialization.
+				// Throws an error otherwise, as the element holding the image source is missing.
+				$(".selector").igTree("option", "parentNodeImageUrl", "images/photo.png");
+			 ]]></codeSamples>
+    </option>
+    <option name="pathSeparator" type="string" defValue="_">
+      <description>
+        <en>Gets the node data-path attribute separator character.</en>
+        <ja>ノード data-path 属性の区切り文字を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					pathSeparator : "."
+				});
+
+				//Get
+				var pathSeparator = $(".selector").igTree("option", "pathSeparator");
+			 ]]></codeSamples>
+    </option>
+    <option name="requestType" type="string" defValue="GET">
+      <description>
+        <en>Gets the HTTP verb used for remote requests. Specifies the HTTP verb to be used to issue the requests to the <![CDATA[<a href="ui.igtree#options:dataSourceUrl" target="_blank">dataSourceUrl</a>]]>.</en>
+        <ja>リモート要求で使用される HTTP 動詞を取得します。要求を dataSourceUrl に送信するために使用される HTTP 動詞を指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					requestType : "GET"
+				});
+
+				//Get
+				var url = $(".selector").igTree("option", "requestType");
+			 ]]></codeSamples>
+    </option>
+    <option name="responseContentType" type="string" defValue="null">
+      <description>
+        <en>Gets the type of the content in a remote data source response. Content type of the response from the <![CDATA[<a href="ui.igtree#options:dataSourceUrl" target="_blank">dataSourceUrl</a>]]>. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</en>
+        <ja>リモート データ ソース応答のコンテンツ タイプを取得します。dataSourceUrl からの応答のコンテンツ タイプ。  <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType を参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					responseContentType : "application/json"
+				});
+
+				//Get
+				var url = $(".selector").igTree("option", "responseContentType");
+			 ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>Specifies the name of the property in which data records are held if the response is wrapped.</en>
+            <ja>応答がラップされる場合に、データ レコードが保持されるプロパティの名前を指定します。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>Option is ignored.</en>
+            <ja>
+            このオプションは無視されます。
+          </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets the JSON key at which a remote data source will write the data. Delegates the value to <![CDATA[<a href="ig.datasource#options:settings.responseDataKey" target="_blank">$.ig.DataSource.settings.responseDataKey</a>]]>. Please refer to the documentation of $.ig.DataSource.settings.responseDataKey.</en>
+        <ja>リモート データ ソースがデータを書く位置の JSON キーを取得します。値を $.ig.DataSource.settings.responseDataKey にデリゲートします。$.ig.DataSource.settings.responseDataKey のヘルプを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					responseDataKey : "d.results"
+				});
+				//Get
+				var responseDataKey = $(".selector").igTree("option", "responseDataKey");
+			 ]]></codeSamples>
+    </option>
+    <option name="responseDataType" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>Response type when a URL is set as the data source. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; dataType.</en>
+            <ja>URL がデータ ソースとして設定された場合の応答タイプ。  <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; dataType を参照してください。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>Type is inferred.</en>
+            <ja>
+            型が推定されます。
+          </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets the data type of the remote data source response. Delegates the value to <![CDATA[<a href="ig.datasource#options:settings.responseDataType" target="_blank">$.ig.DataSource.settings.responseDataType</a>]]>. Please refer to the documentation of $.ig.DataSource.settings.responseDataType.</en>
+        <ja>リモート データ ソース応答のデータ タイプを取得します。値を $.ig.DataSource.settings.responseDataType にデリゲートします。$.ig.DataSource.settings.responseDataType のヘルプを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					responseDataType : "json"
+				});
+				//Get
+				var responseDataType = $(".selector").igTree("option", "responseDataType");
+			 ]]></codeSamples>
+    </option>
+    <option name="singleBranchExpand" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets one or more branches to be expanded at a time. If set to true then only one branch at each level of the tree can be expanded at a time. Otherwise multiple branches can be expanded at a time.</en>
+        <ja>一度に展開するブランチを 1 つ以上取得または設定します。true に設定された場合、ツリーの各レベルでは、一度に展開できるブランチは 1 つのみになります。それ以外の場合、複数のブランチを一度に展開できます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					singleBranchExpand : true
+				});
+
+				//Get
+				var singleBranchExpand = $(".selector").igTree("option", "singleBranchExpand");
+
+				//Set
+				$(".selector").igTree("option", "singleBranchExpand", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="updateUrl" type="string" defValue="null">
+      <description>
+        <en>Gets the URL to which updating requests will be made.</en>
+        <ja>更新要求先の URL を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					updateUrl: "http://example.com/update"
+				});
+
+				//Get
+				var updateUrl = $(".selector").igTree("option", "updateUrl");
+
+				//Set
+				$(".selector").igTree("option", "updateUrl", "http://example.com/update");
+			 ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>The widget width can be set in pixels (px) and percentage (%).</en>
+            <ja>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
+          </description>
+        </choice>
+        <choice name="number" type="number">
+          <description>
+            <en>The widget width can be set as a number in pixels.</en>
+            <ja>ウィジェットの幅は数値としてピクセルで設定できます。</ja>
+          </description>
+        </choice>
+        <choice name="null" type="object">
+          <description>
+            <en>No width will be applied to the container and it will be rendered by default for the browser rendering engine.</en>
+            <ja>コンテナーに幅が適用されていないし、ブラウザーの描画エンジンにデフォルトで描画されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the width of the control container.</en>
+        <ja>コントロール コンテナーの幅を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTree({
+					width : "300px"
+				});
+				//Get
+				var width = $(".selector").igTree("option", "width");
+				//Set
+				$(".selector").igTree("option", "width", "300px");
+			 ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataBinding" cancel="false">
+      <description>
+        <en>Fired before databinding is performed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree performing databinding.</en>
+        <ja>データバインディングが実行される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、データバインドを実行するツリーへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreedatabinding", function (evt, ui) {
+					//return reference to igTree
+					ui.owner;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					dataBinding: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false">
+      <description>
+        <en>Fired after databinding is finished.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree performing the databinding.<![CDATA[<br/>]]>				Use ui.dataView to get a reference to the data the tree has been databound to.</en>
+        <ja>データバインディングが完了した後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、データバインドを実行するツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.dataView を使用して、ツリーにバインドされたデータへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreedatabound", function (evt, ui) {
+					//return reference to igTree
+					ui.owner;
+					//return reference to the data the tree has been databound to.
+					ui.dataView;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					dataBound: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="drag" cancel="true">
+      <description>
+        <en>Fired on node drag.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.binding to gets a reference to the binding object for the level at which the dragged node is located.<![CDATA[<br/>]]>				Use ui.data	to get a reference to the node data.<![CDATA[<br/>]]>				Use ui.element to get a reference to the node element.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).<![CDATA[<br/>]]>				Use ui.path	to get the node data-path attribute.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</en>
+        <ja>ノードをドラッグすると発生します。<![CDATA[<br/>]]>				ui.binding を使用して、ドラッグされたノードのレベルにあるバインド オブジェクトへの参照を取得します。<![CDATA[<br/>]]>				ui.data を使用して、ノード データへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、ノード要素への参照を取得します。<![CDATA[<br/>]]>				ui.helper を使用して、ヘルパーへの参照を取得します。<![CDATA[<br/>]]>				ui.offset を使用して、オフセットへの参照を取得します。<![CDATA[<br/>]]>				ui.originalPosition を使用して、ドラッグ可能な要素 (ノード) の元の位置への参照を取得します。<![CDATA[<br/>]]>				ui.path を使用して、ノードの data-path 属性を取得します。<![CDATA[<br/>]]>				ui.position を使用して、ドラッグ可能な要素の現在の位置への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreedrag", function (evt, ui) {
+					//return reference to the binding.
+					ui.binding;
+					//return reference to the data.
+					ui.data;
+					//return reference to the element.
+					ui.element;
+					//return reference to the helper.
+					ui.helper;
+					//return reference to the offset.
+					ui.offest;
+					//return to get a reference to the original position of the draggable element (the node).
+					ui.orginalPosition
+					//return reference to the node path.
+					ui.path
+					//return reference to the current position of the draggable element.
+					ui.position
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					drag: function(evt, ui) {...}
+				});
+
+			 ]]></codeSamples>
+    </event>
+    <event name="dragStart" cancel="true">
+      <description>
+        <en>Fired on node drag start.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.binding to gets a reference to the bindings object for the level at which the dragged node is located.<![CDATA[<br/>]]>				Use ui.data	to get a reference to the node data.<![CDATA[<br/>]]>				Use ui.element to get a reference to the node element.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).<![CDATA[<br/>]]>				Use ui.path	to get the node data-path attrubte.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</en>
+        <ja>ノードのドラッグ開始で発生します。<![CDATA[<br/>]]>				ui.binding を使用して、ドラッグされたノードのレベルにあるバインド オブジェクトへの参照を取得します。<![CDATA[<br/>]]>				ui.data を使用して、ノード データへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、ノード要素への参照を取得します。<![CDATA[<br/>]]>				ui.helper を使用して、ヘルパーへの参照を取得します。<![CDATA[<br/>]]>				ui.offset を使用して、オフセットへの参照を取得します。<![CDATA[<br/>]]>				ui.originalPosition を使用して、ドラッグ可能な要素 (ノード) の元の位置への参照を取得します。<![CDATA[<br/>]]>				ui.path を使用して、ノードの data-path 属性を取得します。<![CDATA[<br/>]]>				ui.position を使用して、ドラッグ可能な要素の現在の位置への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreedragstart", function (evt, ui) {
+					//return reference to the binding.
+					ui.binding;
+					//return reference to the data.
+					ui.data;
+					//return reference to the element.
+					ui.element;
+					//return reference to the helper.
+					ui.helper;
+					//return reference to the offset.
+					ui.offest;
+					//return to get a reference to the original position of the draggable element (the node).
+					ui.orginalPosition
+					//return reference to the node path.
+					ui.path
+					//return reference to the current position of the draggable element.
+					ui.position
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					dragStart: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="dragStop" cancel="false">
+      <description>
+        <en>Fired after a drag operation has completed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</en>
+        <ja>ドラッグ操作が完了した後に発生します。<![CDATA[<br/>]]>				ui.helper を使用して、ヘルパーへの参照を取得します。<![CDATA[<br/>]]>				ui.offset を使用して、オフセットへの参照を取得します。<![CDATA[<br/>]]>				ui.originalPosition を使用して、ドラッグ可能な要素 (ノード) の元の位置への参照を取得します。<![CDATA[<br/>]]>				ui.position を使用して、ドラッグ可能な要素の現在の位置への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreedragstop", function (evt, ui) {
+					ui.offest;
+					//return to get a reference to the original position of the draggable element (the node).
+					ui.orginalPosition
+					//return reference to the node path.
+					ui.path
+					//return reference to the current position of the draggable element.
+					ui.position
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					dragStop: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="nodeCheckstateChanged" cancel="false">
+      <description>
+        <en>Fired after the checkstate of a node is changed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object the checkbox of which is being interacted with.<![CDATA[<br/>]]>				Use ui.newState to get the new state that is already applied to the checkbox.<![CDATA[<br/>]]>				Use ui.newCheckedNodes to get the collection of all checked nodes.<![CDATA[<br/>]]>				Use ui.newPartiallyCheckedNodes to get the collection of all partially checked nodes.</en>
+        <ja>ノードの checkstate が変更された後に発生します。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.node を使用して、チェックボックスの操作が行われているノード オブジェクトへの参照を取得します。<![CDATA[<br/>]]>				ui.newState を使用して、チェックボックスに適用された新しい状態を取得します。<![CDATA[<br/>]]>				ui.newCheckedNodes を使用して、すべてのチェック ノードのコレクションを取得します。<![CDATA[<br/>]]>				ui.newPartiallyCheckedNodes を使用して、部分チェック ノードのコレクションを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreenodecheckstatechanged", function (evt, ui) {
+					//return reference to igTree
+					ui.owner;
+					//return reference to the node object the checkbox of which is being interacted with.
+					ui.node;
+					//return the new current state of the checkbox.
+					ui.newState;
+					//return the collection of all checked nodes.
+					ui.currentCheckedNodes;
+					//return the collection of all partially checked nodes.
+					ui.newPartiallyCheckedNodes;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					nodeCheckstateChanged: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="nodeCheckstateChanging" cancel="true">
+      <description>
+        <en>Fired before the checkbox state of a node is changed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object the checkbox of which is being interacted with.<![CDATA[<br/>]]>				Use ui.currentState to get the current state of the checkbox.<![CDATA[<br/>]]>				Use ui.newState to get the new state that is going to be applied to the checkbox.<![CDATA[<br/>]]>				Use ui.currentCheckedNodes to get the collection of all checked nodes before the new state is applied.</en>
+        <ja>ノードのチェックボックス状態が変更される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.node を使用して、チェックボックスの操作が行われているノード オブジェクトへの参照を取得します。<![CDATA[<br/>]]>				ui.currentState を使用して、チェックボックスの現在の状態を取得します。<![CDATA[<br/>]]>				ui.newState を使用して、チェックボックスに適用する新しい状態を取得します。<![CDATA[<br/>]]>				ui.currentCheckedNodes を使用して、新しい状態が適用される前に完全チェック ノードのコレクションを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreenodecheckstatechanging", function (evt, ui) {
+					//return reference to igTree
+					ui.owner;
+					//return reference to the node object the checkbox of which is being interacted with.
+					ui.node;
+					//return the current state of the checkbox.
+					ui.currentState
+					//return the new current state of the checkbox.
+					ui.newState;
+					//return the collection of all checked nodes.
+					ui.currentCheckedNodes;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					nodeCheckstateChanging: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="nodeClick" cancel="false">
+      <description>
+        <en>Fired on node click.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object being clicked.</en>
+        <ja>ノードをクリックすると発生します。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.node を使用して、クリックされるノード オブジェクトへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreenodeclick", function (evt, ui) {
+					//return reference to igTree
+					ui.owner;
+					//return reference to the node object being clicked.
+					ui.node;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					nodeClick: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="nodeCollapsed" cancel="false">
+      <description>
+        <en>Fired after a node is collapsed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the collapsed node object.</en>
+        <ja>ノードが折り畳まれた後に発生します。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.node を使用して、折りたたまれたノード オブジェクトへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreenodecollapsed", function (evt, ui) {
+					//return reference to igTree
+					ui.owner;
+					//return reference to the collapsed node object.
+					ui.node;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					nodeCollapsed: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="nodeCollapsing" cancel="true">
+      <description>
+        <en>Fired before a node is collapsed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object about to collapse.</en>
+        <ja>ノードが折り畳まれる前に発生します。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.node を使用して、折りたたまれるノード オブジェクトへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreenodecollapsing", function (evt, ui) {
+					//return reference to igTree
+					ui.owner;
+					//return reference to the node object about to collapse.
+					ui.node;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					nodeCollapsing: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="nodeDoubleClick" cancel="false">
+      <description>
+        <en>Fired on node double click.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.path to get the data-path attribute of the double clicked node.<![CDATA[<br/>]]>				Use ui.element to get a reference to the jQuery element of the double clicked node.<![CDATA[<br/>]]>				Use ui.data to get the node data.<![CDATA[<br/>]]>				Use ui.binding to get a reference to the bindings object for the level at which the double clicked node is located.</en>
+        <ja>ノードをダブルクリックすると発生します。<![CDATA[<br/>]]>				ui.path を使用して、ダブルクリックしたノードの data-path 属性を取得します。<![CDATA[<br/>]]>				ui.element を使用して、ダブルクリックしたノードの jQuery 要素への参照を取得します。<![CDATA[<br/>]]>				ui.data を使用して、ノード データを取得します。<![CDATA[<br/>]]>				ui.binding を使用して、ダブルクリックしたノードのレベルにあるバインド オブジェクトへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreenodedoubleclick", function (evt, ui) {
+					//return a reference to the path of the double clicked node.
+					ui.path;
+					//return a reference to the jQuery element of the double clicked node.
+					ui.element;
+					//return the node data.
+					ui.data;
+					//return a reference to the bindings object for the level at which the double clicked node is located.
+					ui.binding;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					nodeDoubleClick: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="nodeDropped" cancel="false">
+      <description>
+        <en>Fired after a node is dropped.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.binding to gets a reference to the binding object for the level at which the target node is located.<![CDATA[<br/>]]>				Use ui.data	to get a reference to the target node data.<![CDATA[<br/>]]>				Use ui.draggable to get a reference to the draggable element (the node).<![CDATA[<br/>]]>				Use ui.element to get a reference to the element.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.path	to get the target node data-path attribute.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</en>
+        <ja>ノードがドロップした後に発生します。<![CDATA[<br/>]]>				ui.binding を使用して、ターゲット ノードのレベルにあるバインド オブジェクトへの参照を取得します。<![CDATA[<br/>]]>				ui.data を使用して、ターゲット ノード データへの参照を取得します。<![CDATA[<br/>]]>				ui.draggable を使用して、ドラッグ可能な要素 (ノード) への参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、要素への参照を取得します。<![CDATA[<br/>]]>				ui.helper を使用して、ヘルパーへの参照を取得します。<![CDATA[<br/>]]>				ui.offset を使用して、オフセットへの参照を取得します。<![CDATA[<br/>]]>				ui.path を使用して、ターゲット ノードの data-path 属性を取得します。<![CDATA[<br/>]]>				ui.position を使用して、ドラッグ可能な要素の現在の位置への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreenodedropped", function (evt, ui) {
+					//return reference to the binding.
+					ui.binding;
+					//return reference to the data.
+					ui.data;
+					//return reference to the draggable element (the node).
+					ui.draggable
+					//return reference to the element.
+					ui.element;
+					//return reference to the helper.
+					ui.helper;
+					//return reference to the offset.
+					ui.offest;
+					//return to get a reference to the original position of the draggable element (the node).
+					ui.orginalPosition
+					//return reference to the node path.
+					ui.path
+					//return reference to the current position of the draggable element.
+					ui.position
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					nodeDropped: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="nodeDropping" cancel="true">
+      <description>
+        <en>Fired before a node is dropped.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.binding to gets a reference to the binding object for the level at which the target node is located.<![CDATA[<br/>]]>				Use ui.data	to get a reference to the target node data.<![CDATA[<br/>]]>				Use ui.draggable to get a reference to the draggable element (the node).<![CDATA[<br/>]]>				Use ui.element to get a reference to the node element.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.path	to get the target node data-path attribute.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</en>
+        <ja>ノードがドロップする前に発生します。<![CDATA[<br/>]]>				ui.binding を使用して、ターゲット ノードのレベルにあるバインド オブジェクトへの参照を取得します。<![CDATA[<br/>]]>				ui.data を使用して、ターゲット ノード データへの参照を取得します。<![CDATA[<br/>]]>				ui.draggable を使用して、ドラッグ可能な要素 (ノード) への参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、ノード要素への参照を取得します。<![CDATA[<br/>]]>				ui.helper を使用して、ヘルパーへの参照を取得します。<![CDATA[<br/>]]>				ui.offset を使用して、オフセットへの参照を取得します。<![CDATA[<br/>]]>				ui.path を使用して、ターゲット ノードの data-path 属性を取得します。<![CDATA[<br/>]]>				ui.position を使用して、ドラッグ可能な要素の現在の位置への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreenodedropping", function (evt, ui) {
+					//return reference to the binding.
+					ui.binding;
+					//return reference to the data.
+					ui.data;
+					//return reference to the draggable element (the node).
+					ui.draggable
+					//return reference to the element.
+					ui.element;
+					//return reference to the helper.
+					ui.helper;
+					//return reference to the offset.
+					ui.offest;
+					//return to get a reference to the original position of the draggable element (the node).
+					ui.path
+					//return reference to the current position of the draggable element.
+					ui.position
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					nodeDropping: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="nodeExpanded" cancel="false">
+      <description>
+        <en>Fired after a node is expanded.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the expanded node object.</en>
+        <ja>ノードが展開した後に発生します。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.node を使用して、展開されたノード オブジェクトへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreenodeexpanded", function (evt, ui) {
+					//return reference to igTree
+					ui.owner;
+					//return reference to the expanded node object.
+					ui.node;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					nodeExpanded: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="nodeExpanding" cancel="true">
+      <description>
+        <en>Fired before a node is expanded.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object about to expand.</en>
+        <ja>ノードが展開する前に発生します。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.node を使用して、展開されるノード オブジェクトへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreenodeexpanding", function (evt, ui) {
+					//return reference to igTree
+					ui.owner;
+					//return reference to the node object about to expand.
+					ui.node;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					nodeExpanding: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="nodePopulated" cancel="false">
+      <description>
+        <en>Fired after the children of a node are populated in the case of load on demand.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.path to get the data-path atrribute of the populated node.<![CDATA[<br/>]]>				Use ui.element to get a reference to the jQuery element of the populated node.<![CDATA[<br/>]]>				Use ui.data to get the node data.<![CDATA[<br/>]]>				Use ui.binding to get a reference to the bindings object for the level at which the populated node is located.</en>
+        <ja>要求に応じた読み込みの場合に、ノードの子が生成された後に発生します。<![CDATA[<br/>]]>				ui.path を使用して、生成したノードの data-path 属性を取得します。<![CDATA[<br/>]]>				ui.element を使用して、読み込まれたノードの jQuery 要素への参照を取得します。<![CDATA[<br/>]]>				ui.data を使用して、ノード データを取得します。<![CDATA[<br/>]]>				ui.binding を使用して、ノードの読み込み先のレベルにあるバインド オブジェクトへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreenodepopulated", function (evt, ui) {
+					//return a reference to the path of the populated node.
+					ui.path;
+					//return a reference to the jQuery element of the populated node.
+					ui.element;
+					//return the node data.
+					ui.data;
+					//return a reference to the bindings object for the level at which the populated node is located.
+					ui.binding;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					nodePopulated: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="nodePopulating" cancel="true">
+      <description>
+        <en>Fired before the children of a node are populated in the case of load on demand.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Use ui.path to get the data-path attribute of the node being populated.<![CDATA[<br/>]]>				Use ui.element to get a reference to the jQuery element of the node being populated.<![CDATA[<br/>]]>				Use ui.data to get the node data.<![CDATA[<br/>]]>				Use ui.binding to get a reference to the bindings object for the level at which the populating node is located.</en>
+        <ja>要求に応じた読み込みの場合に、ノードの子が生成される前に発生します。<![CDATA[<br/>]]>				ui.path を使用して、生成しているノードの data-path 属性を取得します。<![CDATA[<br/>]]>				ui.element を使用して、読み込まれるノードの jQuery 要素への参照を取得します。<![CDATA[<br/>]]>				ui.data を使用して、ノード データを取得します。<![CDATA[<br/>]]>				ui.binding を使用して、ノードの読み込み先のレベルにあるバインド オブジェクトへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreenodepopulating", function (evt, ui) {
+					//return areference to the path of the node being populated.
+					ui.path;
+					//return a reference to the jQuery element of the node being populated.
+					ui.element;
+					//return the node data.
+					ui.data;
+					//return a reference to the bindings object for the level at which the populating node is located.
+					ui.binding;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					nodePopulating: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="rendered" cancel="false">
+      <description>
+        <en>Fired after rendering of the tree has finished.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.</en>
+        <ja>ツリーのレンダリングが完了した後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreerendered", function (evt, ui) {
+					//return reference to the tree.
+					ui.owner;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					rendered: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="rendering" cancel="false">
+      <description>
+        <en>Fired before rendering of the tree begins.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree performing rendering.<![CDATA[<br/>]]>				Use ui.dataView to get a reference to the data the tree is going to render.</en>
+        <ja>ツリーのレンダリングが開始する前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.dataView を使用して、ツリーにレンダリングされるデータへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreerendering", function (evt, ui) {
+					//return reference to the tree.
+					ui.owner;
+					//return reference to the data the tree is going to render.
+					ui.dataView;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					rendering: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="selectionChanged" cancel="false">
+      <description>
+        <en>Fired after a new node is selected.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.selectedNodes to get a reference to the selected nodes.<![CDATA[<br/>]]>				Use ui.newNodes to get a reference to the newly added nodes to the selection.</en>
+        <ja>新しいノードが選択された後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.selectedNodes を使用して、選択されたノードへの参照を取得します。<![CDATA[<br/>]]>				ui.newNodes を使用して、新たに選択されたノードへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreeselectionchanged", function (evt, ui) {
+					//return reference to the tree.
+					ui.owner;
+					//return reference to the selected nodes.
+					ui.selectedNodes;
+					//return reference to the newly added nodes to the selection.
+					ui.newNodes;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					selectionChanged: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="selectionChanging" cancel="true">
+      <description>
+        <en>Fired before a new node is selected.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.selectedNodes to get a reference to currently selected nodes.<![CDATA[<br/>]]>				Use ui.newNodes to get a reference to the new nodes getting selected.</en>
+        <ja>新しいノードが選択される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、ツリーへの参照を取得します。<![CDATA[<br/>]]>				ui.selectedNodes を使用して、現在選択されているノードへの参照を取得します。<![CDATA[<br/>]]>				ui.newNodes を使用して、新たに選択されたノードへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Bind
+				$(document).delegate(".selector", "igtreeselectionchanging", function (evt, ui) {
+					//return reference to the tree.
+					ui.owner;
+					//return reference to the currently selected nodes.
+					ui.selectedNodes;
+					//return reference to the new nodes getting selected.
+					ui.newNodes;
+				});
+
+				//Initialize
+				$(".selector").igTree({
+					selectionChanging: function(evt, ui) {...}
+				});
+			 ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="checkbox" value="ui-state-default ui-corner-all ui-igcheckbox-normal">
+      <en>Classes applied to the checkbox container.</en>
+      <ja>チェックボックス コンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="checkboxOff" value="ui-icon ui-icon-check ui-igcheckbox-normal-off">
+      <en>Classes defining the unchecked state of the checkbox.</en>
+      <ja>チェックボックスのチェックされていない状態を定義するクラス。</ja>
+    </class>
+    <class name="checkboxOn" value="ui-icon ui-icon-check ui-igcheckbox-normal-on">
+      <en>Classes defining the checked state of the checkbox.</en>
+      <ja>チェックボックスのチェックされた状態を定義するクラス。</ja>
+    </class>
+    <class name="checkboxPartial" value="ui-icon ui-icon-check ui-state-disabled ui-igcheckbox-normal-on">
+      <en>Classes defining the partially checked state of the checkbox.</en>
+      <ja>チェックボックスの部分的にチェックされた状態を定義するクラス。</ja>
+    </class>
+    <class name="collapseIcon" value="ui-icon ui-icon-triangle-1-s">
+      <en>Classes defining the css sprite icon for collapsed node.</en>
+      <ja>折り畳まれたノードの css スプライト アイコンを定義するクラス。</ja>
+    </class>
+    <class name="copyMarkupIcon" value="ui-icon ui-icon-plus">
+      <en>Classes defining the copy drop indicator icon.</en>
+      <ja>コピー ドロップ インジケーター アイコンを定義するクラス。</ja>
+    </class>
+    <class name="dropIndicator" value="ui-widget ui-igtree-dropindicator ui-state-highlight ui-corner-all">
+      <en>Classes applied to the drop indicator container.</en>
+      <ja>ドロップ インジケーター コンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="expandIcon" value="ui-icon ui-icon-triangle-1-e">
+      <en>Classes defining the css sprite icon for expanded node.</en>
+      <ja>展開されたノードの css スプライト アイコンを定義するクラス。</ja>
+    </class>
+    <class name="insertLine" value="ui-state-default ui-igtree-insertline">
+      <en>Classes applied to the insert line container.</en>
+      <ja>行の挿入コンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="invalidDropIndicator" value="ui-widget ui-igtree-dropindicator ui-state-error ui-corner-all">
+      <en>Classes applied to the invalid drop indicator container.</en>
+      <ja>無効なドロップ インジケーター コンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="invalidMoveMarkupIcon" value="ui-icon ui-icon-cancel">
+      <en>Classes defining the invalid move to drop indicator icon.</en>
+      <ja>無効な移動のドロップ インジケーター アイコンを定義するクラス。</ja>
+    </class>
+    <class name="moveMarkupIcon" value="ui-icon ui-icon-arrowthick-1-e">
+      <en>Classes defining the move to drop indicator icon.</en>
+      <ja>移動のドロップ インジケーター アイコンを定義するクラス。</ja>
+    </class>
+    <class name="nodeActive" value="ui-state-focus">
+      <en>Class defining the focus state style of the node.</en>
+      <ja>ノードのフォーカス状態のスタイルを定義するクラス。</ja>
+    </class>
+    <class name="nodeAnchor" value="ui-corner-all">
+      <en>Classes applied to the node anchor.</en>
+      <ja>ノード アンカーに適用されるクラス。</ja>
+    </class>
+    <class name="nodeExpander" value="ui-igtree-expander">
+      <en>Class applied to the expand/collapse node container.</en>
+      <ja>展開/折り畳みノード コンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="nodeHightlight" value="ui-state-highlight">
+      <en>Class defining the highlight state style of the node.</en>
+      <ja>ノードの強調表示状態のスタイルを定義するクラス。</ja>
+    </class>
+    <class name="nodeHovered" value="ui-state-hover">
+      <en>Class defining the hover state style of the node.</en>
+      <ja>ノードのホバー状態のスタイルを定義するクラス。</ja>
+    </class>
+    <class name="nodeNoChildren" value="ui-igtree-node-nochildren">
+      <en>Class applied nodes that have no children and thus no expander image.</en>
+      <ja>子を持たないため展開画像を持たないノードに適用されるクラス。</ja>
+    </class>
+    <class name="nodeNormal" value="ui-state-default">
+      <en>Class defining the default state style of the node.</en>
+      <ja>ノードのデフォルト状態のスタイルを定義するクラス。</ja>
+    </class>
+    <class name="nodeSelected" value="ui-state-active">
+      <en>Class defining the selected state style of the node.</en>
+      <ja>ノードの選択された状態のスタイルを定義するクラス。</ja>
+    </class>
+    <class name="parentNode" value="ui-igtree-parentnode">
+      <en>Class applied to nodes that have children.</en>
+      <ja>子を持つノードに適用されるクラス。</ja>
+    </class>
+    <class name="tree" value="ui-widget ui-igtree">
+      <en>Classes applied to the top container element.</en>
+      <ja>上のコンテナー要素に適用されるクラス。</ja>
+    </class>
+    <class name="treeCollection" value="ui-igtree-collection">
+      <en>Class applied to the node collection element.</en>
+      <ja>ノード コレクション要素に適用されるクラス。</ja>
+    </class>
+    <class name="treeNode" value="ui-igtree-node">
+      <en>Class applied to every node element in the tree.</en>
+      <ja>ツリーのあらゆるノード要素に適用されるクラス。</ja>
+    </class>
+    <class name="treeRoot" value="ui-igtree-root ui-widget-content">
+      <en>Class applied to the root ul element in the tree.</en>
+      <ja>ツリーのルート UL 要素に適用されるクラス。</ja>
+    </class>
+    <class name="treeRootNode" value="ui-igtree-noderoot">
+      <en>Class applied to every node element that is a root node in the tree.</en>
+      <ja>ツリーのルート ノードであるあらゆるノード要素に適用されるクラス。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="addNode">
+      <description>
+        <en>Adds a new array of nodes to the tree. New nodes are appended to the root or to a specified parent node, at a specified index.</en>
+        <ja>新しいノード配列をツリーに追加します。新しいノードはルートか指定した親ノードおよび指定したインデックスに追加されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("addNode", {Text: "New Node"}, parentNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the data used to create the new nodeс.</en>
+        <ja>				新しいノードを作成するデータを指定します。</ja>
+      </param>
+      <param name="parent" type="object" optional="true">
+        <en>				Specifies the element of the parent node the nodes are to be appended to.</en>
+        <ja>				ノードに追加する親ノードの要素を指定します。</ja>
+      </param>
+      <param name="nodeIndex" type="number" optional="true">
+        <en>				Specifies the index at which the nodes to be inserted.</en>
+        <ja>				ノードを挿入するインデックスを指定します。</ja>
+      </param>
+    </method>
+    <method name="applyChangesToNode">
+      <description>
+        <en>Performs a UI update on the provided node element with the provided data.</en>
+        <ja>提供されたノード要素で提供されたデータと UI 更新を実行します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				 $(".selector").igTree("applyChangesToNode", node, newData);
+			 ]]></codeSamples>
+      <param name="element" type="object" optional="false">
+        <en>				Specifies the node to be updated.</en>
+        <ja>				更新するノードを指定します。</ja>
+      </param>
+      <param name="data" type="object" optional="false">
+        <en>				Specifies the new data item the node would update according to.</en>
+        <ja>ノードが更新することに基づく新しいデータ項目を指定します。</ja>
+      </param>
+    </method>
+    <method name="checkedNodes">
+      <description>
+        <en>Retrieves all the node objects for the nodes that have their checkboxes checked.</en>
+        <ja>チェックボックスがチェックされたノードのすべてのノード オブジェクトを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var nodes = $(".selector").igTree("checkedNodes");
+			 ]]></codeSamples>
+      <returns returnType="array">
+        <en>				Returns an array of node objects for all the checked nodes.</en>
+        <ja>				すべてのチェックされたノードのノード オブジェクトの配列を返します。</ja>
+      </returns>
+    </method>
+    <method name="checkState">
+      <description>
+        <en>Returns the specified node checkstate.</en>
+        <ja>指定したノードのチェック状態を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var checkedState = $(".selector").igTree("checkState", targetNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the node element.</en>
+        <ja>				ノード要素を指定します。</ja>
+      </param>
+      <returns returnType="string">
+        <en>				The checkbox state of the node. "on" if checked, "partial" if partially checked, "off" if unchecked.</en>
+        <ja>				ノードのチェックボックス状態。「on」はチェック付きで、「partial」は部分チェック付きで、「off」はチェックなしです。</ja>
+      </returns>
+    </method>
+    <method name="children">
+      <description>
+        <en>Retrieves a node object collection of the immediate children of the provided node element.</en>
+        <ja>指定されたノード要素のすぐ下の子のノード オブジェクト コレクションを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var nodes = $(".selector").igTree("children", parentNode);
+			 ]]></codeSamples>
+      <param name="parent" type="object" optional="false">
+        <en>				Specifies the node element.</en>
+        <ja>				ノード要素を指定します。</ja>
+      </param>
+      <returns returnType="array">
+        <en>				Node Object description: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }.</en>
+        <ja>				ノード オブジェクトの説明: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }。</ja>
+      </returns>
+    </method>
+    <method name="childrenByPath">
+      <description>
+        <en>Retrieves a node object collection of the immediate children of the node with the provided path.</en>
+        <ja>指定されたパスを持つノードのすぐ下の子のノード オブジェクト コレクションを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Retrieves child nodes of the 1st child of the 2nd node at root level
+				var nodes = $(".selector").igTree("childrenByPath", "1_0");
+			 ]]></codeSamples>
+      <param name="path" type="string" optional="false">
+        <en>				Specifies the path of the node the children of which are to be retrieved.</en>
+        <ja>				取得する子のノードへのパスを指定します。</ja>
+      </param>
+      <returns returnType="array">
+        <en>				Node Object description: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }.</en>
+        <ja>				ノード オブジェクトの説明: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }。</ja>
+      </returns>
+    </method>
+    <method name="clearSelection">
+      <description>
+        <en>Deselects all the selected nodes.</en>
+        <ja>すべての選択済みノードの選択を解除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("clearSelection");
+			 ]]></codeSamples>
+    </method>
+    <method name="collapse">
+      <description>
+        <en>Collapses the specified node.</en>
+        <ja>指定ノードを折り畳みます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("collapse", targetNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the node element to collapse.</en>
+        <ja>				縮小するノード要素を指定します。</ja>
+      </param>
+    </method>
+    <method name="dataBind">
+      <description>
+        <en>Performs databinding on the igTree.</en>
+        <ja>igTree 上でデータ バインドを実行します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("dataBind");
+			 ]]></codeSamples>
+    </method>
+    <method name="deselect">
+      <description>
+        <en>Deselects the specified node.</en>
+        <ja>指定されたノードの選択を解除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("deselect", targetNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the node element to be deselected.</en>
+        <ja>				選択解除するノード要素を指定します。</ja>
+      </param>
+    </method>
+    <method name="destroy">
+      <description>
+        <en>Destructor for the igTree widget.</en>
+        <ja>igTree ウィジェットを破棄します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("destroy");
+			 ]]></codeSamples>
+    </method>
+    <method name="expand">
+      <description>
+        <en>Expands the specified node.</en>
+        <ja>指定されたノードを展開します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("expand", targetNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the node element to expand.</en>
+        <ja>				展開するノード要素を指定します。</ja>
+      </param>
+    </method>
+    <method name="expandToNode">
+      <description>
+        <en>Expands the tree down to the specified node and selects the node if specified.</en>
+        <ja>指定したノードまでツリーを展開し、指定される場合にノードを選択します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("expandToNode", targetNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the node element down to which the tree would be expanded.</en>
+        <ja>				ツリーが展開されるまでのノード要素を指定します。</ja>
+      </param>
+      <param name="toSelect" type="bool" optional="true">
+        <en>				Specifies the whether to select the node after expanding to it.</en>
+        <ja>				ノードまで展開した後、ノードを選択するかどうかを指定します。</ja>
+      </param>
+    </method>
+    <method name="findImmediateNodesByText">
+      <description>
+        <en>Retrieves all node objects for the immediate children of the specified parent with the specified text (case sensitive).</en>
+        <ja>大文字と小文字を区別する指定されたテキストを持つ、指定された親のすぐ下の子のノード オブジェクトすべてを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var nodes = $(".selector").igTree("findImmediateNodesByText", "ice cream", targetNode);
+			 ]]></codeSamples>
+      <param name="text" type="string" optional="false">
+        <en>				The text to search for.</en>
+        <ja>				検索するテキスト。</ja>
+      </param>
+      <param name="parent" type="object" optional="true">
+        <en>				The node element the children of which would be searched.</en>
+        <ja>				子が検索されるノード要素。</ja>
+      </param>
+      <returns returnType="array">
+        <en>				Node Object description: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }.</en>
+        <ja>				ノード オブジェクトの説明: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }。</ja>
+      </returns>
+    </method>
+    <method name="findNodesByText">
+      <description>
+        <en>Retrieves all node objects with the specified text (case sensitive).</en>
+        <ja>大文字と小文字を区別する指定されたテキストを持つすべてのノード オブジェクトを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var nodes = $(".selector").igTree("findNodesByText", "ice cream", targetNode);
+			 ]]></codeSamples>
+      <param name="text" type="string" optional="false">
+        <en>				The text to search for.</en>
+        <ja>				検索するテキスト。</ja>
+      </param>
+      <param name="parent" type="object" optional="true">
+        <en>				The node element to start the search from. If not specified then search would start from the root of the tree.</en>
+        <ja>				検索から開始するノード要素。指定されていない場合、検索はツリーのルートから始まります。</ja>
+      </param>
+      <returns returnType="array">
+        <en>				Node Object description: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }.</en>
+        <ja>				ノード オブジェクトの説明: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }。</ja>
+      </returns>
+    </method>
+    <method name="isChecked">
+      <description>
+        <en>Returns true if the provided node element has its checkbox checkstate checked and false otherwise.</en>
+        <ja>指定されたノード要素のチェック状態が checked の場合は true、それ以外の場合は false を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var isChecked = $(".selector").igTree("isChecked", targetNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the node element.</en>
+        <ja>				ノード要素を指定します。</ja>
+      </param>
+      <returns returnType="bool">
+        <en>				True if the node is checked, false otherwise.</en>
+        <ja>				ノードがチェックされている場合は True、そうでなければ False。</ja>
+      </returns>
+    </method>
+    <method name="isExpanded">
+      <description>
+        <en>Returns true if the provided node element is expanded and false otherwise.</en>
+        <ja>指定されたノード要素が展開されている場合は true、それ以外の場合は false を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var isExpanded = $(".selector").igTree("isExpanded", targetNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the node element.</en>
+        <ja>				ノード要素を指定します。</ja>
+      </param>
+      <returns returnType="bool">
+        <en>				True if the node is selected, false otherwise.</en>
+        <ja>				ノードが選択されている場合は True、そうでなければ False。</ja>
+      </returns>
+    </method>
+    <method name="isSelected">
+      <description>
+        <en>Returns true if the provided node element is selected and false otherwise.</en>
+        <ja>指定されたノード要素が選択されている場合は true、それ以外の場合は false を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var isSelected = $(".selector").igTree("isSelected", targetNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the node element.</en>
+        <ja>				ノード要素を指定します。</ja>
+      </param>
+      <returns returnType="bool">
+        <en>				True if the node is selected, false otherwise.</en>
+        <ja>				ノードが選択されている場合は True、そうでなければ False。</ja>
+      </returns>
+    </method>
+    <method name="nodeByIndex">
+      <description>
+        <en>Retrieves the n-th jQuery node element child of the specified parent.</en>
+        <ja>指定された親の n 番目の jQuery ノード要素の子を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var node = $(".selector").igTree("nodeByIndex", 10);
+			 ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				Specifies the index the node at which to be retrieved.</en>
+        <ja>				ノードが取得されるインデックスを指定します。</ja>
+      </param>
+      <param name="parent" type="object" optional="true">
+        <en>				The parent node element to start the search from.</en>
+        <ja>				検索から開始する親ノード要素。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				The node element at the specified index.</en>
+        <ja>				指定されたインデックスにあるノード要素。</ja>
+      </returns>
+    </method>
+    <method name="nodeByPath">
+      <description>
+        <en>Retrieves the jQuery element of the node with the specified path.</en>
+        <ja>指定されたパスを持つノードの jQuery 要素を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Retrieves the 1st child of the 2nd node at root level
+				var nodes = $(".selector").igTree("nodeByPath", "1_0");
+			 ]]></codeSamples>
+      <param name="nodePath" type="string" optional="false">
+        <en>				Specifies the path to the required node.</en>
+        <ja>				要求されたノードへのパスを指定します。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns the jQuery selected node element with the specified path. The length property would be 0 if node isn't found.</en>
+        <ja>				指定したパスを持つ選択された jQuery ノード要素を返します。ノードが検索されない場合、length プロパティは 0 です。</ja>
+      </returns>
+    </method>
+    <method name="nodeDataFor">
+      <description>
+        <en>Returns the data for the node with specified path.</en>
+        <ja>指定されたパスを持つノードのデータを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Retrieves the data of the 1st child of the 2nd node at root level
+				var nodes = $(".selector").igTree("nodeDataFor", "1_0");
+			 ]]></codeSamples>
+      <param name="path" type="string" optional="false">
+        <en>				Specifies the node path for which the data is returned.</en>
+        <ja>				データを返すノード パスを指定します。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				The JSON object holding the node data.</en>
+        <ja>				ノード データを含む JSON オブジェクト。</ja>
+      </returns>
+    </method>
+    <method name="nodeFromElement">
+      <description>
+        <en>Retrieves a node object for the specified node element.</en>
+        <ja>指定されたノード要素のノード オブジェクトを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var nodes = $(".selector").igTree("nodeFromElement", element);
+			 ]]></codeSamples>
+      <param name="element" type="object" optional="false">
+        <en>				Specifies the node element.</en>
+        <ja>				ノード要素を指定します。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Node Object description: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }.</en>
+        <ja>				ノード オブジェクトの説明: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }。</ja>
+      </returns>
+    </method>
+    <method name="nodesByValue">
+      <description>
+        <en>Retrieves the jQuery element of the node with the specified value.</en>
+        <ja>指定された値を持つノードの jQuery 要素を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var nodes = $(".selector").igTree("nodesByValue", "NY");
+			 ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>				Specifies the value of the required node.</en>
+        <ja>				要求されたノードの値を指定します。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns the jQuery object of the node element with the specified value. The length property would be 0 if node isn't found.</en>
+        <ja>				指定された値を持つノード要素の jQuery オブジェクトを返します。ノードが検索されない場合、length プロパティは 0 です。</ja>
+      </returns>
+    </method>
+    <method name="parentNode">
+      <description>
+        <en>Retrieves the parent node element of the specified node element.</en>
+        <ja>指定されたノード要素の親ノード要素を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var parentNode = $(".selector").igTree("parentNode", targetNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the jQuery selected node element to collapse.</en>
+        <ja>				折り畳む、jQuery の選択されたノード要素を指定します。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns the parent node element, null if the node provided as parameter is a root level node.</en>
+        <ja>				親ノード要素を返します。パラメーターとして提供されたノードがルート レベル ノードの場合、null 値を返します。</ja>
+      </returns>
+    </method>
+    <method name="partiallyCheckedNodes">
+      <description>
+        <en>Retrieves all the node objects for the nodes that have their checkboxes partially checked.</en>
+        <ja>チェックボックスが部分チェックされたノードのすべてのノード オブジェクトを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var nodes = $(".selector").igTree("partiallyCheckedNodes");
+			 ]]></codeSamples>
+      <returns returnType="array">
+        <en>				Returns an array of node objects of all the partially checked nodes.</en>
+        <ja>				すべての部分チェックされたノードのノード オブジェクトの配列を返します。</ja>
+      </returns>
+    </method>
+    <method name="removeAt">
+      <description>
+        <en>Removes the node with with the specified path and all of its children.</en>
+        <ja>指定したパスとそのすべての子とともにノードを削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("removeAt", "0_1");
+			 ]]></codeSamples>
+      <param name="path" type="string" optional="false">
+        <en>				Specifies the path of the node to be removed.</en>
+        <ja>				削除するノードのパスを指定します。</ja>
+      </param>
+    </method>
+    <method name="removeNodesByValue">
+      <description>
+        <en>Removing all the nodes with the specified value.</en>
+        <ja>指定した値のすべてのノードを削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("removeNodesByValue", "Old Node");
+			 ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>				Specifies the value of the nodes to be removed.</en>
+        <ja>				削除するノードの値を指定します。</ja>
+      </param>
+    </method>
+    <method name="select">
+      <description>
+        <en>Selects a node.</en>
+        <ja>ノードを選択します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("select", targetNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the node element to be selected.</en>
+        <ja>				選択するノード要素を指定します。</ja>
+      </param>
+      <param name="event" type="object" optional="true">
+        <en>				Indicates the browser event which triggered this action, if this is not an API call.</en>
+        <ja>				これが API 呼び出しではない場合、このアクションをトリガーしたブラウザー イベントを示します。</ja>
+      </param>
+    </method>
+    <method name="selectedNode">
+      <description>
+        <en>Retrieves the node object for the selected node.</en>
+        <ja>指定されたノードのノード オブジェクトを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var node = $(".selector").igTree("selectedNode");
+			 ]]></codeSamples>
+      <returns returnType="object">
+        <en>				Node Object description: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }.</en>
+        <ja>				ノード オブジェクトの説明: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }。</ja>
+      </returns>
+    </method>
+    <method name="toggle">
+      <description>
+        <en>Toggles the collapse/expand state for the specified node.</en>
+        <ja>指定されたノードの最小化と展開状態を切り替えます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("toggle", targetNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the node element the checkbox of which would be toggled.</en>
+        <ja>				そのチェックボックスが切り替えられるノード要素のを指定します。</ja>
+      </param>
+      <param name="event" type="object" optional="true">
+        <en>				Indicates the browser event which triggered this action, if this is not an API call.</en>
+        <ja>				これが API 呼び出しではない場合、このアクションをトリガーしたブラウザー イベントを示します。</ja>
+      </param>
+    </method>
+    <method name="toggleCheckstate">
+      <description>
+        <en>Toggles the checkstate of a node if checkboxMode is not set to off, otherwise does nothing.</en>
+        <ja>checkboxMode が off に設定されていない場合に、ノードの checkstate を切り替えます。それ以外の場合は何も行いません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTree("toggleCheckstate", targetNode);
+			 ]]></codeSamples>
+      <param name="node" type="object" optional="false">
+        <en>				Specifies the node element the checkbox of which would be toggled.</en>
+        <ja>				そのチェックボックスが切り替えられるノード要素のを指定します。</ja>
+      </param>
+      <param name="event" type="object" optional="true">
+        <en>				Indicates the browser event which triggered this action, if this is not an API call.</en>
+        <ja>				これが API 呼び出しではない場合、このアクションをトリガーしたブラウザー イベントを示します。</ja>
+      </param>
+    </method>
+    <method name="transactionLog">
+      <description>
+        <en>Returns the transaction log stack.</en>
+        <ja>トランザクション ログ スタックを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var log = $(".selector").igTree("transactionLog");
+			 ]]></codeSamples>
+      <returns returnType="array">
+        <en>				The transaction log stack.</en>
+        <ja>				トランザクション ログ スタック。</ja>
+      </returns>
+    </method>
+    <method name="uncheckedNodes">
+      <description>
+        <en>Retrieves all the node objects for the nodes that have their checkboxes unchecked.</en>
+        <ja>チェックボックスがチェック解除されたノードのすべてのノード オブジェクトを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var nodes = $(".selector").igTree("uncheckedNodes");
+			 ]]></codeSamples>
+      <returns returnType="array">
+        <en>				Returns an array of node objects for all the unchecked nodes.</en>
+        <ja>				すべてのチェック解除されたノードのノード オブジェクトの配列を返します。</ja>
+      </returns>
+    </method>
+  </methods>
+</widget>

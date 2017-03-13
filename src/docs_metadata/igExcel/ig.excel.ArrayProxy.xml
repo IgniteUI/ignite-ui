@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ArrayProxy" version="">
+  <overview>
+    <en>
+      <description><![CDATA[Represents a two-dimensional array of <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> instances used in calculations.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[計算で使用される <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> インスタンスの二次元配列を表します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ArrayProxy" isConstructor="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getLength">
+      <description>
+        <en>Gets the number of elements in the specified dimension of the array.</en>
+        <ja>配列の指定された次元の要素数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="dimension" type="number" optional="false">
+        <en>The zero-based index of the dimension.</en>
+        <ja>次元の 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="number">
+        <en>The number of elements in the specified dimension.</en>
+        <ja>指定した次元の要素数。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> at the specified index.]]></en>
+        <ja><![CDATA[指定したインデックスにある <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> を取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="x" type="number" optional="false">
+        <en>The index for the first dimension of the array. This is the relative column index for arrays representing cell regions on a worksheet.</en>
+        <ja>配列の最初の次元のインデックス。これは、ワークシート上のセル領域を表す配列の、相対列インデックスです。</ja>
+      </param>
+      <param name="y" type="number" optional="false">
+        <en>The index for the second dimension of the array. This is the relative row index for arrays representing cell regions on a worksheet.</en>
+        <ja>配列の 2 番目の次元のインデックス。これは、ワークシート上のセル領域を表す配列の、相対行インデックスです。</ja>
+      </param>
+      <returns returnType="ig.excel.ExcelCalcValue">
+        <en><![CDATA[An <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> representing the specified value in the array.]]></en>
+        <ja><![CDATA[配列で指定された値を表す <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>。]]></ja>
+      </returns>
+    </method>
+  </methods>
+</class>

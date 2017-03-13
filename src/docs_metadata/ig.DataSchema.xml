@@ -1,0 +1,509 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.DataSchema" version="">
+  <overview>
+    <en>
+      <description><![CDATA[
+                <p>The DataSchema component handles transformations for Array, JSON and Xml data objects for the DataSource; any 
+                other data types are best handled by the DataSource itself. Additional examples of the DataSchema component 
+                are available in the <a href="ig.datasource.html">DataSource API documentation</a>. Further information regarding the classes, options, events, 
+                methods and themes of this API are available under the associated tabs above.</p>
+            
+        <p>The following code snippet demonstrates how to initialize the DataSchema control.</p>
+        <a href="http://www.igniteui.com/help/igdatasource-igdatasource-overview" target="_blank">Click here for more information
+        on how to get started using this API</a>. For details on how to reference the required scripts and themes for the DataSchema control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+      <screenshot src="images/DataSchema.jpg" />
+      <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    
+		<script type="text/javascript">
+			var ds, render, products, arraySchema;
+			render = function (success, error) {
+				if (success) {
+					var resultHtml = $.ig.tmpl("<tr><td>${ProductID}</td><td>${Name}</td><td>${ProductNumber}</td></tr>", ds.dataView());
+					$("#table").html(resultHtml);
+
+				} else {
+					alert(error);
+				}
+			};
+
+			products = [
+				{
+					"ProductID": 1,
+					"Name": "Adjustable Race",
+					"ProductNumber": "AR-5381"
+				},
+				{
+					"ProductID": 2,
+					"Name": "Bearing Ball",
+					"ProductNumber": "BA-8327"
+				}
+			];
+	 
+			arraySchema = new $.ig.DataSchema("array", {
+				fields: [{
+					name: "ProductID",
+					type: "number"
+				}, {
+					name: "Name",
+					type: "string"
+				}, {
+					name: "ProductNumber",
+					type: "string"
+				}]
+			});
+	 
+			$(function () {
+				ds = new $.ig.DataSource({
+					dataSource: products,
+					callback: render,
+					schema: arraySchema
+				});
+	 
+				ds.dataBind();
+			});
+		</script>
+	</head>
+	<body>
+		<table id="table"></table>
+	</body>
+	</html>
+
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="HTML Binding" src="http://www.igniteui.com/data-source/html-binding" />
+        <link title="OData" src="http://www.igniteui.com/data-source/odata" />
+        <link title="XML Binding" src="http://www.igniteui.com/data-source/xml-binding" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="Using DataSchema" src="http://www.igniteui.com/help/igdatasource-using-dataschema" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[
+                <p>DataSchema コンポーネントは DataSource の Array、JSON および Xml データ オブジェクトの変換を処理します。他のデータ タイプは、DataSource 自身が最も適切に処理できます。DataSchema コンポーネントのその他の例は、<a href="ig.datasource.html">DataSource API マニュアル</a>を参照してください。この API のクラス、オプション、イベント、メソッドおよびテーマの詳細については、上記の関連するタブを参照してください。</p>
+            
+<p>以下のコードは、DataSchema コントロールの初期化方法を示します。</p>
+この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/igdatasource-igdatasource-overview" target="_blank">ここ</a>をクリックしてください。DataSchema コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+      ]]></description>
+      <screenshot src="images/DataSchema.jpg" />
+      <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    
+		<script type="text/javascript">
+			var ds, render, products, arraySchema;
+			render = function (success, error) {
+				if (success) {
+					var resultHtml = $.ig.tmpl("<tr><td>${ProductID}</td><td>${Name}</td><td>${ProductNumber}</td></tr>", ds.dataView());
+					$("#table").html(resultHtml);
+
+				} else {
+					alert(error);
+				}
+			};
+
+			products = [
+				{
+					"ProductID": 1,
+					"Name": "Adjustable Race",
+					"ProductNumber": "AR-5381"
+				},
+				{
+					"ProductID": 2,
+					"Name": "Bearing Ball",
+					"ProductNumber": "BA-8327"
+				}
+			];
+	 
+			arraySchema = new $.ig.DataSchema("array", {
+				fields: [{
+					name: "ProductID",
+					type: "number"
+				}, {
+					name: "Name",
+					type: "string"
+				}, {
+					name: "ProductNumber",
+					type: "string"
+				}]
+			});
+	 
+			$(function () {
+				ds = new $.ig.DataSource({
+					dataSource: products,
+					callback: render,
+					schema: arraySchema
+				});
+	 
+				ds.dataBind();
+			});
+		</script>
+	</head>
+	<body>
+		<table id="table"></table>
+	</body>
+	</html>
+
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="HTML のバインド" src="http://jp.igniteui.com/data-source/html-binding" />
+        <link title="OData" src="http://jp.igniteui.com/data-source/odata" />
+        <link title="XML のバインド" src="http://jp.igniteui.com/data-source/xml-binding" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="DataSchema の使用" src="http://jp.igniteui.com/help/igdatasource-using-dataschema" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+  </dependencies>
+  <options>
+    <option name="schema" type="object" defValue="{}">
+      <description>
+        <en>The $.ig.DataSchema handles transformations for Array, JSON and Xml data objects.<![CDATA[<br/>]]>		If your data is in any other format and/or needs to be additionally worked on, please pass it through $.ig.DataSource first.<![CDATA[<br/>]]>		Eg: When you need to fetch the data remotely, or when it is stored in a string and needs to be evaluated first.</en>
+        <ja>$.ig.DataSchema は、Array、JSON、Xml、およびデータ オブジェクトの変換を処理します。<![CDATA[<br/>]]>		データがその他の形式の場合、および/または追加作業が必要になる場合は、それをまず $.ig.DataSource に渡してください。<![CDATA[<br/>]]>		例: リモートでデータをフェッチする必要がある場合、またはデータが文字列に含まれており、まず評価する必要がある場合。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      var xmlSchema = new $.ig.DataSchema(
+        "xml", 
+            {fields:[ 
+                {name : "FirstName", xpath: "generalInfo/@firstName"}, 
+                {name : "LastName", xpath : "generalInfo/@lastName"}, 
+                {name : "Email",  xpath : "generalInfo"} ], 
+                searchField:"//person"
+            }
+        ); 
+      ]]></codeSamples>
+      <children>
+        <option name="fields" type="object" elementType="object" defValue="[]">
+          <description>
+            <en>A list of field definitions specifying the schema of the data source. Field objects description: {name, [type], [xpath]}<![CDATA[<br/>]]>			returnType="array".</en>
+            <ja>データ ソースのスキーマを指定するフィールド定義のリスト。フィールド オブジェクトの説明: {name, [type], [xpath]}。<![CDATA[<br/>]]>			returnType="array"</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+    var xmlSchema = new $.ig.DataSchema(
+        "xml", 
+            {fields:[ 
+                {name : "FirstName", xpath: "generalInfo/@firstName"}, 
+                {name : "LastName", xpath : "generalInfo/@lastName"}, 
+                {name : "Email",  xpath : "generalInfo"} ], 
+                searchField:"//person"
+            }
+        ); 
+          ]]></codeSamples>
+          <children>
+            <option name="mapper" type="enumeration" defValue="">
+              <choices>
+              </choices>
+              <description>
+                <en>This option is applicable only for fields with fieldDataType="object". Reference to a function (string or function) that can be used for complex data extraction from the data records, whose return value will be used for all data operations associated with this field.</en>
+                <ja>このオプションは、fieldDataType="object" のフィールドのみ適用できます。戻り値がこのフィールドに関連するすべてのデータ操作で使用されるデータ レコードからの複合データ抽出のために使用される関数 (文字列または関数) への参照。</ja>
+              </description>
+              <codeSamples><![CDATA[ 
+                var xmlSchema = new $.ig.DataSchema(
+                    "xml",
+                        {fields: [
+                            {name: "ID", type: "number"}, 
+                            {name: "Name", type: "number"}, 
+                            {name: "Price", type: "string"},
+                            {name: "Category", type: "object", mapper: function (record) {
+                                return record.Category.Name;
+                              }
+                            }]
+                        }
+                   );
+              ]]></codeSamples>
+            </option>
+            <option name="name" type="string" defValue="">
+              <description>
+                <en>Name of the field.</en>
+                <ja>フィールドの名前。</ja>
+              </description>
+              <codeSamples><![CDATA[ 
+                var xmlSchema = new $.ig.DataSchema(
+                    "xml",
+                        {fields: [
+                            {name: "ID", type: "number"}, 
+                            {name: "Name", type: "number"}, 
+                            {name: "Price", type: "string"} ]
+                        }
+                   );
+              ]]></codeSamples>
+            </option>
+            <option name="type" type="enumeration" defValue="">
+              <choices>
+                <type name="string">
+                  <description>
+                    <en />
+                    <ja />
+                  </description>
+                </type>
+                <type name="number">
+                  <description>
+                    <en />
+                    <ja />
+                  </description>
+                </type>
+                <type name="bool">
+                  <description>
+                    <en />
+                    <ja />
+                  </description>
+                </type>
+                <type name="date">
+                  <description>
+                    <en />
+                    <ja />
+                  </description>
+                </type>
+                <type name="object">
+                  <description>
+                    <en />
+                    <ja />
+                  </description>
+                </type>
+              </choices>
+              <description>
+                <en>data type of the field						string
+						number
+						bool
+						date
+						object.</en>
+                <ja>フィールドのデータ型。string、number、bool、date、または object です。</ja>
+              </description>
+              <codeSamples><![CDATA[ 
+              var xmlSchema = new $.ig.DataSchema(
+                  "xml",
+                     {fields: [
+                          {name: "ID", type: "number"}, 
+                          {name: "Name", type: "number"}, 
+                          {name: "Price", type: "string"},
+                          {name: "OrderDate", type: "date"},
+                          {name: "Delivered", type: "bool"},
+                          {name: "Category", type: "object", mapper: function (record) {
+                             return record.Category.Name;
+                           }
+                         }]
+                     }
+                  );
+              ]]></codeSamples>
+            </option>
+            <option name="xpath" type="string" defValue="">
+              <description>
+                <en>The XPath expression to map the node to the field.</en>
+                <ja>ノードをフィールドにマップするための XPath 式。</ja>
+              </description>
+              <codeSamples><![CDATA[ 
+              var xmlSchema = new $.ig.DataSchema(
+                  "xml", 
+                      {fields:[ 
+                          {name : "ID", xpath: "generalInfo/@ID"}, 
+                          {name : "Name", xpath : "generalInfo/@Name"}, 
+                          {name : "Email",  xpath : "generalInfo/@Email""} ]
+                      }
+                  ); 
+              ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="outputResultsName" type="string" defValue="null">
+          <description>
+            <en>This is the property in the resulting object where actual resulting records will be put. (So the result will not be array but an object if this is defined), after the potential data source transformation.</en>
+            <ja>これは、実際の結果レコードが配置される結果オブジェクト内のプロパティです。(つまり、これが定義される場合、結果は配列ではなくオブジェクトです)、潜在的なデータ ソース変換の後。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+          var arrayOfObjectsSchema = new $.ig.DataSchema(
+                "array", 
+                { outputResultsName: 
+                    "res_data", fields:[ 
+                        {name: "make", type: "string"}, 
+                        {name: "model", type: "string"}, 
+                        {name: "year", type: "number"} 
+                    ]
+                } 
+            );  
+            ]]></codeSamples>
+        </option>
+        <option name="searchField" type="string" defValue="null">
+          <description>
+            <en>This is the property (path) in the data source where the records are located.</en>
+            <ja>これは、レコードが配置されるデータ ソース内のプロパティ (パス) です。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+              var xmlSchema = new $.ig.DataSchema(
+        "xml", 
+            {fields:[ 
+                {name : "FirstName", xpath: "generalInfo/@firstName"}, 
+                {name : "LastName", xpath : "generalInfo/@lastName"}, 
+                {name : "Email",  xpath : "generalInfo"} ], 
+                searchField:"//person"
+            }
+        ); ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.DataSchema" isConstructor="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+        var xmlSchema = new $.ig.DataSchema(
+            "xml", 
+                {fields:[ 
+                    {name : "FirstName", xpath: "generalInfo/@firstName"}, 
+                    {name : "LastName", xpath : "generalInfo/@lastName"}, 
+                    {name : "Email",  xpath : "generalInfo"} ], 
+                    searchField:"//person"
+                }
+            ); 
+            ]]></codeSamples>
+      <param name="type" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="options" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="fields">
+      <description>
+        <en>Type="array" A list of field definitions specifying the schema of the data source.<![CDATA[<br/>]]>			Field objects description: {fieldName, [fieldDataType], [fieldXPath]}.</en>
+        <ja>Type="array" データ ソースのスキーマを指定するフィールド定義のリスト。フィールド オブジェクトの説明: {fieldName, [fieldDataType], [fieldXPath]}。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      var xmlSchema = new $.ig.DataSchema(
+		"xml", 
+			{fields:[ 
+				{name : "FirstName", xpath: "generalInfo/@firstName"}, 
+				{name : "LastName", xpath : "generalInfo/@lastName"}, 
+				{name : "Email",  xpath : "generalInfo"} ], 
+				searchField:"//person"
+			}
+		); 
+					    
+		var fields = xmlSchema.fields();
+     ]]></codeSamples>
+    </method>
+    <method name="isEmpty">
+      <description>
+        <en>Specifies if the object is null, undefined, or an empty string.</en>
+        <ja>オブジェクトが null、未定義、空の文字列かどうかを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      var arrayOfObjectsSchema = new $.ig.DataSchema("array", { 
+          outputResultsName: "res_data", 
+          fields:[ 
+              {
+                  name: "make", 
+                  type: "string"
+              }, 
+              {
+                  name: "model", 
+                  type: "string"
+              }
+          ]
+      }); 
+   
+      var result = arrayOfObjectsSchema.isEmpty(obj);
+      ]]></codeSamples>
+      <param name="o" type="object" optional="false">
+        <en>			the object to check for being empty.</en>
+        <ja>			空かどうかを確認するオブジェクト。</ja>
+      </param>
+    </method>
+    <method name="isObjEmpty">
+      <description>
+        <en>Specifies if the object has custom properties or not.</en>
+        <ja>オブジェクトにカスタム プロパティがあるかどうかを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      var arrayOfObjectsSchema = new $.ig.DataSchema("array", { 
+          outputResultsName: "res_data", 
+          fields:[ 
+              {
+                  name: "make", 
+                  type: "string"
+              }, 
+              {
+                  name: "model", 
+                  type: "string"
+              }
+          ]
+      }); 
+   
+      var result = arrayOfObjectsSchema.isObjEmpty(obj);
+      ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>			the object to check for presence or lack of custom properties.</en>
+        <ja>			カスタム プロパティがあるかどうかを確認するオブジェクト。</ja>
+      </param>
+    </method>
+    <method name="transform">
+      <description>
+        <en>Performs a transformation on the schema so that the resulting data matches the schema.</en>
+        <ja>結果のデータがスキーマと一致するためにスキーマで変換を実行します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+          var arrayOfObjectsSchema = new $.ig.DataSchema("array", { 
+                outputResultsName: "res_data", 
+                fields:[ 
+                    {
+                        name: "make", 
+                        type: "string"
+                    }, 
+                    {
+                        name: "model", 
+                        type: "string"
+                    }
+                ]
+            }); 
+            
+            var data = arrayOfObjectsSchema.transform(arrayOfObjects);
+      ]]></codeSamples>
+      <param name="data" type="object" optional="false">
+        <en>			the data to transform.</en>
+        <ja>			変換するデータ。</ja>
+      </param>
+      <returns returnType="object">
+        <en>			the transformed data.</en>
+        <ja>			変換されたデータ。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

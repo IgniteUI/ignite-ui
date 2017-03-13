@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormattedTextFont" version="">
+  <overview>
+    <en>
+      <description>Controls the formatting of a range of characters in FormattedText.</description>
+      <remarks><![CDATA[<p class="body">
+    The formatting of the string is controlled in a similar fashion as it would be in Microsoft Excel. In Excel, the user
+    must select a portion of the text and set the various formatting properties of that selected text. 
+    </p>
+    <p class="body">
+    With the FormattedText, a portion of the string is "selected" by calling either 
+    GetFont(int) or GetFont(int,int). 
+    Formatting properties are then set on the returned FormattedTextFont and all characters in the font's 
+    selection range are given these properties.
+    </p>
+    <p class="body">
+    Getting the formatting properties of a FormattedTextFont will return the formatting of the first character 
+    in font's selection range. 
+    </p>]]></remarks>
+      <seealsos />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>FormattedText に含まれる一定範囲の文字に関する書式を制御します。</description>
+      <remarks><![CDATA[<p class="body">
+    文字列の書式は、Microsoft Excel と同様の方式で制御されます。Excel では、ユーザーはテキストの一部分を選択し、選択したテキストのさまざまな書式プロパティを設定します。 
+    </p>
+    <p class="body">
+    FormattedText では、文字列の一部分は GetFont(int) または GetFont(int,int) で呼び出すことによって選択されます。 
+    その後、返された FormattedTextFont に対して書式のプロパティが設定され、こうしたプロパティはフォントの選択範囲に含まれるすべての文字に設定されます。
+    </p>
+    <p class="body">
+    FormattedTextFont の書式設定プロパティを取得すると、フォントの選択範囲にある最初の文字の書式が返されます。 
+    </p>]]></remarks>
+      <seealsos />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="formattedText">
+      <description>
+        <en>Gets the FormattedText which is controlled by this font.</en>
+        <ja>このフォントによって制御される FormattedText を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FormattedText">
+        <en>The FormattedText which is controlled by this font.</en>
+        <ja>このフォントによって制御される FormattedText。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

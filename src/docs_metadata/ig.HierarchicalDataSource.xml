@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.HierarchicalDataSource" version="">
+  <overview>
+    <en>
+      <description>
+      The HierarchicalDataSource extends the DataSource class and provides functionality for creating a hierarchical view of multiple flat datasources.
+  </description>
+      <screenshot src="images/HierarchicalDataSource.jpg" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>HierarchicalDataSource は DataSource クラスを拡張し、複数のフラット データソースの階層ビューを作成するための機能を提供します。</description>
+      <screenshot src="images/HierarchicalDataSource.jpg" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+  </dependencies>
+  <options>
+    <option name="settings" type="object" defValue="{}">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="autogenerate" type="bool" defValue="false">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="callback" type="object" defValue="null">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="callee" type="object" defValue="null">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="data" type="array" elementType="object" defValue="[]">
+          <description>
+            <en />
+            <ja />
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="dataBinding" type="object" defValue="null">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="dataBound" type="object" defValue="null">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="dataSource" type="object" defValue="null">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="defaultChildrenDataProperty" type="string" defValue="children">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="filtering" type="object" defValue="{}">
+          <description>
+            <en />
+            <ja />
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="initialDataBindDepth" type="number" defValue="0">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="localSchemaTransform" type="bool" defValue="true">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="maxDataBindDepth" type="number" defValue="-1">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="odata" type="bool" defValue="false">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="paging" type="object" defValue="{}">
+          <description>
+            <en />
+            <ja />
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="requestType" type="string" defValue="GET">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="responseContentType" type="object" defValue="null">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="responseDataType" type="object" defValue="null">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="schema" type="object" elementType="object" defValue="[]">
+          <description>
+            <en>All of the rest - paging, sorting, filtering, can be defined in the layouts definition, which will "override" the parent defs<![CDATA[<br/>]]>			IMPORTANT:  if there is no paging, sorting or filtering, an instance of $.ig.DataSource won't be created for child row islands.</en>
+            <ja />
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="sorting" type="object" defValue="{}">
+          <description>
+            <en />
+            <ja />
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="type" type="string" defValue="unknown">
+          <description>
+            <en>Other options.</en>
+            <ja />
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="urlParamsEncoded" type="object" defValue="null">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="urlParamsEncoding" type="object" defValue="null">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.HierarchicalDataSource" isConstructor="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="dataAt">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="path" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="keyspath" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="dataBind">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="callback" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="callee" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="root">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</class>

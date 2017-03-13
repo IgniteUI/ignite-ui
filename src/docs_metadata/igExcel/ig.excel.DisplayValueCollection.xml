@@ -1,0 +1,252 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DisplayValueCollection" version="">
+  <overview>
+    <en>
+      <description>A collection of display text values.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="0" />
+        <seealso type="ig.excel.FixedValuesFilter" method="displayValues" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>表示テキストの値のコレクション。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="0" />
+        <seealso type="ig.excel.FixedValuesFilter" method="displayValues" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>
+        <en>Adds a display text value to the collection.</en>
+        <ja>このコレクションに表示テキスト値を追加します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>item is null or empty.</en>
+          <ja>項目は null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>item matches another value in the collection. Values are compared case-insensitively.</en>
+          <ja>項目はこのコレクションに含まれる別の値に一致します。値は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="string" optional="false">
+        <en>The display text value to add to the collection.</en>
+        <ja>このコレクションに追加する表示テキスト値。</ja>
+      </param>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Clears the collection.</en>
+        <ja>コレクションを消去します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The collection is owned by a <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> which only allowed the values in the collection.
+    Clearing the collection would prevent the filter from including any values, which is not allowed for a FixedValuesFilter.]]></en>
+          <ja><![CDATA[コレクションは、そのコレクション内の値のみを許可した <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> によって所有されます。
+    コレクションをクリアするとフィルターが値を含まないようにします。これは FixedValuesFilter には許可されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>
+        <en>Determines whether the specified value is in the collection.</en>
+        <ja>指定した値がこのコレクションに含まれているかどうかを調べます。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Display text values are compared case-insensitively.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    表示テキストの値は大文字と小文字を区別せずに比較されます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="string" optional="false">
+        <en>The display text value to find in the collection.</en>
+        <ja>このコレクションに含まれているかどうかを調べたい表示テキスト値。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en />
+        <ja />
+      </returns>
+    </method>
+    <method name="count">
+      <description>
+        <en>Gets the number of display text values in the collection.</en>
+        <ja>このコレクションに含まれている表示テキスト値の数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="indexOf">
+      <description>
+        <en>Gets the index of the specified display text value in the collection.</en>
+        <ja>このコレクション内における指定した表示テキスト値のインデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="string" optional="false">
+        <en>The display text value to find in the collection.</en>
+        <ja>このコレクションに含まれているかどうかを調べたい表示テキスト値。</ja>
+      </param>
+      <returns returnType="number">
+        <en>The 0-based index of the specified display text value in the collection or -1 if the item is not in the collection.</en>
+        <ja>このコレクション内における指定した表示テキスト値の 0 から始まるインデックスが返されます。指定した項目がこのコレクションに含まれていない場合は -1 が返されます。</ja>
+      </returns>
+    </method>
+    <method name="insert">
+      <description>
+        <en>Inserts a display text value into the collection.</en>
+        <ja>このコレクションに表示テキスト値を挿入します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>item is null or empty.</en>
+          <ja>項目は null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>item matches another value in the collection. Values are compared case-insensitively.</en>
+          <ja>項目はこのコレクションに含まれる別の値に一致します。値は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a>.]]></en>
+          <ja><![CDATA[index が、0 未満、または <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a> を超える値です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index where the value should be inserted.</en>
+        <ja>値の挿入位置を表す 0 から始まるインデックス。</ja>
+      </param>
+      <param name="item" type="string" optional="false">
+        <en>The display text value to insert into the collection.</en>
+        <ja>このコレクションに挿入する表示テキストの値。</ja>
+      </param>
+    </method>
+    <method name="item" overloadId="0">
+      <description>
+        <en>Gets the display text value at the specified index.</en>
+        <ja>指定したインデックスにある表示テキストの値を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned matches another value in the collection. Values are compared case-insensitively.</en>
+          <ja>割り当てられた値はこのコレクションに含まれる別の値に一致します。値は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index of the value to get or set.</en>
+        <ja>取得または設定する値の 0 から始まるインデックス。</ja>
+      </param>
+    </method>
+    <method name="item" overloadId="1">
+      <description>
+        <en>Sets the display text value at the specified index.</en>
+        <ja>指定したインデックスにある表示テキストの値を設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned matches another value in the collection. Values are compared case-insensitively.</en>
+          <ja>割り当てられた値はこのコレクションに含まれる別の値に一致します。値は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index of the value to get or set.</en>
+        <ja>取得または設定する値の 0 から始まるインデックス。</ja>
+      </param>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="remove">
+      <description>
+        <en>Removes a display text value from the collection.</en>
+        <ja>このコレクションから表示テキスト値を削除します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Display text values are compared case-insensitively.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    表示テキストの値は大文字と小文字を区別せずに比較されます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="string" optional="false">
+        <en>The display text value to remove from the collection.</en>
+        <ja>このコレクションから削除する表示テキスト値。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the value was found and removed; False otherwise.</en>
+        <ja>指定した値が見つかり削除された場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="removeAt">
+      <description>
+        <en>Removes the display text value at the specified index.</en>
+        <ja>指定したインデックスにある表示テキストの値を削除します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[This operation removes the last item in the collection and it is owned by a <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> which only 
+    allowed the values in the collection. Clearing the collection would prevent the filter from including any values, which 
+    is not allowed for a FixedValuesFilter.]]></en>
+          <ja><![CDATA[この操作はコレクション内の最後の項目を削除し、コレクション内の値のみを許可した <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> によって所有されます。コレクションをクリアするとフィルターが値を含まないようにします。これは FixedValuesFilter には許可されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index of the value to remove.</en>
+        <ja>削除する値の 0 から始まるインデックス。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

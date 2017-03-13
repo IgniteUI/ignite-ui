@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ArgumentOutOfRangeExceptionExtension" version="">
+  <overview>
+    <en>
+      <description>Extend the class ArgumentOutOfRangeException to add a constructor</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>コンストラクターを追加するのに ArgumentOutOfRangeException クラスを拡張します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ArgumentOutOfRangeExceptionExtension" isConstructor="true" overloadId="0">
+      <description>
+        <en><![CDATA[Initializes a new instance of the <a href="ig.excel.ArgumentOutOfRangeExceptionExtension.html">ArgumentOutOfRangeExceptionExtension</a> class.]]></en>
+        <ja><![CDATA[<a href="ig.excel.ArgumentOutOfRangeExceptionExtension.html">ArgumentOutOfRangeExceptionExtension</a> クラスの新しいインスタンスを初期化します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paramName" type="string" optional="true">
+        <en>Name of the param.</en>
+        <ja>パラメーターの名。</ja>
+      </param>
+      <param name="message" type="string" optional="true">
+        <en>The error message that explains the reason for the exception.</en>
+        <ja>例外の理由を説明するエラー メッセージ。</ja>
+      </param>
+    </method>
+    <method name="ig.excel.ArgumentOutOfRangeExceptionExtension" isConstructor="true" overloadId="1">
+      <description>
+        <en><![CDATA[Initializes a new instance of the <a href="ig.excel.ArgumentOutOfRangeExceptionExtension.html">ArgumentOutOfRangeExceptionExtension</a> class.]]></en>
+        <ja><![CDATA[<a href="ig.excel.ArgumentOutOfRangeExceptionExtension.html">ArgumentOutOfRangeExceptionExtension</a> クラスの新しいインスタンスを初期化します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paramName" type="string" optional="false">
+        <en>Name of the parameter.</en>
+        <ja>パラメーター名。</ja>
+      </param>
+      <param name="value" type="object" optional="false">
+        <en>The value of the parameter.</en>
+        <ja>パラメーター値。</ja>
+      </param>
+      <param name="message" type="string" optional="false">
+        <en>The error message that explains the reason for the exception.</en>
+        <ja>例外の理由を説明するエラー メッセージ。</ja>
+      </param>
+    </method>
+    <method name="ig.excel.ArgumentOutOfRangeExceptionExtension" isConstructor="true" overloadId="2">
+      <description>
+        <en><![CDATA[Initializes a new instance of the <a href="ig.excel.ArgumentOutOfRangeExceptionExtension.html">ArgumentOutOfRangeExceptionExtension</a> class.]]></en>
+        <ja><![CDATA[<a href="ig.excel.ArgumentOutOfRangeExceptionExtension.html">ArgumentOutOfRangeExceptionExtension</a> クラスの新しいインスタンスを初期化します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="false">
+        <en>The error message that explains the reason for the exception.</en>
+        <ja>例外の理由を説明するエラー メッセージ。</ja>
+      </param>
+      <param name="innerException" type="ig.Error" optional="false">
+        <en>The exception that is the cause of the current exception. If the innerException parameter is not a null reference (Nothing in Visual Basic), the current exception is raised in a catch block that handles the inner exception.</en>
+        <ja>現在の例外の原因である例外。innerException パラメーターが null (Visual Basic では Nothing) 参照ではない場合、現在の例外は内部例外を処理する Catch ブロックで発生されます。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

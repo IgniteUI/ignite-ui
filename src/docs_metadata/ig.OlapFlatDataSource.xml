@@ -1,0 +1,963 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.OlapFlatDataSource" version="">
+  <overview>
+    <en>
+      <description>
+      The igOlapFlatDataSource component enables multi-dimensional (OLAP-like) analysis to be performed on flat data collections. Given a data collection or an igDataSource™ instance and based on the user configuration, it extracts the necessary metadata in order to create dimensions of hierarchies and measures. The igOlapFlatDataSource component also performs calculations and aggregates data as requested using the component’s API directly or through one or more of the Ignite UI widgets capable of visualizing and interacting with OLAP data, e.g. igPivotView™ or igPivotGrid™.
+    </description>
+      <screenshot src="images/igOlapFlatDataSource.png" />
+      <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        var data =
+                [{ "ProductCategory": "Clothing", "UnitPrice": 12.81, "SellerName": "Stanley Brooker", "Country": "Bulgaria", "City": "Plovdiv", "Date": "01/01/2012", "UnitsSold": 282 },
+                { "ProductCategory": "Clothing", "UnitPrice": 49.57, "SellerName": "Elisa Longbottom", "Country": "US", "City": "New York", "Date": "01/05/2013", "UnitsSold": 296 },
+                { "ProductCategory": "Bikes", "UnitPrice": 3.56, "SellerName": "Lydia Burson", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "01/06/2011", "UnitsSold": 68 },
+                { "ProductCategory": "Accessories", "UnitPrice": 85.58, "SellerName": "David Haley", "Country": "UK", "City": "London", "Date": "04/07/2012", "UnitsSold": 293 },
+                { "ProductCategory": "Components", "UnitPrice": 18.13, "SellerName": "John Smith", "Country": "Japan", "City": "Yokohama", "Date": "12/08/2012", "UnitsSold": 240 },
+                { "ProductCategory": "Clothing", "UnitPrice": 68.33, "SellerName": "Larry Lieb", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "05/12/2011", "UnitsSold": 456 },
+                { "ProductCategory": "Components", "UnitPrice": 16.05, "SellerName": "Walter Pang", "Country": "Bulgaria", "City": "Sofia", "Date": "02/19/2013", "UnitsSold": 492 }];
+
+        $(function () {
+            // create the OlapFlatDataSource instance
+            var dataSource = new $.ig.OlapFlatDataSource({
+                dataSource: data,
+                metadata: {
+                    cube: {
+                        name: "Sales",
+                        caption: "Sales",
+                        measuresDimension: {
+                            caption: "Measures",
+                            measures: [ //for each measure, name and aggregator are required
+                                {
+                                    caption: "Units Sold", name: "UnitsSold",
+                                    // returns a function that will be used as sum aggregatro on the 'UnitsSold property' of the data objects
+                                    aggregator: $.ig.OlapUtilities.prototype.sumAggregator('UnitsSold')
+                                }]
+                        },
+                        dimensions: [ // for each dimension name and hierarchies are required
+                            {
+                                caption: "Seller", name: "Seller", hierarchies: [{
+                                    caption: "Seller", name: "Seller", levels: [
+                                        {
+                                            name: "AllSellers", caption: "All Sellers",
+                                            memberProvider: function (item) { return "All Sellers"; }
+                                        },
+                                        {
+                                            name: "SellerName", caption: "Seller",
+                                            memberProvider: function (item) { return item.SellerName; }
+                                        }]
+                                }]
+                            },
+                            {
+                                caption: "Date", name: "Date", /*displayFolder: "Folder1\\Folder2",*/ hierarchies: [
+                                    $.ig.OlapUtilities.prototype.getDateHierarchy(
+                                        "Date", // the source property name
+                                        ["year", "quarter", "month", "date"], // the date parts for which levels will be generated (optional)
+                                        "Dates", // The name for the hierarchy (optional)
+                                        "Date", // The caption for the hierarchy (optional)
+                                        ["Year", "Quarter", "Month", "Day"], // the captions for the levels (optional)
+                                        "All Periods") // the root level caption (optional)
+                                ]
+                            }
+                        ]
+                    }
+                },
+                // Preload hiearhies for the rows, columns, filters and measures
+                rows: "[Date].[Dates]",
+                columns: "[Seller].[Seller]",
+                measures: "[Measures].[UnitsSold]"
+
+            });
+
+            $('#pivotView').igPivotView({
+                dataSource: dataSource
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="pivotView"></div>
+</body>
+</html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <link title="Binding to Flat Data Source" src="http://www.infragistics.com/products/jquery/sample/pivot-view/binding-to-flat-data-source" />
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igOlapFlatDataSource Overview" src="http://www.igniteui.com/help/igolapflatdatasource-overview" />
+        <link title="igDataSource Overview" src="http://www.igniteui.com/help/igdatasource-igdatasource" />
+        <link title="igPivotView Overview" src="http://www.igniteui.com/help/igpivotview-overview" />
+        <link title="igPivotGrid Overview" src="http://www.igniteui.com/help/igpivotgrid-overview" />
+        <link title="igPivotDataSelector Overview" src="http://www.igniteui.com/help/igpivotdataselector-overview" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>igOlapFlatDataSource コンポーネントは、フラット データ コレクションで処理するための複数多次元 (OLAP スタイル) 解析を有効にします。データ コレクションまたは igDataSource™ インスタンスの場合、ユーザー構成に基づいて階層のディメンションおよびメジャーを作成するために必要なメタデータを抽出します。igOlapFlatDataSource コンポーネントは、コンポーネントの API を直接使用、または OLAP データの視覚化および対話が可能な 1 つ以上の Ignite UI ウィジェットを介して、要求に応じてデータの計算および集計を実行します (igPivotView™ または igPivotGrid™ など)。</description>
+      <screenshot src="images/igOlapFlatDataSource.png" />
+      <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        var data =
+                [{ "ProductCategory": "Clothing", "UnitPrice": 12.81, "SellerName": "Stanley Brooker", "Country": "Bulgaria", "City": "Plovdiv", "Date": "01/01/2012", "UnitsSold": 282 },
+                { "ProductCategory": "Clothing", "UnitPrice": 49.57, "SellerName": "Elisa Longbottom", "Country": "US", "City": "New York", "Date": "01/05/2013", "UnitsSold": 296 },
+                { "ProductCategory": "Bikes", "UnitPrice": 3.56, "SellerName": "Lydia Burson", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "01/06/2011", "UnitsSold": 68 },
+                { "ProductCategory": "Accessories", "UnitPrice": 85.58, "SellerName": "David Haley", "Country": "UK", "City": "London", "Date": "04/07/2012", "UnitsSold": 293 },
+                { "ProductCategory": "Components", "UnitPrice": 18.13, "SellerName": "John Smith", "Country": "Japan", "City": "Yokohama", "Date": "12/08/2012", "UnitsSold": 240 },
+                { "ProductCategory": "Clothing", "UnitPrice": 68.33, "SellerName": "Larry Lieb", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "05/12/2011", "UnitsSold": 456 },
+                { "ProductCategory": "Components", "UnitPrice": 16.05, "SellerName": "Walter Pang", "Country": "Bulgaria", "City": "Sofia", "Date": "02/19/2013", "UnitsSold": 492 }];
+
+        $(function () {
+            // create the OlapFlatDataSource instance
+            var dataSource = new $.ig.OlapFlatDataSource({
+                dataSource: data,
+                metadata: {
+                    cube: {
+                        name: "Sales",
+                        caption: "Sales",
+                        measuresDimension: {
+                            caption: "Measures",
+                            measures: [ //for each measure, name and aggregator are required
+                                {
+                                    caption: "Units Sold", name: "UnitsSold",
+                                    // returns a function that will be used as sum aggregatro on the 'UnitsSold property' of the data objects
+                                    aggregator: $.ig.OlapUtilities.prototype.sumAggregator('UnitsSold')
+                                }]
+                        },
+                        dimensions: [ // for each dimension name and hierarchies are required
+                            {
+                                caption: "Seller", name: "Seller", hierarchies: [{
+                                    caption: "Seller", name: "Seller", levels: [
+                                        {
+                                            name: "AllSellers", caption: "All Sellers",
+                                            memberProvider: function (item) { return "All Sellers"; }
+                                        },
+                                        {
+                                            name: "SellerName", caption: "Seller",
+                                            memberProvider: function (item) { return item.SellerName; }
+                                        }]
+                                }]
+                            },
+                            {
+                                caption: "Date", name: "Date", /*displayFolder: "Folder1\\Folder2",*/ hierarchies: [
+                                    $.ig.OlapUtilities.prototype.getDateHierarchy(
+                                        "Date", // the source property name
+                                        ["year", "quarter", "month", "date"], // the date parts for which levels will be generated (optional)
+                                        "Dates", // The name for the hierarchy (optional)
+                                        "Date", // The caption for the hierarchy (optional)
+                                        ["Year", "Quarter", "Month", "Day"], // the captions for the levels (optional)
+                                        "All Periods") // the root level caption (optional)
+                                ]
+                            }
+                        ]
+                    }
+                },
+                // Preload hiearhies for the rows, columns, filters and measures
+                rows: "[Date].[Dates]",
+                columns: "[Seller].[Seller]",
+                measures: "[Measures].[UnitsSold]"
+
+            });
+
+            $('#pivotView').igPivotView({
+                dataSource: dataSource
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="pivotView"></div>
+</body>
+</html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <link title="フラット データ ソースへのバインド" src="http://jp.igniteui.com/pivot-view/binding-to-flat-data-source" />
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igOlapFlatDataSource の概要" src="http://jp.igniteui.com/help/igolapflatdatasource-overview" />
+        <link title="igDataSource の概要" src="http://jp.igniteui.com/help/igdatasource-igdatasource" />
+        <link title="igPivotView 概要" src="http://jp.igniteui.com/help/igpivotview-overview" />
+        <link title="igPivotGrid 概要" src="http://jp.igniteui.com/help/igpivotgrid-overview" />
+        <link title="igPivotDataSelector 概要" src="http://jp.igniteui.com/help/igpivotdataselector-overview" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="options" type="object" defValue="{}">
+      <description>
+        <en>A javascript object containing the data souce configuration options as properties.</en>
+        <ja>プロパティとしてデータソース構成オプションを含む javascript オブジェクト。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="columns" type="string" defValue="null">
+          <description>
+            <en>A list of hierarchy names separated by comma (,). These will be the hierarchies in the columns of the data source.</en>
+            <ja>コンマ (,) で区切られた階層名のリスト。データ ソースの列に階層ができます。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="dataSource" type="object" defValue="null">
+          <description>
+            <en>Optional="true" Specifies any valid data source accepted by $.ig.DataSource, or an instance of an $.ig.DataSource itself.</en>
+            <ja>$.ig.DataSource が受け入れる任意の有効なデータ ソース、または $.ig.DataSource 自身のインスタンスにすることができます。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="dataSourceType" type="string" defValue="null">
+          <description>
+            <en>Optional="true" Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.</en>
+            <ja>Optional="true" データ ソースの種類 (json など) を明示的に設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="dataSourceUrl" type="string" defValue="null">
+          <description>
+            <en>Optional="true" Specifies a remote URL accepted by $.ig.DataSource in order to request data from it.</en>
+            <ja>Optional="true" URL からデータを要求するために $.ig.DataSource が受け取るリモート URL を指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="filters" type="string" defValue="null">
+          <description>
+            <en>A list of hierarchy names separated by comma (,). These will be hierarchies in the filters of the data source.</en>
+            <ja>コンマ (,) で区切られた階層名のリスト。データ ソースのフィルターに階層ができます。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="measures" type="string" defValue="null">
+          <description>
+            <en>A list of measure names separated by comma (,). These will be the measures of the data source.</en>
+            <ja>コンマ (,) で区切られたメジャー名のリスト。データ ソースのメジャーになります。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="metadata" type="object" defValue="{}">
+          <description>
+            <en>Optional="false" An object containing processing instructions for the $.ig.DataSource data.</en>
+            <ja>Optional="false" $.ig.DataSource データの処理命令を含むオブジェクト。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+          <children>
+            <option name="cube" type="object" defValue="{}">
+              <description>
+                <en>Optional="false" Metadata used for the creation of the cube.</en>
+                <ja>Optional="false" キューブの作成に使用されるメタデータ。</ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+              <children>
+                <option name="caption" type="string" defValue="null">
+                  <description>
+                    <en>A caption for the cube.</en>
+                    <ja>キューブのキャプション。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                </option>
+                <option name="dimensions" type="array" elementType="object" defValue="[]">
+                  <description>
+                    <en>An array of dimension metadata objects.</en>
+                    <ja>ディメンション メタデータ オブジェクトの配列。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                  <children>
+                    <option name="caption" type="string" defValue="null">
+                      <description>
+                        <en>A caption for the dimension.</en>
+                        <ja>ディメンションのキャプション。</ja>
+                      </description>
+                      <codeSamples><![CDATA[  ]]></codeSamples>
+                    </option>
+                    <option name="hierarchies" type="array" elementType="object" defValue="[]">
+                      <description>
+                        <en>An array of hierarchy metadata objects.</en>
+                        <ja>階層メタデータ オブジェクトの配列。</ja>
+                      </description>
+                      <codeSamples><![CDATA[  ]]></codeSamples>
+                      <children>
+                        <option name="caption" type="string" defValue="null">
+                          <description>
+                            <en>A caption for the hierarchy.</en>
+                            <ja>階層のキャプション。</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                        </option>
+                        <option name="displayFolder" type="string" defValue="null">
+                          <description>
+                            <en>The path to be used when displaying the hierarchy in the user interface. <![CDATA[<br/>]]>                                Nested folders are indicated by a backslash (\). <![CDATA[<br/>]]>                                The folder hierarchy will appear under parent dimension node.</en>
+                            <ja>ユーザーインターフェイスで階層を表示する際に使用されるパス。 <![CDATA[<br/>]]>                                入れ子になったフォルダーはバックスラッシュ (\) で示されます。 <![CDATA[<br/>]]>                                フォルダー階層は親ディメンション ノードの下に表示されます。</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                        </option>
+                        <option name="levels" type="array" elementType="object" defValue="[]">
+                          <description>
+                            <en>An array of level metadata objects.</en>
+                            <ja>レベル メタデータ オブジェクトの配列。</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                          <children>
+                            <option name="caption" type="string" defValue="null">
+                              <description>
+                                <en>A caption for the level.</en>
+                                <ja>レベルのキャプション。</ja>
+                              </description>
+                              <codeSamples><![CDATA[  ]]></codeSamples>
+                            </option>
+                            <option name="memberProvider" type="function" defValue="null">
+                              <description>
+                                <en>A function called for each item of the data source array when level members are created.<![CDATA[<br/>]]>                                    Based on the item parameter the function should return a value that will form the $.ig.Member’s name and caption.</en>
+                                <ja>レベル メンバーが作成されたときに、データ ソース配列の各項目のために呼び出される関数。<![CDATA[<br/>]]>                                    項目パラメーターに基づいて、関数は $.ig.Member 名前とキャプションを形成する値を返します。</ja>
+                              </description>
+                              <codeSamples><![CDATA[  ]]></codeSamples>
+                            </option>
+                            <option name="name" type="string" defValue="null">
+                              <description>
+                                <en>Optional="false" A name for the level.<![CDATA[<br/>]]>                                    The unique name of the level is formed using the following pattern:<![CDATA[<br/>]]>                                    {&amp;lt;hierarchy.uniqueName&amp;gt;}.[&amp;lt;levelMetadata.name&amp;gt;].</en>
+                                <ja>Optional="false" レベルの名前。<![CDATA[<br/>]]>                                    以下のパターンを使用して形成するレベルの一意の名前。<![CDATA[<br/>]]>                                    {&lt;hierarchy.uniqueName&gt;}.[&lt;levelMetadata.name&gt;].</ja>
+                              </description>
+                              <codeSamples><![CDATA[  ]]></codeSamples>
+                            </option>
+                          </children>
+                        </option>
+                        <option name="name" type="string" defValue="null">
+                          <description>
+                            <en>Optional="false" A name for the hierarchy.<![CDATA[<br/>]]>                                The unique name of the hierarchy is formed using the following pattern:<![CDATA[<br/>]]>                                [&amp;lt;parentDimension.name&amp;gt;].[&amp;lt;hierarchyMetadata.name&amp;gt;].</en>
+                            <ja>Optional="false" 階層の名前。<![CDATA[<br/>]]>                                以下のパターンを使用して形成する階層の一意の名前。<![CDATA[<br/>]]>                                [&lt;parentDimension.name&gt;].[&lt;hierarchyMetadata.name&gt;].</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                        </option>
+                      </children>
+                    </option>
+                    <option name="name" type="string" defValue="null">
+                      <description>
+                        <en>Optional="false" A unique name for the dimension.</en>
+                        <ja>Optional="false" ディメンションの一意の名前。</ja>
+                      </description>
+                      <codeSamples><![CDATA[  ]]></codeSamples>
+                    </option>
+                  </children>
+                </option>
+                <option name="measuresDimension" type="object" defValue="{}">
+                  <description>
+                    <en>An object providing information about the measures' root node.</en>
+                    <ja>メジャーのルート ノードについての情報を提供するオブジェクト。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                  <children>
+                    <option name="caption" type="string" defValue="null">
+                      <description>
+                        <en>A caption for the measures dimension.<![CDATA[<br/>]]>                            The default value is "Measures".</en>
+                        <ja>メジャー ディメンションのキャプション。<![CDATA[<br/>]]>                            デフォルト値は "Measures" です。</ja>
+                      </description>
+                      <codeSamples><![CDATA[  ]]></codeSamples>
+                    </option>
+                    <option name="measures" type="array" elementType="object" defValue="[]">
+                      <description>
+                        <en>An array of measure metadata objects.</en>
+                        <ja>メジャー メタデータ オブジェクトの配列。</ja>
+                      </description>
+                      <codeSamples><![CDATA[  ]]></codeSamples>
+                      <children>
+                        <option name="aggregator" type="function" defValue="null">
+                          <description>
+                            <en>Optional="false" An aggregator function called when each cell is evaluated.<![CDATA[<br/>]]>                                Returns a value for the cell. If the returned value is null, no cell will be created in for the data source result.</en>
+                            <ja>Optional="false" アグリゲーター関数は、各セルが評価されるときに呼び出されます。<![CDATA[<br/>]]>                                セルの値を返します。返された値が nul の場合、データ ソースの結果にセルは作成されません。</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                        </option>
+                        <option name="caption" type="string" defValue="null">
+                          <description>
+                            <en>A caption for the measure.</en>
+                            <ja>メジャーのキャプション。</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                        </option>
+                        <option name="displayFolder" type="string" defValue="null">
+                          <description>
+                            <en>The path used when displaying the measure in the user interface. Nested folders are indicated by a backslash (\).</en>
+                            <ja>ユーザーインターフェイスで階層を表示する際に使用されるパス。入れ子になったフォルダーはバックスラッシュ (\) で示されます。</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                        </option>
+                        <option name="name" type="string" defValue="null">
+                          <description>
+                            <en>Optional="false" A unique name for the measure.</en>
+                            <ja>Optional="false" メジャーの一意の名前。</ja>
+                          </description>
+                          <codeSamples><![CDATA[  ]]></codeSamples>
+                        </option>
+                      </children>
+                    </option>
+                    <option name="name" type="string" defValue="null">
+                      <description>
+                        <en>A unique name for the measures dimension.<![CDATA[<br/>]]>                            The default value is "Measures". This name is used to create the names of dimensions using the following pattern:<![CDATA[<br/>]]>                            [&amp;lt;measuresDimensionMetadata.name&amp;gt;].[&amp;lt;measureMetadata.name&amp;gt;].</en>
+                        <ja>メジャー ディメンションの一意の名前。<![CDATA[<br/>]]>                            デフォルト値は "Measures" です。この名前は、以下のパターンを使用してディメンションの名前を作成するために使用されます。<![CDATA[<br/>]]>                            [&lt;measuresDimensionMetadata.name&gt;].[&lt;measureMetadata.name&gt;].</ja>
+                      </description>
+                      <codeSamples><![CDATA[  ]]></codeSamples>
+                    </option>
+                  </children>
+                </option>
+                <option name="name" type="string" defValue="null">
+                  <description>
+                    <en>Optional="false" A unique name for the cube.</en>
+                    <ja>Optional="false" キューブの一意の名前。</ja>
+                  </description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                </option>
+              </children>
+            </option>
+          </children>
+        </option>
+        <option name="responseDataKey" type="string" defValue="null">
+          <description>
+            <en>Optional="true" Specifies the name of the property in which data records are held if the response is wrapped.</en>
+            <ja>Optional="true" 応答がラップされるとデータ レコードが保持されるプロパティの名前を指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="responseDataType" type="string" defValue="null">
+          <description>
+            <en>Optional="true" Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.</en>
+            <ja>Optional="true" データ ソースの種類 (json など) を明示的に設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="rows" type="string" defValue="null">
+          <description>
+            <en>A list of hierarchy names separated by comma (,). These will be the hierarchies in the rows of the data source.</en>
+            <ja>コンマ (,) で区切られた階層名のリスト。データ ソースの行に階層ができます。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="addColumnItem">
+      <description>
+        <en>Adds a hierarchy to the columns of the pivot grid.</en>
+        <ja>ピボット グリッドの列に階層を追加します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="columnItem" type="object" optional="false">
+        <en>An object of type $.ig.Hierarchy which is the hierarchy to add in the pivot grid columns.</en>
+        <ja>ピボットグリッド列に追加するための階層であるオブジェクト タイプ $.ig.Hierarchy。</ja>
+      </param>
+    </method>
+    <method name="addFilterItem">
+      <description>
+        <en>Adds a hierarchy to the filter axis of the pivot grid.</en>
+        <ja>ピボット グリッドのフィルター軸に階層を追加します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="filterItem" type="object" optional="false">
+        <en>An object of type $.ig.Hierarchy which is the hierarchy to add.</en>
+        <ja>追加する階層であるタイプ $.ig.Hierarchy のオブジェクト。</ja>
+      </param>
+    </method>
+    <method name="addFilterMember">
+      <description>
+        <en>Adds a member to list of filter members that will be present in result. <![CDATA[<br/>]]>            If a member of given hierarchy is added to this filter list then only those members which are present in this filter list will be present for that hierarchy in the result.</en>
+        <ja>結果のフィルター メンバーのリストにメンバーを追加します。<![CDATA[<br/>]]>特定の階層のメンバーがこのフィルター リストに追加される場合、このフィルター リストにあるメンバーのみは結果の階層にあります。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">
+        <en>The unique name of the hierarchy this member belongs to.</en>
+        <ja>このメンバーが属する階層の一意の名前。</ja>
+      </param>
+      <param name="memberUniqueName" type="string" optional="false">
+        <en>The unique name of the member to be added.</en>
+        <ja>追加するメンバーの一意の名前。</ja>
+      </param>
+    </method>
+    <method name="addMeasureItem">
+      <description>
+        <en>Adds a measure to the measures of the pivot grid.</en>
+        <ja>ピボット グリッドのメジャーにメジャーを追加します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="measureItem" type="object" optional="false">
+        <en>An object of type $.ig.Measure which is the measure to add.</en>
+        <ja>追加する階層であるタイプ $.ig.Measure のオブジェクト。</ja>
+      </param>
+    </method>
+    <method name="addRowItem">
+      <description>
+        <en>Adds a hierarchy to the rows of the pivot grid.</en>
+        <ja>ピボット グリッドの行に階層を追加します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="rowItem" type="object" optional="false">
+        <en>An object of type $.ig.Hierarchy which is the hierarchy to add in the pivot grid rows.</en>
+        <ja>ピボットグリッド行に追加するための階層であるオブジェクト タイプ $.ig.Hierarchy。</ja>
+      </param>
+    </method>
+    <method name="clearPendingChanges">
+      <description>
+        <en>Clears all pending changes since last time the update() method is called.</en>
+        <ja>最後に update() メソッドが呼び出された後のすべての保留中の変更をクリアします。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="collapseTupleMember">
+      <description>
+        <en>Sets a tuple member to be collapsed next time the update() method is called.<![CDATA[<br/>]]>            Calling this method on an already collapsed member does nothing.</en>
+        <ja>次回 update() メソッドが呼び出されると、縮小されるタプル メンバーを設定します。<![CDATA[<br/>]]>すでに縮小されるメンバーでこのメソッドを呼び出しても何もしません。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="axisName" type="string" optional="false">
+        <en>The name of the axis for the tuple.</en>
+        <ja>タプルの軸の名前。</ja>
+      </param>
+      <param name="tupleIndex" type="number" optional="false">
+        <en>The index of the tuple in the axis.</en>
+        <ja>軸のタプルのインデックス。</ja>
+      </param>
+      <param name="memberIndex" type="number" optional="false">
+        <en>The index of the member in the tuple.</en>
+        <ja>タプルのメンバーのインデックス。</ja>
+      </param>
+    </method>
+    <method name="columnAxis">
+      <description>
+        <en>Returns the items in the column axis.</en>
+        <ja>列軸の項目を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">
+        <en>An array of objects of type $.ig.Hierarchy or $.ig.MeasureList.</en>
+        <ja>$.ig.Hierarchy または $.ig.MeasureList タイプのオブジェクトの配列。</ja>
+      </returns>
+    </method>
+    <method name="cube">
+      <description>
+        <en>Retrieves the current cube in the data source.</en>
+        <ja>データ ソース内の現在のキューブを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">
+        <en>An object of type $.ig.Cube which is the currect cube.</en>
+        <ja>現在のキューブである $.ig.Cube タイプのオブジェクト。</ja>
+      </returns>
+    </method>
+    <method name="cubes">
+      <description>
+        <en>Retrieves the currently loaded cubes in the data source.</en>
+        <ja>データ ソース内の現在読み込まれているキューブを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">
+        <en>A array of $.ig.Cube objects.</en>
+        <ja>$.ig.Cube オブジェクトの配列。</ja>
+      </returns>
+    </method>
+    <method name="expandTupleMember">
+      <description>
+        <en>Sets a tuple member to be expanded next time the update() method is called.<![CDATA[<br/>]]>            Calling this method on an already expanded member does nothing.</en>
+        <ja>次回 update() メソッドが呼び出されると、展開されるタプル メンバーを設定します。<![CDATA[<br/>]]>すでに展開されるメンバーでこのメソッドを呼び出しても何もしません。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="axisName" type="string" optional="false">
+        <en>The name of the axis for the tuple.</en>
+        <ja>タプルの軸の名前。</ja>
+      </param>
+      <param name="tupleIndex" type="number" optional="false">
+        <en>The index of the tuple in the axis.</en>
+        <ja>軸のタプルのインデックス。</ja>
+      </param>
+      <param name="memberIndex" type="number" optional="false">
+        <en>The index of the member in the tuple.</en>
+        <ja>タプルのメンバーのインデックス。</ja>
+      </param>
+    </method>
+    <method name="filters">
+      <description>
+        <en>Returns the items in the filter axis.</en>
+        <ja>フィルター軸の項目を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">
+        <en>An array of objects of type $.ig.Hierarchy.</en>
+        <ja>$.ig.Hierarchy タイプのオブジェクトの配列。</ja>
+      </returns>
+    </method>
+    <method name="getCoreElement">
+      <description>
+        <en>Gets the first element of the specified elementType which matches the specified predicate or null if there is no such element found.</en>
+        <ja>指定した述語と一致する指定した elementType の最初の要素を取得します。そのような要素が見つからない場合 null。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="predicate" type="function" optional="false">
+        <en>A predicate callback invoked against each core element of the specified type. It has to return true when the element has matched the serach criteria, otherwise - false.</en>
+        <ja>指定したタイプの各コア要素に呼び出した述語コールバック。要素が検索条件と一致する場合 true を返します。そうでない場合は false。</ja>
+      </param>
+      <param name="elementType" type="object" optional="false">
+        <en>An object specified by $.ig.ICoreOlapElement.prototype.$type property. Valid types which prototype can be examined are: $.ig.Dimension, $.ig.Hierarchy, $.ig.Level, $.ig.Measure and $.ig.MeasureList.</en>
+        <ja>$.ig.ICoreOlapElement.prototype.$type で指定されたオブジェクトは。プロトタイプが検証できる有効なタイプは、$.ig.Dimension、$.ig.Hierarchy、$.ig.Level、$.ig.Measure、$.ig.MeasureList です。</ja>
+      </param>
+      <returns returnType="object">
+        <en>A $.ig.ICoreOlapElement of specified type or null.</en>
+        <ja>指定された型の $.ig.ICoreOlapElement、または null。</ja>
+      </returns>
+    </method>
+    <method name="getCoreElements">
+      <description>
+        <en>Gets an array with elements of the specified elementType which match the specified predicate or empty array if there is no such element found.</en>
+        <ja>指定した述語と一致する指定した elementType の要素のある配列を取得します。そのような要素が見つからない場合空の配列を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="predicate" type="function" optional="false">
+        <en>A predicate callback invoked against each core element of the specified type. It has to return true when the element has matched the serach criteria, otherwise - false.</en>
+        <ja>指定したタイプの各コア要素に呼び出した述語コールバック。要素が検索条件と一致する場合 true を返します。そうでない場合は false。</ja>
+      </param>
+      <param name="elementType" type="object" optional="false">
+        <en>An object specified by $.ig.ICoreOlapElement.prototype.$type property. Valid types which prototype can be examined are: $.ig.Dimension, $.ig.Hierarchy, $.ig.Level, $.ig.Measure and $.ig.MeasureList.</en>
+        <ja>$.ig.ICoreOlapElement.prototype.$type で指定されたオブジェクトは。プロトタイプが検証できる有効なタイプは、$.ig.Dimension、$.ig.Hierarchy、$.ig.Level、$.ig.Measure、$.ig.MeasureList です。</ja>
+      </param>
+      <returns returnType="object">
+        <en>An array of $.ig.ICoreOlapElement objects of specified type or empty array.</en>
+        <ja>指定したタイプの $.ig.ICoreOlapElement オブジェクトの配列、または空の配列。</ja>
+      </returns>
+    </method>
+    <method name="getDimension">
+      <description>
+        <en>Returns $.ig.Dimension object for the specified unique name.</en>
+        <ja>指定した一意の名前の $.ig.Dimension オブジェクトを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dimensionUniqueName" type="string" optional="false">
+        <en>The unique name of the searched dimension object.</en>
+        <ja>検索済みのディメンション オブジェクトの一意の名前。</ja>
+      </param>
+      <returns returnType="object">
+        <en>A $.ig.Dimension object or null.</en>
+        <ja>$.ig.Dimension オブジェクトまたは null。</ja>
+      </returns>
+    </method>
+    <method name="getFilterMemberNames">
+      <description>
+        <en>Returns an array of strings with the unique names of selected for given hierarchy filter members.</en>
+        <ja>特定の階層の選択したフィルター メンバーの一意名前を持つ文字列の配列を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">
+        <en>The unique name of the hierarchy whose active filter members are returned.</en>
+        <ja>アクティブなフィルター メンバーが返された階層の一意の名前。</ja>
+      </param>
+      <returns returnType="array">
+        <en>An array of string objects.</en>
+        <ja>文字列オブジェクトの配列。</ja>
+      </returns>
+    </method>
+    <method name="getHierarchy">
+      <description>
+        <en>Returns $.ig.Hierarchy object for the specified unique name.</en>
+        <ja>指定した一意の名前の $.ig.Hierarchy オブジェクトを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">
+        <en>The unique name of the searched hierarchy object.</en>
+        <ja>検索済み階層オブジェクトの一意の名前。</ja>
+      </param>
+      <returns returnType="object">
+        <en>A $.ig.Hierarchy object or null.</en>
+        <ja>$.ig.Hierarchy オブジェクトまたは null。</ja>
+      </returns>
+    </method>
+    <method name="getLevel">
+      <description>
+        <en>Returns $.ig.Level object for the specified unique name.</en>
+        <ja>指定した一意の名前の $.ig.Level オブジェクトを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="levelUniqueName" type="string" optional="false">
+        <en>The unique name of the searched level object.</en>
+        <ja>検索済みレベル オブジェクト一意の名前。</ja>
+      </param>
+      <returns returnType="object">
+        <en>A $.ig.Level object or null.</en>
+        <ja>$.ig.Level オブジェクトまたは null。</ja>
+      </returns>
+    </method>
+    <method name="getMeasure">
+      <description>
+        <en>Returns $.ig.Measure object for the specified unique name.</en>
+        <ja>指定した一意の名前の$.ig.Measure オブジェクトを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="measureUniqueName" type="string" optional="false">
+        <en>The unique name of the searched measure object.</en>
+        <ja>検索済みメジャー オブジェクト一意の名前。</ja>
+      </param>
+      <returns returnType="object">
+        <en>A $.ig.Measure object or null.</en>
+        <ja>$.ig.Measure オブジェクトまたは null。</ja>
+      </returns>
+    </method>
+    <method name="getMeasureList">
+      <description>
+        <en>Returns $.ig.MeasureList object available when operates with more than one $.ig.Measure object.</en>
+        <ja>1 つ以上の $.ig.Measure オブジェクトで処理する際に使用できる $.ig.MeasureList オブジェクトを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">
+        <en>A $.ig.MeasureList object or null.</en>
+        <ja>$.ig.MeasureList オブジェクトまたは null。</ja>
+      </returns>
+    </method>
+    <method name="getMembersOfHierarchy">
+      <description>
+        <en>Returns Promise which on completion provides an array of $.ig.OlapResultAxisMember objects of selected for given hierarchy filter member.</en>
+        <ja>既定階層フィルター メンバーに選択された $.ig.OlapResultAxisMember オブジェクトの配列の提供完了時に Promise を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">
+        <en>The unique name of the hierarchy whose active filter members are returned.</en>
+        <ja>アクティブなフィルター メンバーが返された階層の一意の名前。</ja>
+      </param>
+    </method>
+    <method name="getMembersOfLevel">
+      <description>
+        <en>Returns Promise which on completion provides an array of $.ig.OlapResultAxisMember objects of selected for given level filter member.</en>
+        <ja>既定のレベル フィルター メンバーに選択された $.ig.OlapResultAxisMember オブジェクトの配列の提供完了時に Promise を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="levelUniqueName" type="string" optional="false">
+        <en>The unique name of the level whose active filter members are returned.</en>
+        <ja>アクティブなフィルター メンバーが返されたレベルの一意の名前。</ja>
+      </param>
+    </method>
+    <method name="getMembersOfMember">
+      <description>
+        <en>Returns Promise which on completion provides an array of $.ig.OlapResultAxisMember objects that are children of the current member.</en>
+        <ja>現在のメンバーの子である $.ig.OlapResultAxisMember オブジェクトの配列の提供完了時に Promise を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="memberUniqueName" type="string" optional="false">
+        <en>The unique name of the member whose active filter members are returned.</en>
+        <ja>アクティブなフィルター メンバーが返されたメンバーの一意の名前。</ja>
+      </param>
+    </method>
+    <method name="initialize">
+      <description>
+        <en>Initializes the data source and returns a promise that will be resolved once the data source is initialized. <![CDATA[<br/>]]>            The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data. <![CDATA[<br/>]]>            The data source is not functional until it has been initialized and all other methods other than initialize() will throw an error if isInitialized() returns false.</en>
+        <ja>データ ソースをを初期化し、データ ソースが初期化されると解決される約束を返します。<![CDATA[<br/>]]>期待される結果は、設定で指定された catalog/cube/measureGroup のメタデータ ツリーです。設定が有効なキューブ初期化データを提供しない場合、 null。<![CDATA[<br/>]]>データ ソースが初期化されるまで有効になりません。isInitialized が false を返した場合、initialize() 以外すべてのメソッドはエラーを発生します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="isInitialized">
+      <description>
+        <en>Retrieves the initialization state of the data source.</en>
+        <ja>データ ソースの初期化状態を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">
+        <en>True if the data source has been initialized, otherwise false.</en>
+        <ja>データ ソースが初期化された場合 true を返します。そうでない場合は false。</ja>
+      </returns>
+    </method>
+    <method name="isModified">
+      <description>
+        <en>Indicates whether the data source is modified.</en>
+        <ja>データ ソースが変更されるかどうかを示します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">
+        <en>True if the data source has been modified since last time update() methos is called, otherwise false.</en>
+        <ja>データ ソースが update() メソッドの最後の更新の後に変更された場合は true。それ以外の場合は false。</ja>
+      </returns>
+    </method>
+    <method name="isUpdating">
+      <description>
+        <en>Indicates whether the update() method execution is in progress.</en>
+        <ja>update() メソッドの実行が処理中かどうかを示します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">
+        <en>True if the update() method execution is in progress, otherwise false.</en>
+        <ja>update() メソッドが実行中の場合は true。それ以外の場合は false。</ja>
+      </returns>
+    </method>
+    <method name="measures">
+      <description>
+        <en>Returns the items in the measures axis.</en>
+        <ja>メジャー軸の項目を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">
+        <en>An array of objects of type $.ig.Measure.</en>
+        <ja>$.ig.Measure タイプのオブジェクトの配列。</ja>
+      </returns>
+    </method>
+    <method name="metadataTree">
+      <description>
+        <en>Returns the fully loaded metadata tree.</en>
+        <ja>完全に読み込まれたメタデータ ツリーを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">
+        <en>An object of type $.ig.OlapMetadataTreeItem which is the root node of the metadata tree.</en>
+        <ja>メタデータ ツリーのルート ノードである $.ig.OlapMetadataTreeItem タイプのオブジェクト。</ja>
+      </returns>
+    </method>
+    <method name="removeAllFilterMembers">
+      <description>
+        <en>Removes all members from the list of filter members and the filter for the specified hierarchy is cleared.</en>
+        <ja>フィルター メンバーのリストからすべてのメンバーを削除し、指定した階層のフィルターをクリアします。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">
+        <en>The unique name of the hierarchy which filter members to be cleared.</en>
+        <ja>フィルター メンバーをクリアする階層の一意の名前。</ja>
+      </param>
+    </method>
+    <method name="removeColumnItem">
+      <description>
+        <en>Removes a hierarchy or the measure list from the columns of the pivot grid.</en>
+        <ja>ピボット グリッドの列の階層またはメジャーリストを削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="columnItem" type="object" optional="false">
+        <en>An object of type $.ig.Hierarchy or $.ig.MeasureList which is the hierarchy to remove or the measure list if there are more than one measures added and the measure list location is set to "columns".</en>
+        <ja>解除する階層である $.ig.Hierarchy または $.ig.MeasureList タイプのオブジェクト。2 つ以上のメジャーが追加され、メジャー リストの位置が "columns" に設定された場合、メジャー リストになります。</ja>
+      </param>
+    </method>
+    <method name="removeFilterItem">
+      <description>
+        <en>Removes a hierarchy from the filter axis of the pivot grid.</en>
+        <ja>ピボット グリッドのフィルター軸から階層を削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="filterItem" type="object" optional="false">
+        <en>An object of type $.ig.Hierarchy which is the hierarchy to remove.</en>
+        <ja>階層であるタイプ $.ig.Hierarchy のオブジェクトは削除されます。</ja>
+      </param>
+    </method>
+    <method name="removeFilterMember">
+      <description>
+        <en>Removes a member from the list of filter members that will be present in result.</en>
+        <ja>結果のフィルター メンバーのリストからメンバーを削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">
+        <en>The unique name of the hierarchy this member belongs to.</en>
+        <ja>このメンバーが属する階層の一意の名前。</ja>
+      </param>
+      <param name="memberUniqueName" type="string" optional="false">
+        <en>The unique name of the member to be removed.</en>
+        <ja>削除するメンバーの一意の名前。</ja>
+      </param>
+    </method>
+    <method name="removeMeasureItem">
+      <description>
+        <en>Removes a measure from the measures of the pivot grid.</en>
+        <ja>ピボット グリッドのメジャーからメジャーを削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="measureItem" type="object" optional="false">
+        <en>An object of type $.ig.Measure which is the measure to remove.</en>
+        <ja>メジャーであるタイプ $.ig.Measure のオブジェクトは削除されます。</ja>
+      </param>
+    </method>
+    <method name="removeRowItem">
+      <description>
+        <en>Removes a hierarchy or the measure list from the rows of the pivot grid.</en>
+        <ja>ピボット グリッドの行の階層またはメジャー リストを削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="rowItem" type="object" optional="false">
+        <en>An object of type $.ig.Hierarchy or $.ig.MeasureList which is the hierarchy to remove or the measure list if there are more than one measures added and the measure list location is set to "rows".</en>
+        <ja>タイプ $.ig.Hierarchy または $.ig.MeasureList のオブジェクトは、削除される階層です。または、1 つ以上のメジャーが追加された場合、メジャー リストの場所は "rows" に設定されます。</ja>
+      </param>
+    </method>
+    <method name="result">
+      <description>
+        <en>Returns the result from the last update or null if the last update was unsuccessful.</en>
+        <ja>最近の更新の結果を返します。最近の更新が失敗した場合は null。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">
+        <en>An object of type $.ig.OlapResult which represents the result returned by XMLA service.</en>
+        <ja>XMLA サービスから返された結果を表す $.ig.OlapResult タイプのオブジェクト。</ja>
+      </returns>
+    </method>
+    <method name="rowAxis">
+      <description>
+        <en>Returns the items in the row axis.</en>
+        <ja>行軸の項目を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">
+        <en>An array of objects of type $.ig.Hierarchy or $.ig.MeasureList.</en>
+        <ja>$.ig.Hierarchy または $.ig.MeasureList タイプのオブジェクトの配列。</ja>
+      </returns>
+    </method>
+    <method name="setCube">
+      <description>
+        <en>Sets the current cube for the data source and updates the cube(), measureGroup() and metadataTree() properties.</en>
+        <ja>データ ソースの現在のキューブを設定し、cube()、measureGroup()、 metadataTree() properties プロパティを更新します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="cubeName" type="string" optional="false">
+        <en>The name of the cube.</en>
+        <ja>キューブの名前。</ja>
+      </param>
+    </method>
+    <method name="setMeasureListIndex">
+      <description>
+        <en>Sets the index at which the measure list will be positioned in the rows/columns it resides.</en>
+        <ja>メジャー リストが行/列に配置されるインデックスを設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The index where measure list to appear.</en>
+        <ja>メジャー リストが表示される位置のインデックス。</ja>
+      </param>
+    </method>
+    <method name="setMeasureListLocation">
+      <description>
+        <en>Sets the location of the measure list.</en>
+        <ja>メジャー リストの位置を設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="location" type="object" optional="false">
+        <en>Accepted values are 'rows' and 'columns'.</en>
+        <ja>受け入れられる値は 'rows' と 'columns' です。</ja>
+      </param>
+    </method>
+    <method name="update">
+      <description>
+        <en>Performs an update with the list of pending changes and updates the data source result.</en>
+        <ja>保留の変更のリストで更新を実行し、データ ソース結果を更新します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</class>

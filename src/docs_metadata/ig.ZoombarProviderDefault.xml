@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.ZoombarProviderDefault" version="">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+  </dependencies>
+  <options>
+    <option name="settings" type="object" defValue="{}">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="targetObject" type="object" defValue="null">
+          <description>
+            <en>Contains the target component's instance.</en>
+            <ja>ターゲット コンポーネントのインスタンスを含みます。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="zoomChangedCallback" type="object" defValue="null">
+          <description>
+            <en>Expects two parameters<![CDATA[<br/>]]>			a jQuery Event to pass as original for Zoombar's own zoomChanged event<![CDATA[<br/>]]>			an object with the following structure:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					oldLeft: number,<![CDATA[<br/>]]>					oldWidth: number,<![CDATA[<br/>]]>					newLeft: number,<![CDATA[<br/>]]>					newWdith: number<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>			The values should represent the fractions of the total width of the zoomed component in a number ranging from 0 to 1.</en>
+            <ja>2 つのパラメーターを渡す必要があります。<![CDATA[<br/>]]>			ズームバーの zoomChanged イベントで original として渡す jQuery イベント<![CDATA[<br/>]]>			以下の構造を持つオブジェクト:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					oldLeft: number,<![CDATA[<br/>]]>					oldWidth: number,<![CDATA[<br/>]]>					newLeft: number,<![CDATA[<br/>]]>					newWdith: number<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>			値はズームされたコンポーネントの幅の分数を 0 ～ 1 の数値で表します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.ZoombarProviderDefault" isConstructor="true">
+      <description>
+        <en>Initializes a new instance of the provider.</en>
+        <ja>プロバイダーの新しいインスタンスを初期化します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+        <en>			Options to initialize the provider with.</en>
+        <ja>
+        プロバイダーを初期化するオプション。
+      </ja>
+      </param>
+    </method>
+    <method name="clean">
+      <description>
+        <en>Will be called before the provider instance is deleted (to unbind jQuery events, etc.).</en>
+        <ja>プロバイダー インスタンスが削除される前に呼び出されます (jQuery イベントのバインドを解除するなど)。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="cleanOptsForZoom">
+      <description>
+        <en>Alters specific options so that the the clone is more suitable for its purpose.</en>
+        <ja>目的のためにクローンの特定のオプションを変更します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+        <en>			the base options of the widget obtained from getBaseOpts.</en>
+        <ja>
+        getBaseOpts から取得されるウィジェットの基本オプション。
+      </ja>
+      </param>
+    </method>
+    <method name="createClone">
+      <description>
+        <en>Will be called by the Zoombar if a clone of the target widget should be created.</en>
+        <ja>ターゲット ウィジェットのクローンを作成すべき場合、ズームバーによって呼び出されます。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="container" type="object" optional="false">
+        <en>			a jQuery wrapped element to create the clone component in.</en>
+        <ja>			クローン コンポーネントに作成するための jQuery ラップされた要素。</ja>
+      </param>
+      <param name="options" type="object" optional="false">
+        <en>			the options that are obtained from cleanOptsForZoom.</en>
+        <ja>			cleanOptsForZoom から取得されたオプション。</ja>
+      </param>
+    </method>
+    <method name="getBaseOpts">
+      <description>
+        <en>Gets basic options for initializing the clone, based on the options the target is initialized with.</en>
+        <ja>ターゲットが初期化されたオプションに基づいてクローンを初期化するための基本オプションを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+        <en>			if the Zoombar has a copy of the options object it'll pass it to the provider.</en>
+        <ja>
+        ズームバーにオプションのコピーがある場合、それをプロバイダーに渡されます。
+      </ja>
+      </param>
+    </method>
+    <method name="setSize">
+      <description>
+        <en>Sets the width and height of the clone component.</en>
+        <ja>クローン コンポーネントの幅と高さを設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="width" type="object" optional="false">
+        <en>			The width to set in pixels or string (px or % -affixed).</en>
+        <ja>			ピクセルまたは文字列で設定する幅 (px または % の文字が追加された)。</ja>
+      </param>
+      <param name="height" type="object" optional="false">
+        <en>			The height to set in pixels or string (px or % -affixed).</en>
+        <ja>			ピクセルまたは文字列で設定する高さ (px または % の文字が追加された)。</ja>
+      </param>
+    </method>
+    <method name="syncMinWidth">
+      <description>
+        <en>Sets the target widget min window width (to be in sync with the same property of the zoombar).</en>
+        <ja>ターゲットのウィジェットのウィンドウの最小幅をズームバーの同じプロパティと同期化するために設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="minWidth" type="number" optional="false">
+        <en>			a number from 0 to 1 representing the minimal width (i.e. maximal zoom) the zoom window can take as a fraction of the total one.</en>
+        <ja>
+        ズーム ウィンドウの可能な最小幅 (最大ズーム) を表す 0 ～ 1 の数値。
+      </ja>
+      </param>
+    </method>
+    <method name="targetObject">
+      <description>
+        <en>Gets/sets the target object.</en>
+        <ja>ターゲットのオブジェクトを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="true">
+        <en>			the new target component instance to set.</en>
+        <ja>
+        設定する新しいターゲット コンポーネント インスタンス。
+      </ja>
+      </param>
+    </method>
+    <method name="targetWidth">
+      <description>
+        <en>Returns the target widget width property.</en>
+        <ja>ターゲットのウィジェットの width プロパティを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="update">
+      <description>
+        <en>Jshint ignore:line.</en>
+        <ja>ターゲットのウィジェットを新しいズームと更新します。利用可能な場合、成功状態を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="a" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="b" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="widgetName">
+      <description>
+        <en>Returns the provider"s widget name.</en>
+        <ja>プロバイダーのウィジェット名を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormattedTextParagraph" version="">
+  <overview>
+    <en>
+      <description>Represents a paragraph in FormattedText.</description>
+      <seealsos />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>FormattedText 内の段落を表します。</description>
+      <seealsos />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="alignment" overloadId="0">
+      <description>
+        <en>Gets the alignment of the paragraph.</en>
+        <ja>この段落の配置を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="alignment" overloadId="1">
+      <description>
+        <en>Sets the alignment of the paragraph.</en>
+        <ja>この段落の配置を設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.HorizontalTextAlignment" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="formattedText">
+      <description>
+        <en>Gets the owning FormattedText to which the paragraph belongs or null if the 
+    paragraph has been removed from its owning formatted text.</en>
+        <ja>この段落の所属する FormattedText が返されます。この段落が親の書式付きテキストから削除されている場合は null 値が返されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="startIndex">
+      <description>
+        <en>Gets the zero-based index of the paragraph's first character in the overall formatted text.</en>
+        <ja>全体的な書式付きテキストにおけるこの段落の先頭文字の0 から始まるインデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="unformattedString" overloadId="0">
+      <description>
+        <en>Gets the raw string of the paragraph.</en>
+        <ja>この段落の生文字列を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the new unformatted string assigned is shorter than the previous unformatted string, all formatting
+    outside the range of the new value will be lost.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    新たに割り当てた書式設定のない文字列が以前の書式未設定文字列よりも短い場合、新たな値のデータ範囲から外れる書式設定はすべて失われます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is a null string.</en>
+          <ja>指定された値は null 文字列です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The unformatted string.</en>
+        <ja>書式化されていない文字列。</ja>
+      </returns>
+    </method>
+    <method name="unformattedString" overloadId="1">
+      <description>
+        <en>Sets the raw string of the paragraph.</en>
+        <ja>この段落の生文字列を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the new unformatted string assigned is shorter than the previous unformatted string, all formatting
+    outside the range of the new value will be lost.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    新たに割り当てた書式設定のない文字列が以前の書式未設定文字列よりも短い場合、新たな値のデータ範囲から外れる書式設定はすべて失われます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is a null string.</en>
+          <ja>指定された値は null 文字列です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The unformatted string.</en>
+        <ja>書式化されていない文字列。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

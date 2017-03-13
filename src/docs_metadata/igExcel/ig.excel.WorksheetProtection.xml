@@ -1,0 +1,225 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetProtection" version="">
+  <overview>
+    <en>
+      <description>Provides information about the types of changes that are disabled when the associated Worksheet is protected.</description>
+      <remarks><![CDATA[<p class="body">When a Worksheet is protected, the contents of unprotected cells may be edited by the end-user. One way to unprotect a 
+    cell is to change the <a href="ig.excel.IWorksheetCellFormat.html#methods:locked.0">IWorksheetCellFormat.locked</a> property to false. Such cells may be edited by all users. Another way to 
+    unprotect cells is using the <a href="ig.excel.WorksheetProtection.html#methods:allowedEditRanges.0">WorksheetProtection.allowedEditRanges</a>. This is a collection of <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a> instances that 
+    define a range of cells that is optionally protected by another password. For any other cells, the Worksheet would need to be unprotected first. 
+    A Worksheet may be programatically unprotected using the <a href="ig.excel.Worksheet.html#methods:unprotect">Worksheet.unprotect</a> method.</p>
+    <p class="body">The <a href="ig.excel.WorksheetProtection.html#methods:selectionMode.0">WorksheetProtection.selectionMode</a> property is used to control which cells the end user may select when the Worksheet has been 
+    protected. This property may be set before or after protecting a Worksheet.</p>
+    <p class="body">Many of the other properties of this class are read-only (e.g. <a href="ig.excel.WorksheetProtection.html#methods:allowDeletingColumns">WorksheetProtection.allowDeletingColumns</a>). The state 
+    of these properties are optionally set when the Worksheet is protected (e.g. using the <a href="ig.excel.Worksheet.html#methods:protect">Worksheet.protect</a> 
+    method.</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="hasProtectionPassword" />
+        <seealso type="ig.excel.Worksheet" method="isProtected" />
+        <seealso type="ig.excel.Worksheet" method="protection" />
+        <seealso type="ig.excel.Worksheet" method="protect" />
+        <seealso type="ig.excel.Worksheet" method="unprotect" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>関連付けられた Worksheet が保護される場合に無効になる変更のタイプについての情報を提供します。</description>
+      <remarks><![CDATA[<p class="body">Worksheet が保護される場合、保護されていないセルのコンテンツはエンド ユーザーによって編集可能です。セルの保護を解除するには、<a href="ig.excel.IWorksheetCellFormat.html#methods:locked.0">IWorksheetCellFormat.locked</a> プロパティを False に変更します。保護されていないセルはすべてのユーザーによって編集可能です。<a href="ig.excel.WorksheetProtection.html#methods:allowedEditRanges.0">WorksheetProtection.allowedEditRanges</a> を使用してセルの保護も解除できます。これは、オプションでその他のパスワードによって保護されるセルの範囲を定義する <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a> インスタンスのコレクションです。その他のセルの場合、最初に Worksheet の保護を解除する必要があります。 
+    <a href="ig.excel.Worksheet.html#methods:unprotect">Worksheet.unprotect</a> メソッドを使用してコードで Worksheet の保護を解除できます。</p>
+    <p class="body"><a href="ig.excel.WorksheetProtection.html#methods:selectionMode.0">WorksheetProtection.selectionMode</a> プロパティは、Worksheet が保護された場合、エンド ユーザーが選択可能なセルを制御します。このプロパティは、Worksheet を保護する前、または保護した後に設定できます。</p>
+    <p class="body">このクラスの複数のプロパティは読み取り専用です (<a href="ig.excel.WorksheetProtection.html#methods:allowDeletingColumns">WorksheetProtection.allowDeletingColumns</a> など)。このプロパティの状態は、Worksheet が保護されたときにオプションで設定されます (<a href="ig.excel.Worksheet.html#methods:protect">Worksheet.protect</a> メソッドの使用など)。 
+    返します。</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="hasProtectionPassword" />
+        <seealso type="ig.excel.Worksheet" method="isProtected" />
+        <seealso type="ig.excel.Worksheet" method="protection" />
+        <seealso type="ig.excel.Worksheet" method="protect" />
+        <seealso type="ig.excel.Worksheet" method="unprotect" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="allowDeletingColumns">
+      <description>
+        <en>Returns a boolean indicating if the deletion of columns is allowed in a protected worksheet.</en>
+        <ja>列の削除が保護されたワークシートで許可されるかどうかを示すブール値を返します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetProtection" method="allowDeletingRows" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowInsertingColumns" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowInsertingRows" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowDeletingRows">
+      <description>
+        <en>Returns a boolean indicating if the deletion of rows is allowed in a protected worksheet.</en>
+        <ja>行の削除が保護されたワークシートで許可されるかどうかを示すブール値を返します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetProtection" method="allowDeletingColumns" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowInsertingColumns" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowInsertingRows" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowedEditRanges" overloadId="0">
+      <description>
+        <en><![CDATA[Returns a collection of <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a> instances that define which locked ranges of cells may be edited in a protected worksheet.]]></en>
+        <ja><![CDATA[保護されたワークシートで編集可能なロックされたセルの範囲を定義する <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a> インスタンスのコレクションを返します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">When a Worksheet is protected the only cells that may be edited are those whose <a href="ig.excel.IWorksheetCellFormat.html#methods:locked.0">IWorksheetCellFormat.locked</a> property 
+    has been set to false. All other cells are not editable by default. One can make additional cells or ranges of cells editable via this collection. 
+    The <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a> instances specify the range to which it applies and optionally a password that may be used to unlock that range.</p>]]></en>
+        <ja><![CDATA[<p class="body">Worksheet が保護される場合、<a href="ig.excel.IWorksheetCellFormat.html#methods:locked.0">IWorksheetCellFormat.locked</a> プロパティが False に設定されるセルのみは編集可能です。すべてのその他のセルはデフォルトで編集できません。このコレクションによってセルまたはセルの範囲を編集可能に設定できます。 
+    <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a> インスタンスは対象の範囲を指定し、オプションで範囲のロックを解除するパスワードも指定します。</p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowedEditRanges" overloadId="1">
+      <description>
+        <en>Gets the range at the specified index in the collection.</en>
+        <ja>コレクション内の指定したインデックスにある範囲を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetProtectedRangeCollection.html#methods:count">WorksheetProtectedRangeCollection.count</a>.]]></en>
+          <ja><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetProtectedRangeCollection.html#methods:count">WorksheetProtectedRangeCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the range to get.</en>
+        <ja>取得する範囲の 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetProtectedRange">
+        <en>The range at the specified index.</en>
+        <ja>指定されたインデックスにある範囲。</ja>
+      </returns>
+    </method>
+    <method name="allowEditObjects">
+      <description>
+        <en>Returns a boolean indicating if objects such as shapes, comments, charts and controls may be created or changed when the worksheet is protected.</en>
+        <ja>ワークシートが保護される場合、図形、コメント、チャート、コントロールなどのオブジェクトを作成するか、変更するかどうかを示すブール値を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowEditScenarios">
+      <description>
+        <en>Returns a boolean indicating if existing scenarios are protected when the worksheet is protected.</en>
+        <ja>ワークシートが保護される場合、既存のシナリオが保護されるかどうかを示すブール値を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowFiltering">
+      <description>
+        <en>Returns a boolean indicating if the user may use an auto filter created before the worksheet was protected.</en>
+        <ja>ユーザーがワークシートが保護された前に作成された自動フィルターを使用するかどうかを示すブール値を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowFormattingCells">
+      <description>
+        <en>Returns a boolean indicating if the user may change the formatting of cells in a protected worksheet.</en>
+        <ja>保護されたワークシートでセルの書式設定を変更できるかどうかを示すブール値を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowFormattingColumns">
+      <description>
+        <en>Returns a boolean indicating if the user may change column information such as its width or visibility in a protected worksheet.</en>
+        <ja>保護されたワークシートで幅または表示状態などの列情報を変更できるかどうかを示すブール値を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowFormattingRows">
+      <description>
+        <en>Returns a boolean indicating if the user may change row information such as its height or visibility in a protected worksheet.</en>
+        <ja>保護されたワークシートで高さまたは表示状態などの行情報を変更できるかどうかを示すブール値を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowInsertingColumns">
+      <description>
+        <en>Returns a boolean indicating if the user may insert columns in a protected worksheet.</en>
+        <ja>保護されたワークシートで列を挿入できるかどうかを示すブール値を返します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetProtection" method="allowDeletingColumns" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowDeletingRows" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowInsertingRows" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowInsertingHyperlinks">
+      <description>
+        <en>Returns a boolean indicating if the user may insert hyperlinks in unlocked cells in a protected worksheet.</en>
+        <ja>保護されたワークシートでロックされていないセルにハイパーリンクを挿入できるかどうかを示すブール値を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowInsertingRows">
+      <description>
+        <en>Returns a boolean indicating if the user may insert rows in a protected worksheet.</en>
+        <ja>保護されたワークシートで行を挿入できるかどうかを示すブール値を返します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetProtection" method="allowDeletingColumns" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowInsertingColumns" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowDeletingRows" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowSorting">
+      <description>
+        <en>Returns a boolean indicating if the sorting is allowed in a protected worksheet.</en>
+        <ja>並べ替えが保護されたワークシートで許可されるかどうかを示すブール値を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowUsingPivotTables">
+      <description>
+        <en>Returns a boolean indicating if the user can change pivot tables in a protected worksheet.</en>
+        <ja>保護されたワークシートでピボット テーブルを変更できるかどうかを示すブール値を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="selectionMode" overloadId="0">
+      <description>
+        <en>Returns an enumeration used to indicate how cell selection should be affected when the associated Worksheet is protected.</en>
+        <ja>関連付けられた Worksheet が保護された場合、セル選択が影響される方法を示す列挙体を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="selectionMode" overloadId="1">
+      <description>
+        <en>Sets an enumeration used to indicate how cell selection should be affected when the associated Worksheet is protected.</en>
+        <ja>関連付けられた Worksheet が保護された場合、セル選択が影響される方法を示す列挙体を設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetProtectedSelectionMode" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+  </methods>
+</class>

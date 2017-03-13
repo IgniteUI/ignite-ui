@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.SortDirection" version="" isEnum="true">
+  <overview>
+    <en>
+      <description><![CDATA[Represents the various sort directions which can be used with a <a href="ig.excel.SortCondition.html">SortCondition</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.SortCondition" method="sortDirection" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.SortCondition.html">SortCondition</a> で使用できる各種の並べ替え方向を表します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.SortCondition" method="sortDirection" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="ascending" type="ig.excel.SortDirection" isStatic="true" defValue="0">
+      <description>
+        <en>Sort values in an ascending manner.</en>
+        <ja>昇順で値を並べ替えます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="descending" type="ig.excel.SortDirection" isStatic="true" defValue="1">
+      <description>
+        <en>Sort values in an descending manner.</en>
+        <ja>降順で値を並べ替えます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

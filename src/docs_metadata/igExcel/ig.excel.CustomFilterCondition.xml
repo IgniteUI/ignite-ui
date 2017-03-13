@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CustomFilterCondition" version="">
+  <overview>
+    <en>
+      <description><![CDATA[A filter condition used in a <a href="ig.excel.CustomFilter.html">CustomFilter</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The CustomFilterCondition contains a comparison operator and a value. The value of each cell in the data range is compared against 
+    the condition value using the comparison operator.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilter" method="condition1" overloadId="0" />
+        <seealso type="ig.excel.CustomFilter" method="condition2" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.CustomFilter.html">CustomFilter</a> で使用される絞り込み条件。]]></description>
+      <remarks><![CDATA[<p class="body">
+    CustomFilterCondition には、比較演算子が 1 つ、条件値が 1 つ含まれます。データ範囲に表示される各セルの値が比較演算子に基づいて条件値と比較されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilter" method="condition1" overloadId="0" />
+        <seealso type="ig.excel.CustomFilter" method="condition2" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CustomFilterCondition" isConstructor="true">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.CustomFilterCondition.html">CustomFilterCondition</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.CustomFilterCondition.html">CustomFilterCondition</a> インスタンスを作成します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> If the value is longer than 255 characters in length and the workbook is saved in one of the 2003 formats,
+    the correct rows will be hidden in the saved file, but the filter will be missing from the column.
+    </p>
+    <p class="body">
+    For numbers, the comparisonOperator cannot be BeginsWith, DoesNotBeginWith, EndsWith, DoesNotEndWith, 
+    Contains, or DoesNotContain.
+    </p>
+    <p class="body">
+    For dates, the comparisonOperator cannot be BeginsWith, DoesNotBeginWith, EndsWith, DoesNotEndWith, 
+    Contains, or DoesNotContain.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> 値の長さ 255 文字よりも長く、ワークブックが 2003 フォーマットの 1 つで保存される場合、保存されたファイルで正しい行は非表示になりますが、フィルターは列からなくなります。
+    </p>
+    <p class="body">
+    数値では、comparisonOperator を BeginsWith、DoesNotBeginWith、EndsWith、DoesNotEndWith、Contains または DoesNotContain にできません。
+    </p>
+    <p class="body">
+    日付では、comparisonOperator を BeginsWith、DoesNotBeginWith、EndsWith、DoesNotEndWith、Contains または DoesNotContain にできません。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[comparisonOperator is not defined in the <a href="ig.excel.ExcelComparisonOperator.html">ExcelComparisonOperator</a> enumeration.]]></en>
+          <ja><![CDATA[comparisonOperator が <a href="ig.excel.ExcelComparisonOperator.html">ExcelComparisonOperator</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>value is infinity or NaN, cannot be expressed as a date in Excel.</en>
+          <ja>無限 または Nan の値は Excel で日付として表現できません。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>comparisonOperator is BeginsWith, DoesNotBeginWith, EndsWith, DoesNotEndWith, Contains, or DoesNotContain.</en>
+          <ja>comparisonOperator は BeginsWith、DoesNotBeginWith、EndsWith、DoesNotEndWith、Contains または DoesNotContain です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="comparisonOperator" type="ig.excel.ExcelComparisonOperator" optional="false">
+        <en>The operator which describes how the cell values should be compared against value.</en>
+        <ja>セルの値と value との比較方式を記述する演算子。</ja>
+      </param>
+      <param name="value" type="object" optional="false">
+        <en>The number, string, or date against which the cell values should be compared. The string can contains wild cards for any 
+    character (?) or for zero or more characters (*).</en>
+        <ja>セルの値と比較する数値、文字列、または日付。文字列は、任意の文字 (?) のワイルドカードまたはゼロまたは複数の文字 (*) のワイルドカードを含むことができます。</ja>
+      </param>
+    </method>
+    <method name="comparisonOperator">
+      <description>
+        <en><![CDATA[Gets the operator which describes how the cell values should be compared against <a href="ig.excel.CustomFilterCondition.html#methods:value">CustomFilterCondition.value</a>.]]></en>
+        <ja><![CDATA[セルの値と <a href="ig.excel.CustomFilterCondition.html#methods:value">CustomFilterCondition.value</a> との比較方式を記述する演算子を取得します。]]></ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilterCondition" method="value" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals">
+      <description>
+        <en><![CDATA[Determines whether the <a href="ig.excel.CustomFilterCondition.html">CustomFilterCondition</a> is equal to the specified object.]]></en>
+        <ja><![CDATA[<a href="ig.excel.CustomFilterCondition.html">CustomFilterCondition</a> が指定されたオブジェクトと等しいかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The object to test for equality.</en>
+        <ja>等しいかどうかをテストするためのオブジェクト。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the object is equal to this instance; False otherwise.</en>
+        <ja>指定したオブジェクトがこのインスタンスと等しい場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Gets the hash code for the <a href="ig.excel.CustomFilterCondition.html">CustomFilterCondition</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.CustomFilterCondition.html">CustomFilterCondition</a> のハッシュ コードを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>A number which can be used to hash this instance.</en>
+        <ja>このインスタンスのハッシュに使用できる数値。</ja>
+      </returns>
+    </method>
+    <method name="value">
+      <description>
+        <en>Gets the value against which the cell values should be compared.</en>
+        <ja>セルの値と突き合わせる条件値を取得します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilterCondition" method="comparisonOperator" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

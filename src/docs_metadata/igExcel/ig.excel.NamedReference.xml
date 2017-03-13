@@ -1,0 +1,274 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.NamedReference" version="">
+  <overview>
+    <en>
+      <description>Represents a named reference defined in the workbook.</description>
+      <remarks><![CDATA[<p class="body">
+    Named references allow for names to be used in formulas instead of complex formulas or cell references.
+    For example, instead of using the formula =SUM(E1:E20), a named reference with a name of 'Sales' can be 
+    defined to point to the range of E1:E20 (the named reference's formula would be defined like this: 
+    =Sheet1!$E$1:$E$20). Then the original formula could be expressed as =SUM(Sales).
+    </p>
+    <p class="body">
+    Each named reference has an associated scope, which can either be the <a href="ig.excel.NamedReference.html#methods:workbook">NamedReference.workbook</a> 
+    to which the named reference belongs or one of the <a href="ig.excel.Worksheet.html">Worksheet</a> instances in the Workbook. The scope 
+    determines how the name must be referenced in formulas for different cells. A scope of the workbook means
+    the named reference must be accessed by a formula in any cell of the workbook by specifying only the name.
+    A scope of the worksheet means formulas used in other worksheets must reference the name by first 
+    specifying the worksheet scope, such as =SUM( Sheet2!Sales ). If the formula is in the same worksheet as 
+    the scope of the named reference, the formula can reference the name with or without the worksheet name.
+    </p>
+    <p class="body">
+    Named references from external workbooks must always be referenced with the scope first. If the named 
+    reference's scope is the external workbook, the name is accessed by specifying the workbook file name
+    followed by the name, such as in the following formula: ='C:\ExternalWorkbook.xls'!SalesTax. If the named
+    reference has a scope of a worksheet in the workbook, it is referenced by specifying the file name, 
+    worksheet, and name: ='C:\[ExternalWorkbook.xls]Sheet1'!SalesTax.
+    </p>
+    <p class="body">
+    Named references with different scopes can have the same names, but if two named references have the same
+    scope, they must have case-insensitively unique names.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ワークブックで定義された名前付き参照を表します。</description>
+      <remarks><![CDATA[<p class="body">
+    名前付き参照によって、名前は複雑な数式またはセル参照の代わりに数式で使用されます。
+    たとえば、数値 =SUM(E1:E20) を使用する代わりに、'Sales' の名前がある名前付き参照を E1:E20 の範囲にポイントするために定義できます（名前付き参照の数式は以下のように定義されます: =Sheet1!$E$1:$E$20)。次にオリジナルの数式は =SUM(Sales) と表現できます。
+    </p>
+    <p class="body">
+    それぞれの名前付き参照は関連付けられた範囲を持ち、これは名前付き参照が属する <a href="ig.excel.NamedReference.html#methods:workbook">NamedReference.workbook</a> またはワークブックの <a href="ig.excel.Worksheet.html">Worksheet</a> インスタンスのひとつである場合があります。この範囲は、名前が異なるセルの数式でどのように参照される必要があるかを決定します。ワークブックの範囲は、名前付き参照が名前だけで指定したワークブックのセルで数式によってアクセスする必要があることを意味します。
+    ワークブックの範囲は、他のワークシートで使用される数式が =SUM( Sheet2!Sales ) などのワークシート範囲を最初に指定することで名前を参照する必要があることを意味します。数式が名前付き参照の範囲として同じワークシートにある場合、この数式はワークシート名付きまたはワークシート名なしの名前を参照できます。
+    </p>
+    <p class="body">
+    外部ワークブックからの名前付き参照は常に、最初に範囲で参照する必要があります。名前付き参照の範囲が外部ワークブックである場合、以下の数式で名前に続くワークブック ファイル名を指定することで名前にアクセスされます: ='C:\ExternalWorkbook.xls'!SalesTax。名前付き参照がワークブックのワークシートの範囲を持つ場合、以下のようにファイル名、ワークシート、および名前を指定することで参照されます: ='C:\[ExternalWorkbook.xls]Sheet1'!SalesTax。
+    </p>
+    <p class="body">
+    異なる範囲を持つ名前付き参照は同じ名前を持つことができますが、2 つの名前付き参照が同じ範囲を持つ場合、大文字と小文字を区別しない一意の名前を持つ必要があります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="formula">
+      <description>
+        <en>Gets the formula which defines the named reference.</en>
+        <ja>名前付き参照を定義する数式を取得します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="setFormula" overloadId="1" />
+        <seealso type="ig.excel.NamedReference" method="setFormula" overloadId="2" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The formula which defines the named reference.</en>
+        <ja>名前付き参照を定義する数式。</ja>
+      </returns>
+    </method>
+    <method name="isSimpleReferenceFormula">
+      <description>
+        <en><![CDATA[Gets the value indicating whether the <a href="ig.excel.NamedReference.html#methods:formula">NamedReference.formula</a> is a simple formula referring to a single cell, a single region, 
+    or multiple regions in the same workbook as the named reference.]]></en>
+        <ja><![CDATA[<a href="ig.excel.NamedReference.html#methods:formula">NamedReference.formula</a> が単一のセル、単一の領域、または名前付きの参照と同じワークブックにある複数の領域へ参照する簡易な数式であるかどうかを示す値を取得します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the reference is surrounded by parentheses or whitespace or the named reference has some other complex formula this will 
+    return false.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    参照がカッコまたは空白に含まれているか、名前付き参照が複雑な数式を持つ場合、false を返します。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="referencedCell">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> referenced by the <a href="ig.excel.NamedReference.html#methods:formula">NamedReference.formula</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.NamedReference.html#methods:formula">NamedReference.formula</a> によって参照される <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> を取得します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If named reference is a reference to one or more regions, this will return null.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    名前付き参照が 1 つ以上の領域への参照の場合、null を返します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="isSimpleReferenceFormula" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="referencedRegion">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> referenced by the <a href="ig.excel.NamedReference.html#methods:formula">NamedReference.formula</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.NamedReference.html#methods:formula">NamedReference.formula</a> によって参照される <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> を取得します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the named reference is a reference to a single cell or multiple regions, this will return null.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    名前付き参照が単一のセルまたは複数の領域への参照の場合、null を返します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="isSimpleReferenceFormula" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="referencedRegions">
+      <description>
+        <en><![CDATA[Gets the array of <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> instances referenced by the <a href="ig.excel.NamedReference.html#methods:formula">NamedReference.formula</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.NamedReference.html#methods:formula">NamedReference.formula</a> によって参照された <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> インスタンスの配列を取得します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the named reference is a reference to a single cell or region, this will return null.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    名前付き参照が単一のセルまたは単一の領域への参照の場合、null を返します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="isSimpleReferenceFormula" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="setFormula" overloadId="1">
+      <description>
+        <en>Sets the formula for a named reference.</en>
+        <ja>名前付き参照の数式を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The formula will be parsed using the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> of the <a href="ig.excel.NamedReference.html#methods:workbook">NamedReference.workbook</a> 
+    to which the NamedReference is applied. If the NamedReference has been removed from its collection, the A1 reference mode 
+    will be used to parse the formula.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この数式は、NamedReference が適用される <a href="ig.excel.NamedReference.html#methods:workbook">NamedReference.workbook</a> の <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> を使用して解析されます。NamedReference がコレクションから削除された場合、A1 参照モードは数式を解析するために使用されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>formula is null or empty.</en>
+          <ja>formula は null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></en>
+          <ja><![CDATA[formula は有効な数式ではありません。内部例外には、数式が有効でなかった理由を説明する <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> が含まれます。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="formula" type="string" optional="false">
+        <en>The string containing the formula value.</en>
+        <ja>数式値を含む文字列。</ja>
+      </param>
+    </method>
+    <method name="setFormula" overloadId="2">
+      <description>
+        <en>Sets the formula for a named reference.</en>
+        <ja>名前付き参照の数式を設定します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>formula is null or empty.</en>
+          <ja>formula は null または空です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></en>
+          <ja><![CDATA[formula は有効な数式ではありません。内部例外には、数式が有効でなかった理由を説明する <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> が含まれます。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="formula" type="string" optional="false">
+        <en>The string containing the formula value.</en>
+        <ja>数式値を含む文字列。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to interpret cell references in the formula.</en>
+        <ja>数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+    </method>
+    <method name="setFormula" overloadId="3">
+      <description>
+        <en>Sets the formula for a named reference.</en>
+        <ja>名前付き参照の数式を設定します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>formula is null or empty.</en>
+          <ja>formula は null または空です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></en>
+          <ja><![CDATA[formula は有効な数式ではありません。内部例外には、数式が有効でなかった理由を説明する <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> が含まれます。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="formula" type="string" optional="false">
+        <en>The string containing the formula value.</en>
+        <ja>数式値を含む文字列。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to interpret cell references in the formula.</en>
+        <ja>数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+      <param name="culture" type="string" optional="false">
+        <en>The culture used to parse the formula.</en>
+        <ja>数式を解析するために使用されるカルチャー。</ja>
+      </param>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>
+        <en>Gets the string representation of the named reference.</en>
+        <ja>名前付き参照の文字列表現を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The string representation of the named reference.</en>
+        <ja>名前付き参照の文字列表現。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

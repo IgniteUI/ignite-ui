@@ -1,0 +1,852 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igCheckboxEditor" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="images/igCheckboxEditor.png" />
+      <codeSamples><![CDATA[ 
+      <!DOCTYPE html>
+      <html>
+      <head>
+           <!--Ignite UI Required Combined CSS Files-->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+          <link href="css/themes/infragistics/infragistics.ui.popover.css" rel="stylesheet" />
+          <link href="css/themes/infragistics/infragistics.ui.notifier.css" rel="stylesheet" />
+          <link href="css/themes/infragistics/infragistics.ui.editors.css" rel="stylesheet" />
+          <link href="css/themes/infragistics/infragistics.ui.shared.css" rel="stylesheet" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" />
+
+          <script src="http://modernizr.com/downloads/modernizr-latest.js"></script>
+          <script src="http://code.jquery.com/jquery-1.9.1.min.js"></script>
+          <script src="http://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
+
+           <!--Ignite UI Required Combined JavaScript Files--> 
+          <script src="js/infragistics.core.js"></script>
+          <script src="js/infragistics.lob.js"></script>
+
+          <script type="text/javascript">
+   
+              $(document).ready(function () {
+                  $('#checkbox').igCheckboxEditor({
+                      checked: true,
+                      inputName: "chkBox2name",
+                      value: "semanticValue",
+                      readOnly: true,
+                      size: "normal"
+                  });
+              });
+
+
+          </script>
+      </head>
+      <body>
+          <input id="checkbox"/>
+      </body>
+      </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <link title="Basic Usage" src="http://igniteui.com/editors/checkbox-editor" />
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igNotifier Overview" src="http://www.igniteui.com/help/igcheckboxeditor-overview" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description />
+      <screenshot src="images/igCheckboxEditor.png" />
+      <codeSamples><![CDATA[ 
+      <!DOCTYPE html>
+      <html>
+      <head>
+           <!--Ignite UI Required Combined CSS Files-->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+          <link href="css/themes/infragistics/infragistics.ui.popover.css" rel="stylesheet" />
+          <link href="css/themes/infragistics/infragistics.ui.notifier.css" rel="stylesheet" />
+          <link href="css/themes/infragistics/infragistics.ui.editors.css" rel="stylesheet" />
+          <link href="css/themes/infragistics/infragistics.ui.shared.css" rel="stylesheet" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" />
+
+          <script src="http://modernizr.com/downloads/modernizr-latest.js"></script>
+          <script src="http://code.jquery.com/jquery-1.9.1.min.js"></script>
+          <script src="http://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
+
+           <!--Ignite UI Required Combined JavaScript Files--> 
+          <script src="js/infragistics.core.js"></script>
+          <script src="js/infragistics.lob.js"></script>
+
+          <script type="text/javascript">
+   
+              $(document).ready(function () {
+                  $('#checkbox').igCheckboxEditor({
+                      checked: true,
+                      inputName: "chkBox2name",
+                      value: "semanticValue",
+                      readOnly: true,
+                      size: "normal"
+                  });
+              });
+
+
+          </script>
+      </head>
+      <body>
+          <input id="checkbox"/>
+      </body>
+      </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <link title="基本的な使用方法" src="http://jp.igniteui.com/editors/checkbox-editor" />
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igCheckboxEditor の概要" src="http://jp.igniteui.com/help/igcheckboxeditor-overview" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui-1.9.0.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.ui.scroll.js</dependency>
+    <dependency>infragistics.ui.validator.js</dependency>
+  </dependencies>
+  <options>
+    <option name="checked" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets whether the checkbox is checked.</en>
+        <ja>チェックボックスがチェックされたかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$('.selector').igCheckboxEditor({
+					checked: true
+				});
+
+				//Get
+				var checked = $(".selector").igCheckboxEditor("option", "checked");
+
+				//Set
+				$(".selector").igCheckboxEditor("option", "checked", true);
+				 ]]></codeSamples>
+    </option>
+    <option name="disabled" type="bool" defValue="false" inherited="true">
+      <description>
+        <en>Gets/Sets the disabled attribute for the input. If set to true the input is disabled, and all buttons and interactions are disabled. On submitting the form the editor belongs to, the value is not submitted.</en>
+        <ja>入力の disabled 属性を取得または設定します。True に設定される場合、入力が無効で、すべてのボタンおよび操作が無効です。エディターのフォームの送信で値が送信されません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					disabled : false
+				});
+
+				//Get
+				var disabled = $(".selector").igCheckboxEditor("option", "disabled");
+
+				//Set
+				$(".selector").igCheckboxEditor("option", "disabled", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The height can be set in pixels (px) and percentage (%).</en>
+            <ja>高さをピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The height can be set as a number in pixels.</en>
+            <ja>高さをピクセル単位の数値で設定できます。</ja>
+          </description>
+        </type>
+        <choice name="null" type="object">
+          <description>
+            <en>will fit the editor inside its parent container, if no other heights are defined.</en>
+            <ja>他の高さが定義されていない場合、エディターは親コンテナーに収まります。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the height of the control.</en>
+        <ja>コントロールの高さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					height : 25
+				});
+				//Get
+				var height = $(".selector").igCheckboxEditor("option", "height");
+				//Set
+				$(".selector").igCheckboxEditor("option", "height", 25);
+				 ]]></codeSamples>
+    </option>
+    <option name="iconClass" type="string" defValue="ui-icon-check">
+      <description>
+        <en>Gets/Sets a custom class on the checkbox. Custom image can be used this way.<![CDATA[<br/>]]>				The following jQuery classes can be used in addition <![CDATA[<a href="http://api.jqueryui.com/theming/icons/" target="_blank">http://api.jqueryui.com/theming/icons/</a>]]>.</en>
+        <ja>チェックボックスにカスタム クラスを取得または設定します。このようにカスタム画像を使用できます。<![CDATA[<br/>]]>				次の jQuery クラスも使用できます: &lt;a href="http://api.jqueryui.com/theming/icons/" target="_blank"&gt;http://api.jqueryui.com/theming/icons/&lt;/a&gt;。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$('.selector').igCheckboxEditor({
+					iconClass: "ui-icon-check"
+				});
+
+				//Get
+				var iconClass = $(".selector").igCheckboxEditor("option", "iconClass");
+
+				//Set
+				$(".selector").igCheckboxEditor("option", "iconClass", "ui-icon-check");
+				 ]]></codeSamples>
+    </option>
+    <option name="inputName" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Gets/Sets the name attribute of the value input. This input is used to sent the value to the server. In case the target element is input and it has name attribute, but the developer has set the inputName option, so this option overwrites the value input and removes the attribute from the element.</en>
+        <ja>値入力の名前属性を取得または設定します。入力はサーバーへ値を送信するために使用されます。ターゲット要素が入力で名前要素があり、開発者が inputName オプションに設定した場合、このオプションは値入力を上書きし要素の属性を削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+				$(".selector").igCheckboxEditor({
+				  inputName : "textField"
+				});
+
+				//Get
+				var inputName = $(".selector").igCheckboxEditor("option", "inputName");
+
+			//Set
+			$(".selector").igCheckboxEditor("option", "inputName", "textField");
+			 ]]></codeSamples>
+    </option>
+    <option name="readOnly" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets the readonly attribute. Does not allow editing. Disables changing the checkbox state as an interaction, but it still can be changed programmatically. On submit the current value is sent into the request.</en>
+        <ja>読み取り専用属性を取得または設定します。編集を許可しません。チェックボックス状態をインタラクションにより変更することを無効にしますが、コードで変更できます。送信において現在の値が要求に送られます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$('.selector').igCheckboxEditor({
+					readOnly: true
+				});
+
+				//Get
+				var readOnly = $(".selector").igCheckboxEditor("option", "readOnly");
+
+				//Set
+				$(".selector").igCheckboxEditor("option", "readOnly", true);
+				 ]]></codeSamples>
+    </option>
+    <option name="size" type="enumeration" defValue="normal">
+      <choices>
+        <choice name="verysmall" type="string">
+          <description>
+            <en>The size of the Checkbox editor is very small.</en>
+            <ja>Checkbox エディターのサイズがとても小さい。</ja>
+          </description>
+        </choice>
+        <choice name="small" type="string">
+          <description>
+            <en>The size of the Checkbox editor is small.</en>
+            <ja>Checkbox エディターのサイズが小さい。</ja>
+          </description>
+        </choice>
+        <choice name="normal" type="string">
+          <description>
+            <en>The size of the Checkbox editor is normal.</en>
+            <ja>Checkbox エディターのサイズが標準。</ja>
+          </description>
+        </choice>
+        <choice name="large" type="string">
+          <description>
+            <en>The size of the Checkbox editor is large.</en>
+            <ja>Checkbox エディターのサイズが大きい。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets size of the checkbox based on preset styles.				For different sizes, define 'width' and 'height' options instead.</en>
+        <ja>プリセット スタイルに基づいてチェックボックスのサイズを取得または設定します。				サイズが異なる場合、代わりに 'width' および 'height' オプションを定義します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$('.selector').igCheckboxEditor({
+					size: "large"
+				});
+				//Get
+				var size = $(".selector").igCheckboxEditor("option", "size");
+				//Set
+				$(".selector").igCheckboxEditor("option", "size", "large");
+				 ]]></codeSamples>
+    </option>
+    <option name="tabIndex" type="number" defValue="0">
+      <description>
+        <en>Gets/Sets tabIndex attribute for the editor input.</en>
+        <ja>チェックボックス エディター入力の tabIndex 属性を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$('.selector').igCheckboxEditor({
+					tabIndex: 1
+				});
+
+				//Get
+				var tabIndex = $(".selector").igCheckboxEditor("option", "tabIndex");
+
+				//Set
+				$(".selector").igCheckboxEditor("option", "tabIndex", 1);
+				 ]]></codeSamples>
+    </option>
+    <option name="validatorOptions" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Gets/Sets options supported by the <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> widget.<![CDATA[<br/>]]>				Note: Validation rules of <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]>, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while the corresponding options of the editor prevent values violating the defined rules from being entered.</en>
+        <ja>igValidator ウィジェットによってサポートされるオプションを取得または設定します。<![CDATA[<br/>]]>				注: エラーをトリガーした際に <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> の検証ルールは最小値/長さおよび最大値/長さを別々に適用します。エディターの対応するオプションは、定義された入力規則に反する値の入力を防止します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igCheckboxEditor({
+						validatorOptions : {
+						   successMessage: "Success",
+									 required: true,
+									 onchange: true,
+						   notificationOptions: { mode: "popover" }
+						}
+					});
+
+					//Get
+					var validateOptions = $(".selector").igCheckboxEditor("option", "validatorOptions");
+
+					//Set
+					$(".selector").igCheckboxEditor("option", "validatorOptions", {onblur: true, onchange: true});
+				 ]]></codeSamples>
+    </option>
+    <option name="value" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.</en>
+        <ja>エディター内の値を取得または設定します。エディターのタイプおよび各エディター タイプの dataMode オプションに基づいたオプションを取得または設定する効果。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$(".selector").igCheckboxEditor({
+				value : "Some text"
+			});
+
+			//Get
+			var value = $(".selector").igCheckboxEditor("option", "value");
+
+			//Set
+			$(".selector").igCheckboxEditor("option", "value", "Some text");
+
+			 ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The widget width can be set in pixels (px) and percentage (%).</en>
+            <ja>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The widget width can be set as a number in pixels.</en>
+            <ja>ウィジェットの幅は数値としてピクセルで設定できます。</ja>
+          </description>
+        </type>
+        <choice name="null" type="object">
+          <description>
+            <en>will stretch to fit data, if no other widths are defined.</en>
+            <ja>他の幅が定義されていない場合、データに合わせて引き伸ばされます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the width of the control.</en>
+        <ja>コントロールの幅を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					width : 200
+				});
+				//Get
+				var width = $(".selector").igCheckboxEditor("option", "width");
+				//Set
+				$(".selector").igCheckboxEditor("option", "width", 200);
+				 ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="blur" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>エディターの入力フィールドがフォーカスを失ったとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditorblur", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					blur: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="focus" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>エディターの入力フィールドがフォーカスを取得したとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditorfocus", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					focus: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="keydown" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised on keydown event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</en>
+        <ja>keydown イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditorkeydown", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					keydown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="keypress" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</en>
+        <ja>keypress イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。<![CDATA[<br/>]]>				ui.key を元のエントリを置き換える別の文字に設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditorkeypress", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					keypress: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="keyup" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised on keyup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</en>
+        <ja>keyup イベントに対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditorkeyup", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					keyup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="mousedown" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised on mousedown event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>ドロップダウン リストを含むエディターの任意の部分での mousedown に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditormousedown", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					mousedown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="mousemove" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>ドロップダウン リストを含むエディターの任意の部分での mousemove に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditormousemove", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					mousemove: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="mouseout" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>ドロップダウン リストを含むエディターの任意の部分での mouseleave に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditormouseout", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					mouseout: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="mouseover" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>ドロップダウン リストを含むエディターの任意の部分での mouseover に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditormouseover", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					mouseover: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="mouseup" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised on mouseup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>ドロップダウン リストを含むエディターの任意の部分での mouseup に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditormouseup", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					mouseup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="rendered" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised after rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</en>
+        <ja>エディターの描画が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するエディターへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、エディター要素への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditorrendered", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					rendered: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="rendering" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised before rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</en>
+        <ja>エディターの描画が完了する前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するエディターへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、エディター要素への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditorrendering", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					rendering: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="valueChanged" cancel="false">
+      <description>
+        <en>Event which is raised after value in editor was changed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.newState to obtain the new state.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput obtain reference to the editor element.</en>
+        <ja>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.newState を使用して、新しい状態を取得します。<![CDATA[<br/>]]>				ui.element を使用して、DOM 要素への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditorvaluechanged", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					valueChanged: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="valueChanging" cancel="true">
+      <description>
+        <en>Event which is raised before value in editor was changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.newState to obtain the new state.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.oldState to obtain the old state.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput obtain reference to the editor element.</en>
+        <ja>エディター内の値が変更される前に発生するイベント。<![CDATA[<br/>]]>				変更をキャンセルするには、False を返します。<![CDATA[<br/>]]>				フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.newState を使用して、新しい状態を取得します。<![CDATA[<br/>]]>				ui.element を使用して、DOM 要素への参照を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igcheckboxeditorvaluechanging", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igCheckboxEditor({
+					valueChanging: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="active" value="ui-state-active">
+      <en>Class applied to the top element when editor is active. Default value is 'ui-state-active'.</en>
+      <ja>エディターがアクティブなときに最上位の要素に適用されるクラス。デフォルト値は 'ui-state-active' です。</ja>
+    </class>
+    <class name="checkboxIcon" value="ui-icon">
+      <en>Class applied to the checkbox element when that holds the styles for the checkbox icon. Default value is 'ui-icon'.</en>
+      <ja>チェックボックス アイコンのスタイル設定がある場合、チェックボックス要素に適用されるクラス。デフォルト値は 'ui-icon' です。</ja>
+    </class>
+    <class name="checkboxInput" value="ui-helper-hidden">
+      <en>Class applied to the hidden HTML checkbox input when. Default value is 'ui-helper-hidden'.</en>
+      <ja>非表示の HTML チェックボックスに適用されるクラス。デフォルト値は 'ui-helper-hidden' です。</ja>
+    </class>
+    <class name="checked" value="ui-igcheckbox-normal-on">
+      <en>Class applied to the checkbox element when it is checked. Default value is 'ui-igcheckbox-normal-on'.</en>
+      <ja>チェックされるときにチェックボックス要素に適用されるクラス。デフォルト値は 'ui-igcheckbox-normal-on' です。</ja>
+    </class>
+    <class name="container" value="ui-state-default ui-corner-all ui-widget ui-checkbox-container ui-igcheckbox-normal">
+      <en>Classes applied to the top element when editor is rendered in container. Default value is 'ui-state-default ui-corner-all ui-widget ui-checkbox-container ui-igcheckbox-normal'.</en>
+      <ja>エディターがコンテナーに描画される場合に最上位の要素に適用されるクラス。デフォルト値は 'ui-state-default ui-corner-all ui-widget ui-checkbox-container ui-igcheckbox-normal' です。</ja>
+    </class>
+    <class name="containerChecked" value="ui-state-checkbox-checked">
+      <en>Class applied to the top element when editor is checked. Default value is 'ui-state-checkbox-checked'.</en>
+      <ja>エディターがチェックされるときに最上位の要素に適用されるクラス。デフォルト値は 'ui-state-checkbox-checked' です。</ja>
+    </class>
+    <class name="disabled" value="ui-state-disabled">
+      <en>Classes applied to the editing element in disabled state. Default value is 'ui-igedit-disabled ui-state-disabled'.</en>
+      <ja>無効な状態の編集要素に適用されるクラス。デフォルト値は 'ui-igedit-disabled ui-state-disabled' です。</ja>
+    </class>
+    <class name="editor" value="ui-igedit-input">
+      <en>Class applied to the main/top element. Default value is 'ui-igedit-input'.</en>
+      <ja>メイン/最上位の要素に適用されるクラス。デフォルト値は 'ui-igedit-input' です。</ja>
+    </class>
+    <class name="focus" value="ui-state-focus">
+      <en>Class applied to the top element when editor is on focus. Default value is 'ui-state-focus'.</en>
+      <ja>エディターがフォーカスされるときに最上位の要素に適用されるクラス。デフォルト値は 'ui-state-focus' です。</ja>
+    </class>
+    <class name="hover" value="ui-state-hover">
+      <en>Class applied to the top element when editor is hovered. Default value is 'ui-state-hover'.</en>
+      <ja>エディターがホバーされるときに最上位の要素に適用されるクラス。デフォルト値は 'ui-state-hover' です。</ja>
+    </class>
+    <class name="iconCentered" value="ui-icon-custom">
+      <en>Class applied to the checkbox element that there is custom width and height, in order to have the image centered. Default value is 'ui-icon-custom'.</en>
+      <ja>画像を中央に配置するためにカスタム幅および高さを持つチェックボックス要素に適用されるクラス。既定値は 'ui-icon-custom' です。</ja>
+    </class>
+    <class name="unchecked" value="ui-igcheckbox-normal-off">
+      <en>Class applied to the checkbox element when it is unchecked. Default value is 'ui-igcheckbox-normal-off'.</en>
+      <ja>チェックされていないときにチェックボックス要素に適用されるクラス。デフォルト値は 'ui-igcheckbox-normal-off' です。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="destroy" inherited="true">
+      <description>
+        <en>Destroys the widget.</en>
+        <ja>ウィジェットを破棄します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					$(".selector").igCheckboxEditor("destroy");
+				 ]]></codeSamples>
+    </method>
+    <method name="editorContainer" inherited="true">
+      <description>
+        <en>Gets a reference to the jQuery element that wraps the editor.</en>
+        <ja>エディターをラップする jQuery 要素への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igCheckboxEditor("editorContainer");
+			 ]]></codeSamples>
+      <returns returnType="jquery">
+        <en>			The container editor element.</en>
+        <ja>			コンテナー エディター要素。</ja>
+      </returns>
+    </method>
+    <method name="field" inherited="true">
+      <description>
+        <en>Gets the input element of the editor.</en>
+        <ja>エディターの入力要素を取得します。<![CDATA[<br/>]]>returnType="$" 視覚エディター要素。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igCheckboxEditor("field");
+			 ]]></codeSamples>
+      <returns returnType="jquery">
+        <en>			The visual editor element.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="hasFocus" inherited="true">
+      <description>
+        <en>Gets whether the editor has focus.</en>
+        <ja>エディターがフォーカスを持つかどうかを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igCheckboxEditor("hasFocus");
+			 ]]></codeSamples>
+      <returns returnType="bool">
+        <en>				Returns if the editor is focused or not.</en>
+        <ja>			エディターがフォーカスされるかどうかを返します。</ja>
+      </returns>
+    </method>
+    <method name="hide" inherited="true">
+      <description>
+        <en>Hides the editor.</en>
+        <ja>エディターを非表示にします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igCheckboxEditor("hide");
+			 ]]></codeSamples>
+    </method>
+    <method name="inputName" inherited="true">
+      <description>
+        <en>Gets/Sets name attribute applied to the editor element.</en>
+        <ja>
+        エディター要素に適用される名前属性を取得または設定します。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igCheckboxEditor("inputName", "checkbox");
+				 ]]></codeSamples>
+      <param name="newValue" type="string" optional="true">
+        <en>				The new input name.</en>
+        <ja>新しい入力名。</ja>
+      </param>
+      <returns returnType="string">
+        <en>				Current input name.</en>
+        <ja>			現在の入力名。</ja>
+      </returns>
+    </method>
+    <method name="isValid">
+      <description>
+        <en>Checks if the value in the editor is valid. Note: This function will not trigger automatic notifications.</en>
+        <ja>エディター内の値が値かどうかチェックします。注: igCheckboxEditor の場合、この関数は常に true を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var isValid = $(".selector").igCheckboxEditor("isValid");
+				 ]]></codeSamples>
+      <returns returnType="bool">
+        <en>				Whether editor value is valid or not.</en>
+        <ja>			編集値が有効化どうか。</ja>
+      </returns>
+    </method>
+    <method name="setFocus" inherited="true">
+      <description>
+        <en>Sets focus to the editor after the specified delay.</en>
+        <ja>指定した遅延時間の後にフォーカスをエディターに設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igCheckboxEditor("setFocus", 200);
+				 ]]></codeSamples>
+      <param name="delay" type="number" optional="true">
+        <en>				The delay before focusing the editor.</en>
+        <ja>				エディターにフォーカスする前の遅延。</ja>
+      </param>
+    </method>
+    <method name="show" inherited="true">
+      <description>
+        <en>Shows the editor.</en>
+        <ja>エディターを表示します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igCheckboxEditor(("show");
+			 ]]></codeSamples>
+    </method>
+    <method name="toggle">
+      <description>
+        <en>Toggles the state of the checkbox.</en>
+        <ja>チェックボックスの状態を切り替えます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igCheckboxEditor("toggle");
+				 ]]></codeSamples>
+    </method>
+    <method name="validate" inherited="true">
+      <description>
+        <en>Triggers validation for the editor. If validatorOptions are set will also call validate on the <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]>.</en>
+        <ja>エディターの検証をトリガーします。 validatorOptions を設定すると igValidator で検証も呼び出されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var valid = $(".selector").igCheckboxEditor("validate");
+				 ]]></codeSamples>
+      <returns returnType="bool">
+        <en>				Whether editor value is valid or not.</en>
+        <ja>				編集値が有効化どうか。</ja>
+      </returns>
+    </method>
+    <method name="validator" inherited="true">
+      <description>
+        <en>Gets a reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> used by the editor.</en>
+        <ja>エディターで使用される igValidator への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					var validator = $(".selector").igCheckboxEditor("validator");
+				 ]]></codeSamples>
+      <returns returnType="object">
+        <en>				Returns reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> or null.</en>
+        <ja>igValidator への参照または null を返します。</ja>
+      </returns>
+    </method>
+    <method name="value">
+      <description>
+        <en>Gets/Sets Current checked state/Value of the igCheckboxEditor that will be submitted by the HTML form.<![CDATA[<br/>]]>				1. If the <![CDATA[<a href="ui.igcheckboxeditor#options:value" target="_blank">value</a>]]> option IS NOT defined, then 'value' method will match the checked state of the editor.<![CDATA[<br/>]]>				This option is used when the checkbox is intended to operate as a Boolean editor. In that case the return type is bool.<![CDATA[<br/>]]>				2. If the <![CDATA[<a href="ui.igcheckboxeditor#options:value" target="_blank">value</a>]]> option IS defined, then 'value' method will return the value that will be submitted when the editor is checked and the form is submitted.<![CDATA[<br/>]]>				To get checked state regardless of the 'value' option, use $(".selector").igCheckboxEditor("option", "checked");.</en>
+        <ja>HTML フォームによって送信される igCheckboxEditor の現在のチェック状態/値を取得または設定します。<![CDATA[<br/>]]>1.<![CDATA[<a href="ui.igcheckboxeditor#options:value" target="_blank">value</a>]]> オプションが定義される場合、'value' メソッドは、エディターがチェックされ、フォームが送信されるときに送信される値を返します。<![CDATA[<br/>]]>チェックボックスがブール値エディターの場合に便利です。その場合、返却型は bool です。<![CDATA[<br/>]]>2.'value' オプションが定義されている場合、'value' メソッドは 'value' オプションを返します。<![CDATA[<br/>]]>HTML フォームによってサーバーに送信される値を返します。<![CDATA[<br/>]]>'value' オプションに関係なく、チェック状態を取得するには、$("checkBox").igCheckboxEditor("option", "checked"); を使用します。<![CDATA[<br/>]]>returnType="boolean|string" HTML フォームによって送信される igCheckboxEditor の現在のチェック状態または値。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Get
+				var editorVal = $(".selector").igCheckboxEditor("value");
+
+				//Set
+				$(".selector").igCheckboxEditor("value", 42);
+				 ]]></codeSamples>
+      <param name="newValue" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>				Current checked state(bool) or the value(string) of the igCheckboxEditor that will be submitted by the HTML form.</en>
+        <ja>				HTML フォームによって送信される igCheckboxEditor の現在のチェック状態 (bool) または値 (string)。</ja>
+      </returns>
+    </method>
+  </methods>
+</widget>

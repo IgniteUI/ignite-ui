@@ -1,0 +1,501 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DataValidationRule" version="">
+  <overview>
+    <en>
+      <description>Base class for all data validations rules which can be applied to a cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.AnyValueDataValidationRule" />
+        <seealso type="ig.excel.ListDataValidationRule" />
+        <seealso type="ig.excel.CustomDataValidationRule" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セルに適用可能なすべてのデータの入力規則ルールの基本クラス。</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.AnyValueDataValidationRule" />
+        <seealso type="ig.excel.ListDataValidationRule" />
+        <seealso type="ig.excel.CustomDataValidationRule" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="clone">
+      <description>
+        <en>Creates a copy of this rule which can be applied to other worksheets.</en>
+        <ja>他のワークシートに適用できるこのルールのコピーを作成します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="errorMessageDescription" overloadId="0">
+      <description>
+        <en>Gets the description which appears in the dialog box when an invalid value is applied to a cell
+    in Microsoft Excel.</en>
+        <ja>Microsoft Excel で無効な値がセルに適用された場合にダイアログ ボックスに表示される説明を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the title cannot be more than 225 characters.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この値は、<a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> が True の場合のみ使用されます。
+    </p>
+    <p class="note">
+    <b>注記:</b> タイトルは最大文字数は 225 文字です。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageTitle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the specified value is longer than 225 characters.</en>
+          <ja>指定した値が 225 文字よりも長い場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The description to show the user or null to use a default error description.</en>
+        <ja>ユーザーに表示する説明か、既定のエラー説明を使用する場合は null。</ja>
+      </returns>
+    </method>
+    <method name="errorMessageDescription" overloadId="1">
+      <description>
+        <en>Sets the description which appears in the dialog box when an invalid value is applied to a cell
+    in Microsoft Excel.</en>
+        <ja>Microsoft Excel で無効な値がセルに適用された場合にダイアログ ボックスに表示される説明を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the title cannot be more than 225 characters.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この値は、<a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> が True の場合のみ使用されます。
+    </p>
+    <p class="note">
+    <b>注記:</b> タイトルは最大文字数は 225 文字です。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageTitle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the specified value is longer than 225 characters.</en>
+          <ja>指定した値が 225 文字よりも長い場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The description to show the user or null to use a default error description.</en>
+        <ja>ユーザーに表示する説明か、既定のエラー説明を使用する場合は null。</ja>
+      </returns>
+    </method>
+    <method name="errorMessageTitle" overloadId="0">
+      <description>
+        <en>Gets the title which appears in the dialog box when an invalid value is applied to a cell
+    in Microsoft Excel.</en>
+        <ja>Microsoft Excel で無効な値がセルに適用された場合にダイアログ ボックスに表示されるタイトルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the title cannot be more than 32 characters.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この値は、<a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> が True の場合のみ使用されます。
+    </p>
+    <p class="note">
+    <b>注記:</b> タイトルは最大文字数は 32 文字です。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageDescription" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the specified value is longer than 32 characters.</en>
+          <ja>指定した値が 32 文字よりも長い場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The title to show the user or null to use a default error dialog title.</en>
+        <ja>ユーザーに表示するタイトルか、既定のエラー ダイアログ タイトルを使用する場合は null。</ja>
+      </returns>
+    </method>
+    <method name="errorMessageTitle" overloadId="1">
+      <description>
+        <en>Sets the title which appears in the dialog box when an invalid value is applied to a cell
+    in Microsoft Excel.</en>
+        <ja>Microsoft Excel で無効な値がセルに適用された場合にダイアログ ボックスに表示されるタイトルを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the title cannot be more than 32 characters.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この値は、<a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> が True の場合のみ使用されます。
+    </p>
+    <p class="note">
+    <b>注記:</b> タイトルは最大文字数は 32 文字です。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageDescription" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the specified value is longer than 32 characters.</en>
+          <ja>指定した値が 32 文字よりも長い場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The title to show the user or null to use a default error dialog title.</en>
+        <ja>ユーザーに表示するタイトルか、既定のエラー ダイアログ タイトルを使用する場合は null。</ja>
+      </returns>
+    </method>
+    <method name="errorStyle" overloadId="0">
+      <description>
+        <en>Gets the value which indicates whether the value is allowed when it is invalid and which options are given to 
+    the user in the error dialog shown by Microsoft Excel.</en>
+        <ja>値が無効な場合に値が許可されるかどうかと、Microsoft Excel で表示されるエラー ダイアログでユーザーに表示する選択肢を示すオプションが提供されているかを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> is True.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この値は、<a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> が True の場合のみ使用されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="showErrorMessageForInvalidValue" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[Occurs when the value is not a member of the <a href="ig.excel.DataValidationErrorStyle.html">DataValidationErrorStyle</a> enumeration.]]></en>
+          <ja><![CDATA[値が <a href="ig.excel.DataValidationErrorStyle.html">DataValidationErrorStyle</a> 列挙体のメンバーでない場合に発生します。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="errorStyle" overloadId="1">
+      <description>
+        <en>Sets the value which indicates whether the value is allowed when it is invalid and which options are given to 
+    the user in the error dialog shown by Microsoft Excel.</en>
+        <ja>値が無効な場合に値が許可されるかどうかと、Microsoft Excel で表示されるエラー ダイアログでユーザーに表示する選択肢を示すオプションが提供されているかを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> is True.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この値は、<a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> が True の場合のみ使用されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="showErrorMessageForInvalidValue" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[Occurs when the value is not a member of the <a href="ig.excel.DataValidationErrorStyle.html">DataValidationErrorStyle</a> enumeration.]]></en>
+          <ja><![CDATA[値が <a href="ig.excel.DataValidationErrorStyle.html">DataValidationErrorStyle</a> 列挙体のメンバーでない場合に発生します。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.DataValidationErrorStyle" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="inputMessageDescription" overloadId="0">
+      <description>
+        <en>Gets the description in the tooltip which appears when the user selects the cell in Microsoft Excel.</en>
+        <ja>ユーザーが Microsoft Excel でセルを選択したときに表示されるツールチップの説明を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showInputMessage.0">DataValidationRule.showInputMessage</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the description cannot be more than 255 characters.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この値は、<a href="ig.excel.DataValidationRule.html#methods:showInputMessage.0">DataValidationRule.showInputMessage</a> が True の場合のみ使用されます。
+    </p>
+    <p class="note">
+    <b>注記:</b> 説明の最大文字数は 255 文字です。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageTitle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the specified value is longer than 255 characters.</en>
+          <ja>指定した値が 255 文字よりも長い場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The description to show the user in the tooltip.</en>
+        <ja>ツールチップでユーザーに表示する説明。</ja>
+      </returns>
+    </method>
+    <method name="inputMessageDescription" overloadId="1">
+      <description>
+        <en>Sets the description in the tooltip which appears when the user selects the cell in Microsoft Excel.</en>
+        <ja>ユーザーが Microsoft Excel でセルを選択したときに表示されるツールチップの説明を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showInputMessage.0">DataValidationRule.showInputMessage</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the description cannot be more than 255 characters.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この値は、<a href="ig.excel.DataValidationRule.html#methods:showInputMessage.0">DataValidationRule.showInputMessage</a> が True の場合のみ使用されます。
+    </p>
+    <p class="note">
+    <b>注記:</b> 説明の最大文字数は 255 文字です。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageTitle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the specified value is longer than 255 characters.</en>
+          <ja>指定した値が 255 文字よりも長い場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The description to show the user in the tooltip.</en>
+        <ja>ツールチップでユーザーに表示する説明。</ja>
+      </returns>
+    </method>
+    <method name="inputMessageTitle" overloadId="0">
+      <description>
+        <en>Gets the title in the tooltip which appears when the user selects the cell in Microsoft Excel.</en>
+        <ja>ユーザーが Microsoft Excel でセルを選択したときに表示されるツールチップのタイトルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showInputMessage.0">DataValidationRule.showInputMessage</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the title cannot be more than 32 characters.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この値は、<a href="ig.excel.DataValidationRule.html#methods:showInputMessage.0">DataValidationRule.showInputMessage</a> が True の場合のみ使用されます。
+    </p>
+    <p class="note">
+    <b>注記:</b> タイトルは最大文字数は 32 文字です。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageDescription" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the specified value is longer than 32 characters.</en>
+          <ja>指定した値が 32 文字よりも長い場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The title to show the user in the tooltip.</en>
+        <ja>ツールチップでユーザーに表示するタイトル。</ja>
+      </returns>
+    </method>
+    <method name="inputMessageTitle" overloadId="1">
+      <description>
+        <en>Sets the title in the tooltip which appears when the user selects the cell in Microsoft Excel.</en>
+        <ja>ユーザーが Microsoft Excel でセルを選択したときに表示されるツールチップのタイトルを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showInputMessage.0">DataValidationRule.showInputMessage</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the title cannot be more than 32 characters.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この値は、<a href="ig.excel.DataValidationRule.html#methods:showInputMessage.0">DataValidationRule.showInputMessage</a> が True の場合のみ使用されます。
+    </p>
+    <p class="note">
+    <b>注記:</b> タイトルは最大文字数は 32 文字です。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageDescription" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the specified value is longer than 32 characters.</en>
+          <ja>指定した値が 32 文字よりも長い場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The title to show the user in the tooltip.</en>
+        <ja>ツールチップでユーザーに表示するタイトル。</ja>
+      </returns>
+    </method>
+    <method name="showErrorMessageForInvalidValue" overloadId="0">
+      <description>
+        <en>Gets the value which indicates whether the error dialog should appear in Microsoft Excel when invalid data 
+    is entered in the cell.</en>
+        <ja>セルに無効なデータが入力されたときに Microsoft Excel でエラー ダイアログを表示するかどうかを示す値を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    When the value is False, invalid data can be entered into cells, but when the user chooses to subsequently circle 
+    invalid values in Microsoft Excel, the cell will be circled.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    値が False の場合、無効なデータをセルに入力できますが、後でユーザーが Microsoft Excel 無効な値を円で囲むことを選択した場合、セルが円で囲まれます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageDescription" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageTitle" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" method="errorStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en>True to show the error dialog for invalid cell data; False otherwise.</en>
+        <ja>無効なセル データについてエラー ダイアログを表示する場合は True、それ以外の場合は False。</ja>
+      </returns>
+    </method>
+    <method name="showErrorMessageForInvalidValue" overloadId="1">
+      <description>
+        <en>Sets the value which indicates whether the error dialog should appear in Microsoft Excel when invalid data 
+    is entered in the cell.</en>
+        <ja>セルに無効なデータが入力されたときに Microsoft Excel でエラー ダイアログを表示するかどうかを示す値を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    When the value is False, invalid data can be entered into cells, but when the user chooses to subsequently circle 
+    invalid values in Microsoft Excel, the cell will be circled.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    値が False の場合、無効なデータをセルに入力できますが、後でユーザーが Microsoft Excel 無効な値を円で囲むことを選択した場合、セルが円で囲まれます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageDescription" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageTitle" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" method="errorStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="boolean">
+        <en>True to show the error dialog for invalid cell data; False otherwise.</en>
+        <ja>無効なセル データについてエラー ダイアログを表示する場合は True、それ以外の場合は False。</ja>
+      </returns>
+    </method>
+    <method name="showInputMessage" overloadId="0">
+      <description>
+        <en>Gets the value which indicates whether to show the user an input prompt tooltip when the user selects 
+    the cell in Microsoft Excel.</en>
+        <ja>ユーザーが Microsoft Excel でセルを選択したときに、ユーザーに入力プロンプト ツールチップを表示するかどうかを示す値を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The input prompt will only be shown if this value is True and the <a href="ig.excel.DataValidationRule.html#methods:inputMessageDescription.0">DataValidationRule.inputMessageDescription</a> is not null.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    入力 プロンプトは、この値が True で <a href="ig.excel.DataValidationRule.html#methods:inputMessageDescription.0">DataValidationRule.inputMessageDescription</a> が null でない場合にのみ表示されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageDescription" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageTitle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="showInputMessage" overloadId="1">
+      <description>
+        <en>Sets the value which indicates whether to show the user an input prompt tooltip when the user selects 
+    the cell in Microsoft Excel.</en>
+        <ja>ユーザーが Microsoft Excel でセルを選択したときに、ユーザーに入力プロンプト ツールチップを表示するかどうかを示す値を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The input prompt will only be shown if this value is True and the <a href="ig.excel.DataValidationRule.html#methods:inputMessageDescription.0">DataValidationRule.inputMessageDescription</a> is not null.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    入力 プロンプトは、この値が True で <a href="ig.excel.DataValidationRule.html#methods:inputMessageDescription.0">DataValidationRule.inputMessageDescription</a> が null でない場合にのみ表示されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageDescription" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageTitle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+  </methods>
+</class>

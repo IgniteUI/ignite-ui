@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ArgumentExceptionExtension" version="">
+  <overview>
+    <en>
+      <description>Extend the class ArgumentException to add a constructor</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>コンストラクターを追加するのに ArgumentException クラスを拡張します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ArgumentExceptionExtension" isConstructor="true" overloadId="0">
+      <description>
+        <en>Initializes a new instance of the ArgumentException class with a specified error message and a reference to the inner exception that is the cause of this exception.</en>
+        <ja>指定したエラー メッセージおよびこの例外の原因である内部例外への参照を含む ArgumentException クラスの新しいインスタンスを初期化します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="true">
+        <en>The error message that explains the reason for the exception.</en>
+        <ja>例外の理由を説明するエラー メッセージ。</ja>
+      </param>
+      <param name="innerException" type="ig.Error" optional="true">
+        <en>The exception that is the cause of the current exception. If the innerException parameter is not a null reference, the current exception is raised in a catch block that handles the inner exception.</en>
+        <ja>現在の例外の原因である例外。innerException パラメーターが null 参照ではない場合、現在の例外は内部例外を処理する Catch ブロックで発生されます。</ja>
+      </param>
+    </method>
+    <method name="ig.excel.ArgumentExceptionExtension" isConstructor="true" overloadId="1">
+      <description>
+        <en>Initializes a new instance of the ArgumentException class with a specified error message and a reference to the inner exception that is the cause of this exception.</en>
+        <ja>指定したエラー メッセージおよびこの例外の原因である内部例外への参照を含む ArgumentException クラスの新しいインスタンスを初期化します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="false">
+        <en>The error message that explains the reason for the exception.</en>
+        <ja>例外の理由を説明するエラー メッセージ。</ja>
+      </param>
+      <param name="paramName" type="string" optional="false">
+        <en>Name of the parameter.</en>
+        <ja>パラメーター名。</ja>
+      </param>
+      <param name="innerException" type="ig.Error" optional="true">
+        <en>The exception that is the cause of the current exception. If the innerException parameter is not a null reference, the current exception is raised in a catch block that handles the inner exception.</en>
+        <ja>現在の例外の原因である例外。innerException パラメーターが null 参照ではない場合、現在の例外は内部例外を処理する Catch ブロックで発生されます。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

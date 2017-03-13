@@ -1,0 +1,1506 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igDateEditor" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description><![CDATA[
+        <p>The igDateEditor control includes a host of configuration options to help you format and constrain the date data coming from input forms. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above. </p>
+            
+        <p>The following code snippet demonstrates how to initialize the igDateEditor control.</p>
+        <a href="http://www.igniteui.com/help/igdateeditor-overview" target="_blank">Click here for more information
+        on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igDateEditor control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+      <screenshot src="images/igDateEditor.jpg" />
+      <codeSamples><![CDATA[ 
+      <!doctype html>
+      <html>
+      <head>
+          <title>Ignite UI igDateEditor</title>
+          <!-- Infragistics Combined CSS -->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+          <!-- jQuery Core -->
+          <script src="js/jquery.js" type="text/javascript"></script>
+          <!-- jQuery UI -->
+          <script src="js/jquery-ui.js" type="text/javascript"></script>
+          <!-- Infragistics Combined Scripts -->
+          <script src="js/infragistics.core.js" type="text/javascript"></script>
+          <script src="js/infragistics.lob.js" type="text/javascript"></script>
+          <script type="text/javascript">
+              $(function () {
+                  $("#dateEditor").igDateEditor({
+                      width: 280,
+                      dateInputFormat: "dateTime",
+                      regional: "en-US"
+                  });
+              });
+          </script>
+      </head>
+      <body>
+          <input id="dateEditor" value="8/26/2015 12:00" />
+      </body>
+      </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Basic Usage" src="http://www.igniteui.com/editors/basic-usage" />
+        <link title="Data Modes" src="http://www.igniteui.com/editors/date-editor" />
+        <link title="Date and Time Formats" src="http://www.igniteui.com/editors/date-and-time-formats" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igDateEditor Overview" src="http://www.igniteui.com/help/igdateeditor-overview" />
+        <link title="igDateEditor Styling and Theming" src="http://www.igniteui.com/help/igdateeditor-styling-and-theming" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[
+        <p>igDateEditor コントロールには多数の構成オプションが含まれており、入力フォームからの日付データを書式設定および制約することができます。この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>
+            
+        <p>以下のコード スニペットは、igDateEditor コントロールを初期化する方法を示します。</p>
+        <a href="http://jp.igniteui.com/help/igdateeditor-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください</a>。igDateEditor コントロールに必要なスクリプトとテーマを参照する方法については、<a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI の JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイリングとテーマ</a>をご覧ください。<p></p>
+      ]]></description>
+      <screenshot src="images/igDateEditor.jpg" />
+      <codeSamples><![CDATA[ 
+      <!doctype html>
+      <html>
+      <head>
+          <title>Ignite UI igDateEditor</title>
+          <!-- Infragistics Combined CSS -->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+          <!-- jQuery Core -->
+          <script src="js/jquery.js" type="text/javascript"></script>
+          <!-- jQuery UI -->
+          <script src="js/jquery-ui.js" type="text/javascript"></script>
+          <!-- Infragistics Combined Scripts -->
+          <script src="js/infragistics.core.js" type="text/javascript"></script>
+          <script src="js/infragistics.lob.js" type="text/javascript"></script>
+          <script type="text/javascript">
+              $(function () {
+                  $("#dateEditor").igDateEditor({
+                      width: 280,
+                      dateInputFormat: "dateTime",
+                      regional: "en-US"
+                  });
+              });
+          </script>
+      </head>
+      <body>
+          <input id="dateEditor" value="8/26/2015 12:00" />
+      </body>
+      </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="基本的な使用方法" src="http://jp.igniteui.com/editors/basic-usage" />
+        <link title="日付エディター" src="http://jp.igniteui.com/editors/date-editor" />
+        <link title="日付と時刻書式設定" src="http://jp.igniteui.com/editors/date-and-time-formats" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igDateEditor の概要" src="http://jp.igniteui.com/help/igdateeditor-overview" />
+        <link title="igDateEditor のスタイル設定とテーマ設定" src="http://jp.igniteui.com/help/igdateeditor-styling-and-theming" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui-1.9.0.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.ui.scroll.js</dependency>
+    <dependency>infragistics.ui.validator.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowNullValue" type="bool" defValue="false" inherited="true">
+      <description>
+        <en>Gets/Sets whether the editor value can become null.<![CDATA[<br/>]]>				If that option is false, and editor has no value, then value is set to an empty string.</en>
+        <ja>null 値を回避する機能を取得または設定します。<![CDATA[<br/>]]>				このオプションが false で、エディターに値がない場合、値は空の文字列になります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					allowNullValue : false
+				});
+
+				//Get
+				var allowNullValue = $(".selector").igDateEditor("option", "allowNullValue");
+
+				//Set
+				$(".selector").igDateEditor("option", "allowNullValue", false);
+				 ]]></codeSamples>
+    </option>
+    <option name="buttonType" type="enumeration" defValue="none">
+      <choices>
+        <choice name="clear" type="string">
+          <description>
+            <en>A button to clear the value is located on the right side of the editor.</en>
+            <ja>値をクリアするボタンはエディターの右側に配置されます。</ja>
+          </description>
+        </choice>
+        <choice name="spin" type="string">
+          <description>
+            <en>Spin buttons are located on the right side of the editor.</en>
+            <ja>スピン ボタンはエディターの右側に配置されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets visibility of the spin and clear buttons. That option can be set only on initialization. Combinations like 'spin,clear' are supported too.</en>
+        <ja>スピンおよびクリア ボタンの可視性を取得します。このオプションは、初期化時にのみ設定できます。「spin,clear」などの組み合わせもサポートされています。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						buttonType : "clear"
+					});
+					//Get
+					var buttonType = $(".selector").igDateEditor("option", "buttonType");
+				 ]]></codeSamples>
+    </option>
+    <option name="centuryThreshold" type="number" defValue="29">
+      <description>
+        <en>Gets/Sets year for auto detection of 20th and 21st centuries.<![CDATA[<br/>]]>				That option is used to automatically fill century when the user entered only 1 or 2 digits into the year field or when the date pattern contains only 1 or 2 year positions, e.g. "yy" or "y".<![CDATA[<br/>]]>				If user entered value larger than value of this option, then 20th century is used, otherwise the 21st.</en>
+        <ja>20 世紀および 21 世紀の自動検出の年を取得または設定します。<![CDATA[<br/>]]>				このオプションは、ユーザーが 1 桁または 2 桁を年フィールドに入力した場合、または日付パターンが 1 年または ２年位置のみ ("yy" または "y" など) を含む場合に自動的に塗りつぶすために使用されます。<![CDATA[<br/>]]>				ユーザーがこのオプションの値よりも大きな値を入力した場合、20 世紀を使用します。それ以外の場合は、21 世紀を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						centuryThreshold: 35
+					});
+
+					//Get
+					var centuryThreshold = $(".selector").igDateEditor("option", "centuryThreshold");
+
+					//Set
+					$(".selector").igDateEditor("option", "centuryThreshold", 35);
+				 ]]></codeSamples>
+    </option>
+    <option name="dataMode" type="enumeration" defValue="date">
+      <choices>
+        <choice name="date" type="string">
+          <description>
+            <en>The value method returns a Date object. When this mode is set the value sent to the server on submit is serialized as ISO 8061 string with local time and zone values by default.</en>
+            <ja>value メソッドは Date オブジェクトを返します。このモードが設定される場合、サーバーに送信される値がデフォルトでローカル時間およびゾーン値を持つ ISO 8061 文字列としてシリアル化されます。</ja>
+          </description>
+        </choice>
+        <choice name="displayModeText" type="string">
+          <description>
+            <en>The "text" in display mode (no focus) format (pattern) is used to be send to the server and is returned from the value() method (returns a string object).</en>
+            <ja>表示モード (フォーカスなし) 形式 (パターン) の「テキスト」はサーバーに送信され、value() メソッドから文字列オブジェクトとして返されます。</ja>
+          </description>
+        </choice>
+        <choice name="editModeText" type="string">
+          <description>
+            <en>The "text" in edit mode (focus) format (pattern) is used to be send to the server and is returned from the value() method (returns a string object).</en>
+            <ja>編集モード (フォーカス) 形式 (パターン) の「テキスト」はサーバーに送信され、value() メソッドから文字列オブジェクトとして返されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the value type returned by the get of value() method and option. Also affects how the value is stored for form submit.
+					The <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> option can be used to output an UTC ISO string instead.
+					For example 10:00 AM from a client with local offset of 5 hours ahead of GMT will be serialized as:
+					"2016-11-11T10:00:00+05:00".</en>
+        <ja>
+        value() メソッドおよびオプションの取得で返される値の型を取得または設定します。フォームの送信のために値が保存される方法に影響します。
+        <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> オプションを使用すると、その代わりに UTC ISO 文字列を出力します。
+        たとえば、GMT から 5 時間遅れのローカル オフセットを持つクライアントからの「午前10:00」値は以下のようにシリアル化します。
+        "2016-11-11T10:00:00+05:00"。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					dataMode: "editModeText"
+				});
+				//Get
+				var dataMode = $(".selector").igDateEditor("option", "dataMode");
+				//Set
+				$(".selector").igDateEditor("option", "dataMode", "displayModeText");
+			 ]]></codeSamples>
+    </option>
+    <option name="dateDisplayFormat" type="string" defValue="null">
+      <description>
+        <en>Gets/Sets format of date while editor has no focus.<![CDATA[<br/>]]>				Value of that option can be set to a specific date pattern or to a flag defined by regional settings.<![CDATA[<br/>]]>				If value is not set, then the dateInputFormat is used automatically.<![CDATA[<br/>]]>				If value is set to explicit date pattern and pattern besides date-flags has explicit characters which match with date-flags or mask-flags, then the "escape" character should be used in front of them.<![CDATA[<br/>]]>				List of predefined regional flags:<![CDATA[<br/>]]>				"date": the datePattern member of regional option is used<![CDATA[<br/>]]>				"dateLong": the dateLongPattern member of regional option is used<![CDATA[<br/>]]>				"time": the timePattern member of regional option is used<![CDATA[<br/>]]>				"timeLong": the timeLongPattern member of regional option is used<![CDATA[<br/>]]>				"dateTime": the dateTimePattern member of regional option is used<![CDATA[<br/>]]>				List of explicit characters, which should have escape \\ character in front of them:<![CDATA[<br/>]]>					C, &amp;, a, A, ?, L, 9, 0, #, &amp;gt;, &amp;lt;, y, M, d, h, H, m, s, t, f.<![CDATA[<br/>]]>				List of date-flags when explicit date pattern is used:<![CDATA[<br/>]]>				"y": year field without century and without leading zero<![CDATA[<br/>]]>				"yy": year field without century and with leading zero<![CDATA[<br/>]]>				"yyyy": year field with leading zeros<![CDATA[<br/>]]>				"M": month field as digit without leading zero<![CDATA[<br/>]]>				"MM": month field as digit with leading zero<![CDATA[<br/>]]>				"MMM": month field as short month name<![CDATA[<br/>]]>				"MMMM": month field as long month name<![CDATA[<br/>]]>				"d": day of month field without leading zero<![CDATA[<br/>]]>				"dd": day of month field with leading zero<![CDATA[<br/>]]>				"ddd": day of the week as short name<![CDATA[<br/>]]>				"dddd": day of the week as long name<![CDATA[<br/>]]>				"t": first character of string which represents AM/PM field<![CDATA[<br/>]]>				"tt": 2 characters of string which represents AM/PM field<![CDATA[<br/>]]>				"h": hours field in 12-hours format without leading zero<![CDATA[<br/>]]>				"hh": hours field in 12-hours format with leading zero<![CDATA[<br/>]]>				"H": hours field in 24-hours format without leading zero<![CDATA[<br/>]]>				"HH": hours field in 24-hours format with leading zero<![CDATA[<br/>]]>				"m": minutes field without leading zero<![CDATA[<br/>]]>				"mm": minutes field with leading zero<![CDATA[<br/>]]>				"s": seconds field without leading zero<![CDATA[<br/>]]>				"ss": seconds field with leading zero<![CDATA[<br/>]]>				"f": milliseconds field in hundreds<![CDATA[<br/>]]>				"ff": milliseconds field in tenths<![CDATA[<br/>]]>				"fff": milliseconds field.</en>
+        <ja>エディターがフォーカスを持っていないときの日付書式を取得または設定します。<![CDATA[<br/>]]>                このオプションの値は、指定した日パターンまたは地域設定で定義されたフラグに設定できます。<![CDATA[<br/>]]>                値が設定されていない場合は、dateInputFormat が自動的に使用されます。<![CDATA[<br/>]]>                値が明示的な日パターンに設定されていて、日フラグ以外のパターンに、日フラグまたはマスクフラグに一致する明示的な文字が含まれている場合は、それらの文字の前に "エスケープ" 文字を使用する必要があります。 <![CDATA[<br/>]]>                定義済みの地域フラグのリスト。<![CDATA[<br/>]]>                "date": 地域オプションの datePattern メンバーを使用します。<![CDATA[<br/>]]>                "dateLong": 地域オプションの dateLongPattern メンバーを使用します。<![CDATA[<br/>]]>                "time": 地域オプションの timePattern メンバーを使用します。<![CDATA[<br/>]]>                "timeLong": 地域オプションの timeLongPattern メンバーを使用します。<![CDATA[<br/>]]>                "dateTime": 地域オプションの dateTimePattern メンバーを使用します。<![CDATA[<br/>]]>                明示的な文字のリスト。これらの前にエスケープ \\ 文字が必要です。<![CDATA[<br/>]]>                    C、&amp;、a、A、?、L、9、0、#、&amp;gt;、&amp;lt;、y、M、d、h、H、m、s、t、f。<![CDATA[<br/>]]>                明示的な日パターンを使用するときの日フラグのリスト。<![CDATA[<br/>]]>                "y": 世紀部分も先行するゼロもない年フィールド。<![CDATA[<br/>]]>                "yy": 世紀部分がなく先行するゼロがある年フィールド。<![CDATA[<br/>]]>                "yyyy": 先行するゼロがある年フィールド。<![CDATA[<br/>]]>                "M": 先行するゼロがない数字で表す月フィールド。<![CDATA[<br/>]]>                "MM": 先行するゼロがある数字で表す月フィールド。<![CDATA[<br/>]]>                "MMM": 短い月名前で表す月フィールド。<![CDATA[<br/>]]>                "MMMM": 長い月名前で表す月フィールド。<![CDATA[<br/>]]>                "d": 先行するゼロがない月の中の日。 <![CDATA[<br/>]]>                "dd": 先行するゼロがある月の中の日。<![CDATA[<br/>]]>                "ddd": 短い名前の曜日。<![CDATA[<br/>]]>                "dddd": 長い名前の曜日。<![CDATA[<br/>]]>                "t": AM/PM フィールドを表す文字列の最初の文字。 <![CDATA[<br/>]]>                "tt": AM/PM フィールドを表す 2 文字の文字列。<![CDATA[<br/>]]>                "h": 先行するゼロがない 12 時間形式の時フィールド。<![CDATA[<br/>]]>                "hh": 先行するゼロがある 12 時間形式の時フィールド。<![CDATA[<br/>]]>                "H": 先行するゼロがない 24 時間形式の時フィールド。<![CDATA[<br/>]]>                "HH": 先行するゼロがある 24 時間形式の時フィールド。<![CDATA[<br/>]]>                "m": 先行するゼロがない分フィールド。<![CDATA[<br/>]]>                "mm": 先行するゼロがある分フィールド。<![CDATA[<br/>]]>                "s": 先行するゼロがない秒フィールド。<![CDATA[<br/>]]>                "ss": 先行するゼロがある秒フィールド。<![CDATA[<br/>]]>                "f": 100 分の 1 単位のミリ秒フィールド。<![CDATA[<br/>]]>                "ff": 10 分の 1 単位のミリ秒フィールド。<![CDATA[<br/>]]>                "fff": ミリ秒フィールド。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						dateDisplayFormat: "dateLong"
+					});
+
+					//Get
+					var dateDisplayFormat = $(".selector").igDateEditor("option", "dateDisplayFormat");
+
+					//Set
+					$(".selector").igDateEditor("option", "dateDisplayFormat", "dateLong");
+				 ]]></codeSamples>
+    </option>
+    <option name="dateInputFormat" type="string" defValue="null">
+      <description>
+        <en>Gets format of date while editor has focus.<![CDATA[<br/>]]>				Value of that option can be set to explicit date pattern or to a flag defined by regional settings.<![CDATA[<br/>]]>				If value is set to explicit date pattern and pattern besides date-flags has explicit characters which match with date-flags or mask-flags, then the "escape" character should be used in front of them.<![CDATA[<br/>]]>				If option is not set, then the "date" is used automatically.<![CDATA[<br/>]]>				List of predefined regional flags:<![CDATA[<br/>]]>				"date": the datePattern member of regional option is used<![CDATA[<br/>]]>				"dateLong": the dateLongPattern member of regional option is used<![CDATA[<br/>]]>				"time": the timePattern member of regional option is used<![CDATA[<br/>]]>				"timeLong": the timeLongPattern member of regional option is used<![CDATA[<br/>]]>				"dateTime": the dateTimePattern member of regional option is used<![CDATA[<br/>]]>				List of explicit characters, which should have escape \\ character in front of them: C, &amp;, a, A, ?, L, 9, 0, #, &amp;gt;, &amp;lt;, y, M, d, h, H, m, s, t, f.<![CDATA[<br/>]]>				List of date-flags when explicit date pattern is used:<![CDATA[<br/>]]>				"yy": year field without century and with leading zero<![CDATA[<br/>]]>				"yyyy": year field with leading zeros<![CDATA[<br/>]]>				"MM": month field as digit with leading zero<![CDATA[<br/>]]>				"dd": day of month field with leading zero<![CDATA[<br/>]]>				"t": first character of string which represents AM/PM field<![CDATA[<br/>]]>				"tt": 2 characters of string which represents AM/PM field<![CDATA[<br/>]]>				"hh": hours field in 12-hours format with leading zero<![CDATA[<br/>]]>				"HH": hours field in 24-hours format with leading zero<![CDATA[<br/>]]>				"mm": minutes field with leading zero<![CDATA[<br/>]]>				"ss": seconds field with leading zero<![CDATA[<br/>]]>				"f": milliseconds field in hundreds<![CDATA[<br/>]]>				"ff": milliseconds field in tenths<![CDATA[<br/>]]>				"fff": milliseconds field<![CDATA[<br/>]]>				Note! This option can not be set runtime.</en>
+        <ja>エディターがフォーカスを持っているときの日付書式を取得します。<![CDATA[<br/>]]>                このオプションの値は、明示的な日パターンまたは地域設定で定義されたフラグに設定できます。<![CDATA[<br/>]]>                値が明示的な日パターンに設定されていて、日フラグ以外のパターンに、日フラグまたはマスクフラグに一致する明示的な文字が含まれている場合は、それらの文字の前に "エスケープ" 文字を使用する必要があります。<![CDATA[<br/>]]>                値が設定されていない場合は、"date" が自動的に使用されます。<![CDATA[<br/>]]>                定義済みの地域フラグのリスト。<![CDATA[<br/>]]>                "date": 地域オプションの datePattern メンバーを使用します。<![CDATA[<br/>]]>                "dateLong": 地域オプションの dateLongPattern メンバーを使用します。<![CDATA[<br/>]]>                "time": 地域オプションの timePattern メンバーを使用します。<![CDATA[<br/>]]>                "timeLong": 地域オプションの timeLongPattern メンバーを使用します。<![CDATA[<br/>]]>                "dateTime": 地域オプションの dateTimePattern メンバーを使用します。<![CDATA[<br/>]]>                明示的な文字のリスト。これらの前にエスケープ \\ 文字が必要です: C、&amp;、a、A、?、L、9、0、#、&amp;gt;、&amp;lt;、y、M、d、h、H、m、s、t、f。<![CDATA[<br/>]]>                明示的な日パターンを使用するときの日フラグのリスト。<![CDATA[<br/>]]>                "yy": 世紀部分がなく先行するゼロがある年フィールド。<![CDATA[<br/>]]>                "yyyy": 先行するゼロがある年フィールド。<![CDATA[<br/>]]>                "MM": 先行するゼロがある数字で表す月フィールド。<![CDATA[<br/>]]>                "dd": 先行するゼロがある月の中の日。<![CDATA[<br/>]]>                "t": AM/PM フィールドを表す文字列の最初の文字。 <![CDATA[<br/>]]>                "tt": AM/PM フィールドを表す 2 文字の文字列。<![CDATA[<br/>]]>                "hh": 先行するゼロがある 12 時間形式の時フィールド。<![CDATA[<br/>]]>                "HH": 先行するゼロがある 24 時間形式の時フィールド。<![CDATA[<br/>]]>                "mm": 先行するゼロがある分フィールド。<![CDATA[<br/>]]>                "ss": 先行するゼロがある秒フィールド。<![CDATA[<br/>]]>                "f": 100 分の 1 単位のミリ秒フィールド。<![CDATA[<br/>]]>                "ff": 10 分の 1 単位のミリ秒フィールド。<![CDATA[<br/>]]>                "fff": ミリ秒フィールド。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						dateInputFormat : "dateLong"
+					});
+
+					//Get
+					var dateInputFormat = $(".selector").igDateEditor("option", "dateInputFormat");
+				 ]]></codeSamples>
+    </option>
+    <option name="disabled" type="bool" defValue="false" inherited="true">
+      <description>
+        <en>Gets/Sets the disabled attribute for the input. If set to true the input is disabled, and all buttons and interactions are disabled. On submitting the form the editor belongs to, the value is not submitted.</en>
+        <ja>入力の disabled 属性を取得または設定します。True に設定される場合、入力が無効で、すべてのボタンおよび操作が無効です。エディターのフォームの送信で値が送信されません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					disabled : false
+				});
+
+				//Get
+				var disabled = $(".selector").igDateEditor("option", "disabled");
+
+				//Set
+				$(".selector").igDateEditor("option", "disabled", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="displayTimeOffset" type="object" defValue="null">
+      <description>
+        <en>Gets/Sets time zone offset from UTC, in minutes. The client date values are displayed with this offset instead of the local one.<![CDATA[<br/>]]>			Note: It is recommended that this option is used with an UTC value (e.g. "2016-11-03T14:08:08.504Z") so the outcome is consistent.<![CDATA[<br/>]]>				Values with ambiguous time zone could map to unpredictable times depending on the user agent local zone.</en>
+        <ja>UTC からのタイム ゾーン オフセットを分単位で取得または設定します。クライアント側の日付値は、ローカル オフセットの代わりにこのオフセットで表示されます。<![CDATA[<br/>]]>			注: 結果を統一するため、このオプションを UTC 値 (例: "2016-11-03T14:08:08.504Z") と使用することを推薦します。<![CDATA[<br/>]]>				あいまいタイム ゾーンの値がユーザー エージェントのローカル ゾーンに基づいて別の時間にマップする可能性があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					displayTimeOffset: 180
+				});
+
+				//Get
+				var displayTimeOffset = $(".selector").igDateEditor("option", "displayTimeOffset");
+			 ]]></codeSamples>
+    </option>
+    <option name="enableUTCDates" type="bool" defValue="false">
+      <description>
+        <en>Enables/Disables serializing client date as UTC ISO 8061 string instead of using the local time and zone values.<![CDATA[<br/>]]>				The option is only applied in "date" <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:dataMode" target="_blank">dataMode</a>]]>.</en>
+        <ja>ローカル時間およびゾーン値の代わりにクライアント側の日付を UTC ISO 8061 文字列としてのシリアル化を有効/無効にします。<![CDATA[<br/>]]>				このオプションは "date" <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:dataMode" target="_blank">dataMode</a>]]> のみで適用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						enableUTCDates : true
+					});
+
+					//Get
+					var enableUTCDates = $(".selector").igDateEditor("option", "enableUTCDates");
+
+					//Set
+					$(".selector").igDateEditor("option", "enableUTCDates", true);
+				 ]]></codeSamples>
+    </option>
+    <option name="excludeKeys" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Gets ability to prevent entering specific characters from keyboard or on paste.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If a character is specified in "includeKeys" option also, then "excludeKeys" has priority.<![CDATA[<br/>]]>				Note! This option can not be se runtime.</en>
+        <ja>キーボードの入力および貼り付けにより特定の文字の入力を回避する機能を取得または設定します。<![CDATA[<br/>]]>				注:<![CDATA[<br/>]]>				文字が includeKeys オプションに指定した場合、excludeKeys は優先があります。<![CDATA[<br/>]]>				文字は大文字で設定する必要があります。<![CDATA[<br/>]]>				大文字と小文字を区別することはサポートされていません。<![CDATA[<br/>]]>                オプションがランタイムに設定される場合、現在の値に適用されません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					excludeKeys: "ABC"
+				});
+
+				//Get
+				var excludedKeys= $(".selector").igDateEditor("option", "excludeKeys");
+				 ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The height can be set in pixels (px) and percentage (%).</en>
+            <ja>高さをピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The height can be set as a number in pixels.</en>
+            <ja>高さをピクセル単位の数値で設定できます。</ja>
+          </description>
+        </type>
+        <choice name="null" type="object">
+          <description>
+            <en>will fit the editor inside its parent container, if no other heights are defined.</en>
+            <ja>他の高さが定義されていない場合、エディターは親コンテナーに収まります。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the height of the control.</en>
+        <ja>コントロールの高さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					height : 25
+				});
+				//Get
+				var height = $(".selector").igDateEditor("option", "height");
+				//Set
+				$(".selector").igDateEditor("option", "height", 25);
+				 ]]></codeSamples>
+    </option>
+    <option name="includeKeys" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Gets ability to enter only specific characters in input-field from keyboard and on paste.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If "excludeKeys" option contains same characters as this option, then "excludeKeys" has priority.<![CDATA[<br/>]]>				Note! This option can not be se runtime.</en>
+        <ja>キーボードの入力および貼り付けにより入力フィールドで特定の文字のみを許可する機能を取得または設定します。<![CDATA[<br/>]]>				注:<![CDATA[<br/>]]>				"excludeKeys" オプションがこのオプションと同じ文字を含んでいる場合、"excludeKeys" が優先されます。<![CDATA[<br/>]]>				文字は大文字で設定する必要があります。<![CDATA[<br/>]]>				オプションがランタイムに設定される場合、現在の値に適用されません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					includeKeys: "ABC"
+				});
+
+				//Get
+				var includedKeys= $(".selector").igDateEditor("option", "includeKeys");
+				 ]]></codeSamples>
+    </option>
+    <option name="inputName" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Gets/Sets the name attribute of the value input. This input is used to sent the value to the server. In case the target element is input and it has name attribute, but the developer has set the inputName option, so this option overwrites the value input and removes the attribute from the element.</en>
+        <ja>値入力の名前属性を取得または設定します。入力はサーバーへ値を送信するために使用されます。ターゲット要素が入力で名前要素があり、開発者が inputName オプションに設定した場合、このオプションは値入力を上書きし要素の属性を削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+				$(".selector").igDateEditor({
+				  inputName : "textField"
+				});
+
+				//Get
+				var inputName = $(".selector").igDateEditor("option", "inputName");
+
+			//Set
+			$(".selector").igDateEditor("option", "inputName", "textField");
+			 ]]></codeSamples>
+    </option>
+    <option name="limitSpinToCurrentField" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets ability to modify only 1 date field on spin events.<![CDATA[<br/>]]>				Value false enables changes of other date fields when incremented or decremented date-field reaches its limits.<![CDATA[<br/>]]>				Value true modifies only value of one field.</en>
+        <ja>スピン イベントで日付の 1 フィールドを編集する機能を取得または設定します。<![CDATA[<br/>]]>                値が False の場合、増加または減少させた日付フィールドが限界に達するとほかの日付フィールドが変化します。<![CDATA[<br/>]]>                値が True の場合、1 つのフィールドの値のみを変更できます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						limitSpinToCurrentField : true
+					});
+
+					//Get
+					var limitSpinToCurrentField = $(".selector").igDateEditor("option", "limitSpinToCurrentField");
+
+					//Set
+					$(".selector").igDateEditor("option", "limitSpinToCurrentField", true);
+				 ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Gets/Sets the strings used for the localization of the component. This includes button titles, error messages etc. Value of the object should contain pairs or key:value members. Note: any sub-option of locale can appear within the main option of igEditor. In this case those values within main options will have highest priority and override corresponding value in locale.</en>
+        <ja>コンポーネントのローカライズで使用される文字列を取得または設定します。ボタンのタイトル、エラー メッセージなどを含みます。オブジェクトの値がペアまたは key:value メンバーを含む必要があります。注:ロケールのサブオプションは igEditor のメイン オプションに表示されます。このケースではメインオプションの中の値は最優先でロケールに対応する値をオーバーライドします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					locale: {
+							spinUpperTitle: 'SpinUp'
+					}
+				});
+
+				//Get
+				var locale = $(".selector").igDateEditor("option", "locale");
+
+				//Set
+				$(".selector").igDateEditor("option", "locale", {spinUpperTitle: 'SpinUp'});
+			 ]]></codeSamples>
+    </option>
+    <option name="maxValue" type="date" defValue="null">
+      <description>
+        <en>Gets the maximum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</en>
+        <ja>ユーザーがエディターに入力できる最大値を取得または設定します。Date オブジェクトは値として設定できます。文字列値を渡すと、エディターは日付オブジェクトを作成するために javascript Date オブジェクトのコンストラクターを使用し、結果のオブジェクトを比較で使用します。MVC 日付書式も使用できます。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために displayInputFormat 設定を使用しません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						maxValue: new Date(2020, 11, 21)
+					});
+
+					//Get
+					var maxValue = $(".selector").igDateEditor("option", "maxValue");
+
+					//Set
+					$(".selector").igDateEditor("option", "maxValue", new Date(2020, 11, 21));
+				 ]]></codeSamples>
+    </option>
+    <option name="minValue" type="date" defValue="null">
+      <description>
+        <en>Gets the minimum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</en>
+        <ja>ユーザーがエディターに入力できる最小値を取得または設定します。Date オブジェクトは値として設定できます。文字列値を渡すと、エディターは日付オブジェクトを作成するために javascript Date オブジェクトのコンストラクターを使用し、結果のオブジェクトを比較で使用します。MVC 日付書式も使用できます。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために displayInputFormat 設定を使用しません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						minValue: new Date(1980, 6, 1)
+					});
+
+					//Get
+					var minValue = $(".selector").igDateEditor("option", "minValue");
+
+					//Set
+					$(".selector").igDateEditor("option", "minValue", new Date(1980, 6, 1));
+				 ]]></codeSamples>
+    </option>
+    <option name="nullValue" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>
+        <en>Gets/Sets the representation of null value. In case of default the value for the input is set to null, which makes the input to hold an empty string.</en>
+        <ja>エディター値が null 値になることが可能かどうかを取得または設定します。デフォルトの場合、入力の値は null に設定され、入力が空文字列を保持します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					nullValue : new Date(2015, 09, 08)
+				});
+				//Get
+				var nullText = $(".selector").igDateEditor("option", "nullValue");
+				//Set
+				$(".selector").igDateEditor("option", "nullValue", new Date(2015, 09, 08));
+				 ]]></codeSamples>
+    </option>
+    <option name="placeHolder" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Gets/Sets the text which appears in the editor when it has no focus and the "value" is null or empty string.</en>
+        <ja>エディターがフォーカスを持たず、エディター内の "value" が null または空の文字列ときのエディターに表示されるテキストを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					placeHolder : "Enter Value"
+				});
+
+				//Get
+				var placeHolder = $(".selector").igDateEditor("option", "placeHolder");
+
+				//Set
+				$(".selector").igDateEditor("option", "placeHolder", "Enter Value");
+			 ]]></codeSamples>
+    </option>
+    <option name="preventSubmitOnEnter" type="bool" defValue="false" inherited="true">
+      <description>
+        <en>Gets/Sets if the editor should prevent form submition when enter key is pressed.</en>
+        <ja>Enter キーの押下でフォーム送信を回避する機能を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+						preventSubmitOnEnter: true
+				});
+
+				//Get
+				var preventSubmitOnEnter = $(".selector").igDateEditor("option", "preventSubmitOnEnter");
+
+				//Set
+				$(".selector").igDateEditor("option", "preventSubmitOnEnter", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="readOnly" type="bool" defValue="false" inherited="true">
+      <description>
+        <en>Gets/Sets the readonly attribute for the input. If set to true the input is readonly, and all buttons and interactions are disabled. On submitting the form the editor belongs to, the value is submitted.</en>
+        <ja>入力の readonly 属性を取得または設定します。True に設定される場合、入力が読み取り専用で、すべてのボタンおよび操作が無効です。エディターのフォームの送信で値が送信されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					readOnly : true
+				});
+
+				//Get
+				var readOnly = $(".selector").igDateEditor("option", "readOnly");
+
+				//Set
+				$(".selector").igDateEditor("option", "readOnly", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="regional" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Gets custom regional settings for editor. If it is string, then $.ig.regional[stringValue] is assumed.</en>
+        <ja>エディターのカスタムの地域設定を取得または設定します。文字列の場合、$.ig.regional[stringValue] を仮定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					regional: "en-US"
+				});
+
+				//Get
+				var region = $(".selector").igDateEditor("option", "regional");
+				 ]]></codeSamples>
+    </option>
+    <option name="revertIfNotValid" type="bool" defValue="true" inherited="true">
+      <description>
+        <en>Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.</en>
+        <ja>ぼかしまたは Enter キーの押しで値が無効な場合、エディターが値を以前の有効な値を元に戻す機能を取得または設定します。オプションが false に設定される場合、エディターはクリア機能を呼び出します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					revertIfNotValid : false
+				});
+
+				//Get
+				var revertIfNotValid = $(".selector").igDateEditor("option", "revertIfNotValid");
+
+				//Set
+				$(".selector").igDateEditor("option", "revertIfNotValid", false);
+			 ]]></codeSamples>
+    </option>
+    <option name="selectionOnFocus" type="enumeration" defValue="selectAll" inherited="true">
+      <choices>
+        <choice name="selectAll" type="string">
+          <description>
+            <en>Setting this option will select all the text into the editor when the edit mode gets enetered.</en>
+            <ja>このオプションを設定すると、編集モードに入ったときにエディターのすべてのテキストを選択します。</ja>
+          </description>
+        </choice>
+        <choice name="atStart" type="string">
+          <description>
+            <en>Setting this option will move the cursor at the begining the text into the editor when the edit mode gets enetered.</en>
+            <ja>このオプションを設定すると、編集モードに入ったときにエディターのテキストの初めにカーソルを移動します。</ja>
+          </description>
+        </choice>
+        <choice name="atEnd" type="string">
+          <description>
+            <en>Setting this option will move the cursor at the end the text into the editor when the edit mode gets enetered.</en>
+            <ja>このオプションを設定すると、編集モードに入ったときにエディターのテキストの最後にカーソルを移動します。</ja>
+          </description>
+        </choice>
+        <choice name="browserDefault" type="string">
+          <description>
+            <en>Setting this option won't do any extra logic, but proceed with the browser default behavior.</en>
+            <ja>このオプションの設定に追加のロジックはありませんが、ブラウザーのデフォルトの動作で処理されます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the action when the editor gets focused. The default value is selectAll.</en>
+        <ja>エディターがフォーカスを取得したときの動作を取得または設定します。デフォルト値は selectAll です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						selectionOnFocus: "atStart"
+					});
+					//Get
+					var selectionOnFocus= $(".selector").igDateEditor("option", "selectionOnFocus");
+					//Set
+					$(".selector").igDateEditor("option", "selectionOnFocus", "selectAll");
+					 ]]></codeSamples>
+    </option>
+    <option name="spinDelta" type="number" defValue="1">
+      <description>
+        <en>Gets/Sets delta-value which is used to increment or decrement the editor date on spin actions.<![CDATA[<br/>]]>				When not editing (focused) the delta is applied on the day if available in the input mask or the lowest available period.<![CDATA[<br/>]]>				When in edit mode the time period, where the cursor is positioned, is incremented or decremented with the defined delta value.<![CDATA[<br/>]]>				The value can be only a positive integer number, otherwise it will be set as 1, or in the cases with double or float the the whole part will be taken.</en>
+        <ja>スピン アクションでエディター日付を増減するために使用されるデルタ値を取得または設定します。<![CDATA[<br/>]]>				編集モードでないが、フォーカスを持つ場合、入力マスクで利用可能な場合に日にデルタが適用されます。利用可能でない場合、一番短い期間に適用されます。<![CDATA[<br/>]]>				編集モードで、カーソルが配置される時間期間が定義されたデルタ値によって増加または減少されます。<![CDATA[<br/>]]>				値を正の整数のみに設定できます。それ以外の場合、1 に設定されます。double または float の場合、数値の整数部分が使用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					spinDelta: 10
+				});
+
+				//Get
+				var spinDelta= $(".selector").igDateEditor("option", "spinDelta");
+
+				//Set
+				$(".selector").igDateEditor("option", "spinDelta", 10);
+			 ]]></codeSamples>
+    </option>
+    <option name="suppressNotifications" type="bool" defValue="false" inherited="true">
+      <description>
+        <en>Disables/Enables default notifications for basic validation scenarios built in the editors such as required list selection, value wrapping around or spin limits.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					suppressNotifications : true
+				});
+
+				//Get
+				var suppressNotifications = $(".selector").igDateEditor("option", "suppressNotifications");
+
+				//Set
+				$(".selector").igDateEditor("option", "suppressNotifications", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="tabIndex" type="number" defValue="null" inherited="true">
+      <description>
+        <en>Gets/Sets tabIndex attribute for the editor input.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+			  //Initialize
+			  $('.selector').igDateEditor({
+				  tabIndex: 1
+			  });
+
+			  //Get
+			  var tabIndex = $(".selector").igDateEditor("option", "tabIndex");
+
+			  //Set
+			  $(".selector").igDateEditor("option", "tabIndex", 1);
+			   ]]></codeSamples>
+    </option>
+    <option name="textAlign" type="enumeration" defValue="left" inherited="true">
+      <choices>
+        <choice name="left" type="string">
+          <description>
+            <en>The text into the input gets aligned to the left.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+            <en>The text into the input gets aligned to the right.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+            <en>The text into the input gets aligned to the center.</en>
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the horizontal alignment of the text in the editor.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						textAlign : "center"
+					});
+					//Get
+					var align = $(".selector").igDateEditor("option", "textAlign");
+					//Set
+					$(".selector").igDateEditor("option", "textAlign", "center");
+					 ]]></codeSamples>
+    </option>
+    <option name="validatorOptions" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Gets/Sets options supported by the <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> widget.<![CDATA[<br/>]]>				Note: Validation rules of <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]>, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while the corresponding options of the editor prevent values violating the defined rules from being entered.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						validatorOptions : {
+						   successMessage: "Success",
+									 required: true,
+									 onchange: true,
+						   notificationOptions: { mode: "popover" }
+						}
+					});
+
+					//Get
+					var validateOptions = $(".selector").igDateEditor("option", "validatorOptions");
+
+					//Set
+					$(".selector").igDateEditor("option", "validatorOptions", {onblur: true, onchange: true});
+				 ]]></codeSamples>
+    </option>
+    <option name="value" type="date" defValue="null">
+      <description>
+        <en>Gets/Sets the value of the editor. Date object can be set as value. String can be set and the editor will pass it to the Date object constructor and use the corresponding Date object as the value. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					value : new Date (2015, 11, 11)
+				});
+
+				//Get
+				var value = $(".selector").igDateEditor("option", "value");
+
+				//Set
+				$(".selector").igDateEditor("option", "value", new Date (2015, 11, 11));
+				 ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The widget width can be set in pixels (px) and percentage (%).</en>
+            <ja />
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The widget width can be set as a number in pixels.</en>
+            <ja />
+          </description>
+        </type>
+        <choice name="null" type="object">
+          <description>
+            <en>will stretch to fit data, if no other widths are defined.</en>
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets the width of the control.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					width : 200
+				});
+				//Get
+				var width = $(".selector").igDateEditor("option", "width");
+				//Set
+				$(".selector").igDateEditor("option", "width", 200);
+				 ]]></codeSamples>
+    </option>
+    <option name="yearShift" type="number" defValue="0">
+      <description>
+        <en>Gets/Set value used to increase/decrease year part of the date, in order to set difference between year in Gregorian calendar and displayed year.</en>
+        <ja />
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					yearShift : 4500
+				});
+
+				//Get
+				var yearShift = $(".selector").igDateEditor("option", "yearShift");
+
+				//Set
+				$(".selector").igDateEditor("option", "yearShift", 4500);
+			 ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="blur" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>エディターの入力フィールドがフォーカスを失ったとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditorblur", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					blur: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="focus" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>エディターの入力フィールドがフォーカスを取得したとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditorfocus", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					focus: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="keydown" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised on keydown event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</en>
+        <ja>keydown イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditorkeydown", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					keydown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="keypress" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</en>
+        <ja>keypress イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。<![CDATA[<br/>]]>				ui.key を元のエントリを置き換える別の文字に設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditorkeypress", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					keypress: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="keyup" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised on keyup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</en>
+        <ja>keyup イベントに対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditorkeyup", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					keyup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="mousedown" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised on mousedown event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>ドロップダウン リストを含むエディターの任意の部分での mousedown に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditormousedown", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					mousedown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="mousemove" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>ドロップダウン リストを含むエディターの任意の部分での mousemove に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditormousemove", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					mousemove: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="mouseout" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>ドロップダウン リストを含むエディターの任意の部分での mouseleave に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditormouseout", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					mouseout: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="mouseover" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>ドロップダウン リストを含むエディターの任意の部分での mouseover に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditormouseover", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					mouseover: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="mouseup" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised on mouseup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</en>
+        <ja>ドロップダウン リストを含むエディターの任意の部分での mouseup に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditormouseup", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					mouseup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="rendered" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised after rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</en>
+        <ja>エディターの描画が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するエディターへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、エディター要素への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditorrendered", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					rendered: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="rendering" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised before rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</en>
+        <ja>エディターの描画が完了する前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するエディターへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、エディター要素への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditorrendering", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					rendering: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="textChanged" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised after text in the editor was changed. It can be raised when keyUp event occurs,<![CDATA[<br/>]]>				when the clear button is clicked or when an item from a list is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.text to obtain new text<![CDATA[<br/>]]>				Use ui.oldText to obtain the old text.</en>
+        <ja>エディター内のテキストが変更された後に発生するイベント。keyUp イベントが発生するときに発生できます。 <![CDATA[<br/>]]>				または、クリアボタンがクリックされたときまたはリストの項目がせんたくされたときに発生できます。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.text を使用して、新しいテキストを取得します。<![CDATA[<br/>]]>				古いテキストの取得に ui.oldText を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditortextchanged", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					textChanged: function (evt, ui) {
+					...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="valueChanged" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</en>
+        <ja>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.originalValue を使用して、元の値を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditorvaluechanged", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					valueChanged: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="valueChanging" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised before the editor value is changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</en>
+        <ja>エディター内の値が変更される前に発生するイベント。<![CDATA[<br/>]]>				変更をキャンセルするには、False を返します。<![CDATA[<br/>]]>				フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.originalValue を使用して、元の値を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igdateeditorvaluechanging", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					valueChanging: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="active" value="ui-state-active">
+      <en>Class applied to the top element when editor is active. Default value is 'ui-state-active'.</en>
+      <ja>エディターがアクティブなときに最上位の要素に適用されるクラス。デフォルト値は 'ui-state-active' です。</ja>
+    </class>
+    <class name="buttonCommon" value="ui-igedit-button-common ui-unselectable">
+      <en>Class applied commonly to all the button containers, Default value is 'ui-igedit-button-common ui-unselectable ui-igedit-button-ltr ui-state-default'.</en>
+      <ja>すべてのボタン コンテナーに適用されるクラス。デフォルト値は 'ui-igedit-button-common ui-unselectable ui-igedit-button-ltr ui-state-default' です。</ja>
+    </class>
+    <class name="buttonHover" value="ui-igedit-buttonhover ui-state-hover">
+      <en>Classes applied to the SPAN element of button in mouse-over state. Default value is 'ui-igedit-buttonhover ui-state-hover'.</en>
+      <ja>マウス オーバー状態のボタンの SPAN 要素に適用されるクラス。デフォルト値は 'ui-igedit-buttonhover ui-state-hover' です。</ja>
+    </class>
+    <class name="buttonPressed" value="ui-igedit-buttonpressed ui-state-highlight">
+      <en>Classes applied to the SPAN element of button in pressed state. Default value is 'ui-igedit-buttonpressed ui-state-highlight'.</en>
+      <ja>押下状態のボタンの SPAN 要素に適用されるクラス。デフォルト値は 'ui-igedit-buttonpressed ui-state-highlight' です。</ja>
+    </class>
+    <class name="clearButton" value="ui-igedit-cleararea ui-state-default">
+      <en>Class applied to the div holding the clear button. Default value is 'ui-igedit-cleararea ui-state-default'.</en>
+      <ja>クリア ボタンを保持する DIV 要素に適用されるクラス。デフォルト値は 'ui-igedit-cleararea ui-state-default' です。</ja>
+    </class>
+    <class name="clearButtonImage" value="ui-igedit-buttonimage ui-icon-circle-close">
+      <en>Class applied to the div holding the clear button image. Default value is 'ui-igedit-buttonimage ui-icon-circle-close ui-icon ui-igedit-buttondefault'.</en>
+      <ja>クリア ボタン画像を保持する DIV 要素に適用されるクラス。デフォルト値は 'ui-igedit-buttonimage ui-icon-circle-close ui-icon ui-igedit-buttondefault' です。</ja>
+    </class>
+    <class name="container" value="ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default">
+      <en>Class applied to the top element when editor is rendered in container. Default value is 'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default'.</en>
+      <ja>エディターがコンテナーに描画される場合に最上位の要素に適用されるクラス。デフォルト値は、'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default' です。</ja>
+    </class>
+    <class name="disabled" value="ui-state-disabled">
+      <en>Classes applied to the editing element in disabled state. Default value is 'ui-igedit-disabled ui-state-disabled'.</en>
+      <ja>無効な状態の編集要素に適用されるクラス。デフォルト値は 'ui-igedit-disabled ui-state-disabled' です。</ja>
+    </class>
+    <class name="dropDownButton" value="ui-igedit-dropdown-button">
+      <en>Class applied to the div holding the drop down button. Default value is 'ui-igedit-dropdown-button'.</en>
+      <ja>ドロップ ダウン ボタンを保持する DIV 要素に適用されるクラス。デフォルト値は 'ui-igedit-dropdown-button' です。</ja>
+    </class>
+    <class name="dropDownImage" value="ui-icon ui-icon-triangle-1-s ui-igedit-buttonimage">
+      <en>Class applied to the div holding the drop down button image. Default value is 'ui-icon ui-icon-carat-1-s ui-igedit-buttonimage'.</en>
+      <ja>ドロップ ダウン ボタン画像を保持する DIV 要素に適用されるクラス。デフォルト値は、'ui-icon ui-icon-carat-1-s ui-igedit-buttonimage' です。</ja>
+    </class>
+    <class name="dropDownList" value="ui-igedit-dropdown ui-widget">
+      <en>Class applied to the container holding the listitems. Default value is 'ui-igedit-dropdown'.</en>
+      <ja>listitems を保持するコンテナーに適用されるクラス。デフォルト値は 'ui-igedit-dropdown' です。</ja>
+    </class>
+    <class name="editor" value="ui-igedit-input">
+      <en>Class applied to the main/top element. Default value is 'ui-igedit-input'.</en>
+      <ja>メイン/最上位の要素に適用されるクラス。デフォルト値は 'ui-igedit-input' です。</ja>
+    </class>
+    <class name="editorInputContainer" value="ui-igeditor-input-container ui-corner-all">
+      <en>Class applied to the div which wraps the editable input (in case of multiline textarea). Default value is "ui-igeditor-input-container ui-corner-all".</en>
+      <ja>編集可能な入力をラップする div に適用されたクラス (multiline textarea の場合)。デフォルト値は、"ui-igeditor-input-container ui-corner-all"。</ja>
+    </class>
+    <class name="focus" value="ui-state-focus">
+      <en>Class applied to the top element when editor is on focus. Default value is 'ui-state-focus'.</en>
+      <ja>エディターがフォーカスされるときに最上位の要素に適用されるクラス。デフォルト値は 'ui-state-focus' です。</ja>
+    </class>
+    <class name="hover" value="ui-state-hover">
+      <en>Class applied to the top element when editor is hovered. Default value is 'ui-state-hover'.</en>
+      <ja>エディターがホバーされるときに最上位の要素に適用されるクラス。デフォルト値は 'ui-state-hover' です。</ja>
+    </class>
+    <class name="listItem" value="ui-igedit-listitem ui-state-default">
+      <en>Class applied to the SPAN element which represents item in dropdown list. Default value is 'ui-igedit-listitem ui-state-default'.</en>
+      <ja>ドロップダウン リスト内の項目を表す SPAN 要素に適用されるクラス。デフォルト値は 'ui-igedit-listitem ui-state-default' です。</ja>
+    </class>
+    <class name="listItemActive" value="ui-state-active ui-igedit-listitemactive">
+      <en>Class applied to the Class applied to the SPAN element which represents active item in dropdown list. Default value is 'ui-igedit-listitemselected ui-state-highlight'.</en>
+      <ja>ドロップダウン リスト内のアクティブ項目を表す SPAN 要素に適用されるクラスに適用されるクラス。デフォルト値は 'ui-igedit-listitemselected ui-state-highlight' です。</ja>
+    </class>
+    <class name="listItemHover" value="ui-igedit-listitemhover ui-state-hover">
+      <en>Class applied to the Class applied to the SPAN element which represents item in dropdown list with mouse-over state. Default value is 'ui-igedit-listitemhover ui-state-hover'.</en>
+      <ja>マウス オーバー状態のドロップダウン リスト内の項目を表す SPAN 要素に適用されるクラスに適用されるクラス。デフォルト値は 'ui-igedit-listitemhover ui-state-hover' です。</ja>
+    </class>
+    <class name="listItemSelected" value="ui-igedit-listitemselected ui-state-highlight">
+      <en>Class applied to the Class applied to the SPAN element which represents selected item in dropdown list. Default value is 'ui-igedit-listitemselected ui-state-highlight'.</en>
+      <ja>ドロップダウン リスト内の選択項目を表す SPAN 要素に適用されるクラスに適用されるクラス。デフォルト値は 'ui-igedit-listitemselected ui-state-highlight' です。</ja>
+    </class>
+    <class name="placeHolder" value="ui-igedit-placeholder">
+      <en>Class applied to the visible input in case of plaseHolder option set. This class is related only to the placeHolder styling. Default value is 'ui-igedit-placeholder'.</en>
+      <ja>plaseHolder オプションを設定した場合に表示可能な入力に適用されるクラス。このクラスは、スタイリングのみに関連します。デフォルト値は 'ui-igedit-placeholder' です。</ja>
+    </class>
+    <class name="spinButtonDownImage" value="ui-igedit-spinlowerimage ui-icon-carat-1-s ui-icon">
+      <en>Class applied to the div holding the spin down button image. Default value is 'ui-igedit-spinlowerimage ui-icon-carat-1-s ui-icon ui-igedit-buttondefault ui-igedit-spinbutton ui-igedit-buttonimage'.</en>
+      <ja>スピン ダウン画像を保持する DIV 要素に適用されるクラス。デフォルト値は、'ui-igedit-spinlowerimage ui-icon-carat-1-s ui-icon ui-igedit-buttondefault ui-igedit-spinbutton ui-igedit-buttonimage' です。</ja>
+    </class>
+    <class name="spinButtonUpImage" value="ui-igedit-spinupperimage ui-icon-carat-1-n ui-icon">
+      <en>Class applied to the div holding the spin up button image. Default value is "ui-igedit-spinupperimage ui-icon-carat-1-n ui-icon ui-igedit-buttondefault ui-igedit-spinbutton ui-igedit-buttonimage'.</en>
+      <ja>スピン アップ画像を保持する DIV 要素に適用されるクラス。デフォルト値は、'ui-igedit-spinupperimage ui-icon-carat-1-n ui-icon ui-igedit-buttondefault ui-igedit-spinbutton ui-igedit-buttonimage' です。</ja>
+    </class>
+    <class name="textArea" value="ui-igedit-textarea">
+      <en>Class applied to the visible textarea element in case of textMode set to 'multiline'.</en>
+      <ja>textMode が 'multiline' に設定される場合、可視 textarea 要素に適用されるクラス。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="clearButton" inherited="true">
+      <description>
+        <en>Returns a reference to the clear button UI element of the editor.</en>
+        <ja>エディターのクリア ボタン UI 要素への参照を返します。<![CDATA[<br/>]]>returnType="$"。jquery オブジェクトへの参照を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			var button =  $(".selector").igDateEditor("clearButton");
+			 ]]></codeSamples>
+      <returns returnType="jquery">
+        <en>				Returns a reference to the jquery object.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="destroy" inherited="true">
+      <description>
+        <en>Destroys the widget.</en>
+        <ja>ウィジェットを破棄します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					$(".selector").igDateEditor("destroy");
+				 ]]></codeSamples>
+    </method>
+    <method name="displayValue" inherited="true">
+      <description>
+        <en>Gets the visible text in the editor.</en>
+        <ja>エディターに表示するテキストを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[  $(".selector").igDateEditor("displayValue");  ]]></codeSamples>
+      <returns returnType="string">
+        <en>				Visible text of the editor.</en>
+        <ja>				エディターの表示テキスト。</ja>
+      </returns>
+    </method>
+    <method name="editorContainer" inherited="true">
+      <description>
+        <en>Gets a reference to the jQuery element that wraps the editor.</en>
+        <ja>エディターをラップする jQuery 要素への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igDateEditor("editorContainer");
+			 ]]></codeSamples>
+      <returns returnType="jquery">
+        <en>			The container editor element.</en>
+        <ja>			コンテナー エディター要素。</ja>
+      </returns>
+    </method>
+    <method name="field" inherited="true">
+      <description>
+        <en>Gets the input element of the editor.</en>
+        <ja>エディターの入力要素を取得します。<![CDATA[<br/>]]>returnType="$" 視覚エディター要素。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igDateEditor("field");
+			 ]]></codeSamples>
+      <returns returnType="jquery">
+        <en>			The visual editor element.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="getSelectedDate">
+      <description>
+        <en>Gets selected date as a date object. This method can be used when dataMode is set as either displayModeText or editModeText.<![CDATA[<br/>]]>			In such cases the value() method will not return date object and getSelectedDate() can be used to replace that functionality.</en>
+        <ja>選択した日付を date オブジェクトとして取得します。このメソッドは、dataMode が displayModeText または editModeText に設定される場合のみに利用可能です。<![CDATA[<br/>]]>			この場合、value() メソッドは日付オブジェクトを返さずに、機能の置き換えとして getSelectedDate() を使用できます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igDateEditor("getSelectedDate");
+			 ]]></codeSamples>
+      <returns returnType="date">
+        <en>.</en>
+        <ja>			.</ja>
+      </returns>
+    </method>
+    <method name="getSelectedText" inherited="true">
+      <description>
+        <en>Gets the selected text in the editor.</en>
+        <ja>エディター内の選択されたテキストを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			var text =  (".selector").igDateEditor("getSelectedText");
+			 ]]></codeSamples>
+      <returns returnType="string">
+        <en>				Selected text in editor.</en>
+        <ja>				エディターで選択されたテキスト。</ja>
+      </returns>
+    </method>
+    <method name="getSelectionEnd" inherited="true">
+      <description>
+        <en>Gets the end index of the selected text in the editor.</en>
+        <ja>エディターで選択されたテキストの終了インデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			var intex = $(".selector").igDateEditor("getSelectionEnd");
+			 ]]></codeSamples>
+      <returns returnType="number">
+        <en>				End index of the selected text in the editor.</en>
+        <ja>			エディターで選択されたテキストの終了インデックス。</ja>
+      </returns>
+    </method>
+    <method name="getSelectionStart" inherited="true">
+      <description>
+        <en>Gets the start index of the selected text in the editor.</en>
+        <ja>エディターで選択されたテキストの開始インデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			var intex = $(".selector").igDateEditor("getSelectionStart");
+			 ]]></codeSamples>
+      <returns returnType="number">
+        <en>				Start index of the selected text in the editor.</en>
+        <ja>			エディターで選択されたテキストの開始インデックス。</ja>
+      </returns>
+    </method>
+    <method name="hasFocus" inherited="true">
+      <description>
+        <en>Gets whether the editor has focus.</en>
+        <ja>エディターがフォーカスを持つかどうかを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDateEditor("hasFocus");
+			 ]]></codeSamples>
+      <returns returnType="bool">
+        <en>				Returns if the editor is focused or not.</en>
+        <ja>			エディターがフォーカスされるかどうかを返します。</ja>
+      </returns>
+    </method>
+    <method name="hide" inherited="true">
+      <description>
+        <en>Hides the editor.</en>
+        <ja>エディターを非表示にします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igDateEditor("hide");
+			 ]]></codeSamples>
+    </method>
+    <method name="inputName" inherited="true">
+      <description>
+        <en>Gets/Sets name attribute applied to the editor element.</en>
+        <ja>
+        エディター要素に適用される名前属性を取得または設定します。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDateEditor("inputName", "checkbox");
+				 ]]></codeSamples>
+      <param name="newValue" type="string" optional="true">
+        <en>				The new input name.</en>
+        <ja>新しい入力名。</ja>
+      </param>
+      <returns returnType="string">
+        <en>				Current input name.</en>
+        <ja>			現在の入力名。</ja>
+      </returns>
+    </method>
+    <method name="insert" inherited="true">
+      <description>
+        <en>Inserts the text at the location of the caret or over the current selection. If the editor is focused the method will insert the text over the current selection. If the editor is not focused the method will set the text as value of the editor.<![CDATA[<br/>]]>				Note: The method raises <![CDATA[<a href="ui.igtexteditor#events:textChanged" target="_blank">textChanged</a>]]> event.</en>
+        <ja>カレットの位置、または現在選択を上書きしてテキストを挿入します。エディターがフォーカスを持つ場合、このメソッドは現在選択を上書きしてテキストを挿入します。エディターがフォーカスを持たない場合、このメソッドはエディターの値をテキストに設定します。注: メソッドは "valueChanged" イベントを発生させます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$('.selector').igDateEditor({
+					blur: function (evt, ui) {
+						// insert 0 as the user leaves the field
+						ui.owner.insert("0");
+					}
+				});
+				$(".selector").igDateEditor("insert", "20");
+				 ]]></codeSamples>
+      <param name="string" type="string" optional="false">
+        <en>				The string to be inserted.</en>
+        <ja>				挿入する文字列。</ja>
+      </param>
+    </method>
+    <method name="isValid">
+      <description>
+        <en>Checks if the value in the editor is valid. Note: This function will not trigger automatic notifications.</en>
+        <ja>エディター内の値が値かどうかチェックします。注: この機能は自動通知をトリガーしません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var isValid = $(".selector").igDateEditor("isValid");
+			 ]]></codeSamples>
+      <returns returnType="bool">
+        <en>				Whether editor value is valid or not.</en>
+        <ja>				編集値が有効化どうか。</ja>
+      </returns>
+    </method>
+    <method name="select" inherited="true">
+      <description>
+        <en>Selects the text between start and end indices in the editor. If the parameters are equal, then the method sets location of caret. The method has effect only when the editor has focus.</en>
+        <ja>エディターで開始インデックスおよび終了インデックスの間のテキストを選択します。パラメーターが等しい場合、このメソッドはカレットの場所を設定します。このメソッドはエディターにフォーカスがある場合のみ効果があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDateEditor("select", 2, 4);
+			 ]]></codeSamples>
+      <param name="start" type="number" optional="false">
+        <en>				Start of the selection.</en>
+        <ja>				選択の開始。</ja>
+      </param>
+      <param name="end" type="number" optional="false">
+        <en>				End of the selection.</en>
+        <ja>				選択の終了。</ja>
+      </param>
+    </method>
+    <method name="selectDate">
+      <description>
+        <en>Sets selected date. This method can be used when dataMode is set as either displayModeText or editModeText.<![CDATA[<br/>]]>			In such cases the value() cannot accept a date object as a new value and getSelectedDate() can be used to replace that functionality.</en>
+        <ja>選択された日付を設定します。このメソッドは、dataMode が displayModeText または editModeText に設定される場合のみに利用可能です。<![CDATA[<br/>]]>			この場合、value() メソッドは日付オブジェクトを新しい値として受け取らず、機能の置き換えとして getSelectedDate() を使用できます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDateEditor("selectDate", new Date (2016, 2, 3));
+			 ]]></codeSamples>
+      <param name="date" type="date" optional="false">
+        <en>.</en>
+        <ja>				.</ja>
+      </param>
+    </method>
+    <method name="setFocus" inherited="true">
+      <description>
+        <en>Sets focus to the editor after the specified delay.</en>
+        <ja>指定した遅延時間の後にフォーカスをエディターに設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDateEditor("setFocus", 200);
+				 ]]></codeSamples>
+      <param name="delay" type="number" optional="true">
+        <en>				The delay before focusing the editor.</en>
+        <ja>				エディターにフォーカスする前の遅延。</ja>
+      </param>
+    </method>
+    <method name="show" inherited="true">
+      <description>
+        <en>Shows the editor.</en>
+        <ja>エディターを表示します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igDateEditor(("show");
+			 ]]></codeSamples>
+    </method>
+    <method name="spinDown">
+      <description>
+        <en>Decreases the date or time period, depending on the current cursor position.</en>
+        <ja>カーソル位置に基づいて日時期間を減らします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDateEditor("spinDown", 3);
+			 ]]></codeSamples>
+      <param name="delta" type="number" optional="true">
+        <en>				The decrease delta.</en>
+        <ja>減少デルタ。</ja>
+      </param>
+    </method>
+    <method name="spinDownButton">
+      <description>
+        <en>Returns a reference to the spin down UI element of the editor.</en>
+        <ja>
+        エディターのスピン ダウン UI 要素への参照を返します。<![CDATA[<br/>]]>returnType="$" エディターのスピン ダウン UI 要素を表す jQuery オブジェクト。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDateEditor("spinDownButton");
+			 ]]></codeSamples>
+      <returns returnType="jquery">
+        <en>				The jQuery object representing the spin down UI element of the editor.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="spinUp">
+      <description>
+        <en>Increases the date or time period, depending on the current cursor position.</en>
+        <ja>カーソル位置に基づいて日時期間を増加します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDateEditor("spinUp", 2);
+			 ]]></codeSamples>
+      <param name="delta" type="number" optional="true">
+        <en>				The increase delta.</en>
+        <ja>
+        増加デルタ。
+      </ja>
+      </param>
+    </method>
+    <method name="spinUpButton">
+      <description>
+        <en>Returns a reference to the spin up UI element of the editor.</en>
+        <ja>
+        エディターのスピン アップ UI 要素への参照を返します。<![CDATA[<br/>]]>returnType="$" エディターのスピン アップ UI 要素を表す jQuery オブジェクト。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igDateEditor("spinUpButton");
+			 ]]></codeSamples>
+      <returns returnType="jquery">
+        <en>				The jQuery object representing the spin up UI element of the editor.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="validate" inherited="true">
+      <description>
+        <en>Triggers validation for the editor. If validatorOptions are set will also call validate on the <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]>.</en>
+        <ja>エディターの検証をトリガーします。 validatorOptions を設定すると igValidator で検証も呼び出されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var valid = $(".selector").igDateEditor("validate");
+				 ]]></codeSamples>
+      <returns returnType="bool">
+        <en>				Whether editor value is valid or not.</en>
+        <ja>				編集値が有効化どうか。</ja>
+      </returns>
+    </method>
+    <method name="validator" inherited="true">
+      <description>
+        <en>Gets a reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> used by the editor.</en>
+        <ja>エディターで使用される igValidator への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+					var validator = $(".selector").igDateEditor("validator");
+				 ]]></codeSamples>
+      <returns returnType="object">
+        <en>				Returns reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> or null.</en>
+        <ja>igValidator への参照または null を返します。</ja>
+      </returns>
+    </method>
+    <method name="value">
+      <description>
+        <en>Gets/Sets editor value.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</en>
+        <ja>
+        エディター値を取得または設定します。<![CDATA[<br/>]]>注: このプロパティは、日付を抽出するために displayInputFormat 設定を使用しません。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDateEditor("value", new Date (2016, 2, 3);
+			 ]]></codeSamples>
+      <param name="newValue" type="date" optional="true">
+        <en>				New editor value. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too. For example Date(/"thicks"/).</en>
+        <ja>				新しいエディターの値。Date オブジェクトは値として設定できます。文字列値を渡すと、エディターは日付オブジェクトを作成するために javascript Date オブジェクトのコンストラクターを使用し、結果のオブジェクトを比較で使用します。MVC 日付書式も使用できます。たとえば、Date(/"thicks"/) です。</ja>
+      </param>
+      <returns returnType="date">
+        <en>				Current editor value.</en>
+        <ja>				現在のエディター値。</ja>
+      </returns>
+    </method>
+  </methods>
+</widget>

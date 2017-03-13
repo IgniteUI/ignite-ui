@@ -1,0 +1,232 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.Hierarchy" version="">
+  <overview>
+    <en>
+      <description>
+      Represents a hierarchy within a cube.
+    </description>
+      <screenshot src="images/clear.png" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll",
+                catalog: "Adventure Works DW Standard Edition",
+                cube: "Adventure Works"
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                // get given hierarchy by its unique name
+                var hDateCalendar = dataSource.getHierarchy("[Date].[Calendar]");
+            });
+        });
+    </script>
+</head>
+<body>
+</body>
+</html>    
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igOlapXmlaDataSource Overview" src="http://www.igniteui.com/help/igolapxmladatasource-overview" />
+        <link title="igOlapFlatDataSource Overview" src="http://www.igniteui.com/help/igolapflatdatasource-overview" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>キューブ内の階層を表します。</description>
+      <screenshot src="images/clear.png" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll",
+                catalog: "Adventure Works DW Standard Edition",
+                cube: "Adventure Works"
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                // get given hierarchy by its unique name
+                var hDateCalendar = dataSource.getHierarchy("[Date].[Calendar]");
+            });
+        });
+    </script>
+</head>
+<body>
+</body>
+</html>    
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igOlapXmlaDataSource の概要" src="http://jp.igniteui.com/help/igolapxmladatasource-overview" />
+        <link title="igOlapFlatDataSource の概要" src="http://jp.igniteui.com/help/igolapflatdatasource-overview" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <methods>
+    <method name="allMember">
+      <description>
+        <en>Returns the unique name of the 'All' member for the hierarchy.</en>
+        <ja>階層のすべてのメンバーの一意の名前を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The unique name of the 'All' member for the hierarchy.</en>
+        <ja>階層の「すべて」メンバーの一意の名前。</ja>
+      </returns>
+    </method>
+    <method name="caption">
+      <description>
+        <en>Returns the caption of the hierarchy used when displaying the name of the hierarchy to the user.</en>
+        <ja>ユーザーに階層の名前を表示する際に使用されるキューブのキャプションを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The caption of the hierarchy.</en>
+        <ja>階層のキャプション</ja>
+      </returns>
+    </method>
+    <method name="defaultMember">
+      <description>
+        <en>Returns the unique name of the default member for the hierarchy.</en>
+        <ja>階層のデフォルト メンバーの一意の名前を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The unique name of the default member for the hierarchy.</en>
+        <ja>階層のデフォルト メンバーの一意の名前。</ja>
+      </returns>
+    </method>
+    <method name="description">
+      <description>
+        <en>Returns a user-friendly description of the hierarchy.</en>
+        <ja>階層のユーザー フレンドリな説明を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The description of the hierarchy.</en>
+        <ja>階層の説明。</ja>
+      </returns>
+    </method>
+    <method name="dimensionUniqueName">
+      <description>
+        <en>Returns the unique name of the dimension that contains the hierarchy.</en>
+        <ja>階層を含むディメンションの一意の名前を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The unique name of the dimension that contains the hierarchy.</en>
+        <ja>階層を含むディメンションの一意の名前。</ja>
+      </returns>
+    </method>
+    <method name="hierarchyDisplayFolder">
+      <description>
+        <en>Returns the hierarchy display folder path to be used when displaying the hierarchy in the user interface. <![CDATA[<br/>]]>            Folder names will be separated by a semicolon (;). Nested folders are indicated by a backslash (\).</en>
+        <ja>ユーザー インターフェイスで階層を表示するときに使用されるフォルダー パスを表示する階層を返します。<![CDATA[<br/>]]>セミコロン (;) で区切られるフォルダー名。入れ子になったフォルダーはバックスラッシュ (\) で示されます。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The hierarchy display folder path.</en>
+        <ja>階層の表示フォルダー パス。</ja>
+      </returns>
+    </method>
+    <method name="hierarchyOrigin">
+      <description>
+        <en>Returns the source of the hierarchy which is a value from the $.ig.HierarchyOrigin enumeration.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.HierarchyOrigin.prototype.userDefined = 1;<![CDATA[<br/>]]>            Identifies user defined hierarchies.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.HierarchyOrigin.prototype.systemEnabled = 2;<![CDATA[<br/>]]>            Identifies attribute hierarchies.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.HierarchyOrigin.prototype.systemInternal = 4;<![CDATA[<br/>]]>            Identifies attributes with no attribute .</en>
+        <ja>$.ig.HierarchyOrigin 列挙型の値である階層のソースを返します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.HierarchyOrigin.prototype.userDefined = 1;<![CDATA[<br/>]]>ユーザー定義の階層を識別します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.HierarchyOrigin.prototype.systemEnabled = 2;<![CDATA[<br/>]]>属性の階層を識別します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.HierarchyOrigin.prototype.systemInternal = 4;<![CDATA[<br/>]]>属性のない属性を識別します。<![CDATA[]]></ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>A value from the $.ig.HierarchyOrigin enumeration.</en>
+        <ja />
+      </returns>
+    </method>
+    <method name="name">
+      <description>
+        <en>Returns the name of the hierarchy.</en>
+        <ja>階層の名前を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The name of the hierarchy.</en>
+        <ja>階層の名前。</ja>
+      </returns>
+    </method>
+    <method name="uniqueName">
+      <description>
+        <en>Returns the unique name of the hierarchy.</en>
+        <ja>階層の一意の名前を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The unique name of the hierarchy.</en>
+        <ja>階層の一意の名前。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

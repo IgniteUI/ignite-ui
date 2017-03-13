@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FrozenPaneSettings" version="">
+  <overview>
+    <en>
+      <description>Class which controls the way frozen panes are arranged and used for a worksheet.</description>
+      <remarks><![CDATA[<p class="note">
+    <B>Note:</B> Frozen and unfrozen panes cannot be used simultaneously, so depending whether the panes are 
+    frozen or unfrozen, these settings may not be used or saved.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="panesAreFrozen" overloadId="0" />
+        <seealso type="ig.excel.UnfrozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>固定されたペインがワークシートで整理および使用される方法を制御するクラス。</description>
+      <remarks><![CDATA[<p class="note">
+    <B>注:</B> 固定されたペインと固定されていないペインは同時に使用できないので、ペインが固定されているどうかによって、これらの設定が使用されない、または保存されない場合があります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="panesAreFrozen" overloadId="0" />
+        <seealso type="ig.excel.UnfrozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="frozenColumns" overloadId="0">
+      <description>
+        <en>Gets the number of columns frozen at the left of the worksheet.</en>
+        <ja>ワークシートの左側で固定された列の数を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The frozen columns will always remain in view, regardless of the horizontal scroll position of 
+    the worksheet.
+    </p>
+    <p class="note">
+    <B>Note:</B> If the number of frozen columns specified is more than the amount of visible columns 
+    in the worksheet, the worksheet may not scroll correctly.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    固定された列は、ワークシートの水平方向のスクロール位置に関係なく常に表示されます。
+    </p>
+    <p class="note">
+    <B>注:</B> 指定した固定列の数がワークシートの表示可能な列の数より大きい場合、ワークシートは正しくスクロールされない場合があります。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[The assigned value is not a valid column count (0 to <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></en>
+          <ja><![CDATA[割り当てた値が有効な列カウントではありません (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって、有効な値は、0 から <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> までの範囲になります)。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The number of columns frozen at the left of the worksheet.</en>
+        <ja>ワークシートの左側で固定された列の数。</ja>
+      </returns>
+    </method>
+    <method name="frozenColumns" overloadId="1">
+      <description>
+        <en>Sets the number of columns frozen at the left of the worksheet.</en>
+        <ja>ワークシートの左側で固定された列の数を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The frozen columns will always remain in view, regardless of the horizontal scroll position of 
+    the worksheet.
+    </p>
+    <p class="note">
+    <B>Note:</B> If the number of frozen columns specified is more than the amount of visible columns 
+    in the worksheet, the worksheet may not scroll correctly.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    固定された列は、ワークシートの水平方向のスクロール位置に関係なく常に表示されます。
+    </p>
+    <p class="note">
+    <B>注:</B> 指定した固定列の数がワークシートの表示可能な列の数より大きい場合、ワークシートは正しくスクロールされない場合があります。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[The assigned value is not a valid column count (0 to <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></en>
+          <ja><![CDATA[割り当てた値が有効な列カウントではありません (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって、有効な値は、0 から <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> までの範囲になります)。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The number of columns frozen at the left of the worksheet.</en>
+        <ja>ワークシートの左側で固定された列の数。</ja>
+      </returns>
+    </method>
+    <method name="frozenRows" overloadId="0">
+      <description>
+        <en>Gets the number of rows frozen at the top of the worksheet.</en>
+        <ja>ワークシートの上側で固定された行の数を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The frozen rows will always remain in view, regardless of the vertical scroll position of 
+    the worksheet.
+    </p>
+    <p class="note">
+    <B>Note:</B> If the number of frozen rows specified is more than the amount of visible rows 
+    in the worksheet, the worksheet may not scroll correctly.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    固定された行は、ワークシートの垂直方向のスクロール位置に関係なく常に表示されます。
+    </p>
+    <p class="note">
+    <B>注:</B> 指定した固定行の数がワークシートの表示可能な行の数より大きい場合、ワークシートは正しくスクロールされない場合があります。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[The assigned value is not a valid row count (0 to <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></en>
+          <ja><![CDATA[割り当てた値が有効な行カウントではありません (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって、有効な値は、0 から <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> までの範囲になります)。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The number of rows frozen at the top of the worksheet.</en>
+        <ja>ワークシートの上側で固定された行の数。</ja>
+      </returns>
+    </method>
+    <method name="frozenRows" overloadId="1">
+      <description>
+        <en>Sets the number of rows frozen at the top of the worksheet.</en>
+        <ja>ワークシートの上側で固定された行の数を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The frozen rows will always remain in view, regardless of the vertical scroll position of 
+    the worksheet.
+    </p>
+    <p class="note">
+    <B>Note:</B> If the number of frozen rows specified is more than the amount of visible rows 
+    in the worksheet, the worksheet may not scroll correctly.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    固定された行は、ワークシートの垂直方向のスクロール位置に関係なく常に表示されます。
+    </p>
+    <p class="note">
+    <B>注:</B> 指定した固定行の数がワークシートの表示可能な行の数より大きい場合、ワークシートは正しくスクロールされない場合があります。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[The assigned value is not a valid row count (0 to <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></en>
+          <ja><![CDATA[割り当てた値が有効な行カウントではありません (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって、有効な値は、0 から <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> までの範囲になります)。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The number of rows frozen at the top of the worksheet.</en>
+        <ja>ワークシートの上側で固定された行の数。</ja>
+      </returns>
+    </method>
+    <method name="resetCore">
+      <description>
+        <en>Resets the frozen pane settings to their defaults.</en>
+        <ja>固定されたペイン設定をデフォルトにリセットします。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank worksheet.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

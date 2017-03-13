@@ -1,0 +1,166 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CellFillGradientStop" version="">
+  <overview>
+    <en>
+      <description>Immutable class which describes a color transition in a cell fill gradient.</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillLinearGradient" />
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セル塗りつぶしグラデーションの色遷移を記述する不変クラス。</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillLinearGradient" />
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CellFillGradientStop" isConstructor="true" overloadId="0">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.CellFillGradientStop.html">CellFillGradientStop</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.CellFillGradientStop.html">CellFillGradientStop</a> インスタンスを作成します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    When used in a <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a>, an offset of 0.0 is at the beginning of the gradient and
+    1.0 is at the end of the gradient. When used in a <a href="ig.excel.CellFillRectangularGradient.html">CellFillRectangularGradient</a>, an offset of 0.0 is at the inner 
+    rectangle and 1.0 is at the outer edges of the cell.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> で使用する場合、offset はグラデーションの開始位置で 0.0、グラデーションの終了位置で 1.0 という値になります。<a href="ig.excel.CellFillRectangularGradient.html">CellFillRectangularGradient</a>で使用する場合、offset は、セルのインナー矩形で 0.0、アウター矩形で 1.0 という値になります。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>offset is less than 0.0 or greater than 1.0.</en>
+          <ja>offset が、0.0 未満、または 1.0 を超える値です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>color is the empty or system color or has a non-opaque alpha channel.</en>
+          <ja>color は色がない状態かシステム カラーである、または不透明ではないアルファ チャネルがあります。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="color" type="string" optional="false">
+        <en>The color transition for the gradient stop.</en>
+        <ja>グラデーション境界の色遷移。</ja>
+      </param>
+      <param name="offset" type="number" optional="false">
+        <en>The position in the gradient of the color transition for the gradient stop, ranging from 0.0 to 1.0.</en>
+        <ja>グラデーションにおいてグラデーション境界を表す色遷移の位置です。これは 0.0 から 1.0 までの値をとります。</ja>
+      </param>
+    </method>
+    <method name="ig.excel.CellFillGradientStop" isConstructor="true" overloadId="1">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.CellFillGradientStop.html">CellFillGradientStop</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.CellFillGradientStop.html">CellFillGradientStop</a> インスタンスを作成します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    When used in a <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a>, an offset of 0.0 is at the beginning of the gradient and
+    1.0 is at the end of the gradient. When used in a <a href="ig.excel.CellFillRectangularGradient.html">CellFillRectangularGradient</a>, an offset of 0.0 is at the inner 
+    rectangle and 1.0 is at the outer edges of the cell.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> で使用する場合、offset はグラデーションの開始位置で 0.0、グラデーションの終了位置で 1.0 という値になります。<a href="ig.excel.CellFillRectangularGradient.html">CellFillRectangularGradient</a>で使用する場合、offset は、セルのインナー矩形で 0.0、アウター矩形で 1.0 という値になります。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>colorInfo is automatic or a system color.</en>
+          <ja>colorInfo は自動またはシステム カラーです。</ja>
+        </exception>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>offset is less than 0.0 or greater than 1.0.</en>
+          <ja>offset が、0.0 未満、または 1.0 を超える値です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="colorInfo" type="ig.excel.WorkbookColorInfo" optional="false">
+        <en><![CDATA[The <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> describing the color transition for the gradient stop.]]></en>
+        <ja><![CDATA[グラデーション境界の色遷移を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a>。]]></ja>
+      </param>
+      <param name="offset" type="number" optional="false">
+        <en>The position in the gradient of the color transition for the gradient stop, ranging from 0.0 to 1.0.</en>
+        <ja>グラデーションにおいてグラデーション境界を表す色遷移の位置です。これは 0.0 から 1.0 までの値をとります。</ja>
+      </param>
+    </method>
+    <method name="colorInfo">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> describing the color transition for the gradient stop.]]></en>
+        <ja><![CDATA[グラデーション境界の色遷移を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> を取得します。]]></ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillGradientStop" method="offset" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals">
+      <description>
+        <en><![CDATA[Determines whether the <a href="ig.excel.CellFillGradientStop.html">CellFillGradientStop</a> is equal to the specified object.]]></en>
+        <ja><![CDATA[<a href="ig.excel.CellFillGradientStop.html">CellFillGradientStop</a> が指定されたオブジェクトと等しいかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The object to test for equality.</en>
+        <ja>等しいかどうかをテストするためのオブジェクト。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the object is equal to this instance; False otherwise.</en>
+        <ja>指定したオブジェクトがこのインスタンスと等しい場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Gets the hash code for the <a href="ig.excel.CellFillGradientStop.html">CellFillGradientStop</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.CellFillGradientStop.html">CellFillGradientStop</a> のハッシュ コードを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>A number which can be used to hash this instance.</en>
+        <ja>このインスタンスのハッシュに使用できる数値。</ja>
+      </returns>
+    </method>
+    <method name="offset">
+      <description>
+        <en>Gets the position in the gradient of the color transition for the gradient stop, ranging from 0.0 to 1.0.</en>
+        <ja>グラデーションにおいてグラデーション境界を表す色遷移の位置です。これは 0.0 から 1.0 までの値をとります。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    When used in a <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a>, a value of 0.0 is at the beginning of the gradient and 1.0 is at the end of the 
+    gradient. When used in a <a href="ig.excel.CellFillRectangularGradient.html">CellFillRectangularGradient</a>, a value of 0.0 is at the inner rectangle and 1.0 is at the outer 
+    edges of the cell.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> で使用する場合、この値は、グラデーションの開始位置で 0.0、グラデーションの終了位置で 1.0 になります。<a href="ig.excel.CellFillRectangularGradient.html">CellFillRectangularGradient</a>で使用する場合、この値は、セルのインナー矩形で 0.0、アウター矩形で 1.0 という値になります。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.CellFillGradientStop" method="colorInfo" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

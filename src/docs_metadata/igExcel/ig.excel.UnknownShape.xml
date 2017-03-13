@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.UnknownShape" version="">
+  <overview>
+    <en>
+      <description>Represents an unsupported shape which has been loaded from a workbook file.</description>
+      <remarks><![CDATA[<p class="body">
+    This class is used for round-tripping purposes, so unsupported shapes which have been
+    loaded can be saved back out with the workbook.  The class allows the unsupported shapes 
+    to be identified in shape collections so they can be removed. This shape will become 
+    obsolete in future versions when all shape types are supported.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ワークブック ファイルから読み込みされたサポートされない形状を表します。</description>
+      <remarks><![CDATA[<p class="body">
+    このクラスは往復目的のために使用されるので、読み込みされたサポートされていない形状は、ワークブックで戻って保存可能です。このクラスによってサポートされていない形状を形状コレクションで識別することができるので、それらを削除できます。すべての形状タイプがサポートされると、この形状は将来のバージョンでは使用されません。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="clearUnknownData">
+      <description>
+        <en>Throws an exception because all data in an unknown shape is unknown, and clearing that data would leave 
+    no data with the shape.</en>
+        <ja>不明の形状のすべてのデータは確認できないので例外がスローされ、そのデータをクリアすると形状付きのデータはなくなります。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[This method is called on an <a href="ig.excel.UnknownShape.html">UnknownShape</a> instance.]]></en>
+          <ja><![CDATA[このメソッドは、<a href="ig.excel.UnknownShape.html">UnknownShape</a> インスタンスで呼び出されます。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

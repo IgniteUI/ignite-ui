@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CustomFilter" version="">
+  <overview>
+    <en>
+      <description>Represents a filter which can filter data based on one or two custom conditions.</description>
+      <remarks>This filter type allows you to specify one or two filter conditions which have a comparison operator and value. 
+    These two filter conditions can be combined with a logical and or a logical or operation.</remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyCustomFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyCustomFilter" overloadId="1" />
+        <seealso type="ig.excel.CustomFilterCondition" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>1 つ、ないし 2 つのカスタム条件に基づいてデータを絞り込むことのできるフィルターです。</description>
+      <remarks>このフィルター タイプでは、1 つの比較演算子と 1 つの条件値からなる絞り込み条件を 1 つ、ないし 2 つ指定することができます。この 2 つの絞り込み条件は論理積 (and) または論理和 (or) 演算子と組み合わせて使用できます。</remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyCustomFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyCustomFilter" overloadId="1" />
+        <seealso type="ig.excel.CustomFilterCondition" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="condition1" overloadId="0">
+      <description>
+        <en>Gets the first condition by which to filter the cells in the data range.</en>
+        <ja>データ範囲に表示するセルの絞り込みに使用する第 1 の条件を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The first filter condition is required. Setting Condition1 to null will cause an exception to be thrown.
+    </p>
+    <p class="body">
+    When both Condition1 and <a href="ig.excel.CustomFilter.html#methods:condition2.0">CustomFilter.condition2</a> are set, the <a href="ig.excel.CustomFilter.html#methods:conditionalOperator.0">CustomFilter.conditionalOperator</a> is used to determine
+    how the conditions should be logically combined.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    第 1 の絞り込み条件の指定は必須です。Condition1 を null 値に設定すると、例外がスローされます。
+    </p>
+    <p class="body">
+    Condition1 と <a href="ig.excel.CustomFilter.html#methods:condition2.0">CustomFilter.condition2</a> の両方が設定されている場合、<a href="ig.excel.CustomFilter.html#methods:conditionalOperator.0">CustomFilter.conditionalOperator</a> に基づいて各条件の論理的な連結が決定されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilter" method="condition2" overloadId="0" />
+        <seealso type="ig.excel.CustomFilter" method="conditionalOperator" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="condition1" overloadId="1">
+      <description>
+        <en>Sets the first condition by which to filter the cells in the data range.</en>
+        <ja>データ範囲に表示するセルの絞り込みに使用する第 1 の条件を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The first filter condition is required. Setting Condition1 to null will cause an exception to be thrown.
+    </p>
+    <p class="body">
+    When both Condition1 and <a href="ig.excel.CustomFilter.html#methods:condition2.0">CustomFilter.condition2</a> are set, the <a href="ig.excel.CustomFilter.html#methods:conditionalOperator.0">CustomFilter.conditionalOperator</a> is used to determine
+    how the conditions should be logically combined.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    第 1 の絞り込み条件の指定は必須です。Condition1 を null 値に設定すると、例外がスローされます。
+    </p>
+    <p class="body">
+    Condition1 と <a href="ig.excel.CustomFilter.html#methods:condition2.0">CustomFilter.condition2</a> の両方が設定されている場合、<a href="ig.excel.CustomFilter.html#methods:conditionalOperator.0">CustomFilter.conditionalOperator</a> に基づいて各条件の論理的な連結が決定されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilter" method="condition2" overloadId="0" />
+        <seealso type="ig.excel.CustomFilter" method="conditionalOperator" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CustomFilterCondition" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="condition2" overloadId="0">
+      <description>
+        <en>Gets the second condition by which to filter the cells in the data range.</en>
+        <ja>データ範囲に表示するセルの絞り込みに使用する第 2 の条件を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The second filter condition is optional. A value of null indicates that only <a href="ig.excel.CustomFilter.html#methods:condition1.0">CustomFilter.condition1</a> should be used to 
+    filter the data.
+    </p>
+    <p class="body">
+    When both Condition1 and Condition2 are set, the <a href="ig.excel.CustomFilter.html#methods:conditionalOperator.0">CustomFilter.conditionalOperator</a> is used to determine how the conditions 
+    should be logically combined.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    第 2 の絞り込み条件の指定は任意です。この値を null 値にすると、データの絞り込みに <a href="ig.excel.CustomFilter.html#methods:condition1.0">CustomFilter.condition1</a> のみが使用されます。
+    </p>
+    <p class="body">
+    Condition1 と Condition2 の両方が設定されている場合、<a href="ig.excel.CustomFilter.html#methods:conditionalOperator.0">CustomFilter.conditionalOperator</a> に基づいて各条件の論理的な連結が決定されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilter" method="condition1" overloadId="0" />
+        <seealso type="ig.excel.CustomFilter" method="conditionalOperator" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="condition2" overloadId="1">
+      <description>
+        <en>Sets the second condition by which to filter the cells in the data range.</en>
+        <ja>データ範囲に表示するセルの絞り込みに使用する第 2 の条件を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The second filter condition is optional. A value of null indicates that only <a href="ig.excel.CustomFilter.html#methods:condition1.0">CustomFilter.condition1</a> should be used to 
+    filter the data.
+    </p>
+    <p class="body">
+    When both Condition1 and Condition2 are set, the <a href="ig.excel.CustomFilter.html#methods:conditionalOperator.0">CustomFilter.conditionalOperator</a> is used to determine how the conditions 
+    should be logically combined.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    第 2 の絞り込み条件の指定は任意です。この値を null 値にすると、データの絞り込みに <a href="ig.excel.CustomFilter.html#methods:condition1.0">CustomFilter.condition1</a> のみが使用されます。
+    </p>
+    <p class="body">
+    Condition1 と Condition2 の両方が設定されている場合、<a href="ig.excel.CustomFilter.html#methods:conditionalOperator.0">CustomFilter.conditionalOperator</a> に基づいて各条件の論理的な連結が決定されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilter" method="condition1" overloadId="0" />
+        <seealso type="ig.excel.CustomFilter" method="conditionalOperator" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CustomFilterCondition" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="conditionalOperator" overloadId="0">
+      <description>
+        <en><![CDATA[Gets the operator which defines how to logically combine <a href="ig.excel.CustomFilter.html#methods:condition1.0">CustomFilter.condition1</a> and <a href="ig.excel.CustomFilter.html#methods:condition2.0">CustomFilter.condition2</a>]]></en>
+        <ja><![CDATA[<a href="ig.excel.CustomFilter.html#methods:condition1.0">CustomFilter.condition1</a> と <a href="ig.excel.CustomFilter.html#methods:condition2.0">CustomFilter.condition2</a> との論理的な連結を定義する演算子を取得します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    When both Condition1 and Condition2 are set, the ConditionalOperator is used to determine how the conditions should be logically 
+    combined. If only Condition1 is set and Condition2 is null, then ConditionalOperator is ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    Condition1 と Condition2 の両方が設定されている場合、ConditionalOperator に基づいて各条件の論理的な連結が決定されます。Condition1 のみが設定されていて、Condition2 が null 値である場合、ConditionalOperator は無視されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilter" method="condition1" overloadId="0" />
+        <seealso type="ig.excel.CustomFilter" method="condition2" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.CustomFilter.html#methods:conditionalOperator.0">CustomFilter.conditionalOperator</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.CustomFilter.html#methods:conditionalOperator.0">CustomFilter.conditionalOperator</a> 列挙体で定義されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ConditionalOperator">
+        <en>And to require both conditions to pass for the data to be filtered in. Or to allow data to be filtered in when one or both 
+    conditions are met.</en>
+        <ja>両方の条件を満たしているデータを一致データとみなす場合は論理積 (and) 演算子を指定します。一方または両方の条件を満たしているデータを一致データとみなす場合は論理和 (or) 演算子を指定します。</ja>
+      </returns>
+    </method>
+    <method name="conditionalOperator" overloadId="1">
+      <description>
+        <en><![CDATA[Sets the operator which defines how to logically combine <a href="ig.excel.CustomFilter.html#methods:condition1.0">CustomFilter.condition1</a> and <a href="ig.excel.CustomFilter.html#methods:condition2.0">CustomFilter.condition2</a>]]></en>
+        <ja><![CDATA[<a href="ig.excel.CustomFilter.html#methods:condition1.0">CustomFilter.condition1</a> と <a href="ig.excel.CustomFilter.html#methods:condition2.0">CustomFilter.condition2</a> との論理的な連結を定義する演算子を設定します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    When both Condition1 and Condition2 are set, the ConditionalOperator is used to determine how the conditions should be logically 
+    combined. If only Condition1 is set and Condition2 is null, then ConditionalOperator is ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    Condition1 と Condition2 の両方が設定されている場合、ConditionalOperator に基づいて各条件の論理的な連結が決定されます。Condition1 のみが設定されていて、Condition2 が null 値である場合、ConditionalOperator は無視されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilter" method="condition1" overloadId="0" />
+        <seealso type="ig.excel.CustomFilter" method="condition2" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.CustomFilter.html#methods:conditionalOperator.0">CustomFilter.conditionalOperator</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.CustomFilter.html#methods:conditionalOperator.0">CustomFilter.conditionalOperator</a> 列挙体で定義されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ConditionalOperator" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.ConditionalOperator">
+        <en>And to require both conditions to pass for the data to be filtered in. Or to allow data to be filtered in when one or both 
+    conditions are met.</en>
+        <ja>両方の条件を満たしているデータを一致データとみなす場合は論理積 (and) 演算子を指定します。一方または両方の条件を満たしているデータを一致データとみなす場合は論理和 (or) 演算子を指定します。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

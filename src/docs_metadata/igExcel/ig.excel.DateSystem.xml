@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DateSystem" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Represents the various ways a date can be stored internally.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>日付が内部的に保存できるさまざまな方法を表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="from1900" type="ig.excel.DateSystem" isStatic="true" defValue="0">
+      <description>
+        <en>Dates are stored as time elapsed since 1900.</en>
+        <ja>日付は 1900 年からの経過時間として保存されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="from1904" type="ig.excel.DateSystem" isStatic="true" defValue="1">
+      <description>
+        <en>Dates are stored as time elapsed since 1904 (used mainly on Apple computers).</en>
+        <ja>日付は 1904 年からの経過時間として保存されます (主に Apple コンピュータで使用される)。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

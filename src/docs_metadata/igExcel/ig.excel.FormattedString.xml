@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormattedString" version="">
+  <overview>
+    <en>
+      <description>Represents a string with mixed formatting in a cell or cell comment.</description>
+      <remarks><![CDATA[<p class="body">
+    The formatting of the string is controlled in a similar fashion as it would be in Microsoft Excel. In Excel, the user
+    must select a portion of the text and set the various formatting properties of that selected text. 
+    </p>
+    <p class="body">
+    With the FormattedString, a portion of the string is "selected" by calling either <a href="ig.excel.FormattedString.html#methods:getFont.0">GetFont(int)</a> or 
+    <a href="ig.excel.FormattedString.html#methods:getFont.1">GetFont(int,int)</a>. Formatting properties are then set on the returned 
+    <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> and all characters in the font's selection range are given these properties.
+    </p>
+    <p class="body">
+    Getting the formatting properties of a <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> will return the formatting of the first 
+    character in font's selection range. This is similar to Excel, which will update the formatting interface to 
+    reflect the formatting of the first character in a selection range when a cell's text is selected.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セルまたはセル コメント内の書式設定が混在する文字列を表します。</description>
+      <remarks><![CDATA[<p class="body">
+    文字列の書式は、Microsoft Excel と同様の方式で制御されます。Excel では、ユーザーはテキストの一部分を選択し、選択したテキストのさまざまな書式プロパティを設定します。 
+    </p>
+    <p class="body">
+    FormattedString では、文字列の一部分は <a href="ig.excel.FormattedString.html#methods:getFont.0">GetFont(int)</a> または <a href="ig.excel.FormattedString.html#methods:getFont.1">GetFont(int,int)</a> で呼び出すことによって選択されます。書式プロパティは、返される <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> で設定され、フォントの選択範囲のすべての文字がこれらのプロパティで指定されます。
+    </p>
+    <p class="body">
+    <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> の書式プロパティを取得すると、フォントの選択範囲で最初の文字の書式を返します。これは Excel と似ており、セルのテキストが選択されると、選択範囲の最初の文字の書式を反映するために書式インタフェースを更新します。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FormattedString" isConstructor="true" overloadId="2">
+      <description>
+        <en><![CDATA[Creates a new instance of the <a href="ig.excel.FormattedString.html">FormattedString</a> class.]]></en>
+        <ja><![CDATA[<a href="ig.excel.FormattedString.html">FormattedString</a> クラスの新しいインスタンスを作成します。]]></ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>unformattedString is null.</en>
+          <ja>unformattedString は null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="unformattedString" type="string" optional="false">
+        <en>The string that will be displayed in the cell with the formatting.</en>
+        <ja>書式を持つセルに表示される文字列。</ja>
+      </param>
+    </method>
+    <method name="clone">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.FormattedString.html">FormattedString</a> that is a copy of this one.]]></en>
+        <ja><![CDATA[このコピーである新しい <a href="ig.excel.FormattedString.html">FormattedString</a> を作成します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This should be used if the same formatted string needs to be used in multiple cells.
+    The FormattedString class can only exist as the <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a>
+    of one cell at a time. If the FormattedString is already the value of a cell, and needs
+    to be set as the value of another cell, clone the FormattedString and set the returned
+    clone as value of the cell.
+    </p>
+    <p class="body">
+    The cloned FormattedString only takes its original configuration for this instance.
+    If this instance is cloned and than changed, the clone will not be changed as well; it will
+    remain as it was when it was cloned.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これは同じ書式化された文字列を複数のセルで使用する必要がある場合に使用されます。
+    FormattedString クラスは、一度にひとつのセルの <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> としてのみ存在できます。FormattedString がすでにセルの値であり、他のセルの値として設定する必要がある場合、FormattedString のクローンを作成し、セルの値として返されたクローンを設定します。
+    </p>
+    <p class="body">
+    クローンされた FormattedString は、このインスタンスのオリジナル構成のみをとります。
+    このインスタンスがクローンされて変更されると、クローンは変更されず、これがクローンされた時の状態のままになります。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FormattedString">
+        <en>A new FormattedString that is a copy of this one.</en>
+        <ja>このコピーである新しい FormattedString。</ja>
+      </returns>
+    </method>
+    <method name="equals">
+      <description>
+        <en><![CDATA[Determines whether the specified Object is equal to this <a href="ig.excel.FormattedString.html">FormattedString</a>.]]></en>
+        <ja><![CDATA[指定した Object がこの <a href="ig.excel.FormattedString.html">FormattedString</a> と等しいかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The value to test for equality to this FormattedString.</en>
+        <ja>この FormattedString と等しいことをテストするための値。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the obj is a FormattedString instance and it contains the same unformatted 
+    string and formatting as this FormattedString; False otherwise.</en>
+        <ja>obj が FormattedString インスタンスの場合は True で、FormattedString と同じ書式化されていない文字列と書式を含み、そうでなければ False。</ja>
+      </returns>
+    </method>
+    <method name="getFont" overloadId="0">
+      <description>
+        <en>Gets the font which controls the formatting properties in the string from the specified start index to 
+    the end of the string.</en>
+        <ja>指定した開始インデックスから文字列の終わりまでの文字列の書式プロパティを制御するフォントを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the start index is greater than or equal to the length of the unformatted string, no exception 
+    will be thrown. It will be thrown later when one of the formatting properties of the returned
+    <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> is set.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    開始インデックスが書式化されていない文字列の長さ以上の場合、例外はスローされません。返された <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> の書式プロパティのひとつが設定されると後で例外がスローされます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>startIndex is less than zero.</en>
+          <ja>startIndex はゼロ未満です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">
+        <en>The index of the first character the returned font controls.</en>
+        <ja>返されるフォント制御の最初の文字のインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.FormattedStringFont">
+        <en>A FormattedStringFont instance which controls the formatting of the end portion of the string.</en>
+        <ja>文字列の終わりの部分の書式を制御する FormattedStringFont インスタンス。</ja>
+      </returns>
+    </method>
+    <method name="getFont" overloadId="1">
+      <description>
+        <en>Gets the font which controls the formatting properties in the string from the specified start index for
+    the specified number of characters.</en>
+        <ja>指定した文字数の指定した開始インデックスから文字列の書式プロパティを制御するフォントを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the start index is greater than or equal to the length of the unformatted string, no exception 
+    will be thrown. It will be thrown later when one of the formatting properties of the returned
+    <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> is set.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    開始インデックスが書式化されていない文字列の長さ以上の場合、例外はスローされません。返された <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> の書式プロパティのひとつが設定されると後で例外がスローされます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>startIndex is less than zero.</en>
+          <ja>startIndex はゼロ未満です。</ja>
+        </exception>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>length is less than one. A zero length string cannot be controlled by a formatting font.</en>
+          <ja>length は 1 より小さいです。ゼロの長さの文字列は書式化されたフォントによって制御できません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">
+        <en>The index of the first character the returned font controls.</en>
+        <ja>返されるフォント制御の最初の文字のインデックス。</ja>
+      </param>
+      <param name="length" type="number" optional="false">
+        <en>The number of characters after the start index controlled by the returned font.</en>
+        <ja>返されるフォントによって制御される開始インデックスの後の文字数。</ja>
+      </param>
+      <returns returnType="ig.excel.FormattedStringFont">
+        <en>A FormattedStringFont instance which controls the formatting of a portion of the string.</en>
+        <ja>文字列の部分の書式を制御する FormattedStringFont インスタンス。</ja>
+      </returns>
+    </method>
+    <method name="getFormattingRuns">
+      <description>
+        <en>Gets the collection of formatting runs representing contiguous blocks of similar formatting starting at the beginning of the string.</en>
+        <ja>文字列の最初文字に開始する同様な書式設定の接続ブロックを表す書式設定ランのコレクションを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Calculates the has code for this <a href="ig.excel.FormattedString.html">FormattedString</a>.]]></en>
+        <ja><![CDATA[この <a href="ig.excel.FormattedString.html">FormattedString</a> のハッシュ コードを計算します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>A number which can be used in hashing functions.</en>
+        <ja>ハッシュ関数で使用できる数。</ja>
+      </returns>
+    </method>
+    <method name="toString">
+      <description>
+        <en><![CDATA[Returns the String that represents this <a href="ig.excel.FormattedString.html">FormattedString</a>.
+    This is just the unformatted string.]]></en>
+        <ja><![CDATA[この <a href="ig.excel.FormattedString.html">FormattedString</a> を表す文字列を返します。
+    これは書式化されていない文字列です。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This will return the same value as <a href="ig.excel.FormattedString.html#methods:unformattedString.0">FormattedString.unformattedString</a>.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これは <a href="ig.excel.FormattedString.html#methods:unformattedString.0">FormattedString.unformattedString</a> と同じ値を返します。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The String that represents this FormattedString.</en>
+        <ja>この FormattedString を表す文字列。</ja>
+      </returns>
+    </method>
+    <method name="unformattedString" overloadId="0">
+      <description>
+        <en>Gets the unformatted string.</en>
+        <ja>書式化されていない文字列を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the new unformatted string assigned is shorter than the old unformatted string, all formatting
+    outside the range of the new value will be lost.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    指定された新しい書式化されていない文字列が古い書式化されていない文字列よりも短い場合、新しい値の範囲外のすべての書式は失われます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is a null string.</en>
+          <ja>指定された値は null 文字列です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The unformatted string.</en>
+        <ja>書式化されていない文字列。</ja>
+      </returns>
+    </method>
+    <method name="unformattedString" overloadId="1">
+      <description>
+        <en>Sets the unformatted string.</en>
+        <ja>書式化されていない文字列を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the new unformatted string assigned is shorter than the old unformatted string, all formatting
+    outside the range of the new value will be lost.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    指定された新しい書式化されていない文字列が古い書式化されていない文字列よりも短い場合、新しい値の範囲外のすべての書式は失われます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is a null string.</en>
+          <ja>指定された値は null 文字列です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The unformatted string.</en>
+        <ja>書式化されていない文字列。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

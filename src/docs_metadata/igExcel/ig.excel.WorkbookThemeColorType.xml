@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorkbookThemeColorType" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Represents the various theme colors in a workbook.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookColorInfo" method="themeColorType" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ワークブックの様々なテーマ色を表します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookColorInfo" method="themeColorType" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="accent1" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="4">
+      <description>
+        <en>Represents the Accent 1 theme color.</en>
+        <ja>アクセントと 1 テーマ色を表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="accent2" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="5">
+      <description>
+        <en>Represents the Accent 2 theme color.</en>
+        <ja>アクセントと 2 テーマ色を表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="accent3" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="6">
+      <description>
+        <en>Represents the Accent 3 theme color.</en>
+        <ja>アクセントと 3 テーマ色を表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="accent4" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="7">
+      <description>
+        <en>Represents the Accent 4 theme color.</en>
+        <ja>アクセントと 4 テーマ色を表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="accent5" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="8">
+      <description>
+        <en>Represents the Accent 5 theme color.</en>
+        <ja>アクセントと 5 テーマ色を表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="accent6" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="9">
+      <description>
+        <en>Represents the Accent 6 theme color.</en>
+        <ja>アクセントと 6 テーマ色を表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dark1" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="1">
+      <description>
+        <en>Represents the Text/Background - Dark 1 theme color.</en>
+        <ja>テキスト/背景 - ダーク 1 テーマ色を表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dark2" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="3">
+      <description>
+        <en>Represents the Text/Background - Dark 2 theme color.</en>
+        <ja>テキスト/背景 - ダーク 2 テーマ色を表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="followedHyperlink" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="11">
+      <description>
+        <en>Represents the Followed Hyperlink theme color.</en>
+        <ja>次のハイパーリンク テーマ色を表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="hyperlink" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="10">
+      <description>
+        <en>Represents the Hyperlink theme color.</en>
+        <ja>ハイパーリンク テーマ色を表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="light1" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="0">
+      <description>
+        <en>Represents the Text/Background - Light 1 theme color.</en>
+        <ja>テキスト/背景 - ライト 1 テーマ色を表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="light2" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="2">
+      <description>
+        <en>Represents the Text/Background - Light 2 theme color.</en>
+        <ja>テキスト/背景 - ライト 2 テーマ色を表します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

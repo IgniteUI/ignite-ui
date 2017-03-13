@@ -1,0 +1,256 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FixedValuesFilter" version="">
+  <overview>
+    <en>
+      <description>Represents a filter which can filter cells based on specific, fixed values, which are allowed to display.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>具体的な指定値に基づいて表示セルを絞り込むことのできるフィルターです。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="calendarType" overloadId="0">
+      <description>
+        <en><![CDATA[Gets the calendar type used to interpret values in the <a href="ig.excel.FixedValuesFilter.html#methods:dateGroups.0">FixedValuesFilter.dateGroups</a> collection.]]></en>
+        <ja><![CDATA[<a href="ig.excel.FixedValuesFilter.html#methods:dateGroups.0">FixedValuesFilter.dateGroups</a> コレクションに含まれる値の解釈に使用されるカレンダー タイプを取得します。]]></ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.FixedValuesFilter.html#methods:calendarType.0">FixedValuesFilter.calendarType</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.FixedValuesFilter.html#methods:calendarType.0">FixedValuesFilter.calendarType</a> 列挙体で定義されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="calendarType" overloadId="1">
+      <description>
+        <en><![CDATA[Sets the calendar type used to interpret values in the <a href="ig.excel.FixedValuesFilter.html#methods:dateGroups.0">FixedValuesFilter.dateGroups</a> collection.]]></en>
+        <ja><![CDATA[<a href="ig.excel.FixedValuesFilter.html#methods:dateGroups.0">FixedValuesFilter.dateGroups</a> コレクションに含まれる値の解釈に使用されるカレンダー タイプを設定します。]]></ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.FixedValuesFilter.html#methods:calendarType.0">FixedValuesFilter.calendarType</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.FixedValuesFilter.html#methods:calendarType.0">FixedValuesFilter.calendarType</a> 列挙体で定義されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CalendarType" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="dateGroups" overloadId="0">
+      <description>
+        <en>Gets the collection of fixed date groups which should be filtered in.</en>
+        <ja>表示される固定日付グループのコレクションを取得します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.FixedValuesFilter" method="displayValues" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="dateGroups" overloadId="1">
+      <description>
+        <en>Gets the fixed date group at the specified index.</en>
+        <ja>指定したインデックスにある指定日グループを取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is already in the collection.</en>
+          <ja>割り当てられた値はすでにこのコレクションにあります。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index of the value to get or set.</en>
+        <ja>取得または設定する値の 0 から始まるインデックス。</ja>
+      </param>
+    </method>
+    <method name="dateGroups" overloadId="2">
+      <description>
+        <en>Sets the fixed date group at the specified index.</en>
+        <ja>指定したインデックスにある指定日グループを設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is already in the collection.</en>
+          <ja>割り当てられた値はすでにこのコレクションにあります。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index of the value to get or set.</en>
+        <ja>取得または設定する値の 0 から始まるインデックス。</ja>
+      </param>
+      <param name="value" type="ig.excel.FixedDateGroup" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="displayValues" overloadId="0">
+      <description>
+        <en>Gets the collection of cell text values which should be filtered in.</en>
+        <ja>表示されるセル テキスト値のコレクションを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Text values are compared case-insensitively.
+    </p>
+    <p class="note">
+    <b>Note:</b> If any text values are longer than 255 characters in length and the workbook is saved in one of the 2003 formats,
+    the correct rows will be hidden in the saved file, but the filter may be missing from the column or reapplying the filter
+    may hide some of the matching cells.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    テキスト値は大文字と小文字を区別せずに比較されます。
+    </p>
+    <p class="note">
+    <b>注:</b> テキスト値の長さ 255 文字よりも長く、ワークブックが 2003 フォーマットの 1 つで保存される場合、保存されたファイルで正しい行は非表示になりますが、フィルターは列からなくなるか、フィルターを再適用すると一致するセルのいくつかが非表示になる場合があります。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.FixedValuesFilter" method="dateGroups" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="displayValues" overloadId="1">
+      <description>
+        <en>Gets the display text value at the specified index.</en>
+        <ja>指定したインデックスにある表示テキストの値を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned matches another value in the collection. Values are compared case-insensitively.</en>
+          <ja>割り当てられた値はこのコレクションに含まれる別の値に一致します。値は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index of the value to get or set.</en>
+        <ja>取得または設定する値の 0 から始まるインデックス。</ja>
+      </param>
+    </method>
+    <method name="displayValues" overloadId="2">
+      <description>
+        <en>Sets the display text value at the specified index.</en>
+        <ja>指定したインデックスにある表示テキストの値を設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満、または <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a> 以上の値です。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned matches another value in the collection. Values are compared case-insensitively.</en>
+          <ja>割り当てられた値はこのコレクションに含まれる別の値に一致します。値は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index of the value to get or set.</en>
+        <ja>取得または設定する値の 0 から始まるインデックス。</ja>
+      </param>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="includeBlanks" overloadId="0">
+      <description>
+        <en>Gets the value which indicates whether blank cells should be filtered in.</en>
+        <ja>空のセルを表示するかどうかを示す値を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value is set to False and both <a href="ig.excel.FixedValuesFilter.html#methods:dateGroups.0">FixedValuesFilter.dateGroups</a> and <a href="ig.excel.FixedValuesFilter.html#methods:displayValues.0">FixedValuesFilter.displayValues</a> contain no values. 
+    This would prevent the filter from including any values, which is not allowed for a <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a>.]]></en>
+          <ja><![CDATA[値が False に設定されており、<a href="ig.excel.FixedValuesFilter.html#methods:dateGroups.0">FixedValuesFilter.dateGroups</a> と <a href="ig.excel.FixedValuesFilter.html#methods:displayValues.0">FixedValuesFilter.displayValues</a> は両方とも値を含みません。 
+    これによって、フィルターが値を含まないようにします。これは <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> には許可されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="includeBlanks" overloadId="1">
+      <description>
+        <en>Sets the value which indicates whether blank cells should be filtered in.</en>
+        <ja>空のセルを表示するかどうかを示す値を設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value is set to False and both <a href="ig.excel.FixedValuesFilter.html#methods:dateGroups.0">FixedValuesFilter.dateGroups</a> and <a href="ig.excel.FixedValuesFilter.html#methods:displayValues.0">FixedValuesFilter.displayValues</a> contain no values. 
+    This would prevent the filter from including any values, which is not allowed for a <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a>.]]></en>
+          <ja><![CDATA[値が False に設定されており、<a href="ig.excel.FixedValuesFilter.html#methods:dateGroups.0">FixedValuesFilter.dateGroups</a> と <a href="ig.excel.FixedValuesFilter.html#methods:displayValues.0">FixedValuesFilter.displayValues</a> は両方とも値を含みません。 
+    これによって、フィルターが値を含まないようにします。これは <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> には許可されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+  </methods>
+</class>

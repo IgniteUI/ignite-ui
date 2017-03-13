@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CellFillPattern" version="">
+  <overview>
+    <en>
+      <description>An immutable object which represents a solid or pattern fill for a cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セルに適用される無地またはパターンの塗りつぶしを表す不変オブジェクトです。</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CellFillPattern" isConstructor="true" overloadId="0">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.CellFillPattern.html">CellFillPattern</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.CellFillPattern.html">CellFillPattern</a> インスタンスを作成します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    backgroundColorInfo and patternColorInfo can be specified as null to use the default colors.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    backgroundColorInfo と patternColorInfo に null 値を指定すると、既定色が使用されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[patternStyle is Default or not defined in the <a href="ig.excel.FillPatternStyle.html">FillPatternStyle</a> enumeration.]]></en>
+          <ja><![CDATA[patternStyle が Default であるか、もしくは <a href="ig.excel.FillPatternStyle.html">FillPatternStyle</a> 列挙体で定義されていません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="backgroundColorInfo" type="ig.excel.WorkbookColorInfo" optional="false">
+        <en><![CDATA[A <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the background color of the cell, which will only be seen if the 
+    patternStyle is not None.]]></en>
+        <ja><![CDATA[セルの背景色を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> です。セルの背景色は、patternStyle が None でない場合にのみ見えるようになります。]]></ja>
+      </param>
+      <param name="patternColorInfo" type="ig.excel.WorkbookColorInfo" optional="false">
+        <en><![CDATA[A <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the pattern color of the cell, which will only be seen if the 
+    patternStyle is not None or Solid.]]></en>
+        <ja><![CDATA[セルのパターン色を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> です。セルの背景色は、patternStyle が None または Solid でない場合にのみ見えるようになります。]]></ja>
+      </param>
+      <param name="patternStyle" type="ig.excel.FillPatternStyle" optional="false">
+        <en>The fill pattern for the cell.</en>
+        <ja>セルの塗りつぶしパターン。</ja>
+      </param>
+    </method>
+    <method name="backgroundColorInfo">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the background color of the cell, which will only be seen if the 
+    <a href="ig.excel.CellFillPattern.html#methods:patternStyle">CellFillPattern.patternStyle</a> is not None.]]></en>
+        <ja><![CDATA[セルの背景色を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> を取得します。セルの背景色は、<a href="ig.excel.CellFillPattern.html#methods:patternStyle">CellFillPattern.patternStyle</a> が None でない場合にのみ見えるようになります。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals">
+      <description>
+        <en><![CDATA[Determines whether the <a href="ig.excel.CellFillPattern.html">CellFillPattern</a> is equal to the specified object.]]></en>
+        <ja><![CDATA[<a href="ig.excel.CellFillPattern.html">CellFillPattern</a> が指定されたオブジェクトと等しいかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The object to test for equality.</en>
+        <ja>等しいかどうかをテストするためのオブジェクト。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the object is equal to this instance; False otherwise.</en>
+        <ja>指定したオブジェクトがこのインスタンスと等しい場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Gets the hash code for the <a href="ig.excel.CellFillPattern.html">CellFillPattern</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.CellFillPattern.html">CellFillPattern</a> のハッシュ コードを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>A number which can be used to hash this instance.</en>
+        <ja>このインスタンスのハッシュに使用できる数値。</ja>
+      </returns>
+    </method>
+    <method name="patternColorInfo">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the pattern color of the cell, which will only be seen if the 
+    <a href="ig.excel.CellFillPattern.html#methods:patternStyle">CellFillPattern.patternStyle</a> is not None or Solid.]]></en>
+        <ja><![CDATA[セルのパターン色を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> を取得します。セルの背景色は、<a href="ig.excel.CellFillPattern.html#methods:patternStyle">CellFillPattern.patternStyle</a> が None または Solid でない場合にのみ見えるようになります。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="patternStyle">
+      <description>
+        <en>Gets the fill pattern for the cell.</en>
+        <ja>セルの塗りつぶしパターンを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

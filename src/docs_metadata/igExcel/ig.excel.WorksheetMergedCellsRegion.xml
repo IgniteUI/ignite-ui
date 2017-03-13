@@ -1,0 +1,317 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetMergedCellsRegion" version="">
+  <overview>
+    <en>
+      <description>Represents a merged region of cells, or cells which share a value and format and appear as one cell when 
+    viewed in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    Merged cell regions cannot overlap (a cell can only belong to one merged cell region). In addition, 
+    <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> and <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> instances cannot be applied to merged cell
+    regions.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>結合されたセル領域、または値と書式を共有し、Microsoft Excel で表示される時にひとつのセルとして表示されるセル。</description>
+      <remarks><![CDATA[<p class="body">
+    結合されたセル領域はオーバーラップできません（セルはひとつの結合されたセル領域に属することができるだけです）。さらに、<a href="ig.excel.ArrayFormula.html">ArrayFormula</a> および <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> インスタンスは、結合されたセル領域に適用できません。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="cellFormat">
+      <description>
+        <en>Gets the cell formatting for the merged cell region.</en>
+        <ja>この結合されたセル領域のセル書式を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">
+        <en>The cell formatting for the merged cell region.</en>
+        <ja>この結合されたセル領域のセル書式。</ja>
+      </returns>
+    </method>
+    <method name="comment" overloadId="0">
+      <description>
+        <en>Gets the comment for the merged cells region.</en>
+        <ja>結合されたセル領域のコメントを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The comment of the merged region can also be accessed from the top-left cell of the merged region of cells.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    結合した領域のコメントは、セルの結合した領域の左上のセルからもアクセスできます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCellComment">
+        <en>The comment for the merged cells region.</en>
+        <ja>結合されたセル領域のコメント。</ja>
+      </returns>
+    </method>
+    <method name="comment" overloadId="1">
+      <description>
+        <en>Sets the comment for the merged cells region.</en>
+        <ja>結合されたセル領域のコメントを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The comment of the merged region can also be accessed from the top-left cell of the merged region of cells.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    結合した領域のコメントは、セルの結合した領域の左上のセルからもアクセスできます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCellComment" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.WorksheetCellComment">
+        <en>The comment for the merged cells region.</en>
+        <ja>結合されたセル領域のコメント。</ja>
+      </returns>
+    </method>
+    <method name="formula">
+      <description>
+        <en>Gets the formula which has been applied to the merged region.</en>
+        <ja>結合された領域に適用されている数式を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Formula">
+        <en>The formula which has been applied to the merged region or null if no formula has been applied.</en>
+        <ja>結合された領域に適用されている数式、数式が適用されていない場合は null。</ja>
+      </returns>
+    </method>
+    <method name="getResolvedCellFormat">
+      <description>
+        <en>Gets the resolved cell formatting for this merged cell region.</en>
+        <ja>この結合されたセル領域の解決済みのセル書式を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If any cell format properties are the default values on the merged cell region, the values from the owning row's cell format will be used.
+    If those are default, then the values from the owning column's cell format will be used. Otherwise, the workbook default values
+    will be used.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    結合されたセル領域に、デフォルト値であるセル書式プロパティがある場合、所有する行のセル書式の値が使用されます。
+    デフォルトの場合、所有する列のセル書式の値が使用されます。そうでない場合、ワークブックのデフォルト値が使用されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" method="cellFormat" />
+        <seealso type="ig.excel.RowColumnBase" method="cellFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">
+        <en>A format object describing the actual formatting that will be used when displayed this cell in Microsoft Excel.</en>
+        <ja>書式オブジェクトは、このセルが Microsoft Excel で表示されるときに使用される実際の書式を説明します。</ja>
+      </returns>
+    </method>
+    <method name="value" overloadId="0">
+      <description>
+        <en>Gets the value of the merged cell region.</en>
+        <ja>結合されたセル領域の値。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">The types supported for the value are:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">値でサポートされるタイプ:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.NotSupportedException">
+          <en>The assigned value's type is not supported and can't be exported to Excel.</en>
+          <ja>指定した値の型がサポートされておらず、Excel にエクスポートできません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value assigned is a <a href="ig.excel.WorksheetMergedCellsRegion.html#methods:formula">WorksheetMergedCellsRegion.formula</a>. Instead, <a href="ig.excel.Formula.html#methods:applyTo.2">Formula.applyTo</a> 
+    should be called on the Formula, passing in the cell.]]></en>
+          <ja><![CDATA[割り当てた値が <a href="ig.excel.WorksheetMergedCellsRegion.html#methods:formula">WorksheetMergedCellsRegion.formula</a> です。その代わりに、<a href="ig.excel.Formula.html#methods:applyTo.3">Formula.applyTo</a> はセルで渡され数式で呼び出される必要があります。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value assigned is a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>. Instead, the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a>
+    should be set to a region containing the cell.]]></en>
+          <ja><![CDATA[割り当てた値が <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> です。その代わりに、<a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> はセルを含む領域に設定する必要があります。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is a FormattedString which is the value another cell or merged cell region.</en>
+          <ja>指定される値は、他のセルまたは結合されたセル領域の値である FormattedString です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value is assigned and this cell is part of an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> or WorksheetDataTable.]]></en>
+          <ja><![CDATA[値が指定され、このセルは <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> または WorksheetDataTable の一部です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">
+        <en>The value of the merged cell region.</en>
+        <ja>結合されたセル領域の値。</ja>
+      </returns>
+    </method>
+    <method name="value" overloadId="1">
+      <description>
+        <en>Sets the value of the merged cell region.</en>
+        <ja>結合されたセル領域の値を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">The types supported for the value are:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">値でサポートされるタイプ:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.NotSupportedException">
+          <en>The assigned value's type is not supported and can't be exported to Excel.</en>
+          <ja>指定した値の型がサポートされておらず、Excel にエクスポートできません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value assigned is a <a href="ig.excel.WorksheetMergedCellsRegion.html#methods:formula">WorksheetMergedCellsRegion.formula</a>. Instead, <a href="ig.excel.Formula.html#methods:applyTo.2">Formula.applyTo</a> 
+    should be called on the Formula, passing in the cell.]]></en>
+          <ja><![CDATA[割り当てた値が <a href="ig.excel.WorksheetMergedCellsRegion.html#methods:formula">WorksheetMergedCellsRegion.formula</a> です。その代わりに、<a href="ig.excel.Formula.html#methods:applyTo.3">Formula.applyTo</a> はセルで渡され数式で呼び出される必要があります。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value assigned is a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>. Instead, the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a>
+    should be set to a region containing the cell.]]></en>
+          <ja><![CDATA[割り当てた値が <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> です。その代わりに、<a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> はセルを含む領域に設定する必要があります。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is a FormattedString which is the value another cell or merged cell region.</en>
+          <ja>指定される値は、他のセルまたは結合されたセル領域の値である FormattedString です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value is assigned and this cell is part of an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> or WorksheetDataTable.]]></en>
+          <ja><![CDATA[値が指定され、このセルは <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> または WorksheetDataTable の一部です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="object">
+        <en>The value of the merged cell region.</en>
+        <ja>結合されたセル領域の値。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

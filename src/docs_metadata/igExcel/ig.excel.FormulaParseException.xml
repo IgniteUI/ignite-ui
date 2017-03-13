@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormulaParseException" version="">
+  <overview>
+    <en>
+      <description>The exception thrown when a formula parse error occurs.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>数式解析エラーが発生した時にスローされる例外。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FormulaParseException" isConstructor="true" overloadId="0">
+      <description>
+        <en><![CDATA[Initializes a new instance of the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> class.]]></en>
+        <ja><![CDATA[<a href="ig.excel.FormulaParseException.html">FormulaParseException</a> クラスの新しいインスタンスを初期化します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="ig.excel.FormulaParseException" isConstructor="true" overloadId="1">
+      <description>
+        <en><![CDATA[Initializes a new instance of the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> class with a specified error message.]]></en>
+        <ja><![CDATA[エラー メッセージを指定して <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> クラスのインスタンスを新規作成します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="false">
+        <en>The message that describes the error.</en>
+        <ja>エラーを説明するメッセージ。</ja>
+      </param>
+    </method>
+    <method name="ig.excel.FormulaParseException" isConstructor="true" overloadId="2">
+      <description>
+        <en><![CDATA[Initializes a new instance of the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> class with a specified error message.]]></en>
+        <ja><![CDATA[エラー メッセージを指定して <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> クラスのインスタンスを新規作成します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="false">
+        <en>The message that describes the error.</en>
+        <ja>エラーを説明するメッセージ。</ja>
+      </param>
+      <param name="innerException" type="ig.Error" optional="false">
+        <en>The exception that is the cause of this exception.</en>
+        <ja>この例外を引き起こす例外。</ja>
+      </param>
+    </method>
+    <method name="ig.excel.FormulaParseException" isConstructor="true" overloadId="3">
+      <description>
+        <en><![CDATA[Initializes a new instance of the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> class with a specified error message 
+    and information which helps determine the location of the parse error in the formula.]]></en>
+        <ja><![CDATA[数式の解析エラーの場所を決定する手助けとなる指定されたエラー メッセージおよび情報で <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> クラスの新しいインスタンスを初期化します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="charIndexOfError" type="number" optional="false">
+        <en>The character index in the formulaValue parameter where the parse error occurred.</en>
+        <ja>解析エラーが発生した formulaValue パラメーターの文字インデックス。</ja>
+      </param>
+      <param name="formulaValue" type="string" optional="false">
+        <en>The formula which had the error being parsed.</en>
+        <ja>エラーが解析された数式。</ja>
+      </param>
+      <param name="message" type="string" optional="false">
+        <en>The message that describes the error.</en>
+        <ja>エラーを説明するメッセージ。</ja>
+      </param>
+      <param name="portionWithError" type="string" optional="false">
+        <en>The portion of the formula which had the error being parsed.</en>
+        <ja>エラーが解析された数式の一部。</ja>
+      </param>
+    </method>
+    <method name="charIndexOfError">
+      <description>
+        <en><![CDATA[Gets the character index in the <a href="ig.excel.FormulaParseException.html#methods:formulaValue">FormulaParseException.formulaValue</a> at which the parse error occurred.]]></en>
+        <ja><![CDATA[解析エラーが発生した <a href="ig.excel.FormulaParseException.html#methods:formulaValue">FormulaParseException.formulaValue</a> の文字インデックスを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The character index in the FormulaValue at which the parse error occurred.</en>
+        <ja>解析エラーが発生した FormulaValue の文字インデックス。</ja>
+      </returns>
+    </method>
+    <method name="formulaValue">
+      <description>
+        <en>Gets the formula string which had the error being parsed.</en>
+        <ja>エラーが解析された数式文字列を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The formula string which had the error being parsed.</en>
+        <ja>エラーが解析された数式文字列。</ja>
+      </returns>
+    </method>
+    <method name="message">
+      <description>
+        <en>Gets the error message and the portion of the formula with the error.</en>
+        <ja>エラー メッセージおよびエラーのある数式の一部を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="portionWithError">
+      <description>
+        <en>Gets the portion of the formula which contains the error.</en>
+        <ja>エラーを含む数式の一部を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

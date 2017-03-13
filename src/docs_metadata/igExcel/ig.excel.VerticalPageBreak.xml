@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.VerticalPageBreak" version="">
+  <overview>
+    <en>
+      <description><![CDATA[Represents a vertical page break in a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> の垂直の改ページを表します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.VerticalPageBreak" isConstructor="true" overloadId="0">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.VerticalPageBreak.html">VerticalPageBreak</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.VerticalPageBreak.html">VerticalPageBreak</a> インスタンスを作成します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="firstColumOnPage" type="number" optional="false">
+        <en>The 0-based index of the first column on the page after this break.</en>
+        <ja>この改ページ後のページ上の最初の列の 0 で始まるインデックス。</ja>
+      </param>
+    </method>
+    <method name="ig.excel.VerticalPageBreak" isConstructor="true" overloadId="1">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.VerticalPageBreak.html">VerticalPageBreak</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.VerticalPageBreak.html">VerticalPageBreak</a> インスタンスを作成します。]]></ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printAreas" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when printArea is not null and the firstColumOnPage is outside the print area
+    or the left column index of the print area.</en>
+          <ja>printArea が null でなく、firstColumOnPage が印刷範囲の外側にあるか、印刷範囲の左の列のインデックスである場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="firstColumOnPage" type="number" optional="false">
+        <en>The 0-based index of the first column on the page after this break.</en>
+        <ja>この改ページ後のページ上の最初の列の 0 で始まるインデックス。</ja>
+      </param>
+      <param name="printArea" type="ig.excel.WorksheetRegion" optional="false">
+        <en>The print area in which the page break should occur or null to break in the entire sheet.</en>
+        <ja>改ページが発生する印刷範囲か、シート全体で改ページが発生する場合は null。</ja>
+      </param>
+    </method>
+    <method name="firstColumnOnPage">
+      <description>
+        <en>Gets the 0-based index of the first column on the page after this break.</en>
+        <ja>この改ページ後のページ上の最初の列のゼロから始まるインデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

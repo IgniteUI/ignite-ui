@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FontUnderlineStyle" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Enumeration for font underline styles. Default value is used in property override situations.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>フォントの下線スタイルの列挙体。プロパティをオーバーライドする状況では、Default値を使用します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="default" type="ig.excel.FontUnderlineStyle" isStatic="true" defValue="-1">
+      <description>
+        <en>Use the current default.</en>
+        <ja>現在のデフォルトを使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="double" type="ig.excel.FontUnderlineStyle" isStatic="true" defValue="2">
+      <description>
+        <en>Double underline style.</en>
+        <ja>下線スタイル - 二重下線</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="doubleAccounting" type="ig.excel.FontUnderlineStyle" isStatic="true" defValue="34">
+      <description>
+        <en>Double accounting underline style.</en>
+        <ja>下線スタイル - 二重下線（会計）</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="none" type="ig.excel.FontUnderlineStyle" isStatic="true" defValue="0">
+      <description>
+        <en>No underline style.</en>
+        <ja>下線スタイルなし</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="single" type="ig.excel.FontUnderlineStyle" isStatic="true" defValue="1">
+      <description>
+        <en>Single underline style.</en>
+        <ja>下線スタイル - 下線</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="singleAccounting" type="ig.excel.FontUnderlineStyle" isStatic="true" defValue="33">
+      <description>
+        <en>Single accounting underline style.</en>
+        <ja>下線スタイル - 下線（会計）</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

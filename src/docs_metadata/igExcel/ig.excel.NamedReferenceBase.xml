@@ -1,0 +1,240 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.NamedReferenceBase" version="">
+  <overview>
+    <en>
+      <description>Abstract base class for a named reference defined in the workbook.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ワークブック内で定義される名前付き参照の抽象基本クラス。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="comment" overloadId="0">
+      <description>
+        <en>Gets the comment associated with the named reference or table.</en>
+        <ja>名前付き参照またはテーブルに関連付けられたコメントを取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is greater than 255 characters in length.</en>
+          <ja>指定した値は 255 文字より長いです。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The comment associated with the named reference or table.</en>
+        <ja>名前付き参照またはテーブルに関連付けられたコメント。</ja>
+      </returns>
+    </method>
+    <method name="comment" overloadId="1">
+      <description>
+        <en>Sets the comment associated with the named reference or table.</en>
+        <ja>名前付き参照またはテーブルに関連付けられたコメントを設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is greater than 255 characters in length.</en>
+          <ja>指定した値は 255 文字より長いです。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The comment associated with the named reference or table.</en>
+        <ja>名前付き参照またはテーブルに関連付けられたコメント。</ja>
+      </returns>
+    </method>
+    <method name="name" overloadId="0">
+      <description>
+        <en>Gets the name of the reference.</en>
+        <ja>参照の名前を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    See the overview on <a href="ig.excel.NamedReferenceBase.html#methods:scope">NamedReferenceBase.scope</a> for details on how to access a named reference by name in formulas.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    名前付け参照を数式内の名前で検索する方法については、<a href="ig.excel.NamedReferenceBase.html#methods:scope">NamedReferenceBase.scope</a> の概要を参照してください。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null or empty.</en>
+          <ja>割り当てた値が null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is longer than 255 characters.</en>
+          <ja>割り当てた値の長さが 255 文字を超えています。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is not a valid named reference. The name must begin with a letter, underscore (_), or a backslash (\).
+    All other characters in the name must be letters, numbers, periods, underscores (_), or backslashes (\).
+    The name cannot be a an A1 cell reference (1 to 3 letters followed by 1 to 6 numbers). In addition, the name
+    cannot be 'r', 'R', 'c', or 'C' or start with a row or column reference in R1C1 cell reference mode 
+    ('R' followed by 1 to 6 numbers or 'C' followed by 1 to 6 numbers).</en>
+          <ja>指定した値は有効な名前付き参照ではありません。名前は文字、下線（_）、またはバックスラッシュ（\）で始まる必要があります。
+    名前のすべての他の文字は、文字、数字、ピリオド、下線（_）またはバックスラッシュ（\）でなければなりません。
+    名前は A1 セル参照にできません（1 から 3 文字が 1 から 6 の数によって続く）。さらに、名前は 'r', 'R', 'c', or 'C' または R1C1 セル参照モードで行または列参照で開始できません ('R' が 1 から 6 の数字によって続くか、'C' が 1 から 6 の数字によって続く)。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is the name of another named reference with the same Scope. 
+    Names are compared case-insensitively.</en>
+          <ja>指定した値は、同じスコープでの他の名前付き参照の名前です。 
+    名前は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The name of the reference.</en>
+        <ja>参照の名前です。</ja>
+      </returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>
+        <en>Sets the name of the reference.</en>
+        <ja>参照の名前を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    See the overview on <a href="ig.excel.NamedReferenceBase.html#methods:scope">NamedReferenceBase.scope</a> for details on how to access a named reference by name in formulas.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    名前付け参照を数式内の名前で検索する方法については、<a href="ig.excel.NamedReferenceBase.html#methods:scope">NamedReferenceBase.scope</a> の概要を参照してください。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null or empty.</en>
+          <ja>割り当てた値が null または空です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is longer than 255 characters.</en>
+          <ja>割り当てた値の長さが 255 文字を超えています。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is not a valid named reference. The name must begin with a letter, underscore (_), or a backslash (\).
+    All other characters in the name must be letters, numbers, periods, underscores (_), or backslashes (\).
+    The name cannot be a an A1 cell reference (1 to 3 letters followed by 1 to 6 numbers). In addition, the name
+    cannot be 'r', 'R', 'c', or 'C' or start with a row or column reference in R1C1 cell reference mode 
+    ('R' followed by 1 to 6 numbers or 'C' followed by 1 to 6 numbers).</en>
+          <ja>指定した値は有効な名前付き参照ではありません。名前は文字、下線（_）、またはバックスラッシュ（\）で始まる必要があります。
+    名前のすべての他の文字は、文字、数字、ピリオド、下線（_）またはバックスラッシュ（\）でなければなりません。
+    名前は A1 セル参照にできません（1 から 3 文字が 1 から 6 の数によって続く）。さらに、名前は 'r', 'R', 'c', or 'C' または R1C1 セル参照モードで行または列参照で開始できません ('R' が 1 から 6 の数字によって続くか、'C' が 1 から 6 の数字によって続く)。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is the name of another named reference with the same Scope. 
+    Names are compared case-insensitively.</en>
+          <ja>指定した値は、同じスコープでの他の名前付き参照の名前です。 
+    名前は大文字と小文字を区別せずに比較されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The name of the reference.</en>
+        <ja>参照の名前です。</ja>
+      </returns>
+    </method>
+    <method name="scope">
+      <description>
+        <en>Gets the scope of the named reference.</en>
+        <ja>名前付き参照の範囲を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This can either be the workbook which the named reference belongs to or one of the worksheets 
+    in the workbook.
+    </p>
+    <p class="body">
+    The scope determines how formulas need to preface a name in order to use the named reference.
+    </p>
+    <p class="body">
+    If the scope is the workbook, formulas in any cell in the workbook can reference the named reference
+    by specifying just the name or the workbook's file name, an exclamation point, and the name:
+    <list type="bullet">
+    <item>=MyWorkbookName</item>
+    <item>='C:\MyWorkbook.xls'!MyWorkbookName</item>
+    </list>
+    When cells in other workbook's want to reference the named reference, they must use the second format
+    by first specifying the file name when the workbook-scoped named reference exists.
+    </p>
+    <p class="body">
+    If the scope is a worksheet, formulas in cells of the worksheet can reference the named reference
+    by specifying just the name. In addition, they can fully qualify the named reference with the worksheet name
+    and, optionally, the workbook file name:
+    <list type="bullet">
+    <item>=MyWorksheetName</item>
+    <item>=Sheet1!MyWorksheetName</item>
+    <item>='C:\[MyWorkbook.xls]Sheet1'!MyWorksheetName</item>
+    </list>
+    Formulas in cells of other worksheets in the same workbook can use the named reference as well, but they must 
+    specify the worksheet name and, optionally, the workbook file name:
+    <list type="bullet">
+    <item>=Sheet2!OtherWorksheetName</item>
+    <item>='C:\[MyWorkbook.xls]Sheet2'!OtherWorksheetName</item>
+    </list>
+    Formulas in cells of other workbooks can also used the named reference, but they must specify the workbook file
+    name, worksheet name, and named reference name.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これは名前付き参照が属するワークブックか、ワークブックのワークシートの 1 つである可能性があります。
+    </p>
+    <p class="body">
+    範囲は、名前付き参照を使用するために数式を名前の前に配置する必要があるかどうかを決定します。
+    </p>
+    <p class="body">
+    スコープがブックの場合、単に名前またはブックのファイル名、感嘆符、名前を指定することによって、ブックのセル内の数式から名前付き参照を参照できます:
+            <list type="bullet">
+            <item>=MyWorkbookName</item>
+            <item>='C:\MyWorkbook.xls'!MyWorkbookName</item>
+            </list>
+            他のブックのセルで名前付き参照を参照する場合は、2 番目の書式を使用して、スコープがブックの名前付き参照が存在するファイル名を最初に指定する必要があります。
+    </p>
+    <p class="body">
+    範囲がワークシートである場合、ワークシートのセルの数式は、名前だけを指定して名前付き参照を参照できます。さらに、名前付き参照をワークシート名またはオプションでブックのファイル名で完全修飾できます:
+            <list type="bullet">
+            <item>=MyWorksheetName</item>
+            <item>=Sheet1!MyWorksheetName</item>
+            <item>='C:\[MyWorkbook.xls]Sheet1'!MyWorksheetName</item>
+            </list>
+            同じブックにある他のワークシートのセル内の数式でも、名前付き参照を使用できますが、ワークシート名またはオプションでブックのファイル名を指定する必要があります:
+            <list type="bullet">
+            <item>=Sheet2!OtherWorksheetName</item>
+            <item>='C:\[MyWorkbook.xls]Sheet2'!OtherWorksheetName</item>
+            </list>
+            他のブックにあるセル内の数式でも、名前付き参照を使用できますが、ブックのファイル名、ワークシート名、および名前付き参照名を指定する必要があります。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">
+        <en>The scope of the named reference.</en>
+        <ja>名前付き参照の範囲。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

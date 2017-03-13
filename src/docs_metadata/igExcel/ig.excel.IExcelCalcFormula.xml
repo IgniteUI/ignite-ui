@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.IExcelCalcFormula" version="">
+  <overview>
+    <en>
+      <description>Interface implemented by the formula object.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>数式オブジェクトによって実装されるインタフェイス。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="addDynamicReferenceI">
+      <description>
+        <en>Adds a reference created during the evaluation of the formula to the references of the formula.</en>
+        <ja>数式の参照に数式の評価時に作成された参照を追加します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the reference is already in the references or dynamic references collection of the formula, this will have no effect.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    数式は数式の参照または自動な参照コレクションにもう含まれている場合は効力はありません。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="reference" type="ig.excel.IExcelCalcReference" optional="false">
+        <en>The reference to add to the formula's dynamic references collection.</en>
+        <ja>数式の自動参照コレクションに追加する参照です。</ja>
+      </param>
+    </method>
+    <method name="baseReference">
+      <description>
+        <en>Base reference associated with the formula.</en>
+        <ja>数式に関連付けられた基本参照。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">Base reference associated with the formula. For example, in the case of a column formula, BaseReference would be the column reference.</p>]]></en>
+        <ja><![CDATA[<p class="body">数式に関連付けられた基本参照。たとえば、列数式の場合、BaseReference は列参照となります。</p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="dynamicReferences">
+      <description>
+        <en>Gets the collection of reference created during the last evaluation of the formula.</en>
+        <ja>数式の前回の評価の時に作成されたコレクションを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="evaluate">
+      <description>
+        <en>Evaluate the compiled expression against the given base reference</en>
+        <ja>コンパイルされた式を、指定した基本参照に対して評価します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="reference" type="ig.excel.IExcelCalcReference" optional="false">
+        <en>Base reference used to resolve relative references into absolute references</en>
+        <ja>相対参照を絶対参照に解決する際に使用する基本参照。</ja>
+      </param>
+      <returns returnType="ig.excel.ExcelCalcValue">
+        <en><![CDATA[Retuns an <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> containing result of formula evaluation]]></en>
+        <ja><![CDATA[式評価の結果を含む <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> を返します。]]></ja>
+      </returns>
+    </method>
+    <method name="formulaString">
+      <description>
+        <en>Formula string.</en>
+        <ja>数式文字列。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="hasAlwaysDirty">
+      <description>
+        <en>Returns whether the formula contains an always dirty function.</en>
+        <ja>数式が常にdirty関数を含むかどうかを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="staticReferences">
+      <description>
+        <en>Retuns a collection of references contained in the formula token string</en>
+        <ja>数式のトークン文字列に含まれる参照のコレクションを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IExcelCalcReferenceCollection">
+        <en><![CDATA[Collection of <a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a>s]]></en>
+        <ja><![CDATA[<a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a> のコレクション。]]></ja>
+      </returns>
+    </method>
+  </methods>
+</class>

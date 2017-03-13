@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CalendarType" version="" isEnum="true">
+  <overview>
+    <en>
+      <description><![CDATA[Represents the various calendar types available for the <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a>]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FixedValuesFilter" method="calendarType" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> で使用できる各種カレンダーを表します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FixedValuesFilter" method="calendarType" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="gregorian" type="ig.excel.CalendarType" isStatic="true" defValue="0">
+      <description>
+        <en>The Gregorian calendar should be used.</en>
+        <ja>グレゴリオ歴が使用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gregorianArabic" type="ig.excel.CalendarType" isStatic="true" defValue="1">
+      <description>
+        <en>The Arabic version of the Gregorian calendar should be used.</en>
+        <ja>グレゴリオ暦のアラビア語版を使用する必要があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gregorianMeFrench" type="ig.excel.CalendarType" isStatic="true" defValue="2">
+      <description>
+        <en>The Middle East French version of the Gregorian calendar should be used.</en>
+        <ja>グレゴリオ暦の中東フランス語版を使用する必要があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gregorianUs" type="ig.excel.CalendarType" isStatic="true" defValue="3">
+      <description>
+        <en>The US English version of the Gregorian calendar should be used.</en>
+        <ja>グレゴリオ暦のアメリカ英語版を使用する必要があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gregorianXlitEnglish" type="ig.excel.CalendarType" isStatic="true" defValue="4">
+      <description>
+        <en>The transliterated English version of the Gregorian calendar should be used.</en>
+        <ja>グレゴリオ暦の表記変換された英語版を使用する必要があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gregorianXlitFrench" type="ig.excel.CalendarType" isStatic="true" defValue="5">
+      <description>
+        <en>The transliterated French version of the Gregorian calendar should be used.</en>
+        <ja>グレゴリオ暦の表記変換されたフランス語版を使用する必要があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="hebrew" type="ig.excel.CalendarType" isStatic="true" defValue="6">
+      <description>
+        <en>The Hebrew lunar calendar, as described by the Gauss formula for Passover and The Complete Restatement of Oral Law, 
+    should be used.</en>
+        <ja>ヘブライ語の太陰暦が使用されます。この暦は、ガウスの復活祭計算公式と『口頭法律の完全な表明 (The Complete Restatement of Oral Law)』に基づく暦です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="hijri" type="ig.excel.CalendarType" isStatic="true" defValue="7">
+      <description>
+        <en>The Hijri lunar calendar, as described by the Kingdom of Saudi Arabia, Ministry of Islamic Affairs, Endowments, Da‘wah 
+    and Guidance, should be used.</en>
+        <ja>ヒジュラ太陰暦が使用されます。この暦は、サウジアラビア王国イスラム省によって制定された歴です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="japan" type="ig.excel.CalendarType" isStatic="true" defValue="8">
+      <description>
+        <en>The Japanese Emperor Era calendar, as described by Japanese Industrial Standard JIS X 0301, should be used.</en>
+        <ja>日本の皇紀暦が使用されます。この暦は、日本工業規格 JIS X 0301 に基づく暦です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="korea" type="ig.excel.CalendarType" isStatic="true" defValue="9">
+      <description>
+        <en>The Korean Tangun Era calendar, as described by Korean Law Enactment No. 4, should be used.</en>
+        <ja>韓国の檀紀暦が使用されます。この暦は、韓国の法令施行第 4 番によって制定された暦です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="none" type="ig.excel.CalendarType" isStatic="true" defValue="10">
+      <description>
+        <en>Specifies that no calendar should be used.</en>
+        <ja>カレンダーを使用しないことを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="saka" type="ig.excel.CalendarType" isStatic="true" defValue="11">
+      <description>
+        <en>The Saka Era calendar, as described by the Calendar Reform Committee of India, as part of the Indian Ephemeris and Nautical 
+    Almanac, should be used.</en>
+        <ja>サカ紀暦が使用されます。この暦は、「インド天文・航海暦」の一部としてインドの改暦委員会によって制定された暦です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="taiwan" type="ig.excel.CalendarType" isStatic="true" defValue="12">
+      <description>
+        <en>The Taiwanese calendar, as defined by the Chinese National Standard CNS 7648, should be used.</en>
+        <ja>台湾暦 (中国国家標準 CNS 7648 に基づく暦)　が使用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thai" type="ig.excel.CalendarType" isStatic="true" defValue="13">
+      <description>
+        <en>The Thai calendar, as defined by the Royal Decree of H.M. King Vajiravudh (Rama VI) in Royal Gazette B. E. 2456 (1913 A.D.) 
+    and by the decree of Prime Minister Phibunsongkhram (1941 A.D.) to start the year on the Gregorian January 1 and to map year 
+    zero to Gregorian year 543 B.C., should be used.</en>
+        <ja>タイ暦が使用されます。この暦は、「王室官報 B.E. 2456 」におけるワチラーウット王　(ラーマ 6 世) の国王令 (西暦 1913 年) およびピブンソムクラム首相の布告 (西暦 1941 年) によって制定されたもので、グレゴリオ歴の 1 月 1 日を年初とし、グレゴリオ暦の紀元前 543 年を紀元 0 年とした暦です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

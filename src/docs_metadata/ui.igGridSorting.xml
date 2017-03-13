@@ -1,0 +1,1815 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igGridSorting" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description><![CDATA[
+        <p>Both the igGrid and igHierarchicalGrid controls feature column sorting. This feature allows users to order the rows in the grid according the sort order of a given column. Both ascending and descending sort directions are available. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+        <p>The following code snippet demonstrates how to initialize the igGrid control.</p>
+        <a href="http://www.igniteui.com/help/iggrid-sorting" target="_blank">Click here for more information
+        on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igGrid control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+      <screenshot src="images/igGridSorting.jpg" />
+      <codeSamples><![CDATA[
+        <!doctype html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+			      <script src="js/infragistics.lob.js" type="text/javascript"></script>
+	        <script type="text/javascript">
+		        var products = [
+			        { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+			        { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+			        { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+			        { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+			        { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036" },
+			        { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+			        { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+			        { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+			        { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+		        ];
+
+		        $(function () {
+			        $("#gridSorting").igGrid({
+				        columns: [
+					        { headerText: "Product ID", key: "ProductID", dataType: "number" },
+					        { headerText: "Product Name", key: "Name", dataType: "string" },
+					        { headerText: "Product Number", key: "ProductNumber", dataType: "string" }
+				        ],
+				        features: [
+					        {
+						        name: "Sorting",
+						        type: "local"
+					        }
+				        ],
+				        width: "500px",
+				        dataSource: products
+			        });
+		        });
+	        </script>
+        </head>
+        <body>
+	        <table id="gridSorting"></table>
+        </body>
+        </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="igGrid Local Sorting" src="http://www.igniteui.com/grid/sorting-local" />
+        <link title="igGrid Remote Sorting" src="http://www.igniteui.com/grid/sorting-remote" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igGrid Overview" src="http://www.igniteui.com/help/iggrid-overview" />
+        <link title="igGrid Sorting" src="http://www.igniteui.com/help/iggrid-sorting" />
+        <link title="igGrid Features" src="http://www.igniteui.com/help/iggrid-features-landing-page" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[
+        <p>igGrid コントロールおよび igHierarchicalGrid コントロールはどちらも、列の並べ替え機能を備えています。この機能を使用すると、ユーザーは、指定された列の並べ替え順序に従ってグリッド内の行を順序付けできます。昇順および降順の並べ替え方向を両方とも使用可能です。この API のクラス、オプション、イベント、メソッド、およびテーマに関するさらに詳しい情報は上の関連するタブの下で入手可能です。</p>
+        <p>次のコード スニペットは、igGrid コントロールを初期化する方法を示します。</p>
+        この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/iggrid-sorting" target="_blank">ここ</a>をクリックしてください。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+      ]]></description>
+      <screenshot src="images/igGridSorting.jpg" />
+      <codeSamples><![CDATA[
+        <!doctype html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+			      <script src="js/infragistics.lob.js" type="text/javascript"></script>
+	        <script type="text/javascript">
+		        var products = [
+			        { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+			        { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+			        { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+			        { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+			        { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036" },
+			        { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+			        { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+			        { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+			        { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+		        ];
+
+		        $(function () {
+			        $("#gridSorting").igGrid({
+				        columns: [
+					        { headerText: "Product ID", key: "ProductID", dataType: "number" },
+					        { headerText: "Product Name", key: "Name", dataType: "string" },
+					        { headerText: "Product Number", key: "ProductNumber", dataType: "string" }
+				        ],
+				        features: [
+					        {
+						        name: "Sorting",
+						        type: "local"
+					        }
+				        ],
+				        width: "500px",
+				        dataSource: products
+			        });
+		        });
+	        </script>
+        </head>
+        <body>
+	        <table id="gridSorting"></table>
+        </body>
+        </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="igGrid - ローカルで並べ替え" src="http://jp.igniteui.com/grid/sorting-local" />
+        <link title="igGrid - リモートで並べ替え" src="http://jp.igniteui.com/grid/sorting-remote" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igGrid の概要" src="http://jp.igniteui.com/help/iggrid-overview" />
+        <link title="igGrid 並べ替え" src="http://jp.igniteui.com/help/iggrid-sorting" />
+        <link title="igGrid 機能" src="http://jp.igniteui.com/help/iggrid-features-landing-page" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.shared.js</dependency>
+    <dependency>infragistics.ui.grid.featurechooser.js</dependency>
+  </dependencies>
+  <options>
+    <option name="applySortedColumnCss" type="bool" defValue="true">
+      <description>
+        <en>Enables/disables special styling for sorted columns. If false, sorted column cells will not have any special sort-related styling.</en>
+        <ja>並べ替えた列の特別なスタイル設定を有効/無効にします。False の場合、並べ替えられた列のセルで並べ替えに関連する特別なスタイルは適用されません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							applySortedColumnCss : false
+						}
+					]
+				});
+
+				// Get
+				var sortCss = $(".selector").igGridSorting("option", "applySortedColumnCss");
+
+				// Set
+				$(".selector").igGridSorting("option", "applySortedColumnCss", false);
+			 ]]></codeSamples>
+    </option>
+    <option name="caseSensitive" type="bool" defValue="false">
+      <description>
+        <en>Enables or disables the case sensitivity of the sorting. Works only for <![CDATA[<a href="ui.iggridsorting#options:type" target="_blank">local</a>]]> sorting.</en>
+        <ja>並べ替えの大文字と小文字の区別を有効または無効にします。ローカルの並べ替えでのみ操作します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							caseSensitive : true
+						}
+					]
+				});
+
+				// Get
+				var caseSensitive = $(".selector").igGridSorting("option", "caseSensitive");
+
+				// Set
+				$(".selector").igGridSorting("option", "caseSensitive", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]">
+      <description>
+        <en>A list of custom column settings that specify custom sorting settings for a specific column (whether sorting is enabled / disabled, default sort direction, first sort direction, etc.).</en>
+        <ja>特定の列のカスタムの並べ替え設定 (並べ替えが有効か無効か、デフォルトの並べ替え方向、最初の並べ替え方向など) を指定するカスタム列設定のリスト。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							columnSettings : [
+								{
+									columnIndex: 0,
+									allowSorting: true,
+									firstSortDirection: "ascending",
+									currentSortDirection: "descending"
+								}
+							]
+						}
+					]
+				});
+
+				// Get
+				var colSettings = $(".selector").igGridSorting("option", "columnSettings");
+			 ]]></codeSamples>
+      <children>
+        <option name="allowSorting" type="bool" defValue="true">
+          <description>
+            <en>Enables/disables sorting on the specified column. By default all columns are sortable.</en>
+            <ja>指定された列での並べ替えを有効または無効にします。デフォルトでは、すべての列が並べ替え可能です。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+						// Initialize
+						$(".selector").igGrid({
+							features : [
+								{
+									name : "Sorting",
+									columnSettings : [
+										{
+											columnIndex: 0,
+					allowSorting: true,
+											firstSortDirection: "ascending",
+											currentSortDirection: "descending"
+										}
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="null">
+          <description>
+            <en>Identifies the grid column by index. Either key or index must be set in every column setting.</en>
+            <ja />
+          </description>
+          <codeSamples><![CDATA[ 
+						// Initialize
+						$(".selector").igGrid({
+							features : [
+								{
+									name : "Sorting",
+									columnSettings : [
+										{
+											columnIndex: 0,
+											allowSorting: true,
+											firstSortDirection: "ascending",
+											currentSortDirection: "descending"
+										}
+									]
+								}
+							]
+						});
+
+						// Get
+						var colSettings = $(".selector").igGridSorting("option", "columnSettings");
+						var colIndex = colSettings[0].columnIndex;
+					 ]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>
+            <en>Identifies the grid column by key. Either key or index must be set in every column setting.</en>
+            <ja />
+          </description>
+          <codeSamples><![CDATA[ 
+						// Initialize
+						$(".selector").igGrid({
+							features : [
+								{
+									name : "Sorting",
+									columnSettings : [
+										{
+											columnKey: "ProductID",
+											allowSorting: true,
+											firstSortDirection: "ascending",
+											currentSortDirection: "descending"
+										}
+									]
+								}
+							]
+						});
+
+						//Get
+						var colSettings = $(".selector").igGridSorting("option", "columnSettings");
+						var colKey = colSettings[0].columnKey;
+					 ]]></codeSamples>
+        </option>
+        <option name="compareFunc" type="enumeration" defValue="null">
+          <choices>
+            <choice name="string" type="string">
+              <description>
+                <en>The name of the function as a string located in the global window object.</en>
+                <ja />
+              </description>
+            </choice>
+            <choice name="function" type="function">
+              <description>
+                <en>Function which will be used for custom comparison.</en>
+                <ja />
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Reference to a function (string or function) used for custom comparison.
+					The function accepts the following arguments:
+					val1 - the first value to compare,
+					val2 - the second value to compare,
+					recordsData (optional) - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare.
+					The function returns the following numeric value:
+					0 - indicating that values are equal,
+					1 - indicating that val1 &amp;gt; val2,
+					-1 - indicating that val1 &amp;lt; val2.</en>
+            <ja />
+          </description>
+          <codeSamples><![CDATA[ 
+						var myCompareFunc = function (fields, schema, reverse, convertf) {
+							return function (val1, val2) {
+								if (val1.Price > val2.Price) {
+									return 1;
+								}
+								if (val1.Price < val2.Price) {
+									return -1;
+								}
+								return 0;
+							}
+						}
+						// Initialize
+						$(".selector").igGrid({
+							features : [
+								{
+									name : "Sorting",
+									columnSettings: [
+										{
+											columnIndex: 0,
+											allowSorting: true,
+											firstSortDirection: "ascending",
+											compareFunc: "myCompareFunc"
+										}
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
+        </option>
+        <option name="currentSortDirection" type="enumeration" defValue="null">
+          <choices>
+            <choice name="asc" type="string">
+              <description>
+                <en>The initial sort of the column data will be in ascending order.</en>
+                <ja />
+              </description>
+            </choice>
+            <choice name="desc" type="string">
+              <description>
+                <en>The initial sort of the column data will be in descending order.</en>
+                <ja />
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>The current (or default) sort direction. If this setting is specified, the column will be rendered sorted according to this option.</en>
+            <ja />
+          </description>
+          <codeSamples><![CDATA[ 
+						// Initialize
+						$(".selector").igGrid({
+							features : [
+								{
+									name : "Sorting",
+									columnSettings : [
+										{
+											columnIndex: 0,
+											allowSorting: true,
+											firstSortDirection: "ascending",
+											currentSortDirection: "descending"
+										}
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
+        </option>
+        <option name="firstSortDirection" type="enumeration" defValue="null">
+          <choices>
+            <choice name="asc" type="string">
+              <description>
+                <en>The first sort of the column data will be in ascending order.</en>
+                <ja />
+              </description>
+            </choice>
+            <choice name="desc" type="string">
+              <description>
+                <en>The first sort of the column data will be in descending order.</en>
+                <ja />
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>This will be the first sort direction when the column hasn't been sorted before.</en>
+            <ja />
+          </description>
+          <codeSamples><![CDATA[ 
+					// Initialize
+						$(".selector").igGrid({
+							features : [
+								{
+									name : "Sorting",
+									columnSettings : [
+										{
+											columnIndex: 0,
+											allowSorting: true,
+											firstSortDirection: "ascending",
+											currentSortDirection: "descending"
+										}
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="customSortFunction" type="function" defValue="null">
+      <description>
+        <en>Custom sort function(or name of the function as a string) accepting three parameters - the data to be sorted, an array of data source field definitions, and the direction to sort with (optional). The function should return the sorted data array.</en>
+        <ja>カスタム並べ替え関数 (または文字列として関数の名前)。3 つのパラメーターを受け付けます - 並べ替えるデータ、データ ソースのフィールド定義の配列、および並べ替える方向 (オプション)。関数は並べ替えられたデータ配列を返す必要があります。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var myCustomFunc = function(data, fields, direction) {
+					function myCompareFunc(obj1, obj2) {
+						if (direction == "descending")
+						{
+							return obj2[fields[0].fieldName] - obj1[fields[0].fieldName];
+						}
+						return obj1[fields[0].fieldName] - obj2[fields[0].fieldName];
+					}
+					var result = data.sort(myCompareFunc);
+					return result;
+				}
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							customSortFunction : myCustomFunc
+						}
+					]
+				});
+
+				//Get
+				var sortFunc = $(".selector").igGridSorting("option", "customSortFunction");
+
+				//Set
+				$(".selector").igGridSorting("option", "customSortFunction", myCustomFunc);
+			 ]]></codeSamples>
+    </option>
+    <option name="dialogWidget" type="string" defValue="igGridModalDialog">
+      <description>
+        <en>Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.</en>
+        <ja>使用するダイアログ ウィジェットの名前。 $.ui.igGridModalDialog から継承します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Sorting",
+							dialogWidget: "advancedModalDialog"
+						}
+					]
+				});
+
+				// Get
+				var widgetName = $(".selector").igGridSorting("option", "dialogWidget");
+			 ]]></codeSamples>
+    </option>
+    <option name="featureChooserSortAsc" type="string" defValue="">
+      <description>
+        <en>Specifies the text shown in the feature chooser item for sorting in ascending order (displayed only on touch environment).</en>
+        <ja>昇順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							featureChooserSortAsc : "Sort A to Z"
+						}
+					]
+				});
+
+				// Get
+				var featureChooserSortAsc = $(".selector").igGridSorting("option", "featureChooserSortAsc");
+			 ]]></codeSamples>
+    </option>
+    <option name="featureChooserSortDesc" type="string" defValue="">
+      <description>
+        <en>Specifies the text shown in the feature chooser item for sorting in descending order (displayed only on touch environment).</en>
+        <ja>降順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							featureChooserSortDesc : "Sort Z to A"
+						}
+					]
+				});
+
+				// Get
+				var featureChooserSortDesc = $(".selector").igGridSorting("option", "featureChooserSortDesc");
+			 ]]></codeSamples>
+    </option>
+    <option name="featureChooserText" type="string" defValue="">
+      <description>
+        <en>Specifies the text of the feature chooser sorting button.</en>
+        <ja>機能セレクターのテキストを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							featureChooserText : "Sorting"
+						}
+					]
+				});
+
+				// Get
+				var text = $(".selector").igGridSorting("option", "featureChooserText");
+
+				// Set
+				$(".selector").igGridSorting("option", "featureChooserText", "Sorting");
+			 ]]></codeSamples>
+    </option>
+    <option name="firstSortDirection" type="enumeration" defValue="ascending">
+      <choices>
+        <choice name="ascending" type="string">
+          <description>
+            <en>The first sort of the column data will be in ascending order.</en>
+            <ja />
+          </description>
+        </choice>
+        <choice name="descending" type="string">
+          <description>
+            <en>The first sort of the column data will be in descending order.</en>
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Specifies which direction to use on the first click / keydown, if the column is sorted for the first time.</en>
+        <ja>それまでその列で並べ替えをしていない場合、最初のクリックまたはキーの押下で使用する並べ替え方向を指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							firstSortDirection : "descending"
+						}
+					]
+				});
+				// Get
+				var direction = $(".selector").igGridSorting("option", "firstSortDirection");
+				// Set
+				$(".selector").igGridSorting("option", "firstSortDirection", "descending");
+			 ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false">
+      <description>
+        <en>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</en>
+        <ja>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igHierarchicalGrid({
+					features: [
+						{
+							name: "Sorting",
+							inherit: true
+						}
+					]
+				});
+
+				// Get
+				var inherit = $(".selector").igGridSorting("option", "inherit");
+			 ]]></codeSamples>
+    </option>
+    <option name="modalDialogAnimationDuration" type="number" defValue="200">
+      <description>
+        <en>Specifies time of milliseconds for animation duration to show/hide modal dialog.</en>
+        <ja>モーダル ダイアログを表示/非表示にするためにアニメーション期間のミリ秒の時間を指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogAnimationDuration : 300
+						}
+					]
+				});
+
+				// Get
+				var duration = $(".selector").igGridSorting("option", "modalDialogAnimationDuration");
+
+				// Set
+				$(".selector").igGridSorting("option", "modalDialogAnimationDuration", 300);
+			 ]]></codeSamples>
+    </option>
+    <option name="modalDialogButtonApplyText" type="string" defValue="">
+      <description>
+        <en>Specifies text of button which apply changes in modal dialog.</en>
+        <ja>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogButtonApplyText : "Apply"
+						}
+					]
+				});
+
+				// Get
+				var text = $(".selector").igGridSorting("option", "modalDialogButtonApplyText");
+
+				// Set
+				$(".selector").igGridSorting("option", "modalDialogButtonApplyText", "Apply");
+			 ]]></codeSamples>
+    </option>
+    <option name="modalDialogButtonCancelText" type="string" defValue="">
+      <description>
+        <en>Specifies text of button which cancels the changes in the advanced sorting modal dialog.</en>
+        <ja>モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogButtonCancelText : "Cancel"
+						}
+					]
+				});
+
+				//Get
+				var text = $(".selector").igGridSorting("option", "modalDialogButtonCancelText");
+
+				//Set
+				$(".selector").igGridSorting("option", "modalDialogButtonCancelText", "Cancel");
+			 ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionButtonAsc" type="string" defValue="">
+      <description>
+        <en>Specifies caption for each ascending sorted column in multiple sorting dialog.</en>
+        <ja>複数の並べ替えダイアログで昇順に並べ替えられた各列のキャプションを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogCaptionButtonAsc : "Ascending"
+						}
+					]
+				});
+
+				// Get
+				var caption = $(".selector").igGridSorting("option", "modalDialogCaptionButtonAsc");
+
+				// Set
+				$(".selector").igGridSorting("option", "modalDialogCaptionButtonAsc", "Ascending");
+			 ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionButtonDesc" type="string" defValue="">
+      <description>
+        <en>Specifies caption for each descending sorted column in multiple sorting dialog.</en>
+        <ja>[複数並べ替え] ダイアログの降順に並べ替えられた項目ごとにキャプションを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogCaptionButtonDesc : "Descending"
+						}
+					]
+				});
+
+				// Get
+				var caption = $(".selector").igGridSorting("option", "modalDialogCaptionButtonDesc");
+
+				// Set
+				$(".selector").igGridSorting("option", "modalDialogCaptionButtonDesc", "Descending");
+			 ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionButtonUnsort" type="string" defValue="">
+      <description>
+        <en>Specifies caption for unsort button in multiple sorting dialog.</en>
+        <ja>[複数並べ替え] ダイアログの [並べ替えなし]ボタンのキャプションを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogCaptionButtonUnsort : "Unsort"
+						}
+					]
+				});
+
+				// Get
+				var caption = $(".selector").igGridSorting("option", "modalDialogCaptionButtonUnsort");
+
+				// Set
+				$(".selector").igGridSorting("option", "modalDialogCaptionButtonUnsort", "Unsort");
+			 ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionText" type="string" defValue="">
+      <description>
+        <en>Specifies caption text for multiple sorting dialog.</en>
+        <ja>[複数並べ替え] ダイアログのキャプションのテキストを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogCaptionText : "Multiple Sorting"
+						}
+					]
+				});
+
+				// Get
+				var caption = $(".selector").igGridSorting("option", "modalDialogCaptionText");
+
+				// Set
+				$(".selector").igGridSorting("option", "modalDialogCaptionText", "Multiple Sorting");
+			 ]]></codeSamples>
+    </option>
+    <option name="modalDialogHeight" type="enumeration" defValue="">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>The widget height can be set in pixels (px) and percentage (%).</en>
+            <ja>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</ja>
+          </description>
+        </choice>
+        <choice name="number" type="number">
+          <description>
+            <en>The widget height can be set in pixels as a number.</en>
+            <ja>幅の高さは数値 (25) として設定できます。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Specifies height of multiple sorting dialog.</en>
+        <ja>複数の並べ替えダイアログの高さを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogHeight : 300
+						}
+					]
+				});
+				// Get
+				var height = $(".selector").igGridSorting("option", "modalDialogHeight");
+				// Set
+				$(".selector").igGridSorting("option", "modalDialogHeight", 300);
+			 ]]></codeSamples>
+    </option>
+    <option name="modalDialogResetButtonLabel" type="string" defValue="">
+      <description>
+        <en>Specifies sortby button label for each unsorted column in multiple sorting dialog.</en>
+        <ja>複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのラベルを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogResetButtonLabel : "Reset"
+						}
+					]
+				});
+
+				// Get
+				var label = $(".selector").igGridSorting("option", "modalDialogResetButtonLabel");
+
+				// Set
+				$(".selector").igGridSorting("option", "modalDialogResetButtonLabel", "Reset");
+			 ]]></codeSamples>
+    </option>
+    <option name="modalDialogSortByButtonText" type="string" defValue="">
+      <description>
+        <en>Specifies sortby button text for each unsorted column in multiple sorting dialog.</en>
+        <ja>複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのテキストを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogSortByButtonText : "Sort By"
+						}
+					]
+				});
+
+				// Get
+				var text = $(".selector").igGridSorting("option", "modalDialogSortByButtonText");
+
+				// Set
+				$(".selector").igGridSorting("option", "modalDialogSortByButtonText", "Sort By");
+			 ]]></codeSamples>
+    </option>
+    <option name="modalDialogSortOnClick" type="bool" defValue="false">
+      <description>
+        <en>Specifies whether sorting to be applied immediately when click sort/unsort columns when using the multiple sorting dialog. When it is false Apply button shows and sorting is applied when the button is clicked.</en>
+        <ja>複数の並べ替えダイアログで列を並べ替える/並べ替えを解除するをクリックした時に直ちに並べ替えが適用されるかどうかを指定します。false の場合 [適用] ボタンが表示され、ボタンをクリックすると並べ替えが適用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogSortOnClick : true
+						}
+					]
+				});
+
+				// Get
+				var text = $(".selector").igGridSorting("option", "modalDialogSortOnClick");
+
+				// Set
+				$(".selector").igGridSorting("option", "modalDialogSortOnClick", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="modalDialogWidth" type="enumeration" defValue="350">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>Specifies the width in pixels as a string ("300px").</en>
+            <ja>幅をピクセル単位で文字列として指定します ("300px")。</ja>
+          </description>
+        </choice>
+        <choice name="number" type="number">
+          <description>
+            <en>Specifies the width in pixels as a number (300).</en>
+            <ja>幅をピクセル単位で数値として指定します (300)。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Specifies width of multiple sorting dialog.</en>
+        <ja>複数の並べ替えダイアログの幅を指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogWidth : 400
+						}
+					]
+				});
+				// Get
+				var width = $(".selector").igGridSorting("option", "modalDialogWidth");
+				// Set
+				$(".selector").igGridSorting("option", "modalDialogWidth", 300);
+			 ]]></codeSamples>
+    </option>
+    <option name="mode" type="enumeration" defValue="single">
+      <choices>
+        <choice name="single" type="string">
+          <description>
+            <en>Only a single column can be sorted. Previously sorted columns will not preserve their sorting upon sorting a new column.</en>
+            <ja>
+            単一の列のみを並べ替えます。新しい列を並べ替えると、以前に並べ替えた列の並べ替えが保持されていません。
+          </ja>
+          </description>
+        </choice>
+        <choice name="multi" type="string">
+          <description>
+            <en>If enabled, previous sorted state for columns won't be cleared.</en>
+            <ja>有効な場合、前に列の並べ替えを行った状態はクリアされません。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Defines single column sorting or multiple column sorting.</en>
+        <ja>単一列の並べ替えまたは複数列の並べ替えを定義します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							mode : "multi"
+						}
+					]
+				});
+				// Get
+				var mode = $(".selector").igGridSorting("option", "mode");
+				// Set
+				$(".selector").igGridSorting("option", "mode", "multi");
+			 ]]></codeSamples>
+    </option>
+    <option name="persist" type="bool" defValue="true">
+      <description>
+        <en>Enables/disables sorting persistence when the grid is rebound.</en>
+        <ja>状態の間に並べ替えの永続化を有効/無効にします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							persist : false
+						}
+					]
+				});
+
+				// Get
+				var persist = $(".selector").igGridSorting("option", "persist");
+
+				// Set
+				$(".selector").igGridSorting("option", "persist", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="sortedColumnTooltip" type="string" defValue="">
+      <description>
+        <en>Custom sorted column tooltip in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> format.</en>
+        <ja>並べ替えられた列の<![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> 形式のカスタム ツールチップ。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    sortedColumnTooltip : "Sorted"
+                }
+            ]
+        });
+
+        //Get
+        var tooltip = $(".selector").igGridSorting("option", "sortedColumnTooltip");
+
+        //Set
+        $(".selector").igGridSorting("option", "sortedColumnTooltip", "Sorted");      ]]></codeSamples>
+    </option>
+    <option name="sortingDialogContainment" type="string" defValue="owner">
+      <description>
+        <en>Controls containment behavior of multiple sorting dialog.<![CDATA[<br/>]]><![CDATA[<br/>]]>				owner  The multi sorting dialog will be draggable only in the grid area<![CDATA[<br/>]]>				window  The multi sorting dialog will be draggable in the whole window area.</en>
+        <ja>複数並べ替えダイアログのコンテインメント動作を管理します。<![CDATA[<br/>]]>                owner  複数並べ替えダイアログはグリッド領域のみにドラッグ可能です。<![CDATA[<br/>]]>                window  複数並べ替えダイアログはウィンドウ領域の全体にドラッグ可能です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							sortingDialogContainment : "window"
+						}
+					]
+				});
+
+				// Get
+				var sortingDialogContainment = $(".selector").igGridSorting("option", "sortingDialogContainment");
+			 ]]></codeSamples>
+    </option>
+    <option name="sortUrlKey" type="string" defValue="null">
+      <description>
+        <en>URL param name which specifies how sorting expressions will be encoded in the URL. Uses OData conventions. ex: ?sort(col1)=asc.</en>
+        <ja>並べ替えの式を URL 内でエンコードする方法を指定する URL パラメーター名。OData conventions. ex: ?sort(col1)=asc を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							sortUrlKey: "myCustomSort"
+						}
+					]
+				});
+
+				// Get
+				var sortKey = $(".selector").igGridSorting("option", "sortUrlKey");
+
+				// Set
+				// Results in the following URL "?myCustomSort(col1)=asc"
+				$(".selector").igGridSorting("option", "sortUrlKey", "myCustomSort");
+			 ]]></codeSamples>
+    </option>
+    <option name="sortUrlKeyAscValue" type="string" defValue="null">
+      <description>
+        <en>URL param value for ascending type of sorting. Uses OData conventions. Example: ?sort(col1)=asc.</en>
+        <ja>昇順の並べ替えの URL パラメーター値。OData 規約を使用します。例: ?sort(col1)=asc。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							sortUrlKey: "myCustomSort",
+							sortUrlKeyAscValue: "myAsc"
+						}
+					]
+				});
+
+				// Get
+				var sortKeyAsc = $(".selector").igGridSorting("option", "sortUrlKeyAscValue");
+
+				// Set
+				// Results in the following URL "?sort(col1)=myAsc"
+				$(".selector").igGridSorting("option", "sortUrlKeyAscValue", "myAsc");
+			 ]]></codeSamples>
+    </option>
+    <option name="sortUrlKeyDescValue" type="string" defValue="null">
+      <description>
+        <en>URL param value for descending type of sorting. Uses OData conventions. Example: ?sort(col1)=desc.</en>
+        <ja>降順の並べ替えの URL パラメーター値。OData 規約を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							sortUrlKey: "myCustomSort",
+							sortUrlKeyDescValue: "myDesc"
+						}
+					]
+				});
+
+				// Get
+				var sortKeyDesc = $(".selector").igGridSorting("option", "sortUrlKeyDescValue");
+
+				// Set
+				// Results in the following URL "?sort(col1)=myDesc"
+				$(".selector").igGridSorting("option", "sortUrlKeyDescValue", "myDesc");
+			 ]]></codeSamples>
+    </option>
+    <option name="type" type="enumeration" defValue="null">
+      <choices>
+        <choice name="remote" type="string">
+          <description>
+            <en>Sorting is performed remotely as a server-side operation.</en>
+            <ja>
+            並べ替えはサーバー側操作としてリモートで実行されます。
+          </ja>
+          </description>
+        </choice>
+        <choice name="local" type="string">
+          <description>
+            <en>Sorting is performed locally by the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> component.</en>
+            <ja>
+            並べ替えは <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> コンポーネントによってローカルで実行されます。
+          </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Defines local or remote sorting operations.</en>
+        <ja>ローカルまたはリモート並べ替えを定義。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							type : "remote"
+						}
+					]
+				});
+				// Get
+				var sortType = $(".selector").igGridSorting("option", "type");
+				// Set
+				$(".selector").igGridSorting("option", "type", "remote");
+			 ]]></codeSamples>
+    </option>
+    <option name="unsortedColumnTooltip" type="string" defValue="">
+      <description>
+        <en>Custom unsorted column tooltip in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> format.</en>
+        <ja>並べ替えされていない列の <![CDATA[<a href="http://jp.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> 形式のカスタム ツールチップ。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Sorting",
+							unsortedColumnTooltip : "Unsorted"
+						}
+					]
+				});
+
+				// Get
+				var tooltip = $(".selector").igGridSorting("option", "unsortedColumnTooltip");
+
+				// Set
+				$(".selector").igGridSorting("option", "unsortedColumnTooltip", "Unsorted");
+			 ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="columnSorted" cancel="false">
+      <description>
+        <en>Event fired after the column has already been sorted and data - re-rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSorting.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to grid.<![CDATA[<br/>]]>			Use ui.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.direction to get sorting direction.<![CDATA[<br/>]]>			Use ui.expressions to get sorted expressions.</en>
+        <ja>列が並べ替えられ、データが再描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSorting への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.direction を使用して、並べ替えの方向を取得します。<![CDATA[<br/>]]>			ui.expressions を使用して並べ替え式を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "iggridsortingcolumnsorted", function (evt, ui) {
+					//return reference to igGridSorting object
+					ui.owner;
+					//return reference to igGrid object
+					ui.owner.grid;
+					//return column key
+					ui.columnKey;
+					//return sort direction
+					ui.direction;
+					//return sorting expressions from the datasource
+					ui.expressions;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Sorting",
+						type: "local",
+						columnSorted: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="columnSorting" cancel="true">
+      <description>
+        <en>Event fired before sorting is invoked for a certain column.<![CDATA[<br/>]]>			Return false in order to cancel column sorting.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSorting.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to grid.<![CDATA[<br/>]]>			Use ui.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.direction to get sorting direction.<![CDATA[<br/>]]>			Use ui.newExpressions to get sorting expressions.</en>
+        <ja>ある列に対して並べ替えを呼び出す前に発生するイベント。<![CDATA[<br/>]]>			行の並べ替えをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSorting への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.direction を使用して、並べ替えの方向を取得します。<![CDATA[<br/>]]>			ui.newExpressions を使用して並べ替え式を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "iggridsortingcolumnsorting", function (evt, ui) {
+					//return reference to igGridSorting object
+					ui.owner;
+					//return reference to igGrid object
+					ui.owner.grid;
+					//return column key
+					ui.columnKey;
+					//return sort direction
+					ui.direction;
+					//return sorting expressions from the datasource
+					ui.newExpressions;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Sorting",
+						type: "local",
+						columnSorting: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="modalDialogButtonApplyClick" cancel="true">
+      <description>
+        <en>Event fired when button Apply in modal dialog is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnsToSort to get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier.</en>
+        <ja>モーダル ダイアログの [適用] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			並べ替える列の配列を取得するには ui.columnsToSort を使用します。配列はオブジェクトおよび並べ替えの順序を含みます。順序は Asc または Desc です。オブジェクトは columnIdentifier です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "iggridsortingmodaldialogbuttonapplyclick", function (evt, ui) {
+
+					// Get reference to igGridSorting object
+					ui.owner;
+
+					// Get the reference to the igGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+
+					// Get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier
+					ui.columnsToSort;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Sorting",
+						modalDialogButtonApplyClick: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="modalDialogButtonResetClick" cancel="true">
+      <description>
+        <en>Event fired when the button to reset sorting is clicked.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
+        <ja>並べ替えをリセットするボタンをクリックしたときに発生するイベント。 <![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "iggridsortingmodaldialogbuttonresetclick", function (evt, ui) {
+
+					// Get reference to igGridSorting object
+					ui.owner;
+
+					// Get the reference to the igGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogButtonResetClick: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="modalDialogButtonUnsortClick" cancel="true">
+      <description>
+        <en>Event fired when button to unsort column is clicked in modal dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key.</en>
+        <ja>列の並べ替えをしないボタンをモーダル ダイアログでクリックした場合に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "iggridsortingmodaldialogbuttonunsortclick", function (evt, ui) {
+
+					// Get reference to igGridSorting object
+					ui.owner;
+
+					// Get the reference to the igGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+
+					// Get column key.
+					ui.columnKey;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogButtonUnsortClick: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="modalDialogClosed" cancel="false">
+      <description>
+        <en>Event fired after the modal dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
+        <ja>モーダル ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "iggridsortingmodaldialogclosed", function (evt, ui) {
+
+					// Get reference to igGridSorting object
+					ui.owner;
+
+					// Get the reference to the igGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				// Initialize
+				$(".selector").igGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogClosed: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="modalDialogClosing" cancel="true">
+      <description>
+        <en>Event fired before the modal dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
+        <ja>モーダル ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "iggridsortingmodaldialogclosing", function (evt, ui) {
+
+					// Get reference to igGridSorting object
+					ui.owner;
+
+					// Get the reference to the igGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				// Initialize
+				$(".selector").igGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogClosing: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="modalDialogContentsRendered" cancel="false">
+      <description>
+        <en>Event fired after the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
+        <ja>モーダル ダイアログのコンテンツが描画された後に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "iggridsortingmodaldialogcontentsrendered", function (evt, ui) {
+
+					// Get reference to igGridSorting object
+					ui.owner;
+
+					// Get the reference to the igGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				// Initialize
+				$(".selector").igGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogContentsRendered: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="modalDialogContentsRendering" cancel="true">
+      <description>
+        <en>Event fired before the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
+        <ja>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "iggridsortingmodaldialogcontentsrendering", function (evt, ui) {
+
+					// Get reference to igGridSorting object
+					ui.owner;
+
+					// Get the reference to the igGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				// Initialize
+				$(".selector").igGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogContentsRendering: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="modalDialogMoving" cancel="true">
+      <description>
+        <en>Event fired every time the modal dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.</en>
+        <ja>モーダル ダイアログの位置が変更するたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			モーダル ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>			モーダル ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "iggridsortingmodaldialogmoving", function (evt, ui) {
+
+					// Get reference to igGridSorting object
+					ui.owner;
+
+					// Get the reference to the igGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+
+					// Get the original position of the modal dialog div as { top, left } object, relative to the page.
+					ui.originalPosition;
+
+					// Get the current position of the modal dialog div as { top, left } object, relative to the page.
+					ui.position;
+				});
+
+				// Initialize
+				$(".selector").igGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogMoving: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="modalDialogOpened" cancel="false">
+      <description>
+        <en>Event fired after the modal dialog is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
+        <ja>モーダル ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "iggridsortingmodaldialogopened", function (evt, ui) {
+
+					// Get reference to igGridSorting object
+					ui.owner;
+
+					// Get the reference to the igGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				// Initialize
+				$(".selector").igGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogOpened: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="modalDialogOpening" cancel="true">
+      <description>
+        <en>Event fired before the modal dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the modal dialog element. This is a jQuery object.</en>
+        <ja>モーダル ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.columnChooserElement を使用します。これは jQuery オブジェクトです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "iggridsortingmodaldialogopening", function (evt, ui) {
+
+					// Get reference to igGridSorting object
+					ui.owner;
+
+					// Get the reference to the igGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				// Initialize
+				$(".selector").igGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogOpening: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="modalDialogSortClick" cancel="true">
+      <description>
+        <en>Event fired when column(which is not sorted) is clicked to be sorted in modal dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key.</en>
+        <ja>並べ替えられていない列をクリックして、モーダル ダイアログで並べ替える場合に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "iggridsortingmodaldialogsortclick", function (evt, ui) {
+
+					// Get reference to igGridSorting object
+					ui.owner;
+
+					// Get the reference to the igGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+
+					// Get the column key.
+					ui.columnKey;
+				});
+
+				// Initialize
+				$(".selector").igGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogSortClick: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="modalDialogSortingChanged" cancel="true">
+      <description>
+        <en>Event fired when sorting of column is changed in modal dialog. Column should be sorted<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key<![CDATA[<br/>]]>			Use ui.isAsc to get whether column should be ascending or not. If true it should be ascending.</en>
+        <ja>列の並べ替えがモーダル ダイアログで変更された場合に発生するイベント。列を並べ替える必要があります。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。<![CDATA[<br/>]]>			列を昇順または降順に並べ替えるかどうかを決定するには ui.isAsc を使用します。True の場合は昇順順序です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "iggridsortingmodaldialogsortingchanged", function (evt, ui) {
+
+					// Get reference to igGridSorting object
+					ui.owner;
+
+					// Get the reference to the igGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+
+					// Get the column key.
+					ui.columnKey;
+
+					// Get whether column should be ascending or not. If true it should be ascending
+					ui.isAsc;
+				});
+
+				// Initialize
+				$(".selector").igGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogSortingChanged: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="ascendingColumn" value="ui-iggrid-colasc ui-state-highlight">
+      <en>Classes applied to a column's cells when it's sorted ascending.</en>
+      <ja>昇順に並べ替えられるある列のセルに適用されるクラス。</ja>
+    </class>
+    <class name="ascendingColumnHeader" value="ui-iggrid-colheaderasc">
+      <en>Classes applied to a column header when it's sorted ascending.</en>
+      <ja>昇順に並べ替えられる列ヘッダーに適用されるクラス。</ja>
+    </class>
+    <class name="descendingColumn" value="ui-iggrid-coldesc ui-state-highlight">
+      <en>Classes applied to a column's cells when it's sorted descending.</en>
+      <ja>降順に並べ替えられるある列のセルに適用されるクラス。</ja>
+    </class>
+    <class name="descendingColumnHeader" value="ui-iggrid-colheaderdesc">
+      <en>Classes applied to a column header when it's sorted descending.</en>
+      <ja>降順に並べ替えられる列ヘッダーに適用されるクラス。</ja>
+    </class>
+    <class name="dialogAsdDescButton" value="ui-iggrid-sorting-dialog-ascdescbutton">
+      <en>Classes applied to ascending/descending button in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで昇順/降順ボタンに適用されるクラス。</ja>
+    </class>
+    <class name="dialogButtonAsc" value="ui-button ui-corner-all ui-button-icon-only ig-sorting-indicator">
+      <en>Classes applied to ascending button for sorted column in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで並べ替えた列の昇順ボタンに適用されるクラス。</ja>
+    </class>
+    <class name="dialogButtonAscIcon" value="ui-button-icon-primary ui-icon ui-icon-arrowthick-1-n">
+      <en>Classes applied to ascending button icon for sorted column<![CDATA[<br/>]]>			in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで並べ替えた列の昇順ボタン アイコンに適用されるクラス。</ja>
+    </class>
+    <class name="dialogButtonDesc" value="ui-button ui-corner-all ui-button-icon-only ig-sorting-indicator">
+      <en>Classes applied to descending button icon for sorted column in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで並べ替えた列の降順ボタン アイコンに適用されるクラス。</ja>
+    </class>
+    <class name="dialogButtonDescIcon" value="ui-button-icon-primary ui-icon ui-icon-arrowthick-1-s">
+      <en>Classes applied to descending button icon for sorted column in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで並べ替えた列の降順ボタン アイコンに適用されるクラス。</ja>
+    </class>
+    <class name="dialogButtonsHover" value="ui-state-hover">
+      <en>Classes applied to hovered buttons - e.g. unsort button in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログの並べ替え解除ボタンなどのホバーされたボタンに適用されるクラス。</ja>
+    </class>
+    <class name="dialogButtonUnsort" value="ui-iggrid-sorting-dialog-sortbybuttons ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only ui-igbutton ui-widget-content ui-igbutton-remove">
+      <en>Classes applied to remove sorting button for sorted column in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで並べ替えた列の並べ替え解除ボタンに適用されるクラス。</ja>
+    </class>
+    <class name="dialogButtonUnsortContainer" value="ui-button-icon-primary ui-icon ui-icon-circle-close">
+      <en>Classes applied to remove sorting button for sorted column in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで並べ替えた列の並べ替え解除ボタンに適用されるクラス。</ja>
+    </class>
+    <class name="dialogItemText" value="ui-iggrid-dialog-text">
+      <en>Classes applied to container which holds unsorted column name in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで並べ替えていない列名を表示するコンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="dialogSortedColumns" value="ui-iggrid-sorting-dialog-sortedcolumns">
+      <en>Classes applied to container of sorted columns in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで並べ替えた列のコンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="dialogSortedColumnsItem" value="ui-widget-content">
+      <en>Classes applied to list item for each sorted column in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで各並べ替えた列のリスト項目に適用されるクラス。</ja>
+    </class>
+    <class name="dialogSortedColumnTextContainer" value="ui-iggrid-dialog-text">
+      <en>Classes applied to container which holds sorted column name in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで並べ替えた列名を表示するコンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="dialogUnsortedColumns" value="ui-iggrid-sorting-dialog-unsortedcolumns">
+      <en>Classes applied to container of unsorted columns in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで並べ替えていない列のコンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="dialogUnsortedColumnsItem" value="ui-widget-content">
+      <en>Classes applied to list item for each unsorted column in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで並べ替えていない各列のリスト項目に適用されるクラス。</ja>
+    </class>
+    <class name="dialogUnsortedColumnsSortByButton" value="ui-iggrid-sorting-dialog-unsortedcolumns-sortbybutton">
+      <en>Classes applied to sort button for each colum in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで各列の並べ替えボタンに適用されるクラス。</ja>
+    </class>
+    <class name="fcSortIndicatorAscending" value="ui-iggrid-featurechooser-li-iconcontainer ui-icon ui-iggrid-icon-sort-a-z">
+      <en>Classes applied to the ascending sorting indicator in feature chooser.</en>
+      <ja>機能セレクターで昇順並べ替えインジケーターに適用されるクラス。</ja>
+    </class>
+    <class name="fcSortIndicatorDescending" value="ui-iggrid-featurechooser-li-iconcontainer ui-icon ui-iggrid-icon-sort-z-a">
+      <en>Classes applied to the descending sorting indicator in feature chooser.</en>
+      <ja>機能セレクターで降順並べ替えインジケーターに適用されるクラス。</ja>
+    </class>
+    <class name="featureChooserModalDialogIcon" value="ui-icon ui-iggrid-icon-multiple-sorting">
+      <en>Classes applied to the feature chooser icon to show multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログを表示する昨日セレクター アイコンに適用されるクラス。</ja>
+    </class>
+    <class name="modalDialogSortByColumn" value="ui-iggrid-sorting-dialog-sortbybutton">
+      <en>Classes applied to sort by button in multiple sorting dialog.</en>
+      <ja>複数並べ替えダイアログで並べ替え条件ボタンに適用されるクラス。</ja>
+    </class>
+    <class name="sortableColumnHeader" value="ui-iggrid-sortableheader ui-state-default">
+      <en>Classes applied to a sortable column header.</en>
+      <ja>並べ替え可能な列ヘッダーに適用されるクラス。</ja>
+    </class>
+    <class name="sortableColumnHeaderActive" value="ui-iggrid-sortableheaderactive ui-state-active">
+      <en>Classes appied to a sortable header when it's active (navigated with keyboard / clicked).</en>
+      <ja>アクティブな (キーボードでのナビゲートやクリックのできる) 並べ替え可能なヘッダーに適用されるクラス。</ja>
+    </class>
+    <class name="sortableColumnHeaderFocus" value="ui-iggrid-sortableheaderfocus ui-state-focus">
+      <en>Classes applied to the sortable column header when it has focus.</en>
+      <ja>フォーカスがある並べ替え可能な列ヘッダーに適用されるクラス。</ja>
+    </class>
+    <class name="sortableColumnHeaderHover" value="ui-iggrid-sortableheaderhover ui-state-hover">
+      <en>Classes applied to a sortable column header when it is hovered.</en>
+      <ja>ホバー状態の並べ替え可能な列ヘッダーに適用されるクラス。</ja>
+    </class>
+    <class name="sortIndicator" value="ui-iggrid-colindicator">
+      <en>Classes applied to the sorting indicator SPAN rendered inside the column header.</en>
+      <ja>列ヘッダー内に描画される並べ替えインジケーター SPAN に適用されるクラス。</ja>
+    </class>
+    <class name="sortIndicatorAscending" value="ui-iggrid-colindicator-asc ui-icon ui-icon-arrowthick-1-n">
+      <en>Classes applied to the sorting indicator span when it's in ascending state.</en>
+      <ja>昇順状態の並べ替えインジケーター スパンに適用されるクラス。</ja>
+    </class>
+    <class name="sortIndicatorDescending" value="ui-iggrid-colindicator-desc ui-icon ui-icon-arrowthick-1-s">
+      <en>Classes applied to the sorting indicator span when it's in descending state.</en>
+      <ja>降順状態の並べ替えインジケーター スパンに適用されるクラス。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="clearSorting">
+      <description>
+        <en>Removes current sorting(for all sorted columns) and updates the UI.</en>
+        <ja>すべての並べ替えた列で現在の並べ替えを解除し、UI を更新します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridSorting("clearSorting");
+			 ]]></codeSamples>
+    </method>
+    <method name="closeMultipleSortingDialog">
+      <description>
+        <en>Closes the multiple sorting dialog.</en>
+        <ja>複数並べ替えダイアログを閉じます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridSorting("closeMultipleSortingDialog");
+			 ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>
+        <en>Destroys the sorting feature. Unbinds events, removes added sorting elements, etc.</en>
+        <ja>
+        イベントのバインディングを解除し、追加された並べ替え要素を削除するなど。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridSorting("destroy");
+			 ]]></codeSamples>
+    </method>
+    <method name="openMultipleSortingDialog">
+      <description>
+        <en>Opens the multiple sorting dialog.</en>
+        <ja>複数並べ替えダイアログを開きます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridSorting("openMultipleSortingDialog");
+			 ]]></codeSamples>
+    </method>
+    <method name="removeDialogClearButton">
+      <description>
+        <en>Remove clear button for multiple sorting dialog.</en>
+        <ja>[複数並べ替え] ダイアログの [クリア] ボタンを削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridSorting("removeDialogClearButton");
+			 ]]></codeSamples>
+    </method>
+    <method name="renderMultipleSortingDialogContent">
+      <description>
+        <en>Renders content of multiple sorting dialog - sorted and unsorted columns.</en>
+        <ja>並べ替えられた項目および並べ替えられていない項目の [複数並べ替え] ダイアログの内容を描画します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridSorting("renderMultipleSortingDialogContent", true);
+			 ]]></codeSamples>
+      <param name="isToCallEvents" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="sortColumn">
+      <description>
+        <en>Sorts the data in a grid column  and updates the UI.</en>
+        <ja>グリッド列を並べ替え、UI を更新します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridSorting("sortColumn", 1, "descending");
+			 ]]></codeSamples>
+      <param name="index" type="object" optional="false">
+        <en>				Column key (string) or index (number) - for multi-row grid only column key can be used. Specifies the column which we want to sort. If the mode is multiple, previous sorting states are not cleared.</en>
+        <ja>				列キー (文字列) またはインデックス (数値) - 複数行グリッドのみ列キーが使用できます。並べ替える列を指定します。モードが複数の場合、前の並べ替え状態がクリアされません。</ja>
+      </param>
+      <param name="direction" type="object" optional="false">
+        <en>				Specifies sorting direction (ascending or descending).</en>
+        <ja>				並べ替え方向 (昇順または降順) を指定します。</ja>
+      </param>
+    </method>
+    <method name="sortMultiple">
+      <description>
+        <en>Sorts the data in grid columns and updates the UI.\.</en>
+        <ja>グリッド列を並べ替え、UI を更新します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridSorting("sortMultiple");
+			 ]]></codeSamples>
+    </method>
+    <method name="unsortColumn">
+      <description>
+        <en>Removes sorting for the grid column with the specified columnKey/columnIndex and updates the UI.</en>
+        <ja>
+        指定した columnKey/columnIndex を持つグリッド列で並べ替えを解除し、UI を更新します。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridSorting("unsortColumn", "ProductName");
+			 ]]></codeSamples>
+      <param name="index" type="object" optional="false">
+        <en>				Column key (string) or index (number) - for multi-row grid only column key can be used. Specifies the column for which we want to remove sorting. If the mode is multiple, previous sorting states are not cleared.</en>
+        <ja>				列キー (文字列) またはインデックス (数値) - 複数行グリッドのみ列キーが使用できます。並べ替えを解除する列を指定します。モードが複数の場合、前の並べ替え状態がクリアされません。</ja>
+      </param>
+    </method>
+  </methods>
+</widget>

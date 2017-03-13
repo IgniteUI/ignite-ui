@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.SortCondition" version="">
+  <overview>
+    <en>
+      <description>Abstract base class for the sort conditions which describe how to sort data in a region.</description>
+      <seealsos>
+        <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="sortCondition" overloadId="0" />
+        <seealso type="ig.excel.OrderedSortCondition" />
+        <seealso type="ig.excel.CustomListSortCondition" />
+        <seealso type="ig.excel.FontColorSortCondition" />
+        <seealso type="ig.excel.FillSortCondition" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>個々の領域におけるデータのソート方式を記述する並べ替え条件を表す抽象基本クラス。</description>
+      <seealsos>
+        <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="sortCondition" overloadId="0" />
+        <seealso type="ig.excel.OrderedSortCondition" />
+        <seealso type="ig.excel.CustomListSortCondition" />
+        <seealso type="ig.excel.FontColorSortCondition" />
+        <seealso type="ig.excel.FillSortCondition" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="equals">
+      <description>
+        <en><![CDATA[Determines whether the <a href="ig.excel.SortCondition.html">SortCondition</a> is equal to the specified object.]]></en>
+        <ja><![CDATA[<a href="ig.excel.SortCondition.html">SortCondition</a> が指定されたオブジェクトと等しいかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The object to test for equality.</en>
+        <ja>等しいかどうかをテストするためのオブジェクト。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the object is equal to this instance; False otherwise.</en>
+        <ja>指定したオブジェクトがこのインスタンスと等しい場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Gets the hash code for the <a href="ig.excel.SortCondition.html">SortCondition</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.SortCondition.html">SortCondition</a> のハッシュ コードを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>A number which can be used to hash this instance.</en>
+        <ja>このインスタンスのハッシュに使用できる数値。</ja>
+      </returns>
+    </method>
+    <method name="sortDirection">
+      <description>
+        <en>Gets the value which indicates the sort direction represented by the sort condition.</en>
+        <ja>並べ替え条件に記述される並べ替え方向の指定値を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.SortDirection">
+        <en>Either SortDirection.Ascending or SortDirection.Descending.</en>
+        <ja>SortDirection.Ascending または SortDirection.Descending。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

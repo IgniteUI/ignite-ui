@@ -1,0 +1,481 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igColorPickerSplitButton" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="images/colorPickerSplitButton.png" />
+      <codeSamples><![CDATA[
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Color Picker Split Button Demo</title>
+
+	<!-- Infragistics Combined CSS -->   
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+		$(function () {
+			$("#color-picker-split-forecolor").igColorPickerSplitButton({
+				items: [{
+					name: "textColor",
+					label: "Font Color",
+					icon: "ui-igbutton-forecolor"
+				}],
+				defaultItemName: "textColor",
+				selectedTextColor: "red"
+			});
+
+			$("#color-picker-split-backcolor").igColorPickerSplitButton({
+				items: [{
+					name: "backgroundColor",
+					label: "Background Color",
+					icon: "ui-igbutton-backcolor"
+				}],
+				defaultItemName: "backgroundColor",
+				selectedTextColor: "red"
+			});
+        });
+    </script>
+    <style>
+        body {
+            margin-left: 150px;
+        }
+    </style>
+</head>
+<body>
+    <div id="color-picker-split-forecolor"></div>
+    <div id="color-picker-split-backcolor"></div>
+</body>
+</html>
+	]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description />
+      <screenshot src="images/colorPickerSplitButton.png" />
+      <codeSamples><![CDATA[
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Color Picker Split Button Demo</title>
+
+	<!-- Infragistics Combined CSS -->   
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+		$(function () {
+			$("#color-picker-split-forecolor").igColorPickerSplitButton({
+				items: [{
+					name: "textColor",
+					label: "Font Color",
+					icon: "ui-igbutton-forecolor"
+				}],
+				defaultItemName: "textColor",
+				selectedTextColor: "red"
+			});
+
+			$("#color-picker-split-backcolor").igColorPickerSplitButton({
+				items: [{
+					name: "backgroundColor",
+					label: "Background Color",
+					icon: "ui-igbutton-backcolor"
+				}],
+				defaultItemName: "backgroundColor",
+				selectedTextColor: "red"
+			});
+        });
+    </script>
+    <style>
+        body {
+            margin-left: 150px;
+        }
+    </style>
+</head>
+<body>
+    <div id="color-picker-split-forecolor"></div>
+    <div id="color-picker-split-backcolor"></div>
+</body>
+</html>
+	]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.popover.js</dependency>
+    <dependency>infragistics.ui.toolbarbutton.js</dependency>
+    <dependency>infragistics.ui.splitbutton.js</dependency>
+    <dependency>infragistics.ui.colorpicker.js</dependency>
+  </dependencies>
+  <options>
+    <option name="defaultColor" type="string" defValue="#000">
+      <description>
+        <en>Gets/sets the button default color value.</en>
+        <ja>ボタンのデフォルト色値を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            // Initialize
+            $(".selector").igColorPickerSplitButton({
+                defaultColor: "rgb(255, 255, 255)";
+            });
+            // Get
+            var defaultColor = $(".selector").igColorPickerSplitButton("option", "defaultColor");
+            // Set
+            $(".selector").igColorPickerSplitButton("option", "defaultColor", "#000");
+
+             ]]></codeSamples>
+    </option>
+    <option name="defaultItemName" type="string" defValue="button1" inherited="true">
+      <description>
+        <en>Default button item name.</en>
+        <ja>デフォルトのボタン項目名。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            // Initialize
+            $(".selector").igColorPickerSplitButton({
+                defaultItemName: "SplitButton",
+            });
+            // Get
+            var defaultItemName = $(".selector").igSplitButton("option", "defaultItemName");
+            // Set
+            $(".selector").igSplitButton("option", "defaultItemName", "SplitButton");
+             ]]></codeSamples>
+    </option>
+    <option name="hasDefaultIcon" type="bool" defValue="true">
+      <description>
+        <en>If this option is set to true, the igColorPickerSplitButton will be rendered with an icon.</en>
+        <ja>このオプションが true に設定される場合、igColorPickerSplitButton はアイコンと描画されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            // Initialize
+            $(".selector").igColorPickerSplitButton({
+                hasDefaultIcon: false;
+            });
+            // Get
+            var defaultIcon = $(".selector").igColorPickerSplitButton("option", "hasDefaultIcon");
+             ]]></codeSamples>
+    </option>
+    <option name="items" type="array" elementType="object" defValue="[]">
+      <description>
+        <en>Button items.</en>
+        <ja>ボタン項目。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            // Initialize
+            $(".selector").igColorPickerSplitButton({
+                items: [{
+                    name: "textColor",
+                    label: "Font Color",
+                    iconClass: "ui-igbutton-forecolor"
+                }]
+            });
+            // Get
+            var items = $(".selector").igColorPickerSplitButton("option", "items");
+             ]]></codeSamples>
+      <children>
+        <option name="iconClass" type="string" defValue="ui-icon-gear" inherited="true">
+          <description>
+            <en>Css class to represent the iconClass of the item.</en>
+            <ja>項目の iconClass を表す CSS クラス。</ja>
+          </description>
+          <codeSamples><![CDATA[ ]]></codeSamples>
+        </option>
+        <option name="label" type="string" defValue="Button 1" inherited="true">
+          <description>
+            <en>Item display label.</en>
+            <ja>項目の表示ラベル。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="name" type="string" defValue="button1" inherited="true">
+          <description>
+            <en>Item name.</en>
+            <ja>項目名。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="swapDefaultEnabled" type="bool" defValue="false" inherited="true">
+      <description>
+        <en>Specifies whether the default button will be switched when another button is selected.</en>
+        <ja>その他のボタンが選択されたとき、デフォルト ボタンを切り替えるかどうかを指定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igSplitButton({
+                swapDefaultEnabled: true
+            });
+            // Get
+            var swapDefaultEnabled = $(".selector").igSplitButton("option", "swapDefaultEnabled");
+            // Set
+            $(".selector").igSplitButton("option", "swapDefaultEnabled", true);
+             ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="click" cancel="false" inherited="true">
+      <description>
+        <en>Event fired when the button is clicked.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get a reference the igSplitButton element.</en>
+        <ja>
+        イベントは、ボタンがクリックされると発生します。関数には引数 evt および ui が必要です。ui.item を使用して、igSplitButton 要素への参照を取得します。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igSplitButton({
+                click: function (evt, ui) {...}
+            });
+            //Delegate
+            $(document).delegate(".selector", "igsplitbuttonclick", function (evt, ui) {
+                // return reference to the igSplitButton element
+                ui.item
+                // return type of the event
+                evt.type
+            });
+             ]]></codeSamples>
+    </event>
+    <event name="collapsed" cancel="false" inherited="true">
+      <description>
+        <en>Event fired after the button is collapsed.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference the igSplitButton.</en>
+        <ja>ボタンの縮小後に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用して igSplitButton への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igSplitButton({
+                collapsed: function (evt, ui) {...}
+            });
+            //Delegate
+            $(document).delegate(".selector", "igsplitcollapsed", function (evt, ui) {
+                // return reference to the igSplitButton
+                ui.owner
+                // return type of the event
+                evt.type
+            });
+             ]]></codeSamples>
+    </event>
+    <event name="collapsing" cancel="true" inherited="true">
+      <description>
+        <en>Event fired before a button item is collapsed.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference the igSplitButton.</en>
+        <ja>ボタン項目が縮小される前に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用して igSplitButton への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igSplitButton({
+                collapsing: function (evt, ui) {...}
+            });
+            //Delegate
+            $(document).delegate(".selector", "igsplitcollapsing", function (evt, ui) {
+                // return reference to the igSplitButton
+                ui.owner
+                // return type of the event
+                evt.type
+            });
+             ]]></codeSamples>
+    </event>
+    <event name="expanded" cancel="false" inherited="true">
+      <description>
+        <en>Event fired after the button is expanded.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference the igSplitButton.</en>
+        <ja>ボタンの展開後に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用して igSplitButton への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igSplitButton({
+                expanded: function (evt, ui) {...}
+            });
+            //Delegate
+            $(document).delegate(".selector", "igsplitexpanded", function (evt, ui) {
+                // return reference to the igSplitButton
+                ui.owner
+                // return type of the event
+                evt.type
+            });
+             ]]></codeSamples>
+    </event>
+    <event name="expanding" cancel="true" inherited="true">
+      <description>
+        <en>Event fired before a button item is expanded.<![CDATA[<br/>]]><![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference the igSplitButton.</en>
+        <ja>ボタン項目が展開される前に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用して igSplitButton への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igSplitButton({
+                expanding: function (evt, ui) {...}
+            });
+            //Delegate
+            $(document).delegate(".selector", "igsplitexpanding", function (evt, ui) {
+                // return reference to the igSplitButton
+                ui.owner
+                // return type of the event
+                evt.type
+            });
+             ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="active" value="ui-state-active">
+      <en>The widget base element active css.</en>
+      <ja>ウィジェット基本要素のアクティブ状態の css。</ja>
+    </class>
+    <class name="arrow" value="ui-splitbutton-arrow">
+      <en>The widget arrow css.</en>
+      <ja>ウィジェットの矢印 css。</ja>
+    </class>
+    <class name="conrnersLeft" value="ui-corner-left">
+      <en>The widget left div element css.</en>
+      <ja>ウィジェットの左 div 要素 css。</ja>
+    </class>
+    <class name="conrnersRight" value="ui-corner-right">
+      <en>The widget right div element css.</en>
+      <ja>ウィジェットの右 div 要素 css。</ja>
+    </class>
+    <class name="container" value="ui-splitbutton ui-widget ui-state-default">
+      <en>The widget base class css.</en>
+      <ja>ウィジェット基本クラス css。</ja>
+    </class>
+    <class name="focus" value="ui-state-focus">
+      <en>The widget base element focus css.</en>
+      <ja>ウィジェット基本要素のフォーカス状態の css。</ja>
+    </class>
+    <class name="hover" value="ui-splitbutton-hover">
+      <en>The widget base element hover css.</en>
+      <ja>ウィジェット基本要素のホバー状態の css。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="collapse">
+      <description>
+        <en>Collapse the widget.</en>
+        <ja>ウィジェットを縮小します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igColorPickerSplitButton("collapse");
+             ]]></codeSamples>
+      <param name="e" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="object">
+        <en>Returns reference to the igColorPickerSplitButton.</en>
+        <ja>igColorPickerSplitButton への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="destroy">
+      <description>
+        <en>Destroys the widget.</en>
+        <ja>ウィジェットを破棄します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igColorPickerSplitButton("destroy");
+             ]]></codeSamples>
+      <returns returnType="object">
+        <en>Returns reference to the element the widget was initialized on.</en>
+        <ja>エディターに初期化される要素への参照、または null 値、を返します。</ja>
+      </returns>
+    </method>
+    <method name="expand">
+      <description>
+        <en>Expands the widget.</en>
+        <ja>ウィジェットを展開します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igColorPickerSplitButton("expand");
+             ]]></codeSamples>
+      <param name="e" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="object">
+        <en>Returns reference to the igColorPickerSplitButton.</en>
+        <ja>igColorPickerSplitButton への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="setColor">
+      <description>
+        <en>Sets the color of the split button.</en>
+        <ja>分割ボタンの色を設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igColorPickerSplitButton("setColor", "#f12cf0);
+             ]]></codeSamples>
+      <param name="color" type="string" optional="false">
+        <en>The color value to be set.</en>
+        <ja>設定する色値。</ja>
+      </param>
+      <returns returnType="object">
+        <en>Returns reference to the igColorPickerSplitButton.</en>
+        <ja>igColorPickerSplitButton への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="switchToButton" inherited="true">
+      <description>
+        <en>Switch to given igToolbar button.</en>
+        <ja>指定した igToolbar ボタンに切り替えます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igSplitButton("switchToButton", $element);
+                 ]]></codeSamples>
+      <param name="button" type="object" optional="false">
+        <en>. The button jQuery element.</en>
+        <ja>ボタン jQuery 要素。</ja>
+      </param>
+    </method>
+    <method name="toggle" inherited="true">
+      <description>
+        <en>Toggle widget state between collapsed and expanded.</en>
+        <ja>ウィジェット状態を縮小と展開の間で切り替えます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igSplitButton( "toggle", e:object );
+             ]]></codeSamples>
+      <param name="e" type="object" optional="false">
+        <en>The igSplitButton to be expanded/collapsed.</en>
+        <ja>展開/縮小する igSplitButton。</ja>
+      </param>
+      <returns returnType="object">
+        <en>Returns reference to the curent igSplitButton.</en>
+        <ja>現在の igSplitButton への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="widget" inherited="true">
+      <description>
+        <en />
+        <ja>
+        このウィジェットを表す要素を返します。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igColorPickerSplitButton("widget");
+      ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

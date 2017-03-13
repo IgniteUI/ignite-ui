@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.RepeatTitleRange" version="">
+  <overview>
+    <en>
+      <description><![CDATA[Represents a range of contiguous rows or columns which should be repeated at the top or left or printed pages of the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="columnsToRepeatAtLeft" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rowsToRepeatAtTop" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> の先頭または左または印刷ページにある、繰り返す必要がある連続する行または列の範囲を表します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="columnsToRepeatAtLeft" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rowsToRepeatAtTop" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.RepeatTitleRange" isConstructor="true">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.RepeatTitleRange.html">RepeatTitleRange</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.RepeatTitleRange.html">RepeatTitleRange</a> インスタンスを作成します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The order of the startIndex and endIndex does not matter. In other words, if startIndex is greater 
+    than endIndex, they will be swapped when they are stored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    startIndex と endIndex の順序はどちらでもかまいません。つまり、startIndex が endIndex よりも大きい場合、保存されるときに入れ替えられます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="index" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when either startIndex or endIndex is less than 0.</en>
+          <ja>startIndex または endIndex  が 0 未満の場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">
+        <en>The index of the first row or column in the range.</en>
+        <ja>範囲内の最初の行または列のインデックス。</ja>
+      </param>
+      <param name="endIndex" type="number" optional="false">
+        <en>The index of the last row or column in the range.</en>
+        <ja>範囲内の最後の行または列のインデックス。</ja>
+      </param>
+    </method>
+    <method name="endIndex">
+      <description>
+        <en>Gets the index of the last row or column in the range.</en>
+        <ja>範囲内の最後の行または列のインデックスを取得します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="index" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals">
+      <description>
+        <en><![CDATA[Determines whether the specified value equals this <a href="ig.excel.RepeatTitleRange.html">RepeatTitleRange</a>.]]></en>
+        <ja><![CDATA[指定した値がこの <a href="ig.excel.RepeatTitleRange.html">RepeatTitleRange</a> 値と等しいであるかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The value to test for equality.</en>
+        <ja>等価をテストするための値。</ja>
+      </param>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Gtes the hash code for the <a href="ig.excel.RepeatTitleRange.html">RepeatTitleRange</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.RepeatTitleRange.html">RepeatTitleRange</a> のハッシュ コードを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="startIndex">
+      <description>
+        <en>Gets the index of the first row or column in the range.</en>
+        <ja>範囲内の最初の行または列のインデックスを取得します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="index" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toString">
+      <description>
+        <en>Gets the string representation of the range.</en>
+        <ja>範囲の文字列表現を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The string representation of the range.</en>
+        <ja>範囲の文字列表現。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

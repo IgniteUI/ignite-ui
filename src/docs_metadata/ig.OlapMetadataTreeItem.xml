@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.OlapMetadataTreeItem" version="">
+  <overview>
+    <en>
+      <description>
+      Represents a node item in the metadata tree. It is different from the actual item that the node displays as the OLAP metadata is not hierarchicaly stored. Some nodes do not have an OLAP metadata item and are just for presentation purposes.
+    </description>
+      <screenshot src="images/clear.png" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+   <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll",
+                catalog: "Adventure Works DW Standard Edition",
+                cube: "Adventure Works",
+                rows: "[Date].[Calendar]",
+                measures: "[Measures].[Customer Count], [Measures].[Internet Order Count]"
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                // metadataTree parameter represens the metadata tree root node
+                // measures' dimension and all hierarchy dimensions are accessible through root node children collection
+                var dimensionNodes = metadataTree.children();
+            });
+        });            
+    </script>
+</head>
+<body>
+</body>
+</html>    
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igOlapXmlaDataSource Overview" src="http://www.igniteui.com/help/igolapxmladatasource-overview" />
+        <link title="igOlapFlatDataSource Overview" src="http://www.igniteui.com/help/igolapflatdatasource-overview" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>メタデータ ツリーのノード項目を表します。OLAP メタデータは階層で保存されないため、ノードが表示する実際の項目はと異なります。OLAP メタデータ項目がなく、表示目的のノードがあります。</description>
+      <screenshot src="images/clear.png" />
+      <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+   <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll",
+                catalog: "Adventure Works DW Standard Edition",
+                cube: "Adventure Works",
+                rows: "[Date].[Calendar]",
+                measures: "[Measures].[Customer Count], [Measures].[Internet Order Count]"
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                // metadataTree parameter represens the metadata tree root node
+                // measures' dimension and all hierarchy dimensions are accessible through root node children collection
+                var dimensionNodes = metadataTree.children();
+            });
+        });            
+    </script>
+</head>
+<body>
+</body>
+</html>    
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igOlapXmlaDataSource の概要" src="http://jp.igniteui.com/help/igolapxmladatasource-overview" />
+        <link title="igOlapFlatDataSource の概要" src="http://jp.igniteui.com/help/igolapflatdatasource-overview" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <methods>
+    <method name="caption">
+      <description>
+        <en>Returns the caption text that should be displayed for this tree item.</en>
+        <ja>このツリー項目に表示されるキャプション テキストを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="string">
+        <en>The caption text.</en>
+        <ja>キャプション テキスト。</ja>
+      </returns>
+    </method>
+    <method name="children">
+      <description>
+        <en>Returns the children ot this tree item.</en>
+        <ja>このツリー項目の子を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">
+        <en>An array of items of type $.ig.OlapMetadataTreeItem.</en>
+        <ja>$.ig.OlapMetadataTreeItem タイプの項目の配列。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en>Returns the OLAP metadata item that this tree item represents which is an object of type $.ig.Cube, $.ig.Dimension, $.ig.Hierarchy, $.ig.Measure, $.ig.Level.</en>
+        <ja>オブジェクト タイプが $.ig.Cube, $.ig.Dimension、$.ig.Hierarchy、$.ig.Measure、$.ig.Level であるこのツリー項目が表す OLAP メタデータ項目を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">
+        <en>An object of type $.ig.Cube, $.ig.Dimension, $.ig.Hierarchy, $.ig.Measure, $.ig.Level.</en>
+        <ja>$.ig.Cube、$.ig.Dimension、$.ig.Hierarchy、$.ig.Measure、$.ig.Level タイプのオブジェクト。</ja>
+      </returns>
+    </method>
+    <method name="type">
+      <description>
+        <en>Returns the metadata tree item type which is a value from the $.ig.MetadataTreeItemType enumeration.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.MetadataTreeItemType.prototype.cube = 0;<![CDATA[<br/>]]>            Item type for the cube tree items. Contain an item() of type $.ig.Cube.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.MetadataTreeItemType.prototype.dimension = 1;<![CDATA[<br/>]]>            Item type for the dimension tree items. Contain an item() of type $.ig.Dimension.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.MetadataTreeItemType.prototype.group = 2;<![CDATA[<br/>]]>            Item type for the group tree items. Does not have item().<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.MetadataTreeItemType.prototype.userDefinedHierarchy = 3;<![CDATA[<br/>]]>            Item type for the userDefinedHierarchy tree items. Contain an item() of type $.ig.Hierarchy.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.MetadataTreeItemType.prototype.systemEnabledHierarchy = 4;<![CDATA[<br/>]]>            Item type for the systemEnabledHierarchy tree items. Contain an item() of type $.ig.Hierarchy.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.MetadataTreeItemType.prototype.parentChildHierarchy = 5;<![CDATA[<br/>]]>            Item type for the parentChildHierarchy tree items. Contain an item() of type $.ig.Hierarchy.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.MetadataTreeItemType.prototype.measure = 6;<![CDATA[<br/>]]>            Item type for the measure tree items. Contain an item() of type $.ig.Measure.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.MetadataTreeItemType.prototype.level1 = 7;<![CDATA[<br/>]]>            Item type for the level1 tree items. Contain an item() of type $.ig.Level.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.MetadataTreeItemType.prototype.level2 = 8;<![CDATA[<br/>]]>            Item type for the level2 tree items. Contain an item() of type $.ig.Level.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.MetadataTreeItemType.prototype.level3 = 9;<![CDATA[<br/>]]>            Item type for the level3 tree items. Contain an item() of type $.ig.Level.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.MetadataTreeItemType.prototype.level4 = 10;<![CDATA[<br/>]]>            Item type for the level4 tree items. Contain an item() of type $.ig.Level.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.MetadataTreeItemType.prototype.level5 = 11;<![CDATA[<br/>]]>            Item type for the level5 tree items. Contain an item() of type $.ig.Level.</en>
+        <ja>$.ig.MetadataTreeItemType 列挙型の値であるメタデータ ツリー項目を返します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.MetadataTreeItemType.prototype.cube = 0;<![CDATA[<br/>]]>キューブ ツリー項目の項目タイプ。タイプ $.ig.Cube の item() を含みます。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.MetadataTreeItemType.prototype.dimension = 1;<![CDATA[<br/>]]>ディメンション ツリー項目の項目タイプ。タイプ $.ig.Dimension の item() を含みます。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.MetadataTreeItemType.prototype.group = 2;<![CDATA[<br/>]]>グループ ツリー項目の項目タイプ。item() はありません。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.MetadataTreeItemType.prototype.userDefinedHierarchy = 3;<![CDATA[<br/>]]>userDefinedHierarchy ツリー項目の項目タイプ。$.ig.Hierarchy の item() を含みます。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.MetadataTreeItemType.prototype.systemEnabledHierarchy = 4;<![CDATA[<br/>]]>systemEnabledHierarchy ツリー項目の項目タイプ。$.ig.Hierarchy の item() を含みます。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.MetadataTreeItemType.prototype.parentChildHierarchy = 5;<![CDATA[<br/>]]>parentChildHierarchy ツリー項目の項目タイプ。$.ig.Hierarchy の item() を含みます。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.MetadataTreeItemType.prototype.measure = 6;<![CDATA[<br/>]]>メジャー ツリー項目の項目タイプ。タイプ $.ig.Measure の item() を含みます。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.MetadataTreeItemType.prototype.level1 = 7;<![CDATA[<br/>]]>level1 ツリー項目の項目タイプ。タイプ $.ig.Level の item() を含みます。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.MetadataTreeItemType.prototype.level2 = 8;<![CDATA[<br/>]]>level2 ツリー項目の項目タイプ。タイプ $.ig.Level の item() を含みます。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.MetadataTreeItemType.prototype.level3 = 9;<![CDATA[<br/>]]>level3 ツリー項目の項目タイプ。タイプ $.ig.Level の item() を含みます。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.MetadataTreeItemType.prototype.level4 = 10;<![CDATA[<br/>]]>level4 ツリー項目の項目タイプ。タイプ $.ig.Level の item() を含みます。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.MetadataTreeItemType.prototype.level5 = 11;<![CDATA[<br/>]]>level5 ツリー項目の項目タイプ。タイプ $.ig.Level の item() を含みます。<![CDATA[]]></ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="number">
+        <en>A value from the $.ig.MetadataTreeItemType enumeration.</en>
+        <ja />
+      </returns>
+    </method>
+  </methods>
+</class>

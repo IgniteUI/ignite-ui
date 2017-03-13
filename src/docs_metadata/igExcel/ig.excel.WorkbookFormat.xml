@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorkbookFormat" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Represents the various file formats in which a workbook can be saved.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>保存可能なワークブックをさまざまなフォーマットで表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="excel2007" type="ig.excel.WorkbookFormat" isStatic="true" defValue="2">
+      <description>
+        <en>The Excel 2007 XML file format.</en>
+        <ja>Excel 2007 XML のファイル形式です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="excel2007MacroEnabled" type="ig.excel.WorkbookFormat" isStatic="true" defValue="3">
+      <description>
+        <en>The Excel 2007 Macro-Enabled XML file format.</en>
+        <ja>Excel 2007 XML マクロ対応のファイル形式です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="excel2007MacroEnabledTemplate" type="ig.excel.WorkbookFormat" isStatic="true" defValue="4">
+      <description>
+        <en>The Excel 2007 Macro-Enabled Template XML file format.</en>
+        <ja>Excel 2007 マクロ対応のテンプレート XML ファイル形式です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="excel2007Template" type="ig.excel.WorkbookFormat" isStatic="true" defValue="5">
+      <description>
+        <en>The Excel 2007 Template XML file format.</en>
+        <ja>Excel 2007 テンプレート XML ファイル形式です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="excel97To2003" type="ig.excel.WorkbookFormat" isStatic="true" defValue="0">
+      <description>
+        <en>The Excel 97-2003 BIFF8 file format.</en>
+        <ja>Excel 97-2003 BIFF8 のファイル形式です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="excel97To2003Template" type="ig.excel.WorkbookFormat" isStatic="true" defValue="1">
+      <description>
+        <en>The Excel 97-2003 Template BIFF8 file format.</en>
+        <ja>Excel 97-2003 テンプレート BIFF8 のファイル形式です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="strictOpenXml" type="ig.excel.WorkbookFormat" isStatic="true" defValue="6">
+      <description>
+        <en>The Strict Open XML file format (ISO/IEC 29500 Strict).</en>
+        <ja>Strict Open XML (ISO/IEC 29500 Strict) ファイル形式です。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

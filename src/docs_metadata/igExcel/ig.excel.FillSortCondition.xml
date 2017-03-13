@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FillSortCondition" version="">
+  <overview>
+    <en>
+      <description>Represents a sort condition which will sort cells based on their background fill.</description>
+      <remarks><![CDATA[<p class="body">
+    This sort condition specifies a single <a href="ig.excel.CellFill.html">CellFill</a>. Cells of this color will be moved to the beginning of the data range 
+    for the ascending sort direction and moved to the end of the data range for the descending sort direction. All matching cells will 
+    be kept in their same relative order to each other. In addition, all non-matching cells will be kept in their same relative order to 
+    each other.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+        <seealso type="ig.excel.SortCondition" method="sortDirection" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>背景の塗りつぶしに基づいてセルを並べ替えるために使用される並べ替え条件を表します。</description>
+      <remarks><![CDATA[<p class="body">
+    この並べ替え条件には 1 つの <a href="ig.excel.CellFill.html">CellFill</a> を指定します。並べ替えの方向が昇順である場合は、この色のセルがデータ範囲の先頭に移され、並べ替えの方向が降順である場合は、この色のセルがデータ範囲の末尾に移されることになります。すべての一致セルは互いの相対順序を保持します。また、一致しないセルもすべて互いの相対順序を保持します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+        <seealso type="ig.excel.SortCondition" method="sortDirection" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FillSortCondition" isConstructor="true" overloadId="0">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.FillSortCondition.html">FillSortCondition</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.FillSortCondition.html">FillSortCondition</a> インスタンスを作成します。]]></ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>fill is null.</en>
+          <ja>fill は null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="fill" type="ig.excel.CellFill" optional="false">
+        <en><![CDATA[The <a href="ig.excel.CellFill.html">CellFill</a> by which the cells should be sorted.]]></en>
+        <ja><![CDATA[セルの並べ替えに使用する <a href="ig.excel.CellFill.html">CellFill</a>。]]></ja>
+      </param>
+    </method>
+    <method name="ig.excel.FillSortCondition" isConstructor="true" overloadId="1">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.FillSortCondition.html">FillSortCondition</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.FillSortCondition.html">FillSortCondition</a> インスタンスを作成します。]]></ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>fill is null.</en>
+          <ja>fill は null です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[sortDirection is not defined in the <a href="ig.excel.SortDirection.html">SortDirection</a> enumeration.]]></en>
+          <ja><![CDATA[sortDirection が <a href="ig.excel.SortDirection.html">SortDirection</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="fill" type="ig.excel.CellFill" optional="false">
+        <en><![CDATA[The <a href="ig.excel.CellFill.html">CellFill</a> by which the cells should be sorted.]]></en>
+        <ja><![CDATA[セルの並べ替えに使用する <a href="ig.excel.CellFill.html">CellFill</a>。]]></ja>
+      </param>
+      <param name="sortDirection" type="ig.excel.SortDirection" optional="false">
+        <en>The direction by which to sort the cells.</en>
+        <ja>セルの並べ替えに使用する方向。</ja>
+      </param>
+    </method>
+    <method name="equals">
+      <description>
+        <en><![CDATA[Determines whether the <a href="ig.excel.FillSortCondition.html">FillSortCondition</a> is equal to the specified object.]]></en>
+        <ja><![CDATA[<a href="ig.excel.FillSortCondition.html">FillSortCondition</a> が指定されたオブジェクトと等しいかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The object to test for equality.</en>
+        <ja>等しいかどうかをテストするためのオブジェクト。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the object is equal to this instance; False otherwise.</en>
+        <ja>指定したオブジェクトがこのインスタンスと等しい場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="fill">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.CellFill.html">CellFill</a> by which the cells should be sorted.]]></en>
+        <ja><![CDATA[セルの並べ替えに使用する <a href="ig.excel.CellFill.html">CellFill</a> を取得します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Cells with this fill will be moved to the beginning of the data range for the ascending sort direction and moved to the end 
+    of the data range for the descending sort direction. All matching cells will be kept in their same relative order to each other. 
+    In addition, all non-matching cells will be kept in their same relative order to each other.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    並べ替えの方向が昇順である場合は、この塗りつぶしのセルがデータ範囲の先頭に移され、並べ替えの方向が降順である場合は、この色のセルがデータ範囲の末尾に移されることになります。すべての一致セルは互いの相対順序を保持します。 
+    また、一致しないセルもすべて互いの相対順序を保持します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.SortCondition" method="sortDirection" />
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellFill">
+        <en>The CellFill by which the cells should be sorted.</en>
+        <ja>セルの並べ替えに使用する CellFill。</ja>
+      </returns>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Gets the hash code for the <a href="ig.excel.FillSortCondition.html">FillSortCondition</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.FillSortCondition.html">FillSortCondition</a> のハッシュ コードを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>A number which can be used to hash this instance.</en>
+        <ja>このインスタンスのハッシュに使用できる数値。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

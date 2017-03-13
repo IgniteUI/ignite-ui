@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.SortingExpressionsManager" version="">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <methods>
+    <method name="ig.SortingExpressionsManager" isConstructor="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="addSortingExpression">
+      <description>
+        <en>Insert expr at the first position of the se (sorting expressions) if there are not any other expressions with flag group by<![CDATA[<br/>]]>			 otherwise if there are such expressions inserts after the last.</en>
+        <ja>「group by」フラグを持つその他の式がない場合、並べ替え式の最初の位置に expr を挿入します。<![CDATA[<br/>]]>そのような式がある場合は、最後の式の後に挿入します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="se" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="expr" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="feature" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="setFormattersForSortingExprs">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="exprs" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="grid" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="setGridInstance">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="grid" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+  </methods>
+</class>

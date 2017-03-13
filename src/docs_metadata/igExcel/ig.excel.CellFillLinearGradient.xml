@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CellFillLinearGradient" version="">
+  <overview>
+    <en>
+      <description>An immutable object which represents a linear gradient fill for a cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セルに適用される線状グラデーション塗りつぶしを表す不変オブジェクトです。</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CellFillLinearGradient" isConstructor="true">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> インスタンスを作成します。]]></ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>stops contains less than two gradient stops. There must be at least two stops to define the gradient.</en>
+          <ja>境界に 2 つ以上のグラデーション境界が含まれていません。グラデーションを定義するには最低 2 つの境界が必要です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="angle" type="number" optional="false">
+        <en>The angle, in degrees, of the direction of the linear gradient, going clockwise from the left-to-right direction.</en>
+        <ja>線形グラデーションの向きを左から右方向へ時計回りに何度傾けるかを示す角度。</ja>
+      </param>
+      <param name="stops" type="ig.excel.CellFillGradientStop[]" optional="false" isParams="true">
+        <en>Two or more gradient stops which describe the color transitions and their positions within the gradient.</en>
+        <ja>グラデーションの色遷移と配置を記述する 2 つ以上のグラデーション境界。</ja>
+      </param>
+    </method>
+    <method name="angle">
+      <description>
+        <en>Gets the angle, in degrees, of the direction of the linear gradient, going clockwise from the left-to-right direction.</en>
+        <ja>線状グラデーションの向きを左から右方向へ時計回りに何度傾けるかを示す角度を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals">
+      <description>
+        <en><![CDATA[Determines whether the <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> is equal to the specified object.]]></en>
+        <ja><![CDATA[<a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> が指定されたオブジェクトと等しいかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The object to test for equality.</en>
+        <ja>等しいかどうかをテストするためのオブジェクト。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the object is equal to this instance; False otherwise.</en>
+        <ja>指定したオブジェクトがこのインスタンスと等しい場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Gets the hash code for the <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> のハッシュ コードを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>A number which can be used to hash this instance.</en>
+        <ja>このインスタンスのハッシュに使用できる数値。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

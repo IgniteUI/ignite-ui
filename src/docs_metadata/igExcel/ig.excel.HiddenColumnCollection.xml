@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.HiddenColumnCollection" version="">
+  <overview>
+    <en>
+      <description><![CDATA[A collection of hidden <a href="ig.excel.WorksheetColumn.html">WorksheetColumn</a> instances.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The columns in this collection do not necessarily have their <a href="ig.excel.RowColumnBase.html#methods:hidden.0">RowColumnBase.hidden</a> property
+    set to True. This collection applies to a <a href="ig.excel.HiddenColumnCollection.html#methods:worksheet">HiddenColumnCollection.worksheet</a>, but belongs to a <a href="ig.excel.CustomView.html">CustomView</a>.
+    When the CustomView which owns this collection is applied, the columns in this collection will have their
+    <a href="ig.excel.RowColumnBase.html#methods:hidden.0">RowColumnBase.hidden</a> property set to True. All other columns in the associated worksheet will
+    be made visible.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="getHiddenColumns" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[非表示の <a href="ig.excel.WorksheetColumn.html">WorksheetColumn</a> インスタンスのコレクション。]]></description>
+      <remarks><![CDATA[<p class="body">
+    このコレクションの列は、その列の <a href="ig.excel.RowColumnBase.html#methods:hidden.0">RowColumnBase.hidden</a> プロパティが True に設定されている必要はありません。このコレクションは <a href="ig.excel.HiddenColumnCollection.html#methods:worksheet">HiddenColumnCollection.worksheet</a> に適用しますが、<a href="ig.excel.CustomView.html">CustomView</a> に属しません。
+    このコレクションを所有する CustomView が適用されると、このコレクションの列は、列の <a href="ig.excel.RowColumnBase.html#methods:hidden.0">RowColumnBase.hidden</a> プロパティを True に設定します。ワークシートに関連するすべての他の列は表示可能になります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="getHiddenColumns" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>
+        <en>Adds a column to the collection.</en>
+        <ja>コレクションに列を追加します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This collection does not allow duplicate values. If the specified column already exists in the collection,
+    nothing will happen. This collection also keeps itself sorted, so the column added will not necessarily be
+    added at the end of the collection.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このコレクションは、値の重複を許可しません。指定した列がコレクションにすでに存在する場合は何も起こりません。このコレクションはそれ自体をソートするので、追加された列はコレクションの最後に追加する必要はありません。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>column is null.</en>
+          <ja>column は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>column does not belong to the same worksheet this collection is associated with.</en>
+          <ja>column は、このコレクションが関連する同じワークシートに属しません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="column" type="ig.excel.WorksheetColumn" optional="false">
+        <en>The column to be added to the hidden columns collection.</en>
+        <ja>非表示の列コレクションに追加される列。</ja>
+      </param>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Clears all columns from the collection.</en>
+        <ja>このコレクションからすべての列をクリアします。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>
+        <en>Determines whether the specified column exists in the collection.</en>
+        <ja>指定した列がコレクション内に存在するかどうかを決定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="column" type="ig.excel.WorksheetColumn" optional="false">
+        <en>The column to search for in the collection.</en>
+        <ja>コレクションで検索するための列。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the column exists in the collection; False otherwise or if the specified column is null.</en>
+        <ja>列がコレクションに存在する場合は True、そうでない場合や指定された列が null であれば False。</ja>
+      </returns>
+    </method>
+    <method name="count">
+      <description>
+        <en>Gets the number of columns in the collection.</en>
+        <ja>このコレクション内の列の数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The number of columns in the collection.</en>
+        <ja>このコレクション内の列の数。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en>Gets the column at the specified index.</en>
+        <ja>指定したインデックスで列を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or 
+    equal to <a href="ig.excel.HiddenColumnCollection.html#methods:count">HiddenColumnCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満であるか、または <a href="ig.excel.HiddenColumnCollection.html#methods:count">HiddenColumnCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the column to get.</en>
+        <ja>取得する列の 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetColumn">
+        <en>The column at the specified index.</en>
+        <ja>指定されたインデックスにある列。</ja>
+      </returns>
+    </method>
+    <method name="remove">
+      <description>
+        <en>Removes the specified column from the collection if it exists.</en>
+        <ja>指定した列が存在する場合、コレクションから削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="column" type="ig.excel.WorksheetColumn" optional="false">
+        <en>The column to removed from the collection.</en>
+        <ja>コレクションから削除する列。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the column existed in the collection and was removed; False otherwise or if the 
+    specified column is null.</en>
+        <ja>列がコレクションに存在していて削除された場合は True、そうでない場合や指定された列が null であれば False。</ja>
+      </returns>
+    </method>
+    <method name="removeAt">
+      <description>
+        <en>Removes the column at the specified index in the collection.</en>
+        <ja>コレクション内の指定したインデックスで列を削除します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or 
+    equal to <a href="ig.excel.HiddenColumnCollection.html#methods:count">HiddenColumnCollection.count</a>.]]></en>
+          <ja><![CDATA[index が 0 未満であるか、または <a href="ig.excel.HiddenColumnCollection.html#methods:count">HiddenColumnCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the column in the collection.</en>
+        <ja>コレクションに含まれる列の 0 から始まるインデックス番号。</ja>
+      </param>
+    </method>
+    <method name="worksheet">
+      <description>
+        <en>Gets the worksheet associated with this collection.</en>
+        <ja>このコレクションに関連付けられたワークシートを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">
+        <en>The worksheet associated with this collection.</en>
+        <ja>このコレクションに関連付けられたワークシート。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

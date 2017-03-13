@@ -1,0 +1,183 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.PrintAreasCollection" version="">
+  <overview>
+    <en>
+      <description><![CDATA[Gets the collection of print areas in a <a href="ig.excel.Worksheet.html">Worksheet</a> or a worksheet's print settings in a <a href="ig.excel.CustomView.html">CustomView</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printAreas" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> の印刷範囲または <a href="ig.excel.CustomView.html">CustomView</a> 内のワークシートの印刷設定を取得します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printAreas" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>
+        <en>Adds a print area to the collection.</en>
+        <ja>印刷範囲をコレクションに追加します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>Occurs when printArea is null.</en>
+          <ja>printArea が null の場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when printArea overlaps with another print area in the collection.</en>
+          <ja>printArea がコレクション中の別の印刷範囲と重複する場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="printArea" type="ig.excel.WorksheetRegion" optional="false">
+        <en>The print area to add to the collection.</en>
+        <ja>コレクションに追加する印刷範囲。</ja>
+      </param>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Clears all print areas from the collection.</en>
+        <ja>コレクションからすべての印刷範囲をクリアします。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If any page breaks are contained in a print area, they will be removed from their collection.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    印刷範囲に改ページが含まれている場合、そのコレクションから改ページが削除されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>
+        <en>Determines whether the specified print area is in the collection.</en>
+        <ja>指定した印刷範囲がこのコレクションに含まれているかどうかを判定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="printArea" type="ig.excel.WorksheetRegion" optional="false">
+        <en>The print area to search for in the collection.</en>
+        <ja>コレクション中で検索するための印刷範囲。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the print area is in the collection; False otherwise.</en>
+        <ja>印刷範囲がコレクションに含まれている場合は True、それ以外の場合は False。</ja>
+      </returns>
+    </method>
+    <method name="count">
+      <description>
+        <en>Gets the number of print areas in the collection.</en>
+        <ja>このコレクション内の印刷範囲の数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="item">
+      <description>
+        <en>Gets the print area at the specified index.</en>
+        <ja>指定したインデックスにある印刷範囲を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>Occurs when index is less than 0 or greater than or equal to the size of the collection.</en>
+          <ja>index が、0 よりも小さいか、コレクションのサイズ数以上の場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The index of the print area to get.</en>
+        <ja>取得する印刷範囲のインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetRegion">
+        <en><![CDATA[A <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> instance representing a print area in the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> 内の印刷範囲を表す <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> インスタンス。]]></ja>
+      </returns>
+    </method>
+    <method name="remove">
+      <description>
+        <en>Removes the specified print area from the collection.</en>
+        <ja>指定した印刷範囲をコレクションから削除します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If any page breaks are contained in the removed print area, they will be removed from their collection.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    削除される印刷範囲に改ページが含まれている場合、そのコレクションから改ページが削除されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>Occurs when printArea is null.</en>
+          <ja>printArea が null の場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="printArea" type="ig.excel.WorksheetRegion" optional="false">
+        <en>The print area to remove from the collection.</en>
+        <ja>コレクションから削除する印刷範囲。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the print area was found and removed; False otherwise.</en>
+        <ja>印刷範囲が見つかり削除された場合は True、それ以外の場合は False。</ja>
+      </returns>
+    </method>
+    <method name="removeAt">
+      <description>
+        <en>Removes the print area at the specified index from the collection.</en>
+        <ja>指定したインデックスにある印刷範囲をコレクションから削除します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If any page breaks are contained in the removed print area, they will be removed from their collection.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    削除される印刷範囲に改ページが含まれている場合、そのコレクションから改ページが削除されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>Occurs when index is less than 0 or greater than or equal to the size of the collection.</en>
+          <ja>index が、0 よりも小さいか、コレクションのサイズ数以上の場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The index of the print area to remove from the collection.</en>
+        <ja>コレクションから削除する印刷範囲のインデックス。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

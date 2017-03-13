@@ -1,0 +1,218 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ErrorValue" version="">
+  <overview>
+    <en>
+      <description>Represents an error value in Microsoft Excel.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>Microsoft Excel のエラー値を表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="argumentOrFunctionNotAvailable" isStatic="true">
+      <description>
+        <en>Gets the ErrorValue representing the #N/A error.</en>
+        <ja>#N/A エラーを表す ErrorValue を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This error occurs when a value isn't available for some part of a formula.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このエラーは、値が数式の一部分で使用できない場合に発生します。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ErrorValue">
+        <en>The ErrorValue representing the #N/A error.</en>
+        <ja>#N/A エラーを表す ErrorValue。</ja>
+      </returns>
+    </method>
+    <method name="circularity" isStatic="true">
+      <description>
+        <en>Gets the ErrorValue representing a circularity error.</en>
+        <ja>循環エラーを表す ErrorValue を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    There is no error constant for a circularity in Microsoft Excel and a circularity cannot be the result of a formula in Microsoft Excel.
+    However, for run-time purposes, after loading or before saving a workbook, this error value will be used for the result of formulas
+    which cause circular references when the owning workbook has <a href="ig.excel.Workbook.html#methods:iterativeCalculationsEnabled.0">Workbook.iterativeCalculationsEnabled</a> set to False.
+    </p>
+    <p class="body">
+    In Microsoft Excel, setting a circular reference formula on a cell will show an error dialog the first time the problem occurs. Subsequent
+    formulas violating the circular reference restriction will just evaluate to zero. Therefore, when this value is encountered in a cell, it 
+    can be treated as a zero for calculation purposes. This error value will be returned though so an actual zero value in a cell can be 
+    differentiated from a circularity error.
+    </p>
+    <p class="note">
+    <B>Note:</B> Because there is no circularity error constant in Microsoft Excel, this error value cannot be assigned to a cell manually.
+    Attempting to assign this error value to a cell will result in an InvalidOperationException to be thrown. This error value will only be
+    valid as the result of a formula which has been applied to a cell.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    Microsoft Excel には循環のエラー定数がありません。Microsoft Excel の数式の結果は循環にはなりません。
+    ただし、ランタイムのために、所有元のワークブックが <a href="ig.excel.Workbook.html#methods:iterativeCalculationsEnabled.0">Workbook.iterativeCalculationsEnabled</a> を False に設定する場合、ワークブックを読み込みした後または保存する前に、このエラー値が循環参照がある数式の結果に使用されます。
+    </p>
+    <p class="body">
+    Microsoft Excel では、セルに循環参照数式を設定すると、はじめて問題が発生した時ににエラー ダイアログが表示されます。その後の数式が循環参照の制限に違反した場合、ゼロとして評価します。つまり、この値がセルにある場合、計算ではゼロとして扱われます。このエラーの値が返されます。セルの実際のゼロ値と循環エラーを識別できます。
+    </p>
+    <p class="note">
+    <B>注:</B> Microsoft Excel には循環エラー定数がないため、このエラー値を手動でセルに設定することはできません。
+    このエラー値をセルに設定すると、InvalidOperationException がスローされます。このエラー値はセルに適用された数式の結果としてのみ有効です。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ErrorValue">
+        <en>The ErrorValue representing a circularity error.</en>
+        <ja>循環エラーを表す ErrorValue。</ja>
+      </returns>
+    </method>
+    <method name="divisionByZero" isStatic="true">
+      <description>
+        <en>Gets the ErrorValue representing the #DIV/0! error.</en>
+        <ja>#DIV/0! エラーを表す ErrorValue を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This error occurs when a number is divided by zero.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このエラーは、数値がゼロで分割されると発生します。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ErrorValue">
+        <en>The ErrorValue representing the #DIV/0! error.</en>
+        <ja>#DIV/0! エラーを表す ErrorValue。</ja>
+      </returns>
+    </method>
+    <method name="emptyCellRangeIntersection" isStatic="true">
+      <description>
+        <en>Gets the ErrorValue representing the #NULL! error.</en>
+        <ja>#NULL! エラーを表す ErrorValue を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This error occurs when there is an intersection of two references that do not contain any common cells.
+    The intersection operator is a space between two references.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このエラーは、共通のセルを含まない 2 つの参照の交差が存在する場合に発生します。
+    交差演算子は、2 つの参照間のスペースです。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ErrorValue">
+        <en>The ErrorValue representing the #NULL! error.</en>
+        <ja>#NULL! エラーを表す ErrorValue。</ja>
+      </returns>
+    </method>
+    <method name="invalidCellReference" isStatic="true">
+      <description>
+        <en>Gets the ErrorValue representing the #REF! error.</en>
+        <ja>#REF! エラーを表す ErrorValue を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This error occurs when a cell reference or cell range reference is not valid.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このエラーは、セル参照またはセル範囲参照が有効でない場合に発生します。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ErrorValue">
+        <en>The ErrorValue representing the #REF! error.</en>
+        <ja>#REF! エラーを表す ErrorValue。</ja>
+      </returns>
+    </method>
+    <method name="toString">
+      <description>
+        <en>Gets the string representation of the error value.</en>
+        <ja>エラー値の文字列表現を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The string representation of the error value.</en>
+        <ja>エラー値の文字列表現。</ja>
+      </returns>
+    </method>
+    <method name="valueRangeOverflow" isStatic="true">
+      <description>
+        <en>Gets the ErrorValue representing the #NUM! error.</en>
+        <ja>#NUM! エラーを表す ErrorValue を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This error occurs when there are invalid numeric values in a formula.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このエラーは、数式で無効な数値が存在する場合に発生します。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ErrorValue">
+        <en>The ErrorValue representing the #NUM! error.</en>
+        <ja>#NUM! エラーを表す ErrorValue。</ja>
+      </returns>
+    </method>
+    <method name="wrongFunctionName" isStatic="true">
+      <description>
+        <en>Gets the ErrorValue representing the #NAME? error.</en>
+        <ja>#NAME? エラーを表す ErrorValue を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This error occurs when text in a formula is not recognized.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このエラーは数式のテキストが認識されない場合に発生します。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ErrorValue">
+        <en>The ErrorValue representing the #NAME? error.</en>
+        <ja>#NAME? エラーを表す ErrorValue。</ja>
+      </returns>
+    </method>
+    <method name="wrongOperandType" isStatic="true">
+      <description>
+        <en>Gets the ErrorValue representing the #VALUE! error.</en>
+        <ja>#VALUE! エラーを表す ErrorValue を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This error occurs when an incorrect argument or operand is used in a function.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このエラーは、不正確な引数またはオペランドが関数で使用される場合に発生します。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ErrorValue">
+        <en>The ErrorValue representing the #VALUE! error.</en>
+        <ja>#VALUE! エラーを表す ErrorValue。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetProtectedRange" version="">
+  <overview>
+    <en>
+      <description>Represents a range of cells in a worksheet that may be edited by the end user.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>エンド ユーザーによって編集可能なワークシートのセルの範囲を表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetProtectedRange" isConstructor="true">
+      <description>
+        <en><![CDATA[Initializes a new <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a>]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a> を初期化します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="title" type="string" optional="false">
+        <en>The name of the range</en>
+        <ja>範囲の名前。</ja>
+      </param>
+    </method>
+    <method name="hasPassword">
+      <description>
+        <en>Returns true if the range has a password associated with it.</en>
+        <ja>範囲に関連付けられたパスワードがある場合、True を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isProtected">
+      <description>
+        <en>Returns a boolean indicating if the range is currently locked.</en>
+        <ja>範囲が現在にロックされたかどうかを示すブール値を返します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">When the associated Worksheet is protected, the ranges with a password 
+    will be marked as protected until they are unprotected.</p>]]></en>
+        <ja><![CDATA[<p class="body">関連付けられた Worksheet が保護される場合、パスワードを持つ範囲は、保護解除されたまでに保護として設定されます。</p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="ranges">
+      <description>
+        <en>Returns a collection of ranges that may be edited when the worksheet is protected.</en>
+        <ja>ワークシートが保護される場合、編集可能な範囲のコレクションを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="title" overloadId="0">
+      <description>
+        <en>Returns the name of the range.</en>
+        <ja>範囲の名前を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="title" overloadId="1">
+      <description>
+        <en>Sets the name of the range.</en>
+        <ja>範囲の名前を設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="worksheet">
+      <description>
+        <en>Returns the worksheet with which the edit range is associated.</en>
+        <ja>編集範囲が関連付けられているワークシートを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

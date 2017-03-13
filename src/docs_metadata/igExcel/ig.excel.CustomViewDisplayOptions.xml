@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CustomViewDisplayOptions" version="">
+  <overview>
+    <en>
+      <description>Class which exposes the worksheet display options which can only be controlled through the custom view.</description>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="getDisplayOptions" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>カスタム表示からのみの制御が可能なワークシート表示オプションを公開するクラス。</description>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="getDisplayOptions" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="magnificationInCurrentView" overloadId="0">
+      <description>
+        <en><![CDATA[Gets the magnification level of the worksheet in the current <a href="ig.excel.DisplayOptions.html#methods:view.0">DisplayOptions.view</a>.]]></en>
+        <ja><![CDATA[現在の <a href="ig.excel.DisplayOptions.html#methods:view.0">DisplayOptions.view</a> のワークシートの拡大レベルを取得します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Magnifications are stored as percentages of the normal viewing magnification. A value of 100 indicates normal magnification
+    whereas a value of 200 indicates a zoom that is twice the normal viewing magnification.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    拡大率は、通常の表示拡大率のパーセントとして保存されます。100 の値は標準の拡大率を示し、200 の値は標準の表示サイズの 2 倍にズームされることを示します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The assigned value is outside the valid range of magnification levels for a worksheet. The level must be between 10 and 400.</en>
+          <ja>指定された値は、ワークシートの拡大率レベルの有効範囲の外です。レベルは 10 から 400 の間にある必要があります</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The magnification level of the worksheet in the current View.</en>
+        <ja>現在の View のワークシートの拡大レベル。</ja>
+      </returns>
+    </method>
+    <method name="magnificationInCurrentView" overloadId="1">
+      <description>
+        <en><![CDATA[Sets the magnification level of the worksheet in the current <a href="ig.excel.DisplayOptions.html#methods:view.0">DisplayOptions.view</a>.]]></en>
+        <ja><![CDATA[現在の <a href="ig.excel.DisplayOptions.html#methods:view.0">DisplayOptions.view</a> のワークシートの拡大レベルを設定します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Magnifications are stored as percentages of the normal viewing magnification. A value of 100 indicates normal magnification
+    whereas a value of 200 indicates a zoom that is twice the normal viewing magnification.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    拡大率は、通常の表示拡大率のパーセントとして保存されます。100 の値は標準の拡大率を示し、200 の値は標準の表示サイズの 2 倍にズームされることを示します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The assigned value is outside the valid range of magnification levels for a worksheet. The level must be between 10 and 400.</en>
+          <ja>指定された値は、ワークシートの拡大率レベルの有効範囲の外です。レベルは 10 から 400 の間にある必要があります</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The magnification level of the worksheet in the current View.</en>
+        <ja>現在の View のワークシートの拡大レベル。</ja>
+      </returns>
+    </method>
+    <method name="resetCore">
+      <description>
+        <en>Resets the display options to their default settings.</en>
+        <ja>表示オプションをデフォルト設定にリセットします。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank worksheet.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

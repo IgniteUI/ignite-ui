@@ -1,0 +1,1337 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igLayoutManager" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description><![CDATA[
+      <p>The igLayoutManager is a widget based on jQuery UI that implements different layout modes into a page. Modes include flow layout, vertical layout and a border layout, which divides the container into left/right/footer/header/center regions. Further, the responsive and fluid column layouts are based on a 12 column layout grid. Also supported is a grid layout which allows items to be positioned at arbitrary places on the screen and have variable row and col spans.</p>
+      <p>The following code snippet demonstrates how to initialize the igLayoutManager.</p>
+
+       For details on how to reference the required scripts and themes for the igLayoutManager control read,
+      <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+
+      ]]></description>
+      <screenshot src="images/LayoutManager.png" />
+      <codeSamples><![CDATA[
+    <!doctype html>
+      <html>
+      <head>
+          <!-- Infragistics Combined CSS -->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+          <!-- jQuery Core -->
+          <script src="js/jquery.js" type="text/javascript"></script>
+          <!-- jQuery UI -->
+          <script src="js/jquery-ui.js" type="text/javascript"></script>
+          <!-- Infragistics Combined Scripts -->
+          <script src="js/infragistics.core.js" type="text/javascript"></script>
+          <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    
+      </head>
+         <body>
+	      <style type="text/css">
+
+		      body {
+			      font-family: "Segoe UI",Helvetica,Tahoma,Arial,Verdana,sans-serif;
+			      background-color: #fff;
+		      }
+
+		      .col3 {
+			      background-color: #EEE;
+			      color: #555;
+			      padding: 0 20px 20px 20px;
+			      margin: 0 0 20px 0;
+		      }
+
+		      #layout .col12 {
+			      border:2px dashed #999;
+			      margin: 0 0 20px 0;
+		      }
+
+		      #layout .col7 {
+			      background-color: #FFA72D;
+			      color: #FFF;
+			      padding: 0 20px 20px 20px;
+			      margin: 0 0 20px 0;
+		      }
+
+		      #layout .col4 {
+			      background-color: #ffaf41;
+			      color: #fff;
+			      padding: 0 20px 20px 20px;
+		      }
+
+		      #layout .col2 {
+			      background-color: rgb(0, 155,225);
+			      color: #FFF;
+			      padding: 0 20px 20px 20px;
+		      }
+
+		      #layout .col5 {
+			      background-color: #00CCFF;
+			      padding: 0 20px 20px 20px;
+			      color: #FFF;
+		      }
+	      </style>
+	      <div id="layout" class="ig-layout-col">
+		      <div class="row">
+			      <div class="col3">
+			      <p>
+				      <h3>Heading</h3>
+				      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor.
+			      </p>
+			      </div>
+			      <div class="col3">
+			      <p>
+				      <h3>Heading</h3>
+				      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor.
+			      </p>
+			      </div>
+			      <div class="col3">
+			      <p>
+				      <h3>Heading</h3>
+				      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor.
+			      </p>
+			      </div>
+			      <div class="col3">
+			      <p>
+				      <h3>Heading</h3>
+				      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor.
+			      </p>
+			      </div>
+		      </div>
+		      <div class="row">
+			      <div class="col12">
+				      <div class="col7">
+				      <p>
+					      <h3>This is a paragraph that spans 7 cols</h3>
+					      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor. Sed vestibulum porta risus, condimentum consequat ligula egestas a. Proin suscipit bibendum interdum. Vestibulum non velit sem, quis porttitor magna. Morbi placerat suscipit nunc. Aenean ut blandit purus. Nulla interdum quam eu nunc tempor dapibus. 
+				      </p>
+				      </div>
+			      </div>
+		      </div>
+		      <div class="row">
+			      <div class="col2">
+			      <p>
+				      <h3>This paragraph spans 2 cols.</h3>
+				      This is a paragraph that spans 2 cols. it goes to the next line because the above paragraph is wrapped in a 12-col container (pink border) 
+				
+			      </p>
+			      </div>
+			      <div class="col5">
+			      <p>
+				      <h3>This is a paragraph that spans 5 cols</h3>
+				      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor. Sed vestibulum porta risus, condimentum consequat ligula egestas a. Proin suscipit bibendum interdum. Vestibulum non velit sem, quis porttitor magna. Morbi placerat suscipit nunc. Aenean ut blandit purus. Nulla interdum quam eu nunc tempor dapibus. 
+			      </p>
+			      </div>
+		      </div>
+	      </div>
+      </body>
+
+      </html>
+
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Border Layout from HTML markup" src="http://www.igniteui.com/layout-manager/border-layout-markup" />
+        <link title="Border Layout - Initializing with JavaScript" src="http://www.igniteui.com/layout-manager/border-layout" />
+        <link title="Responsive Column Layout" src="http://www.igniteui.com/layout-manager/column-layout-markup" />
+        <link title="Responsive Flow Layout" src="http://www.igniteui.com/layout-manager/flow-layout" />
+        <link title="Grid Layout with colspan and rowspan Support" src="http://www.igniteui.com/layout-manager/grid-layout" />
+        <link title="Responsive Vertical Layout" src="http://www.igniteui.com/layout-manager/vertical-layout" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igLayoutManager Overview" src="http://www.igniteui.com/help/iglayoutmanager-overview" />
+        <link title="Adding igLayoutManager" src="http://www.igniteui.com/help/iglayoutmanager-adding" />
+        <link title="Configuring igLayoutManager" src="http://www.igniteui.com/help/iglayoutmanager-configuring-layouts" />
+        <link title="Accessibility Compliance (igLayoutManager)" src="http://www.igniteui.com/help/iglayoutmanager-accessibility-compliance" />
+        <link title="Known Issues And Limitations (igLayoutManager)" src="http://www.igniteui.com/help/iglayoutmanager-known-issues-and-limitations" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[
+      <p>igLayoutManager は、ページにさまざまなレイアウト モードを実装する jQuery UI に基づいたウィジェットです。モードは、フロー レイアウト、垂直レイアウト、および左/右/フッター/ヘッダー/中央領域に分割する境界線レイアウトを含みます。また、レスポンシブおよび流動列レイアウトは 12 列のレイアウト グリッドに基づきます。項目の位置を設定し、行スパンおよび列スパンを変更可能なグリッド レイアウトもサポートされています。</p>
+      <p>以下のコード スニペットは、igLayoutManager を初期化する方法を示します。</p>
+
+      igLayoutManager コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+
+      ]]></description>
+      <screenshot src="images/LayoutManager.png" />
+      <codeSamples><![CDATA[
+    <!doctype html>
+      <html>
+      <head>
+          <!-- Infragistics Combined CSS -->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+          <!-- jQuery Core -->
+          <script src="js/jquery.js" type="text/javascript"></script>
+          <!-- jQuery UI -->
+          <script src="js/jquery-ui.js" type="text/javascript"></script>
+          <!-- Infragistics Combined Scripts -->
+          <script src="js/infragistics.core.js" type="text/javascript"></script>
+          <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    
+      </head>
+         <body>
+	      <style type="text/css">
+
+		      body {
+			      font-family: "Segoe UI",Helvetica,Tahoma,Arial,Verdana,sans-serif;
+			      background-color: #fff;
+		      }
+
+		      .col3 {
+			      background-color: #EEE;
+			      color: #555;
+			      padding: 0 20px 20px 20px;
+			      margin: 0 0 20px 0;
+		      }
+
+		      #layout .col12 {
+			      border:2px dashed #999;
+			      margin: 0 0 20px 0;
+		      }
+
+		      #layout .col7 {
+			      background-color: #FFA72D;
+			      color: #FFF;
+			      padding: 0 20px 20px 20px;
+			      margin: 0 0 20px 0;
+		      }
+
+		      #layout .col4 {
+			      background-color: #ffaf41;
+			      color: #fff;
+			      padding: 0 20px 20px 20px;
+		      }
+
+		      #layout .col2 {
+			      background-color: rgb(0, 155,225);
+			      color: #FFF;
+			      padding: 0 20px 20px 20px;
+		      }
+
+		      #layout .col5 {
+			      background-color: #00CCFF;
+			      padding: 0 20px 20px 20px;
+			      color: #FFF;
+		      }
+	      </style>
+	      <div id="layout" class="ig-layout-col">
+		      <div class="row">
+			      <div class="col3">
+			      <p>
+				      <h3>Heading</h3>
+				      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor.
+			      </p>
+			      </div>
+			      <div class="col3">
+			      <p>
+				      <h3>Heading</h3>
+				      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor.
+			      </p>
+			      </div>
+			      <div class="col3">
+			      <p>
+				      <h3>Heading</h3>
+				      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor.
+			      </p>
+			      </div>
+			      <div class="col3">
+			      <p>
+				      <h3>Heading</h3>
+				      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor.
+			      </p>
+			      </div>
+		      </div>
+		      <div class="row">
+			      <div class="col12">
+				      <div class="col7">
+				      <p>
+					      <h3>This is a paragraph that spans 7 cols</h3>
+					      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor. Sed vestibulum porta risus, condimentum consequat ligula egestas a. Proin suscipit bibendum interdum. Vestibulum non velit sem, quis porttitor magna. Morbi placerat suscipit nunc. Aenean ut blandit purus. Nulla interdum quam eu nunc tempor dapibus. 
+				      </p>
+				      </div>
+			      </div>
+		      </div>
+		      <div class="row">
+			      <div class="col2">
+			      <p>
+				      <h3>This paragraph spans 2 cols.</h3>
+				      This is a paragraph that spans 2 cols. it goes to the next line because the above paragraph is wrapped in a 12-col container (pink border) 
+				
+			      </p>
+			      </div>
+			      <div class="col5">
+			      <p>
+				      <h3>This is a paragraph that spans 5 cols</h3>
+				      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor. Sed vestibulum porta risus, condimentum consequat ligula egestas a. Proin suscipit bibendum interdum. Vestibulum non velit sem, quis porttitor magna. Morbi placerat suscipit nunc. Aenean ut blandit purus. Nulla interdum quam eu nunc tempor dapibus. 
+			      </p>
+			      </div>
+		      </div>
+	      </div>
+      </body>
+
+      </html>
+
+    ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="境界線のレイアウト - HTML マークアップ" src="http://jp.igniteui.com/layout-manager/border-layout-markup" />
+        <link title="境界線のレイアウト - JavaScript の初期化" src="http://jp.igniteui.com/layout-manager/border-layout" />
+        <link title="レスポンシブ列レイアウト" src="http://jp.igniteui.com/layout-manager/column-layout-markup" />
+        <link title="レスポンシブ フロー レイアウト" src="http://jp.igniteui.com/layout-manager/flow-layout" />
+        <link title="colspan および rowspan サポートのグリッド レイアウト" src="http://jp.igniteui.com/layout-manager/grid-layout" />
+        <link title="レスポンシブ垂直方向レイアウト" src="http://jp.igniteui.com/layout-manager/vertical-layout" />
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igLayoutManager の概要" src="http://jp.igniteui.com/help/iglayoutmanager-overview" />
+        <link title="igLayoutManager の追加" src="http://jp.igniteui.com/help/iglayoutmanager-adding" />
+        <link title="igLayoutManager の構成" src="http://jp.igniteui.com/help/iglayoutmanager-configuring-layouts" />
+        <link title="アクセシビリティの遵守 (igLayoutManager)" src="http://jp.igniteui.com/help/iglayoutmanager-accessibility-compliance" />
+        <link title="既知の問題点と制限事項 (igLayoutManager)" src="http://jp.igniteui.com/help/iglayoutmanager-known-issues-and-limitations" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+  </dependencies>
+  <options>
+    <option name="borderLayout" type="object" defValue="{}">
+      <description>
+        <en>Options specific to a border layout.</en>
+        <ja>境界線レイアウトのオプション。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                // Initialize
+                $('.selector').igLayoutManager({
+                      layoutMode: "border",
+                      borderLayout: {
+                          leftWidth: "10%",
+                          rightWidth:"20%",
+                          showFooter: true,
+                          showHeader: true,
+                          showLeft: true,
+                          showRight: true
+                      }
+                });
+
+                // Get
+                var borderLayout = $('.selector').igLayoutManager("option", "borderLayout");
+
+                // Set
+                $('.selector').igLayoutManager("option", "borderLayout", { leftWidth: "20%", rightWidth:"30%", showFooter: false });
+                 ]]></codeSamples>
+      <children>
+        <option name="leftWidth" type="string" defValue="20%">
+          <description>
+            <en>Option specifying the width of the left region, either in px or percentages.</en>
+            <ja>左領域の幅を px またはパーセンテージで指定するオプション。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "border",
+                        borderLayout: {
+                          leftWidth: "10%"
+                        }
+                    });
+
+                    // Get
+                    var borderLayout = $('.selector').igLayoutManager("option", "borderLayout");
+                    var leftWidth = borderLayout.leftWidth;
+
+                    // Set
+                    $('.selector').igLayoutManager("option", "borderLayout", { leftWidth: "30%" });
+                     ]]></codeSamples>
+        </option>
+        <option name="rightWidth" type="string" defValue="10%">
+          <description>
+            <en>Option specifying the width of the right region, either in px or percentages.</en>
+            <ja>右領域の幅を px またはパーセンテージで指定するオプション。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "border",
+                        borderLayout: {
+                          rightWidth: "10%"
+                        }
+                    });
+
+                    // Get
+                    var borderLayout = $('.selector').igLayoutManager("option", "borderLayout");
+                    var rightWidth = borderLayout.rightWidth;
+
+                    // Set
+                    $('.selector').igLayoutManager("option", "borderLayout", { rightWidth:"30%" });
+                     ]]></codeSamples>
+        </option>
+        <option name="showFooter" type="bool" defValue="true">
+          <description>
+            <en>Option specifying whether the footer region in the border layout will be hidden or shown.</en>
+            <ja>境界線レイアウトのフッター領域を表示するかどうかを指定するオプション。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "border",
+                        borderLayout: {
+                          showFooter: true
+                        }
+                    });
+
+                    // Get
+                    var borderLayout = $('.selector').igLayoutManager("option", "borderLayout");
+                    var showFooter = borderLayout.showFooter;
+
+                    // Set
+                    $('.selector').igLayoutManager("option", "borderLayout", { showFooter: false });
+                     ]]></codeSamples>
+        </option>
+        <option name="showHeader" type="bool" defValue="true">
+          <description>
+            <en>Option specifying whether the header region in the border layout will be hidden or shown.</en>
+            <ja>境界線レイアウトのヘッダー領域を表示するかどうかを指定するオプション。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "border",
+                        borderLayout: {
+                          showHeader: true
+                        }
+                    });
+
+                    // Get
+                    var borderLayout = $('.selector').igLayoutManager("option", "borderLayout");
+                    var showHeader = borderLayout.showHeader;
+
+                    // Set
+                    $('.selector').igLayoutManager("option", "borderLayout", { showHeader: true });
+                     ]]></codeSamples>
+        </option>
+        <option name="showLeft" type="bool" defValue="true">
+          <description>
+            <en>Option specifying whether the left region in the border layout will be hidden or shown.</en>
+            <ja>境界線レイアウトの左領域を表示するかどうかを指定するオプション。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "border",
+                        borderLayout: {
+                            showLeft: true
+                        }
+                    });
+
+                    // Get
+                    var borderLayout = $('.selector').igLayoutManager("option", "borderLayout");
+                    var showLeft = borderLayout.showLeft;
+
+                    // Set
+                    $('.selector').igLayoutManager("option", "borderLayout", { showLeft: true });
+                     ]]></codeSamples>
+        </option>
+        <option name="showRight" type="bool" defValue="true">
+          <description>
+            <en>Option specifying whether the right region in the border layout will be hidden or shown.</en>
+            <ja>境界線レイアウトの右領域を表示するかどうかを指定するオプション。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "border",
+                        borderLayout: {
+                            showRight: true
+                        }
+                    });
+
+                    // Get
+                    var borderLayout = $('.selector').igLayoutManager("option", "borderLayout");
+                    var showRight = borderLayout.showRight;
+
+                    // Set
+                    $('.selector').igLayoutManager("option", "borderLayout", { showRight: false });
+                     ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="gridLayout" type="object" defValue="{}">
+      <description>
+        <en>Options specific to grid layout mode.</en>
+        <ja>グリッド レイアウト モードのオプション。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                    layoutMode: "grid",
+                    width: "500px",
+                    height: "500px",
+                    gridLayout: {
+                        cols: 3,
+                        rows: 3,
+                        columnWidth: 200,
+                        columnHeight: 200,
+                        animationDuration : 500,
+                        marginLeft: 10,
+                        marginTop : 10,
+                        rearrangeItems: true
+                    },
+                    items: [
+                        {
+                            rowSpan: 2, colSpan: 2, colIndex: 0, rowIndex: 0
+                        },
+                        {
+                            rowSpan: 1, colSpan: 1, rowIndex: 0, colIndex: 1
+                        },
+                        {
+                            rowSpan: 1, colSpan: 1, rowIndex: 0, colIndex: 2
+                        }]
+                    });
+
+                    // Get
+                    var gridLayout = $('.selector').igLayoutManager("option", "gridLayout");
+
+                    // Set
+                    $('.selector').igLayoutManager('option', 'gridLayout', { columnWidth: 400, columnHeight: 500 });
+                 ]]></codeSamples>
+      <children>
+        <option name="animationDuration" type="number" defValue="500">
+          <description>
+            <en>Specifies the duration of the animations in the layout manager"s grid layout.</en>
+            <ja>レイアウト マネージャーのグリッド レイアウトでアニメーションの期間を指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "grid",
+                        gridLayout: {
+                        animationDuration : 500
+                        }
+                    });
+
+                    // Get
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    var animationDuration = gridLayout.animationDuration;
+
+                    // Set
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    gridLayout.animationDuration = 500;
+                    $('.selector').igLayoutManager('option', 'gridLayout', gridLayout);
+                     ]]></codeSamples>
+        </option>
+        <option name="cols" type="number" defValue="null">
+          <description>
+            <en>Number of columns in the grid.</en>
+            <ja>グリッドの列の数。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    //Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "grid",
+                        gridLayout: {
+                            cols : 3
+                        }
+                    });
+
+                    //Get
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    var cols = gridLayout.cols;
+
+                    // Set
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    gridLayout.cols = 4;
+                    $('.selector').igLayoutManager('option', 'gridLayout', gridLayout);
+                     ]]></codeSamples>
+        </option>
+        <option name="columnHeight" type="enumeration" defValue="null">
+          <choices>
+            <type name="string">
+              <description>
+                <en>The column height can be set in pixels (px), %, em and other units.</en>
+                <ja />
+              </description>
+            </type>
+            <type name="number">
+              <description>
+                <en>The column height can be set as a number.</en>
+                <ja />
+              </description>
+            </type>
+          </choices>
+          <description>
+            <en>Accepts number or string with height in px or percents.</en>
+            <ja />
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                    layoutMode: "grid",
+                    gridLayout: {
+                        columnHeight: 200
+                    }
+                    });
+                    // Get
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    var columnHeight = gridLayout.columnHeight;
+                    // Set
+                    $('.selector').igLayoutManager('option', 'gridLayout', { columnWidth: 400, columnHeight: 500});
+                     ]]></codeSamples>
+        </option>
+        <option name="columnWidth" type="enumeration" defValue="null">
+          <choices>
+            <type name="string">
+              <description>
+                <en>The column width can be set in pixels (px), %, em and other units.</en>
+                <ja>列の幅は、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</ja>
+              </description>
+            </type>
+            <type name="number">
+              <description>
+                <en>The column width can be set as a number.</en>
+                <ja>列幅は数値として設定できます。</ja>
+              </description>
+            </type>
+          </choices>
+          <description>
+            <en>Accepts number or string with width in px or percents.</en>
+            <ja>幅が px またはパーセンテージの数値または文字列を許可します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    //Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "grid",
+                        gridLayout: {
+                        columnWidth: 200
+                        }
+                    });
+                    //Get
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    var columnWidth = gridLayout.columnWidth;
+                    // Set
+                    $('.selector').igLayoutManager('option', 'gridLayout', { columnWidth: 400, columnHeight: 500});
+                     ]]></codeSamples>
+        </option>
+        <option name="marginLeft" type="number" defValue="0">
+          <description>
+            <en>Specifies the margin left css property for items.</en>
+            <ja>項目の左余白 css プロパティを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "grid",
+                        width: "75%",
+                        height: "500px",
+                        gridLayout: {
+                            marginLeft : 10
+                        }
+                    });
+
+                    // Get
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    var marginLeft = gridLayout.marginLeft;
+
+                    // Set
+                    $('#.selector').igLayoutManager('option', 'gridLayout', { marginLeft: 15 });
+                     ]]></codeSamples>
+        </option>
+        <option name="marginTop" type="number" defValue="0">
+          <description>
+            <en>Specifies the margin top css property for items.</en>
+            <ja>項目の上余白 css プロパティを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "grid",
+                        gridLayout: {
+                        marginTop : 10
+                        }
+                    });
+
+                    // Get
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    var marginTop = gridLayout.marginTop;
+
+                    // Set
+                    $('#.selector').igLayoutManager('option', 'gridLayout', { marginTop: 15 });
+                     ]]></codeSamples>
+        </option>
+        <option name="overrideConfigOnSetOption" type="bool" defValue="true">
+          <description>
+            <en>Specifies whether the previous set options should be overriden when setting options.</en>
+            <ja>オプションを設定する場合、以前の設定したオプションを上書きするかどうかを指定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "grid",
+                        gridLayout: {
+                            overrideConfigOnSetOption : true
+                        }
+                    });
+
+                    // Get
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    var overrideConfigOnSetOption = gridLayout.overrideConfigOnSetOption;
+                     ]]></codeSamples>
+        </option>
+        <option name="rearrangeItems" type="bool" defValue="true">
+          <description>
+            <en>Specified whether the items should rearrange to fit in the container when it is resized.<![CDATA[<br/>]]>                        Have effect only when fixed columnWidth option is set.</en>
+            <ja>コンテナーがサイズ変更されたときに、項目を再配置するかどうかを指定します。<![CDATA[<br/>]]>                    固定された columnWidth オプションが設定される場合のみに影響します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                          layoutMode: "grid",
+                          gridLayout: {
+                              rearrangeItems: true
+                        }
+                    });
+
+                    // Get
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    var rearrangeItems = gridLayout.rearrangeItems;
+
+                    // Set
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    gridLayout.rearrangeItems = false;
+                    $('.selector').igLayoutManager('option', 'gridLayout', gridLayout);
+                     ]]></codeSamples>
+        </option>
+        <option name="rows" type="number" defValue="null">
+          <description>
+            <en>Number of rows in the grid.</en>
+            <ja>グリッドの行の数。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "grid",
+                        width: "75%",
+                        height: "500px",
+                        gridLayout: {
+                          rows : 3
+                        }
+                    });
+
+                    // Get
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    var rows = gridLayout.rows;
+
+                    // Set
+                    var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+                    gridLayout.rows = 4;
+                    $('.selector').igLayoutManager('option', 'gridLayout', gridLayout);
+                     ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The default height can be set in pixels (px), %, em and other units.</en>
+            <ja>デフォルトの高さは、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</ja>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The default height can be set as a number.</en>
+            <ja>デフォルトの高さは数値で設定できます。</ja>
+          </description>
+        </type>
+      </choices>
+      <description>
+        <en>Gets/Sets height of the layout container.</en>
+        <ja>レイアウト コンテナーの高さを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                // Initialize
+                $('.selector').igLayoutManager({
+                    layoutMode: "border",
+                    height : "400px"
+                });
+                // Get
+                var height = $('.selector').igLayoutManager("option", "height");
+                // Set
+                $('.selector').igLayoutManager("option", "height", "800px");
+                 ]]></codeSamples>
+    </option>
+    <option name="itemCount" type="number" defValue="null">
+      <description>
+        <en>Number of items to render, this is only applicable to layouts: vertical and flow.</en>
+        <ja>描画する項目の数。これは垂直レイアウトおよびフロー レイアウトのみに適用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        height : "300px",
+                        layoutMode: "vertical",
+                        itemCount: 10
+                    });
+
+                    // Get
+                    var itemCount = $('.selector').igLayoutManager('option', 'itemCount');
+
+                    // Set
+                    $('.selector').igLayoutManager('option', 'itemCount', 2);
+                 ]]></codeSamples>
+    </option>
+    <option name="items" type="array" elementType="object" defValue="[]">
+      <description>
+        <en>An array of item descriptions<![CDATA[<br/>]]>                    this assumes the container is empty, and every item<![CDATA[<br/>]]>                    is described by rowspan, colspan, etc. - otherwise values of<![CDATA[<br/>]]>                    1 are assumed<![CDATA[<br/>]]>                    items can have various properties some of which may not be applicable<![CDATA[<br/>]]>                    depending on the layoutMode.<![CDATA[<br/>]]>                    for example rowSpan/colSpan/colIndex/rowIndex are only applicable to gridlayout.</en>
+        <ja>項目説明の配列。 <![CDATA[<br/>]]>				コンテナーが空で、各の項目は<![CDATA[<br/>]]>				rowspan、colspan などによって説明される前提条件があります。それ以外の場合、<![CDATA[<br/>]]>				1 の値を設定します。<![CDATA[<br/>]]>				layoutMode に基づいて、項目のプロパティを適用しない<![CDATA[<br/>]]>				可能性があります。<![CDATA[<br/>]]>				たとえば、rowSpan/colSpan/colIndex/rowIndex は gridlayout のみに適用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                // Initialize
+                $('.selector').igLayoutManager({
+                    layoutMode: "vertical",
+                    items: [
+                      {
+                        width: "10%",
+                        height: "150px"
+                      },
+                      {
+                        width: "40%",
+                        height: "250px"
+                      },
+                      {
+                        width: "40%",
+                        height: "150px"
+                      },
+                      {
+                        width: "20%",
+                        height: "150px"
+                      },
+                      {
+                        width: "50%",
+                        height: "150px"
+                      }
+                    ]
+                });
+
+                // Get
+                var items = $('.selector').igLayoutManager('option', 'items');
+                 ]]></codeSamples>
+      <children>
+        <option name="colIndex" type="number" defValue="0">
+          <description>
+            <en>Column index of the item in the grid.</en>
+            <ja>グリッドの項目の列インデックス。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                        // Initialize
+                        $('.selector').igLayoutManager({
+                          layoutMode: "grid",
+                          items: [
+                            {
+                                rowSpan: 2,
+                                colSpan: 2,
+                                colIndex: 0,
+                                rowIndex: 0
+                            },
+                            {
+                                rowSpan: 1,
+                                colSpan: 1,
+                                rowIndex: 0,
+                                colIndex: 1
+                            }]
+                        });
+
+                        // Get
+                        var items = $('.selector').igLayoutManager('option', 'items');
+                        var firstItemColIndex = items[0].colIndex;
+                         ]]></codeSamples>
+        </option>
+        <option name="colSpan" type="number" defValue="1">
+          <description>
+            <en>ColSpan of the item.</en>
+            <ja>項目の ColSpan。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                        // Initialize
+                        $('.selector').igLayoutManager({
+                          layoutMode: "grid",
+                          items: [
+                            {
+                                rowSpan: 2,
+                                colSpan: 2,
+                                colIndex: 0,
+                                rowIndex: 0
+                            },
+                            {
+                                rowSpan: 1,
+                                colSpan: 1,
+                                rowIndex: 0,
+                                colIndex: 1
+                            }]
+                        });
+
+                        // Get
+                        var items = $('.selector').igLayoutManager('option', 'items');
+                        var firstItemColSpan = items[0].colSpan;
+                         ]]></codeSamples>
+        </option>
+        <option name="height" type="string" defValue="null">
+          <description>
+            <en>Gets/Sets individual item height, either in px or percentage<![CDATA[<br/>]]>                        string The default height can be set in pixels (px), %, em and other units.</en>
+            <ja>px またはパーセンテージで特定の項目の高さを取得または設定します。<![CDATA[<br/>]]>                        string デフォルトの高さは、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                        // Initialize
+                        $('.selector').igLayoutManager({
+                          layoutMode: "vertical",
+                          items: [
+                              {
+                                  height: "150px"
+                              },
+                              {
+                                  height: "250px"
+                              },
+                              {
+                                  height: "150px"
+                              },
+                              {
+                                  height: "150px"
+                              },
+                              {
+                                  height: "150px"
+                              }
+                          ]
+                        });
+
+                        // Get
+                        var items = $('.selector').igLayoutManager('option', 'items');
+                        var firstItemHeight = items[0].height;
+                         ]]></codeSamples>
+        </option>
+        <option name="rowIndex" type="number" defValue="0">
+          <description>
+            <en>Row index of the item in the grid.</en>
+            <ja>グリッドの項目の行インデックス。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                        // Initialize
+                        $('.selector').igLayoutManager({
+                          layoutMode: "grid",
+                          items: [
+                            {
+                                rowSpan: 2,
+                                colSpan: 2,
+                                colIndex: 0,
+                                rowIndex: 0
+                            },
+                            {
+                                rowSpan: 1,
+                                colSpan: 1,
+                                rowIndex: 0,
+                                colIndex: 1
+                            }]
+                        });
+
+                        // Get
+                        var items = $('.selector').igLayoutManager('option', 'items');
+                        var firstItemRowIndex = items[0].rowIndex;
+                         ]]></codeSamples>
+        </option>
+        <option name="rowSpan" type="number" defValue="1">
+          <description>
+            <en>RowSpan of the item.</en>
+            <ja>項目の RowSpan。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                        // Initialize
+                        $('.selector').igLayoutManager({
+                          layoutMode: "grid",
+                          items: [
+                            {
+                                rowSpan: 2,
+                                colSpan: 2,
+                                colIndex: 0,
+                                rowIndex: 0
+                            },
+                            {
+                                rowSpan: 1,
+                                colSpan: 1,
+                                rowIndex: 0,
+                                colIndex: 1
+                            }]
+                        });
+
+                        // Get
+                        var items = $('.selector').igLayoutManager('option', 'items');
+                        var firstItemRowSpan = items[0].rowSpan;
+                         ]]></codeSamples>
+        </option>
+        <option name="width" type="number" defValue="null">
+          <description>
+            <en>Gets/Sets individual item width, either in px or percentage<![CDATA[<br/>]]>                        string The default width can be set in pixels (px), %, em and other units.</en>
+            <ja>
+            特定の項目の幅を px またはパーセンテージで取得または設定します。
+            string デフォルトの幅は、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。
+          </ja>
+          </description>
+          <codeSamples><![CDATA[ 
+                        // Initialize
+                        $('.selector').igLayoutManager({
+                          layoutMode: "vertical",
+                          items: [
+                              {
+                                  width: "10%"
+                              },
+                              {
+                                  width: "40%",
+                              },
+                              {
+                                  width: "40%",
+                              },
+                              {
+                                  width: "20%",
+                              },
+                              {
+                                  width: "50%",
+                              }
+                          ]
+                        });
+
+                        // Get
+                        var items = $('.selector').igLayoutManager('option', 'items');
+                        var firstItemWidth = items[0].width;
+                         ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="layoutMode" type="enumeration" defValue="column">
+      <choices>
+        <choice name="grid" type="object">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+        <choice name="border" type="object">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+        <choice name="flow" type="object">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+        <choice name="column" type="object">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+        <choice name="vertical" type="object">
+          <description>
+            <en />
+            <ja />
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Defines the layout type
+                grid Column type can be set with grid layout
+                border Column type can be set with border layout
+                flow Column type can be set with flow layout
+                column Column type can be set with column layout
+                vertical Column type can be set with vertical layout.</en>
+        <ja>
+        レイアウト タイプを定義します。<![CDATA[<br/>]]>
+        grid - 列タイプはグリッド レイアウトで設定できます。<![CDATA[<br/>]]>
+        border - 列タイプは境界線レイアウトで設定できます。<![CDATA[<br/>]]>
+        flow - 列タイプはフロー レイアウトで設定できます。<![CDATA[<br/>]]>
+        column - 列タイプは列レイアウトで設定できます。<![CDATA[<br/>]]>
+        vertical - 列タイプは垂直レイアウトで設定できます。
+      </ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igLayoutManager({
+                        layoutMode: "vertical"
+                    });
+                    // Get
+                    var layoutMode = $('.selector').igLayoutManager('option', 'layoutMode');
+                 ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The default width can be set in pixels (px), %, em and other units.</en>
+            <ja>デフォルトの幅は、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</ja>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The default width can be set as a number.</en>
+            <ja>デフォルトの幅は数値で設定できます。</ja>
+          </description>
+        </type>
+      </choices>
+      <description>
+        <en>Gets/Sets width of the layout container.</en>
+        <ja>レイアウト コンテナーの幅を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                // Initialize
+                $('.selector').igLayoutManager({
+                    layoutMode: "border",
+                    width : "800px"
+                });
+                // Get
+                var width = $('.selector').igLayoutManager("option", "width");
+                // Set
+                $('.selector').igLayoutManager("option", "width", "200px");
+                 ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="internalResized" cancel="false">
+      <description>
+        <en>Event fired after items are resized.<![CDATA[<br/>]]>                    Use ui.owner to get a reference to the layout manager performing resizing.</en>
+        <ja>項目がサイズ変更された後に発生するイベント。<![CDATA[<br/>]]>                ui.owner を使用して、サイズ変更を実行するレイアウト マネージャーへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                // Initialize
+                $(".selector").igLayoutManager({
+                    internalResized: function(evt, ui) {
+                        //reference to igLayourManager
+                        ui.owner;
+                    }
+                });
+
+                // Bind
+                $(document).delegate("#layout", "iglayoutmanagerinternalresized", function (evt, ui) {
+                    // reference to igLayoutManager
+                    ui.owner;
+                });
+                 ]]></codeSamples>
+    </event>
+    <event name="internalResizing" cancel="true">
+      <description>
+        <en>Event fired before items are resized.<![CDATA[<br/>]]>                    Use ui.owner to get a reference to the layout manager performing resizing.</en>
+        <ja>項目がサイズ変更される前に発生するイベント。<![CDATA[<br/>]]>                ui.owner を使用して、サイズ変更を実行するレイアウト マネージャーへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                // Initialize
+                $(".selector").igLayoutManager({
+                    internalResizing: function(evt, ui) {
+                        //reference to igLayourManager
+                        ui.owner;
+                    }
+                });
+
+                // Bind
+                $(document).delegate("#layout", "iglayoutmanagerinternalresizing", function (evt, ui) {
+                  // reference to igLayoutManager
+                  ui.owner;
+                });
+                 ]]></codeSamples>
+    </event>
+    <event name="itemRendered" cancel="false">
+      <description>
+        <en>Event fired after an item has been rendered in the container.<![CDATA[<br/>]]>                    Function takes arguments evt and ui.<![CDATA[<br/>]]>                    Use ui.owner to get reference to the igLayoutManager.<![CDATA[<br/>]]>                    Use ui.itemData to get a reference of item's settings, such as colspan ,rowspan, etc.<![CDATA[<br/>]]>                    Use ui.index to get a reference of the item's index, if the layout is flow or vertical<![CDATA[<br/>]]>                    Use ui.item to get a reference to the rendered item.</en>
+        <ja>項目がコンテナーに描画された後に発生したイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igLayoutManager への参照を取得します。<![CDATA[<br/>]]>				ui.itemData を使用して、colspan、rowspan などの項目の設定への参照を取得します。 <![CDATA[<br/>]]>				ui.index を使用して、レイアウトがフローまたは垂直の場合、項目のインデックスへの参照を取得します。<![CDATA[<br/>]]>                ui.item を使用して、描画項目への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                //  Initialize
+                $(".selector").igLayoutManager({
+                    itemRendered: function(evt, ui) {
+                        //reference to rendered item
+                        ui.item;
+                        //reference to rendered item index
+                        ui.index
+                        //reference to item's settings, such as colspan ,rowspan, etc
+                        ui.itemData
+                        //reference to the igLayoutManager
+                        ui.owner
+                    }
+                });
+
+                //  Bind
+                $(document).delegate("#layout", "iglayoutmanageritemrendered", function (evt, ui) {
+                    //reference to rendered item
+                    ui.item;
+                    //reference to rendered item index
+                    ui.index
+                    //reference to item's settings, such as colspan ,rowspan, etc
+                    ui.itemData
+                });
+                 ]]></codeSamples>
+    </event>
+    <event name="itemRendering" cancel="false">
+      <description>
+        <en>Event fired before an item is rendered in the container.<![CDATA[<br/>]]>                    Function takes arguments evt and ui.<![CDATA[<br/>]]>                    Use ui.owner to get reference to the igLayoutManager.<![CDATA[<br/>]]>                    Use ui.itemData to get a reference of item's settings, such as colspan ,rowspan, etc.<![CDATA[<br/>]]>                    Use ui.index to get a reference of the item's index, if the layout is flow or vertical<![CDATA[<br/>]]>                    Use ui.item to get a reference to the rendered item.</en>
+        <ja>項目がコンテナーに描画される前に発生したイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igLayoutManager への参照を取得します。<![CDATA[<br/>]]>				ui.itemData を使用して、colspan、rowspan などの項目の設定への参照を取得します。 <![CDATA[<br/>]]>				ui.index を使用して、レイアウトがフローまたは垂直の場合、項目のインデックスへの参照を取得します。<![CDATA[<br/>]]>                ui.item を使用して、描画項目への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                // Initialize
+                $(".selector").igLayoutManager({
+                    itemRendering: function(evt, ui) {
+                        //reference to rendered item
+                        ui.item;
+                        //reference to item index which is goding to be rendered
+                        ui.index
+                        //reference to item's settings, such as colspan ,rowspan, etc
+                        ui.itemData
+                        //reference to the igLayoutManager
+                        ui.owner
+                    }
+                });
+
+                // Bind
+                $(document).delegate("#layout", "iglayoutmanageritemrendering", function (evt, ui) {
+                    //reference to rendered item
+                    ui.item;
+                    //reference to item index which is goding to be rendered
+                    ui.index
+                     //reference to item's settings, such as colspan ,rowspan, etc
+                    ui.itemData
+                });
+                 ]]></codeSamples>
+    </event>
+    <event name="rendered" cancel="false">
+      <description>
+        <en>Event fired after all items are rendered.<![CDATA[<br/>]]>                    Function takes arguments evt and ui.<![CDATA[<br/>]]>                    Use ui.owner to get reference to the igLayoutManager.</en>
+        <ja>すべての項目が描画された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>				ui.owner を使用して、igLayoutManager への参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                // Initialize
+                $(".selector").igLayoutManager({
+                    rendered: function(evt, ui) {
+                      //reference to rendered items
+                      ui.items;
+                    }
+                });
+
+                // Bind
+                $(document).delegate("#layout", "iglayoutmanagerrendered", function (evt, ui) {
+                    //reference to rendered items
+                    ui.items;
+                });
+                 ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="border" value="ig-layout-border">
+      <en>Classes applied to the container when layout mode is border.</en>
+      <ja>レイアウト モードが境界線の場合にコンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="borderCenter" value="ig-layout-border-center">
+      <en>Classes applied to the center region of a border layout.</en>
+      <ja>境界線レイアウトの中央領域に適用されるクラス。</ja>
+    </class>
+    <class name="borderContainer" value="ig-layout-border-container">
+      <en>Classes applied to the  container element, when mode is border.</en>
+      <ja>モードが境界線の場合にコンテナー要素に適用されるクラス。</ja>
+    </class>
+    <class name="borderFooter" value="ig-layout-border-footer">
+      <en>Classes applied to the  footer region of a border layout.</en>
+      <ja>境界線レイアウトのフッター領域に適用されるクラス。</ja>
+    </class>
+    <class name="borderHeader" value="ig-layout-border-header">
+      <en>Classes applied to the  header region of a border layout.</en>
+      <ja>境界線レイアウトのヘッダー領域に適用されるクラス。</ja>
+    </class>
+    <class name="borderItem" value="ig-layout-border-item">
+      <en>Classes applied to the individual layout item, when layout is of border type.</en>
+      <ja>レイアウトのタイプが境界線の場合に特定のレイアウト項目に適用されるクラス。</ja>
+    </class>
+    <class name="borderItemHidden" value="ig-layout-border-item-hidden">
+      <en>Classes applied to the hidden individual layout item, when layout is of border type.</en>
+      <ja>レイアウトのタイプが境界線の場合に特定の非表示のレイアウト項目に適用されるクラス。</ja>
+    </class>
+    <class name="borderLeft" value="ig-layout-border-left">
+      <en>Classes applied to the left region of a border layout.</en>
+      <ja>境界線レイアウトの左領域に適用されるクラス。</ja>
+    </class>
+    <class name="borderRight" value="ig-layout-border-right">
+      <en>Classes applied to the right region of a border layout.</en>
+      <ja>境界線レイアウトの右領域に適用されるクラス。</ja>
+    </class>
+    <class name="container" value="ig-layout">
+      <en>Classes applied to the  main container element, on which the layout manager widget is instantiated.</en>
+      <ja>レイアウト マネージャー ウィジェットがインスタンス化されたメイン コンテナー要素に適用されるクラス。</ja>
+    </class>
+    <class name="flow" value="ig-layout-flow">
+      <en>Classes applied to the container when layout mode is flow.</en>
+      <ja>レイアウト モードがフローの場合にコンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="flowItem" value="ig-layout-flow-item">
+      <en>Classes applied to an item that is part of a flow layout.</en>
+      <ja>フロー レイアウトの部分である項目に適用されるクラス。</ja>
+    </class>
+    <class name="gridItemAbs" value="ig-layout-griditem-abs">
+      <en>Classes applied to the item elements, when mode is grid and the items are absolutely positioned.</en>
+      <ja>モードが grid で、項目が絶対配置される場合、項目要素に適用されるクラス。</ja>
+    </class>
+    <class name="gridItemRel" value="ig-layout-griditem-rel">
+      <en>Classes applied to the item elements, when mode is grid and the items are relatively positioned.</en>
+      <ja>モードが grid で、項目が相対配置される場合、項目要素に適用されるクラス。</ja>
+    </class>
+    <class name="item" value="ig-layout-item">
+      <en>Classes applied to an individual layout item.</en>
+      <ja>特定のレイアウト項目に適用されるクラス。</ja>
+    </class>
+    <class name="vertical" value="ig-layout-vertical">
+      <en>Classes applied to the container when layout mode is vertical.</en>
+      <ja>レイアウト モードが垂直の場合にコンテナーに適用されるクラス。</ja>
+    </class>
+    <class name="verticalItem" value="ig-layout-vertical-item">
+      <en>Classes applied to the individual layout item, when layout is vertical.</en>
+      <ja>レイアウトが垂直の場合に特定のレイアウト項目に適用されるクラス。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>
+        <en>Destroy is part of the jQuery UI widget API and does the following:<![CDATA[<br/>]]>                    1. Remove custom CSS classes that were added.<![CDATA[<br/>]]>                    2. Remove any elements that were added at widget's initialization and after that, which didn't below to the original markup<![CDATA[<br/>]]>                    3. Unbind all events that were bound.</en>
+        <ja>破棄は jQuery UI ウィジェット API の一部であり、以下を行います。<![CDATA[<br/>]]>1.追加されたカスタム CSS クラスを削除します。<![CDATA[<br/>]]>2.ウィジェットの初期化に追加された要素を削除して、元のマークアップになかった要素も削除します。<![CDATA[<br/>]]>3.バインドされたイベントを解除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                    $(".selector").igLayoutManager("destroy");
+                     ]]></codeSamples>
+    </method>
+    <method name="reflow">
+      <description>
+        <en>Triggers recalculation of the layout dimensions. Layouts may not need to be reflowed manually, if their sizes are in percentages (i.e. they are responsive by default)<![CDATA[<br/>]]>                    this can be particularly useful with a grid layout, when the container has percentage sizes, but items are calculated in pixels and positioned absolutely in the container.</en>
+        <ja>レイアウトのディメンションの再計算をトリガーします。レイアウトのサイズはパーセンテージ (デフォルトでレスポンシブ) の場合、レイアウトをリフローする必要がない可能性があります。<![CDATA[<br/>]]>コンテナーはパーセンテージ サイズを使用しますが、項目がコンテナーに絶対位置を使用してピクセルで計算されるグリッド レイアウトに便利です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+                    var forceReflow = true,
+                        animationDuration = 200;
+
+                    $(".selector").igLayoutManager("reflow", forceReflow, animationDuration, event);
+                     ]]></codeSamples>
+      <param name="forceReflow" type="bool" optional="true">
+        <en>Indicates whether the reflow should be forced. Useful in cases where the items size and position was changed manually.</en>
+        <ja>再フローを実行する必要があるかどうかを示します。項目のサイズおよび位置が手動的に変更された場合に便利です。</ja>
+      </param>
+      <param name="animationDuration" type="number" optional="true">
+        <en>The animation duration to be used for this reflow only. Supported only for Grid Layout mode.</en>
+        <ja>このリフローのみに使用するアニメーション期間。グリッド レイアウト モードのみにサポートされます。</ja>
+      </param>
+      <param name="event" type="object" optional="true">
+        <en>Indicates the browser even which triggered this action (not API).</en>
+        <ja>このアクションを発生させたブラウザを示します (API 以外)。</ja>
+      </param>
+    </method>
+  </methods>
+</widget>

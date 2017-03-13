@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetCellCollection" version="">
+  <overview>
+    <en>
+      <description>A collection of cells in a row.</description>
+      <remarks><![CDATA[<p class="body">
+    Cells in this collection are lazily created (they are only created and added to the collection when they are accessed).
+    If this collection is enumerated, it only enumerates the cells which were already accessed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" />
+        <seealso type="ig.excel.WorksheetRow" method="cells" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>行のセルのコレクション。</description>
+      <remarks><![CDATA[<p class="body">
+    このコレクションのセルは遅延作成されます（アクセスされる時に作成されてコレクションに追加されます）。
+    このコレクションが列挙されると、すでにアクセスしているセルだけが列挙されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" />
+        <seealso type="ig.excel.WorksheetRow" method="cells" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="item">
+      <description>
+        <en>Gets the cell at the specified column index in the owning row.</en>
+        <ja>所有する行の指定した列インデックスでセルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> Iterating the collection will not create all cells. It will only iterate the cells which have already 
+    been used.  To create and iterate all cells in the worksheet use a For loop, iterating from 0 to one less than 
+    the maximum column count, and pass in each index to the collection's indexer.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> コレクションの繰り返しは、すべてのセルを作成しません。これはすでに使用されているセルを繰り返すだけです。ワークシートでのすべてのセルの作成および反復には、For ループを使用し、0 から最大列数よりひとつ少ない回数反復して、コレクションのインデクサーに各インデックスを渡します。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>index is less than zero.</en>
+          <ja>インデックスはゼロ未満です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[<exception cref="T:System.InvalidOperationException">If the row was removed from the worksheet.</exception>
+    index is greater than or equal to <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a>
+    or <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>.]]></en>
+          <ja><![CDATA[<exception cref="T:System.InvalidOperationException">行がワークシートから削除される場合</exception>
+    インデックスは <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>に基づいて <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a>
+    または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> 以上または同じになります。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based column index of the cell to get.</en>
+        <ja>取得するセルの 0 から始まる列インデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetCell">
+        <en>The cell at the specified column index in the owning row.</en>
+        <ja>所有する行の指定した列インデックスのセル。</ja>
+      </returns>
+    </method>
+    <method name="maxCount">
+      <description>
+        <en>Gets the maximum number of items allowed in this collection.</en>
+        <ja>このコレクションの項目の最大数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

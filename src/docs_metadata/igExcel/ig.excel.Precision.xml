@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.Precision" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Represents the types of precision which can be used when obtaining the value of a cell.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セルの値を取得する時に使用できる精度のタイプを表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="useDisplayValues" type="ig.excel.Precision" isStatic="true" defValue="0">
+      <description>
+        <en>The display value of the cell is used. If the cell's actual value is 10.005, but it is using currency formatting,
+    it will display as $10.01.  When this cell is used in calculations, its displayed value of 10.01 will be used.</en>
+        <ja>セルの表示値が使用されます。セルの実際の値が 10.005 であるが現在の書式を使用している場合、$10.01 と表示されます。このセルが計算で使用される場合、10.01 の表示値が使用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="useRealCellValues" type="ig.excel.Precision" isStatic="true" defValue="1">
+      <description>
+        <en>The actual value of the cell is used. If the cell's actual value is 10.005, but it is using currency formatting,
+    it will display as $10.01.  When this cell is used in calculations, its stored value of 10.005 will be used, 
+    even though the display shows a slightly different value.</en>
+        <ja>セルの実際の値が使用されます。セルの実際の値が 10.005 であるが現在の書式を使用している場合、$10.01 と表示されます。このセルが計算で使用される場合、10.005 の保存値が使用され、表示は若干異なる値を表示します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

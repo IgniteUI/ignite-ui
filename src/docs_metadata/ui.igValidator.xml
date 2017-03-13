@@ -1,0 +1,1342 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igValidator" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="images/igValidator.png" />
+      <codeSamples><![CDATA[ 
+    <!DOCTYPE html>
+    <html>
+    <head>
+         <!--Ignite UI Required Combined CSS Files-->
+        <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+        <link href="css/themes/infragistics/infragistics.ui.popover.css" rel="stylesheet" />
+        <link href="css/themes/infragistics/infragistics.ui.notifier.css" rel="stylesheet" />
+        <link href="css/themes/infragistics/infragistics.ui.editors.css" rel="stylesheet" />
+        <link href="css/themes/infragistics/infragistics.ui.shared.css" rel="stylesheet" />
+        <link href="css/structure/infragistics.css" rel="stylesheet" />
+
+        <script src="js/modernizr-latest.js"></script>
+        <script src="js/jquery.js"></script>
+        <script src="js/jquery-ui.js"></script>
+
+         <!--Ignite UI Required Combined JavaScript Files--> 
+        <script src="js/infragistics.core.js"></script>
+        <script src="js/infragistics.lob.js"></script>
+
+        <script type="text/javascript">
+   
+            $(document).ready(function () {
+
+                $('#validator').igTextEditor({
+                    placeHolder: "User name"
+                });
+
+                  $('#validator').igValidator({
+                    notificationOptions: {
+                        direction: "right",
+                        showIcon: "true",
+                        mode:"popover"
+                    },
+                    required:true
+                  });
+            });
+
+
+        </script>
+    </head>
+    <body>
+        <input id="validator"/>
+    </body>
+    </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <link title="Basic Usage" src="http://igniteui.com/validator/basic-usage" />
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igValidator Overview" src="http://www.igniteui.com/help/igvalidator-overview" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description />
+      <screenshot src="images/igValidator.png" />
+      <codeSamples><![CDATA[ 
+    <!DOCTYPE html>
+    <html>
+    <head>
+         <!--Ignite UI Required Combined CSS Files-->
+        <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+        <link href="css/themes/infragistics/infragistics.ui.popover.css" rel="stylesheet" />
+        <link href="css/themes/infragistics/infragistics.ui.notifier.css" rel="stylesheet" />
+        <link href="css/themes/infragistics/infragistics.ui.editors.css" rel="stylesheet" />
+        <link href="css/themes/infragistics/infragistics.ui.shared.css" rel="stylesheet" />
+        <link href="css/structure/infragistics.css" rel="stylesheet" />
+
+        <script src="js/modernizr-latest.js"></script>
+        <script src="js/jquery.js"></script>
+        <script src="js/jquery-ui.js"></script>
+
+         <!--Ignite UI Required Combined JavaScript Files--> 
+        <script src="js/infragistics.core.js"></script>
+        <script src="js/infragistics.lob.js"></script>
+
+        <script type="text/javascript">
+   
+            $(document).ready(function () {
+
+                $('#validator').igTextEditor({
+                    placeHolder: "User name"
+                });
+
+                  $('#validator').igValidator({
+                    notificationOptions: {
+                        direction: "right",
+                        showIcon: "true",
+                        mode:"popover"
+                    },
+                    required:true
+                  });
+            });
+
+
+        </script>
+    </head>
+    <body>
+        <input id="validator"/>
+    </body>
+    </html>
+    ]]></codeSamples>
+      <relatedSamples>
+        <link title="基本的な使用方法" src="http://jp.igniteui.com/validator/basic-usage" />
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igValidator の概要" src="http://jp.igniteui.com/help/igvalidator-overview" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.ui.popover.js</dependency>
+    <dependency>infragistics.ui.notifier.js</dependency>
+  </dependencies>
+  <options>
+    <option name="creditCard" type="enumeration" defValue="false">
+      <choices>
+        <choice name="boolean" type="bool">
+          <description>
+            <en>A boolean value indicating if the field should be a valid Credit Card number.</en>
+            <ja>フィールドが有効なクレジット カード番号かどうかを指定するブール値。</ja>
+          </description>
+        </choice>
+        <choice name="object" type="object">
+          <description>
+            <en>A configuration object with optional error message (e.g. creditCard: { errorMessage: "Enter a valid card number"} ).</en>
+            <ja>構成オブジェクトおよびオプションのエラー メッセージ (例: creditCard: { errorMessage: "有効なカード番号を入力してください"} )。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets Credit Card number validation rule options.			Note: This rule will only validate the checksum of the number using Luhn algorithm irregardless of card type.</en>
+        <ja>クレジット カード番号検証ルールのオプションを取得または設定します。注: このルールは、カード型に関係なく Luhn アルゴリズムを使用して番号のチェックサムを検証します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			 $('.selector').igValidator({
+				creditCard: true
+			});
+			//OR
+			$('.selector').igValidator({
+				creditCard: {
+					errorMessage : "Enter a valid card number"
+				}
+			});
+			//Get
+			var creditCard = $('.selector').igValidator("option", "creditCard");
+			//Set
+			$('.selector').igValidator("option", 'creditCard', true);
+			 ]]></codeSamples>
+    </option>
+    <option name="custom" type="enumeration" defValue="null">
+      <choices>
+        <choice name="function" type="function">
+          <description>
+            <en>The function to call.</en>
+            <ja>呼び出す関数。</ja>
+          </description>
+        </choice>
+        <choice name="string" type="string">
+          <description>
+            <en>Function name, must be in global namespace (window["name"]).</en>
+            <ja>グローバル名前空間の関数名 (window["name"])。</ja>
+          </description>
+        </choice>
+        <choice name="object" type="object">
+          <description>
+            <en>A configuration object with method property being the function and optional error message.</en>
+            <ja>method プロパティが関数である構成オブジェクト、およびオプションのエラー メッセージ。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets a custom function to perform validation. Use 'this' to reference the calling validator and the value and optional field settings arguments to determine and return the state of the field.</en>
+        <ja>検証を実行するためのカスタム関数を取得または設定します。「this」を使用して、呼び出される検証コントロールを参照します。値およびオプションのフィールド設定引数を使用して、フィールドの状態を決定して返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				custom: function(value, fieldOptions){
+						return false;
+					}
+				});
+			//OR
+			$('.selector').igValidator({
+				custom: {
+					method: function(value, fieldOptions){
+						return false;
+					},
+					errorMessage : "Value did not match"
+				}
+			});
+			//Get
+			var custom = $(".selector").igValidator("option", "custom");
+			//Set
+			var custom = {
+				method: function (value, fieldOptions) {
+					return false;
+				},
+				errorMessage: "This field is required."
+			};
+			$(".selector").igValidator("option", "custom", custom);
+		 ]]></codeSamples>
+    </option>
+    <option name="date" type="enumeration" defValue="false">
+      <choices>
+        <choice name="boolean" type="bool">
+          <description>
+            <en>A boolean value indicating if the field should be a valid JavaScript Date or can be parsed as one.</en>
+            <ja>フィールドが有効な JavaScript Date であるか、解析可能である必要かどうかを示すブール値。</ja>
+          </description>
+        </choice>
+        <choice name="object" type="object">
+          <description>
+            <en>A configuration object with optional error message (e.g. date: { errorMessage: "Enter a valid number"} ).</en>
+            <ja>構成オブジェクトおよびオプションのエラー メッセージ (例: date: { errorMessage: "有効な数値を入力してください"} )。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets date validation rule options. This can additionally help guide the <![CDATA[<a href="ui.igvalidator#options:valueRange" target="_blank">valueRange</a>]]> validation.			Note: Dependat on JavaScript Date parsing which will accept a wide range of values.</en>
+        <ja>日付検証ルールのオプションを取得または設定します。<![CDATA[<a href="ui.igvalidator#options:valueRange" target="_blank">valueRange</a>]]> 検証に便利です。注: JavaScript Date の解析に依存関係があります。値の広い範囲を承諾します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$('.selector').igValidator({
+					date: true
+				});
+				//OR
+				$('.selector').igValidator({
+					date: {
+						errorMessage: "Not a valid date"
+					}
+				});
+				//Get
+				var date = $(".selector").igValidator("option", "date");
+				//Set
+				$(".selector").igValidator("option", "date", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="email" type="enumeration" defValue="false">
+      <choices>
+        <choice name="boolean" type="bool">
+          <description>
+            <en>A boolean value indicating if the field should be an email.</en>
+            <ja>フィールドがメール アドレスかどうかを指定するブール値。</ja>
+          </description>
+        </choice>
+        <choice name="object" type="object">
+          <description>
+            <en>A configuration object with optional error message (e.g. email: { errorMessage: "Enter a valid email"} ).</en>
+            <ja>構成オブジェクトおよびオプションのエラー メッセージ (例: email: { errorMessage: "有効なメール アドレスを入力してください"} )。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets email validation rule options. Uses a RegExp defined in the "$.ui.igValidator.defaults" object.</en>
+        <ja>メール検証ルールのオプションを取得または設定します。"$.ui.igValidator.defaults" オブジェクトに定義される RegExp を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				email: true
+			}
+			//OR
+			$('.selector').igValidator({
+				email: {
+					errorMessage : "Enter a valid email"
+				}
+			});
+			//Get
+			var email = $(".selector").igValidator("option", "email");
+			//Set
+			$(".selector").igValidator("option", "email", true);
+		 ]]></codeSamples>
+    </option>
+    <option name="equalTo" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>A valid jQuery selector for the target element.</en>
+            <ja>ターゲット要素の有効な jQuery セレクター。</ja>
+          </description>
+        </choice>
+        <choice name="object" type="object">
+          <description>
+            <en>A reference to the jQuery object for the target or an object with selector property and custom errorMessage.</en>
+            <ja>ターゲットの jQuery オブジェクトへの参照、または selector プロパティおよびカスタム errorMessage のオブジェクト。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets a requirement for the value in this field to be the same as another input element or editor control.</en>
+        <ja>このフィールドの値が別の入力要素、またはエディター コントロールと同じである必要性を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				equalTo: "#field1"
+			});
+			//OR
+			$('.selector').igValidator({
+				equalTo: {
+					selector: "#myEditor"
+					errorMessage: "Value did not match."
+				}
+			});
+			//Get
+			var equalTo = $(".selector").igValidator("option", "equalTo");
+			//Set
+			$(".selector").igValidator("option", "equalTo", "#field1");
+		 ]]></codeSamples>
+    </option>
+    <option name="errorMessage" type="string" defValue="null">
+      <description>
+        <en>Gets/Sets text for an error message to be used if none is set for the particular rule. Overrides default rule-specific error messages.</en>
+        <ja>特定のルールで設定されていない場合、error-message のテキストを取得または設定します。デフォルトのルール固有のエラー メッセージをオーバーライドします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				errorMessage: 'This field is required!'
+			});
+
+			//Get
+			var errorMessage = $(".selector").igValidator("option", "errorMessage");
+
+			//Set
+			$(".selector").igValidator("option", "errorMessage", 'This field is required!');
+		 ]]></codeSamples>
+    </option>
+    <option name="fields" type="array" elementType="object" defValue="[]">
+      <description>
+        <en>Gets a list of target field items describing each with validation options and a required selector. Fields can contain any of the validation rules and triggers but not other fields or event handlers.<![CDATA[<br/>]]>			Applicable options are also inherited from the global control configuration if not set.</en>
+        <ja>検証オプションおよび必須なセレクターをもつ項目を説明するターゲット フィールド項目のリストを取得します。フィールドが任意の検証ルールおよびトリガーを含みますが、その他のフィールドまたはイベント ハンドラーを含みません。<![CDATA[<br/>]]>				適切なオプションが設定されない場合、グローバル コントロール構成から継承されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$('.selector').igValidator({
+					fields: [{
+						selector: "#input1",
+						required: true,
+						number: true,
+						onblur: false
+					},
+					{
+						selector: "#input2",
+						lengthRange: {
+							min: 2,
+							max: 10
+						},
+						onchange: true
+					}]
+				});
+
+				//Get
+				var fields = $(".selector").igValidator("option", "fields");
+			 ]]></codeSamples>
+      <children>
+        <option name="selector" type="enumeration" defValue="null">
+          <choices>
+            <choice name="string" type="string">
+              <description>
+                <en>A valid jQuery selector for the element.</en>
+                <ja>要素の有効な jQuery セレクター。</ja>
+              </description>
+            </choice>
+            <choice name="object" type="object">
+              <description>
+                <en>A reference to a jQuery object.</en>
+                <ja>jQuery オブジェクトへの参照。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets the target element (input or control target) to be validated. This field setting is required.</en>
+            <ja>検証するためのターゲット要素 (入力またはコントロール対象要素) を取得します。このフィールド設定は必須です。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				fields: [{
+					selector: "#input1"
+				},
+				{
+					selector: "#input2"
+				}]
+			});
+			 ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="lengthRange" type="enumeration" defValue="null">
+      <choices>
+        <choice name="array" type="array">
+          <description>
+            <en>An array of two numbers, where the first value is the minimum and the second is the maximum. (e.g. lengthRange: [ 1, 10] ).</en>
+            <ja>2 つの数字の配列。最初の値が最小値、最後の値が最大値です。(例: lengthRange: [ 1, 10] )。</ja>
+          </description>
+        </choice>
+        <choice name="object" type="object">
+          <description>
+            <en>A configuration object with optional error message. Message strings can contain format items for min and max respecitively (e.g. lengthRange: { min: 6, max: 20, errorMessage: "Password must be at least {0} long and no more than {1}." } ).</en>
+            <ja>オプションのエラー メッセージをもつ構成オブジェクト。メッセージ文字列は最小値と最大値の形式を含めます (engthRange: { min: 6, max: 20, errorMessage: 「パスワードは {0} 以上 {1} 以下でなければなりません 」} など)。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets a minimum and/or maximum length of text or number of selected items. Null or 0 values are ignored.</en>
+        <ja>テキストの最小および最大長、または選択した項目の最小数および最大数を取得または設定します。null または 0 値は無視されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				lengthRange: [2, 6]
+			});
+			//OR
+			$('.selector').igValidator({
+			lengthRange: {
+				min: 2,
+				max: 6,
+				errorMessage: "Must be at least {0} long and no more than {1}."
+			}
+			});
+			//Get
+			var lengthRange = $(".selector").igValidator("option", "lengthRange");
+			//Set
+			$(".selector").igValidator("option", "lengthRange", [2, 6]);
+		 ]]></codeSamples>
+    </option>
+    <option name="messageTarget" type="domelement" defValue="null">
+      <description>
+        <en>Gets/Sets a custom jQuery element to be used for validation messages. That inner HTML of the target is modified, can be a SPAN, LABEL or DIV.</en>
+        <ja>検証メッセージに使用されるカスタム jQuery 要素を取得または設定します。ターゲットの innerHTML 属性が変更されます。ターゲットは SPAN、LABEL、または DIV が可能です。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				messageTarget: "#field1"
+			});
+
+			//Get
+			var messageTarget = $(".selector").igValidator("option", "messageTarget");
+
+			//Set
+			$(".selector").igValidator("option", "messageTarget", "#field1");
+		 ]]></codeSamples>
+    </option>
+    <option name="notificationOptions" type="object" defValue="null">
+      <description>
+        <en>Gets/Sets the options for the <![CDATA[<a href="ui.ignotifier#options" target="_blank">igNotifier</a>]]> used to show error messages.</en>
+        <ja>エラー メッセージを表示するための igNotifier のオプションを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+				$('.selector').igValidator({
+				notificationOptions: {
+					direction: "right",
+					showIcon: "true",
+					mode:"popover",
+					messages: {
+						error: "This field is required!"
+					}
+				}
+				});
+
+				//Get
+				var notificationOptions = $(".selector").igValidator("option", "notificationOptions");
+
+				//Set
+				var notificationOptions = {
+					direction: "right",
+					showIcon: "true",
+					mode:"popover",
+					messages: {
+						error: "This field is required!"
+					};
+
+				$(".selector").igValidator("option", "notificationOptions", notificationOptions);
+		 ]]></codeSamples>
+    </option>
+    <option name="number" type="enumeration" defValue="false">
+      <choices>
+        <choice name="boolean" type="bool">
+          <description>
+            <en>A boolean value indicating if the field should be a number. Default separators are used.</en>
+            <ja>フィールドが数値かどうかを指定するブール値。デフォルトのセパレーター文字が使用されます。</ja>
+          </description>
+        </choice>
+        <choice name="object" type="object">
+          <description>
+            <en>A configuration object with errorMessage, decimalSeparator and thousandsSeparator. Those properties are all optional.</en>
+            <ja>errorMessage、decimalSeparator、および thousandsSeparator を持つ構成オブジェクト。そのプロパティはすべてオプションです。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets number validation rule options.			Default separators for decimals and thousands are '.' and ',' respectively and are defined in the "$.ui.igValidator.defaults" object.</en>
+        <ja>数値検証ルールのオプションを取得または設定します。10 進および 1000 進のデフォルトのセパレーター文字は「.」および 「,」で、"$.ui.igValidator.defaults" オブジェクトに定義されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				number: true
+			});
+			//OR
+			$('.selector').igValidator({
+				number: {
+					errorMessage : "Not a valid number",
+					decimalSeparator: ".",
+					thousandsSeparator: " "
+				}
+			});
+			//Get
+			var number = $(".selector").igValidator("option", "number");
+			//Set
+			$(".selector").igValidator("option", "number", true);
+		 ]]></codeSamples>
+    </option>
+    <option name="onblur" type="bool" defValue="true">
+      <description>
+        <en>Gets/Sets whether validation is triggered when the editor loses focus.</en>
+        <ja>エディターがフォーカスを失ったときに検証がトリガーされるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$('.selector').igValidator({
+			onblur: true
+		});
+
+		//Get
+		var onblur = $(".selector").igValidator("option", "onblur");
+
+		//Set
+		$(".selector").igValidator("option", "onblur", true);
+		 ]]></codeSamples>
+    </option>
+    <option name="onchange" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets whether validation is triggered when the text in editor changes.<![CDATA[<br/>]]>			Note that this is more appropriate for selection controls such as checkbox, combo or rating.<![CDATA[<br/>]]>			As it can cause excessive messages with text-based fields, the initail validation can be delayed via the <![CDATA[<a href="ui.igvalidator#options:threshold" target="_blank">threshold</a>]]> option.</en>
+        <ja>エディターのテキストが変更されたときに検証がトリガーされるかどうかを取得または設定します。注: チェックボックス、コンボ、レーティングなどの選択コントロールに適用します。テキスト フィールドでメッセージが多くなる可能性があるため、最初の検証が <![CDATA[<a href="ui.igvalidator#options:threshold" target="_blank">threshold</a>]]> オプションによって遅延できます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				onchange: true
+			});
+
+			//Get
+			var onchange = $(".selector").igValidator("option", "onchange");
+
+			//Set
+			$(".selector").igValidator("option", "onchange", true);
+		 ]]></codeSamples>
+    </option>
+    <option name="onsubmit" type="bool" defValue="true">
+      <description>
+        <en>Gets/Sets whether validation is triggered when a form containing validation targets is submitting. If any of the validations fail, the submit action will be prevented.<![CDATA[<br/>]]>			Note that this doesn't apply to the native JavaScript submit function, but will handle the jQuery equivalent and the browser default action.</en>
+        <ja>検証ターゲットを含むフォームが送信中の場合に検証がトリガーされるかどうかを取得または設定します。検証が失敗した場合、送信できません。ネイティブな JavaScript submit 関数に適用しませんが、jQuery の submit 関数およびブラウザーのデフォルト操作を処理します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				onsubmit: true
+			});
+
+			//Get
+			var onsubmit = $(".selector").igValidator("option", "onsubmit");
+
+			//Set
+			$(".selector").igValidator("option", "onsubmit", true);
+		 ]]></codeSamples>
+    </option>
+    <option name="optionalIndication" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets the option to show a label indication next to optional fields.<![CDATA[<br/>]]>			Note: Indicators are not supported on grouped controls such as checkbox or radio button sets and the igRating control.</en>
+        <ja>オプションのフィールドの隣にラベル通知を表示するためのオプションを取得または設定します。 <![CDATA[<br/>]]>			    注: チェック ボックスやオプション ボタンのようなグループ化されたコントロールおよび igRating コントロールの場合はインジケーターがサポートされません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$('.selector').igValidator({
+					optionalIndication: true
+				});
+
+				//Get
+				var optionalIndication = $(".selector").igValidator("option", "optionalIndication");
+
+				//Set
+				$(".selector").igValidator("option", "optionalIndication", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="pattern" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>
+            <en>A string containing regular expression.</en>
+            <ja>正規表現を含む文字列。</ja>
+          </description>
+        </choice>
+        <choice name="object" type="object">
+          <description>
+            <en>A RegExp object or an object with expression and errorMessage properties.</en>
+            <ja>RegExp オブジェクトまたは expression および errorMessage プロパティを持つオブジェクト。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets regular expression validation rule options.</en>
+        <ja>正規表現検証ルールのオプションを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$(".selector").igValidator({
+				pattern: "^\\d*\\.{0,1}\\d+$"
+			});
+			//OR
+			$('.selector').igValidator({
+				pattern: {
+					expression: /^[a-z]+$/,
+					errorMessage : "Value did not match"
+				}
+			});
+			//Get
+			var pattern = $(".selector").igValidator("option", "pattern");
+			//Set
+			$(".selector").igValidator("option", "pattern", "^\\d*\\.{0,1}\\d+$");
+		 ]]></codeSamples>
+    </option>
+    <option name="required" type="enumeration" defValue="false">
+      <choices>
+        <choice name="boolean" type="bool">
+          <description>
+            <en>A boolean value indicating if the field is required.</en>
+            <ja>フィールドが必須であるかどうかを示すブール値。</ja>
+          </description>
+        </choice>
+        <choice name="object" type="object">
+          <description>
+            <en>A configuration object with optional error message (e.g. required: { errorMessage: "Error!"} ).</en>
+            <ja>オプションのエラー メッセージをもつ構成オブジェクト (必須: { errorMessage: 「エラー」} など))。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets option to validate if a value was entered (not empty text, selected item, etc.).</en>
+        <ja>値 (空でないテキスト、選択項目など) が入力されたかどうかを検証するオプションを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				required: true
+			});
+			//OR
+			$('.selector').igValidator({
+				required: {
+					errorMessage: "This field is required."
+				}
+			});
+			//Get
+			var required = $(".selector").igValidator("option", "required");
+			//Set
+			$(".selector").igValidator("option", "required", true);
+		 ]]></codeSamples>
+    </option>
+    <option name="requiredIndication" type="bool" defValue="false">
+      <description>
+        <en>Gets/Sets the option to show an asterisks indication next to required fields.<![CDATA[<br/>]]>			Note: Indicators are not supported on grouped controls such as checkbox or radio button sets and the igRating control.</en>
+        <ja>必須のフィールドの隣にアスタリスク表示を表示するためのオプションを取得または設定します。 <![CDATA[<br/>]]>			    注: チェック ボックスやオプション ボタンのようなグループ化されたコントロールおよび igRating コントロールの場合はインジケーターがサポートされません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$('.selector').igValidator({
+					requiredIndication: true
+				});
+
+				//Get
+				var requiredIndication = $(".selector").igValidator("option", "requiredIndication");
+
+				//Set
+				$(".selector").igValidator("option", "requiredIndication", true);
+			 ]]></codeSamples>
+    </option>
+    <option name="successMessage" type="string" defValue="null">
+      <description>
+        <en>Gets/Sets text for a success message. Note that since there is no default, setting this message will enable showing success indication.</en>
+        <ja>成功メッセージのテキストを取得または設定します。デフォルト値がないため、このメッセージを設定すると、成功通知の表示を有効にします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				successMessage: "Well done!"
+			});
+
+			//Get
+			var successMessage = $(".selector").igValidator("option", "successMessage");
+
+			//Set
+			$(".selector").igValidator("option", "successMessage", "Well done!");
+		 ]]></codeSamples>
+    </option>
+    <option name="threshold" type="number" defValue="-1">
+      <description>
+        <en>Gets/Sets validation minimum input length. Validation won't be triggered for input before that value is reached on change and focus loss.<![CDATA[<br/>]]>			Note: This will not affect required fields on form submit.</en>
+        <ja>最小の長さの入力の検証を取得または設定します。変更やぼかしでこの値にならない限り、入力の検証はトリガーされません。 <![CDATA[<br/>]]>                注: フォームを送信するとき、必須のフィールドに影響しません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				threshold: 1
+			});
+
+			//Get
+			var threshold = $(".selector").igValidator("option", "threshold");
+
+			//Set
+			$(".selector").igValidator("option", "threshold", 1);
+		 ]]></codeSamples>
+    </option>
+    <option name="valueRange" type="enumeration" defValue="null">
+      <choices>
+        <choice name="array" type="array">
+          <description>
+            <en>An array of two numbers or dates, where the first is the minimum and the second is the maximum. (e.g. valueRange: [ 1, 10] ).</en>
+            <ja>2 つの数値または日付の配列。最初の値が最小値、最後の値が最大値です。(例: valueRange: [ 1, 10] )。</ja>
+          </description>
+        </choice>
+        <choice name="object" type="object">
+          <description>
+            <en>A configuration object with optional error message. Message strings can contain format items for min and max respecitively (e.g. lengthRange: { min: 6, max: 20, errorMessage: "Value must be between {0} and {1}." } ).</en>
+            <ja>オプションのエラー メッセージをもつ構成オブジェクト。メッセージ文字列は最小値と最大値の形式を含めます (lengthRange: { min: 6, max: 20, errorMessage: 「値は {0} ～ {1} でなければなりません 」} など)。</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Gets/Sets a minimum and/or maximum value. Null values are ignored.</en>
+        <ja>最小値および最大値を取得または設定します。null 値は無視されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+				$('.selector').igValidator({
+					valueRange: [2, 6]
+			//OR
+			$('.selector').igValidator({
+				valueRange: {
+					min: 2,
+					max: 6,
+					errorMessage: "Value must be between {0} and {1}."
+				}
+			});
+			//Get
+			var valueRange = $(".selector").igValidator("option", "valueRange");
+			//Set
+			var range = [2, 6];
+			$(".selector").igValidator("option", "valueRange", range);
+		 ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="error" cancel="false">
+      <description>
+        <en>Event raised for invalid field after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.rule is populated with the name of the rule that failed validation.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
+        <ja>無効なフィールドの場合、値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。<![CDATA[<br/>]]>			ui.message を使用して、メッセージのテキストを取得します。<![CDATA[<br/>]]>                ui.rule は (ある場合) 検証を失敗したルールの名前に設定されます。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(document).delegate(".selector", "igvalidatorerror", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get current value in target
+					ui.value;
+					//determine the outcome of the validation
+					ui.valid;
+					//get name of the rule that failed validation
+					ui.rule;
+					//gets text of message
+					ui.message;
+					//get the options of the specific field in the collection
+					ui.fieldOptions;
+					});
+
+				//Initialize
+				$(".selector").igValidator({
+					error: function (evt, ui) {
+					...
+					}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="errorHidden" cancel="false">
+      <description>
+        <en>Event which is raised after error message was hidden.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
+        <ja>エラー メッセージが非表示になった後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(document).delegate(".selector", "igvalidatorerrorhidden", function (evt, ui) {
+				//get reference to the igValidator widget
+				ui.owner;
+				//gets text of message
+				ui.message;
+				//get reference to the target of the message
+				ui.target;
+				//get the options of the specific field in the collection
+				ui.fieldOptions;
+		});
+
+		//Initialize
+		$(".selector").igValidator({
+			errorHidden: function (evt, ui) {
+			...
+			}
+		});
+		 ]]></codeSamples>
+    </event>
+    <event name="errorHiding" cancel="true">
+      <description>
+        <en>Event which is raised before error message is hidden.<![CDATA[<br/>]]>			Return false in order to keep the error message displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
+        <ja>エラー メッセージが非表示になる前に発生するイベント。<![CDATA[<br/>]]>                エラー メッセージを表示し続けるには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(document).delegate(".selector", "igvalidatorerrorhiding", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//gets text of message
+					ui.message;
+					//get reference to the target of the message
+					ui.target;
+					//get the options of the specific field in the collection
+					ui.fieldOptions;
+
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					errorHiding: function (evt, ui) {.
+					...
+					}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="errorShowing" cancel="true">
+      <description>
+        <en>Event which is raised before error message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent error message display.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
+        <ja>エラー メッセージが表示される前に発生するイベント。<![CDATA[<br/>]]>                エラー メッセージが表示されないようにするには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(document).delegate(".selector", "igvalidatorerrorshowing", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//gets text of message
+					ui.message;
+					//get reference to the target of the message
+					ui.target;
+					//get the options of the specific field in the collection
+					ui.fieldOptions;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					errorShowing: function (evt, ui) {
+						...
+					}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="errorShown" cancel="false">
+      <description>
+        <en>Event which is raised after error message was displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
+        <ja>エラー メッセージが表示された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(document).delegate(".selector", "igvalidatorerrorshown", function (evt, ui) {
+				//get reference to the igValidator widget
+				ui.owner;
+				//gets text of message
+				ui.message;
+				//get reference to the target of the message
+				ui.target;
+				//get the options of the specific field in the collection
+				ui.fieldOptions;
+		});
+
+			//Initialize
+			$(".selector").igValidator({
+				errorShown: function (evt, ui) {
+				...
+				}
+			});
+		 ]]></codeSamples>
+    </event>
+    <event name="formError" cancel="false">
+      <description>
+        <en>Event triggered on Validator instance level after failed validation on form submit event.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</en>
+        <ja>フォームの送信イベントで検証を失敗した後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(document).delegate(".selector", "igvalidatorformerror", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get reference of the event target form
+					ui.target
+				});
+
+			//Initialize
+			$(".selector").igValidator({
+				formError: function (evt, ui) {
+				...
+				}
+			});
+		 ]]></codeSamples>
+    </event>
+    <event name="formSuccess" cancel="false">
+      <description>
+        <en>Event triggered on Validator instance level after successful validation on form submit event.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</en>
+        <ja>フォームの送信イベントで検証を成功にした後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(document).delegate(".selector", "igvalidatorformsuccess", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get reference of the event target form
+					ui.target;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					formSuccess: function (evt, ui) {
+					...
+					}
+				});
+		 ]]></codeSamples>
+    </event>
+    <event name="formValidated" cancel="false">
+      <description>
+        <en>Event triggered on Validator instance level after validation on form submit event..<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.</en>
+        <ja>フォームの送信イベントで検証後で Validator インスタンス レベルにトリガーされるイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。<![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(document).delegate(".selector", "igvalidatorformvalidated", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get reference of the event target form
+					ui.target;
+					//determine the outcome of the validation
+					ui.valid;
+				});
+
+			//Initialize
+			$(".selector").igValidator({
+			formValidated: function (evt, ui) {
+				...
+				}
+			});
+		 ]]></codeSamples>
+    </event>
+    <event name="formValidating" cancel="true">
+      <description>
+        <en>Event triggered on Validator instance level before handling a form submit event.<![CDATA[<br/>]]>			Return false to cancel to skip validating and potentially allow the submit if no other other validators return erros.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</en>
+        <ja>フォームの送信イベントを処理する前に Validator インスタンス レベルにトリガーされるイベント。 <![CDATA[<br/>]]>                検証をスキップし、その他の検証コントロールがエラーを返さない場合、送信を許可することを可能になるために false を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.target を使用して、イベントのターゲット フォームへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(document).delegate(".selector", "igvalidatorformvalidating", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get reference of the event target form
+					ui.target;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					formValidating: function (evt, ui) {
+					...
+					}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="success" cancel="false">
+      <description>
+        <en>Event raised for valid field after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
+        <ja>有効なフィールドの場合、値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(document).delegate(".selector", "igvalidatorsuccess", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get current value in target
+					ui.value;
+					//gets text of message, if any
+					ui.message;
+					//get the options of the specific field in the collection
+					ui.fieldOptions;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					success: function (evt, ui) {
+					...
+					}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="successHidden" cancel="false">
+      <description>
+        <en>Event which is raised after success message was hidden.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
+        <ja>成功メッセージが非表示になった後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(document).delegate(".selector", "igvalidatorsuccesshidden", function (evt, ui) {
+				//get reference to the igValidator widget
+				ui.owner;
+				//gets text of message
+				ui.message;
+				//get reference to the target of the message
+				ui.target;
+				//get the options of the specific field in the collection
+				ui.fieldOptions;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					successHidden: function (evt, ui) {
+					...
+					}
+				});
+		 ]]></codeSamples>
+    </event>
+    <event name="successHiding" cancel="true">
+      <description>
+        <en>Event which is raised before success message is hidden.<![CDATA[<br/>]]>			Return false in order to keep success message displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
+        <ja>成功メッセージが非表示になる前に発生するイベント。<![CDATA[<br/>]]>                成功メッセージを表示し続けるには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(document).delegate(".selector", "igvalidatorsuccesshiding", function (evt, ui) {
+				//get reference to the igValidator widget
+				ui.owner;
+				//gets text of message
+				ui.message;
+				//get reference to the target of the message
+				ui.target;
+				//get the options of the specific field in the collection
+				ui.fieldOptions;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					successHiding: function (evt, ui) {
+					...
+					}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="successShowing" cancel="true">
+      <description>
+        <en>Event which is raised before success message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent success message display.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
+        <ja>成功メッセージが表示される前に発生するイベント。<![CDATA[<br/>]]>                成功メッセージが表示されないようにするには、False を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(document).delegate(".selector", "igvalidatorsuccessshowing", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//gets text of message
+					ui.message;
+					//get reference to the target of the message
+					ui.target;
+					//get the options of the specific field in the collection
+					ui.fieldOptions;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					successShowing: function (evt, ui) {
+					...
+					}
+				});
+			 ]]></codeSamples>
+    </event>
+    <event name="successShown" cancel="false">
+      <description>
+        <en>Event which is raised after success message was displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
+        <ja>成功メッセージが表示された後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.message を使用して、メッセージのテキストを取得します。 <![CDATA[<br/>]]>                ui.target を使用して、メッセージの対象要素への参照を取得します。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(document).delegate(".selector", "igvalidatorsuccessshown", function (evt, ui) {
+						//get reference to the igValidator widget
+						ui.owner;
+						//gets text of message
+						ui.message;
+						//get reference to the target of the message
+						ui.target;
+						//get the options of the specific field in the collection
+						ui.fieldOptions;
+					});
+
+					//Initialize
+					$(".selector").igValidator({
+						successShown: function (evt, ui) {
+						...
+						}
+					});
+			 ]]></codeSamples>
+    </event>
+    <event name="validated" cancel="false">
+      <description>
+        <en>Event which is raised after value was validated but before any action takes effect.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.rule is populated with the name of the rule that failed validation, if any.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
+        <ja>値の検証後、なんらかの操作が有効になる前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                検証の結果を決定するために ui.valid を使用します。<![CDATA[<br/>]]>			ui.message を使用して、メッセージのテキストを取得します。<![CDATA[<br/>]]>                ui.rule は (ある場合) 検証を失敗したルールの名前に設定されます。<![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(document).delegate(".selector", "igvalidatorvalidated", function (evt, ui) {
+				//get reference to the igValidator widget
+				ui.owner;
+				//get current value in target
+				ui.value;
+				//determine the outcome of the validation
+				ui.valid;
+				//gets text of message if available
+				ui.message;
+				//get name of the rule that failed validation, if any.
+				ui.rule;
+				//get the options of the specific field in the collection
+				ui.fieldOptions;
+			});
+
+			//Initialize
+			$(".selector").igValidator({
+				validated: function (evt, ui) {
+				...
+				}
+			});
+		 ]]></codeSamples>
+    </event>
+    <event name="validating" cancel="true">
+      <description>
+        <en>Event which is raised on validation before default validation logic is applied.<![CDATA[<br/>]]>			Return false in order to cancel the event and consider the field valid.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</en>
+        <ja>検証時、デフォルトの検証ロジックが適用される前に発生するイベント。<![CDATA[<br/>]]>                イベントをキャンセルし、フィールドを有効として実行するために false を返します。<![CDATA[<br/>]]>                関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>                igValidator ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>                ui.value を使用して、ターゲット内の現在の値を取得します。 <![CDATA[<br/>]]>                ui.fieldOptions は、コレクションの指定したフィールドのオプションを含むか、null に設定されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(document).delegate(".selector", "igvalidatorvalidating", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get current value in target
+					ui.value ;
+					//get the options of the specific field in the collection
+					ui.fieldOptions;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					validating: function (evt, ui) {
+					...
+					}
+				});
+			 ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="optionalIndication" value="ui-igvalidator-optional-indication">
+      <en>Class applied to the indication span next to optional fields .</en>
+      <ja>オプション フィールドの隣の表示スパンに適用されるクラス。</ja>
+    </class>
+    <class name="requiredIndication" value="ui-igvalidator-required-indication">
+      <en>Class applied to the asterisks indication span next to required fields .</en>
+      <ja>オプション フィールドの隣のアスタリスク表示スパンに適用されるクラス。</ja>
+    </class>
+    <class name="target" value="ui-igvalidator-target">
+      <en>Class applied to the target element with validation. Has no visual effect.</en>
+      <ja>検証をもつターゲット要素に適用されるクラス。視覚効果がありません。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="addField">
+      <description>
+        <en>Adds an new input to the fields collection and initializes it with the validator. Note: Additional fields are only accepted if the validator has been created with the collection.</en>
+        <ja>フィールド コレクションに新しい入力を追加し、検証コントロールで初期化します。注: 検証コントロールがコレクションで作成された場合にのみ追加のフィールドが適用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			var field = {
+				selector: "#input1",
+				required: true,
+				number: true,
+				onblur: false
+			};
+			$(".selector").igValidator("addField",field);
+		 ]]></codeSamples>
+      <param name="field" type="object" optional="false">
+        <en>			An object with the field selector and options.</en>
+        <ja>フィールド セレクターおよびオプションをもつオブジェクト。</ja>
+      </param>
+    </method>
+    <method name="destroy">
+      <description>
+        <en>Destroys the validator widget.</en>
+        <ja>検証コントロール ウィジェットを破棄します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igValidator("destroy");
+		 ]]></codeSamples>
+    </method>
+    <method name="getErrorMessages">
+      <description>
+        <en>Gets all current error messages for invalid field(s). Note that this method does not valdiate and states and messages are only updated on validation, so<![CDATA[<br/>]]>			this can be used on formValidated event or after validate/isValid method calls.</en>
+        <ja>無効なフィールドのすべての現在のエラー メッセージを取得します。このメソッドが検証を実行せずに、状態およびメッセージが検証のみで更新されるため、<![CDATA[<br/>]]>formValidated イベントまたは validate/isValid メソッド呼び出しの後にこれを使用できます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var getErrorMessages = $(".selector").igValidator("getErrorMessages","#field1");
+			 ]]></codeSamples>
+      <param name="field" type="object" optional="true">
+        <en>			Optional field object, selector or zero-based index for a single field to get error message for.</en>
+        <ja>エラー メッセージを取得する単一のフィールドのオプションのフィールド オブジェクト、セレクター、または 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="array">
+        <en>			An array of all current error messages.</en>
+        <ja>すべての現在のエラー メッセージの配列。</ja>
+      </returns>
+    </method>
+    <method name="hide">
+      <description>
+        <en>Hide any possible message(s) (either messageTarget or igNotifier).<![CDATA[<br/>]]>			Note: When the validator has a fields colleciton, not passing a field will hide messages on all fields.</en>
+        <ja>messageTarget または igNotifier の可能なメッセージを非表示にします。<![CDATA[<br/>]]>注: validator がフィールド コレクションを持つ場合、フィールドを渡さない場合、すべてのフィールドでメッセージを非表示にします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igValidator("hide");
+			 ]]></codeSamples>
+      <param name="field" type="object" optional="true">
+        <en>			Optional field object, its selector or zero-based index to hide message for.</en>
+        <ja>メッセージを非表示するオプションのフィールド オブジェクト、セレクター、または 0 から始まるインデックス。</ja>
+      </param>
+    </method>
+    <method name="isMessageDisplayed">
+      <description>
+        <en>Check for currently displayed message(s). Takes an optional field.<![CDATA[<br/>]]>			Note: When the validator has a fields colleciton, not passing a field will return a cumulative true even if just one field has a visible message.</en>
+        <ja>表示されているメッセージがあるかどうかを確認します。オプション フィールドを使用します。<![CDATA[<br/>]]>注: validator がフィールド コレクションを持つ場合、フィールドを渡さない場合、単一のフィールドのみに表示されるメッセージがあっても true を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+				var isMessageDisplayed = $(".selector").igValidator("isMessageDisplayed","#field1");
+			 ]]></codeSamples>
+      <param name="field" type="object" optional="true">
+        <en>			Optional field object, selector or zero-based index for a single field to get error message for.</en>
+        <ja>エラー メッセージを取得する単一のフィールドのオプションのフィールド オブジェクト、セレクター、または 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="bool">
+        <en>			True if there is a currently visible message.</en>
+        <ja>現在表示されているメッセージがある場合は True。</ja>
+      </returns>
+    </method>
+    <method name="isValid">
+      <description>
+        <en>Trigger validation but do not display error messages.</en>
+        <ja>検証をトリガーしますがエラー メッセージを表示しません。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			var isValid = $(".selector").igValidator("isValid");
+		 ]]></codeSamples>
+      <param name="field" type="object" optional="true">
+        <en>			Optional field object, its selector or zero-based index to check. Only has effect with fields collection and skips other fields.</en>
+        <ja>確認するオプションのフィールド オブジェクト、セレクター、または 0 から始まるインデックス。フィールド コレクションの場合にのみ有効で他のフィールドはスキップします。</ja>
+      </param>
+      <returns returnType="bool">
+        <en>			True if the field(s) passed all checks.</en>
+        <ja>フイールドがすべての検証を通過した場合は True。</ja>
+      </returns>
+    </method>
+    <method name="notifier">
+      <description>
+        <en>Gets the notifier for the igValidator or for a single filed.</en>
+        <ja>igValidator または単一のフィールドの notifier を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			var notifier = $(".selector").igValidator("notifier");
+		 ]]></codeSamples>
+      <param name="field" type="object" optional="true">
+        <en>			Optional field object, its selector or zero-based index to get notifier for.</en>
+        <ja>notifier を取得するオプションのフィールド オブジェクト、セレクター、または 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="object">
+        <en>			Reference to igNotifier or null on incorect field.</en>
+        <ja>igNotifier への参照、または無効なフィールドの場合は null。</ja>
+      </returns>
+    </method>
+    <method name="removeField">
+      <description>
+        <en>Removes an input from the fields collection.</en>
+        <ja>フィールド コレクションから入力を削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igValidator("removeField","#input1");
+		 ]]></codeSamples>
+      <param name="field" type="object" optional="false">
+        <en>			The field object to remove, its zero-based index or selector.</en>
+        <ja>削除されるフィールド オブジェクト、そのゼロから始まるインデックス、またはセレクター。</ja>
+      </param>
+    </method>
+    <method name="updateField">
+      <description>
+        <en>Updates a field in the validator collection. Used to reinitialize field in case a control has been created after the validator or to pass in new options.</en>
+        <ja>検証コントロール コレクションのフィールドを更新します。コントロールが validator の後に作成された場合にフィールドを再初期化するか、新しいオプションを渡すために使用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			var newOptions = {
+				required: true,
+				number: true,
+				onblur: false
+			};
+
+			$(".selector").igValidator("updateField","#input1", newOptions);
+		 ]]></codeSamples>
+      <param name="field" type="object" optional="false">
+        <en>			The field object to update, its zero-based index or selector.</en>
+        <ja>更新されるフィールド オブジェクト、そのゼロから始まるインデックス、またはセレクター。</ja>
+      </param>
+      <param name="fieldOptions" type="object" optional="true">
+        <en>			New options to apply to the field.</en>
+        <ja>フィールドに適用される新しいオプション。</ja>
+      </param>
+    </method>
+    <method name="validate">
+      <description>
+        <en>Trigger validation and show errors for invalid fields.</en>
+        <ja>検証をトリガーし、無効なフィールドでエラーを表示します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+			var validate = $(".selector").igValidator("validate");
+		 ]]></codeSamples>
+      <param name="field" type="object" optional="true">
+        <en>			Optional field object, its selector or zero-based index to check. Only has effect with fields collection and skips other fields.</en>
+        <ja>				検証されるオプションのフィールド オブジェクト。フィールド コレクションの場合にのみ有効で他のフィールドはスキップします。</ja>
+      </param>
+      <returns returnType="bool">
+        <en>			True if the field(s) passed all checks.</en>
+        <ja>				フイールドがすべての検証を通過した場合は True。</ja>
+      </returns>
+    </method>
+  </methods>
+</widget>

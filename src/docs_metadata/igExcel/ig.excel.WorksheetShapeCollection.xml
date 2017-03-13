@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetShapeCollection" version="">
+  <overview>
+    <en>
+      <description><![CDATA[A collection of <a href="ig.excel.WorksheetShape.html">WorksheetShape</a> instances in a <a href="ig.excel.WorksheetShapeCollection.html#methods:worksheet">WorksheetShapeCollection.worksheet</a> 
+    or <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a>.]]></description>
+      <seealsos />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.WorksheetShapeCollection.html#methods:worksheet">WorksheetShapeCollection.worksheet</a> 
+    または <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a>  に含まれる <a href="ig.excel.WorksheetShape.html">WorksheetShape</a> インスタンスのコレクション。]]></description>
+      <seealsos />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="0">
+      <description>
+        <en>Adds a predefined shape to the collection with the specified bounds.</en>
+        <ja>定義済みの形状を、指定した境界線を持つコレクションに追加します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>worksheet is null.</en>
+          <ja>ワークシートは null です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[shapeType is not defined in the <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> enumeration.]]></en>
+          <ja><![CDATA[shapeType が <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shapeType" type="ig.excel.PredefinedShapeType" optional="false">
+        <en>The type of shape to add to the collection.</en>
+        <ja>コレクションに追加する形状のタイプ。</ja>
+      </param>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">
+        <en><![CDATA[The <a href="ig.excel.WorksheetShapeCollection.html#methods:worksheet">WorksheetShapeCollection.worksheet</a> to which the boundsInTwips relate.]]></en>
+        <ja><![CDATA[boundsInTwips の関連先の <a href="ig.excel.WorksheetShapeCollection.html#methods:worksheet">WorksheetShapeCollection.worksheet</a>。]]></ja>
+      </param>
+      <param name="boundsInTwips" type="object" optional="false">
+        <en>The bounds of the shape on the worksheet in twips (1/20th of a point). This can be an object with numeric values for properties 'x', 'y', 'width', and 'height' or 'left', 'top', 'right', and 'bottom' such as { x: 1, y: 2, width: 100, height: 200 }.</en>
+        <ja>トゥイップ (ポイントの 1/20) 単位の、 ワークシートの形状の境界。 数値を持つ 'x'、'y'、'width'、および 'height'、または 'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。例: { x: 1, y: 2, width: 100, height: 200 }。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetShape">
+        <en><![CDATA[A <a href="ig.excel.WorksheetShape.html">WorksheetShape</a>-derived instance representing the predefined shape.]]></en>
+        <ja><![CDATA[定義済みの図形を表す、<a href="ig.excel.WorksheetShape.html">WorksheetShape</a> から派生したインスタンス。]]></ja>
+      </returns>
+    </method>
+    <method name="add" overloadId="1">
+      <description>
+        <en>Adds a predefined shape to the collection with the specified anchors.</en>
+        <ja>定義済みの形状を、指定したアンカーを持つコレクションに追加します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[shapeType is not defined in the <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> enumeration.]]></en>
+          <ja><![CDATA[shapeType が <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>topLeftCornerCell or bottomRightCornerCell is null.</en>
+          <ja>topLeftCornerCell または bottomRightCornerCell は null です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>topLeftCornerCell and bottomRightCornerCell belong to different worksheets or a worksheet other 
+    than the worksheet to which this collection belongs.</en>
+          <ja>topLeftCornerCell および bottomRightCornerCell は、異なるワークシートか、このコレクションが属するワークシートとは別のワークシートに属しています。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shapeType" type="ig.excel.PredefinedShapeType" optional="false">
+        <en>The type of shape to add to the collection.</en>
+        <ja>コレクションに追加する形状のタイプ。</ja>
+      </param>
+      <param name="topLeftCornerCell" type="ig.excel.WorksheetCell" optional="false">
+        <en>The cell where the top-left corner of the shape resides.</en>
+        <ja>形状の左上角の置かれるセル。</ja>
+      </param>
+      <param name="topLeftCornerPosition" type="object" optional="false">
+        <en>The position in the topLeftCornerCell of the shape's top-left corner,
+    expressed in percentages. This can be an object with numeric values for properties 'x' and 'y', such as { x: 1, y: 2 }.</en>
+        <ja>パーセントで表される、形状の左上隅の topLeftCornerCell での位置。 これは、'x' および 'y' プロパティで数値があるオブジェクトです。例: { x: 1, y: 2 }。</ja>
+      </param>
+      <param name="bottomRightCornerCell" type="ig.excel.WorksheetCell" optional="false">
+        <en>The cell where the bottom-right corner of the shape resides.</en>
+        <ja>形状の右下角の置かれるセル。</ja>
+      </param>
+      <param name="bottomRightCornerPosition" type="object" optional="false">
+        <en>the position in the bottomRightCornerCell of the shape's bottom-right 
+    corner, expressed in percentages. This can be an object with numeric values for properties 'x' and 'y', such as { x: 1, y: 2 }.</en>
+        <ja>パーセントで表される、形状の右下隅の bottomRightCornerCell での位置。 これは、'x' および 'y' プロパティで数値があるオブジェクトです。例: { x: 1, y: 2 }。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetShape">
+        <en><![CDATA[A <a href="ig.excel.WorksheetShape.html">WorksheetShape</a>-derived instance representing the predefined shape.]]></en>
+        <ja><![CDATA[定義済みの図形を表す、<a href="ig.excel.WorksheetShape.html">WorksheetShape</a> から派生したインスタンス。]]></ja>
+      </returns>
+    </method>
+    <method name="add" overloadId="2">
+      <description>
+        <en>Adds a predefined shape to the collection with the specified bounds.</en>
+        <ja>定義済みの形状を、指定した境界線を持つコレクションに追加します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[This shapes collection belongs to a <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> which isn't placed on a Worksheet yet. In this case,
+    call <a href="ig.excel.WorksheetShapeCollection.html#methods:add.0">WorksheetShapeCollection.add</a> instead and specify the Worksheet where the group will be added.]]></en>
+          <ja><![CDATA[この形状コレクションは、まだワークシートに配置されていない <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> に属します。この場合、代わりに <a href="ig.excel.WorksheetShapeCollection.html#methods:add.0">WorksheetShapeCollection.add</a> を呼び出し、グループが追加されるワークシートを指定します。]]></ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[shapeType is not defined in the <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> enumeration.]]></en>
+          <ja><![CDATA[shapeType が <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shapeType" type="ig.excel.PredefinedShapeType" optional="false">
+        <en>The type of shape to add to the collection.</en>
+        <ja>コレクションに追加する形状のタイプ。</ja>
+      </param>
+      <param name="boundsInTwips" type="object" optional="false">
+        <en><![CDATA[The bounds of the shape on the <a href="ig.excel.WorksheetShapeCollection.html#methods:worksheet">WorksheetShapeCollection.worksheet</a> in twips (1/20th of a point). This can be an object with numeric values for properties 'x', 'y', 'width', and 'height' or 'left', 'top', 'right', and 'bottom' such as { x: 1, y: 2, width: 100, height: 200 }.]]></en>
+        <ja><![CDATA[トゥイップ (ポイントの 1/20) 単位の、<a href="ig.excel.WorksheetShapeCollection.html#methods:worksheet">WorksheetShapeCollection.worksheet</a> の形状の境界。 数値を持つ 'x'、'y'、'width'、および 'height'、または 'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。例: { x: 1, y: 2, width: 100, height: 200 }。]]></ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetShape">
+        <en><![CDATA[A <a href="ig.excel.WorksheetShape.html">WorksheetShape</a>-derived instance representing the predefined shape.]]></en>
+        <ja><![CDATA[定義済みの図形を表す、<a href="ig.excel.WorksheetShape.html">WorksheetShape</a> から派生したインスタンス。]]></ja>
+      </returns>
+    </method>
+    <method name="add" overloadId="3">
+      <description>
+        <en>Adds a shape to the collection.</en>
+        <ja>コレクションに形状を追加します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>shape is null.</en>
+          <ja>図形は null。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>shape has already been added to a worksheet or group.</en>
+          <ja>図形は、ワークシートまたはグループにすでに追加されています。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[shape does not have the <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> 
+    or <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> set.]]></en>
+          <ja><![CDATA[図形に <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> または <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> が設定されていません。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[Adding shape to this collection will place it on a different worksheet then either its 
+    TopLeftCornerCell or BottomRightCornerCell or shape is a <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> 
+    and adding it to this collection will create a similar situation for one of its descendant shapes.]]></en>
+          <ja><![CDATA[このコレクションに図形を追加すると、異なるワークシートに配置され、TopLeftCornerCell または BottomRightCornerCell または図形が <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> となり、コレクションにこれを追加すると子孫形状のひとつと同様の状況を作ります。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>shape is a WorksheetShapeGroup and this is the group's collection of shapes.</en>
+          <ja>図形は WorksheetShapeGroup で、これはグループの形状コレクションです。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shape" type="ig.excel.WorksheetShape" optional="false">
+        <en>The shape to add to the collection.</en>
+        <ja>コレクションに追加する形状。</ja>
+      </param>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Clears all shapes from the collection.</en>
+        <ja>このコレクションからすべての形状をクリアします。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>
+        <en>Determines whether a shape is in the collection.</en>
+        <ja>形状がコレクションにあるかどうかを決定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shape" type="ig.excel.WorksheetShape" optional="false">
+        <en>The shape to locate in the collection.</en>
+        <ja>このコレクションで見つけ出す形状。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the shape is found; False otherwise.</en>
+        <ja>形状が見つかった場合は True、そうでなければ False。</ja>
+      </returns>
+    </method>
+    <method name="count">
+      <description>
+        <en>Gets the number of shapes in the collection.</en>
+        <ja>このコレクション内の形状の数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The number of shapes in the collection.</en>
+        <ja>このコレクション内の形状の数。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en>Gets the shape at the specified index in the collection.</en>
+        <ja>指定したインデックスにある、コレクション内の形状を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a>.]]></en>
+          <ja><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the shape to get.</en>
+        <ja>取得する形状の 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetShape">
+        <en>The shape at the specified index.</en>
+        <ja>指定されたインデックスにある形状。</ja>
+      </returns>
+    </method>
+    <method name="remove">
+      <description>
+        <en>Removes the specified shape from the collection.</en>
+        <ja>指定した形状をコレクションから削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shape" type="ig.excel.WorksheetShape" optional="false">
+        <en>The shape to remove from the collection.</en>
+        <ja>コレクションから削除する形状。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the shape was successfully removed from the collection; 
+    False if the shape did not exist in the collection.</en>
+        <ja>形状がコレクションから問題なく削除された場合は True、形状がコレクションに存在しなかった場合は False。</ja>
+      </returns>
+    </method>
+    <method name="removeAt">
+      <description>
+        <en>Removes the shape at the specified index from the collection.</en>
+        <ja>指定したインデックスにある形状をコレクションから削除します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a>.]]></en>
+          <ja><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The index of the shape to remove from the collection.</en>
+        <ja>コレクションから削除する形状のインデックス。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

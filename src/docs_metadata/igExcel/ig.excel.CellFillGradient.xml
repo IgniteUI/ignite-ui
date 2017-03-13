@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CellFillGradient" version="">
+  <overview>
+    <en>
+      <description>Abstract base class for a gradient fill of a cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+        <seealso type="ig.excel.CellFillLinearGradient" />
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セルのグラデーション塗りつぶしを表す抽象基本クラス。</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+        <seealso type="ig.excel.CellFillLinearGradient" />
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="equals">
+      <description>
+        <en><![CDATA[Determines whether the <a href="ig.excel.CellFillGradient.html">CellFillGradient</a> is equal to the specified object.]]></en>
+        <ja><![CDATA[<a href="ig.excel.CellFillGradient.html">CellFillGradient</a> が指定されたオブジェクトと等しいかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The object to test for equality.</en>
+        <ja>等しいかどうかをテストするためのオブジェクト。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the object is equal to this instance; False otherwise.</en>
+        <ja>指定したオブジェクトがこのインスタンスと等しい場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Gets the hash code for the <a href="ig.excel.CellFillGradient.html">CellFillGradient</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.CellFillGradient.html">CellFillGradient</a> のハッシュ コードを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>A number which can be used to hash this instance.</en>
+        <ja>このインスタンスのハッシュに使用できる数値。</ja>
+      </returns>
+    </method>
+    <method name="stops">
+      <description>
+        <en>Gets the read-only collection of gradient stops which describe the color transitions and their positions within the gradient.</en>
+        <ja>グラデーションの色遷移と配置を記述する読み取り専用のグラデーション境界コレクションを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,191 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.OpenPackagingNonConformanceExceptionReason" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Constants which define the reason that a OpenPackagingNonConformanceException was thrown.</description>
+      <seealsos />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>OpenPackagingNonConformanceException がスローされた理由を定義する定数。</description>
+      <seealsos />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="containsDublinCoreRefinements" type="ig.excel.OpenPackagingNonConformanceExceptionReason" isStatic="true" defValue="2">
+      <description>
+        <en>The IPackagePart in a IPackage is determined to be  the core properties
+    relationship for the package, and that IPackagePart is found to contain
+    refinements to Dublin Core elements other than the 'dcterms:created' and
+    'dcterms:modified' elements.</en>
+        <ja>IPackage の IPackagePart は、パッケージのコア プロパティ関係であると確定されます。IPackagePart が、'dcterms:created' や 'dcterms:modified' 要素以外の Dublin Core 要素への洗練を含むことが分かります。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    As stipulated in Annex H, Part 4 of
+    'Office Open XML Part 2 - Open Packaging Conventions':<br></br>
+    
+    "Producers shall not create a document element that contains refinements to
+    the Dublin Core elements, except for the two specified in the schema: dcterms:created
+    and dcterms:modified. Consumers shall consider a document element that violates this
+    constraint to be an error."
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    'Office Open XML Part 2 - Open Packaging Conventions' の Annex H、パート 4 では次のように規定されています。<br></br>
+            
+            「プロデューサーは、Dublin Core 要素への洗練を含むドキュメント要素を作成してはいけません (スキーマで指定された dcterms:created と dcterms:modified の 2 つを除く)。コンシューマーは、この制約に違反するドキュメント要素をエラーと見なします。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="containsXmlLanguageAttribute" type="ig.excel.OpenPackagingNonConformanceExceptionReason" isStatic="true" defValue="3">
+      <description>
+        <en>The IPackagePart in a IPackage is determined to be  the core properties
+    relationship for the package, and that IPackagePart is found to contain
+    an element which contains the xml:lang attribute.</en>
+        <ja>IPackage の IPackagePart は、パッケージのコア プロパティ関係であると確定されます。IPackagePart に xml:lang 属性を含む要素を含むことが分かります。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    As stipulated in Annex H, Part 4 of
+    'Office Open XML Part 2 - Open Packaging Conventions':<br></br>
+    
+    "Producers shall not create a document element that contains the xml:lang
+    attribute. Consumers shall consider a document element that violates this
+    constraint to be an error."
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    'Office Open XML Part 2 - Open Packaging Conventions' の Annex H、パート 4 では次のように規定されています。<br></br>
+            
+            「プロデューサーは、xml:lang 属性を含むドキュメント要素を作成してはいけません。コンシューマーは、この制約に違反するドキュメント要素をエラーと見なします。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="duplicatePartName" type="ig.excel.OpenPackagingNonConformanceExceptionReason" isStatic="true" defValue="6">
+      <description>
+        <en>A loaded IPackagePart has the same name as an existing one.</en>
+        <ja>IPackagePart は、既存する部品と同じ名前を持ちます。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    As stipulated in section 8.1.1.2 of
+    'Office Open XML Part 2 - Open Packaging Conventions':<br></br>
+    
+    "Part name equivalence is determined by comparing part names as case-insensitive
+    ASCII strings. Packages shall not contain equivalent part names and package
+    implementers shall neither create nor recognize packages with equivalent part
+    names."
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    'Office Open XML Part 2 - Open Packaging Conventions' の 8.1.1 項 2 条では次のように規定されています。<br></br>
+            
+            「部分名の等価は、大文字と小文字を区別しない ASCII 文字列として部分名を比較して決定されます。パッケージは等しい部分名を含みません。またパッケージ インプリメンターはパッケージを作成したり、同じ部分名を認識しません。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="none" type="ig.excel.OpenPackagingNonConformanceExceptionReason" isStatic="true" defValue="0">
+      <description>
+        <en>Undefined; used for variable initialization.</en>
+        <ja>未定義。変数の初期化に使用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="usesMarkupCompatibilityNamespace" type="ig.excel.OpenPackagingNonConformanceExceptionReason" isStatic="true" defValue="1">
+      <description>
+        <en>The IPackagePart in a IPackage is determined to be the core properties 
+    relationship for the package, and that IPackagePart is found to contain
+    references to the Markup Compatibility namespace.</en>
+        <ja>IPackage の IPackagePart は、パッケージのコア プロパティ関係であると確定されます。IPackagePart に Markup Compatibility 名前空間への参照を含むことが分かります。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    As stipulated in Annex H, Part 4 of
+    'Office Open XML Part 2 - Open Packaging Conventions':<br></br>
+    
+    "The format designer shall not specify and the format producer shall not
+    create Core Properties that use the Markup Compatibility namespace as defined
+    in Annex F, “Standard Namespaces and Content Types”. A format consumer shall
+    consider the use of the Markup Compatibility namespace to be an error."
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    'Office Open XML Part 2 - Open Packaging Conventions' の Annex H、パート 4 では次のように規定されています。<br></br>
+            
+            「Annex F、"Standard Namespaces and Content Types" で定義されている通り Markup Compatibility 名前空間を使用するコア プロパティを、フォーマット デザイナーが指定したり、フォーマット プロデューサーが作成してはいけません。」フォーマット コンシューマーは、Markup Compatibility 名前空間の使用をエラーだと見なします。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="xmlContainsDocumentTypeDefinition" type="ig.excel.OpenPackagingNonConformanceExceptionReason" isStatic="true" defValue="5">
+      <description>
+        <en>A loaded IPackagePart is found to contain a DTD (Document Type Definition) declaration.</en>
+        <ja>読み込まれた IPackagePart が、DTD (Document Type Definition - ドキュメント型定義) を含むことが分かります。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    As stipulated in section 8.1.4, paragraph 2 of
+    'Office Open XML Part 2 - Open Packaging Conventions':<br></br>
+    
+    "The XML 1.0 specification allows for the usage of Document Type Definitions (DTDs),
+    which enable Denial of Service attacks, typically through the use of an internal entity
+    expansion technique. As mitigation for this potential threat, DTD declarations shall not
+    be used in the XML markup defined in this Open Packaging specification. IPackage implementers
+    shall enforce this requirement upon creation and retrieval of the XML content and shall treat
+    the presence of DTD declarations as an error."
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    'Office Open XML Part 2 - Open Packaging Conventions' の 8.1.4 項 2 条では次のように規定されています。<br></br>
+            
+            「XML 1.0 仕様では、DTD (Document Type Definitions) の使用を許可します。通常は内部エンティティを展開する技術を使用してサービス拒否攻撃を有効にします。この潜在的脅威の緩和として、DTD 宣言では、この Open Packaging 仕様で定義されている XML マークアップでは使用されません。IPackage インプリメンターは、XML コンテンツの作成および取得時にこの要件を適用します。また DTD 宣言の存在をエラーとして扱います。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="xsiTypeAttributeInvalid" type="ig.excel.OpenPackagingNonConformanceExceptionReason" isStatic="true" defValue="4">
+      <description>
+        <en>The IPackagePart in a IPackage is determined to be  the core properties
+    relationship for the package, and that IPackagePart is found to contain
+    an element which contains the xsi:type attribute, with the exception
+    of the 'dcterms:created' and 'dcterms:modified' elements, for which the
+    attribute is required, and is expected to hold the value 'dcterms:W3CDTF'.</en>
+        <ja>IPackage の IPackagePart は、パッケージでコア プロパティ関係にあると確定されます。IPackagePart では、'dcterms:created' と 'dcterms:modified' 要素の例外がある、属性が必要な値 'dcterms:W3CDTF' を保留すると予想される xsi: タイプ属性を含む要素を含むことが分かります。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    As stipulated in Annex H, Part 4 of
+    'Office Open XML Part 2 - Open Packaging Conventions':<br></br>
+    
+    "Producers shall not create a document element that contains the xsi:type
+    attribute, except for a 'dcterms:created' or 'dcterms:modified' element where
+    the xsi:type attribute shall be present and shall hold the value dcterms:W3CDTF,
+    where dcterms is the namespace prefix of the Dublin Core namespace. Consumers
+    shall consider a document element that violates this constraint to be an error."
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    'Office Open XML Part 2 - Open Packaging Conventions' の Annex H、パート 4 では次のように規定されています。<br></br>
+            
+            「プロデューサーは、xsi:type 属性を含むドキュメント要素を作成してはいけません (dcterms が Dublin Core 名前空間の接頭辞であり、xsi:type 属性が存在し、dcterms:W3CDTF の値を保持する 'dcterms:created' および 'dcterms:modified' 要素を除く)。コンシューマーは、この制約に違反するドキュメント要素をエラーと見なします。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.TriangulationDataSource" version="">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.datachart_core.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.datachart_scatter.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_threading.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.dv_geo.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.geographicmap_core.js</dependency>
+  </dependencies>
+  <options>
+    <option name="settings" type="object" defValue="{}">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="callback" type="function" defValue="null">
+          <description>
+            <en>Callback function to call when data binding is complete.</en>
+            <ja>データ バインドの完了時に呼び出すコールバック関数。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="callee" type="object" defValue="null">
+          <description>
+            <en>Object on which to invoke the callback function.</en>
+            <ja>コールバック関数を呼び出す対象となるオブジェクト。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="id" type="string" defValue="null">
+          <description>
+            <en>The unique identifier.</en>
+            <ja>一意の識別子。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="source" type="string" defValue="null">
+          <description>
+            <en>A Uri specifying the location of the Itf file.</en>
+            <ja>Itf ファイルの場所を指定する Uri。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="triangulationSource" type="string" defValue="null">
+          <description>
+            <en>The TriangulationSource which is typically created after importing the Itf from the Source Uri.</en>
+            <ja>通常は Source Uri から Itf をインポートした後に作成される TriangulationSource。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.TriangulationDataSource" isConstructor="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="converter">
+      <description>
+        <en>Returns the current converter instance.</en>
+        <ja>現在のコンバーター インスタンスを返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">
+        <en>.</en>
+        <ja>			.</ja>
+      </returns>
+    </method>
+    <method name="dataBind">
+      <description>
+        <en>Loads to the current data source.</en>
+        <ja>現在のデータ ソースを読み込みます。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="isBound">
+      <description>
+        <en>Returns true if data is loaded.</en>
+        <ja>データが読み込んでいる場合は True を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">
+        <en>.</en>
+        <ja>			.</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

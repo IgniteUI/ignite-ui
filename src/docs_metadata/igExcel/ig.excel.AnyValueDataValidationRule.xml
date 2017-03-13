@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.AnyValueDataValidationRule" version="">
+  <overview>
+    <en>
+      <description>Represents a data validation rule which allows any value to be set on the target cells.
+    This would be used to provide an input message to the user when the cell was selected.</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>任意の値のターゲット セルへの設定を許可するデータの入力規則ルールを表します。これは、セルが選択されたときにユーザーに入力メッセージを表示するために使用します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.AnyValueDataValidationRule" isConstructor="true">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.AnyValueDataValidationRule.html">AnyValueDataValidationRule</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.AnyValueDataValidationRule.html">AnyValueDataValidationRule</a> インスタンスを作成します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ArrayFormula" version="">
+  <overview>
+    <en>
+      <description>Represents an array formula for a group of cells.</description>
+      <remarks><![CDATA[<p class="body">
+    Array formulas are similar to regular formula in that they have the same grammar. However, array formulas must be set 
+    on a single region of cells only. When the array formula is applied to a region of cells, each cell's 
+    <a href="ig.excel.WorksheetCell.html#methods:formula">Formula</a> property will be the array formula. The 
+    <a href="ig.excel.WorksheetCell.html#methods:formula">Value</a> of each cell cannot be changed unless <a href="ig.excel.ArrayFormula.html#methods:clearCellRange">ArrayFormula.clearCellRange</a> is 
+    called on the array formula or another value is applied to a region of cells which completely contains the array 
+    formula's region.
+    </p>
+    <p class="body">
+    Because the array formula stores the region of the cells to which it is applied in the <a href="ig.excel.ArrayFormula.html#methods:cellRange">ArrayFormula.cellRange</a> property, 
+    the array formula can only be applied to one region of cells.
+    </p>
+    <p class="body">
+    Array formulas are created through Microsoft Excel by selecting a region of cells, entering a formula for
+    that range, and pressing Ctrl+Shift+Enter. This causes the formula of each cell in the region to appear as follows:
+    {=Formula}.
+    </p>
+    <p class="body">
+    See the Microsoft Excel documentation for more information on array formulas.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セルのグループの配列数式を表します。</description>
+      <remarks><![CDATA[<p class="body">
+    配列数式は同じ文法の正規数式に似ています。ただし、配列数式はセルのみのシングル領域に設定される必要があります。配列数式がセルの領域に適用される場合、各セルの <a href="ig.excel.WorksheetCell.html#methods:formula">Formula</a> プロパティは配列数式になります。各セルの <a href="ig.excel.WorksheetCell.html#methods:formula">Value</a> は、<a href="ig.excel.ArrayFormula.html#methods:clearCellRange">ArrayFormula.clearCellRange</a> が配列数式で呼び出されるか、他の値が配列数式の領域を完全に含むセルの領域に適用されない限り変更できません。
+    </p>
+    <p class="body">
+    配列数式はセルの領域を <a href="ig.excel.ArrayFormula.html#methods:cellRange">ArrayFormula.cellRange</a> プロパティに適用されるセルの領域に保存するので、配列数式はセルの 1 つのセルに限って適用できます。
+    </p>
+    <p class="body">
+    配列数式は、セルの領域を選択し、その範囲に対する数式を入力し、Ctrl+Shift+Enter を押して、Microsoft Excel で作成されます。これによって、以下のように領域の各セルの数式が表示されます:
+{=Formula}。
+    </p>
+    <p class="body">
+    数式の詳細は Microsoft Excel のマニュアルを参照してください。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="cellRange">
+      <description>
+        <en>Gets the cells to which the array formula is applied.</en>
+        <ja>配列数式が適用されるセルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If this is null, the formula has not yet been applied.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これが null の場合、数式は未だ適用されていません。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetRegion">
+        <en>The cells to which the array formula is applied.</en>
+        <ja>配列数式が適用されるセル。</ja>
+      </returns>
+    </method>
+    <method name="clearCellRange">
+      <description>
+        <en>Removes this array formula as the formula for the cells to which it was applied.</en>
+        <ja>この配列数式を適用されたセルの数式として削除します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    After this method returns, the <a href="ig.excel.ArrayFormula.html#methods:cellRange">ArrayFormula.cellRange</a> will be null.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このメソッドが返した後は、<a href="ig.excel.ArrayFormula.html#methods:cellRange">ArrayFormula.cellRange</a> は null になります。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="parse" isStatic="true" overloadId="0">
+      <description>
+        <en>Parses the specified formula value and returns the array formula which was created from it.</en>
+        <ja>指定した数式値を解析し、それから作成した配列数式を返します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>value is null or empty.</en>
+          <ja>値は null または空です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.excel.FormulaParseException">
+          <en>value is not a valid formula.</en>
+          <ja>値は有効な数式ではありません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>The string which defines the array formula to parse.</en>
+        <ja>解析するための配列数式を定義する文字列。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to interpret cell references in the array formula.</en>
+        <ja>配列数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+      <returns returnType="ig.excel.ArrayFormula">
+        <en><![CDATA[An <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> instance which represents the array formula value specified.]]></en>
+        <ja><![CDATA[指定した配列数式値を表す <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> インスタンス。]]></ja>
+      </returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="2">
+      <description>
+        <en>Parses the specified formula value and returns the array formula which was created from it.</en>
+        <ja>指定した数式値を解析し、それから作成した配列数式を返します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>value is null or empty.</en>
+          <ja>値は null または空です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[fileFormat is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></en>
+          <ja><![CDATA[fileFormat が <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.excel.FormulaParseException">
+          <en>value is not a valid formula.</en>
+          <ja>値は有効な数式ではありません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>The string which defines the array formula to parse.</en>
+        <ja>解析するための配列数式を定義する文字列。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to interpret cell references in the array formula.</en>
+        <ja>配列数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+      <param name="fileFormat" type="ig.excel.WorkbookFormat" optional="false">
+        <en>The file format to use when parsing the array formula. This will be used to determine certain limits which are format dependant.</en>
+        <ja>配列数式解析の時に使用するファイル形式です。形式に依存する制約を決定するのに使用されます。</ja>
+      </param>
+      <returns returnType="ig.excel.ArrayFormula">
+        <en><![CDATA[An <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> instance which represents the array formula value specified.]]></en>
+        <ja><![CDATA[指定した配列数式値を表す <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> インスタンス。]]></ja>
+      </returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="3">
+      <description>
+        <en>Parses the specified formula value and returns the array formula which was created from it.</en>
+        <ja>指定した数式値を解析し、それから作成した配列数式を返します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>value is null or empty.</en>
+          <ja>値は null または空です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[fileFormat is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></en>
+          <ja><![CDATA[fileFormat が <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.excel.FormulaParseException">
+          <en>value is not a valid formula.</en>
+          <ja>値は有効な数式ではありません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>The string which defines the array formula to parse.</en>
+        <ja>解析するための配列数式を定義する文字列。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to interpret cell references in the array formula.</en>
+        <ja>配列数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+      <param name="fileFormat" type="ig.excel.WorkbookFormat" optional="false">
+        <en>The file format to use when parsing the array formula. This will be used to determine certain limits which are format dependant.</en>
+        <ja>配列数式解析の時に使用するファイル形式です。形式に依存する制約を決定するのに使用されます。</ja>
+      </param>
+      <param name="culture" type="string" optional="false">
+        <en>The culture used to parse the formula.</en>
+        <ja>数式を解析するために使用されるカルチャー。</ja>
+      </param>
+      <returns returnType="ig.excel.ArrayFormula">
+        <en><![CDATA[An <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> instance which represents the array formula value specified.]]></en>
+        <ja><![CDATA[指定した配列数式値を表す <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> インスタンス。]]></ja>
+      </returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="4">
+      <description>
+        <en>Parses the specified formula value and returns the array formula which was created from it.</en>
+        <ja>指定した数式値を解析し、それから作成した配列数式を返します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>value is null or empty.</en>
+          <ja>値は null または空です。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+        <exception name="ig.excel.FormulaParseException">
+          <en>value is not a valid formula.</en>
+          <ja>値は有効な数式ではありません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>The string which defines the array formula to parse.</en>
+        <ja>解析するための配列数式を定義する文字列。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>The mode used to interpret cell references in the array formula.</en>
+        <ja>配列数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+      <param name="culture" type="string" optional="false">
+        <en>The culture used to parse the formula.</en>
+        <ja>数式を解析するために使用されるカルチャー。</ja>
+      </param>
+      <returns returnType="ig.excel.ArrayFormula">
+        <en><![CDATA[An <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> instance which represents the array formula value specified.]]></en>
+        <ja><![CDATA[指定した配列数式値を表す <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> インスタンス。]]></ja>
+      </returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,797 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetShape" version="">
+  <overview>
+    <en>
+      <description>Abstract base class for all shapes (atomic or compound) in a worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    Atomic shapes are singular shape entities, such as an image, a polygon, or text.
+    Compound shapes are groupings of shapes, and are represented by <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a>
+    instances.
+    </p>
+    <p class="body">
+    Currently, not all shape information is customizable (such as shape rotation).  However,
+    for round-tripping purposes, when a shape is loaded from an Excel file, this 
+    information in maintained with the shape.  See <a href="ig.excel.WorksheetShape.html#methods:clearUnknownData">WorksheetShape.clearUnknownData</a> for more
+    information about unsupported data.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ワークシートのすべての形状（アトミックまたは複合）の抽象基本クラス。</description>
+      <remarks><![CDATA[<p class="body">
+    アトミック形状は、画像、ポリゴン、またはテキストなどの単一の形状エンティティです。
+    複合形状は形状のグループで、<a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> インスタンスによって表されます。
+    </p>
+    <p class="body">
+    現在、すべての形状情報（形状の回転など）はカスタマイズできません。ただし、往復させる目的のため、形状は Excel ファイルから読み込むと、この情報は形状で保持されます。サポートされていないデータについての詳細は、<a href="ig.excel.WorksheetShape.html#methods:clearUnknownData">WorksheetShape.clearUnknownData</a> を参照してください。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="bottomRightCornerCell" overloadId="0">
+      <description>
+        <en>Gets the cell where the bottom-right corner of the shape resides.</en>
+        <ja>形状の右下角の置かれるセルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This anchor cell, along with the <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a>, determines where the shape will be
+    positioned on the worksheet.  In addition, the <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerPosition.0">WorksheetShape.bottomRightCornerPosition</a> and 
+    <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerPosition.0">WorksheetShape.topLeftCornerPosition</a> properties allow for finer control of the shape's position.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このアンカー セルは、<a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> と共に、形状がワークシートに配置される場所を決定します。さらに、<a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerPosition.0">WorksheetShape.bottomRightCornerPosition</a> および <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerPosition.0">WorksheetShape.topLeftCornerPosition</a> プロパティによって、形状の位置の詳細な制御ができます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerPosition" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerPosition" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is a cell whose worksheet is not the same as this shape's worksheet.</en>
+          <ja>指定した値は、ワークシートがこの形状のワークシートと同じではないセルです。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null and this shape already exists on a worksheet or group.</en>
+          <ja>指定した値は null で、この形状はすでにワークシートまたはグループに存在します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCell">
+        <en>The cell where the bottom-right corner of the shape resides.</en>
+        <ja>形状の右下角の置かれるセル。</ja>
+      </returns>
+    </method>
+    <method name="bottomRightCornerCell" overloadId="1">
+      <description>
+        <en>Sets the cell where the bottom-right corner of the shape resides.</en>
+        <ja>形状の右下角の置かれるセルを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This anchor cell, along with the <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a>, determines where the shape will be
+    positioned on the worksheet.  In addition, the <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerPosition.0">WorksheetShape.bottomRightCornerPosition</a> and 
+    <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerPosition.0">WorksheetShape.topLeftCornerPosition</a> properties allow for finer control of the shape's position.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このアンカー セルは、<a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> と共に、形状がワークシートに配置される場所を決定します。さらに、<a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerPosition.0">WorksheetShape.bottomRightCornerPosition</a> および <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerPosition.0">WorksheetShape.topLeftCornerPosition</a> プロパティによって、形状の位置の詳細な制御ができます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerPosition" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerPosition" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is a cell whose worksheet is not the same as this shape's worksheet.</en>
+          <ja>指定した値は、ワークシートがこの形状のワークシートと同じではないセルです。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null and this shape already exists on a worksheet or group.</en>
+          <ja>指定した値は null で、この形状はすでにワークシートまたはグループに存在します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCell" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.WorksheetCell">
+        <en>The cell where the bottom-right corner of the shape resides.</en>
+        <ja>形状の右下角の置かれるセル。</ja>
+      </returns>
+    </method>
+    <method name="bottomRightCornerPosition" overloadId="0">
+      <description>
+        <en><![CDATA[Gets the position in the <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> of the shape's bottom-right corner,
+    expressed in percentages.]]></en>
+        <ja><![CDATA[パーセントで表される、形状の右下隅の <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> での位置。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    These percentages are expressed as distance across the associated dimension of the cell, starting at the 
+    top-left corner of the cell.  For example, (0.0, 0.0) represents the top-left corner of the cell, whereas
+    (100.0, 100.0) represents the bottom-right corner of the cell.  (50.0, 10.0) would represent the location 
+    in the cell which is centered horizontally, and a tenth of the way down from the top.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これらのパーセントは、セルの左上角から開始するセルの関連する寸法の距離として表されます。たとえば、(0.0, 0.0) はセルの左上角を表し、(100.0, 100.0) はセルの右下角を表します。(50.0, 10.0) は、水平方向にセンタリングされ、上から 10% 下に移動されたセルの位置を表します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerPosition" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>Either coordinate of the value assigned is outside the range of 0.0 to 100.0.</en>
+          <ja>指定した値の座標は 0.0 から 100.0 の範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">
+        <en>The position in the bottom-right corner cell of the shape's bottom-right corner. This will be an object with numeric values for properties 'x' and 'y'.</en>
+        <ja>形状の右下角の右下角セルの位置。 これは、'x' および 'y' プロパティで数値があるオブジェクトです。</ja>
+      </returns>
+    </method>
+    <method name="bottomRightCornerPosition" overloadId="1">
+      <description>
+        <en><![CDATA[Sets the position in the <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> of the shape's bottom-right corner,
+    expressed in percentages.]]></en>
+        <ja><![CDATA[パーセントで表される、形状の右下隅の <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> での位置。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    These percentages are expressed as distance across the associated dimension of the cell, starting at the 
+    top-left corner of the cell.  For example, (0.0, 0.0) represents the top-left corner of the cell, whereas
+    (100.0, 100.0) represents the bottom-right corner of the cell.  (50.0, 10.0) would represent the location 
+    in the cell which is centered horizontally, and a tenth of the way down from the top.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これらのパーセントは、セルの左上角から開始するセルの関連する寸法の距離として表されます。たとえば、(0.0, 0.0) はセルの左上角を表し、(100.0, 100.0) はセルの右下角を表します。(50.0, 10.0) は、水平方向にセンタリングされ、上から 10% 下に移動されたセルの位置を表します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerPosition" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>Either coordinate of the value assigned is outside the range of 0.0 to 100.0.</en>
+          <ja>指定した値の座標は 0.0 から 100.0 の範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en>This can be an object with numeric values for properties 'x' and 'y', such as { x: 1, y: 2 }.</en>
+        <ja>これは、'x' および 'y' プロパティで数値があるオブジェクトです。例: { x: 1, y: 2 }。</ja>
+      </param>
+      <returns returnType="object">
+        <en>The position in the bottom-right corner cell of the shape's bottom-right corner. This will be an object with numeric values for properties 'x' and 'y'.</en>
+        <ja>形状の右下角の右下角セルの位置。これは、'x' および 'y' プロパティで数値があるオブジェクトです。</ja>
+      </returns>
+    </method>
+    <method name="clearUnknownData">
+      <description>
+        <en>Clears the cached unknown shape data which was read in from a parsed excel file.</en>
+        <ja>解析された Excel ファイルからのリードインであったキャッシュされた不明な形状データをクリアします。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This method will only be needed until all shape information is supported and customizable.
+    After all shape data can be controlled, this method will become obsolete. Currently, all
+    unsupported data will be stored with the shape for round-tripping purposes.  For example, 
+    if an Excel file with complex and unsupported shapes is loaded into a 
+    <a href="ig.excel.Workbook.html">Workbook</a> instance, some cell values are changed, and it is saved to
+    the same file, the complex shapes will still exist in the workbook.  However, if a
+    loaded shape needs to be modified before it is saved back, this method
+    allows for that unsupported data to be removed while all supported data is maintained.
+    </p>
+    <p class="note">
+    <B>Note:</B> This method only clears unsupported data.  In future versions of the product, 
+    as more shape data is supported, this method will have different effects on the shape, 
+    until eventually all data is supported and this method will have no effect on the shape.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このメソッドは、すべての形状情報がサポートされカスタマイズ可能であるまで必要になるだけです。
+    すべての形状データが制御可能となった後、このメソッドは不要になります。現在、すべてのサポートされていないデータは、往復の目的のために形状で保存されます。たとえば、複雑でサポートされていない形状を持つ Excel ファイルが <a href="ig.excel.Workbook.html">Workbook</a> インスタンスに読み込みされると、一部のセル値は変更され、同じファイルに保存され、複雑な形状はワークブックに存在します。ただし、保存される前に読み込みされた形状が変更される必要がある場合、このメソッドによって、すべてのサポートされるデータを保持しながら、サポートされていないデータを削除できます。
+    </p>
+    <p class="note">
+    <B>注:</B>  このメソッドはサポートされていないデータのみをクリアします。製品の将来のバージョンでは、より多くの形状データがサポートされ、このメソッドは形状に異なる影響を及ぼし、最終的にすべてのデータがサポートされ、このメソッドは形状に影響を持たなくなります。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[This method is called on an <a href="ig.excel.UnknownShape.html">UnknownShape</a> instance.]]></en>
+          <ja><![CDATA[このメソッドは、<a href="ig.excel.UnknownShape.html">UnknownShape</a> インスタンスで呼び出されます。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="createPredefinedShape" isStatic="true" overloadId="0">
+      <description>
+        <en>Creates a shape which is predefined in Microsoft Excel.</en>
+        <ja>Microsoft Excel で定義済みの図形を作成します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[shapeType is not defined in the <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> enumeration.]]></en>
+          <ja><![CDATA[shapeType が <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shapeType" type="ig.excel.PredefinedShapeType" optional="false">
+        <en>The type of shape to create.</en>
+        <ja>作成する図形のタイプ。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetShape">
+        <en><![CDATA[A <a href="ig.excel.WorksheetShape.html">WorksheetShape</a>-derived instance representing the predefined shape.]]></en>
+        <ja><![CDATA[定義済みの図形を表す、<a href="ig.excel.WorksheetShape.html">WorksheetShape</a> から派生したインスタンス。]]></ja>
+      </returns>
+    </method>
+    <method name="fill" overloadId="0">
+      <description>
+        <en>Gets the fill to use in the background of the shape.</en>
+        <ja>形状の背景に使用する塗りつぶしを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> some shapes, such as connectors or groups, cannot have a fill set. For these shapes, the value on this property
+    will be ignored and lost when the workbook is saved.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> コネクタやグループなどの一部の形状には塗りつぶしセットがありません。これらの形状に関しては、ワークブックの保存時にこのプロパティの値は無視され、失われます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.ShapeFill" method="fromColor" />
+        <seealso type="ig.excel.ShapeFillSolid" />
+        <seealso type="ig.excel.WorksheetShape" method="outline" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ShapeFill">
+        <en><![CDATA[A <a href="ig.excel.ShapeFill.html">ShapeFill</a>-derived instance describing the fill of the shape, or null for no fill.]]></en>
+        <ja><![CDATA[形状の塗りつぶしを説明する <a href="ig.excel.ShapeFill.html">ShapeFill</a> 派生インスタンス、または塗りつぶしがない場合は null。]]></ja>
+      </returns>
+    </method>
+    <method name="fill" overloadId="1">
+      <description>
+        <en>Sets the fill to use in the background of the shape.</en>
+        <ja>形状の背景に使用する塗りつぶしを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> some shapes, such as connectors or groups, cannot have a fill set. For these shapes, the value on this property
+    will be ignored and lost when the workbook is saved.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> コネクタやグループなどの一部の形状には塗りつぶしセットがありません。これらの形状に関しては、ワークブックの保存時にこのプロパティの値は無視され、失われます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.ShapeFill" method="fromColor" />
+        <seealso type="ig.excel.ShapeFillSolid" />
+        <seealso type="ig.excel.WorksheetShape" method="outline" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ShapeFill" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.ShapeFill">
+        <en><![CDATA[A <a href="ig.excel.ShapeFill.html">ShapeFill</a>-derived instance describing the fill of the shape, or null for no fill.]]></en>
+        <ja><![CDATA[形状の塗りつぶしを説明する <a href="ig.excel.ShapeFill.html">ShapeFill</a> 派生インスタンス、または塗りつぶしがない場合は null。]]></ja>
+      </returns>
+    </method>
+    <method name="flippedHorizontally" overloadId="0">
+      <description>
+        <en>Gets the value which indicates whether the shape is flipped horizontally along the vertical center line.</en>
+        <ja>図形が垂直方向の中央線に沿って水平に反転しているかどうかを示す値を取得または設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value is set to True and this shape doesn't allow flipping or rotating, such as a <a href="ig.excel.WorksheetChart.html">WorksheetChart</a>.]]></en>
+          <ja><![CDATA[値は True に設定され、<a href="ig.excel.WorksheetChart.html">WorksheetChart</a> のように、この図形は反転または回転を許可しません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="flippedHorizontally" overloadId="1">
+      <description>
+        <en>Sets the value which indicates whether the shape is flipped horizontally along the vertical center line.</en>
+        <ja>図形が垂直方向の中央線に沿って水平に反転しているかどうかを示す値を設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value is set to True and this shape doesn't allow flipping or rotating, such as a <a href="ig.excel.WorksheetChart.html">WorksheetChart</a>.]]></en>
+          <ja><![CDATA[値は True に設定され、<a href="ig.excel.WorksheetChart.html">WorksheetChart</a> のように、この図形は反転または回転を許可しません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="flippedVertically" overloadId="0">
+      <description>
+        <en>Gets the value which indicates whether the shape is flipped vertically along the horizontal center line.</en>
+        <ja>図形が水平方向の中央線に沿って垂直に反転しているかどうかを示す値を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value is set to True and this shape doesn't allow flipping or rotating, such as a <a href="ig.excel.WorksheetChart.html">WorksheetChart</a>.]]></en>
+          <ja><![CDATA[値は True に設定され、<a href="ig.excel.WorksheetChart.html">WorksheetChart</a> のように、この図形は反転または回転を許可しません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="flippedVertically" overloadId="1">
+      <description>
+        <en>Sets the value which indicates whether the shape is flipped vertically along the horizontal center line.</en>
+        <ja>図形が水平方向の中央線に沿って垂直に反転しているかどうかを示す値を設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value is set to True and this shape doesn't allow flipping or rotating, such as a <a href="ig.excel.WorksheetChart.html">WorksheetChart</a>.]]></en>
+          <ja><![CDATA[値は True に設定され、<a href="ig.excel.WorksheetChart.html">WorksheetChart</a> のように、この図形は反転または回転を許可しません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="getBoundsInTwips" overloadId="0">
+      <description>
+        <en>Gets the bounds of the shape in twips (1/20th of a point).</en>
+        <ja>形状の境界を{\f9 トゥイップで取得します（ポイントの 1/20）。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The bounds returned by this method are only valid with the current configuration of the worksheet.
+    If any rows or columns before or within the shape are resized, these bounds will no longer reflect the 
+    position of the shape.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このメソッドによって返される境界は、ワークシートの現在の構成に限って有効です。
+    形状の前または形状内の行または列のサイズが変更されると、これらの境界は形状の位置を反映しません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="setBoundsInTwips" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> or <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> are null, in which case the shape has no bounds.]]></en>
+          <ja><![CDATA[<a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> または <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> は null で、この場合は形状には境界がありません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">
+        <en>The bounds of the shape on its worksheet. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</en>
+        <ja>ワークシートの形状の境界。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</ja>
+      </returns>
+    </method>
+    <method name="getBoundsInTwips" overloadId="1">
+      <description>
+        <en>Gets the bounds of the shape in twips (1/20th of a point).</en>
+        <ja>形状の境界を{\f9 トゥイップで取得します（ポイントの 1/20）。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The bounds returned by this method are only valid with the current configuration of the worksheet.
+    If any rows or columns before or within the shape are resized, these bounds will no longer reflect the 
+    position of the shape.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このメソッドによって返される境界は、ワークシートの現在の構成に限って有効です。
+    形状の前または形状内の行または列のサイズが変更されると、これらの境界は形状の位置を反映しません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="setBoundsInTwips" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> or <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> are null, in which case the shape has no bounds.]]></en>
+          <ja><![CDATA[<a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> または <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> は null で、この場合は形状には境界がありません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="options" type="ig.excel.PositioningOptions" optional="false">
+        <en>The options to use when getting the bounds of the shape.</en>
+        <ja>図形の境界線を取得するときに使用するオプション。</ja>
+      </param>
+      <returns returnType="object">
+        <en>The bounds of the shape on its worksheet. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</en>
+        <ja>ワークシートの形状の境界。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</ja>
+      </returns>
+    </method>
+    <method name="outline" overloadId="0">
+      <description>
+        <en>Gets the outline to use for the shape.</en>
+        <ja>形状に使用するアウトラインを取得または取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> some shapes, such as comments or groups, cannot have a outline set. For these shapes, the value on this property
+    will be ignored and lost when the workbook is saved.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> コメントやグループなどの一部の形状にはアウトライン セットがありません。これらの形状に関しては、ワークブックの保存時にこのプロパティの値は無視され、失われます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.ShapeOutline" method="fromColorInfo" />
+        <seealso type="ig.excel.ShapeOutlineSolid" />
+        <seealso type="ig.excel.WorksheetShape" method="fill" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ShapeOutline">
+        <en><![CDATA[A <a href="ig.excel.ShapeOutline.html">ShapeOutline</a>-derived instance describing the outline of the shape, or null for no outline.]]></en>
+        <ja><![CDATA[形状のアウトラインを説明する <a href="ig.excel.ShapeOutline.html">ShapeOutline</a> 派生インスタンス、またはアウトラインがない場合は null。]]></ja>
+      </returns>
+    </method>
+    <method name="outline" overloadId="1">
+      <description>
+        <en>Sets the outline to use for the shape.</en>
+        <ja>形状に使用するアウトラインを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> some shapes, such as comments or groups, cannot have a outline set. For these shapes, the value on this property
+    will be ignored and lost when the workbook is saved.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> コメントやグループなどの一部の形状にはアウトライン セットがありません。これらの形状に関しては、ワークブックの保存時にこのプロパティの値は無視され、失われます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.ShapeOutline" method="fromColorInfo" />
+        <seealso type="ig.excel.ShapeOutlineSolid" />
+        <seealso type="ig.excel.WorksheetShape" method="fill" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ShapeOutline" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.ShapeOutline">
+        <en><![CDATA[A <a href="ig.excel.ShapeOutline.html">ShapeOutline</a>-derived instance describing the outline of the shape, or null for no outline.]]></en>
+        <ja><![CDATA[形状のアウトラインを説明する <a href="ig.excel.ShapeOutline.html">ShapeOutline</a> 派生インスタンス、またはアウトラインがない場合は null。]]></ja>
+      </returns>
+    </method>
+    <method name="positioningMode" overloadId="0">
+      <description>
+        <en>Gets the way shapes will be repositioned in excel when cells before or within the shape are resized.</en>
+        <ja>形状の前または形状内のセルのサイズが変更される時に Excel で形状が再配置される方法を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This value will not be saved for shapes contained in a <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a>, which inherit their
+    positioning mode from their parent group.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この値は <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> に含まれる形状のために保存されず、親グループからの配置モードを継承します。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.ShapePositioningMode.html">ShapePositioningMode</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.ShapePositioningMode.html">ShapePositioningMode</a> 列挙体で定義されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ShapePositioningMode">
+        <en>The way shapes will be repositioned in excel when cells before or within the shape are resized.</en>
+        <ja>形状の前または形状内のセルのサイズが変更される時に Excel で形状が再配置される方法。</ja>
+      </returns>
+    </method>
+    <method name="positioningMode" overloadId="1">
+      <description>
+        <en>Sets the way shapes will be repositioned in excel when cells before or within the shape are resized.</en>
+        <ja>形状の前または形状内のセルのサイズが変更される時に Excel で形状が再配置される方法を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This value will not be saved for shapes contained in a <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a>, which inherit their
+    positioning mode from their parent group.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この値は <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> に含まれる形状のために保存されず、親グループからの配置モードを継承します。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.ShapePositioningMode.html">ShapePositioningMode</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.ShapePositioningMode.html">ShapePositioningMode</a> 列挙体で定義されません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ShapePositioningMode" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.ShapePositioningMode">
+        <en>The way shapes will be repositioned in excel when cells before or within the shape are resized.</en>
+        <ja>形状の前または形状内のセルのサイズが変更される時に Excel で形状が再配置される方法。</ja>
+      </returns>
+    </method>
+    <method name="setBoundsInTwips" overloadId="0">
+      <description>
+        <en>Sets the bounds of the shape in twips (1/20th of a point).</en>
+        <ja>形状の境界をトゥイップで設定します（ポイントの　1/20）。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The shape will only be positioned at the specified bounds while the worksheet remains in the current configuration.
+    Depending on the <a href="ig.excel.WorksheetShape.html#methods:positioningMode.0">WorksheetShape.positioningMode</a> of the shape, it may change bounds if any rows or columns before or within the shape are resized.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    形状は指定した境界に限って配置され、ワークシートは現在の構成で維持されます。
+    図形の <a href="ig.excel.WorksheetShape.html#methods:positioningMode.0">WorksheetShape.positioningMode</a> に基づいて、形状の行または列のサイズが変更される場合、境界線を変更する可能性があります。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>worksheet is null.</en>
+          <ja>ワークシートは null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">
+        <en>The worksheet on which the shape should be placed.</en>
+        <ja>形状が配置されるワークシート。</ja>
+      </param>
+      <param name="bounds" type="object" optional="false">
+        <en>The new bounds where the shape should be placed. This can be an object with numeric values for properties 'x', 'y', 'width', and 'height' or 'left', 'top', 'right', and 'bottom' such as { x: 1, y: 2, width: 100, height: 200 }.</en>
+        <ja>形状が配置される新しい境界。 数値を持つ 'x'、'y'、'width'、および 'height'、または 'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。例: { x: 1, y: 2, width: 100, height: 200 }。 </ja>
+      </param>
+    </method>
+    <method name="setBoundsInTwips" overloadId="1">
+      <description>
+        <en>Sets the bounds of the shape in twips (1/20th of a point).</en>
+        <ja>形状の境界をトゥイップで設定します（ポイントの　1/20）。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The shape will only be positioned at the specified bounds while the worksheet remains in the current configuration.
+    Depending on the <a href="ig.excel.WorksheetShape.html#methods:positioningMode.0">WorksheetShape.positioningMode</a> of the shape, it may change bounds if any rows or columns before or within the shape are resized.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    形状は指定した境界に限って配置され、ワークシートは現在の構成で維持されます。
+    図形の <a href="ig.excel.WorksheetShape.html#methods:positioningMode.0">WorksheetShape.positioningMode</a> に基づいて、形状の行または列のサイズが変更される場合、境界線を変更する可能性があります。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>worksheet is null.</en>
+          <ja>ワークシートは null です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">
+        <en>The worksheet on which the shape should be placed.</en>
+        <ja>形状が配置されるワークシート。</ja>
+      </param>
+      <param name="bounds" type="object" optional="false">
+        <en>The new bounds where the shape should be placed. This can be an object with numeric values for properties 'x', 'y', 'width', and 'height' or 'left', 'top', 'right', and 'bottom' such as { x: 1, y: 2, width: 100, height: 200 }.</en>
+        <ja>形状が配置される新しい境界。 数値を持つ 'x'、'y'、'width'、および 'height'、または 'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。例: { x: 1, y: 2, width: 100, height: 200 }。 </ja>
+      </param>
+      <param name="options" type="ig.excel.PositioningOptions" optional="false">
+        <en>The options to use when setting the bounds of the shape.</en>
+        <ja>図形の境界線を設定するときに使用するオプション。</ja>
+      </param>
+    </method>
+    <method name="topLeftCornerCell" overloadId="0">
+      <description>
+        <en>Gets the cell where the top-left corner of the shape resides.</en>
+        <ja>形状の左上角の置かれるセルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This anchor cell, along with the <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a>, determines where the shape will be
+    positioned on the worksheet.  In addition, the <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerPosition.0">WorksheetShape.bottomRightCornerPosition</a> and 
+    <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerPosition.0">WorksheetShape.topLeftCornerPosition</a> properties allow for finer control of the shape's position.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このアンカー セルは、<a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> と共に、形状がワークシートに配置される場所を決定します。さらに、<a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerPosition.0">WorksheetShape.bottomRightCornerPosition</a> および <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerPosition.0">WorksheetShape.topLeftCornerPosition</a> プロパティによって、形状の位置の詳細な制御ができます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerPosition" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerPosition" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is a cell whose worksheet is not the same as this shape's worksheet.</en>
+          <ja>指定した値は、ワークシートがこの形状のワークシートと同じではないセルです。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null and this shape already exists on a worksheet or group.</en>
+          <ja>指定した値は null で、この形状はすでにワークシートまたはグループに存在します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCell">
+        <en>The cell where the top-left corner of the shape resides.</en>
+        <ja>形状の左上角の置かれるセル。</ja>
+      </returns>
+    </method>
+    <method name="topLeftCornerCell" overloadId="1">
+      <description>
+        <en>Sets the cell where the top-left corner of the shape resides.</en>
+        <ja>形状の左上角の置かれるセルを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This anchor cell, along with the <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a>, determines where the shape will be
+    positioned on the worksheet.  In addition, the <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerPosition.0">WorksheetShape.bottomRightCornerPosition</a> and 
+    <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerPosition.0">WorksheetShape.topLeftCornerPosition</a> properties allow for finer control of the shape's position.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このアンカー セルは、<a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> と共に、形状がワークシートに配置される場所を決定します。さらに、<a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerPosition.0">WorksheetShape.bottomRightCornerPosition</a> および <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerPosition.0">WorksheetShape.topLeftCornerPosition</a> プロパティによって、形状の位置の詳細な制御ができます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerPosition" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerPosition" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is a cell whose worksheet is not the same as this shape's worksheet.</en>
+          <ja>指定した値は、ワークシートがこの形状のワークシートと同じではないセルです。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null and this shape already exists on a worksheet or group.</en>
+          <ja>指定した値は null で、この形状はすでにワークシートまたはグループに存在します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCell" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.WorksheetCell">
+        <en>The cell where the top-left corner of the shape resides.</en>
+        <ja>形状の左上角の置かれるセル。</ja>
+      </returns>
+    </method>
+    <method name="topLeftCornerPosition" overloadId="0">
+      <description>
+        <en><![CDATA[Gets the position in the <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> of the shape's top-left corner,
+    expressed in percentages.]]></en>
+        <ja><![CDATA[パーセントで表される、形状の右下隅の <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> での位置。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    These percentages are expressed as distance across the associated dimension of the cell, starting at the 
+    top-left corner of the cell.  For example, (0.0, 0.0) represents the top-left corner of the cell, whereas
+    (100.0, 100.0) represents the bottom-right corner of the cell.  (50.0, 10.0) would represent the location 
+    in the cell which is centered horizontally, and a tenth of the way down from the top.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これらのパーセントは、セルの左上角から開始するセルの関連する寸法の距離として表されます。たとえば、(0.0, 0.0) はセルの左上角を表し、(100.0, 100.0) はセルの右下角を表します。(50.0, 10.0) は、水平方向にセンタリングされ、上から 10% 下に移動されたセルの位置を表します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerPosition" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerCell" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>Either coordinate of the value assigned is outside the range of 0.0 to 100.0.</en>
+          <ja>指定した値の座標は 0.0 から 100.0 の範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">
+        <en>The position in the top-left corner cell of the shape's top-left corner. This will be an object with numeric values for properties 'x' and 'y'.</en>
+        <ja>形状の左上角の左上角セルの位置。 これは、'x' および 'y' プロパティで数値があるオブジェクトです。 </ja>
+      </returns>
+    </method>
+    <method name="topLeftCornerPosition" overloadId="1">
+      <description>
+        <en><![CDATA[Sets the position in the <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> of the shape's top-left corner,
+    expressed in percentages.]]></en>
+        <ja><![CDATA[パーセントで表される、形状の右下隅の <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> での位置を設定します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    These percentages are expressed as distance across the associated dimension of the cell, starting at the 
+    top-left corner of the cell.  For example, (0.0, 0.0) represents the top-left corner of the cell, whereas
+    (100.0, 100.0) represents the bottom-right corner of the cell.  (50.0, 10.0) would represent the location 
+    in the cell which is centered horizontally, and a tenth of the way down from the top.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これらのパーセントは、セルの左上角から開始するセルの関連する寸法の距離として表されます。たとえば、(0.0, 0.0) はセルの左上角を表し、(100.0, 100.0) はセルの右下角を表します。(50.0, 10.0) は、水平方向にセンタリングされ、上から 10% 下に移動されたセルの位置を表します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerPosition" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerCell" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>Either coordinate of the value assigned is outside the range of 0.0 to 100.0.</en>
+          <ja>指定した値の座標は 0.0 から 100.0 の範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en>This can be an object with numeric values for properties 'x' and 'y', such as { x: 1, y: 2 }.</en>
+        <ja>これは、'x' および 'y' プロパティで数値があるオブジェクトです。例: { x: 1, y: 2 }。</ja>
+      </param>
+      <returns returnType="object">
+        <en>The position in the top-left corner cell of the shape's top-left corner. This will be an object with numeric values for properties 'x' and 'y'.</en>
+        <ja>形状の左上角の左上角セルの位置。これは、'x' および 'y' プロパティで数値があるオブジェクトです。</ja>
+      </returns>
+    </method>
+    <method name="visible" overloadId="0">
+      <description>
+        <en>Gets the value indicating whether the shape is visible on the worksheet.</en>
+        <ja>ワークシートに形状が表示されるかどうかを示す値を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en>The value indicating whether the shape is visible on the worksheet.</en>
+        <ja>ワークシートに形状が表示されるかどうかを示す値です。</ja>
+      </returns>
+    </method>
+    <method name="visible" overloadId="1">
+      <description>
+        <en>Sets the value indicating whether the shape is visible on the worksheet.</en>
+        <ja>ワークシートに形状が表示されるかどうかを示す値を設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="boolean">
+        <en>The value indicating whether the shape is visible on the worksheet.</en>
+        <ja>ワークシートに形状が表示されるかどうかを示す値です。</ja>
+      </returns>
+    </method>
+    <method name="worksheet">
+      <description>
+        <en>Gets the worksheet on which the shape resides.</en>
+        <ja>形状が置かれるワークシートを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">
+        <en>The worksheet on which the shape resides.</en>
+        <ja>形状が置かれるワークシート。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

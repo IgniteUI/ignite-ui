@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.PrintNotes" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Represents the various ways to print cell notes.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セル ノートを印刷するためのさまざまな方法を表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="dontPrint" type="ig.excel.PrintNotes" isStatic="true" defValue="0">
+      <description>
+        <en>Cell notes are not printed.</en>
+        <ja>セル ノートは印刷されません。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="printAsDisplayed" type="ig.excel.PrintNotes" isStatic="true" defValue="1">
+      <description>
+        <en>Cell notes are printed as they are shown on the worksheet. With this option, cell
+    notes will only appear in the printed worksheet if they are displayed on the worksheet
+    in Microsoft Excel. If the notes just show indicators in Excel, the indicators and notes 
+    will not be printed.</en>
+        <ja>セル ノートは、ワークシートに表示されるように印刷されます。このオプションで、Microsoft Excel のワークシートで表示される場合、セル ノートは印刷されるワークシートに表示されるだけです。ノートが Excel でインジケータを表示する場合、このインジケータとノートは印刷されません。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="printAtEndOfSheet" type="ig.excel.PrintNotes" isStatic="true" defValue="2">
+      <description>
+        <en>Cell notes are printed on the last page, after the entire worksheet has printed.</en>
+        <ja>セル ノートは、ワークシート全体が印刷された後、最後のページに印刷されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

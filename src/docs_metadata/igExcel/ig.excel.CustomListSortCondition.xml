@@ -1,0 +1,171 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CustomListSortCondition" version="">
+  <overview>
+    <en>
+      <description>Represents a sort condition which will sort cells based on a custom, ordered list of values.</description>
+      <remarks><![CDATA[<p class="body">
+    When the sort direction is ascending, the data range is sorted with the cells in the custom list appearing first, in the order they 
+    appear in the list, followed by the other cells in the same relative order they had to each other before the sort. When the sort direction 
+    is descending, the cells not in the list will appear first in the data region and they will appear in the same relative order they 
+    had before the sort. They will be followed by the other cells in the reverse order of the list.
+    </p>
+    <p class="body">
+    The list of values specified on this sort condition are string values. If a cell being sorted has a string value, that value is used to
+    sort the cell. Otherwise, the cell text is used. For example, if the cell's value is 0.01, but it is formatted as a percentage cell,
+    the text used to sort it with this sort condition will be "1%" and not "0.01". When using the cell text, if the format string for the 
+    cell includes padding characters which are repeated across the cells, they will not be included in the cell text used for comparison.
+    </p>
+    <p class="body">
+    When matching values from a cell to values in the custom list, strings are compared case-sensitively or case-insensitively based 
+    on the <a href="ig.excel.SortSettings`1.html#methods:caseSensitive.0">SortSettings`1.caseSensitive</a> setting.
+    </p>
+    <p class="body">
+    If the cell text contains any repeated padding characters, they are ignored when comparing strings.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.SortSettings`1" method="caseSensitive" overloadId="0" />
+        <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+        <seealso type="ig.excel.SortCondition" method="sortDirection" />
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>カスタムの順序付き値リストに基づいてセルを並べ替えるために使用される並べ替え条件です。</description>
+      <remarks><![CDATA[<p class="body">
+    並べ替えの方向が昇順である場合は、カスタム リストに含まれているセルが最初に現れてそのリスト内での順序通りに並べられ、そのあとに他のセルが現れて並べ替え以前の順序と同じ相対順序で並べられていくという形でデータ範囲の並べ替えが行われます。並べ替えの方向が降順である場合は、カスタム リストに含まれていないセルが最初にデータ領域に現れて、並べ替え以前の順序と同じ相対順序で並べられます。そのあとには他のセルがリストとは逆の順序で並べられていきます。
+    </p>
+    <p class="body">
+    この並べ替え条件に指定されたリスト値が文字列値です。並べ替えられるセルが文字列値を含むセルである場合には、その値に基づいてセルの並べ替えが行われます。そうでない場合にはセル テキストが使用されます。たとえば、セルの値が 0.01 であっても、そのセルがパーセンテージ セルとして書式設定されている場合、この並べ替え条件でセルを並べ替えるために使用されるテキストは、「0.01」ではなく、「1%」になります。セル テキストが使用される場合、さまざまなセルで繰り返し利用される埋め込み文字がセルの書式文字列に含まれていても、そうした文字は比較に使用されるセル テキストから除外されます。
+    </p>
+    <p class="body">
+    セルの値をカスタム リスト内の値と突き合わせる場合、文字列の比較は、<a href="ig.excel.SortSettings`1.html#methods:caseSensitive.0">SortSettings`1.caseSensitive</a> の設定によって、大文字・小文字を区別または区別せずに比較されます。
+    </p>
+    <p class="body">
+    セル テキストに埋め込み文字が繰り返し現れる場合、そうした文字は文字列の比較対象から除外されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.SortSettings`1" method="caseSensitive" overloadId="0" />
+        <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+        <seealso type="ig.excel.SortCondition" method="sortDirection" />
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CustomListSortCondition" isConstructor="true">
+      <description>
+        <en><![CDATA[Creates a new <a href="ig.excel.CustomListSortCondition.html">CustomListSortCondition</a> instance.]]></en>
+        <ja><![CDATA[新しい <a href="ig.excel.CustomListSortCondition.html">CustomListSortCondition</a> インスタンスを作成します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    When the sort direction is ascending, the data range is sorted with the cells in the custom list appearing first, in the order they 
+    appear in the list, followed by the other cells in the same relative order they had to each other before the sort. When the sort direction 
+    is descending, the cells not in the list will appear first in the data region and they will appear in the same relative order they 
+    had before the sort. They will be followed by the other cells in the reverse order of the list.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    並べ替えの方向が昇順である場合は、カスタム リストに含まれているセルが最初に現れてそのリスト内での順序通りに並べられ、そのあとに他のセルが現れて並べ替え以前の順序と同じ相対順序で並べられていくという形でデータ範囲の並べ替えが行われます。並べ替えの方向が降順である場合は、カスタム リストに含まれていないセルが最初にデータ領域に現れて、並べ替え以前の順序と同じ相対順序で並べられます。そのあとには他のセルがリストとは逆の順序で並べられていきます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[sortDirection is not defined in the <a href="ig.excel.SortDirection.html">SortDirection</a> enumeration.]]></en>
+          <ja><![CDATA[sortDirection が <a href="ig.excel.SortDirection.html">SortDirection</a> 列挙体で定義されていないです。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortDirection" type="ig.excel.SortDirection" optional="false">
+        <en>The direction with which to sort the data.</en>
+        <ja>データの並べ替えに使用する方向。</ja>
+      </param>
+      <param name="list" type="string[]" optional="false" isParams="true">
+        <en>The list of values in the order in which they should be sorted.</en>
+        <ja>並べ替えの優先順位に従って並べられた値のリスト。</ja>
+      </param>
+    </method>
+    <method name="equals">
+      <description>
+        <en><![CDATA[Determines whether the <a href="ig.excel.CustomListSortCondition.html">CustomListSortCondition</a> is equal to the specified object.]]></en>
+        <ja><![CDATA[<a href="ig.excel.CustomListSortCondition.html">CustomListSortCondition</a> が指定されたオブジェクトと等しいかどうかを決定します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The object to test for equality.</en>
+        <ja>等しいかどうかをテストするためのオブジェクト。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the object is equal to this instance; False otherwise.</en>
+        <ja>指定したオブジェクトがこのインスタンスと等しい場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Gets the hash code for the <a href="ig.excel.CustomListSortCondition.html">CustomListSortCondition</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.CustomListSortCondition.html">CustomListSortCondition</a> のハッシュ コードを取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>A number which can be used to hash this instance.</en>
+        <ja>このインスタンスのハッシュに使用できる数値。</ja>
+      </returns>
+    </method>
+    <method name="list">
+      <description>
+        <en>Gets the ordered list of values by which to sort.</en>
+        <ja>並べ替えに使用する値の優先順位リストを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The list of values specified on this sort condition are string values. If a cell being sorted has a string value, that value is used to
+    sort the cell. Otherwise, the cell text is used. For example, if the cell's value is 0.01, but it is formatted as a percentage cell,
+    the text used to sort it with this sort condition will be "1%" and not "0.01". When using the cell text, if the format string for the 
+    cell includes padding characters which are repeated across the cells, they will not be included in the cell text used for comparison.
+    </p>
+    <p class="body">
+    When matching values from a cell to values in the custom list, strings are compared case-sensitively or case-insensitively based 
+    on the <a href="ig.excel.SortSettings`1.html#methods:caseSensitive.0">SortSettings`1.caseSensitive</a> setting.
+    </p>
+    <p class="body">
+    If the cell text contains any repeated padding characters, they are ignored when comparing strings.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この並べ替え条件に指定されたリスト値が文字列値です。並べ替えられるセルが文字列値を含むセルである場合には、その値に基づいてセルの並べ替えが行われます。そうでない場合にはセル テキストが使用されます。たとえば、セルの値が 0.01 であっても、そのセルがパーセンテージ セルとして書式設定されている場合、この並べ替え条件でセルを並べ替えるために使用されるテキストは、「0.01」ではなく、「1%」になります。セル テキストが使用される場合、さまざまなセルで繰り返し利用される埋め込み文字がセルの書式文字列に含まれていても、そうした文字は比較に使用されるセル テキストから除外されます。
+    </p>
+    <p class="body">
+    セルの値をカスタム リスト内の値と突き合わせる場合、文字列の比較は、<a href="ig.excel.SortSettings`1.html#methods:caseSensitive.0">SortSettings`1.caseSensitive</a> の設定によって、大文字・小文字を区別または区別せずに比較されます。
+    </p>
+    <p class="body">
+    セル テキストに埋め込み文字が繰り返し現れる場合、そうした文字は文字列の比較対象から除外されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.SortSettings`1" method="caseSensitive" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

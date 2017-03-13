@@ -1,0 +1,496 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<HelpTOC DTDVersion="1.0" LangId="1033" ParentNodeIcon="Book">
+  <HelpTOCNode Title="Welcome" Url="welcome.html">
+  </HelpTOCNode>
+  <HelpTOCNode Title="igGrid" Url="ui.igGrid.html">
+    <HelpTOCNode Title="ui.igGrid" Url="ui.igGrid.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridColumnFixing" Url="ui.igGridColumnFixing.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridColumnMoving" Url="ui.igGridColumnMoving.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridFiltering" Url="ui.igGridFiltering.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridGroupBy" Url="ui.igGridGroupBy.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridHiding" Url="ui.igGridHiding.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridCellMerging" Url="ui.igGridCellMerging.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridAppendRowsOnDemand" Url="ui.igGridAppendRowsOnDemand.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridMultiColumnHeaders" Url="ui.igGridMultiColumnHeaders.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridPaging" Url="ui.igGridPaging.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridResizing" Url="ui.igGridResizing.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridResponsive" Url="ui.igGridResponsive.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridRowSelectors" Url="ui.igGridRowSelectors.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridSelection" Url="ui.igGridSelection.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridSorting" Url="ui.igGridSorting.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridSummaries" Url="ui.igGridSummaries.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridTooltips" Url="ui.igGridTooltips.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridUpdating" Url="ui.igGridUpdating.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.GridExcelExporter" Url="ig.GridExcelExporter.html">
+    </HelpTOCNode>
+  </HelpTOCNode>
+  <HelpTOCNode Title="igHierarchicalGrid" Url="ui.igHierarchicalGrid.html">
+    <HelpTOCNode Title="ui.igHierarchicalGrid" Url="ui.igHierarchicalGrid.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGrid" Url="ui.igGrid.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridColumnMoving" Url="ui.igGridColumnMoving.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridFiltering" Url="ui.igGridFiltering.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridGroupBy" Url="ui.igGridGroupBy.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridHiding" Url="ui.igGridHiding.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridCellMerging" Url="ui.igGridCellMerging.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridMultiColumnHeaders" Url="ui.igGridMultiColumnHeaders.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridPaging" Url="ui.igGridPaging.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridResizing" Url="ui.igGridResizing.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridRowSelectors" Url="ui.igGridRowSelectors.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridSelection" Url="ui.igGridSelection.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridSorting" Url="ui.igGridSorting.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridSummaries" Url="ui.igGridSummaries.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridTooltips" Url="ui.igGridTooltips.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igGridUpdating" Url="ui.igGridUpdating.html">
+    </HelpTOCNode>
+  </HelpTOCNode>
+  <HelpTOCNode Title="igTreeGrid" Url="ui.igTreeGrid.html">
+    <HelpTOCNode Title="ui.igTreeGrid" Url="ui.igTreeGrid.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTreeGridFiltering" Url="ui.igTreeGridFiltering.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTreeGridHiding" Url="ui.igTreeGridHiding.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTreeGridMultiColumnHeaders" Url="ui.igTreeGridMultiColumnHeaders.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTreeGridPaging" Url="ui.igTreeGridPaging.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTreeGridResizing" Url="ui.igTreeGridResizing.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTreeGridRowSelectors" Url="ui.igTreeGridRowSelectors.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTreeGridSelection" Url="ui.igTreeGridSelection.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTreeGridSorting" Url="ui.igTreeGridSorting.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTreeGridColumnFixing" Url="ui.igTreeGridColumnFixing.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTreeGridColumnMoving" Url="ui.igTreeGridColumnMoving.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTreeGridTooltips" Url="ui.igTreeGridTooltips.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTreeGridUpdating" Url="ui.igTreeGridUpdating.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.GridExcelExporter" Url="ig.GridExcelExporter.html">
+    </HelpTOCNode>
+  </HelpTOCNode>
+  <HelpTOCNode Title="igDataSource" Url="ig.DataSource.html">
+    <HelpTOCNode Title="ig.ArrayDataSource" Url="ig.ArrayDataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.DataSchema" Url="ig.DataSchema.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.DataSource" Url="ig.DataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.FunctionDataSource" Url="ig.FunctionDataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.HtmlTableDataSource" Url="ig.HtmlTableDataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.JSONDataSource" Url="ig.JSONDataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.JSONPDataSource" Url="ig.JSONPDataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.KnockoutDataSource" Url="ig.KnockoutDataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.MashupDataSource" Url="ig.MashupDataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.RemoteDataSource" Url="ig.RemoteDataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.RESTDataSource" Url="ig.RESTDataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.TreeHierarchicalDataSource" Url="ig.TreeHierarchicalDataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.XmlDataSource" Url="ig.XmlDataSource.html">
+    </HelpTOCNode>
+  </HelpTOCNode>
+  <HelpTOCNode Title="igEditors" Url="ui.igTextEditor.html">
+    <HelpTOCNode Title="ui.igCheckboxEditor" Url="ui.igCheckboxEditor.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igCurrencyEditor" Url="ui.igCurrencyEditor.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igDateEditor" Url="ui.igDateEditor.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igDatePicker" Url="ui.igDatePicker.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igMaskEditor" Url="ui.igMaskEditor.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igNumericEditor" Url="ui.igNumericEditor.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igPercentEditor" Url="ui.igPercentEditor.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTextEditor" Url="ui.igTextEditor.html">
+    </HelpTOCNode>
+  </HelpTOCNode>
+  <HelpTOCNode Title="igOlap" Url="ui.igPivotView.html">
+    <HelpTOCNode Title="ui.igPivotView" Url="ui.igPivotView.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igPivotGrid" Url="ui.igPivotGrid.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igPivotDataSelector" Url="ui.igPivotDataSelector.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.OlapXmlaDataSource" Url="ig.OlapXmlaDataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.OlapFlatDataSource" Url="ig.OlapFlatDataSource.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.OlapMetadataTreeItem" Url="ig.OlapMetadataTreeItem.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.OlapResult" Url="ig.OlapResult.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.OlapTableView" Url="ig.OlapTableView.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.OlapTableViewHeaderCell" Url="ig.OlapTableViewHeaderCell.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.OlapTableViewResultCell" Url="ig.OlapTableViewResultCell.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.OlapResultAxis" Url="ig.OlapResultAxis.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.OlapResultAxisMember" Url="ig.OlapResultAxisMember.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.OlapResultCell" Url="ig.OlapResultCell.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.OlapResultTuple" Url="ig.OlapResultTuple.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.Catalog" Url="ig.Catalog.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.Cube" Url="ig.Cube.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.Dimension" Url="ig.Dimension.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.Hierarchy" Url="ig.Hierarchy.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.Level" Url="ig.Level.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.Measure" Url="ig.Measure.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.MeasureGroup" Url="ig.MeasureGroup.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.MeasureList" Url="ig.MeasureList.html">
+    </HelpTOCNode>
+  </HelpTOCNode>
+  <HelpTOCNode Title="Data Visualization" Url="ui.igDataChart.html">
+    <HelpTOCNode Title="ui.igBaseChart" Url="ui.igBaseChart.html" />
+    <HelpTOCNode Title="ui.igBulletGraph" Url="ui.igBulletGraph.html" />
+    <HelpTOCNode Title="ui.igCategoryChart" Url="ui.igCategoryChart.html" />
+    <HelpTOCNode Title="ui.igChartLegend" Url="ui.igChartLegend.html" />
+    <HelpTOCNode Title="ui.igDataChart" Url="ui.igDataChart.html" />
+    <HelpTOCNode Title="ui.igDoughnutChart" Url="ui.igDoughnutChart.html" />
+    <HelpTOCNode Title="ui.igFunnelChart" Url="ui.igFunnelChart.html" />
+    <HelpTOCNode Title="ui.igLinearGauge" Url="ui.igLinearGauge.html" />
+    <HelpTOCNode Title="ui.igMap" Url="ui.igMap.html" />
+    <HelpTOCNode Title="ui.igPieChart" Url="ui.igPieChart.html" />
+    <HelpTOCNode Title="ui.igQRCodeBarcode" Url="ui.igQRCodeBarcode.html" />
+    <HelpTOCNode Title="ui.igRadialGauge" Url="ui.igRadialGauge.html" />
+    <HelpTOCNode Title="ui.igSparkline" Url="ui.igSparkline.html" />
+    <HelpTOCNode Title="ui.igZoombar" Url="ui.igZoombar.html" />
+  </HelpTOCNode>
+  <HelpTOCNode Title="Mobile" Url="mobile.igListView.html">
+    <HelpTOCNode Title="ig.loader" Url="mobile.loader.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.loaderClass" Url="mobile.loaderClass.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="igList" Url="mobile.igList.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="igListView" Url="mobile.igListView.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="igListViewFiltering" Url="mobile.igListViewFiltering.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="igListViewLoadOnDemand" Url="mobile.igListViewLoadOnDemand.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="igListViewSorting" Url="mobile.igListViewSorting.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="igRating" Url="mobile.igRating.html">
+    </HelpTOCNode>
+  </HelpTOCNode>
+  <HelpTOCNode Title="More APIs" Url="loader.html">
+    <HelpTOCNode Title="ig.loader" Url="loader.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ig.loaderClass" Url="loaderClass.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igCombo" Url="ui.igCombo.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igColorPicker [CTP]" Url="ui.igColorPicker.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igColorPickerSplitButton [CTP]" Url="ui.igColorPickerSplitButton.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igDialog" Url="ui.igDialog.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igHtmlEditor" Url="ui.igHtmlEditor.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igLayoutManager" Url="ui.igLayoutManager.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igNotifier" Url="ui.igNotifier.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igPopover" Url="ui.igPopover.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igRating" Url="ui.igRating.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igSplitButton [CTP]" Url="ui.igSplitButton.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igSplitter" Url="ui.igSplitter.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTileManager" Url="ui.igTileManager.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igToolbar [CTP]" Url="ui.igToolbar.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igToolbarButton [CTP]" Url="ui.igToolbarButton.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igTree" Url="ui.igTree.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igRadialMenu" Url="ui.igRadialMenu.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igUpload" Url="ui.igUpload.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igValidator" Url="ui.igValidator.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igVideoPlayer" Url="ui.igVideoPlayer.html">
+    </HelpTOCNode>
+    <HelpTOCNode Title="ui.igScroll" Url="ui.igScroll.html">
+    </HelpTOCNode>
+  </HelpTOCNode>
+  <HelpTOCNode Title="igExcel" Url="ig.excel.Workbook.html">
+    <HelpTOCNode Title="ig.excel.AnyValueDataValidationRule" Url="ig.excel.AnyValueDataValidationRule.html" />
+    <HelpTOCNode Title="ig.excel.ArgumentExceptionExtension" Url="ig.excel.ArgumentExceptionExtension.html" />
+    <HelpTOCNode Title="ig.excel.ArgumentOutOfRangeExceptionExtension" Url="ig.excel.ArgumentOutOfRangeExceptionExtension.html" />
+    <HelpTOCNode Title="ig.excel.ArithmeticException" Url="ig.excel.ArithmeticException.html" />
+    <HelpTOCNode Title="ig.excel.ArrayFormula" Url="ig.excel.ArrayFormula.html" />
+    <HelpTOCNode Title="ig.excel.ArrayProxy" Url="ig.excel.ArrayProxy.html" />
+    <HelpTOCNode Title="ig.excel.AverageFilter" Url="ig.excel.AverageFilter.html" />
+    <HelpTOCNode Title="ig.excel.AverageFilterType" Url="ig.excel.AverageFilterType.html" />
+    <HelpTOCNode Title="ig.excel.CalculationMode" Url="ig.excel.CalculationMode.html" />
+    <HelpTOCNode Title="ig.excel.CalendarType" Url="ig.excel.CalendarType.html" />
+    <HelpTOCNode Title="ig.excel.CellBorderLineStyle" Url="ig.excel.CellBorderLineStyle.html" />
+    <HelpTOCNode Title="ig.excel.CellFill" Url="ig.excel.CellFill.html" />
+    <HelpTOCNode Title="ig.excel.CellFillGradient" Url="ig.excel.CellFillGradient.html" />
+    <HelpTOCNode Title="ig.excel.CellFillGradientStop" Url="ig.excel.CellFillGradientStop.html" />
+    <HelpTOCNode Title="ig.excel.CellFillLinearGradient" Url="ig.excel.CellFillLinearGradient.html" />
+    <HelpTOCNode Title="ig.excel.CellFillPattern" Url="ig.excel.CellFillPattern.html" />
+    <HelpTOCNode Title="ig.excel.CellFillRectangularGradient" Url="ig.excel.CellFillRectangularGradient.html" />
+    <HelpTOCNode Title="ig.excel.CellReferenceMode" Url="ig.excel.CellReferenceMode.html" />
+    <HelpTOCNode Title="ig.excel.ConditionalOperator" Url="ig.excel.ConditionalOperator.html" />
+    <HelpTOCNode Title="ig.excel.CustomDataValidationRule" Url="ig.excel.CustomDataValidationRule.html" />
+    <HelpTOCNode Title="ig.excel.CustomFilter" Url="ig.excel.CustomFilter.html" />
+    <HelpTOCNode Title="ig.excel.CustomFilterCondition" Url="ig.excel.CustomFilterCondition.html" />
+    <HelpTOCNode Title="ig.excel.CustomListSortCondition" Url="ig.excel.CustomListSortCondition.html" />
+    <HelpTOCNode Title="ig.excel.CustomTableStyleCollection" Url="ig.excel.CustomTableStyleCollection.html" />
+    <HelpTOCNode Title="ig.excel.CustomView" Url="ig.excel.CustomView.html" />
+    <HelpTOCNode Title="ig.excel.CustomViewCollection" Url="ig.excel.CustomViewCollection.html" />
+    <HelpTOCNode Title="ig.excel.CustomViewDisplayOptions" Url="ig.excel.CustomViewDisplayOptions.html" />
+    <HelpTOCNode Title="ig.excel.CustomViewWindowOptions" Url="ig.excel.CustomViewWindowOptions.html" />
+    <HelpTOCNode Title="ig.excel.DataValidationCriteria" Url="ig.excel.DataValidationCriteria.html" />
+    <HelpTOCNode Title="ig.excel.DataValidationErrorStyle" Url="ig.excel.DataValidationErrorStyle.html" />
+    <HelpTOCNode Title="ig.excel.DataValidationRule" Url="ig.excel.DataValidationRule.html" />
+    <HelpTOCNode Title="ig.excel.DataValidationRuleCollection" Url="ig.excel.DataValidationRuleCollection.html" />
+    <HelpTOCNode Title="ig.excel.DateInterval" Url="ig.excel.DateInterval.html" />
+    <HelpTOCNode Title="ig.excel.DatePeriodFilter" Url="ig.excel.DatePeriodFilter.html" />
+    <HelpTOCNode Title="ig.excel.DatePeriodFilterType" Url="ig.excel.DatePeriodFilterType.html" />
+    <HelpTOCNode Title="ig.excel.DateRange" Url="ig.excel.DateRange.html" />
+    <HelpTOCNode Title="ig.excel.DateRangeFilter" Url="ig.excel.DateRangeFilter.html" />
+    <HelpTOCNode Title="ig.excel.DateSystem" Url="ig.excel.DateSystem.html" />
+    <HelpTOCNode Title="ig.excel.DiagonalBorders" Url="ig.excel.DiagonalBorders.html" />
+    <HelpTOCNode Title="ig.excel.DiamondShape" Url="ig.excel.DiamondShape.html" />
+    <HelpTOCNode Title="ig.excel.DisplayOptions" Url="ig.excel.DisplayOptions.html" />
+    <HelpTOCNode Title="ig.excel.DisplayValueCollection" Url="ig.excel.DisplayValueCollection.html" />
+    <HelpTOCNode Title="ig.excel.DivideByZeroException" Url="ig.excel.DivideByZeroException.html" />
+    <HelpTOCNode Title="ig.excel.DocumentProperties" Url="ig.excel.DocumentProperties.html" />
+    <HelpTOCNode Title="ig.excel.DynamicValuesFilter" Url="ig.excel.DynamicValuesFilter.html" />
+    <HelpTOCNode Title="ig.excel.EllipseShape" Url="ig.excel.EllipseShape.html" />
+    <HelpTOCNode Title="ig.excel.EndOfStreamException" Url="ig.excel.EndOfStreamException.html" />
+    <HelpTOCNode Title="ig.excel.ErrorValue" Url="ig.excel.ErrorValue.html" />
+    <HelpTOCNode Title="ig.excel.ExcelCalcErrorCode" Url="ig.excel.ExcelCalcErrorCode.html" />
+    <HelpTOCNode Title="ig.excel.ExcelCalcErrorValue" Url="ig.excel.ExcelCalcErrorValue.html" />
+    <HelpTOCNode Title="ig.excel.ExcelCalcFunction" Url="ig.excel.ExcelCalcFunction.html" />
+    <HelpTOCNode Title="ig.excel.ExcelCalcNumberStack" Url="ig.excel.ExcelCalcNumberStack.html" />
+    <HelpTOCNode Title="ig.excel.ExcelCalcValue" Url="ig.excel.ExcelCalcValue.html" />
+    <HelpTOCNode Title="ig.excel.ExcelComparisonOperator" Url="ig.excel.ExcelComparisonOperator.html" />
+    <HelpTOCNode Title="ig.excel.FillFilter" Url="ig.excel.FillFilter.html" />
+    <HelpTOCNode Title="ig.excel.FillPatternStyle" Url="ig.excel.FillPatternStyle.html" />
+    <HelpTOCNode Title="ig.excel.FillSortCondition" Url="ig.excel.FillSortCondition.html" />
+    <HelpTOCNode Title="ig.excel.Filter" Url="ig.excel.Filter.html" />
+    <HelpTOCNode Title="ig.excel.FirstWeekOfYear" Url="ig.excel.FirstWeekOfYear.html" />
+    <HelpTOCNode Title="ig.excel.FixedDateGroup" Url="ig.excel.FixedDateGroup.html" />
+    <HelpTOCNode Title="ig.excel.FixedDateGroupCollection" Url="ig.excel.FixedDateGroupCollection.html" />
+    <HelpTOCNode Title="ig.excel.FixedDateGroupType" Url="ig.excel.FixedDateGroupType.html" />
+    <HelpTOCNode Title="ig.excel.FixedValuesFilter" Url="ig.excel.FixedValuesFilter.html" />
+    <HelpTOCNode Title="ig.excel.FontColorFilter" Url="ig.excel.FontColorFilter.html" />
+    <HelpTOCNode Title="ig.excel.FontColorSortCondition" Url="ig.excel.FontColorSortCondition.html" />
+    <HelpTOCNode Title="ig.excel.FontSuperscriptSubscriptStyle" Url="ig.excel.FontSuperscriptSubscriptStyle.html" />
+    <HelpTOCNode Title="ig.excel.FontUnderlineStyle" Url="ig.excel.FontUnderlineStyle.html" />
+    <HelpTOCNode Title="ig.excel.FormattedFontBase" Url="ig.excel.FormattedFontBase.html" />
+    <HelpTOCNode Title="ig.excel.FormattedString" Url="ig.excel.FormattedString.html" />
+    <HelpTOCNode Title="ig.excel.FormattedStringFont" Url="ig.excel.FormattedStringFont.html" />
+    <HelpTOCNode Title="ig.excel.FormattedText" Url="ig.excel.FormattedText.html" />
+    <HelpTOCNode Title="ig.excel.FormattedTextFont" Url="ig.excel.FormattedTextFont.html" />
+    <HelpTOCNode Title="ig.excel.FormattedTextParagraph" Url="ig.excel.FormattedTextParagraph.html" />
+    <HelpTOCNode Title="ig.excel.FormattedTextParagraphCollection" Url="ig.excel.FormattedTextParagraphCollection.html" />
+    <HelpTOCNode Title="ig.excel.Formula" Url="ig.excel.Formula.html" />
+    <HelpTOCNode Title="ig.excel.FormulaParseException" Url="ig.excel.FormulaParseException.html" />
+    <HelpTOCNode Title="ig.excel.FrozenPaneSettings" Url="ig.excel.FrozenPaneSettings.html" />
+    <HelpTOCNode Title="ig.excel.HeartShape" Url="ig.excel.HeartShape.html" />
+    <HelpTOCNode Title="ig.excel.HiddenColumnCollection" Url="ig.excel.HiddenColumnCollection.html" />
+    <HelpTOCNode Title="ig.excel.HiddenRowCollection" Url="ig.excel.HiddenRowCollection.html" />
+    <HelpTOCNode Title="ig.excel.HorizontalCellAlignment" Url="ig.excel.HorizontalCellAlignment.html" />
+    <HelpTOCNode Title="ig.excel.HorizontalPageBreak" Url="ig.excel.HorizontalPageBreak.html" />
+    <HelpTOCNode Title="ig.excel.HorizontalPageBreakCollection" Url="ig.excel.HorizontalPageBreakCollection.html" />
+    <HelpTOCNode Title="ig.excel.HorizontalTextAlignment" Url="ig.excel.HorizontalTextAlignment.html" />
+    <HelpTOCNode Title="ig.excel.IExcelCalcFormula" Url="ig.excel.IExcelCalcFormula.html" />
+    <HelpTOCNode Title="ig.excel.IExcelCalcReference" Url="ig.excel.IExcelCalcReference.html" />
+    <HelpTOCNode Title="ig.excel.IExcelCalcReferenceCollection" Url="ig.excel.IExcelCalcReferenceCollection.html" />
+    <HelpTOCNode Title="ig.excel.InvalidCastException" Url="ig.excel.InvalidCastException.html" />
+    <HelpTOCNode Title="ig.excel.InvalidEnumArgumentException" Url="ig.excel.InvalidEnumArgumentException.html" />
+    <HelpTOCNode Title="ig.excel.IOException" Url="ig.excel.IOException.html" />
+    <HelpTOCNode Title="ig.excel.IrregularSeal1Shape" Url="ig.excel.IrregularSeal1Shape.html" />
+    <HelpTOCNode Title="ig.excel.IrregularSeal2Shape" Url="ig.excel.IrregularSeal2Shape.html" />
+    <HelpTOCNode Title="ig.excel.ISortable" Url="ig.excel.ISortable.html" />
+    <HelpTOCNode Title="ig.excel.IWorkbookFont" Url="ig.excel.IWorkbookFont.html" />
+    <HelpTOCNode Title="ig.excel.IWorksheetCellFormat" Url="ig.excel.IWorksheetCellFormat.html" />
+    <HelpTOCNode Title="ig.excel.KeyNotFoundException" Url="ig.excel.KeyNotFoundException.html" />
+    <HelpTOCNode Title="ig.excel.LightningBoltShape" Url="ig.excel.LightningBoltShape.html" />
+    <HelpTOCNode Title="ig.excel.LimitedValueDataValidationRule" Url="ig.excel.LimitedValueDataValidationRule.html" />
+    <HelpTOCNode Title="ig.excel.LineShape" Url="ig.excel.LineShape.html" />
+    <HelpTOCNode Title="ig.excel.ListDataValidationRule" Url="ig.excel.ListDataValidationRule.html" />
+    <HelpTOCNode Title="ig.excel.NamedReference" Url="ig.excel.NamedReference.html" />
+    <HelpTOCNode Title="ig.excel.NamedReferenceBase" Url="ig.excel.NamedReferenceBase.html" />
+    <HelpTOCNode Title="ig.excel.NamedReferenceCollection" Url="ig.excel.NamedReferenceCollection.html" />
+    <HelpTOCNode Title="ig.excel.ObjectDisplayStyle" Url="ig.excel.ObjectDisplayStyle.html" />
+    <HelpTOCNode Title="ig.excel.OneConstraintDataValidationOperator" Url="ig.excel.OneConstraintDataValidationOperator.html" />
+    <HelpTOCNode Title="ig.excel.OneConstraintDataValidationRule" Url="ig.excel.OneConstraintDataValidationRule.html" />
+    <HelpTOCNode Title="ig.excel.OpenPackagingNonConformanceReason" Url="ig.excel.OpenPackagingNonConformanceReason.html" />
+    <HelpTOCNode Title="ig.excel.OrderedSortCondition" Url="ig.excel.OrderedSortCondition.html" />
+    <HelpTOCNode Title="ig.excel.Orientation" Url="ig.excel.Orientation.html" />
+    <HelpTOCNode Title="ig.excel.PageBreak" Url="ig.excel.PageBreak.html" />
+    <HelpTOCNode Title="ig.excel.PageBreakCollection`1" Url="ig.excel.PageBreakCollection`1.html" />
+    <HelpTOCNode Title="ig.excel.PageNumbering" Url="ig.excel.PageNumbering.html" />
+    <HelpTOCNode Title="ig.excel.PageOrder" Url="ig.excel.PageOrder.html" />
+    <HelpTOCNode Title="ig.excel.PaneSettingsBase" Url="ig.excel.PaneSettingsBase.html" />
+    <HelpTOCNode Title="ig.excel.PaperSize" Url="ig.excel.PaperSize.html" />
+    <HelpTOCNode Title="ig.excel.PentagonShape" Url="ig.excel.PentagonShape.html" />
+    <HelpTOCNode Title="ig.excel.PositioningOptions" Url="ig.excel.PositioningOptions.html" />
+    <HelpTOCNode Title="ig.excel.Precision" Url="ig.excel.Precision.html" />
+    <HelpTOCNode Title="ig.excel.PredefinedShapeType" Url="ig.excel.PredefinedShapeType.html" />
+    <HelpTOCNode Title="ig.excel.PrintAreasCollection" Url="ig.excel.PrintAreasCollection.html" />
+    <HelpTOCNode Title="ig.excel.PrintErrors" Url="ig.excel.PrintErrors.html" />
+    <HelpTOCNode Title="ig.excel.PrintNotes" Url="ig.excel.PrintNotes.html" />
+    <HelpTOCNode Title="ig.excel.PrintOptions" Url="ig.excel.PrintOptions.html" />
+    <HelpTOCNode Title="ig.excel.RectangleShape" Url="ig.excel.RectangleShape.html" />
+    <HelpTOCNode Title="ig.excel.RelativeDateRangeDuration" Url="ig.excel.RelativeDateRangeDuration.html" />
+    <HelpTOCNode Title="ig.excel.RelativeDateRangeFilter" Url="ig.excel.RelativeDateRangeFilter.html" />
+    <HelpTOCNode Title="ig.excel.RelativeDateRangeOffset" Url="ig.excel.RelativeDateRangeOffset.html" />
+    <HelpTOCNode Title="ig.excel.RepeatTitleRange" Url="ig.excel.RepeatTitleRange.html" />
+    <HelpTOCNode Title="ig.excel.RightTriangleShape" Url="ig.excel.RightTriangleShape.html" />
+    <HelpTOCNode Title="ig.excel.RowColumnBase" Url="ig.excel.RowColumnBase.html" />
+    <HelpTOCNode Title="ig.excel.RowColumnCollectionBase`1" Url="ig.excel.RowColumnCollectionBase`1.html" />
+    <HelpTOCNode Title="ig.excel.ScalingType" Url="ig.excel.ScalingType.html" />
+    <HelpTOCNode Title="ig.excel.ScrollBars" Url="ig.excel.ScrollBars.html" />
+    <HelpTOCNode Title="ig.excel.ShapeFill" Url="ig.excel.ShapeFill.html" />
+    <HelpTOCNode Title="ig.excel.ShapeFillSolid" Url="ig.excel.ShapeFillSolid.html" />
+    <HelpTOCNode Title="ig.excel.ShapeOutline" Url="ig.excel.ShapeOutline.html" />
+    <HelpTOCNode Title="ig.excel.ShapeOutlineSolid" Url="ig.excel.ShapeOutlineSolid.html" />
+    <HelpTOCNode Title="ig.excel.ShapePositioningMode" Url="ig.excel.ShapePositioningMode.html" />
+    <HelpTOCNode Title="ig.excel.SortCondition" Url="ig.excel.SortCondition.html" />
+    <HelpTOCNode Title="ig.excel.SortConditionCollection`1" Url="ig.excel.SortConditionCollection`1.html" />
+    <HelpTOCNode Title="ig.excel.SortDirection" Url="ig.excel.SortDirection.html" />
+    <HelpTOCNode Title="ig.excel.SortSettings`1" Url="ig.excel.SortSettings`1.html" />
+    <HelpTOCNode Title="ig.excel.StandardTableStyleCollection" Url="ig.excel.StandardTableStyleCollection.html" />
+    <HelpTOCNode Title="ig.excel.StraightConnector1Shape" Url="ig.excel.StraightConnector1Shape.html" />
+    <HelpTOCNode Title="ig.excel.TextFormatMode" Url="ig.excel.TextFormatMode.html" />
+    <HelpTOCNode Title="ig.excel.TopOrBottomFilter" Url="ig.excel.TopOrBottomFilter.html" />
+    <HelpTOCNode Title="ig.excel.TopOrBottomFilterType" Url="ig.excel.TopOrBottomFilterType.html" />
+    <HelpTOCNode Title="ig.excel.TwoConstraintDataValidationOperator" Url="ig.excel.TwoConstraintDataValidationOperator.html" />
+    <HelpTOCNode Title="ig.excel.TwoConstraintDataValidationRule" Url="ig.excel.TwoConstraintDataValidationRule.html" />
+    <HelpTOCNode Title="ig.excel.UnfrozenPaneSettings" Url="ig.excel.UnfrozenPaneSettings.html" />
+    <HelpTOCNode Title="ig.excel.UnknownShape" Url="ig.excel.UnknownShape.html" />
+    <HelpTOCNode Title="ig.excel.ValueConstraintDataValidationRule" Url="ig.excel.ValueConstraintDataValidationRule.html" />
+    <HelpTOCNode Title="ig.excel.VerticalCellAlignment" Url="ig.excel.VerticalCellAlignment.html" />
+    <HelpTOCNode Title="ig.excel.VerticalPageBreak" Url="ig.excel.VerticalPageBreak.html" />
+    <HelpTOCNode Title="ig.excel.VerticalPageBreakCollection" Url="ig.excel.VerticalPageBreakCollection.html" />
+    <HelpTOCNode Title="ig.excel.VerticalTextAlignment" Url="ig.excel.VerticalTextAlignment.html" />
+    <HelpTOCNode Title="ig.excel.WindowOptions" Url="ig.excel.WindowOptions.html" />
+    <HelpTOCNode Title="ig.excel.Workbook" Url="ig.excel.Workbook.html" />
+    <HelpTOCNode Title="ig.excel.WorkbookColorInfo" Url="ig.excel.WorkbookColorInfo.html" />
+    <HelpTOCNode Title="ig.excel.WorkbookColorPalette" Url="ig.excel.WorkbookColorPalette.html" />
+    <HelpTOCNode Title="ig.excel.WorkbookEncryptionMode" Url="ig.excel.WorkbookEncryptionMode.html" />
+    <HelpTOCNode Title="ig.excel.WorkbookFormat" Url="ig.excel.WorkbookFormat.html" />
+    <HelpTOCNode Title="ig.excel.WorkbookLoadOptions" Url="ig.excel.WorkbookLoadOptions.html" />
+    <HelpTOCNode Title="ig.excel.WorkbookOptionsBase" Url="ig.excel.WorkbookOptionsBase.html" />
+    <HelpTOCNode Title="ig.excel.WorkbookProtection" Url="ig.excel.WorkbookProtection.html" />
+    <HelpTOCNode Title="ig.excel.WorkbookSaveOptions" Url="ig.excel.WorkbookSaveOptions.html" />
+    <HelpTOCNode Title="ig.excel.WorkbookStyle" Url="ig.excel.WorkbookStyle.html" />
+    <HelpTOCNode Title="ig.excel.WorkbookStyleCollection" Url="ig.excel.WorkbookStyleCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorkbookThemeColorType" Url="ig.excel.WorkbookThemeColorType.html" />
+    <HelpTOCNode Title="ig.excel.WorkbookWindowOptions" Url="ig.excel.WorkbookWindowOptions.html" />
+    <HelpTOCNode Title="ig.excel.Worksheet" Url="ig.excel.Worksheet.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetCell" Url="ig.excel.WorksheetCell.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetCellCollection" Url="ig.excel.WorksheetCellCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetCellComment" Url="ig.excel.WorksheetCellComment.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetCellFormatOptions" Url="ig.excel.WorksheetCellFormatOptions.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetChart" Url="ig.excel.WorksheetChart.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetCollection" Url="ig.excel.WorksheetCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetColumn" Url="ig.excel.WorksheetColumn.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetColumnCollection" Url="ig.excel.WorksheetColumnCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetColumnWidthUnit" Url="ig.excel.WorksheetColumnWidthUnit.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetDataTable" Url="ig.excel.WorksheetDataTable.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetDataTableCollection" Url="ig.excel.WorksheetDataTableCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetDisplayOptions" Url="ig.excel.WorksheetDisplayOptions.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetHyperlink" Url="ig.excel.WorksheetHyperlink.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetHyperlinkCollection" Url="ig.excel.WorksheetHyperlinkCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetImage" Url="ig.excel.WorksheetImage.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetItemCollection`1" Url="ig.excel.WorksheetItemCollection`1.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetMergedCellsRegion" Url="ig.excel.WorksheetMergedCellsRegion.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetMergedCellsRegionCollection" Url="ig.excel.WorksheetMergedCellsRegionCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetProtectedRange" Url="ig.excel.WorksheetProtectedRange.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetProtectedRangeCollection" Url="ig.excel.WorksheetProtectedRangeCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetProtectedSelectionMode" Url="ig.excel.WorksheetProtectedSelectionMode.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetProtection" Url="ig.excel.WorksheetProtection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetReferenceCollection" Url="ig.excel.WorksheetReferenceCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetRegion" Url="ig.excel.WorksheetRegion.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetRow" Url="ig.excel.WorksheetRow.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetRowCollection" Url="ig.excel.WorksheetRowCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetShape" Url="ig.excel.WorksheetShape.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetShapeCollection" Url="ig.excel.WorksheetShapeCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetShapeGroup" Url="ig.excel.WorksheetShapeGroup.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetShapeWithText" Url="ig.excel.WorksheetShapeWithText.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetTable" Url="ig.excel.WorksheetTable.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetTableArea" Url="ig.excel.WorksheetTableArea.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetTableAreaFormatsCollection`1" Url="ig.excel.WorksheetTableAreaFormatsCollection`1.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetTableCollection" Url="ig.excel.WorksheetTableCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetTableColumn" Url="ig.excel.WorksheetTableColumn.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetTableColumnArea" Url="ig.excel.WorksheetTableColumnArea.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetTableColumnCollection" Url="ig.excel.WorksheetTableColumnCollection.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetTableStyle" Url="ig.excel.WorksheetTableStyle.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetTableStyleArea" Url="ig.excel.WorksheetTableStyleArea.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetView" Url="ig.excel.WorksheetView.html" />
+    <HelpTOCNode Title="ig.excel.WorksheetVisibility" Url="ig.excel.WorksheetVisibility.html" />
+    <HelpTOCNode Title="ig.excel.YearToDateFilter" Url="ig.excel.YearToDateFilter.html" />
+  </HelpTOCNode>
+</HelpTOC>

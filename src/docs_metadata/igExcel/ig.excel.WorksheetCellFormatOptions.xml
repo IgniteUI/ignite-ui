@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetCellFormatOptions" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Flagged enumeration which indicates which groups of formatting properties are used in a format.</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatOptions" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>書式でどの書式設定プロパティのグループを使用するかを示す、フラグ付き列挙体。</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatOptions" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="all" type="ig.excel.WorksheetCellFormatOptions" isStatic="true" defValue="63">
+      <description>
+        <en>All properties are used on the format.</en>
+        <ja>全てのプロパティが書式で使用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="applyAlignmentFormatting" type="ig.excel.WorksheetCellFormatOptions" isStatic="true" defValue="2">
+      <description>
+        <en><![CDATA[The <a href="ig.excel.IWorksheetCellFormat.html#methods:alignment.0">IWorksheetCellFormat.alignment</a>, <a href="ig.excel.IWorksheetCellFormat.html#methods:indent.0">IWorksheetCellFormat.indent</a>, <a href="ig.excel.IWorksheetCellFormat.html#methods:rotation.0">IWorksheetCellFormat.rotation</a>, 
+    <a href="ig.excel.IWorksheetCellFormat.html#methods:shrinkToFit.0">IWorksheetCellFormat.shrinkToFit</a>, <a href="ig.excel.IWorksheetCellFormat.html#methods:verticalAlignment.0">IWorksheetCellFormat.verticalAlignment</a>, and 
+    <a href="ig.excel.IWorksheetCellFormat.html#methods:wrapText.0">IWorksheetCellFormat.wrapText</a> properties are used on the format.]]></en>
+        <ja><![CDATA[<a href="ig.excel.IWorksheetCellFormat.html#methods:alignment.0">IWorksheetCellFormat.alignment</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:indent.0">IWorksheetCellFormat.indent</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:rotation.0">IWorksheetCellFormat.rotation</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:shrinkToFit.0">IWorksheetCellFormat.shrinkToFit</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:verticalAlignment.0">IWorksheetCellFormat.verticalAlignment</a>、および
+    <a href="ig.excel.IWorksheetCellFormat.html#methods:wrapText.0">IWorksheetCellFormat.wrapText</a> プロパティが書式で使用されます。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="applyBorderFormatting" type="ig.excel.WorksheetCellFormatOptions" isStatic="true" defValue="8">
+      <description>
+        <en><![CDATA[The <a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderColorInfo.0">IWorksheetCellFormat.bottomBorderColorInfo</a>, <a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderStyle.0">IWorksheetCellFormat.bottomBorderStyle</a>, 
+    <a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderColorInfo.0">IWorksheetCellFormat.diagonalBorderColorInfo</a>, <a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorders.0">IWorksheetCellFormat.diagonalBorders</a>, 
+    <a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderStyle.0">IWorksheetCellFormat.diagonalBorderStyle</a>, <a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderColorInfo.0">IWorksheetCellFormat.leftBorderColorInfo</a>, 
+    <a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderStyle.0">IWorksheetCellFormat.leftBorderStyle</a>, <a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderColorInfo.0">IWorksheetCellFormat.rightBorderColorInfo</a>, 
+    <a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderStyle.0">IWorksheetCellFormat.rightBorderStyle</a>, <a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderColorInfo.0">IWorksheetCellFormat.topBorderColorInfo</a>, and 
+    <a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderStyle.0">IWorksheetCellFormat.topBorderStyle</a> properties are used on the format.]]></en>
+        <ja><![CDATA[The <a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderColorInfo.0">IWorksheetCellFormat.bottomBorderColorInfo</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderStyle.0">IWorksheetCellFormat.bottomBorderStyle</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderColorInfo.0">IWorksheetCellFormat.diagonalBorderColorInfo</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorders.0">IWorksheetCellFormat.diagonalBorders</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderStyle.0">IWorksheetCellFormat.diagonalBorderStyle</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderColorInfo.0">IWorksheetCellFormat.leftBorderColorInfo</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderStyle.0">IWorksheetCellFormat.leftBorderStyle</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderColorInfo.0">IWorksheetCellFormat.rightBorderColorInfo</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderStyle.0">IWorksheetCellFormat.rightBorderStyle</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderColorInfo.0">IWorksheetCellFormat.topBorderColorInfo</a>、<a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderStyle.0">IWorksheetCellFormat.topBorderStyle</a> プロパティが書式で使用されます。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="applyFillFormatting" type="ig.excel.WorksheetCellFormatOptions" isStatic="true" defValue="16">
+      <description>
+        <en><![CDATA[The <a href="ig.excel.IWorksheetCellFormat.html#methods:fill.0">IWorksheetCellFormat.fill</a> property is used on the format.]]></en>
+        <ja><![CDATA[<a href="ig.excel.IWorksheetCellFormat.html#methods:fill.0">IWorksheetCellFormat.fill</a> プロパティが書式で使用されます。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="applyFontFormatting" type="ig.excel.WorksheetCellFormatOptions" isStatic="true" defValue="4">
+      <description>
+        <en><![CDATA[The <a href="ig.excel.IWorksheetCellFormat.html#methods:font">IWorksheetCellFormat.font</a> property is used on the format.]]></en>
+        <ja><![CDATA[<a href="ig.excel.IWorksheetCellFormat.html#methods:font">IWorksheetCellFormat.font</a> プロパティが書式で使用されます。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="applyNumberFormatting" type="ig.excel.WorksheetCellFormatOptions" isStatic="true" defValue="1">
+      <description>
+        <en><![CDATA[The <a href="ig.excel.IWorksheetCellFormat.html#methods:formatString.0">IWorksheetCellFormat.formatString</a> property is used on the format.]]></en>
+        <ja><![CDATA[<a href="ig.excel.IWorksheetCellFormat.html#methods:formatString.0">IWorksheetCellFormat.formatString</a> プロパティが書式で使用されます。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="applyProtectionFormatting" type="ig.excel.WorksheetCellFormatOptions" isStatic="true" defValue="32">
+      <description>
+        <en><![CDATA[The <a href="ig.excel.IWorksheetCellFormat.html#methods:locked.0">IWorksheetCellFormat.locked</a> property is used on the format.]]></en>
+        <ja><![CDATA[<a href="ig.excel.IWorksheetCellFormat.html#methods:locked.0">IWorksheetCellFormat.locked</a> プロパティが書式で使用されます。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="none" type="ig.excel.WorksheetCellFormatOptions" isStatic="true" defValue="0">
+      <description>
+        <en>No format properties are used on the format.</en>
+        <ja>書式設定プロパティは書式で使用されません。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

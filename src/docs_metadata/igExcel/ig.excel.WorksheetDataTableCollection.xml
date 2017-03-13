@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetDataTableCollection" version="">
+  <overview>
+    <en>
+      <description><![CDATA[A collection of <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> instances on a worksheet.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[ワークシートの <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> インスタンスのコレクション。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>
+        <en>Creates a new data table and adds it to the collection.</en>
+        <ja>新しいデータ テーブルを作成してコレクションに追加します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The input cells specified must be different cell references and at least one must be non-null.
+    See the <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> overview for more information on data tables.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    指定した入力セルは、異なるセル参照でなければならず、少なくともひとつが非 null でなければなりません。
+    データ テーブルの詳細は、<a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> の概要を参照してください。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>cellsInTable is null.</en>
+          <ja>cellsInTable は null です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>cellsInTable is a region which does not belongs to the worksheet which owns this collection.</en>
+          <ja>cellsInTable は、このコレクションを持つワークシートに属さない領域です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>columnInputCell is not null but does not belong to the worksheet which owns this collection.</en>
+          <ja>columnInputCell は null ではなく、このコレクションを持つワークシートに属しません。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>rowInputCell is not null but does not belong to the worksheet which owns this collection.</en>
+          <ja>rowInputCell は null ではなく、このコレクションを持つワークシートに属しません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>Both columnInputCell and rowInputCell are null.</en>
+          <ja>columnInputCell および rowInputCell は null です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>columnInputCell and rowInputCell are the same cell.</en>
+          <ja>columnInputCell および rowInputCell は同じセルです。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>columnInputCell or rowInputCell are contained in the 
+    cellsInTable region.</en>
+          <ja>columnInputCell または rowInputCell は、cellsInTable 領域に含まれます。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>One or more of the interior cells of the cellsInTable region (all cells except the left-most column 
+    and top row) is an interior cell of another data table or is a cell in an array formula, and the entire 
+    range of that other entity extends outside the interior cells of cellsInTable.</en>
+          <ja>cellsInTable 領域の 1 つ以上の内部セルは (最も左の列とトップの行を除くすべてのセル)、他のデータ テーブルの内部セルであるか、配列数値のセルで、その他のエンティティの範囲全体は、cellsInTable の内部セルの外に拡張します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellsInTable" type="ig.excel.WorksheetRegion" optional="false">
+        <en>The region of cells in the data table.</en>
+        <ja>データ テーブルのセルの領域。</ja>
+      </param>
+      <param name="columnInputCell" type="ig.excel.WorksheetCell" optional="false">
+        <en>The cell used as the column-input cell in the data table.</en>
+        <ja>データ テーブルの列入力セルとして使用されるセル。</ja>
+      </param>
+      <param name="rowInputCell" type="ig.excel.WorksheetCell" optional="false">
+        <en>The cell used as the row-input cell in the data table.</en>
+        <ja>データ テーブルの行入力セルとして使用されるセル。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetDataTable">
+        <en>The newly created data table.</en>
+        <ja>新しく作成されたデータ テーブル。</ja>
+      </returns>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Clears all data tables from the collection.</en>
+        <ja>このコレクションからすべてのデータ テーブルをクリアします。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Once a data table is removed from the collection, it can no longer be used.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    データ テーブルをコレクションから削除すると、使用できなくなります。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="count">
+      <description>
+        <en>Gets the number of data tables in the collection.</en>
+        <ja>このコレクション内のデータ テーブルの数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The number of data tables in the collection.</en>
+        <ja>このコレクション内のデータ テーブルの数。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en>Gets the data table at the specified index in the collection.</en>
+        <ja>指定したインデックスにある、コレクション内のデータ テーブルを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the data table to get.</en>
+        <ja>取得するデータ テーブルの 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetDataTable">
+        <en>The data table at the specified index.</en>
+        <ja>指定されたインデックスにあるデータ テーブル。</ja>
+      </returns>
+    </method>
+    <method name="remove">
+      <description>
+        <en>Removes the specified data table from the collection.</en>
+        <ja>指定したデータ テーブルをコレクションから削除します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Once a data table is removed from the collection, it can no longer be used.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    データ テーブルをコレクションから削除すると、使用できなくなります。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="dataTable" type="ig.excel.WorksheetDataTable" optional="false">
+        <en>The data table to remove from the collection.</en>
+        <ja>コレクションから削除するデータテーブル。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the dataTable was successfully removed; False if the dataTable was not in the collection.</en>
+        <ja>データテーブルの削除に成功した場合は True、データテーブルがコレクションになかった場合は False。</ja>
+      </returns>
+    </method>
+    <method name="removeAt">
+      <description>
+        <en>Removes the data table at the specified index from the collection.</en>
+        <ja>指定したインデックスにあるデータ テーブルをコレクションから削除します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Once a data table is removed from the collection, it can no longer be used.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    データ テーブルをコレクションから削除すると、使用できなくなります。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the data table to remove from the collection.</en>
+        <ja>コレクションから削除するデータ テーブルの 0 から始まるインデックス。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

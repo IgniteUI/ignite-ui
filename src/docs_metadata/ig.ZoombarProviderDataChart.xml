@@ -1,0 +1,183 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.ZoombarProviderDataChart" version="">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+  </dependencies>
+  <options>
+    <option name="settings" type="object" defValue="{}" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="targetObject" type="object" defValue="null">
+          <description>
+            <en>Contains the target component's instance.</en>
+            <ja>ターゲット コンポーネントのインスタンスを含みます。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="zoomChangedCallback" type="object" defValue="null">
+          <description>
+            <en>Expects two parameters<![CDATA[<br/>]]>			a jQuery Event to pass as original for Zoombar's own zoomChanged event<![CDATA[<br/>]]>			an object with the following structure:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					oldLeft: number,<![CDATA[<br/>]]>					oldWidth: number,<![CDATA[<br/>]]>					newLeft: number,<![CDATA[<br/>]]>					newWdith: number<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>			The values should represent the fractions of the total width of the zoomed component in a number ranging from 0 to 1.</en>
+            <ja>2 つのパラメーターを渡す必要があります。<![CDATA[<br/>]]>			ズームバーの zoomChanged イベントで original として渡す jQuery イベント<![CDATA[<br/>]]>			以下の構造を持つオブジェクト:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					oldLeft: number,<![CDATA[<br/>]]>					oldWidth: number,<![CDATA[<br/>]]>					newLeft: number,<![CDATA[<br/>]]>					newWdith: number<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>			値はズームされたコンポーネントの幅の分数を 0 ～ 1 の数値で表します。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.ZoombarProviderDataChart" isConstructor="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="clean">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="cleanOptsForZoom">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="createClone">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="container" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="options" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="getBaseOpts">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="setSize">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="width" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="height" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="syncMinWidth">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="minWidth" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="targetObject">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="targetWidth">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="update">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="a" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="b" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="widgetName">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</class>

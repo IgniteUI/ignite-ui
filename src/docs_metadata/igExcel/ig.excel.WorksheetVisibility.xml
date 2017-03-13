@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetVisibility" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Represents the various visibilities of a worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    The worksheet visibility indicates how the worksheet will be displayed in the tab bar at 
+    the bottom of the workbook window in Microsoft Excel.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ワークシートのさまざまな視覚性を表します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークシートの視覚性は、Microsoft Excel でワークブック ウィンドウの下のタブ バーでワークシートが表示される方法を示します。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="hidden" type="ig.excel.WorksheetVisibility" isStatic="true" defValue="1">
+      <description>
+        <en>The worksheet tab is not present in the tab bar. The worksheet can be made visible
+    from the Unhide dialog in Microsoft Excel.</en>
+        <ja>ワークシート タブは、タブ バーに存在しません。ワークシートは、Microsoft Excel の [表示] ダイアログから表示可能にできます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="strongHidden" type="ig.excel.WorksheetVisibility" isStatic="true" defValue="2">
+      <description>
+        <en>The worksheet tab is not present in the tab bar. The worksheet can only be made visible
+    again through a Visual Basic procedure in Microsoft Excel. The worksheet can not be made 
+    visible through the user interface.</en>
+        <ja>ワークシート タブは、タブ バーに存在しません。ワークシートは、Microsoft Excel の Visual Basic プロシージャからのみ再び表示可能にできます。ワークシートは、ユーザー インターフェイスから表示可能にできません。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="visible" type="ig.excel.WorksheetVisibility" isStatic="true" defValue="0">
+      <description>
+        <en>The worksheet tab is present in the tab bar.</en>
+        <ja>ワークシート タブは、タブ バーに存在します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

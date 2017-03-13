@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.OlapResultView" version="">
+  <overview>
+    <en>
+      <description>
+      A view that provides a methods to transform the source $.ig.OlapResult object into another $.ig.OlapResult object.
+    </description>
+      <screenshot src="images/clear.png" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igOlapXmlaDataSource Overview" src="http://www.igniteui.com/help/igolapxmladatasource-overview" />
+        <link title="igOlapFlataDataSource Overview" src="http://www.igniteui.com/help/igolapflatdatasource-overview" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ソース $.ig.OlapResult オブジェクトを他の $.ig.OlapResult オブジェクトに変換するメソッドを提供するビュー。</description>
+      <screenshot src="images/clear.png" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igOlapXmlaDataSource の概要" src="http://jp.igniteui.com/help/igolapxmladatasource-overview" />
+        <link title="igOlapFlatDataSource の概要" src="http://jp.igniteui.com/help/igolapflatdatasource-overview" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="options" type="object" defValue="{}">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="hasColumns" type="bool" defValue="null">
+          <description>
+            <en>Optional="false" a value indicating whether the result has one or more hierarchies in the columns.</en>
+            <ja>Optional="false" 結果の列に 1 つ以上の階層があるかどうかを示す値。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="hasRows" type="bool" defValue="null">
+          <description>
+            <en>Optional="false" a value indicating whether the result has one or more hierarchies in the rows.</en>
+            <ja>Optional="false" 結果の行に 1 つ以上の階層があるかどうかを示す値。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="result" type="object" defValue="null">
+          <description>
+            <en>Optional="false" an object of type $.ig.OlapResult which represents the full cached result.</en>
+            <ja>Optional="false" 完全にキャッシュされた結果を表す $.ig.OlapResult タイプのオブジェクト。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="visibleResult" type="object" defValue="null">
+          <description>
+            <en>Optional="false" an object of type $.ig.OlapResult which represents the visible part of the result.</en>
+            <ja>Optional="false" 表示される結果を表す $.ig.OlapResult タイプのオブジェクト。</ja>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="collapseTupleMember">
+      <description>
+        <en>Creates a new $.ig.OlapResultView object with result object having the same structure as the original one and new visibleResult where the tuples which appear as children under specified tuple and member index are no longer present.</en>
+        <ja>新しい $.ig.OlapResultView オブジェクトを作成します。結果オブジェクトは元の結果オブジェクトと同じ構造があります。新しい visibleResult では、指定したタプルおよびメンバー インデックスの下にタプルは子として表示されません。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="axisName" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="tupleIndex" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="memberIndex" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="object">
+        <en>An object of type $.ig.OlapResultView.</en>
+        <ja>$.ig.OlapResultView タイプのオブジェクト。</ja>
+      </returns>
+    </method>
+    <method name="expandTupleMember">
+      <description>
+        <en>Creates a $.ig.OlapResultView view object with result object having the same structure as the original one and new visibleResult where the tuples which appear as children under specified tuple and member index are accessible as part of the visibleResult.</en>
+        <ja>$.ig.OlapResultView ビュー オブジェクトを作成します。結果オブジェクトは元の結果オブジェクトと同じ構造があります。新しい visibleResult には、指定したタプルおよびメンバー インデックスの下に子として表示されるタプルが visibleResult の一部でアクセス可能です。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="axisName" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="tupleIndex" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="memberIndex" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="object">
+        <en>An object of type $.ig.OlapResultView or null when for the specified tuple and member index there is no cache created yet.</en>
+        <ja>$.ig.OlapResultView タイプのオブジェクト。指定したタプルおよびメンバー インデックスのキャッシュが作成されていない場合は null。</ja>
+      </returns>
+    </method>
+    <method name="extend">
+      <description>
+        <en>Creates a new $.ig.OlapResultView object as the axis specified by axisName of the original result object is extended with the tuples of the same axis found into supplied partialResult object.</en>
+        <ja>新しい $.ig.OlapResultView オブジェクトを作成します。元の結果オブジェクトの axisName によって指定した軸が、提供された partialResult オブジェクトで見つけた同じ軸のタプルで拡張されます。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="partialResult" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="axisName" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="object">
+        <en>An object of type $.ig.OlapResultView.</en>
+        <ja>$.ig.OlapResultView タイプのオブジェクト。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

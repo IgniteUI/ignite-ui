@@ -1,0 +1,802 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormattedFontBase" version="">
+  <overview>
+    <en>
+      <description><![CDATA[Abstract base class which controls the formatting of a range of characters in a <a href="ig.excel.FormattedString.html">FormattedString</a> or <a href="ig.excel.FormattedText.html">FormattedText</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FormattedStringFont" />
+        <seealso type="ig.excel.FormattedTextFont" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.FormattedString.html">FormattedString</a> または <a href="ig.excel.FormattedText.html">FormattedText</a> の文字の範囲の書式設定を制御する抽象基本クラス。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FormattedStringFont" />
+        <seealso type="ig.excel.FormattedTextFont" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="bold" overloadId="0">
+      <description>
+        <en>Gets the value indicating whether the font is bold.</en>
+        <ja>フォントがボールドであるかどうかを示す値を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en>The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</en>
+          <ja>指定された値は、ExcelDefaultableBoolean 列挙体で定義されません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en>The value indicating whether the font is bold.</en>
+        <ja>フォントがボールドであるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="bold" overloadId="1">
+      <description>
+        <en>Sets the value indicating whether the font is bold.</en>
+        <ja>フォントがボールドであるかどうかを示す値を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en>The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</en>
+          <ja>指定された値は、ExcelDefaultableBoolean 列挙体で定義されません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="boolean">
+        <en>The value indicating whether the font is bold.</en>
+        <ja>フォントがボールドであるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="colorInfo" overloadId="0">
+      <description>
+        <en>Gets the fore color of the font.</en>
+        <ja>フォントの前景色を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">
+        <en>The fore color of the font.</en>
+        <ja>フォントの前景色。</ja>
+      </returns>
+    </method>
+    <method name="colorInfo" overloadId="1">
+      <description>
+        <en>Sets the fore color of the font.</en>
+        <ja>フォントの前景色を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">
+        <en>The fore color of the font.</en>
+        <ja>フォントの前景色。</ja>
+      </returns>
+    </method>
+    <method name="height" overloadId="0">
+      <description>
+        <en>Gets the height of the font.</en>
+        <ja>フォントの高さを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The value assigned is positive and outside the valid font height range of 20 and 8180.</en>
+          <ja>指定された値は正の数で、20 から 8180 の有効なフォントの高さ範囲の外です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The height of the font.</en>
+        <ja>フォントの高さです。</ja>
+      </returns>
+    </method>
+    <method name="height" overloadId="1">
+      <description>
+        <en>Sets the height of the font.</en>
+        <ja>フォントの高さを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The value assigned is positive and outside the valid font height range of 20 and 8180.</en>
+          <ja>指定された値は正の数で、20 から 8180 の有効なフォントの高さ範囲の外です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The height of the font.</en>
+        <ja>フォントの高さです。</ja>
+      </returns>
+    </method>
+    <method name="italic" overloadId="0">
+      <description>
+        <en>Gets the value indicating whether the font is italic.</en>
+        <ja>フォントが斜体であるかどうかを示す値を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en>The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</en>
+          <ja>指定された値は、ExcelDefaultableBoolean 列挙体で定義されません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en>The value indicating whether the font is italic.</en>
+        <ja>フォントがイタリックであるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="italic" overloadId="1">
+      <description>
+        <en>Sets the value indicating whether the font is italic.</en>
+        <ja>フォントが斜体であるかどうかを示す値を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en>The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</en>
+          <ja>指定された値は、ExcelDefaultableBoolean 列挙体で定義されません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="boolean">
+        <en>The value indicating whether the font is italic.</en>
+        <ja>フォントがイタリックであるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="length">
+      <description>
+        <en><![CDATA[Gets the number of characters covered by this font. Zero indicates the font controls from 
+    the <a href="ig.excel.FormattedFontBase.html#methods:startIndex">FormattedFontBase.startIndex</a> to the end of the string.]]></en>
+        <ja><![CDATA[このフォントでカバーされる文字数を取得します。ゼロは、<a href="ig.excel.FormattedFontBase.html#methods:startIndex">FormattedFontBase.startIndex</a> から文字列の終わりまでのフォント制御を示します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The number of characters covered by this font. Zero indicates the font controls from the 
+    StartIndex to the end of the string.</en>
+        <ja>このフォントでカバーされる文字数。ゼロは、StartIndex から文字列の終わりまでのフォント制御を示します。</ja>
+      </returns>
+    </method>
+    <method name="name" overloadId="0">
+      <description>
+        <en>Gets the name of the font.</en>
+        <ja>フォントの名前を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The name of the font.</en>
+        <ja>フォントの名前。</ja>
+      </returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>
+        <en>Sets the name of the font.</en>
+        <ja>フォントの名前を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The name of the font.</en>
+        <ja>フォントの名前。</ja>
+      </returns>
+    </method>
+    <method name="setFontFormatting">
+      <description>
+        <en>Sets all properties of this font to the properties of the specified font.</en>
+        <ja>このフォントのすべてのプロパティを指定されたフォントのプロパティに設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, any default values on the specified font will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属する場合、指定されたフォントのデフォルト値は無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>source is null.</en>
+          <ja>source は null です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="source" type="ig.excel.IWorkbookFont" optional="false">
+        <en>The font whose properties should be copied over to this font.</en>
+        <ja>プロパティがこのフォントにコピーされるべきフォント。</ja>
+      </param>
+    </method>
+    <method name="startIndex">
+      <description>
+        <en>Gets the index of the first character covered by this font.</en>
+        <ja>このフォントでカバーされる最初の文字のインデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The index of the first character covered by this font.</en>
+        <ja>このフォントでカバーされる最初の文字のインデックス。</ja>
+      </returns>
+    </method>
+    <method name="strikeout" overloadId="0">
+      <description>
+        <en>Gets the value indicating whether the font is struck out.</en>
+        <ja>フォントが打ち消しであるかどうかを示す値を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en>The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</en>
+          <ja>指定された値は、ExcelDefaultableBoolean 列挙体で定義されません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en>The value indicating whether the font is struck out.</en>
+        <ja>フォントが打ち消しであるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="strikeout" overloadId="1">
+      <description>
+        <en>Sets the value indicating whether the font is struck out.</en>
+        <ja>フォントが打ち消しであるかどうかを示す値を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en>The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</en>
+          <ja>指定された値は、ExcelDefaultableBoolean 列挙体で定義されません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="boolean">
+        <en>The value indicating whether the font is struck out.</en>
+        <ja>フォントが打ち消しであるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="superscriptSubscriptStyle" overloadId="0">
+      <description>
+        <en>Gets the value indicating whether the font is superscript or subscript.</en>
+        <ja>フォントが上付または下付であるかどうかを示す値を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> 列挙体で定義されません。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FontSuperscriptSubscriptStyle">
+        <en>The value indicating whether the font is superscript or subscript.</en>
+        <ja>フォントが上付または下付であるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="superscriptSubscriptStyle" overloadId="1">
+      <description>
+        <en>Sets the value indicating whether the font is superscript or subscript.</en>
+        <ja>フォントが上付または下付であるかどうかを示す値を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> 列挙体で定義されません。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.FontSuperscriptSubscriptStyle" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.FontSuperscriptSubscriptStyle">
+        <en>The value indicating whether the font is superscript or subscript.</en>
+        <ja>フォントが上付または下付であるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="underlineStyle" overloadId="0">
+      <description>
+        <en>Gets the underline style of the font.</en>
+        <ja>フォントの下線スタイルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> 列挙体で定義されません。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FontUnderlineStyle">
+        <en>The underline style of the font.</en>
+        <ja>フォントの下線スタイル。</ja>
+      </returns>
+    </method>
+    <method name="underlineStyle" overloadId="1">
+      <description>
+        <en>Sets the underline style of the font.</en>
+        <ja>フォントの下線スタイルを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> enumeration.]]></en>
+          <ja><![CDATA[指定された値は、<a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> 列挙体で定義されません。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</en>
+          <ja>フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The font's selection range is outside the valid character range of the associated formatted string or text.</en>
+          <ja>フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.FontUnderlineStyle" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.FontUnderlineStyle">
+        <en>The underline style of the font.</en>
+        <ja>フォントの下線スタイル。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

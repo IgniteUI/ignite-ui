@@ -1,0 +1,960 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetRow" version="">
+  <overview>
+    <en>
+      <description>Represents a row in a Microsoft Excel worksheet.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>Microsoft Excel ワークシート内の 1 行を表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="applyCellFormula">
+      <description>
+        <en>Applies a formula to the cell at the specified column index.</en>
+        <ja>指定した列インデックスのセルに数式を適用します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    formula is parsed based on the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> of the <a href="ig.excel.Workbook.html">Workbook</a>
+    to which the row belongs. If the row's <a href="ig.excel.Worksheet.html">Worksheet</a> has been removed from its parent collection,
+    the A1 CellReferenceMode will be used to parse the formula.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    数式は、セルが属する <a href="ig.excel.Workbook.html">Workbook</a> の <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> に基づいて解析されます。行の <a href="ig.excel.Worksheet.html">Worksheet</a> が親コレクションから削除された場合、A1 CellReferenceMode は数式を解析するために使用されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormula" />
+        <seealso type="ig.excel.WorksheetCell" method="applyFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</en>
+          <ja>columnIndex は、0 以下またはワークシート内の列数以上です。</ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>formula is null or empty.</en>
+          <ja>数式は null または空です。</ja>
+        </exception>
+        <exception name="ig.excel.FormulaParseException">
+          <en>formula is not a valid formula.</en>
+          <ja>数式が有効な数式ではありません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The cell is part of an array formula or data table which is not confined to just the cell.</en>
+          <ja>セルは配列数式の一部またはセルに制限されないデータ テーブルです。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></en>
+          <ja><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていません。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+      <param name="formula" type="string" optional="false">
+        <en>The formula to parse and apply to the cell.</en>
+        <ja>解析およびセルに適用するための数式。</ja>
+      </param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="true">
+        <en>The mode used to interpret cell references in the formula.</en>
+        <ja>数式のセル参照を解釈するために使用されるモード。</ja>
+      </param>
+    </method>
+    <method name="cells" overloadId="0">
+      <description>
+        <en>Gets the collection of cells in the row.</en>
+        <ja>行でセルのコレクションを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The collection of cells is a fixed length collection, with the maximum number of cells in the collection being 
+    <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> or <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>,
+    depending on the <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.CurrentFormat</a>.  Internally, the cells 
+    are only created and added to the collection when they are requested.
+    </p>
+    <p class="note">
+    <b>Note:</b> Iterating the collection will not create all cells. It will only iterate the cells which have already 
+    been used.  To create and iterate all cells in the worksheet use a For loop, iterating from 0 to one less than 
+    MaxExcelColumnCount, and pass in each index to the collection's indexer.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    セルのコレクションは、<a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.CurrentFormat</a> によって <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> のコレクションでセルの最大数を持つ固定された長さのコレクションです。内部的には、要求があった場合、セルが作成されコレクションに追加されます。
+    </p>
+    <p class="note">
+    <b>注:</b> コレクションの繰り返しは、すべてのセルを作成しません。これはすでに使用されているセルを繰り返すだけです。ワークシートですべてのセルを作成および繰り返すためには、For ループを使用し、0 から MaxExcelColumnCount より 1 つ少ない回数繰り返し、コレクションのインデクサに各インデックスを渡します。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCellCollection">
+        <en>The collection of cells in the row.</en>
+        <ja>行でセルのコレクション。</ja>
+      </returns>
+    </method>
+    <method name="cells" overloadId="1">
+      <description>
+        <en>Gets the cell at the specified column index in the owning row.</en>
+        <ja>所有する行の指定した列インデックスでセルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> Iterating the collection will not create all cells. It will only iterate the cells which have already 
+    been used.  To create and iterate all cells in the worksheet use a For loop, iterating from 0 to one less than 
+    the maximum column count, and pass in each index to the collection's indexer.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> コレクションの繰り返しは、すべてのセルを作成しません。これはすでに使用されているセルを繰り返すだけです。ワークシートでのすべてのセルの作成および反復には、For ループを使用し、0 から最大列数よりひとつ少ない回数反復して、コレクションのインデクサーに各インデックスを渡します。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>index is less than zero.</en>
+          <ja>インデックスはゼロ未満です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[<exception cref="T:System.InvalidOperationException">If the row was removed from the worksheet.</exception>
+    index is greater than or equal to <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a>
+    or <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>.]]></en>
+          <ja><![CDATA[<exception cref="T:System.InvalidOperationException">行がワークシートから削除される場合</exception>
+    インデックスは <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>に基づいて <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a>
+    または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> 以上または同じになります。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based column index of the cell to get.</en>
+        <ja>取得するセルの 0 から始まる列インデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetCell">
+        <en>The cell at the specified column index in the owning row.</en>
+        <ja>所有する行の指定した列インデックスのセル。</ja>
+      </returns>
+    </method>
+    <method name="getCellAssociatedDataTable">
+      <description>
+        <en>Gets the data table to which the cell at the specified index belongs.</en>
+        <ja>指定したインデックスが属すセルのデータ テーブルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The cells in the left-most column and top-most row of the data table will return null for the associated data table.
+    </p>
+    <p class="body">
+    If a data table is associated with the cell, getting the value of the cell with <a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> 
+    will return the calculated value for the cell.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    一番左の列と一番上の行のセルは、関連するデータ テーブルに null  を返します。
+    </p>
+    <p class="body">
+    データ テーブルがセルと関連付けられている場合、<a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> は、セルの計算された値を返します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataTables" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDataTableCollection" method="add" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.WorksheetCell" method="associatedDataTable" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</en>
+          <ja>columnIndex は、0 以下またはワークシート内の列数以上です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetDataTable">
+        <en>The data table to which the cell belongs or null if the cell does not belong to a data table.</en>
+        <ja>セルが属するデータ テーブル、またはセルがデータ テーブルに属さない場合は null。</ja>
+      </returns>
+    </method>
+    <method name="getCellAssociatedMergedCellsRegion">
+      <description>
+        <en>Gets the merged cells region which contains the cell at the specified index, or null if the cell is not merged.</en>
+        <ja>指定されたインデックスでセルを含む結合セルの領域を取得するか、セルが結合されない場合は null。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="associatedMergedCellsRegion" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</en>
+          <ja>columnIndex は、0 以下またはワークシート内の列数以上です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetMergedCellsRegion">
+        <en>The merged cells region which contains the cell at the specified index, or null if the cell is not merged.</en>
+        <ja>指定されたインデックスでセルを含む結合セルの領域、セルが結合されない場合は null。</ja>
+      </returns>
+    </method>
+    <method name="getCellAssociatedTable">
+      <description>
+        <en><![CDATA[Gets the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> to which the cell at the specified index belongs.]]></en>
+        <ja><![CDATA[指定されたインデックスのセルが属する <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> を取得します。]]></ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    A cell belongs to a table if it exists in any area of the table. It can be a header cell, total cell, or a cell in the data area.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    テーブル内のいずれかの領域に存在するセルをそのテーブルに所属するセルといいます。これは、ヘッダー セル、集計セル、またはデータ領域内のセルである場合もあります。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" />
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+    </method>
+    <method name="getCellBoundsInTwips" overloadId="0">
+      <description>
+        <en>Gets the bounds of the cell at the specified column index in twips (1/20th of a point).</en>
+        <ja>指定された列インデックスのセルの境界を twip で取得します（ポイントの 1/20）。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The bounds returned by this method are only valid with the current configuration of the worksheet.
+    If any rows or columns before the cell are resized, these bounds will no longer reflect the 
+    position of the cell.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このメソッドによって返される境界は、ワークシートの現在の構成に限って有効です。
+    セルの前の行または列のサイズが変更されると、これらの境界はセルの位置を反映しません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="getBoundsInTwips" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</en>
+          <ja>columnIndex は、0 以下またはワークシート内の列数以上です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="object">
+        <en>The bounds of the cell at the specified column index on its worksheet. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</en>
+        <ja>ワークシートの指定した列インデックスのセルの境界線。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</ja>
+      </returns>
+    </method>
+    <method name="getCellBoundsInTwips" overloadId="1">
+      <description>
+        <en>Gets the bounds of the cell at the specified column index in twips (1/20th of a point).</en>
+        <ja>指定された列インデックスのセルの境界を twip で取得します（ポイントの 1/20）。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The bounds returned by this method are only valid with the current configuration of the worksheet.
+    If any rows or columns before the cell are resized, these bounds will no longer reflect the 
+    position of the cell.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このメソッドによって返される境界は、ワークシートの現在の構成に限って有効です。
+    セルの前の行または列のサイズが変更されると、これらの境界はセルの位置を反映しません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="getBoundsInTwips" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</en>
+          <ja>columnIndex は、0 以下またはワークシート内の列数以上です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+      <param name="options" type="ig.excel.PositioningOptions" optional="false">
+        <en>The options to use when getting the bounds of the cell.</en>
+        <ja>セルの境界線を取得するときに使用するオプション。</ja>
+      </param>
+      <returns returnType="object">
+        <en>The bounds of the cell at the specified column index on its worksheet. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</en>
+        <ja>ワークシートの指定した列インデックスのセルの境界線。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</ja>
+      </returns>
+    </method>
+    <method name="getCellComment">
+      <description>
+        <en>Gets or sets the comment applied to the cell at the specified column index.</en>
+        <ja>指定した列インデックスのセルに適用したコメントを取得または設定します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</en>
+          <ja>columnIndex は、0 以下またはワークシート内の列数以上です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.WorksheetCellComment">
+        <en>The comment applied to the cell.</en>
+        <ja>スタイルをセルに適用します。</ja>
+      </returns>
+    </method>
+    <method name="getCellFormat">
+      <description>
+        <en>Gets the cell formatting for the cell at the specified column index.</en>
+        <ja>指定した列インデックスのセルのセルの書式を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Use this method to set cell formatting specific to the cell. If you will be applying the format to numerous cells, 
+    see the <a href="ig.excel.Workbook.html#methods:createNewWorksheetCellFormat">Workbook.createNewWorksheetCellFormat</a> method for performance considerations.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このメソッドは、セルに固有のセル書式設定を設定するために使用します。多くのセルに書式を適用する場合、パフォーマンスの考慮点については <a href="ig.excel.Workbook.html#methods:createNewWorksheetCellFormat">Workbook.createNewWorksheetCellFormat</a> メソッドを参照してください。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getResolvedCellFormat" overloadId="1" />
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.WorksheetRow" method="tryGetCellFormat" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</en>
+          <ja>columnIndex は、0 以下またはワークシート内の列数以上です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+      <returns returnType="ig.excel.IWorksheetCellFormat">
+        <en>The cell formatting for the cell at the specified column index.</en>
+        <ja>指定した列インデックスのセルの書式設定。</ja>
+      </returns>
+    </method>
+    <method name="getCellFormula">
+      <description>
+        <en>Gets the formula which has been applied to the cell at the specified column index.</en>
+        <ja>指定した列インデックスのセルに適用されている数式を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If a formula has been applied to the cell, getting the value with the <a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> method will return the 
+    calculated value of the formula.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    数式がセルに適用されている場合、<a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> メソッドを取得すると数式の計算された値を返します。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="2" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="3" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="applyCellFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyArrayFormula" />
+        <seealso type="ig.excel.WorksheetCell" method="formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</en>
+          <ja>columnIndex は、0 以下またはワークシート内の列数以上です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.Formula">
+        <en>The formula which has been applied to the cell or null if no formula has been applied.</en>
+        <ja>セルに適用されている数式、または適用されている数式がない場合は null。</ja>
+      </returns>
+    </method>
+    <method name="getCellHyperlink">
+      <description>
+        <en>Gets the effective hyperlink on the cell at the specified index.</en>
+        <ja>指定されたインデックスにあるセルのハイパーリンクを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If multiple hyperlinks are applied to the cell, the last one in the <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> 
+    collection will be used.
+    </p>
+    <p class="body">
+    If the cell has one or more hyperlinks in the <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> collection as well 
+    as a formula containing a HYPERLINK function, the last hyperlink from the collection will be used.
+    </p>
+    <p class="body">
+    If the cell has a hyperlink due to the HYPERLINK function being used in a formula, the returned value will be sealed.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    複数のハイパーリンクがセルに適用される場合、<a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> コレクションの最後のハイパーリンクが使用されます。
+    </p>
+    <p class="body">
+    セルに 1 つ以上のハイパーリンクが <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> コレクションにあり、HYPERLINK 関数を含む数式がある場合、コレクションの最後のハイパーリンクが使用されます。
+    </p>
+    <p class="body">
+    数式で HYPERLINK 関数があるためセルがハイパーリンクを含む場合、返された値はシールドです。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="hyperlinks" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="isSealed" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+    </method>
+    <method name="getCellText" overloadId="0">
+      <description>
+        <en>Gets the display text in the cell at the specified index.</en>
+        <ja>指定されたインデックスにあるセルの表示テキストを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The display text is based on the value of the cell and the format string applied to the cell.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    表示テキストは、このセルの値と、このセルに適用される書式文字列によって異なったものになります。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatString" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+    </method>
+    <method name="getCellText" overloadId="1">
+      <description>
+        <en>Gets the text in the cell at the specified index.</en>
+        <ja>指定されたインデックスにあるセルのテキストを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The text is based on the value of the cell and the format string applied to the cell.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    テキストは、このセルの値と、このセルに適用される書式文字列によって異なったものになります。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatString" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[textFormatMode is not defined in the <a href="ig.excel.TextFormatMode.html">TextFormatMode</a> enumeration.]]></en>
+          <ja><![CDATA[textFormatMode が <a href="ig.excel.TextFormatMode.html">TextFormatMode</a> 列挙体で定義されていません。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+      <param name="textFormatMode" type="ig.excel.TextFormatMode" optional="false">
+        <en>The format mode to use when getting the cell text.</en>
+        <ja>セルのテキストを取得するときに使用するフォーマット モード。</ja>
+      </param>
+    </method>
+    <method name="getCellValue" overloadId="1">
+      <description>
+        <en>Gets the value of the cell at the specified column index.</en>
+        <ja>指定した列インデックスのセルのセルの値を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If this cell belongs to a merged cell region and it is the top-left cell of the region, getting and setting the value 
+    will get and set the value of the associated merged cell region. Getting the value of other cells in a merged cell region
+    will always return null. Setting the value of other cells in a merged cell region will have no effect.
+    </p>
+    <p class="body">
+    If a formula has been applied to the cell or a data table is associated with the cell, getting the Value will return the 
+    calculated value of the cell.
+    </p>
+    <p class="body">
+    The types supported for the value are:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このセルが結合したセル領域に属す領域の左上のセルで、値を取得または設定する場合は、関連付けられた結合セルの領域の値を取得または設定します。結合したセル領域の他のセルの値を取得すると常に null を返します。結合したセル領域での他のセルの値を設定すると、効果がなくなります。
+    </p>
+    <p class="body">
+    数式がセルに適用されている場合、またはセルかデータテーブルにセルが関連付けられている場合に Value を取得するとセルの計算された値を返します。
+    </p>
+    <p class="body">
+    値でサポートされるタイプ:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskite m"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="setCellValue" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedMergedCellsRegion" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormula" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedDataTable" />
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</en>
+          <ja>columnIndex は、0 以下またはワークシート内の列数以上です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+      <returns returnType="object">
+        <en>The value of the cell.</en>
+        <ja>セルの値。</ja>
+      </returns>
+    </method>
+    <method name="getResolvedCellFormat" overloadId="1">
+      <description>
+        <en>Gets the resolved cell formatting for the cell at the specified column index.</en>
+        <ja>指定した列インデックスのセルの解決済みのセルの書式を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If any cell format properties are the default values on the cell, the values from the owning row's cell format will be used.
+    If those are default, then the values from the owning column's cell format will be used. Otherwise, the workbook default values
+    will be used.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    セルでデフォルト値であるセル書式プロパティがある場合、所有する行のセル書式の値が使用されます。
+    デフォルトの場合、所有する列のセル書式の値が使用されます。そうでない場合、ワークブックのデフォルト値が使用されます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormat" />
+        <seealso type="ig.excel.RowColumnBase" method="cellFormat" />
+        <seealso type="ig.excel.WorksheetCell" method="getResolvedCellFormat" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</en>
+          <ja>columnIndex は、0 以下またはワークシート内の列数以上です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+      <returns returnType="ig.excel.IWorksheetCellFormat">
+        <en>A format object describing the actual formatting that will be used when displayed the cell in Microsoft Excel.</en>
+        <ja>書式オブジェクトは、このセルが Microsoft Excel で表示されるときに使用される実際の書式を説明します。</ja>
+      </returns>
+    </method>
+    <method name="height" overloadId="0">
+      <description>
+        <en>Gets the height of the row in twips (1/20th of a point).</en>
+        <ja>行のトゥイップでの高さ (1 ポイントの 1/20) を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the height of the row is less than zero, the <a href="ig.excel.Worksheet.html#methods:defaultRowHeight.0">Worksheet.defaultRowHeight</a> of the
+    owning worksheet will be used as the row's height.
+    </p>
+    <p class="body">
+    The value assigned must be between -1 and 8192. Invalid values will be automatically adjusted to valid values.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    行の高さがゼロ未満である場合、所有するワークシートの <a href="ig.excel.Worksheet.html#methods:defaultRowHeight.0">Worksheet.defaultRowHeight</a> が行の高さとして使用されます。
+    </p>
+    <p class="body">
+    指定される値は、-1 から 8192 の間でなければなりません。無効な値は自動的に有効値に調整されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>From the setter if the row was removed from the worksheet.</en>
+          <ja>セッターで行がワークシートから削除された場合、エラーが発生されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The height of the row in twips (1/20th of a point).</en>
+        <ja>行のトゥイップでの高さ（1 ポイントの 1/20）。</ja>
+      </returns>
+    </method>
+    <method name="height" overloadId="1">
+      <description>
+        <en>Sets the height of the row in twips (1/20th of a point).</en>
+        <ja>行のトゥイップでの高さ (1 ポイントの 1/20) を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the height of the row is less than zero, the <a href="ig.excel.Worksheet.html#methods:defaultRowHeight.0">Worksheet.defaultRowHeight</a> of the
+    owning worksheet will be used as the row's height.
+    </p>
+    <p class="body">
+    The value assigned must be between -1 and 8192. Invalid values will be automatically adjusted to valid values.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    行の高さがゼロ未満である場合、所有するワークシートの <a href="ig.excel.Worksheet.html#methods:defaultRowHeight.0">Worksheet.defaultRowHeight</a> が行の高さとして使用されます。
+    </p>
+    <p class="body">
+    指定される値は、-1 から 8192 の間でなければなりません。無効な値は自動的に有効値に調整されます。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>From the setter if the row was removed from the worksheet.</en>
+          <ja>セッターで行がワークシートから削除された場合、エラーが発生されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The height of the row in twips (1/20th of a point).</en>
+        <ja>行のトゥイップでの高さ（1 ポイントの 1/20）。</ja>
+      </returns>
+    </method>
+    <method name="index">
+      <description>
+        <en>Gets the 0-based index of the row in the worksheet.</en>
+        <ja>ワークシートの行の 0 から始まるインデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The 0-based index of the row in the worksheet.</en>
+        <ja>ワークシートの行の 0 から始まるインデックス。</ja>
+      </returns>
+    </method>
+    <method name="setCellComment">
+      <description>
+        <en>Sets the comment applied to the cell at the specified column index.</en>
+        <ja>指定した列インデックスのセルに適用したコメントを設定します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</en>
+          <ja>columnIndex は、0 以下またはワークシート内の列数以上です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value applied only has only one anchor cell set. It should have both or neither anchor cells set.</en>
+          <ja>適用された値には、アンカー セル セットが 1 つだけあります。アンカー セル セットを両方持つ、またはどちらもないか持たないかのどちらかです。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value has its <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> and <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> 
+    anchors set but they are from different worksheets.]]></en>
+          <ja><![CDATA[この値は、 <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> および <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a>  アンカー セットを持ちますが、それぞれ異なるワークシートからのものです。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+      <param name="comment" type="ig.excel.WorksheetCellComment" optional="false">
+        <en>The comment to apply to the cell.</en>
+        <ja>セルにコメントを適用します。</ja>
+      </param>
+    </method>
+    <method name="setCellValue">
+      <description>
+        <en>Sets the value of a cell at the specified column index.</en>
+        <ja>指定した列インデックスのセルの値を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If this cell belongs to a merged cell region and it is the top-left cell of the region, getting and setting the value 
+    will get and set the value of the associated merged cell region. Getting the value of other cells in a merged cell region
+    will always return null. Setting the value of other cells in a merged cell region will have no effect.
+    </p>
+    <p class="body">
+    If a formula has been applied to the cell or a data table is associated with the cell, getting the Value will return the 
+    calculated value of the cell.
+    </p>
+    <p class="body">
+    The types supported for the value are:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このセルが結合したセル領域に属す領域の左上のセルで、値を取得または設定する場合は、関連付けられた結合セルの領域の値を取得または設定します。結合したセル領域の他のセルの値を取得すると常に null を返します。結合したセル領域での他のセルの値を設定すると、効果がなくなります。
+    </p>
+    <p class="body">
+    数式がセルに適用されている場合、またはセルかデータテーブルにセルが関連付けられている場合に Value を取得するとセルの計算された値を返します。
+    </p>
+    <p class="body">
+    値でサポートされるタイプ:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedMergedCellsRegion" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormula" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedDataTable" />
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</en>
+          <ja>columnIndex は、0 以下またはワークシート内の列数以上です。</ja>
+        </exception>
+        <exception name="ig.NotSupportedException">
+          <en>The assigned value's type is not supported and can't be exported to Excel.</en>
+          <ja>指定した値の型がサポートされておらず、Excel にエクスポートできません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value assigned is a <a href="ig.excel.Formula.html">Formula</a>. Instead, <a href="ig.excel.Formula.html#methods:applyTo.2">Formula.applyTo</a> 
+    should be called on the Formula, passing in the cell.]]></en>
+          <ja><![CDATA[割り当てた値は <a href="ig.excel.Formula.html">Formula</a> です。その代わりに、<a href="ig.excel.Formula.html#methods:applyTo.3">Formula.applyTo</a> はセルで渡され数式で呼び出される必要があります。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value assigned is a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>. Instead, the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a>
+    should be set to a region containing the cell.]]></en>
+          <ja><![CDATA[割り当てた値が <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> です。その代わりに、<a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> はセルを含む領域に設定する必要があります。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is a FormattedString which is the value another cell or merged cell region.</en>
+          <ja>指定される値は、他のセルまたは結合されたセル領域の値である FormattedString です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en><![CDATA[The value is assigned and this cell is part of an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> or WorksheetDataTable.]]></en>
+          <ja><![CDATA[値が指定され、このセルは <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> または WorksheetDataTable の一部です。]]></ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>If the row was removed from the worksheet.</en>
+          <ja>行がワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+      <param name="value" type="object" optional="false">
+        <en>The value to assign to the cell.</en>
+        <ja>セルに割り当てる値。</ja>
+      </param>
+    </method>
+    <method name="validateCellValue">
+      <description>
+        <en><![CDATA[Returns a boolean indicating if the value of the cell is valid considering its associated <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a>]]></en>
+        <ja><![CDATA[関連付けられた <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a> に基づいてセルの値が有効かどうかを示すブール値を返します。]]></ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellValue" />
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" />
+        <seealso type="ig.excel.WorksheetCell" method="dataValidationRule" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+        <en><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetRow.html">WorksheetRow</a> 内のセルの 0 から始まるインデックス。]]></ja>
+      </param>
+      <returns returnType="boolean">
+        <en><![CDATA[Returns false if the cell has an associated <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a> and the current <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> does not pass the validation defined by that rule; otherwise true is returned.]]></en>
+        <ja><![CDATA[セルに関連付けられた <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a> があり、現在の <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> がそのルールに定義された検証をパスしない場合、False を返します。それ以外の場合、True を返します。]]></ja>
+      </returns>
+    </method>
+  </methods>
+</class>

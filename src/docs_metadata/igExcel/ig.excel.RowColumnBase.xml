@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.RowColumnBase" version="">
+  <overview>
+    <en>
+      <description>Abstract base class for worksheet row and worksheet column.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetColumn" />
+        <seealso type="ig.excel.WorksheetRow" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ワークシート行とワークシート列の抽象基本クラス。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetColumn" />
+        <seealso type="ig.excel.WorksheetRow" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="cellFormat">
+      <description>
+        <en>Gets the default cell format for cells in this row or column.</en>
+        <ja>この行または列のセルに対するデフォルト セル書式を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Any default properties of the cell's format will take their value from this format when getting a resolved format.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    解決された書式を取得する時に、セルの書式のデフォルト プロパティがこの書式から値を取ります。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">
+        <en>The default cell format for cells in this row or column.</en>
+        <ja>この行または列のセルに対するデフォルト セル書式。</ja>
+      </returns>
+    </method>
+    <method name="getResolvedCellFormat">
+      <description>
+        <en>Gets the resolved cell formatting for the cells in the row or column.</en>
+        <ja>行または列のセルに対して解決済みの書式設定を取得または設定します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="cellFormat" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>If the object was removed from the worksheet.</en>
+          <ja>オブジェクトがワークシートから削除された場合。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">
+        <en>A format object describing the actual formatting that will be used when displayed the row or column in Microsoft Excel.</en>
+        <ja>書式オブジェクトは、この行または列が Microsoft Excel で表示されるときに使用される実際の書式を説明します。</ja>
+      </returns>
+    </method>
+    <method name="hidden" overloadId="0">
+      <description>
+        <en>Gets the value indicating whether the row or column is hidden.</en>
+        <ja>行または列が非表示であるかどうかを示す値を取得します。</ja>
+      </description>
+      <remarks>
+        <en>The Hidden state also controls the expanded state of rows or columns in outline groups. Basically, an outline group
+    simply provides an easy way to hide and unhide all rows or columns in the group at the same time, via the expansion 
+    indicator.</en>
+        <ja>非表示状態は、アウトライン グループの行または列の拡張状態も制御します。基本的に、アウトライン グループは単純に拡張インジケータから同時にグループのすべての行または列を表示または非表示にする簡単な方法を提供します。</ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="outlineLevel" overloadId="0" />
+        <seealso type="ig.excel.CustomView" method="getHiddenColumns" />
+        <seealso type="ig.excel.CustomView" method="getHiddenRows" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>From the stter if the object was removed from the worksheet.</en>
+          <ja>セッターでオブジェクトがワークシートから削除された場合、エラーは発生されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en>The value indicating whether the row or column is hidden.</en>
+        <ja>行または列が非表示であるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="hidden" overloadId="1">
+      <description>
+        <en>Sets the value indicating whether the row or column is hidden.</en>
+        <ja>行または列が非表示であるかどうかを示す値を設定します。</ja>
+      </description>
+      <remarks>
+        <en>The Hidden state also controls the expanded state of rows or columns in outline groups. Basically, an outline group
+    simply provides an easy way to hide and unhide all rows or columns in the group at the same time, via the expansion 
+    indicator.</en>
+        <ja>非表示状態は、アウトライン グループの行または列の拡張状態も制御します。基本的に、アウトライン グループは単純に拡張インジケータから同時にグループのすべての行または列を表示または非表示にする簡単な方法を提供します。</ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="outlineLevel" overloadId="0" />
+        <seealso type="ig.excel.CustomView" method="getHiddenColumns" />
+        <seealso type="ig.excel.CustomView" method="getHiddenRows" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>From the stter if the object was removed from the worksheet.</en>
+          <ja>セッターでオブジェクトがワークシートから削除された場合、エラーは発生されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="boolean">
+        <en>The value indicating whether the row or column is hidden.</en>
+        <ja>行または列が非表示であるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="index">
+      <description>
+        <en>Gets the 0-based index of the row or column in the worksheet.</en>
+        <ja>ワークシートの行または列の 0 から始まるインデックスを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The 0-based index of the row or column in the worksheet.</en>
+        <ja>ワークシートの行または列の 0 から始まるインデックス。</ja>
+      </returns>
+    </method>
+    <method name="outlineLevel" overloadId="0">
+      <description>
+        <en>Gets the outline level for the row or column.</en>
+        <ja>行または列のアウトライン レベルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Microsoft Excel supports hierarchical grouping of rows and columns with a maximum of seven levels of hierarchy. 
+    To create a group, set adjacent rows or columns to same outline level. When rows or columns are grouped, an
+    outline indicator will provide a visual representation of the outline level.  In addition, an outline group has
+    an expansion indicator at one end of the group, which allows the user to easily hide and unhide all rows or column
+    in the group with a single click.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    Microsoft Excel は行および列の階層的なグループ化を最大 ７ レベルまでサポートします。 
+    グループを作成するには、隣接する行または列を同じアウトライン レベルに設定します。行または列がグループ化されると、アウトライン インジケータはアウトライン レベルの視覚的表現を提供します。さらに、アウトライン グループはグループのひとつのエンドに拡張インジケータを持ちます。これによってユーザーはシングルクリックでグループのすべての行または列を簡単に表示または非表示することができます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="hidden" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The value assigned is outside the valid outline level range of 0 and 7.</en>
+          <ja>指定される値は、0 および 7 の有効なアウトライン レベル範囲の外です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>From the stter if the object was removed from the worksheet.</en>
+          <ja>セッターでオブジェクトがワークシートから削除された場合、エラーは発生されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The outline level for the row or column.</en>
+        <ja>行または列のアウトライン レベル。</ja>
+      </returns>
+    </method>
+    <method name="outlineLevel" overloadId="1">
+      <description>
+        <en>Sets the outline level for the row or column.</en>
+        <ja>行または列のアウトライン レベルを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Microsoft Excel supports hierarchical grouping of rows and columns with a maximum of seven levels of hierarchy. 
+    To create a group, set adjacent rows or columns to same outline level. When rows or columns are grouped, an
+    outline indicator will provide a visual representation of the outline level.  In addition, an outline group has
+    an expansion indicator at one end of the group, which allows the user to easily hide and unhide all rows or column
+    in the group with a single click.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    Microsoft Excel は行および列の階層的なグループ化を最大 ７ レベルまでサポートします。 
+    グループを作成するには、隣接する行または列を同じアウトライン レベルに設定します。行または列がグループ化されると、アウトライン インジケータはアウトライン レベルの視覚的表現を提供します。さらに、アウトライン グループはグループのひとつのエンドに拡張インジケータを持ちます。これによってユーザーはシングルクリックでグループのすべての行または列を簡単に表示または非表示することができます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="hidden" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The value assigned is outside the valid outline level range of 0 and 7.</en>
+          <ja>指定される値は、0 および 7 の有効なアウトライン レベル範囲の外です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>From the stter if the object was removed from the worksheet.</en>
+          <ja>セッターでオブジェクトがワークシートから削除された場合、エラーは発生されます。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The outline level for the row or column.</en>
+        <ja>行または列のアウトライン レベル。</ja>
+      </returns>
+    </method>
+    <method name="worksheet">
+      <description>
+        <en>Gets the worksheet to which the row or column belongs.</en>
+        <ja>行または列が属するワークシートを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">
+        <en>The worksheet to which the row or column belongs.</en>
+        <ja>行または列が属するワークシート。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

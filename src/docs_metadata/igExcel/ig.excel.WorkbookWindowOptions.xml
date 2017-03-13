@@ -1,0 +1,251 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorkbookWindowOptions" version="">
+  <overview>
+    <en>
+      <description>Represents the window options which are saved with the workbook.</description>
+      <remarks><![CDATA[<p class="body">
+    The properties explicitly defined on this class and not inherited from the base class, 
+    <a href="ig.excel.WindowOptions.html">WindowOptions</a>, are options that can be saved with a workbook, but 
+    not with a custom view.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="windowOptions" />
+        <seealso type="ig.excel.CustomViewWindowOptions" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ワークブックで保存されるウィンドウ オプションを表します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティは明示的にこのクラスで定義され、基本クラスから継承されず、<a href="ig.excel.WindowOptions.html">WindowOptions</a> はワークブックで保存できるオプションでカスタム表示では保存できません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="windowOptions" />
+        <seealso type="ig.excel.CustomViewWindowOptions" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="boundsInTwips" overloadId="0">
+      <description>
+        <en>Gets the bounds of the workbook's MDI child window in twips (1/20th of a point).</en>
+        <ja>トゥイップでのワークブックの MDI 子ウィンドウの境界を取得します (ポイントの 1/20)。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.CustomView.html">CustomView</a> in the Excel file. It can only be saved
+    with a <a href="ig.excel.Workbook.html">Workbook</a>. Therefore, there is no corresponding property in <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and
+    a newly created CustomView will not be initialized with the setting from this property.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> この設定は、Excel ファイルの <a href="ig.excel.CustomView.html">CustomView</a> で保存できません。これは <a href="ig.excel.Workbook.html">Workbook</a> に限って保存できます。従って、<a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> に対応するプロパティはなく、新しく作成された CustomView はこのプロパティからの設定で初期化されません。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The width or height of the value assigned are less than zero.</en>
+          <ja>割り当てられた値の幅または高さは 0 より小さくなります。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">
+        <en>The bounds of the workbook's MDI child window in twips (1/20th of a point). This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</en>
+        <ja>トゥイップでのワークブックの MDI 子ウィンドウの境界（ポイントの 1/20）。</ja>
+      </returns>
+    </method>
+    <method name="boundsInTwips" overloadId="1">
+      <description>
+        <en>Sets the bounds of the workbook's MDI child window in twips (1/20th of a point).</en>
+        <ja>トゥイップでのワークブックの MDI 子ウィンドウの境界を取得します (ポイントの 1/20)。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.CustomView.html">CustomView</a> in the Excel file. It can only be saved
+    with a <a href="ig.excel.Workbook.html">Workbook</a>. Therefore, there is no corresponding property in <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and
+    a newly created CustomView will not be initialized with the setting from this property.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> この設定は、Excel ファイルの <a href="ig.excel.CustomView.html">CustomView</a> で保存できません。これは <a href="ig.excel.Workbook.html">Workbook</a> に限って保存できます。従って、<a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> に対応するプロパティはなく、新しく作成された CustomView はこのプロパティからの設定で初期化されません。
+    </p>]]></ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The width or height of the value assigned are less than zero.</en>
+          <ja>割り当てられた値の幅または高さは 0 より小さくなります。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en>This can be an object with numeric values for properties 'x', 'y', 'width', and 'height' or 'left', 'top', 'right', and 'bottom' such as { x: 1, y: 2, width: 100, height: 200 }.</en>
+        <ja>数値を持つ 'x'、'y'、'width'、および 'height'、または 'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。例: { x: 1, y: 2, width: 100, height: 200 }。</ja>
+      </param>
+      <returns returnType="object">
+        <en>The bounds of the workbook's MDI child window in twips (1/20th of a point). This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</en>
+        <ja>トゥイップでのワークブックの MDI 子ウィンドウの境界（ポイントの 1/20）。数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</ja>
+      </returns>
+    </method>
+    <method name="firstVisibleTabIndex" overloadId="0">
+      <description>
+        <en>Gets the index of the first visible tab in the worksheet tab bar.</en>
+        <ja>ワークシート タブ バーの最初の表示可能なタブのインデックスを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the worksheet tab bar is not visible, this value will not be used, but it is still saved with the workbook.
+    </p>
+    <p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.CustomView.html">CustomView</a> in the Excel file. It can only be saved
+    with a <a href="ig.excel.Workbook.html">Workbook</a>. Therefore, there is no corresponding property in <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and
+    a newly created CustomView will not be initialized with the setting from this property.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    ワークシート タブ バーが表示できない場合、この値は使用されませんが、ワークブックで保存されます。
+    </p>
+    <p class="note">
+    <b>注:</b> この設定は、Excel ファイルの <a href="ig.excel.CustomView.html">CustomView</a> で保存できません。これは <a href="ig.excel.Workbook.html">Workbook</a> に限って保存できます。従って、<a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> に対応するプロパティはなく、新しく作成された CustomView はこのプロパティからの設定で初期化されません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarVisible" overloadId="0" />
+        <seealso type="ig.excel.WindowOptions" method="tabBarWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The value assigned is less than zero.</en>
+          <ja>指定される値はゼロ未満です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The index of the first visible tab in the worksheet tab bar.</en>
+        <ja>ワークシート タブ バーの最初の表示可能なタブのインデックス。</ja>
+      </returns>
+    </method>
+    <method name="firstVisibleTabIndex" overloadId="1">
+      <description>
+        <en>Sets the index of the first visible tab in the worksheet tab bar.</en>
+        <ja>ワークシート タブ バーの最初の表示可能なタブのインデックスを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If the worksheet tab bar is not visible, this value will not be used, but it is still saved with the workbook.
+    </p>
+    <p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.CustomView.html">CustomView</a> in the Excel file. It can only be saved
+    with a <a href="ig.excel.Workbook.html">Workbook</a>. Therefore, there is no corresponding property in <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and
+    a newly created CustomView will not be initialized with the setting from this property.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    ワークシート タブ バーが表示できない場合、この値は使用されませんが、ワークブックで保存されます。
+    </p>
+    <p class="note">
+    <b>注:</b> この設定は、Excel ファイルの <a href="ig.excel.CustomView.html">CustomView</a> で保存できません。これは <a href="ig.excel.Workbook.html">Workbook</a> に限って保存できます。従って、<a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> に対応するプロパティはなく、新しく作成された CustomView はこのプロパティからの設定で初期化されません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarVisible" overloadId="0" />
+        <seealso type="ig.excel.WindowOptions" method="tabBarWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The value assigned is less than zero.</en>
+          <ja>指定される値はゼロ未満です。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="number">
+        <en>The index of the first visible tab in the worksheet tab bar.</en>
+        <ja>ワークシート タブ バーの最初の表示可能なタブのインデックス。</ja>
+      </returns>
+    </method>
+    <method name="minimized" overloadId="0">
+      <description>
+        <en>Gets the value indicating whether the workbook's MDI child window is minimized in Microsoft Excel.</en>
+        <ja>ワークブックの MDI 子ウィンドウが Microsoft Excel で縮小されるかどうかを示す値を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.CustomView.html">CustomView</a> in the Excel file. It can only be saved
+    with a <a href="ig.excel.Workbook.html">Workbook</a>. Therefore, there is no corresponding property in <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and
+    a newly created CustomView will not be initialized with the setting from this property.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> この設定は、Excel ファイルの <a href="ig.excel.CustomView.html">CustomView</a> で保存できません。これは <a href="ig.excel.Workbook.html">Workbook</a> に限って保存できます。従って、<a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> に対応するプロパティはなく、新しく作成された CustomView はこのプロパティからの設定で初期化されません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomViewWindowOptions" method="maximized" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en>The value indicating whether the workbook's MDI child window is minimized in Microsoft Excel.</en>
+        <ja>ワークブックの MDI 子ウィンドウが Microsoft Excel で縮小されるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="minimized" overloadId="1">
+      <description>
+        <en>Sets the value indicating whether the workbook's MDI child window is minimized in Microsoft Excel.</en>
+        <ja>ワークブックの MDI 子ウィンドウが Microsoft Excel で縮小されるかどうかを示す値を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.CustomView.html">CustomView</a> in the Excel file. It can only be saved
+    with a <a href="ig.excel.Workbook.html">Workbook</a>. Therefore, there is no corresponding property in <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and
+    a newly created CustomView will not be initialized with the setting from this property.
+    </p>]]></en>
+        <ja><![CDATA[<p class="note">
+    <b>注:</b> この設定は、Excel ファイルの <a href="ig.excel.CustomView.html">CustomView</a> で保存できません。これは <a href="ig.excel.Workbook.html">Workbook</a> に限って保存できます。従って、<a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> に対応するプロパティはなく、新しく作成された CustomView はこのプロパティからの設定で初期化されません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomViewWindowOptions" method="maximized" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="boolean">
+        <en>The value indicating whether the workbook's MDI child window is minimized in Microsoft Excel.</en>
+        <ja>ワークブックの MDI 子ウィンドウが Microsoft Excel で縮小されるかどうかを示す値。</ja>
+      </returns>
+    </method>
+    <method name="reset">
+      <description>
+        <en>Resets the window options to their default settings.</en>
+        <ja>ウィンドウ オプションをデフォルト設定にリセットします。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank workbook.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

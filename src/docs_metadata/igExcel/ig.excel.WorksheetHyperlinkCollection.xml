@@ -1,0 +1,198 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetHyperlinkCollection" version="">
+  <overview>
+    <en>
+      <description><![CDATA[A collection of <a href="ig.excel.WorksheetHyperlink.html">WorksheetHyperlink</a> instances in a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="hyperlinks" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> の <a href="ig.excel.WorksheetHyperlink.html">WorksheetHyperlink</a> インスタンスのコレクション。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="hyperlinks" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>
+        <en>Adds the specified hyperlink to the collection.</en>
+        <ja>指定したハイパーリンクをコレクションに追加します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>Occurs when the hyperlink is null.</en>
+          <ja>ハイパーリンクが null 値の場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[Occurs when the hyperlink already belongs to a <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> collection.]]></en>
+          <ja><![CDATA[ハイパーリンクが既に <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> コレクションに属されると発生します。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the hyperlink has a source cell or region from a different worksheet than the owner 
+    of the collection.</en>
+          <ja>ハイパーリンクがコレクションのオーナーと異なるワークシートからのソース セルまたは領域を持つ場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the hyperlink was created with a string address which cannot be parsed in the cell 
+    reference mode of the owning workbook.</en>
+          <ja>ハイパーリンクが所有するワークブックのセル参照モードで解析できない文字列アドレスと作成された場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="hyperlink" type="ig.excel.WorksheetHyperlink" optional="false">
+        <en>The hyperlink to add to the collection.</en>
+        <ja>コレクションに追加されるハイパーリンク。</ja>
+      </param>
+    </method>
+    <method name="clear">
+      <description>
+        <en>Clears all hyperlinks from the collection.</en>
+        <ja>コレクションからすべてのハイパーリンクをクリアします。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>
+        <en>Determines whether a hyperlink is in the collection.</en>
+        <ja>ハイパーリンクがコレクションにあるかどうかを決定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="hyperlink" type="ig.excel.WorksheetHyperlink" optional="false">
+        <en>The hyperlink to locate in the collection.</en>
+        <ja>このコレクションで見つけ出すハイパーリンク。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the hyperlink is found; False otherwise.</en>
+        <ja>ハイパーリンクが見つかった場合は True、そうでなければ False。</ja>
+      </returns>
+    </method>
+    <method name="count">
+      <description>
+        <en><![CDATA[Gets the number of hyperlinks on the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></en>
+        <ja><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> にあるハイパーリンクの数を取得します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getEnumerator">
+      <description>
+        <en>Gets an enumerator which can iterator all hyperlinks in the collection.</en>
+        <ja>コレクション内のすべてのハイパーリンクで繰り返す列挙子を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="insert">
+      <description>
+        <en>Inserts the specified hyperlink in the collection.</en>
+        <ja>指定されたハイパーリンクをコレクションに挿入します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than <a href="ig.excel.WorksheetHyperlinkCollection.html#methods:count">WorksheetHyperlinkCollection.count</a>.]]></en>
+          <ja><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetHyperlinkCollection.html#methods:count">WorksheetHyperlinkCollection.count</a> より大きいです。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentNullException">
+          <en>Occurs when the hyperlink is null.</en>
+          <ja>ハイパーリンクが null 値の場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[Occurs when the hyperlink already belongs to a <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> collection.]]></en>
+          <ja><![CDATA[ハイパーリンクが既に <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> コレクションに属されると発生します。]]></ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the hyperlink has a source cell or region from a different worksheet than the owner 
+    of the collection.</en>
+          <ja>ハイパーリンクがコレクションのオーナーと異なるワークシートからのソース セルまたは領域を持つ場合に発生します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>Occurs when the hyperlink was created with a string address which cannot be parsed in the cell 
+    reference mode of the owning workbook.</en>
+          <ja>ハイパーリンクが所有するワークブックのセル参照モードで解析できない文字列アドレスと作成された場合に発生します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The 0-based index in the collection where the hyperlink should be inserted.</en>
+        <ja>コレクション内でのハイパーリンクの挿入位置を表す 0 から始まるインデックス。</ja>
+      </param>
+      <param name="hyperlink" type="ig.excel.WorksheetHyperlink" optional="false">
+        <en>The hyperlink to insert in the collection.</en>
+        <ja>コレクションに挿入するハイパーリンク。</ja>
+      </param>
+    </method>
+    <method name="item">
+      <description>
+        <en>Gets the hyperlink at the specified index in the collection.</en>
+        <ja>コレクション内の指定したインデックスにあるハイパーリンクを取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetHyperlinkCollection.html#methods:count">WorksheetHyperlinkCollection.count</a>.]]></en>
+          <ja><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetHyperlinkCollection.html#methods:count">WorksheetHyperlinkCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The zero-based index of the hyperlink to get.</en>
+        <ja>取得するハイパーリンクの 0 から始まるインデックス。</ja>
+      </param>
+      <returns returnType="ig.excel.WorksheetHyperlink">
+        <en>The hyperlink at the specified index.</en>
+        <ja>指定されたインデックスにあるハイパーリンク。</ja>
+      </returns>
+    </method>
+    <method name="remove">
+      <description>
+        <en>Removes the specified hyperlink from the collection.</en>
+        <ja>指定したハイパーリンクをコレクションから削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="hyperlink" type="ig.excel.WorksheetHyperlink" optional="false">
+        <en>The hyperlink to remove from the collection.</en>
+        <ja>コレクションから削除するハイパーリンク。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the hyperlink was successfully removed from the collection; 
+    False if the hyperlink did not exist in the collection.</en>
+        <ja>ハイパーリンクがコレクションから問題なく削除された場合は True、ハイパーリンクがコレクションに存在しなかった場合は False。</ja>
+      </returns>
+    </method>
+    <method name="removeAt">
+      <description>
+        <en>Removes the hyperlink at the specified index from the collection.</en>
+        <ja>指定したインデックスにあるハイパーリンクをコレクションから削除します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetHyperlinkCollection.html#methods:count">WorksheetHyperlinkCollection.count</a>.]]></en>
+          <ja><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetHyperlinkCollection.html#methods:count">WorksheetHyperlinkCollection.count</a> 以上です。]]></ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The index of the hyperlink to remove from the collection.</en>
+        <ja>コレクションから削除するハイパーリンクのインデックス。</ja>
+      </param>
+    </method>
+  </methods>
+</class>

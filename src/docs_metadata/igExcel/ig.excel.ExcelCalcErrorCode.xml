@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ExcelCalcErrorCode" version="" isEnum="true">
+  <overview>
+    <en>
+      <description><![CDATA[Enumeration of error codes assigned to <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> に割り当てたエラーコードの列挙体。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="circularity" type="ig.excel.ExcelCalcErrorCode" isStatic="true" defValue="5">
+      <description>
+        <en>Occurs when a circularity formula is used when circularities are not allowed.</en>
+        <ja>循環参照は許可されませんときび、循環参照を使用すると発生します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="div" type="ig.excel.ExcelCalcErrorCode" isStatic="true" defValue="2">
+      <description>
+        <en>Occurs when a number is divided by zero (0)</en>
+        <ja>数値がゼロ (０)で除算されたときに発生します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="nA" type="ig.excel.ExcelCalcErrorCode" isStatic="true" defValue="3">
+      <description>
+        <en>Occurs when @NA is entered into a formula</en>
+        <ja>@NAが数式に入力されたとき発生します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="name" type="ig.excel.ExcelCalcErrorCode" isStatic="true" defValue="7">
+      <description>
+        <en>Occurs when text in a formula is not recognized.</en>
+        <ja>数式のテキストが認識されない場合に発生します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="null" type="ig.excel.ExcelCalcErrorCode" isStatic="true" defValue="6">
+      <description>
+        <en>Occurs when there is an intersection of two references that do not contain any common cells.</en>
+        <ja>共通のセルを含まない 2 つの参照の交差が存在する場合に発生します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="num" type="ig.excel.ExcelCalcErrorCode" isStatic="true" defValue="4">
+      <description>
+        <en>Occurs with invalid numeric values in a formula or function</en>
+        <ja>数式または関数に無効な数値が使用されたときに発生します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="reference" type="ig.excel.ExcelCalcErrorCode" isStatic="true" defValue="0">
+      <description>
+        <en>Occurs when an invalid or disconnected reference is encountered while evaluating a formula</en>
+        <ja>数式の評価中に無効または未接続の参照が見つかったときに発生します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="value" type="ig.excel.ExcelCalcErrorCode" isStatic="true" defValue="1">
+      <description>
+        <en>Occurs when the wrong type of argument or operand is used in a formula</en>
+        <ja>無効な型の引数またはオペランドが数式に使用されたときに発生します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

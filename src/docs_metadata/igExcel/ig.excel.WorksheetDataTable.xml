@@ -1,0 +1,469 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetDataTable" version="">
+  <overview>
+    <en>
+      <description>Represents a data table for a range of cells.</description>
+      <remarks><![CDATA[<p class="body">
+    Data tables are a way to show the results of one or more formulas by trying many different values in the variables
+    of the formulas at the same time, and showing the different results in a table.  An excellent example of a data table
+    application would be for a multiplication table.  A multiplication table shows results for the formula =X*Y.  However, 
+    it shows many different results for the formula, where each result is determined by using different values for X and Y.
+    These results are displayed in a table, where each cell in the table shows the formula's result for specific values of 
+    X and Y, which are labeled in the row and column headers, respectively.  Therefore, each cell in a row will use the 
+    same X value, and each cell in a column will use the same Y value.  
+    </p>
+    <p class="body">
+    The multiplication table is known as a two-variable data table. Two-variable data tables are characterized by having a 
+    single formula and values in the row and column headers of the table.  The formula is entered into the top-left cell of 
+    the data table and usually references at least two cells outside the data table, known as the column-input and row-input 
+    cells.  When the formula is evaluated for a specific cell in the data table, the reference to the column-input cell in the
+    formula is replaced with the value in the cell's row header (this may seem backwards, but the values in the row headers 
+    run down the left column of the data table, which is why they are used for the column-input cell), and the reference to 
+    the row-input cell is replaced with the value in the cell's column header.
+    </p>
+    <p class="body">
+    Another type of data table is the one-variable data table.  A one-variable data table can be a column-oriented or 
+    a row-oriented data table.  A column-oriented data table has data in the cells of the left column and formulas in the 
+    cells of the top row (anything in the top-left cell of the data table is ignored in this type of data table).  Usually, 
+    the formulas in the top row all reference the same cell outside the data table, known as the column-input cell.  When a 
+    cell in the table is evaluated, the formula in its column header is used, with the reference to the column-input cell
+    replaced by the value in cell's row header.
+    </p>
+    <p class="body">
+    A row-oriented one-variable data table is formed like a column-oriented data table, except the values run along the top 
+    row, the formulas run down the left column, and the cell referenced by all formulas is known as the row-input cell.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セルの範囲のデータ テーブルを表します。</description>
+      <remarks><![CDATA[<p class="body">
+    データ テーブルは、同時に数式の変数で多くの異なる値を試し、テーブルで異なる結果を表示することによってひとつ以上の数式の結果を示すための方法です。データ テーブル アプリケーションの優れた例は乗法テーブルです。乗法テーブルは数式 =X*Y の結果を示します。ただし、数式の多くの異なる結果を示し、それぞれの結果は X および Y の異なる値を使用して決定されます。これらのけっけはテーブルで表示され、テーブルの各セルは特定の X および Y の値の数値の結果を示します。これらは行ヘッダーおよび列ヘッダーにそれぞれラベル表示されます。したがって、行の各セルは同じ X 値を使用し、列の各セルは同じ Y 値を使用します。  
+    </p>
+    <p class="body">
+    乗法テーブルは、2 変数データ テーブルとして知られています。2 変数データ テーブルはひとつの数式とテーブルの行ヘッダと列ヘッダの値を持つことによって特徴付けられます。この数式はデータ テーブルの左上セルに入力され、通常はデータ テーブルの外の少なくとも 2 つのセルで参照され、列入力および行入力セルとして知られています。数式がデータ テーブルの特定のセルで評価される場合、数式の列入力セルへの参照は、セル行ヘッダの値で置き換えられ（これは後方のようにみえますが、行ヘッダの値はデータ テーブルの左列を下げます。これは列入力セルで使用されるからです）、行入力セルへの参照は、セルの列ヘッダの値で置き換えられます。
+    </p>
+    <p class="body">
+    データ テーブルの他のタイプは、1 変数データ テーブルです。1 変数データ テーブルは列指向または行指向データ テーブルである場合があります。列指向データ テーブルには、左列のセルにデータ、そして行のトップのセルに数式があります（データ テーブルの左上セルは、データ テーブルのこのタイプで無視されます）。通常、すべてのトップの行の数式は、データ テーブルの外の同じセルを参照し、列入力セルとして知られています。テーブルのセルが評価されると、セルの行ヘッダの値によって置き換えられる列入力セルへ参照され、列ヘッダ内の数式が使用されます。
+    </p>
+    <p class="body">
+    行指向の 1 変数データ テーブルは列指向データ テーブルのように作られますが、値はトップの行で実行され、数式は左列へと実行され、すべての数式によって参照されるセルは行入力セルとして知られています。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="cellsInTable" overloadId="0">
+      <description>
+        <en>Gets the region of cells in the data table.</en>
+        <ja>データ テーブルのセルの領域を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Any interior cells (cells not in the left-most column or top row) in this region will have their values removed 
+    when this is set. If any interior cells have array formulas with a region that crosses outside the data
+    table, an error will occur. However, if the array formula's region is confined to cells in the 
+    interior of the data table, the array formula will have <a href="ig.excel.ArrayFormula.html#methods:clearCellRange">ArrayFormula.clearCellRange</a>
+    called on it, which will remove it from all its cells. Similarly, if an existing data table's interior cells
+    contain some of the interior cells in this region as well as some external cells, an error will occur.
+    However, if all interior cells of the existing data table are contained in the interior cells of the new
+    region specified here, the existing data table will be removed from the worksheet.
+    </p>
+    <p class="body">
+    After the cells in the table have been specified, the interior cells' values cannot be modified.
+    </p>
+    <p class="note">
+    <B>Note:</B> The <a href="ig.excel.WorksheetDataTable.html#methods:rowInputCell.0">WorksheetDataTable.rowInputCell</a> and <a href="ig.excel.WorksheetDataTable.html#methods:columnInputCell.0">WorksheetDataTable.columnInputCell</a> cannot be with the region.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この領域の内部セル（セルは最も左の列またはトップの行にない）は、これが設定されると値が削除されます。内部セルにデータ テーブル外に交差する領域を持つ配列数式がある場合、エラーが発生します。ただし、この配列数式の領域はデータ テーブルの内部のセルに限定され、配列数式は <a href="ig.excel.ArrayFormula.html#methods:clearCellRange">ArrayFormula.clearCellRange</a> が呼び出され、セルのすべてからそれを削除します。同様に、既存のデータ テーブルの内部セルがこの領域と複数の外部セルに内部セルを含む場合、エラーが発生します。
+    ただし、既存のデータ テーブルのすべての内部セルは、ここで指定する新しい領域の内部セルに含まれている場合、既存のデータ テーブルはワークシートから削除されます。
+    </p>
+    <p class="body">
+    テーブルのセルが指定された後は内部セルの値を変更できません。
+    </p>
+    <p class="note">
+    <a href="ig.excel.WorksheetDataTable.html#methods:rowInputCell.0">注:</a> <a href="ig.excel.WorksheetDataTable.html#methods:rowInputCell.0">WorksheetDataTable.rowInputCell</a> および <a href="ig.excel.WorksheetDataTable.html#methods:columnInputCell.0">WorksheetDataTable.columnInputCell</a> はこの領域で共存できません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.ArrayFormula" />
+        <seealso type="ig.excel.WorksheetDataTable" method="columnInputCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDataTable" method="rowInputCell" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value is assigned after the data table has been removed from the worksheet.</en>
+          <ja>データ テーブルがワークシートから削除された後に値が指定されます。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The region specified contains the RowInputCell or the ColumnInputCell.</en>
+          <ja>指定された領域には、RowInputCell または ColumnInputCell が含まれます。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>One or more of the interior cells of the value assigned (all cells except the left-most column and top row) is an 
+    interior cell of another data table or is a cell in an array formula, and the entire range of that other 
+    entity extends outside the interior cells of the value assigned.</en>
+          <ja>指定される値の 1 つ以上の内部セルは (最も左の列とトップの行を除くすべてのセル)、他のデータ テーブルの内部セルであるか、配列数値のセルで、その他のエンティティの範囲全体は、指定した値の内部セルの外に拡張します。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The assigned value contains merged regions which are not confined to the left-most column or top row. No merged regions
+    can exist in the interior cells of the data table and no merged regions can exist in the left-most column or top row
+    and extend outside the data table region.</en>
+          <ja>指定した値には、最も左の列またはトップの行に限定されない結合した領域が含まれます。結合した領域はデータ テーブルの内部セルに存在できず、結合した領域は最も左の列またはトップの行に存在できず、データ テーブル領域の外に拡張します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is a region from a worksheet other than the data table's worksheet.</en>
+          <ja>指定された値は、データ テーブルのワークシート以外のワークシートからの領域です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The assigned value is only one row tall or one column wide. The cells in the table must be at least two rows by two columns.</en>
+          <ja>指定した値は、ひとつの行の高さまたはひとつの列の幅です。テーブルのセルは、2 つの列で少なくとも 2 つの行でなければなりません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetRegion">
+        <en>The region of cells in the data table.</en>
+        <ja>データ テーブルのセルの領域。</ja>
+      </returns>
+    </method>
+    <method name="cellsInTable" overloadId="1">
+      <description>
+        <en>Sets the region of cells in the data table.</en>
+        <ja>データ テーブルのセルの領域を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Any interior cells (cells not in the left-most column or top row) in this region will have their values removed 
+    when this is set. If any interior cells have array formulas with a region that crosses outside the data
+    table, an error will occur. However, if the array formula's region is confined to cells in the 
+    interior of the data table, the array formula will have <a href="ig.excel.ArrayFormula.html#methods:clearCellRange">ArrayFormula.clearCellRange</a>
+    called on it, which will remove it from all its cells. Similarly, if an existing data table's interior cells
+    contain some of the interior cells in this region as well as some external cells, an error will occur.
+    However, if all interior cells of the existing data table are contained in the interior cells of the new
+    region specified here, the existing data table will be removed from the worksheet.
+    </p>
+    <p class="body">
+    After the cells in the table have been specified, the interior cells' values cannot be modified.
+    </p>
+    <p class="note">
+    <B>Note:</B> The <a href="ig.excel.WorksheetDataTable.html#methods:rowInputCell.0">WorksheetDataTable.rowInputCell</a> and <a href="ig.excel.WorksheetDataTable.html#methods:columnInputCell.0">WorksheetDataTable.columnInputCell</a> cannot be with the region.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この領域の内部セル（セルは最も左の列またはトップの行にない）は、これが設定されると値が削除されます。内部セルにデータ テーブル外に交差する領域を持つ配列数式がある場合、エラーが発生します。ただし、この配列数式の領域はデータ テーブルの内部のセルに限定され、配列数式は <a href="ig.excel.ArrayFormula.html#methods:clearCellRange">ArrayFormula.clearCellRange</a> が呼び出され、セルのすべてからそれを削除します。同様に、既存のデータ テーブルの内部セルがこの領域と複数の外部セルに内部セルを含む場合、エラーが発生します。
+    ただし、既存のデータ テーブルのすべての内部セルは、ここで指定する新しい領域の内部セルに含まれている場合、既存のデータ テーブルはワークシートから削除されます。
+    </p>
+    <p class="body">
+    テーブルのセルが指定された後は内部セルの値を変更できません。
+    </p>
+    <p class="note">
+    <B>注:</B> WorksheetDataTable.rowInputCell および WorksheetDataTable.columnInputCell はこの領域で共存できません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.ArrayFormula" />
+        <seealso type="ig.excel.WorksheetDataTable" method="columnInputCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDataTable" method="rowInputCell" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The value assigned is null.</en>
+          <ja>指定された値は null です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value is assigned after the data table has been removed from the worksheet.</en>
+          <ja>データ テーブルがワークシートから削除された後に値が指定されます。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The region specified contains the RowInputCell or the ColumnInputCell.</en>
+          <ja>指定された領域には、RowInputCell または ColumnInputCell が含まれます。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>One or more of the interior cells of the value assigned (all cells except the left-most column and top row) is an 
+    interior cell of another data table or is a cell in an array formula, and the entire range of that other 
+    entity extends outside the interior cells of the value assigned.</en>
+          <ja>指定される値の 1 つ以上の内部セルは (最も左の列とトップの行を除くすべてのセル)、他のデータ テーブルの内部セルであるか、配列数値のセルで、その他のエンティティの範囲全体は、指定した値の内部セルの外に拡張します。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The assigned value contains merged regions which are not confined to the left-most column or top row. No merged regions
+    can exist in the interior cells of the data table and no merged regions can exist in the left-most column or top row
+    and extend outside the data table region.</en>
+          <ja>指定した値には、最も左の列またはトップの行に限定されない結合した領域が含まれます。結合した領域はデータ テーブルの内部セルに存在できず、結合した領域は最も左の列またはトップの行に存在できず、データ テーブル領域の外に拡張します。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The value assigned is a region from a worksheet other than the data table's worksheet.</en>
+          <ja>指定された値は、データ テーブルのワークシート以外のワークシートからの領域です。</ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The assigned value is only one row tall or one column wide. The cells in the table must be at least two rows by two columns.</en>
+          <ja>指定した値は、ひとつの行の高さまたはひとつの列の幅です。テーブルのセルは、2 つの列で少なくとも 2 つの行でなければなりません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetRegion" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.WorksheetRegion">
+        <en>The region of cells in the data table.</en>
+        <ja>データ テーブルのセルの領域。</ja>
+      </returns>
+    </method>
+    <method name="columnInputCell" overloadId="0">
+      <description>
+        <en>Gets the cell used as the column-input cell in the data table.</en>
+        <ja>データ テーブルの列入力セルとして使用されるセルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This represents the cell reference in all formulas of the data table to replace with row header values.
+    If this and the <a href="ig.excel.WorksheetDataTable.html#methods:rowInputCell.0">WorksheetDataTable.rowInputCell</a> are non-null, the data table is a two-variable data table.
+    Otherwise, if only one is non-null, this is a one-variable data table.
+    </p>
+    <p class="note">
+    <B>Note:</B> The RowInputCell and ColumnInputCell cannot be within the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> region.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これは行ヘッダ値で置き換えるためにデータ テーブルのすべての数式のセル参照を表します。
+    これと <a href="ig.excel.WorksheetDataTable.html#methods:rowInputCell.0">WorksheetDataTable.rowInputCell</a> は非 null で、データ テーブルは 2 変数データ テーブルです。
+    そうでなければ、ひとつだけが非 null で、これは 1 変数データ テーブルです。
+    </p>
+    <p class="note">
+    <B>注:<B> RowInputCell および ColumnInputCell は <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> 領域内に置くことができません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDataTable" method="cellsInTable" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDataTable" method="rowInputCell" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The assigned value does not belong to the same worksheet as the data table.</en>
+          <ja>指定した値はデータ テーブルと同じワークシートに属しません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value is assigned after the data table has been removed from the worksheet.</en>
+          <ja>データ テーブルがワークシートから削除された後に値が指定されます。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is within the CellsInTable region.</en>
+          <ja>指定した値は、CellsInTable 領域内です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The assigned value is null and RowInputCell is null. At least one input cell must be non-null.</en>
+          <ja>指定した値は null で RowInputCell は null です。少なくともひとつの入力セルが非 null でなければなりません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The assigned value is the same as RowInputCell. The input cells cannot be the same cell.</en>
+          <ja>指定した値は、RowInputCell と同じです。入力セルは同じセルにできません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCell">
+        <en>The cell used as the column-input cell in the data table.</en>
+        <ja>データ テーブルの列入力セルとして使用されるセル。</ja>
+      </returns>
+    </method>
+    <method name="columnInputCell" overloadId="1">
+      <description>
+        <en>Sets the cell used as the column-input cell in the data table.</en>
+        <ja>データ テーブルの列入力セルとして使用されるセルを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This represents the cell reference in all formulas of the data table to replace with row header values.
+    If this and the <a href="ig.excel.WorksheetDataTable.html#methods:rowInputCell.0">WorksheetDataTable.rowInputCell</a> are non-null, the data table is a two-variable data table.
+    Otherwise, if only one is non-null, this is a one-variable data table.
+    </p>
+    <p class="note">
+    <B>Note:</B> The RowInputCell and ColumnInputCell cannot be within the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> region.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これは行ヘッダ値で置き換えるためにデータ テーブルのすべての数式のセル参照を表します。
+    これと <a href="ig.excel.WorksheetDataTable.html#methods:rowInputCell.0">WorksheetDataTable.rowInputCell</a> は非 null で、データ テーブルは 2 変数データ テーブルです。
+    そうでなければ、ひとつだけが非 null で、これは 1 変数データ テーブルです。
+    </p>
+    <p class="note">
+    <B>注:<B> RowInputCell および ColumnInputCell は <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> 領域内に置くことができません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDataTable" method="cellsInTable" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDataTable" method="rowInputCell" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The assigned value does not belong to the same worksheet as the data table.</en>
+          <ja>指定した値はデータ テーブルと同じワークシートに属しません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value is assigned after the data table has been removed from the worksheet.</en>
+          <ja>データ テーブルがワークシートから削除された後に値が指定されます。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is within the CellsInTable region.</en>
+          <ja>指定した値は、CellsInTable 領域内です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The assigned value is null and RowInputCell is null. At least one input cell must be non-null.</en>
+          <ja>指定した値は null で RowInputCell は null です。少なくともひとつの入力セルが非 null でなければなりません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The assigned value is the same as RowInputCell. The input cells cannot be the same cell.</en>
+          <ja>指定した値は、RowInputCell と同じです。入力セルは同じセルにできません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCell" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.WorksheetCell">
+        <en>The cell used as the column-input cell in the data table.</en>
+        <ja>データ テーブルの列入力セルとして使用されるセル。</ja>
+      </returns>
+    </method>
+    <method name="rowInputCell" overloadId="0">
+      <description>
+        <en>Gets the cell used as the row-input cell in the data table.</en>
+        <ja>データ テーブルの行入力セルとして使用されるセルを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This represents the cell reference in all formulas of the data table to replace with column header values.
+    If this and the <a href="ig.excel.WorksheetDataTable.html#methods:columnInputCell.0">WorksheetDataTable.columnInputCell</a> are non-null, the data table is a two-variable data table.
+    Otherwise, if only one is non-null, this is a one-variable data table.
+    </p>
+    <p class="note">
+    <B>Note:</B> The RowInputCell and ColumnInputCell cannot be within the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> region.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これは列ヘッダ値で置き換えるためにデータ テーブルのすべての数式のセル参照を表します。
+    これと <a href="ig.excel.WorksheetDataTable.html#methods:columnInputCell.0">WorksheetDataTable.columnInputCell</a> は非 null で、データ テーブルは 2 変数データ テーブルです。
+    そうでなければ、ひとつだけが非 null で、これは 1 変数データ テーブルです。
+    </p>
+    <p class="note">
+    <B>注:<B> RowInputCell および ColumnInputCell は <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> 領域内に置くことができません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDataTable" method="cellsInTable" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDataTable" method="columnInputCell" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The assigned value does not belong to the same worksheet as the data table.</en>
+          <ja>指定した値はデータ テーブルと同じワークシートに属しません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value is assigned after the data table has been removed from the worksheet.</en>
+          <ja>データ テーブルがワークシートから削除された後に値が指定されます。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is within the CellsInTable region.</en>
+          <ja>指定した値は、CellsInTable 領域内です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The assigned value is null and ColumnInputCell is null. At least one input cell must be non-null.</en>
+          <ja>指定した値は null で ColumnInputCell は null です。少なくともひとつの入力セルが非 null でなければなりません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The assigned value is the same as ColumnInputCell. The input cells cannot be the same cell.</en>
+          <ja>指定した値は、ColumnInputCell と同じです。入力セルは同じセルにできません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCell">
+        <en>The cell used as the row-input cell in the data table.</en>
+        <ja>データ テーブルの行入力セルとして使用されるセル。</ja>
+      </returns>
+    </method>
+    <method name="rowInputCell" overloadId="1">
+      <description>
+        <en>Sets the cell used as the row-input cell in the data table.</en>
+        <ja>データ テーブルの行入力セルとして使用されるセルを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This represents the cell reference in all formulas of the data table to replace with column header values.
+    If this and the <a href="ig.excel.WorksheetDataTable.html#methods:columnInputCell.0">WorksheetDataTable.columnInputCell</a> are non-null, the data table is a two-variable data table.
+    Otherwise, if only one is non-null, this is a one-variable data table.
+    </p>
+    <p class="note">
+    <B>Note:</B> The RowInputCell and ColumnInputCell cannot be within the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> region.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これは列ヘッダ値で置き換えるためにデータ テーブルのすべての数式のセル参照を表します。
+    これと <a href="ig.excel.WorksheetDataTable.html#methods:columnInputCell.0">WorksheetDataTable.columnInputCell</a> は非 null で、データ テーブルは 2 変数データ テーブルです。
+    そうでなければ、ひとつだけが非 null で、これは 1 変数データ テーブルです。
+    </p>
+    <p class="note">
+    <B>注:<B> RowInputCell および ColumnInputCell は <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> 領域内に置くことができません。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDataTable" method="cellsInTable" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDataTable" method="columnInputCell" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The assigned value does not belong to the same worksheet as the data table.</en>
+          <ja>指定した値はデータ テーブルと同じワークシートに属しません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value is assigned after the data table has been removed from the worksheet.</en>
+          <ja>データ テーブルがワークシートから削除された後に値が指定されます。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is within the CellsInTable region.</en>
+          <ja>指定した値は、CellsInTable 領域内です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The assigned value is null and ColumnInputCell is null. At least one input cell must be non-null.</en>
+          <ja>指定した値は null で ColumnInputCell は null です。少なくともひとつの入力セルが非 null でなければなりません。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The assigned value is the same as ColumnInputCell. The input cells cannot be the same cell.</en>
+          <ja>指定した値は、ColumnInputCell と同じです。入力セルは同じセルにできません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCell" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.WorksheetCell">
+        <en>The cell used as the row-input cell in the data table.</en>
+        <ja>データ テーブルの行入力セルとして使用されるセル。</ja>
+      </returns>
+    </method>
+    <method name="worksheet">
+      <description>
+        <en>Gets the worksheet on which this data table resides.</en>
+        <ja>このデータ テーブルが置かれるワークシートを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,216 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.EditorProviderPercent" version="">
+  <overview>
+    <en>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <methods>
+    <method name="attachErrorEvents" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="errorShowing" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="errorShown" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="errorHidden" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="createEditor">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="callbacks" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="key" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="editorOptions" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="tabIndex" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="format" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="element" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="destroy" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getEditor" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getValue" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="isValid" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="keyDown" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="evt" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="ui" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="refreshValue" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="removeFromParent" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="requestValidate" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="evt" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="setFocus" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="setSize" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="width" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="height" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="setValue" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="val" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="textChanged" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="evt" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+      <param name="ui" type="object" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="validate" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="validator" inherited="true">
+      <description>
+        <en />
+        <ja />
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.SortSettings`1" version="">
+  <overview>
+    <en>
+      <description>Represents the settings which apply to sorting a region of values.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="sortSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>一定の領域内にある値の並べ替えに適用される設定値を表します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="sortSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="caseSensitive" overloadId="0">
+      <description>
+        <en>Gets the value which indicates whether strings should be compared case-sensitively when they are sorted.</en>
+        <ja>文字列の並べ替えを行う際に大文字と小文字を区別して文字列を比較するかどうかを示す値を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This is only applicable to sort conditions which sort strings.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これは、文字列の並べ替えに適用される並べ替え条件にのみ有効です。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en>True to sort strings case-sensitively; False to ignore case.</en>
+        <ja>大文字と小文字を区別して文字列を並べ替える場合は True、大文字と小文字を区別しない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="caseSensitive" overloadId="1">
+      <description>
+        <en>Sets the value which indicates whether strings should be compared case-sensitively when they are sorted.</en>
+        <ja>文字列の並べ替えを行う際に大文字と小文字を区別して文字列を比較するかどうかを示す値を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This is only applicable to sort conditions which sort strings.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    これは、文字列の並べ替えに適用される並べ替え条件にのみ有効です。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="boolean">
+        <en>True to sort strings case-sensitively; False to ignore case.</en>
+        <ja>大文字と小文字を区別して文字列を並べ替える場合は True、大文字と小文字を区別しない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="sortConditions" overloadId="0">
+      <description>
+        <en>Gets the collection of sort conditions to use when sorting the region of data.</en>
+        <ja>データ領域の並べ替えに使用する並べ替え条件のコレクションを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If these settings are used in a <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>, each sort condition in the collection applies to a 
+    <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a>.
+    </p>
+    <p class="body">
+    This collection is ordered based on precedence. The first sort condition in the collection has the highest sort precedence.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    こうした設定値を <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> で使用した場合、このコレクションに含まれる各並べ替え条件が <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> に適用されます。
+    </p>
+    <p class="body">
+    このコレクションは優先順位に基づく順序を備えています。コレクションの先頭にある並べ替え条件が最も高い優先順位を持ちます。
+    </p>]]></ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="sortCondition" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="sortConditions" overloadId="1">
+      <description>
+        <en>Gets the sort condition for the specified sort-able item.</en>
+        <ja>指定した並べ替え可能項目の並べ替え条件を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>sortableItem is null.</en>
+          <ja>sortableItem は null です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The sort-able item is not already in the collection and there are already 64 sort conditions in the collection.</en>
+          <ja>この並べ替え可能項目はまだコレクション内に存在せず、このコレクションにはすでに 64 件の並べ替え条件が存在します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortableItem" type="ig.excel.T" optional="false">
+        <en>The sort-able item for which to get or set the sort condition.</en>
+        <ja>並べ替え条件を取得または設定する並べ替え可能項目。</ja>
+      </param>
+    </method>
+    <method name="sortConditions" overloadId="2">
+      <description>
+        <en>Sets the sort condition for the specified sort-able item.</en>
+        <ja>指定した並べ替え可能項目の並べ替え条件を設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>sortableItem is null.</en>
+          <ja>sortableItem は null です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The sort-able item is not already in the collection and there are already 64 sort conditions in the collection.</en>
+          <ja>この並べ替え可能項目はまだコレクション内に存在せず、このコレクションにはすでに 64 件の並べ替え条件が存在します。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortableItem" type="ig.excel.T" optional="false">
+        <en>The sort-able item for which to get or set the sort condition.</en>
+        <ja>並べ替え条件を取得または設定する並べ替え可能項目。</ja>
+      </param>
+      <param name="value" type="ig.excel.SortCondition" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+    <method name="sortConditions" overloadId="3">
+      <description>
+        <en>Gets the pair of item and sort condition at the specified index.</en>
+        <ja>指定したインデックスにある項目および並べ替え条件の組み合わせを取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The Key or Value of the assigned value is null.</en>
+          <ja>割り当てられた値の Key または Value は null です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The Key of the assigned value already in the collection at a different index.</en>
+          <ja>異なるインデックスにあるコレクション内のすでに割り当てられた値の Key。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The index at which to get the pair of item and sort condition.</en>
+        <ja>項目および並べ替え条件の組み合わせを取得するインデックス。</ja>
+      </param>
+    </method>
+    <method name="sortConditions" overloadId="4">
+      <description>
+        <en>Sets the pair of item and sort condition at the specified index.</en>
+        <ja>指定したインデックスにある項目および並べ替え条件の組み合わせを設定します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The Key or Value of the assigned value is null.</en>
+          <ja>割り当てられた値の Key または Value は null です。</ja>
+        </exception>
+        <exception name="ig.InvalidOperationException">
+          <en>The Key of the assigned value already in the collection at a different index.</en>
+          <ja>異なるインデックスにあるコレクション内のすでに割り当てられた値の Key。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>The index at which to get the pair of item and sort condition.</en>
+        <ja>項目および並べ替え条件の組み合わせを取得するインデックス。</ja>
+      </param>
+      <param name="value" type="ig.KeyValuePair`2" optional="false">
+        <en />
+        <ja />
+      </param>
+    </method>
+  </methods>
+</class>

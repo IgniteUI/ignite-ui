@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.HorizontalTextAlignment" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Represents the various horizontal text alignment types.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>様々な水平方向のテキスト配置タイプを表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="center" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="0">
+      <description>
+        <en>Align text in the center of the line.</en>
+        <ja>テキストを線の中心に配置。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="distributed" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="1">
+      <description>
+        <en>Distributes the words across the entire line.</en>
+        <ja>線全体にワードを配分します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="justified" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="2">
+      <description>
+        <en>Align text so it is justified across the line.</en>
+        <ja>線をまたがって揃うように、テキストを配置します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="justifiedLow" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="3">
+      <description>
+        <en>Aligns the text with an adjusted kashida length for Arabic text.</en>
+        <ja>アラビア語テキストの場合は、調整済みの kashida の長さに合わせてテキストを配置します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="left" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="4">
+      <description>
+        <en>Align the text to the left of the line.</en>
+        <ja>テキストを線の左側に寄せて配置します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="right" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="5">
+      <description>
+        <en>Align the text to the right of the line.</en>
+        <ja>テキストを線の右側に寄せて配置します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thaiDistributed" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="6">
+      <description>
+        <en>Distributes Thai text by treating each character as a word.</en>
+        <ja>各文字をワードとして扱うことによって、タイ語のテキストを配分します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

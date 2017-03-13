@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetCellComment" version="">
+  <overview>
+    <en>
+      <description>Represents a comment for a cell.</description>
+      <remarks><![CDATA[<p class="body">
+    Comments cannot be added to a worksheet's or a shape group's shapes collection. Instead, they must be set directly on the cell 
+    with the cell's <a href="ig.excel.WorksheetCell.html#methods:comment.0">WorksheetCell.comment</a> property.
+    </p>
+    <p class="body">
+    It is not required that the anchors of this shape be initialized before setting it as the comment of a cell. If the 
+    <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> and <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> anchors are both null when
+    the comment is applied to a cell, default anchor cells will be used based on the cell.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>セルのコメントを表します。</description>
+      <remarks><![CDATA[<p class="body">
+    コメントをワークシートまたは形状グループのシェイプ コレクションに追加できません。セルの <a href="ig.excel.WorksheetCell.html#methods:comment.0">WorksheetCell.comment</a> プロパティでは直接セルに設定することが必要です。
+    </p>
+    <p class="body">
+    セルのコメントとして設定する前にこのシェイプのアンカーを初期化する必要はありません。セルにコメントを適用する時に <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> と <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> アンカーが null の場合は、セルに基づいてデフォルトのアンカー セルが使用されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetCellComment" isConstructor="true" overloadId="0">
+      <description>
+        <en><![CDATA[Creates a new instance of the <a href="ig.excel.WorksheetCellComment.html">WorksheetCellComment</a> class.]]></en>
+        <ja><![CDATA[<a href="ig.excel.WorksheetCellComment.html">WorksheetCellComment</a> クラスの新しいインスタンスを作成します。]]></ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="author" overloadId="0">
+      <description>
+        <en>Gets the author of the comment.</en>
+        <ja>コメントの作成者を取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This information is not displayed in the Microsoft Excel UI and is for informational purposes only.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この情報は、Microsoft Excel UI では表示されません。情報の提供を目的としてのみ公開されます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The author of the comment.</en>
+        <ja>コメントの作者です。</ja>
+      </returns>
+    </method>
+    <method name="author" overloadId="1">
+      <description>
+        <en>Sets the author of the comment.</en>
+        <ja>コメントの作成者を設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This information is not displayed in the Microsoft Excel UI and is for informational purposes only.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    この情報は、Microsoft Excel UI では表示されません。情報の提供を目的としてのみ公開されます。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="string">
+        <en>The author of the comment.</en>
+        <ja>コメントの作者です。</ja>
+      </returns>
+    </method>
+    <method name="cell">
+      <description>
+        <en>Gets the cell to which the comment is applied.</en>
+        <ja>コメントが適用されるセルを取得します。</ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCell">
+        <en>The cell to which the comment is applied.</en>
+        <ja>コメントが適用されるセルです。</ja>
+      </returns>
+    </method>
+    <method name="text" overloadId="0">
+      <description>
+        <en>Gets the formatted text of the comment.</en>
+        <ja>コメントのフォーマット済みテキストを取得します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Getting the value of this property will always return a non-null value. If null is set on the property, it will subsequently 
+    return an empty formatted string.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このプロパティを取得すると、null 以外の値が常に返されます。プロパティに null が設定されると、フォーマットされた空の文字列を返します。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FormattedString">
+        <en>The formatted text of the comment.</en>
+        <ja>コメントのフォーマット済みテキストです。</ja>
+      </returns>
+    </method>
+    <method name="text" overloadId="1">
+      <description>
+        <en>Sets the formatted text of the comment.</en>
+        <ja>コメントのフォーマット済みテキストを設定します。</ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Getting the value of this property will always return a non-null value. If null is set on the property, it will subsequently 
+    return an empty formatted string.
+    </p>]]></en>
+        <ja><![CDATA[<p class="body">
+    このプロパティを取得すると、null 以外の値が常に返されます。プロパティに null が設定されると、フォーマットされた空の文字列を返します。
+    </p>]]></ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.FormattedString" optional="false">
+        <en />
+        <ja />
+      </param>
+      <returns returnType="ig.excel.FormattedString">
+        <en>The formatted text of the comment.</en>
+        <ja>コメントのフォーマット済みテキストです。</ja>
+      </returns>
+    </method>
+    <method name="worksheet">
+      <description>
+        <en>Gets the worksheet on which the shape resides.</en>
+        <ja>形状が置かれるワークシートを取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">
+        <en>The worksheet on which the shape resides.</en>
+        <ja>形状が置かれるワークシート。</ja>
+      </returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,1845 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igDoughnutChart" version="17.1.20171.550">
+  <overview>
+    <en>
+      <description><![CDATA[<p>The igDoughnutChart displays data similar to a pie chart and can display multiple sets of data around a common center. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.
+        The following code snippet demonstrates how to initialize the igDoughnutChart control.</p>]]></description>
+      <screenshot src="images/igDoughnutChart.png" />
+      <codeSamples><![CDATA[
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title></title>
+
+            <!-- Ignite UI Required Combined CSS Files -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" />
+
+            <script src="js/modernizr.min.js"></script>
+            <script src="js/jquery.min.js"></script>
+            <script src="js/jquery-ui.min.js"></script>
+
+            <!-- Ignite UI Required Combined JavaScript Files -->
+            <script src="js/infragistics.core.js"></script>
+            <script src="js/infragistics.dv.js"></script>
+
+        </head>
+        <body>
+
+            <div id="chart"></div>
+
+            <script>
+                $(function () {
+
+                    var data = [
+                        { "CountryName": "China", "Pop1990": 1141, "Pop2008": 1333, "Pop2025": 1458 },
+                        { "CountryName": "India", "Pop1990": 849, "Pop2008": 1140, "Pop2025": 1398 },
+                        { "CountryName": "United States", "Pop1990": 250, "Pop2008": 304, "Pop2025": 352 },
+                        { "CountryName": "Indonesia", "Pop1990": 178, "Pop2008": 228, "Pop2025": 273 },
+                        { "CountryName": "Brazil", "Pop1990": 150, "Pop2008": 192, "Pop2025": 223 }
+                    ];
+
+                    $("#chart").igDoughnutChart({
+                        width: "500px",
+                        height: "500px",
+                        series:
+                            [{
+                                    name: "Pop1990",
+                                    labelMemberPath: "CountryName",
+                                    valueMemberPath: "Pop1990",
+                                    dataSource: data
+                            }]
+                    });
+
+                });
+            </script>
+
+        </body>
+        </html>
+        ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Bind to JSON" src="http://igniteui.com/doughnut-chart/bind-json" />
+        <link title="Other Category" src="http://igniteui.com/doughnut-chart/other-category" />
+        <link title="Labels and Tooltips" src="http://igniteui.com/doughnut-chart/labels-tooltips" />
+        <link title="Bind Collection" src="http://igniteui.com/doughnut-chart/bind-to-collection" />
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igDoughnutChart Overview" src="http://www.igniteui.com/help/igdoughnutchart-overview" />
+        <link title="Adding igDoughnutChart to an HTML Page" src="http://www.igniteui.com/help/igdoughnutchart-adding-to-an-html-page" />
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<p>igDoughnutChart は、円チャートに似たデータを表示します。共通の中央の周りにデータを複数セット表示できます。この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。
+        以下のコード スニペットは、igDoughnutChart コントロールを初期化する方法を示します。</p>]]></description>
+      <screenshot src="images/igDoughnutChart.png" />
+      <codeSamples><![CDATA[
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title></title>
+
+            <!-- Ignite UI Required Combined CSS Files -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" />
+
+            <script src="js/modernizr.min.js"></script>
+            <script src="js/jquery.min.js"></script>
+            <script src="js/jquery-ui.min.js"></script>
+
+            <!-- Ignite UI Required Combined JavaScript Files -->
+            <script src="js/infragistics.core.js"></script>
+            <script src="js/infragistics.dv.js"></script>
+
+        </head>
+        <body>
+
+            <div id="chart"></div>
+
+            <script>
+                $(function () {
+
+                    var data = [
+                        { "CountryName": "China", "Pop1990": 1141, "Pop2008": 1333, "Pop2025": 1458 },
+                        { "CountryName": "India", "Pop1990": 849, "Pop2008": 1140, "Pop2025": 1398 },
+                        { "CountryName": "United States", "Pop1990": 250, "Pop2008": 304, "Pop2025": 352 },
+                        { "CountryName": "Indonesia", "Pop1990": 178, "Pop2008": 228, "Pop2025": 273 },
+                        { "CountryName": "Brazil", "Pop1990": 150, "Pop2008": 192, "Pop2025": 223 }
+                    ];
+
+                    $("#chart").igDoughnutChart({
+                        width: "500px",
+                        height: "500px",
+                        series:
+                            [{
+                                    name: "Pop1990",
+                                    labelMemberPath: "CountryName",
+                                    valueMemberPath: "Pop1990",
+                                    dataSource: data
+                            }]
+                    });
+
+                });
+            </script>
+
+        </body>
+        </html>
+        ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="JSON へのバインド" src="http://jp.igniteui.com/doughnut-chart/bind-json" />
+        <link title="「その他」カテゴリ" src="http://jp.igniteui.com/doughnut-chart/other-category" />
+        <link title="ラベルおよびツールチップ" src="http://jp.igniteui.com/doughnut-chart/labels-tooltips" />
+        <link title="コレクションにバインド" src="http://jp.igniteui.com/doughnut-chart/bind-to-collection" />
+      </relatedSamples>
+      <relatedTopics>
+        <link title="igDoughnutChart の概要" src="http://jp.igniteui.com/help/igdoughnutchart-overview" />
+        <link title="igDoughnutChart の HTML ページへの追加" src="http://jp.igniteui.com/help/igdoughnutchart-adding-to-an-html-page" />
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.datachart_core.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.piechart.js</dependency>
+    <dependency>infragistics.doughnutchart.js</dependency>
+    <dependency>infragistics.ui.basechart.js</dependency>
+    <dependency>infragistics.ui.doughnutchart.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowSliceExplosion" type="bool" defValue="true">
+      <description>
+        <en>Gets or sets whether the slices can be exploded.</en>
+        <ja>スライスを展開できるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+            allowSliceExplosion : true
+        });
+        
+        // Get
+        var allowSliceExplosion = $("#chart").igDoughnutChart("option", "allowSliceExplosion");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "allowSliceExplosion", true);
+      ]]></codeSamples>
+    </option>
+    <option name="allowSliceSelection" type="bool" defValue="true">
+      <description>
+        <en>Gets or sets whether the slices can be selected.</en>
+        <ja>スライスを選択できるかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+            allowSliceSelection : true
+        });
+        
+        // Get
+        var allowSliceSelection = $("#chart").igDoughnutChart("option", "allowSliceSelection");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "allowSliceSelection", true);
+      ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null" inherited="true">
+      <description>
+        <en>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</en>
+        <ja>有効なデータ ソースを取得または設定します。<![CDATA[<br/>]]>				配列またはプリミティブのインスタンス、オブジェクトの配列、$.ig.DataSource のインスタンス、または $.ig.DataSource で有効なデータが可能です。<![CDATA[<br/>]]>				注: これが文字列に設定され、「dataSourceType」オプションが設定されていない場合、$.ig.JSONPDataSource が使用されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Data
+var data = [
+	{ "CountryName": "China", "Pop1990": 1141, "Pop2008": 1333, "Pop2025": 1458 },
+               { "CountryName": "India", "Pop1990": 849, "Pop2008": 1140, "Pop2025": 1398 },
+               { "CountryName": "United States", "Pop1990": 250, "Pop2008": 304, "Pop2025": 352 },
+               { "CountryName": "Indonesia", "Pop1990": 178, "Pop2008": 228, "Pop2025": 273 },
+               { "CountryName": "Brazil", "Pop1990": 150, "Pop2008": 192, "Pop2025": 223 }];
+
+// Initialize
+$("#chart").igDoughnutChart({
+	dataSource: data
+});
+
+// Get
+var dataSource = $(".selector").igDoughnutChart("option", "dataSource");
+
+// Set
+$(".selector").igDoughnutChart("option", "dataSource", data);
+]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</en>
+        <ja>データ ソースのタイプ (「json」、「xml」など) を取得または設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igDoughnutChart({
+    dataSourceType: "json"
+});
+  
+//Get
+var type= $(".selector").igDoughnutChart("option", "dataSourceType");
+ 
+//Set
+$(".selector").igDoughnutChart("option", "dataSourceType", "http://myhost/data");
+]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Gets sets url which is used for sending JSON on request for remote data.</en>
+        <ja>リモート データの要求で JSON を送信するために使用される URL を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igDoughnutChart({
+    dataSourceUrl : "http://myhost/data"
+});
+  
+//Get
+var url = $(".selector").igDoughnutChart("option", "dataSourceUrl");
+ 
+//Set
+$(".selector").igDoughnutChart("option", "dataSourceUrl", "http://myhost/data");
+]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The widget height can be set in pixels (px) and percentage (%).</en>
+            <ja>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</ja>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The widget height can be set as a number.</en>
+            <ja>ウィジェットの高さは数値として設定できます。</ja>
+          </description>
+        </type>
+      </choices>
+      <description>
+        <en>The height of the chart. It can be set as a number in pixels, string (px) or percentage (%).</en>
+        <ja>チャートの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+            height : "400px"
+        });
+        
+        // Get
+        var height = $("#chart").igDoughnutChart("option", "height");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "height", "400px");
+        ]]></codeSamples>
+    </option>
+    <option name="innerExtent" type="number" defValue="40">
+      <description>
+        <en>Gets or sets the inner extent of the doughnut chart. It is percent from the outer ring's radius.</en>
+        <ja>ドーナツ型チャートの内部範囲を取得または設定します。外側リングの半径からのパーセンテージです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+            innerExtent : 10
+        });
+        
+        // Get
+        var innerExtent = $("#chart").igDoughnutChart("option", "innerExtent");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "innerExtent", 10);
+      ]]></codeSamples>
+    </option>
+    <option name="isSurfaceInteractionDisabled" type="object" defValue="false">
+      <description>
+        <en>Gets or sets whether all surface interactions with the plot area should be disabled.</en>
+        <ja>プロット領域でのすべての画面操作を無効にするかどうかを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+            isSurfaceInteractionDisabled : true
+        });
+        
+        // Get
+        var isSurfaceInteractionDisabled = $("#chart").igDoughnutChart("option", "isSurfaceInteractionDisabled");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "isSurfaceInteractionDisabled", true);
+      ]]></codeSamples>
+    </option>
+    <option name="maxRecCount" type="number" defValue="0" inherited="true">
+      <description>
+        <en>Gets sets maximum number of displayed records in chart.</en>
+        <ja>チャートに表示されるレコードの最大数を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igDoughnutChart({
+    maxRecCount : 100
+});
+  
+//Get
+var count = $(".selector").igDoughnutChart("option", "maxRecCount");
+  
+//Set
+$(".selector").igDoughnutChart("option", "maxRecCount", 100);
+]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null" inherited="true">
+      <description>
+        <en>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</en>
+        <ja>$.ig.DataSource を参照してください。応答がラップされる場合、これは基本的にデータ レコードが保持される応答内のプロパティです。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igDoughnutChart({
+    responseDataKey : "d.results"
+});
+  
+//Get
+var key = $(".selector").igDoughnutChart("option", "responseDataKey");
+  
+//Set
+$(".selector").igDoughnutChart("option", "responseDataKey", "d.results");
+]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
+      <description>
+        <en>See $.ig.DataSource. property in the response specifying the total number of records on the server.</en>
+        <ja>S$.ig.DataSource を参照してください。サーバー上のレコードの総数を指定する応答内のプロパティ。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igDoughnutChart({
+    responseTotalRecCountKey : "total"
+});
+  
+//Get
+var key = $(".selector").igDoughnutChart("option", "responseTotalRecCountKey");
+  
+//Set
+$(".selector").igDoughnutChart("option", "responseTotalRecCountKey", "total");
+]]></codeSamples>
+    </option>
+    <option name="selectedStyle" type="object" defValue="null">
+      <description>
+        <en>Gets or sets the style used when a slice is selected.</en>
+        <ja>スライスを選択するときに使用するスタイルを取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+            selectedStyle : { fill: "red", stroke: "blue", strokeThickness: 3, opacity: 1 }
+        });
+        
+        // Get
+        var selectedStyle = $("#chart").igDoughnutChart("option", "selectedStyle");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "selectedStyle", { fill: "red", stroke: "blue", strokeThickness: 3, opacity: 1 });
+      ]]></codeSamples>
+    </option>
+    <option name="series" type="array" elementType="object" defValue="[]">
+      <description>
+        <en>An array of series objects.</en>
+        <ja>シリーズ オブジェクトの配列。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get (Only returns the value last set to the option, the actual series that are displayed may differ.)
+        var series = $("#chart").igDoughnutChart("option", "series");
+        
+        // Update the series with the specified name
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", brushes: ["red"] }]);
+      ]]></codeSamples>
+      <children>
+        <option name="brushes" type="object" defValue="null">
+          <description>
+            <en>Gets or sets the Brushes property.<![CDATA[<br/>]]>	The brushes property defines the palette from which automatically assigned slice brushes are selected.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+            <ja>Brushes プロパティを取得または設定します。<![CDATA[<br/>]]>	ブラシ プロパティは自動的に割り当てられるブラシを選択するパレットを定義します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  brushes: ["red", "yellow", "blue"],
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].brushes;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", brushes: ["red", "yellow", "blue"] }]);
+      ]]></codeSamples>
+        </option>
+        <option name="formatLabel" type="object" defValue="null">
+          <description>
+            <en>Sets or gets a function which takes an object that produces a formatted label for displaying in the chart.</en>
+            <ja>オブジェクトを取得して、チャートの表示のために書式設定されるラベルを作成する関数を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  formatLabel: function(context){
+                    // context.isOthersSlice; returns true if this is the "others" slice
+                    // context.item; returns the datasource item for the current slice
+                    // context.itemLabel; returns the label that will be used
+                    // context.percentValue; returns the percent value for the current slice
+                    
+                    // In order to change the label you need to return the desired string e.g.:
+                    return Math.round(context.percentValue * 10) / 10;
+                  },
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].formatLabel;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", formatLabel: function(context) {return context.itemLabel.toLowerCase(); } }]);
+          ]]></codeSamples>
+        </option>
+        <option name="formatLegendLabel" type="object" defValue="null">
+          <description>
+            <en>Sets or gets a function which takes an object that produces a formatted label for displaying in the chart's legend.</en>
+            <ja>オブジェクトを取得して、チャート凡例を表示するために書式設定されるラベルを作成する関数を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  formatLegendLabel: function(context){
+                    // context.isOthersSlice; returns true if this is the "others" slice
+                    // context.item; returns the datasource item for the current slice
+                    // context.itemLabel; returns the label that will be used
+                    // context.percentValue; returns the percent value for the current slice
+                    
+                    // In order to change the label you need to return the desired string e.g.:
+                    return Math.round(context.percentValue * 10) / 10;
+                  },
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].formatLegendLabel;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", formatLegendLabel: function(context) {return context.itemLabel.toLowerCase(); } }]);
+          ]]></codeSamples>
+        </option>
+        <option name="isSurfaceInteractionDisabled" type="object" defValue="null">
+          <description>
+            <en>Gets or sets whether all surface interactions with the plot area should be disabled.</en>
+            <ja>プロット領域でのすべての画面操作を無効にするかどうかを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  isSurfaceInteractionDisabled: true,
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].isSurfaceInteractionDisabled;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", isSurfaceInteractionDisabled: true }]);
+          ]]></codeSamples>
+        </option>
+        <option name="itemsSource" type="object" defValue="null">
+          <description>
+            <en>Gets or sets the data source for the chart.</en>
+            <ja>チャートのデータ ソースを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+// Data
+var data = [
+	{ "CountryName": "China", "Pop1990": 1141, "Pop2008": 1333, "Pop2025": 1458 },
+               { "CountryName": "India", "Pop1990": 849, "Pop2008": 1140, "Pop2025": 1398 },
+               { "CountryName": "United States", "Pop1990": 250, "Pop2008": 304, "Pop2025": 352 },
+               { "CountryName": "Indonesia", "Pop1990": 178, "Pop2008": 228, "Pop2025": 273 },
+               { "CountryName": "Brazil", "Pop1990": 150, "Pop2008": 192, "Pop2025": 223 }];
+
+// Initialize
+$("#chart").igDoughnutChart({
+	series: [{
+		itemsSource: data,
+		name: "Pop1990",
+		labelMemberPath: "CountryName",
+		valueMemberPath: "Pop1990"
+	}]
+});
+        
+// Get
+var series = $("#chart").igDoughnutChart("option", "series");
+series[0].itemsSource;
+        
+// Set
+$("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", itemsSource: data }]);
+          ]]></codeSamples>
+        </option>
+        <option name="labelExtent" type="number" defValue="10">
+          <description>
+            <en>Gets or sets the pixel amount, by which the labels are offset from the edge of the slices.</en>
+            <ja>スライスの端からラベルをオフセットするピクセル量を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // labelsPosition has to be set to "outsideEnd" in order for the labelExtent to apply
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  labelExtent: 50,
+                  labelsPosition: "outsideEnd",
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].labelExtent;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", labelExtent: 50 }]);
+          ]]></codeSamples>
+        </option>
+        <option name="labelMemberPath" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the property name that contains the labels.</en>
+            <ja>ラベルを含むプロパティ名を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].labelMemberPath;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", labelMemberPath: "Pop1990" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="labelsPosition" type="enumeration" defValue="center">
+          <choices>
+            <choice name="none" type="string">
+              <description>
+                <en>.</en>
+                <ja>ラベルは表示されません。</ja>
+              </description>
+            </choice>
+            <choice name="center" type="string">
+              <description>
+                <en>.</en>
+                <ja>ラベルは中央に表示されます。</ja>
+              </description>
+            </choice>
+            <choice name="insideEnd" type="string">
+              <description>
+                <en>.</en>
+                <ja>ラベルはコンテナーの内側と端の近くに表示されます。</ja>
+              </description>
+            </choice>
+            <choice name="outsideEnd" type="string">
+              <description>
+                <en>.</en>
+                <ja>ラベルはコンテナーの外に表示されます。</ja>
+              </description>
+            </choice>
+            <choice name="bestFit" type="string">
+              <description>
+                <en />
+                <ja>ラベルの場所は自動的に決まります。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets or sets the position of chart labels.</en>
+            <ja>チャート ラベルの位置を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  labelsPosition: "outsideEnd",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].labelsPosition;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", labelsPosition: "outsideEnd" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="leaderLineMargin" type="number" defValue="6">
+          <description>
+            <en>Gets or sets the margin between a label and its leader line. The default is 6 pixels.</en>
+            <ja>ラベルおよびその引き出し線の間のマージンを取得または設定します。デフォルトは 6 ピクセルです。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  leaderLineMargin: 0,
+                  labelsPosition: "outsideEnd",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].leaderLineMargin;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", leaderLineMargin: 0 }]);
+          ]]></codeSamples>
+        </option>
+        <option name="leaderLineStyle" type="object" defValue="null">
+          <description>
+            <en>Gets or sets the style for the leader lines.</en>
+            <ja>引き出し線のスタイルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+var style = {
+	stroke: "red",
+	strokeThickness: 3,
+	opacity: 0.5
+};
+
+// Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  leaderLineStyle: style,
+                  labelsPosition: "outsideEnd",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].leaderLineStyle;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", leaderLineStyle: style }]);
+ ]]></codeSamples>
+        </option>
+        <option name="leaderLineType" type="enumeration" defValue="straight">
+          <choices>
+            <choice name="straight" type="string">
+              <description>
+                <en>.</en>
+                <ja>スライスおよびそのラベルの間に直線が描画されます。</ja>
+              </description>
+            </choice>
+            <choice name="arc" type="string">
+              <description>
+                <en>.</en>
+                <ja>スライスおよびそのラベルの間に曲線が描画されます。線がスライスからラベルへ自然なターンで描画します。</ja>
+              </description>
+            </choice>
+            <choice name="spline" type="string">
+              <description>
+                <en />
+                <ja>スライスおよびそのラベルの間に曲線が描画されます。線がスライスからラジアルに出て、ラベルに回転します。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets or sets what type of leader lines will be used for the outside end labels.</en>
+            <ja>外部の終了ラベルのために使用される引き出し線のタイプを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  leaderLineType: "spline",
+                  labelsPosition: "outsideEnd",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].leaderLineType;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", leaderLineType: "spline" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="leaderLineVisibility" type="enumeration" defValue="visible">
+          <choices>
+            <choice name="visible" type="string">
+              <description>
+                <en>.</en>
+                <ja>.</ja>
+              </description>
+            </choice>
+            <choice name="collapsed" type="string">
+              <description>
+                <en />
+                <ja />
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets or sets whether the leader lines are visible.</en>
+            <ja>引き出し線が表示されるかどうかを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  leaderLineVisibility: "collapsed",
+                  labelsPosition: "outsideEnd",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].leaderLineVisibility;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", leaderLineVisibility: "collapsed" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="legend" type="object" defValue="null">
+          <description>
+            <en>Gets or sets the legend used for the current chart.</en>
+            <ja>現在のチャートで使用する凡例を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // You need to supply a dom element to use for the legend (preferably a div element)
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  legend: $("selectorForLegendElement"),
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].legend;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", legend: $("selectorForLegendElement") }]);
+          ]]></codeSamples>
+        </option>
+        <option name="legendLabelMemberPath" type="string" defValue="null">
+          <description>
+            <en>Gets or sets the property name that contains the legend labels.</en>
+            <ja>凡例ラベルを含むプロパティ名を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  legendLabelMemberPath: "Label",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].legendLabelMemberPath;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", legendLabelMemberPath: "Label" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="othersCategoryText" type="string" defValue="Others">
+          <description>
+            <en>Gets or sets the label of the Others slice.</en>
+            <ja>その他のスライスのラベルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series:
+              [{
+                  othersCategoryText: "Others Label",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].othersCategoryText;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", othersCategoryText: "Others Label" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="othersCategoryThreshold" type="number" defValue="3">
+          <description>
+            <en>Gets or sets the threshold value that determines if slices are grouped into the Others slice.</en>
+            <ja>スライスがその他のスライスにグループ化されるかを決定するしきい値を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series:
+              [{
+                  othersCategoryThreshold: 5,
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].othersCategoryThreshold;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", othersCategoryThreshold: 5 }]);
+          ]]></codeSamples>
+        </option>
+        <option name="othersCategoryType" type="enumeration" defValue="percent">
+          <choices>
+            <choice name="number" type="string">
+              <description>
+                <en>.</en>
+                <ja>データ値は OthersCategoryThreshold の値と直接比較されます。</ja>
+              </description>
+            </choice>
+            <choice name="percent" type="string">
+              <description>
+                <en />
+                <ja>データ値は合計のパーセンテージとして OthersCategoryThreshold と比較されます。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets or sets whether to use numeric or percent-based threshold value.</en>
+            <ja>数値ベースのしきい値を使用するかパーセント ベースのしきい値を使用するかを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series:
+              [{
+                  othersCategoryType: "number",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].othersCategoryType;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", othersCategoryType: "number", }]);
+          ]]></codeSamples>
+        </option>
+        <option name="outlines" type="object" defValue="null">
+          <description>
+            <en>Gets or sets the Outlines property.<![CDATA[<br/>]]>	The Outlines property defines the palette from which automatically assigned slice outlines are selected.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+            <ja>Outlines プロパティを取得または設定します。<![CDATA[<br/>]]>	Outline プロパティは自動的に割り当てられるスライス アウトラインを選択するパレットを定義します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  outlines: ["red", "yellow", "blue"],
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].outlines;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", outlines: ["red", "yellow", "blue"] }]);
+      ]]></codeSamples>
+        </option>
+        <option name="radiusFactor" type="number" defValue="0.9">
+          <description>
+            <en>Gets or sets the scaling factor of the chart's radius. Value between 0 and 1.</en>
+            <ja>チャートの半径のスケール率を取得または設定します。0 と 1 の間の値。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  radiusFactor: 0.6,
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].radiusFactor;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", radiusFactor: 0.6 }]);
+      ]]></codeSamples>
+        </option>
+        <option name="selectedStyle" type="object" defValue="null">
+          <description>
+            <en>Gets or sets the style used when a slice is selected.</en>
+            <ja>スライスを選択するときに使用するスタイルを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  selectedStyle: { fill: "red", stroke: "blue", strokeThickness: 3, opacity: 1 },
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].selectedStyle;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", selectedStyle: { fill: "red", stroke: "blue", strokeThickness: 3, opacity: 1 } }]);
+      ]]></codeSamples>
+        </option>
+        <option name="showTooltip" type="bool" defValue="false">
+          <description>
+            <en>Whether the series should render a tooltip.</en>
+            <ja>シリーズがツールチップを描画すべきかどうか。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  showTooltip: true,
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].showTooltip;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", showTooltip: true }]);
+      ]]></codeSamples>
+        </option>
+        <option name="startAngle" type="number" defValue="0">
+          <description>
+            <en>Gets or sets the starting angle of the chart.<![CDATA[<br/>]]>	The default zero value is equivalent to 3 o'clock.</en>
+            <ja>チャートの開始角度を取得または設定します。<![CDATA[<br/>]]>	デフォルト値 0 は、時計の 3 時に相当します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  startAngle: 90,
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].startAngle;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", startAngle: 90 }]);
+      ]]></codeSamples>
+        </option>
+        <option name="tooltipTemplate" type="string" defValue="null">
+          <description>
+            <en>The name of template or the template itself that chart tooltip will use to render.</en>
+            <ja>チャート ツールチップが描画するために使用するテンプレートの名前またはテンプレート。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+// Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  showTooltip: true,
+                  tooltipTemplate: "countryTooltip",
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].tooltipTemplate;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", tooltipTemplate: "countryTooltip" }]);
+]]></codeSamples>
+        </option>
+        <option name="type" type="enumeration" defValue="flat">
+          <choices>
+            <choice name="flat" type="string">
+              <description>
+                <en>Series has flat 1-dimensional data.</en>
+                <ja>シリーズは、フラットな -1 ディメンション データを持ちます。</ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Gets or sets the current series type.</en>
+            <ja>現在のシリーズ タイプを取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  type: "flat",
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].type;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", type: "flat" }]);
+      ]]></codeSamples>
+        </option>
+        <option name="valueMemberPath" type="string" defValue="null">
+          <description>
+            <en>Gets or Sets the property name that contains the values.</en>
+            <ja>値を含むプロパティ名を取得または設定します。</ja>
+          </description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].valueMemberPath;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", valueMemberPath: "Pop1990" }]);
+      ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="tooltipTemplate" type="string" defValue="null" inherited="true">
+      <description>
+        <en>Gets sets template for tooltip associated with chart item.<![CDATA[<br/>]]>				Example: "Value: $(ValueMemberPathInDataSource)".</en>
+        <ja>チャート項目に関連付けるツールチップのテンプレートを取得または設定します<![CDATA[<br/>]]>				例: "Value: $(ValueMemberPathInDataSource)".</ja>
+      </description>
+      <codeSamples><![CDATA[
+        // Initialize
+        $("#chart").igDoughnutChart({
+            tooltipTemplate: "chartTooltipTemplate"
+        });
+        
+        // Get
+        var template= $("#chart").igDoughnutChart("option", "tooltipTemplate");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "tooltipTemplate", "chartTooltipTemplate");
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The widget width can be set in pixels (px) and percentage (%).</en>
+            <ja>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The widget width can be set as a number.</en>
+            <ja>ウィジェット幅は数値として設定できます。</ja>
+          </description>
+        </type>
+      </choices>
+      <description>
+        <en>The width of the chart. It can be set as a number in pixels, string (px) or percentage (%).</en>
+        <ja>チャートの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</ja>
+      </description>
+      <codeSamples><![CDATA[
+        // Initialize
+        $("#chart").igDoughnutChart({
+            width : "400px"
+        });
+        
+        // Get
+        var width = $("#chart").igDoughnutChart("option", "width");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "width", "400px");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="browserNotSupported" cancel="false">
+      <description>
+        <en>Event fired when the control is displayed on a non HTML5 compliant browser.</en>
+        <ja>HTML5 非互換のブラウザでコントロールを表示したときに発生するイベント。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutchartbrowsernotsupported", function (evt, ui) {
+    // do something
+});
+  
+// Initialize
+$(".selector").igDoughnutChart({
+    browserNotSupported: function(evt, ui) {...}
+});
+]]></codeSamples>
+    </event>
+    <event name="dataBinding" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised before data binding.<![CDATA[<br/>]]>				Return false in order to cancel data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</en>
+        <ja>データ バインド前に発生するイベント。<![CDATA[<br/>]]>				データ バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				$.ig.DataSource のインスタンスへの参照を取得するために ui.dataSource を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igdoughtnutchartdatabinding", function (evt, ui) {
+    // Get reference to igDoughnutChart.
+    ui.owner;
+     
+    // Get reference to instance of $.ig.DataSource.
+    ui.dataSource;
+});
+  
+//Initialize
+$(".selector").igDoughnutChart({
+    dataBinding: function(evt, ui) {...}
+});
+]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false" inherited="true">
+      <description>
+        <en>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</en>
+        <ja>データ バインド後に発生するイベント。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				チャートで表示される実際のデータの配列への参照を取得するために ui.data を使用します。<![CDATA[<br/>]]>				$.ig.DataSource のインスタンスへの参照を取得するために ui.dataSource を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igdoughtnutchartdatabound", function (evt, ui) {
+    // Get reference to igDoughnutChart.
+    ui.owner;
+     
+    // Get reference to igDoughnutChart's array data.
+    ui.data;
+     
+    // Get reference to instance of $.ig.DataSource.
+    ui.dataSource;
+});
+  
+//Initialize
+$(".selector").igDoughnutChart({
+    dataBound: function(evt, ui) {...}
+});
+]]></codeSamples>
+    </event>
+    <event name="hideTooltip" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</en>
+        <ja>ツールチップが非表示になる前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの非表示をキャンセルして表示するために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>				前回の updateTooltip イベントの更新またはツールチップから ui.element 値を表す jquery オブジェクトへの参照を取得するために ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igdoughtnutcharthidetooltip", function (evt, ui) {
+    // Get reference to igDoughnutChart.
+    ui.owner;
+     
+    // Get reference to the data object.
+    ui.item;
+     
+    // Get or set the jQuery object representing the tooltip.
+    ui.element;
+});
+  
+//Initialize
+$(".selector").igDoughnutChart({
+    hideTooltip: function(evt, ui) {...}
+});
+]]></codeSamples>
+    </event>
+    <event name="holeDimensionsChanged" cancel="false">
+      <description>
+        <en>Raised when the dimensions (center point or radius) of the doughnut hole change.</en>
+        <ja>ドーナッツ ホールのディメンション (中央のポイントまたは半径) が変更されるときに発生します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutchartholedimensionschanged", function (evt, ui) {
+    //Get the center of the hole.
+    ui.center;
+            
+    // Get the options object of the doughnut chart.
+    ui.doughnut;
+            
+    // Get the radius.
+    ui.radius;
+});
+
+// Initialize
+$(".selector").igDoughnutChart({
+    holeDimensionsChanged: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="sliceClick" cancel="false">
+      <description>
+        <en>Raised when the slice is clicked.</en>
+        <ja>スライスがクリックされたときに発生します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutchartsliceclick", function (evt, ui) {
+    // Get the options object of the doughnut chart.
+    ui.doughnut;
+
+    // Get an object containing information about the clicked slice.
+    ui.slice;
+});
+  
+// Initialize
+$(".selector").igDoughnutChart({
+    sliceClick: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipHidden" cancel="false">
+      <description>
+        <en>Event fired after a tooltip is hidden <![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</en>
+        <ja>ツールチップが非表示になった後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutcharttooltiphidden", function (evt, ui) {
+    // Get the options object of the doughnut chart.
+    ui.doughnut;
+
+    // Get the jQuery object containing the tooltip.
+    ui.element;
+    
+    // Get the datasource item displayed in the tooltip.
+    ui.item;
+    
+    // Get the current series.
+    ui.series;
+});
+  
+// Initialize
+$(".selector").igDoughnutChart({
+    tooltipHidden: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipHiding" cancel="true">
+      <description>
+        <en>Event fired when the mouse has left a series and the tooltip is about to hide<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</en>
+        <ja>マウスが系列から離れ、ツールチップが非表示になりそうなときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutcharttooltiphiding", function (evt, ui) {
+    // Get the options object of the doughnut chart.
+    ui.doughnut;
+
+    // Get the jQuery object containing the tooltip.
+    ui.element;
+    
+    // Get the datasource item displayed in the tooltip.
+    ui.item;
+    
+    // Get the current series.
+    ui.series;
+});
+  
+// Initialize
+$(".selector").igDoughnutChart({
+    tooltipHiding: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipShowing" cancel="true">
+      <description>
+        <en>Event fired when the mouse has hovered on a series and the tooltip is about to show <![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</en>
+        <ja>マウスがシリーズにホバーされ、ツールチップが表示されるときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutcharttooltipshowing", function (evt, ui) {
+    // Get the options object of the doughnut chart.
+    ui.doughnut;
+
+    // Get the jQuery object containing the tooltip.
+    ui.element;
+    
+    // Get the datasource item displayed in the tooltip.
+    ui.item;
+    
+    // Get the current series.
+    ui.series;
+});
+  
+// Initialize
+$(".selector").igDoughnutChart({
+    tooltipShowing: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipShown" cancel="false">
+      <description>
+        <en>Event fired after a tooltip is shown<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</en>
+        <ja>ツールチップが表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ツールチップの DOM 要素への参照を取得するには ui.element を使用します。<![CDATA[<br/>]]>			現在のシリーズ項目オブジェクトへの参照を取得するには ui.item を使用します。<![CDATA[<br/>]]>			チャート オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ ブラシを取得するには ui.actualSeriesBrush を使用します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutcharttooltipshown", function (evt, ui) {
+    // Get the options object of the doughnut chart.
+    ui.doughnut;
+
+    // Get the jQuery object containing the tooltip.
+    ui.element;
+    
+    // Get the datasource item displayed in the tooltip.
+    ui.item;
+    
+    // Get the current series.
+    ui.series;
+});
+  
+// Initialize
+$(".selector").igDoughnutChart({
+    tooltipShown: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="updateTooltip" cancel="true" inherited="true">
+      <description>
+        <en>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</en>
+        <ja>ツールチップが更新される前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの更新および非表示をキャンセルするために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				ツールチップの html を取得するために ui.text を使用します。変更可能なメンバーの値。変更された値が null または空値の場合、現在のツールチップ コンテンツは古い値を保持します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。変更可能またはカスタム項目で置き換えられるメンバーの値。<![CDATA[<br/>]]>				ウィジェットに関連するツールチップの左位置をピクセルで取得するために ui.x を使用します。変更可能なメンバーの値。<![CDATA[<br/>]]>				ウィジェットに関連するツールチップの上位置をピクセルで取得するために ui.y を使用します。変更可能なメンバーの値。<![CDATA[<br/>]]>				ツールチップを表す jquery オブジェクトへの参照を取得するための ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igdoughnutchartupdatetooltip", function (evt, ui) {
+    // Get reference to igDoughnutChart.
+    ui.owner;
+     
+    // Get or set the tooltip HTML.
+    ui.text;
+     
+    // Get reference to the data object.
+    ui.item;
+     
+    // Get or set the tooltip's left position relative to the widget in pixels.
+    ui.x;
+     
+    // Get or set the tooltip's top position relative to the widget in pixels.
+    ui.y;
+     
+    // Get or set the jQuery object representing the tooltip.
+    ui.element;
+});
+  
+//Initialize
+$(".selector").igDoughnutChart({
+    updateTooltip: function(evt, ui) {...}
+});
+]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="chart" value="ui-doughnut ui-corner-all ui-widget-content">
+      <en>Get the class applied to main element: ui-doughnut ui-corner-all ui-widget-content.</en>
+      <ja>主要要素 (ui-doughnut ui-corner-all ui-widget-content) に適用されるクラスを取得します。</ja>
+    </class>
+    <class name="tooltip" value="ui-doughnut-tooltip ui-widget-content ui-corner-all">
+      <en>Get the class applied to the tooltip element: ui-doughnut-tooltip ui-widget-content ui-corner-all.</en>
+      <ja>ツールチップ要素 (ui-doughnut-tooltip ui-widget-content ui-corner-all) に適用されるクラスを取得します。</ja>
+    </class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">
+      <en>Get the class applied to main element, shown when the chart is opened in a non HTML5 compatible browser.</en>
+      <ja>チャートを HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラスを取得します。</ja>
+    </class>
+  </classes>
+  <methods>
+    <method name="addItem" inherited="true">
+      <description>
+        <en>Adds a new item to the data source and notifies the chart.</en>
+        <ja>新しい項目をデータ ソースに追加し、チャートに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[ $(".selector").igDoughnutChart("addItem", dataItem); ]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				The item that we want to add to the data source.</en>
+        <ja>				データ ソースに追加する必要がある項目。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="addSeries">
+      <description>
+        <en>Adds a new series to the doughnut chart.</en>
+        <ja>新しいシリーズをドーナツ型チャートに追加します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        $("#chart").igDoughnutChart("addSeries", {name: "series2", labelMemberPath: "Pop2008", valueMemberPath: "Pop2008", dataSource: data});
+      ]]></codeSamples>
+      <param name="seriesObj" type="object" optional="false">
+        <en>				The series object to be added.</en>
+        <ja>				追加するシリーズ オブジェクト。</ja>
+      </param>
+    </method>
+    <method name="chart" inherited="true">
+      <description>
+        <en>Get reference to chart object.</en>
+        <ja>チャート オブジェクトへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+// Not intended for use with derived widget       
+var chart = $(".selector").igDoughnutChart("chart");
+ ]]></codeSamples>
+      <returns returnType="object">
+        <en>				Returns reference to chart.</en>
+        <ja>				チャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="dataBind" inherited="true">
+      <description>
+        <en>Binds data to the chart.</en>
+        <ja>データをドーナツ型チャートにバインドします。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      $("#chart").igDoughnutChart("dataBind");
+      ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>
+        <en>Destroys the widget.</en>
+        <ja>ウィジェットを破棄します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        $("#chart").igDoughnutChart("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>
+        <en>Returns information about how the doughnut chart is rendered.</en>
+        <ja>ドーナツ型チャートの描画方法についての情報を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      var visualData = $("#chart").igDoughnutChart("exportVisualData");
+      ]]></codeSamples>
+      <returns returnType="object">
+        <en>			a JavaScript object containing the visual data.</en>
+        <ja>			ビジュアル データを含む JavaScript オブジェクト。</ja>
+      </returns>
+    </method>
+    <method name="findIndexOfItem" inherited="true">
+      <description>
+        <en>Find index of item within actual data used by chart.</en>
+        <ja>チャートに使用される実際のデータ内の項目のインデックスを検索します。</ja>
+      </description>
+      <codeSamples><![CDATA[ var index = $(".selector").igDoughnutChart("findIndexOfItem", item); ]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				The reference to item.</en>
+        <ja>				項目への参照。</ja>
+      </param>
+      <returns returnType="number">
+        <en>				Returns -1 or index of item.</en>
+        <ja>				-1 または項目のインデックスを返します。</ja>
+      </returns>
+    </method>
+    <method name="flush">
+      <description>
+        <en>Causes all of the series that have pending changes e.g. by changed property values to be rendered immediately.</en>
+        <ja>変更されたプロパティ値などの保留中の変更があるすべてのシリーズをすぐに描画します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      $("#chart").igDoughnutChart("flush");
+      ]]></codeSamples>
+    </method>
+    <method name="getCenterCoordinates">
+      <description>
+        <en>Returns the center of the doughnut chart.</en>
+        <ja>ドーナツ型チャートの中央を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      var point = $("#chart").igDoughnutChart("getCenterCoordinates");
+      // returns the x coordinate of the center
+      point.x
+      // returns the y coordinate of the center
+      point.y
+      ]]></codeSamples>
+      <returns returnType="object">
+        <en>			a JavaScript object specifying x and y coordinates of the point.</en>
+        <ja>			ポイントの x および y 座標を指定する JavaScript オブジェクト。</ja>
+      </returns>
+    </method>
+    <method name="getData" inherited="true">
+      <description>
+        <en>Get reference of actual data used by chart.</en>
+        <ja>チャートに使用される実際のデータへの参照を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ var data = $(".selector").igDoughnutChart("getData"); ]]></codeSamples>
+      <returns returnType="array">
+        <en>				Returns null or reference to data.</en>
+        <ja>				null またはデータへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="getDataItem" inherited="true">
+      <description>
+        <en>Get item within actual data used by chart. That is similar to this.getData()[ index ].</en>
+        <ja>チャートに使用される実際のデータの項目を取得します。this.getData()[インデックス] のようです。</ja>
+      </description>
+      <codeSamples><![CDATA[ var item = $(".selector").igDoughnutChart("getDataItem", 0); ]]></codeSamples>
+      <param name="index" type="object" optional="false">
+        <en>				Index of data item.</en>
+        <ja>				データ項目のインデックス。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns null or reference to data item.</en>
+        <ja>				null またはデータ項目への参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="getHoleRadius">
+      <description>
+        <en>Returns the radius of the chart's hole.</en>
+        <ja>チャートのホールの半径を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        var radius = $("#chart").igDoughnutChart("getHoleRadius");
+      ]]></codeSamples>
+      <returns returnType="number">
+        <en>.</en>
+        <ja>			.</ja>
+      </returns>
+    </method>
+    <method name="insertItem" inherited="true">
+      <description>
+        <en>Inserts a new item to the data source and notifies the chart.</en>
+        <ja>新しい項目をデータ ソースに挿入し、チャートに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[ var chart = $(".selector").igDoughnutChart("insertItem", item, 9); ]]></codeSamples>
+      <param name="item" type="object" optional="false">
+        <en>				the new item that we want to insert in the data source.</en>
+        <ja>				データ ソースに挿入する必要がある新規項目。</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the data source where the new item will be inserted.</en>
+        <ja>				新しい項目が挿入されるデータ ソースのインデックス。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="notifyClearItems" inherited="true">
+      <description>
+        <en>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</en>
+        <ja>項目が関連付けられたデータ ソースからクリアされたことをチャートに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</ja>
+      </description>
+      <codeSamples><![CDATA[ var chart = $(".selector").igDoughnutChart("notifyClearItems", dataSource); ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>				The data source in which the change happened.</en>
+        <ja>				変更が発生したデータ ソース。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="notifyInsertItem" inherited="true">
+      <description>
+        <en>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</en>
+        <ja>項目がそのデータ ソースの指定されたインデックスに挿入されたことを対象の軸またはシリーズに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</ja>
+      </description>
+      <codeSamples><![CDATA[ var chart = $(".selector").igDoughnutChart("notifyInsertItem", dataSource, 9, newItem); ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>				The data source in which the change happened.</en>
+        <ja>				変更が発生したデータ ソース。</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the items source where the new item has been inserted.</en>
+        <ja>				新しい項目が挿入された項目ソースのインデックス。</ja>
+      </param>
+      <param name="newItem" type="object" optional="false">
+        <en>				the new item that has been set in the collection.</en>
+        <ja>				コレクションに設定された新しい項目。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="notifyRemoveItem" inherited="true">
+      <description>
+        <en>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</en>
+        <ja>項目がそのデータ ソースの指定されたインデックスから削除されたことを対象の軸またはシリーズに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</ja>
+      </description>
+      <codeSamples><![CDATA[ var chart = $(".selector").igDoughnutChart("notifyRemoveItem", dataSource, 0, oldItem); ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>				The data source in which the change happened.</en>
+        <ja>				変更が発生したデータ ソース。</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the items source from where the old item has been removed.</en>
+        <ja>				旧項目の削除元となった項目ソースのインデックス。</ja>
+      </param>
+      <param name="oldItem" type="object" optional="false">
+        <en>				the old item that has been removed from the collection.</en>
+        <ja>				コレクションから削除された旧項目。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="notifySetItem" inherited="true">
+      <description>
+        <en>Notifies the chart that an item has been set in an associated data source.</en>
+        <ja>項目が関連付けられたデータ ソースに設定されたことをチャートに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[ var chart = $(".selector").igDoughnutChart("notifySetItem", dataSource, 0, newItem, oldItem); ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">
+        <en>				The data source in which the change happened.</en>
+        <ja>				変更が発生したデータ ソース。</ja>
+      </param>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the items source that has been changed.</en>
+        <ja>				変更された項目ソースのインデックス。</ja>
+      </param>
+      <param name="newItem" type="object" optional="false">
+        <en>				the new item that has been set in the collection.</en>
+        <ja>				コレクションに設定された新しい項目。</ja>
+      </param>
+      <param name="oldItem" type="object" optional="false">
+        <en>				the old item that has been overwritten in the collection.</en>
+        <ja>				コレクションで上書きされた旧項目。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="removeItem" inherited="true">
+      <description>
+        <en>Deletes an item from the data source and notifies the chart.</en>
+        <ja>項目をデータ ソースから削除し、チャートに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[ var chart = $(".selector").igDoughnutChart("removeItem", 0); ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				The index in the data source from where the item will be been removed.</en>
+        <ja>				項目が削除されるデータ ソースのインデックス。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="removeSeries">
+      <description>
+        <en>Removes the specified series from the doughnut chart.</en>
+        <ja>指定したシリーズをドーナツ型チャートから削除します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+        $("#chart").igDoughnutChart("removeSeries", {name: "series2"});
+      ]]></codeSamples>
+      <param name="seriesObj" type="object" optional="false">
+        <en>				The series object identifying the series to be removed.</en>
+        <ja>				削除するシリーズを識別するシリーズ オブジェクト。</ja>
+      </param>
+    </method>
+    <method name="setItem" inherited="true">
+      <description>
+        <en>Updates an item in the data source and notifies the chart.</en>
+        <ja>データ ソース内の項目を更新し、チャートに通知します。</ja>
+      </description>
+      <codeSamples><![CDATA[ var chart = $(".selector").igDoughnutChart("setItem", 0, item); ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>				The index of the item in the data source that we want to change.</en>
+        <ja>				変更する必要があるデータ ソース内の項目のインデックス。</ja>
+      </param>
+      <param name="item" type="object" optional="false">
+        <en>				The new item object that will be set in the data source.</en>
+        <ja>				データ ソース内で設定する新規項目オブジェクト。</ja>
+      </param>
+      <returns returnType="object">
+        <en>				Returns a reference to this chart.</en>
+        <ja>				このチャートへの参照を返します。</ja>
+      </returns>
+    </method>
+    <method name="updateSeries">
+      <description>
+        <en>Updates the series with the specified name with the specified new property values.</en>
+        <ja>指定した名前を持つシリーズを指定した新しいプロパティ値と更新します。</ja>
+      </description>
+      <codeSamples><![CDATA[ 
+      $("#chart").igDoughnutChart("updateSeries", {name: "series1", labelMemberPath: "Pop2008", valueMemberPath: "Pop2008"});
+      ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+        <en>				The series object identifying the series to be updated.</en>
+        <ja>				更新するシリーズを識別するシリーズ オブジェクト。</ja>
+      </param>
+    </method>
+  </methods>
+</widget>

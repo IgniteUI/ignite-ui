@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetTableAreaFormatsCollection`1" version="">
+  <overview>
+    <en>
+      <description><![CDATA[A collection of formats for areas of a <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description><![CDATA[<a href="ig.excel.WorksheetTable.html">WorksheetTable</a> の各領域に関する書式のコレクション。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="count">
+      <description>
+        <en>Gets the number of area formats in the collection.</en>
+        <ja>このコレクションに含まれている領域書式の数を取得します。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="hasFormat">
+      <description>
+        <en>Determines whether the area has a non-default format applied.</en>
+        <ja>この領域にデフォルトではないフォーマットが適用されているかどうかを調べます。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en>area is not defined.</en>
+          <ja>領域は定義されていません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="area" type="ig.excel.TArea" optional="false">
+        <en>The area of which to test the format.</en>
+        <ja>フォーマットをテストする領域。</ja>
+      </param>
+      <returns returnType="boolean">
+        <en>True if the area has a non-default format applied; False otherwise.</en>
+        <ja>この領域にデフォルトではないフォーマットが適用されている場合は True、そうでない場合は False。</ja>
+      </returns>
+    </method>
+    <method name="item">
+      <description>
+        <en>Gets the format for the specified area.</en>
+        <ja>特定の領域に関する書式を取得します。</ja>
+      </description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en>area is not defined.</en>
+          <ja>領域は定義されていません。</ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="area" type="ig.excel.TArea" optional="false">
+        <en>The area for which to get the format.</en>
+        <ja>書式を取得したい領域。</ja>
+      </param>
+      <returns returnType="ig.excel.IWorksheetCellFormat">
+        <en><![CDATA[An <a href="ig.excel.IWorksheetCellFormat.html">IWorksheetCellFormat</a> instance describing the appearance of the specified area.]]></en>
+        <ja><![CDATA[指定した領域の外観を説明する <a href="ig.excel.IWorksheetCellFormat.html">IWorksheetCellFormat</a> インスタンス。]]></ja>
+      </returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ScrollBars" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Represents the various scroll bar configurations available for the workbook.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <description>ワークブックで使用できるさまざまなスクロール バー構成を表します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="both" type="ig.excel.ScrollBars" isStatic="true" defValue="3">
+      <description>
+        <en>Both scroll bars are shown in Microsoft Excel.</en>
+        <ja>両方のスクロール バーは Microsoft Excel で表示されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="horizontal" type="ig.excel.ScrollBars" isStatic="true" defValue="1">
+      <description>
+        <en>Only the horizontal scroll bar is shown in Microsoft Excel.</en>
+        <ja>水平スクロール バーだけが Microsoft Excel で表示されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="none" type="ig.excel.ScrollBars" isStatic="true" defValue="0">
+      <description>
+        <en>No scroll bars are shown in Microsoft Excel.</en>
+        <ja>スクロール バーは Microsoft Excel で表示されません。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="vertical" type="ig.excel.ScrollBars" isStatic="true" defValue="2">
+      <description>
+        <en>Only the vertical scroll bar is shown in Microsoft Excel.</en>
+        <ja>垂直スクロール バーだけが Microsoft Excel で表示されます。</ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>
