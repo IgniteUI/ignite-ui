@@ -1,4 +1,4 @@
-﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -3756,6 +3756,44 @@
 
 				grid.igGrid(options);
 				equal($("#grid_232103_hscroller_container").is(":visible"), false, "Horizontal scrollbar should not be rendered");
+			});
+
+			//bug 233927
+			test("Test autosizing of columns for initially hidden columns.", function () {
+				var grid = $("<table id='grid_233927'></table>").appendTo($("#testbed"));
+			    var data = [];
+			    for (var i = 0; i < 10; i++) {
+			        data.push({ ProductID: i * 2, Name: "Looooooooong Name " + i, ProductNumber: i * 3, MakeFlag: i % 2 == 0 });
+			    }
+			    var options = {
+			        autoGenerateColumns: false,
+					autofitLastColumn: false,
+			        renderCheckboxes: true,
+			        width: "100%",
+			        height: "400px",
+			        avgRowHeight: "20px",
+			        columns: [
+                        { headerText: "Product ID", key: "ProductID", dataType: "number", width: "*" },
+                        { headerText: "Name", key: "Name", dataType: "string", width: "*", hidden: true },
+                        { headerText: "Product Number", key: "ProductNumber", dataType: "number", width: "*" },
+                        { headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "*" },
+			        ],
+			        dataSource: data
+			    };
+
+			    grid.igGrid(options);
+
+				$("#grid_233927").igGrid("showColumn", "Name");
+
+				stop();
+
+				setTimeout(function () {
+					start();
+					var colGroup = $("#grid_233927").find("colgroup > col:eq(1)");
+					ok(colGroup.width() > 100, "Width should be recalculated after column is shown.");
+				}, 400);
+
+
 			});
 		});
 	</script>
