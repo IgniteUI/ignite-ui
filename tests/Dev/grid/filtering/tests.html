@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -1495,13 +1495,13 @@
 					dataSource: namedDataBig
 				});
 				$(document).delegate("#testFilterDialogVisibility", "iggridfilteringfilterdialogopened", function (evt, ui) {
-					equal($("#testFilterDialogVisibility_container_dialog")[0].style.display, "block", "opened");
+					equal($("#testFilterDialogVisibility_container_dialog").css("display"), "block", "opened");
 					$("#testFilterDialogVisibility_container_dialog .ui-dialog-titlebar-close span.ui-icon-closethick").click();
 					openedEventFired = true;
 				});
 				$("#testFilterDialogVisibility_dd_ProductID_button").click();
 				$(document).delegate("#testFilterDialogVisibility", "iggridfilteringfilterdialogclosed", function (evt, ui) {
-					equal($("#testFilterDialogVisibility_container_dialog")[0].style.display, "none", "closed");
+					equal($("#testFilterDialogVisibility_container_dialog").css("display"), "none", "closed");
 					$(document).undelegate("#testFilterDialogVisibility", "iggridfilteringfilterdialogclosed");
 					$(document).undelegate("#testFilterDialogVisibility", "iggridfilteringfilterdialogopened");
 					$("#testFilterDialogVisibility").remove();
@@ -1513,6 +1513,7 @@
 						closedEventFired === true,
 						"Events modalDialogOpened and modalDialogClosed should be triggered");
 					start();
+					$("#testFilterDialogVisibility").igGrid("destroy").remove();
 				}, 1000);
 			});
 			//Bug 210323: When applying a boolean filter "true" from dialog in igGrid filtering expression returns null
@@ -1874,7 +1875,7 @@
 				setTimeout(function () {
 					start();
 					$("#filterDialogClosingCancel_container_dialog .ui-dialog-titlebar-close span.ui-icon-closethick").click();
-					equal($("#filterDialogClosingCancel_container_dialog")[0].style.display, "block", "The filter dialog shouldn't close");
+					equal($("#filterDialogClosingCancel_container_dialog").css("display"), "block", "The filter dialog shouldn't close");
 					$("#filterDialogClosingCancel").remove();
 				}, 300);
 			});
