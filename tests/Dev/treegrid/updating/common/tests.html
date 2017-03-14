@@ -376,15 +376,15 @@
 
 				updating = $('#treegrid').data('igTreeGridUpdating');
 
-				//Delete first child 
+				//Delete first child
 				$("#treegrid").igTreeGridUpdating("deleteRow", 8);
 
 
-				//Delete second child 
+				//Delete second child
 				$("#treegrid").igTreeGridUpdating("deleteRow", 9);
 
 
-				//Delete last child 
+				//Delete last child
 				$("#treegrid").igTreeGridUpdating("deleteRow", 10);
 
 
@@ -488,7 +488,7 @@
 				//check value of cell
 				equal($('#treegrid').igTreeGrid("getCellValue", 1, "tasks"), "Planning", "The value should have been reverted");
 
-				
+
 			});
 
 		});
@@ -561,7 +561,7 @@
 		//    updating.startEdit(0, 0);
 
 		//    tbl$ = updating.element;
-			
+
 		//    tbl$.find('.ui-igedit-input').first().focus()
 		//    tbl$.find('.ui-igedit-input').first().val("111");
 
@@ -585,9 +585,9 @@
 		test(testId_10, function () {
 			stop();
 			createTreeGrid({
-				autoCommit:true,
-				columns:[
-				{ headerText: "ID", key: "id", width: "120px", dataType: "number"},
+				autoCommit: true,
+				columns: [
+				{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
 				{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
 				{ headerText: "Start", key: "start", width: "130px", dataType: "string" },
 				{ headerText: "Finish", key: "finish", width: "130px", dataType: "string" },
@@ -606,12 +606,12 @@
 			var ds = $('#treegrid').data("igTreeGrid").dataSource;
 			var newRow = { id: 100, tasks: "Test task", start: "", finish: "", duration: "1d", progress: "1" };
 			ds.insertRow(100, newRow, 0, true, 0);
-			
+
 			//check if datasource is updated
 			$($('#treegrid').data("igTreeGrid").options.columns).each(function () {
 				equal(newRow[this.key], ds._data[0].products[0][this.key], "DataSource is updated as expected.");
 			});
-			
+
 			$('#treegrid').data("igTreeGrid").dataBind();
 
 			//check if row is rendered
@@ -640,21 +640,21 @@
 
 			updating = $('#treegrid').data('igTreeGridUpdating');
 
-			//Delete first child 
+			//Delete first child
 			$("#treegrid").igTreeGridUpdating("deleteRow", 8);
 
 
-			//Delete second child 
+			//Delete second child
 			$("#treegrid").igTreeGridUpdating("deleteRow", 9);
 
-			//Delete last child 
+			//Delete last child
 			$("#treegrid").igTreeGridUpdating("deleteRow", 10);
 
 			//update parent
 			$("#treegrid").igTreeGridUpdating("updateRow", 5, { tasks: "Test" });
 
 			//check if parent's expander has been removed
-			var parentRow= updating.element.find("tbody > tr[data-id ='5']");
+			var parentRow = updating.element.find("tbody > tr[data-id ='5']");
 			equal(parentRow.find("span.ui-igtreegrid-expandcell").find("span[data-expand-button]").length, 0,
 				"Parent row should not have an expander");
 
@@ -955,12 +955,12 @@
 			stop();
 			setTimeout(function () {
 				start();
-				$("#treegrid").igTreeGridUpdating("addChild", {"id": 100, "tasks": "Project Plan", "start": "6/2/2014", "finish": "8/22/2014", "duration": "60d", "progress": "32%" }, 1);
+				$("#treegrid").igTreeGridUpdating("addChild", { "id": 100, "tasks": "Project Plan", "start": "6/2/2014", "finish": "8/22/2014", "duration": "60d", "progress": "32%" }, 1);
 				$("#treegrid").igTreeGridUpdating("startEdit", 100);
 
 				//"Add a child row" button should be disabled
 				ok($("#treegrid_updating_add_child_touch").hasClass("ui-state-disabled") && $("#treegrid_updating_add_child_touch").hasClass("ui-iggrid-buttondisabled"), "Add child button should be disabled for the non-commited row");
-			},200);
+			}, 200);
 		});
 		//bug 217521
 		test("Test if Done/Cancel container is cut off in touch environment.", function () {
@@ -984,7 +984,7 @@
 				//check if width is the same as the conatiner
 				equal($("#treegrid_container").find(".ui-iggrid-buttoncontainer").outerWidth() + $("#treegrid").data("igTreeGrid")._scrollbarWidth(), $("#treegrid_scroll").width(), "Button's container should have the same width as the grid's container");
 				$.ig.util.isTouch = false;
-			},200);
+			}, 200);
 		});
 
 		//bug 213892
@@ -1030,7 +1030,7 @@
 
 				//ensure the row remains in the same place
 				equal($("#table1").find("tr").eq(5).find("td").first().text(), "100", " Row at index 9 should be the newly added row");
-			},500);
+			}, 500);
 		});
 
 		//bug 214695
@@ -1073,7 +1073,7 @@
 		});
 
 		//bug 214717
-		test("Test adding child row when there's a mapper function in the columns definition", function () { 
+		test("Test adding child row when there's a mapper function in the columns definition", function () {
 			var data = [
 				{ "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller", "CategoryID": 0, "Category": { "ID": 0, "Name": "Name0", "Active": true, "Date": "\/Date(1059660800000)\/" } },
 				{ "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith", "CategoryID": 1, "Category": { "ID": 1, "Name": "Name1", "Active": false, "Date": "\/Date(1159660800000)\/" } },
@@ -1102,19 +1102,19 @@
 						enableAddChild: true,
 						columnSettings: [
 						  {
-							columnKey: "Category",
-							editorType: "combo",
-							editorOptions: {
-								dataSource: [
+						  	columnKey: "Category",
+						  	editorType: "combo",
+						  	editorOptions: {
+						  		dataSource: [
 								   { "ID": 0, "Name": "Name0" },
 								   { "ID": 1, "Name": "Name1" },
 								   { "ID": 2, "Name": "Name2" },
 								   { "ID": 3, "Name": "Name" }
-								],
-								textKey: "Name",
-								valueKey: "ID",
-								mode: "dropdown"
-							}
+						  		],
+						  		textKey: "Name",
+						  		valueKey: "ID",
+						  		mode: "dropdown"
+						  	}
 						  }
 						]
 					}
@@ -1174,8 +1174,8 @@
 			equal(transactions[0].type, "insertnode", "The transaction type should be correct");
 			equal(transactions[0].row.id, 100, "Value is correct");
 			equal(transactions[0].row.tasks, "support", "Value is correct");
-			equal(transactions[0].row.start, "/Date(1451599200000)/", "Value is correct");
-			equal(transactions[0].row.finish, "/Date(1454364000000)/", "Value is correct");
+			equal(transactions[0].row.start, newRec.start, "Value is correct");
+			equal(transactions[0].row.finish, newRec.finish, "Value is correct");
 
 		});
 
@@ -1207,14 +1207,14 @@
 			setTimeout(function () {
 				start();
 				//check if add row is visible
-				var addRow= $("#divGrid").find("tr[data-add-row='true']")
+				var addRow = $("#divGrid").find("tr[data-add-row='true']")
 				equal(addRow.length, 1, "Add row should be rendered.");
 				equal(addRow.find("td").attr("colSpan"), 3, "ColSpan for the adding row should be 3.")
 			}, 100);
 		});
 
 		//bug 220126
-		test("Test if Child data persists is removed after deleting the corresponding parent record in treegrid", function () { 
+		test("Test if Child data persists is removed after deleting the corresponding parent record in treegrid", function () {
 			stop();
 			createTreeGrid({
 				autoCommit: true,
@@ -1278,6 +1278,7 @@
 		// Fix for bug 227600: igTreeGrid with Updating and RowSelectors bug
 		test("Test row selectors + updating + addNewChild", function () {
 			var updating, eidtRow, $tr;
+			stop();
 			createTreeGrid({
 				features: [
 					{
@@ -1309,14 +1310,15 @@
 			var updating, errorCount = 0;
 			var ds = $.extend(true, [], hierarchicalDS);
 			ds[0]["finish"] = null;
+			stop();
 			createTreeGrid({
-					columns: [
-					{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
-					{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
-					{ headerText: "Start", key: "start", width: "130px", dataType: "string" },
-					{ headerText: "Finish", key: "finish", width: "130px", dataType: "date" },
-					{ headerText: "Duration", key: "duration", width: "100px", dataType: "string" },
-					{ headerText: "Progress", key: "progress", width: "130px", dataType: "string" }
+				columns: [
+				{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
+				{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
+				{ headerText: "Start", key: "start", width: "130px", dataType: "string" },
+				{ headerText: "Finish", key: "finish", width: "130px", dataType: "date" },
+				{ headerText: "Duration", key: "duration", width: "100px", dataType: "string" },
+				{ headerText: "Progress", key: "progress", width: "130px", dataType: "string" }
 				],
 				dataSource: ds,
 				dataSourceType: "json",
@@ -1332,10 +1334,10 @@
 
 			//enter edit mode
 			try {
-				updating.startEdit(0,3);
+				updating.startEdit(0, 3);
 			} catch (e) {
 				errorCount++;
-				ok(false, "An error was thrown: "+ e.message);
+				ok(false, "An error was thrown: " + e.message);
 			}
 			equal(errorCount, 0, "No errors should be thrown.");
 			ok(updating.isEditing(), "Grid should be in edit mode.");
@@ -1344,17 +1346,17 @@
 		//bug 232365
 		test("Test if correct primary key default value is generated when previously added row is not in view.", function () {
 			var currData = [{
-			"id": 1,
-			"tasks": "Planning"
+				"id": 1,
+				"tasks": "Planning"
 			}, {
 				"id": 2,
 				"tasks": "Write a specification"
 			}];
-			
+			stop();
 			createTreeGrid({
-					columns: [
-					{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
-					{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" }
+				columns: [
+				{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
+				{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" }
 				],
 				autoGenerateColumns: false,
 				autoCommit: true,
@@ -1366,7 +1368,7 @@
 						name: "Updating"
 					},
 					{
-						name: "Paging", pageSize:2
+						name: "Paging", pageSize: 2
 					}
 				],
 				width: "800px"
@@ -1392,7 +1394,7 @@
 
 			equal(generatedValue, currData.length + 1, "Generated value should be correct.");
 
-			//close 
+			//close
 			$("#treegrid_updating_cancel").click();
 
 			$('#treegrid').igTreeGridUpdating("startAddRowEdit");
@@ -1400,21 +1402,21 @@
 			equal(generatedValue, currData.length + 1, "Generated value should be correct.");
 		});
 
-        function clickElement(element, ctrl, shift) {
-            var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
-            if (!(element instanceof jQuery)) {
-                element = $(element);
-            }
-            mouseDown.which = mouseUp.which = 1;
-            mouseDown.originalEvent = {};
-            mouseUp.originalEvent = {};
-            mouseDown.originalEvent.originalTarget = mouseUp.originalEvent.originalTarget = element;
-            mouseUp.ctrlKey = mouseDown.ctrlKey = ctrl === true;
-            mouseUp.shiftKey = mouseDown.shiftKey = shift === true;
-            element.trigger(mouseDown);
-            element.trigger(mouseUp);
-        }
-    </script>
+		function clickElement(element, ctrl, shift) {
+			var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
+			if (!(element instanceof jQuery)) {
+				element = $(element);
+			}
+			mouseDown.which = mouseUp.which = 1;
+			mouseDown.originalEvent = {};
+			mouseUp.originalEvent = {};
+			mouseDown.originalEvent.originalTarget = mouseUp.originalEvent.originalTarget = element;
+			mouseUp.ctrlKey = mouseDown.ctrlKey = ctrl === true;
+			mouseUp.shiftKey = mouseDown.shiftKey = shift === true;
+			element.trigger(mouseDown);
+			element.trigger(mouseUp);
+		}
+	</script>
 </head>
 <body>
 	<div style="float: right; width: 400px; overflow: auto; vertical-align: top;">
