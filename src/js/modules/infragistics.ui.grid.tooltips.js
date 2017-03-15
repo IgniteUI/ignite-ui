@@ -38,7 +38,7 @@
 	*/
 	"use strict";
 	$.widget("ui.igGridTooltips", {
-	    /* parentWidgetName="igGrid"*/
+		/* parentWidgetName="igGrid"*/
 		options: {
 			/* type="always|never|overflow" determines the tooltip visibility option
 			```
@@ -868,9 +868,14 @@
 			/* L.A. 11 September 2012 Fixing bug #120485 The control still converts the hours to the local time zone
 			even when EnableUTCDates property is set */
 			if ($.type(val) === "date") {
-				if (this.grid.options.enableUTCDates === true) {
-					val = $.ig.formatter(val, "date", "dateTime", true, this.grid.options.enableUTCDates);
-				}
+				val = $.ig.formatter(
+					val,
+					"date",
+					"dateTime",
+					true,
+					col ? col.dateDisplayType === "utc" : false,
+					col && rec ? this.grid._getOffsetForCol(rec, col) : 0
+				);
 			}
 			return val;
 		},

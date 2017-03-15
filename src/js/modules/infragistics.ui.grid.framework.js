@@ -490,179 +490,179 @@
 					```
 					*/
 					unbound: false,
-				    /* type="object" Options used to configure collapsible column [groups](ui.iggrid#options:columns.group).
-                    ```
-                        //Initialize
-                        $(".selector").%%WidgetName%%({
-                            columns: [
-                                {
-                                    headerText: "Company Information",
-                                    group: [
-                                        {
-                                            headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
-                                            groupOptions: {
-                                                hidden: "parentcollapsed"
-                                            }
-                                        },
-                                        {
-                                            headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
-                                            groupOptions: {
-                                                hidden: "parentcollapsed"
-                                            }
-                                        },
-                                        { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
-                                    ],
-                                    groupOptions: {
-                                        expanded: false,
-                                        allowGroupCollapsing: true
-                                    },
-                                    key: "companyInfo"
-                                }
-                            ],
-                            features: [
-                                {
-                                    name: "MultiColumnHeaders"
-                                }
-                            ],
-                            width: "500px"
-                        });
+					/* type="object" Options used to configure collapsible column [groups](ui.iggrid#options:columns.group).
+					```
+						//Initialize
+						$(".selector").%%WidgetName%%({
+							columns: [
+								{
+									headerText: "Company Information",
+									group: [
+										{
+											headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+											groupOptions: {
+												hidden: "parentcollapsed"
+											}
+										},
+										{
+											headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+											groupOptions: {
+												hidden: "parentcollapsed"
+											}
+										},
+										{ headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+									],
+									groupOptions: {
+										expanded: false,
+										allowGroupCollapsing: true
+									},
+									key: "companyInfo"
+								}
+							],
+							features: [
+								{
+									name: "MultiColumnHeaders"
+								}
+							],
+							width: "500px"
+						});
 
-                        //Get
-                        var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
-                        var groupOptions = columns[0].groupOptions;
-                    ```
-                    */
+						//Get
+						var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+						var groupOptions = columns[0].groupOptions;
+					```
+					*/
 					groupOptions: {
-					    /* type="bool" Sets whether the group is expanded or collapsed. Applied only if the allowGroupCollapsing is set to true.
-                        ```
-                            //Initialize
-                            $(".selector").%%WidgetName%%({
-                                columns: [
-                                    {
-                                        headerText: "Company Information",
-                                        group: [
-                                            {
-                                                headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
-                                                groupOptions: {
-                                                    hidden: "parentcollapsed"
-                                                }
-                                            },
-                                            {
-                                                headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
-                                                groupOptions: {
-                                                    hidden: "parentcollapsed"
-                                                }
-                                            },
-                                            { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
-                                        ],
-                                        groupOptions: {
-                                            expanded: false,
-                                            allowGroupCollapsing: true
-                                        },
-                                        key: "companyInfo"
-                                    }
-                                ],
-                                features: [
-                                    {
-                                        name: "MultiColumnHeaders"
-                                    }
-                                ],
-                                width: "500px"
-                            });
+						/* type="bool" Sets whether the group is expanded or collapsed. Applied only if the allowGroupCollapsing is set to true.
+						```
+							//Initialize
+							$(".selector").%%WidgetName%%({
+								columns: [
+									{
+										headerText: "Company Information",
+										group: [
+											{
+												headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+												groupOptions: {
+													hidden: "parentcollapsed"
+												}
+											},
+											{
+												headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+												groupOptions: {
+													hidden: "parentcollapsed"
+												}
+											},
+											{ headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+										],
+										groupOptions: {
+											expanded: false,
+											allowGroupCollapsing: true
+										},
+										key: "companyInfo"
+									}
+								],
+								features: [
+									{
+										name: "MultiColumnHeaders"
+									}
+								],
+								width: "500px"
+							});
 
-                            //Get
-                            var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
-                            var groupOptions = columns[0].groupOptions;
-                            var expanded = groupOptions.expanded;
-                        ```
-                        */
+							//Get
+							var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+							var groupOptions = columns[0].groupOptions;
+							var expanded = groupOptions.expanded;
+						```
+						*/
 						expanded: true,
-					    /* type="bool" Sets whether expansion indicators are visible in the group header.
-                        ```
-                            //Initialize
-                            $(".selector").%%WidgetName%%({
-                                columns: [
-                                    {
-                                        headerText: "Company Information",
-                                        group: [
-                                            {
-                                                headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
-                                                groupOptions: {
-                                                    hidden: "parentcollapsed"
-                                                }
-                                            },
-                                            {
-                                                headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
-                                                groupOptions: {
-                                                    hidden: "parentcollapsed"
-                                                }
-                                            },
-                                            { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
-                                        ],
-                                        groupOptions: {
-                                            expanded: false,
-                                            allowGroupCollapsing: true
-                                        },
-                                        key: "companyInfo"
-                                    }
-                                ],
-                                features: [
-                                    {
-                                        name: "MultiColumnHeaders"
-                                    }
-                                ],
-                                width: "500px"
-                            });
+						/* type="bool" Sets whether expansion indicators are visible in the group header.
+						```
+							//Initialize
+							$(".selector").%%WidgetName%%({
+								columns: [
+									{
+										headerText: "Company Information",
+										group: [
+											{
+												headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+												groupOptions: {
+													hidden: "parentcollapsed"
+												}
+											},
+											{
+												headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+												groupOptions: {
+													hidden: "parentcollapsed"
+												}
+											},
+											{ headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+										],
+										groupOptions: {
+											expanded: false,
+											allowGroupCollapsing: true
+										},
+										key: "companyInfo"
+									}
+								],
+								features: [
+									{
+										name: "MultiColumnHeaders"
+									}
+								],
+								width: "500px"
+							});
 
-                            //Get
-                            var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
-                            var groupOptions = columns[0].groupOptions;
-                            var allowGroupCollapsing = groupOptions.allowGroupCollapsing;
-                        ```
-                        */
+							//Get
+							var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+							var groupOptions = columns[0].groupOptions;
+							var allowGroupCollapsing = groupOptions.allowGroupCollapsing;
+						```
+						*/
 						allowGroupCollapsing: false,
 						/* type="never|always|parentcollapsed|parentexpanded" Sets when should the group be hidden. Applied only if the allowGroupCollapsing is set to true.
-                        ```
-                            //Initialize
-                            $(".selector").%%WidgetName%%({
-                                columns: [
-                                    {
-                                        headerText: "Company Information",
-                                        group: [
-                                            {
-                                                headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
-                                                groupOptions: {
-                                                    hidden: "parentcollapsed"
-                                                }
-                                            },
-                                            {
-                                                headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
-                                                groupOptions: {
-                                                    hidden: "parentcollapsed"
-                                                }
-                                            },
-                                            { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
-                                        ],
-                                        groupOptions: {
-                                            expanded: false,
-                                            allowGroupCollapsing: true
-                                        },
-                                        key: "companyInfo"
-                                    }
-                                ],
-                                features: [
-                                    {
-                                        name: "MultiColumnHeaders"
-                                    }
-                                ],
-                                width: "500px"
-                            });
+						```
+							//Initialize
+							$(".selector").%%WidgetName%%({
+								columns: [
+									{
+										headerText: "Company Information",
+										group: [
+											{
+												headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+												groupOptions: {
+													hidden: "parentcollapsed"
+												}
+											},
+											{
+												headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+												groupOptions: {
+													hidden: "parentcollapsed"
+												}
+											},
+											{ headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+										],
+										groupOptions: {
+											expanded: false,
+											allowGroupCollapsing: true
+										},
+										key: "companyInfo"
+									}
+								],
+								features: [
+									{
+										name: "MultiColumnHeaders"
+									}
+								],
+								width: "500px"
+							});
 
-                            //Get
-                            var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
-                            var groupOptions = columns[0].group[0].groupOptions;
-                            var hidden = groupOptions.hidden;
-                        ```
+							//Get
+							var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+							var groupOptions = columns[0].group[0].groupOptions;
+							var hidden = groupOptions.hidden;
+						```
 							never type="string" never hide the group
 							always type="string" always hide the group
 							parentcollapsed type="string" hide the group when its parent group is collapsed
@@ -695,7 +695,25 @@
 					```
 					*/
 					group: [],
-				    /* @Deprecated@ type="number"
+					/* type="local|utc" Determines the way in which dates will be displayed in the grid for this column.
+					```
+						// Initialize
+						$(".selector").%%WidgetName%%({
+							columns: [
+								{ headerText: "Departure Date", key: "DepartureDate", dataType: "date", dateDisplayType: "local" },
+								{ headerText: "Arrival Date", key: "ArrivalDate", dataType: "date", dateDisplayType: "utc" }
+							]
+						});
+
+						// Get
+						var cols = $('.selector').%%WidgetName%%('option', 'columns');
+						var departureDateDisplayType = cols[0].dateDisplayType;
+					```
+						local type="string" The dates for this column will be rendered in the client's local timezone.
+						utc type="string" The dates for this column will be rendered in their UTC representation.
+					*/
+					dateDisplayType: "local",
+					/* @Deprecated@ type="number"
 					This option has been deprecated as of the June 2016 service release.
 					Adjust span of multi column header cell. Use option rowSpan. */
 					rowspan: 0,
@@ -1422,7 +1440,7 @@
 			```
 			*/
 			enableHoverStyles: true,
-			/* type="bool" Enables formatting of the dates as UTC dates. Note that this may be desirable when the dates are coming from a backend, encoded as UTC. Otherwise, if dates are created on the client (in the browser), most probably keeping enableUTCDates to false is the desired behavior.
+			/* type="bool" Enables/Disables serializing client date as UTC ISO 8061 string instead of using the local time and zone values.
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -1431,6 +1449,9 @@
 
 				//Get
 				var enableHoverStyles = $(".selector").%%WidgetName%%("option", "enableUTCDates");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "enableUTCDates", true);
 			```
 			*/
 			enableUTCDates: false,
@@ -2286,7 +2307,7 @@
 				/* M.H. 14 May 2014 Fix for bug #171207: igHierarchicalGrid when grouped by column,
 				ui.colKey retutns the next columKey insted of the correct one */
 				/* dataColIndex = colIndex - row.children("td.ui-iggrid-expandcolumn,th,td[data-skip]").length, */
-				grid = this, i ;
+				grid = this, i;
 			/* M.H. 14 May 2014 Fix for bug #171207: igHierarchicalGrid when grouped by column, ui.colKey retutns the next columKey insted of the correct one
 			we should not stop propagation for the click event because of the rowEdit template in updating (which is bound to this click event)
 			So in hierarchical grid we check whether the closest(to the clicked cell) grid has id equal to the grid.id()
@@ -7751,8 +7772,8 @@
 				//then the grid content fills the whole grid
 				emptySpace = 0;
 			} else {
-			    //emptySpace = this._gridInnerWidth - this._gridContentWidth;
-			    emptySpace = this.element.closest("div").width() - this.element.width();
+				//emptySpace = this._gridInnerWidth - this._gridContentWidth;
+				emptySpace = this.element.closest("div").width() - this.element.width();
 			}
 			if (this._hasVerticalScrollbar ||
 				((o.virtualization || o.rowVirtualization) &&
@@ -7762,13 +7783,13 @@
 				paddingIncrement = 0;
 			}
 			if (!hasFixedHeaders && !hasFixedFooters &&
-                !(emptySpace >= 0 && emptySpace < paddingIncrement)) {
-			    //if the grid doesn't hava fixed headers or footers the vertical scrollbar
-			    //is across the whole table, including the header and the footer,
-			    //and no padding adjustment is required
-			    return;
+				!(emptySpace >= 0 && emptySpace < paddingIncrement)) {
+				//if the grid doesn't hava fixed headers or footers the vertical scrollbar
+				//is across the whole table, including the header and the footer,
+				//and no padding adjustment is required
+				return;
 			}
-		    /* if there is empty space it should be substracted from the padding */
+			/* if there is empty space it should be substracted from the padding */
 			paddingIncrement -= emptySpace >= 0 ? emptySpace : 0;
 			paddingIncrement = (paddingIncrement < 0) ? 0 : paddingIncrement;
 			this._updateVScrollbarCellPaddingHelper(paddingIncrement, skipHeaderFooters);
@@ -11836,7 +11857,6 @@
 		/* handles formatting */
 		_renderCell: function (val, col, record, displayStyle, returnObject) {
 			var type = col.dataType, format = col.format, o = this.options, auto = o.autoFormat;
-
 			if (record && !returnObject) {
 				val = this.dataSource.getCellValue(col.key, record);
 			}
@@ -11861,7 +11881,8 @@
 					type,
 					format,
 					true,
-					o.enableUTCDates,
+					col.dateDisplayType === "utc",
+					this._getOffsetForCol(record, col),
 					displayStyle,
 					col.headerText,
 					this.options.tabIndex
@@ -12062,6 +12083,30 @@
 				return "remote";
 			}
 			return "local";
+		},
+		_calcOffsetForCol: function (record, col) {
+			// translates grid offset in milliseconds to corresponding minute offset
+			var offset = this._getOffsetForCol(record, col);
+			if (offset && offset > 0 || col.dateDisplayType === "utc") {
+				return 0;
+			} else {
+				return null;
+			}
+		},
+		_getOffsetForCol: function (record, col) {
+			var prop = "igoffset_" + col.key, d;
+			if (!record) {
+				// could be requested without a record
+				d = this.dataSource.data();
+				if (!d.length) {
+					return null;
+				}
+				record = d[ 0 ];
+			}
+			if (record.hasOwnProperty(prop)) {
+				return record[ prop ];
+			}
+			return null;
 		},
 		/* virtualization: branches the virtualization rendering according to the virtualizationMode */
 		_renderVirtualRecords: function () {
@@ -12739,7 +12784,7 @@
 				/* this._avgRowHeight = this._calculateAvgRowHeight(); */
 				/* this._setScrollContainerHeight(this._totalRowCount * this._avgRowHeight); */
 				this._renderRecords(firstVisibleTRIndex, endIndexToBeLoaded);
-                /*reset _startRowIndex to ensure that when row is deleted from the last data chunk this index is correct */
+				/*reset _startRowIndex to ensure that when row is deleted from the last data chunk this index is correct */
 				this._startRowIndex = firstVisibleTRIndex;
 				lastVisibleRow = this.container().find("#" + this.id() + " > tbody > tr:visible:last");
 				isScrolledToBottom = this._getScrollContainerScrollTop() + 5 >

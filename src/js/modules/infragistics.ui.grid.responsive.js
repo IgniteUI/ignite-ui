@@ -1176,7 +1176,17 @@
 			}
 			type = (type === "date" || type === "number") ? type : "";
 			if (format || ((auto === true || auto === "dateandnumber") && type) || (auto && auto === type)) {
-				return $.ig.formatter(val, type, format, true, o.enableUTCDates, displayStyle);
+				return $.ig.formatter(
+					val,
+					type,
+					format,
+					true,
+					col.dateDisplayType === "utc",
+					this.grid._getOffsetForCol(record, col),
+					displayStyle,
+					col.headerText,
+					this.grid.options.tabIndex
+				);
 			}
 			if (returnObject) {
 				return val;

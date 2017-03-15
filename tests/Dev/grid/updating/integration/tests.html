@@ -11,7 +11,7 @@
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
@@ -25,13 +25,13 @@
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
-    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
@@ -199,8 +199,8 @@
 			//check if drop-down and total page count are updated
 			totalRecCount = $("#grid1").data("igGrid").dataSource.data().length;
 			var ddEditorListItems = $("#grid1_container").find("div.ui-iggrid-pagedropdowncontainer").find(".ui-iggrid-pagedropdowncontainer").igNumericEditor("option", "listItems");
-			equal( parseInt(ddEditorListItems[ddEditorListItems.length - 1]), parseInt(totalRecCount/pageSize), "Pager drop-down should be updated based on the new page count.");
-			//check if the pager drop-down label is displaying the correct page 
+			equal(parseInt(ddEditorListItems[ddEditorListItems.length - 1]), parseInt(totalRecCount / pageSize), "Pager drop-down should be updated based on the new page count.");
+			//check if the pager drop-down label is displaying the correct page
 			var pagerDDLabel = $("#grid1_container").find("div.ui-iggrid-pagedropdowncontainer").find("span.ui-iggrid-pagedropdownlabels").last();
 			equal(pagerDDLabel.text(), "of " + parseInt(totalRecCount / pageSize), "The page drop-down label should display the correct page count.");
 
@@ -214,7 +214,7 @@
 			totalRecCount = $("#grid1").data("igGrid").dataSource.data().length;
 			var ddEditorListItems = $("#grid1_container").find("div.ui-iggrid-pagedropdowncontainer").find(".ui-iggrid-pagedropdowncontainer").igNumericEditor("option", "listItems");
 			equal(parseInt(ddEditorListItems[ddEditorListItems.length - 1]), Math.ceil(totalRecCount / pageSize), "Pager drop-down should be updated based on the new page count.");
-			//check if the pager drop-down label is displaying the correct page 
+			//check if the pager drop-down label is displaying the correct page
 			var pagerDDLabel = $("#grid1_container").find("div.ui-iggrid-pagedropdowncontainer").find("span.ui-iggrid-pagedropdownlabels").last();
 			equal(pagerDDLabel.text(), "of " + Math.ceil(totalRecCount / pageSize), "The page drop-down label should display the correct page count.");
 		});
@@ -325,7 +325,7 @@
 				setTimeout(function () {
 					equal($grid2.find("tbody>tr[data-id='360']").length, 0, "The row with id 360 is not delted");
 					equal($grid2.find("tbody>tr[data-id='361']").length, 1);
-					
+
 					//delete row 361
 					$("#grid2").igGridUpdating("deleteRow", 361);
 					setTimeout(function () {
@@ -338,22 +338,22 @@
 
 		// bug: 218809
 		test(testId_14, function () {
-		    var $grid1 = $("#grid1"), errorCount = 0;
-		    $grid1.igGridUpdating("startEdit", 1, 1);
-		    try {
-		        $grid1.igGridUpdating('updateRow', 4, {Name: "test"});
-		    } catch (e) {
-		        errorCount++;
-		    }
-		    equal(errorCount, 0, "There should be no errors when a row is updated.");
-		    equal($grid1.igGrid("getCellValue", 4, "Name"), "test");
-		    equal($grid1.igGridUpdating("isEditing"), true, "Grid should be in edit mode");
-		    var firstRow = $grid1.igGrid("rowById", 1), editors, editorsCount = 0;
-		    firstRow.find("td").each(function () {
-		        editors = $(this).find("input.ui-igedit-input").length;
-		        editorsCount++;
-		    });
-		    equal(editorsCount == 6, true, "There should be 6 editors available in first row");
+			var $grid1 = $("#grid1"), errorCount = 0;
+			$grid1.igGridUpdating("startEdit", 1, 1);
+			try {
+				$grid1.igGridUpdating('updateRow', 4, { Name: "test" });
+			} catch (e) {
+				errorCount++;
+			}
+			equal(errorCount, 0, "There should be no errors when a row is updated.");
+			equal($grid1.igGrid("getCellValue", 4, "Name"), "test");
+			equal($grid1.igGridUpdating("isEditing"), true, "Grid should be in edit mode");
+			var firstRow = $grid1.igGrid("rowById", 1), editors, editorsCount = 0;
+			firstRow.find("td").each(function () {
+				editors = $(this).find("input.ui-igedit-input").length;
+				editorsCount++;
+			});
+			equal(editorsCount == 6, true, "There should be 6 editors available in first row");
 		});
 
 		module("Updating and continuous virtualization Integration Tests", {
@@ -408,15 +408,13 @@
 			equal($(cell).find("span.ui-icon-check").length, 1, "Checkbox should be checked");
 		});
 
-		
-
 		//bug 232373
 		//After updating cell value when autoCommit: true and virtualization is enabled the container height is not recalculated.
-		test("Test if updating cell value with autoCommit: true and virtualization recalculates the container height.", function(){
-				var data = [];
-				for(var i = 0; i < 3; i++){
-					data.push({ ID: i, Name: 'Name 1' });
-				}
+		test("Test if updating cell value with autoCommit: true and virtualization recalculates the container height.", function () {
+			var data = [];
+			for (var i = 0; i < 3; i++) {
+				data.push({ ID: i, Name: 'Name 1' });
+			}
 			$('<table id="grid_232373"></table>').appendTo("#gridContainer").igGrid({
 				width: '400px',
 				height: '200px',
@@ -430,26 +428,26 @@
 					{ headerText: "Name", key: "Name", dataType: "string", width: "40%" },
 				],
 				features: [
-					{name: 'Updating', mode: "cell"}
+					{ name: 'Updating', mode: "cell" }
 				]
 			});
 
 			//container height
 			var h = $("#grid_232373_scrollContainer > div").height();
 			//update row
-			$("#grid_232373").igGridUpdating("updateRow", 2, {Name: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis commodi, unde aut, facere tempora quibusdam ratione officia itaque! Quidem ex cupiditate modi ducimus obcaecati voluptatibus cumque, praesentium illo veritatis laudantium. Ducimus eum, mollitia sit laborum neque quia quod. Explicabo animi itaque optio dolore deleniti nobis, vel ab, pariatur accusantium iste nemo voluptatem nam a eveniet odio. Dicta incidunt alias odit dolor, consequatur expedita recusandae aut eveniet accusantium doloremque possimus maxime vero necessitatibus aspernatur in voluptas esse ullam totam rerum harum est repellendus iusto? Veniam porro dolorum deleniti at necessitatibus? Ex quis assumenda delectus corporis quod perspiciatis praesentium reiciendis, repudiandae incidunt."});
-			ok($("#grid_232373_scrollContainer > div").height() > h , "When updating value the container height shoudl be recalculated.");
-			ok($("#grid_232373_scrollContainer > div").height() > $("#grid_232373 > tbody").height() , "Scrollbar height should be larger than content height.");
+			$("#grid_232373").igGridUpdating("updateRow", 2, { Name: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis commodi, unde aut, facere tempora quibusdam ratione officia itaque! Quidem ex cupiditate modi ducimus obcaecati voluptatibus cumque, praesentium illo veritatis laudantium. Ducimus eum, mollitia sit laborum neque quia quod. Explicabo animi itaque optio dolore deleniti nobis, vel ab, pariatur accusantium iste nemo voluptatem nam a eveniet odio. Dicta incidunt alias odit dolor, consequatur expedita recusandae aut eveniet accusantium doloremque possimus maxime vero necessitatibus aspernatur in voluptas esse ullam totam rerum harum est repellendus iusto? Veniam porro dolorum deleniti at necessitatibus? Ex quis assumenda delectus corporis quod perspiciatis praesentium reiciendis, repudiandae incidunt." });
+			ok($("#grid_232373_scrollContainer > div").height() > h, "When updating value the container height shoudl be recalculated.");
+			ok($("#grid_232373_scrollContainer > div").height() > $("#grid_232373 > tbody").height(), "Scrollbar height should be larger than content height.");
 
 			$("#grid_232373").igGridUpdating("setCellValue", 2, "Name", "1");
 
-			equal($("#grid_232373_scrollContainer > div").height() , h , "When updating value the container height shoudl be recalculated.");
-			equal($("#grid_232373_scrollContainer > div").height() , $("#grid_232373 > tbody").height() , "Scrollbar height should be equal to content height.");
+			equal($("#grid_232373_scrollContainer > div").height(), h, "When updating value the container height shoudl be recalculated.");
+			equal($("#grid_232373_scrollContainer > div").height(), $("#grid_232373 > tbody").height(), "Scrollbar height should be equal to content height.");
 
 		});
 
 		//bug 232372
-		test("Verify that an error is thrown for unsupported scenario: Updating + Virtualization when autoCommit:false.", 2, function(){
+		test("Verify that an error is thrown for unsupported scenario: Updating + Virtualization when autoCommit:false.", 2, function () {
 			var errorCount = 0;
 			var data = [];
 			try {
@@ -466,7 +464,7 @@
 						{ headerText: "Name", key: "Name", dataType: "string", width: "40%" },
 					],
 					features: [
-						{name: 'Updating'}
+						{ name: 'Updating' }
 					]
 				});
 			} catch (e) {
@@ -687,21 +685,21 @@
 		});
 
 		//bug 218719
-		test("Test if scroll position is persisted after a cell is updated and editing ends", function () {
+		asyncTest("Test if scroll position is persisted after a cell is updated and editing ends", function () {
+			var grid = $("#grid_summaries"),
+				scrollContainer = $("#grid_summaries_scrollContainer"),
+				scrollTop;
 			//scroll to end
-			$("#grid_summaries_scrollContainer").scrollTop(100000);
-			stop();
+			scrollContainer.scrollTop(scrollContainer.children().first()[0].scrollHeight);
 			setTimeout(function () {
 				start();
-				var currentScrollTop = $("#grid_summaries_scrollContainer").scrollTop();
-
+				scrollTop = scrollContainer.scrollTop();
 				//enter edit mode, change a value and exit edit mode
-				$("#grid_summaries").data("igGridUpdating").startEdit(999, "coupon");
-				$("#grid_summaries").igGridUpdating("editorForKey", "coupon").igNumericEditor("value", 2);
-				$("#grid_summaries").data("igGridUpdating").endEdit(true);
-
+				grid.igGridUpdating("startEdit", 999, "coupon");
+				grid.igGridUpdating("editorForKey", "coupon").igNumericEditor("value", 2);
+				grid.igGridUpdating("endEdit", true);
 				//check if scrollTop is retained
-				equal(currentScrollTop, $("#grid_summaries_scrollContainer").scrollTop(), "Scroll position should remain the same after the updating operation completes.")
+				strictEqual(scrollContainer.scrollTop(), scrollTop, "Scroll position should remain the same after the updating operation completes.");
 			}, 100);
 		});
 
@@ -712,7 +710,7 @@
 			stop();
 			setTimeout(function () {
 				var isScrolledToBottom = $("#grid_summaries_scrollContainer").scrollTop() + 5 >
-					$("#grid_summaries_scrollContainer")[ 0 ].scrollHeight - $("#grid_summaries_scrollContainer").innerHeight();
+					$("#grid_summaries_scrollContainer")[0].scrollHeight - $("#grid_summaries_scrollContainer").innerHeight();
 				//change value via the API
 				$("#grid_summaries").igGridUpdating("updateRow", 999, {
 					"ticker": "AA999",
@@ -723,12 +721,12 @@
 					"convRatio": 70.2841871315852,
 					"secId": 999
 				});
-					ok(isScrolledToBottom, "Scroll position should remain the same after the updating operation completes.")
+				ok(isScrolledToBottom, "Scroll position should remain the same after the updating operation completes.")
 				setTimeout(function () {
 					start();
 					$("#grid_summaries").igGridUpdating("setCellValue", 999, "issuer", "MODIFIED!");
 					var isScrolledToBottom = $("#grid_summaries_scrollContainer").scrollTop() + 5 >
-					$("#grid_summaries_scrollContainer")[ 0 ].scrollHeight - $("#grid_summaries_scrollContainer").innerHeight();
+					$("#grid_summaries_scrollContainer")[0].scrollHeight - $("#grid_summaries_scrollContainer").innerHeight();
 					//check if scrollTop is retained
 					ok(isScrolledToBottom, "Scroll position should remain the same after the updating operation completes.")
 				}, 100);

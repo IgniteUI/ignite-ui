@@ -2734,7 +2734,7 @@
 						cond = colKey + "_" + this.cond;
 					} else {
 						cond = this.cond;
-			}
+					}
 					isReadOnly = !self.requiresFilteringExpression(cond);
 				});
 			}
@@ -2745,6 +2745,7 @@
 				suppressNotifications: true,
 				readOnly: isReadOnly,
 				textAlign: "left",
+				displayTimeOffset: this.grid._calcOffsetForCol(null, col),
 				/*button: isDatePicker ? 'dropdown' : null, */
 				/* fix for bug #76266 */
 				/*maxDecimals: 6, */
@@ -4571,8 +4572,11 @@
 									this.grid.options.enableUTCDates
 			};
 			/* M.H. 30 May 2014 Fix for bug #172388: Date filter editor doesn't take into account grid's column format */
-			if (type === "date" && col && col.format) {
-				options.dateInputFormat = col.format;
+			if (type === "date") {
+				if (col && col.format) {
+					options.dateInputFormat = col.format;
+				}
+				options.displayTimeOffset = this.grid._calcOffsetForCol(null, col);
 			}
 			/* do not allow to create same igEditor for different elements. First time it is INPUT, but later it can be SPAN or INPUT */
 			if (!input.is("input")) {
