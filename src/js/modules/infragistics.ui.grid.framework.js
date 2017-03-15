@@ -1697,13 +1697,13 @@
 					cellClick: function(evt, ui) {...}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.cellElement to get reference to cell DOM element.
-			Use ui.rowIndex to get row index.
-			Use ui.rowKey to get the row key.
-			Use ui.colIndex to get column index of the DOM element.
-			Use ui.colKey to get the column key.
-			Use ui.owner to get reference to the grid.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.cellElement" argType="dom" Gets a reference to cell DOM element.
+			eventArgument="ui.rowIndex" argType="number" Gets the row index.
+			eventArgument="ui.rowKey" argType="object" Gets the row key.
+			eventArgument="ui.colIndex" argType="number" Gets the column index of the DOM element.
+			eventArgument="ui.colKey" argType="string" Gets the column key.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
 			*/
 			cellClick: "cellClick",
 			/* Event fired when a cell is right clicked.
@@ -1728,14 +1728,14 @@
 					cellRightClick: function(evt, ui) {...}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.cellElement to get reference to cell DOM element.
-			Use ui.rowIndex to get row index.
-			Use ui.rowKey to get the row key.
-			Use ui.colIndex to get column index of the DOM element.
-			Use ui.colKey to get the column key.
-			Use ui.row to get reference to row DOM element.
-			Use ui.owner to get reference to the grid.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.cellElement" argType="dom" Gets a reference to cell DOM element.
+			eventArgument="ui.rowIndex" argType="number" Gets the row index.
+			eventArgument="ui.rowKey" argType="object" Gets the row key.
+			eventArgument="ui.colIndex" argType="number" Gets the column index of the DOM element.
+			eventArgument="ui.colKey" argType="string" Gets the column key.
+			eventArgument="ui.row " argType="dom" Gets a reference to the row DOM element.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
 			*/
 			cellRightClick: "cellRightClick",
 			/* cancel="true" Event fired before data binding takes place.
@@ -1752,9 +1752,9 @@
 				});
 			```
 			Return false in order to cancel data binding.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
-			Use ui.dataSource to get reference to the igDataSource object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.dataSource" argType="object" Gets a reference to the igDataSource object.
 			*/
 			dataBinding: "dataBinding",
 			/* Event fired after data binding is complete.
@@ -1770,9 +1770,9 @@
 					dataBound: function(evt, ui) {...}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
-			Use ui.dataSource to get reference to the igDataSource object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.dataSource" argType="object" Gets a reference to the igDataSource object.
 			*/
 			dataBound: "dataBound",
 			/* Event fired before the grid starts rendering (all contents).
@@ -1794,8 +1794,8 @@
 					rendering: function(evt, ui) {...}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
 			*/
 			rendering: "rendering",
 			/* Event fired after the whole grid widget has been rendered (including headers, footers, etc.).
@@ -1812,8 +1812,8 @@
 					}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
 			*/
 			rendered: "rendered",
 			/* cancel="true" Event fired before the TBODY holding the data records starts its rendering.
@@ -1832,8 +1832,8 @@
 					dataRendering: function(evt, ui) {...}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
 			*/
 			dataRendering: "dataRendering",
 			/* Event fired after all of the data records in the grid table body have been rendered.
@@ -1849,8 +1849,8 @@
 					dataRendered: function(evt, ui) {...}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
 			*/
 			dataRendered: "dataRendered",
 			/* cancel="true" Event fired before the header starts its rendering.
@@ -1864,8 +1864,8 @@
 					}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
 			*/
 			headerRendering: "headerRendering",
 			/* Event fired after the header has been rendered.
@@ -1880,9 +1880,9 @@
 					}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
-			Use ui.table to get reference to headers table DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.table" argType="dom" Gets a reference to headers table DOM element.
 			*/
 			headerRendered: "headerRendered",
 			/* cancel="true" Event fired before the footer starts its rendering.
@@ -1896,8 +1896,8 @@
 				});
 			```
 			Return false in order to cancel footer rendering.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
 			*/
 			footerRendering: "footerRendering",
 			/* Event fired after the footer has been rendered.
@@ -1912,9 +1912,9 @@
 					}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
-			Use ui.table to get reference to footers table DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.table" argType="dom" Gets a reference to footers table DOM element.
 			*/
 			footerRendered: "footerRendered",
 			/* Event fired after every TH in the grid header has been rendered.
@@ -1931,10 +1931,10 @@
 					}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
-			Use ui.columnKey to get column key.
-			Use ui.th to get reference to header cell DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.columnKey" argType="string" Gets the column key.
+			eventArgument="ui.th" argType="dom" Gets a reference to header cell DOM element.
 			*/
 			headerCellRendered: "headerCellRendered",
 			/* Event fired before actual data rows (TRs) are rendered.
@@ -1953,9 +1953,9 @@
 					rowsRendering: function(evt, ui) {...}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
-			Use ui.tbody to get reference to grid's table body.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.tbody" argType="dom" Gets reference to the grid's table body.
 			*/
 			rowsRendering: "rowsRendering",
 			/* Event fired after data rows are rendered.
@@ -1973,9 +1973,9 @@
 					rowsRendered: function(evt, ui) {...}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
-			Use ui.tbody to get reference to grid's table body.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.tbody" argType="dom" Gets reference to the grid's table body.
 			*/
 			rowsRendered: "rowsRendered",
 			/* Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
@@ -1995,10 +1995,10 @@
 					schemaGenerated: function(evt, ui) {...}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
-			Use ui.schema to get reference to data source schema.
-			Use ui.dataSource to get reference to data source.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.schema" argType="object" Gets a reference to data source schema.
+			eventArgument="ui.dataSource" argType="object" Gets reference to data source.
 			*/
 			schemaGenerated: "schemaGenerated",
 			/* Event fired after the columns colection has been modified(e.g. a column is hidden)
@@ -2014,8 +2014,8 @@
 					columnsCollectionModified: function(evt, ui) {...}
 				});
 			```
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to the grid.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
 			*/
 			columnsCollectionModified: "columnsCollectionModified",
 			/*
@@ -2035,9 +2035,10 @@
 						requestError: function(evt, ui) {...}
 					});
 				```
-				use ui.owner to get a reference to the grid
-				use ui.message to get the processed error message sent by the server
-				use ui.response to get reference to the whole response object
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+				eventArgument="ui.message" argType="string" Gets the processed error message sent by the server
+				eventArgument="ui.response" argType="object" Gets a reference to the whole response object
 			*/
 			requestError: "requestError",
 			/*
@@ -2049,7 +2050,8 @@
 					ui.owner;
 				});
 			```
-				use ui.owner to get a reference to the grid
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the grid.
 			*/
 			created: "igcontrolcreated",
 			/*
@@ -2061,7 +2063,8 @@
 					ui.owner;
 				});
 			```
-				use ui.owner to get a reference to the grid
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the grid.
 			*/
 			destroyed: "igcontroldestroyed"
 		},

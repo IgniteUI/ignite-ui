@@ -75,13 +75,13 @@
 		},
 		events: {
 			/* cancel="true" Event fired before a new merged cells group is created.
-			Function takes arguments evt and ui.
-			Use ui.row to get reference to the row the merged group starts in.
-			Use ui.rowIndex to get the index of the row the merged group starts in.
-			Use ui.rowKey to get the key of the row the merged group starts in.
-			Use ui.owner to get reference to igGridCellMerging.
-			Use ui.grid to get reference to the igGrid the igGridCellMerging are initialized for.
-			Use ui.value to get the cells value which is repeated and caused the merged group to be created.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.row" argType="$" Gets a reference to the row the merged group starts in.
+			eventArgument="ui.rowIndex" argType="number" Gets the index of the row the merged group starts in.
+			eventArgument="ui.rowKey" argType="object" Gets the key of the row the merged group starts in.
+			eventArgument="ui.owner" argType="object" Gets reference to igGridCellMerging.
+			eventArgument="ui.grid" argType="object" Gets a reference to the igGrid the igGridCellMerging are initialized for.
+			eventArgument="ui.value" argType="object" Gets the cells value which is repeated and caused the merged group to be created.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcellmergingcellsmerging", function (evt, ui) {
@@ -124,13 +124,14 @@
 			*/
 			cellsMerging: "cellsMerging",
 			/*
-			Use ui.row to get reference to the row the merged group starts in.
-			Use ui.rowIndex to get the index of the row the merged group starts in.
-			Use ui.rowKey to get the key of the row the merged group starts in.
-			Use ui.owner to get reference to igGridCellMerging.
-			Use ui.grid to get reference to the igGrid the igGridCellMerging are initialized for.
-			Use ui.value to get the cells value which is repeated and caused the merged group to be created.
-			Use ui.count to get the total count of cells that were merged.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.row" argType="$" Gets a reference to the row the merged group starts in.
+			eventArgument="ui.rowIndex" argType="number" Gets the index of the row the merged group starts in.
+			eventArgument="ui.rowKey" argType="object" Gets the key of the row the merged group starts in.
+			eventArgument="ui.owner" argType="object" Gets reference to igGridCellMerging.
+			eventArgument="ui.grid" argType="object" Gets a reference to the igGrid the igGridCellMerging are initialized for.
+			eventArgument="ui.value" argType="object" Gets the cells value which is repeated and caused the merged group to be created.
+			eventArgument="ui.count" argType="number" Gets the total count of cells that were merged.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcellmergingcellsmerged", function (evt, ui) {

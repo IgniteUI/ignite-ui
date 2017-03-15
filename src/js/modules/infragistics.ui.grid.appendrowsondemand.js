@@ -181,11 +181,11 @@
 		events: {
 			/* cancel="true" Event fired before the rows are requested from the remote endpoint.
 			Return false in order to cancel requesting of rows.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridAppendRowsOnDemand.
-			Use ui.owner.grid to get reference to igGrid.
-			Use ui.chunkIndex to get next chunk index.
-			Use ui.chunkSize to get chunk size.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to igGridAppendRowsOnDemand.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to igGrid.
+			eventArgument="ui.chunkIndex" argType="number" Gets the next chunk index.
+			eventArgument="ui.chunkSize" argType="number" Gets the chunk size.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridappendrowsondemandrowsrequesting", function (evt, ui) {
@@ -216,12 +216,12 @@
 			*/
 			rowsRequesting: "rowsRequesting",
 			/* Event fired after the requested rows are returned from the remote endpoint, but before grid data rebinds
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridAppendRowsOnDemand.
-			Use ui.owner.grid to get reference to igGrid.
-			Use ui.chunkIndex to get current chunk index.
-			Use ui.chunkSize to get chunk size.
-			Use ui.rows to get requested rows.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to igGridAppendRowsOnDemand.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to igGrid.
+			eventArgument="ui.chunkIndex" argType="number" Gets the next chunk index.
+			eventArgument="ui.chunkSize" argType="number" Gets the chunk size.
+			eventArgument="ui.rows" argType="array" Gets the requested rows.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridappendrowsondemandrowsrequested", function (evt, ui) {
