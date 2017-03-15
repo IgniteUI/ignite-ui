@@ -213,7 +213,7 @@
 						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
 						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
 					],
-					features:
+					features: 
 					[
 						{ name: "Summaries" }
 					]
@@ -2447,7 +2447,7 @@
 					[4, 5]
 				]);
 				$("#grid-mrl").igGrid("destroy");
-
+				
 				// some indexes applied - the remaining should be assigned values in order of browser tab sequence
 				initMRLGrid(sourceData, [
 					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
@@ -3626,22 +3626,22 @@
 
 			//bug 230855
 			test("Test getElementInfo when grid is virtualized.", function () {
-				var data = [];
+					var data = [];
 				for (var i = 0; i < 500; i++) {
 					data.push({ ProductID: i * 2, Name: "Name " + i });
-				}
-				var options = {
-					width: '1000px',
-					height: '800px',
-					dataSource: data,
-					primaryKey: 'ProductID',
-					virtualization: true,
-					virtualizationMode: 'continuous',
-					columns: [
-						{ headerText: 'ProductID (PrimaryKey)', key: 'ProductID', dataType: 'number', width: '200px' },
-						{ headerText: 'Name', key: 'Name', dataType: 'string', width: '300px' },
-					],
-				};
+					}
+					var options = {
+						width: '1000px',
+						height: '800px',
+						dataSource: data,
+						primaryKey: 'ProductID',
+						virtualization: true,
+						virtualizationMode: 'continuous',
+						columns: [
+							{ headerText: 'ProductID (PrimaryKey)', key: 'ProductID', dataType: 'number', width: '200px' },
+							{ headerText: 'Name', key: 'Name', dataType: 'string', width: '300px' },
+						],
+					};
 
 				stop();
 				$("#grid-bug-automation").igGrid(options);
@@ -3725,37 +3725,32 @@
 
 			});
 
-			// Bug 232103
+            // Bug 232103
 			test("Horizontal scrollbar appears when virtualizationMode is 'fixed'", function () {
-				var grid = $("<table id='grid_232103'></table>").appendTo($("#testbed"));
-				var data = [];
-				for (var i = 0; i < 500; i++) {
-					data.push({ ProductID: i * 2, Name: "Name " + i, ProductNumber: i * 3, MakeFlag: i % 2 == 0 });
-				}
-				var options = {
-					autoGenerateColumns: false,
-					renderCheckboxes: true,
-					width: "100%",
-					height: "400px",
-					rowVirtualization: true,
-					virtualizationMode: "fixed",
-					avgRowHeight: "20px",
-					columns: [
-						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "15%" },
-						{ headerText: "Name", key: "Name", dataType: "string", width: "40%" },
-						{ headerText: "Product Number", key: "ProductNumber", dataType: "number", width: "30%" },
-						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "15%" },
-					],
-					features: [
-						{
-							name: "ColumnMoving",
-						}
-					],
-					dataSource: data
-				};
+			    var grid = $("<table id='grid_232103'></table>").appendTo($("#testbed"));
+			    var data = [];
+			    for (var i = 0; i < 500; i++) {
+			        data.push({ ProductID: i * 2, Name: "Name " + i, ProductNumber: i * 3, MakeFlag: i % 2 == 0 });
+			    }
+			    var options = {
+			        autoGenerateColumns: false,
+			        renderCheckboxes: true,
+			        width: "100%",
+			        height: "400px",
+			        rowVirtualization: true,
+			        virtualizationMode: "fixed",
+			        avgRowHeight: "20px",
+			        columns: [
+                        { headerText: "Product ID", key: "ProductID", dataType: "number", width: "15%" },
+                        { headerText: "Name", key: "Name", dataType: "string", width: "40%" },
+                        { headerText: "Product Number", key: "ProductNumber", dataType: "number", width: "30%" },
+                        { headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "15%" },
+			        ],
+			        dataSource: data
+			    };
 
-				grid.igGrid(options);
-				equal($("#grid_232103_hscroller_container").is(":visible"), false, "Horizontal scrollbar should not be rendered");
+			    grid.igGrid(options);
+			    equal($("#grid_232103_hscroller_container").is(":visible"), false, "Horizontal scrollbar should not be rendered");
 			});
 
 			//bug 233927
@@ -3811,7 +3806,7 @@
 		<table id="northwindGrid1"></table>
 		<table id="northwindGrid2"></table>
 		<table id="northwindGrid3"></table>
-		<table id="northwindGrid4"></table>
+        <table id="northwindGrid4"></table>
 		<table id="mappedGrid"></table>
 		<table id="TestGrid"></table>
 		<br />
