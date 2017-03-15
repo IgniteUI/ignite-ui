@@ -1488,6 +1488,12 @@
 			if (this._selection.rangeSelectStart === null ||
 				this._selection.rangeSelectStart === undefined) {
 				this._selection.rangeSelectStart = tId;
+				this._selection.rangeSelectEnd = null;
+			} else if (this._selection.rangeSelectEnd === tId) {
+				// clicking on the same row with shift should not cause further selection changes
+				return;
+			} else {
+				this._selection.rangeSelectEnd = tId;
 			}
 			if (v) {
 				rangeStats = this._getRecordRange(this._selection.rangeSelectStart, tId);

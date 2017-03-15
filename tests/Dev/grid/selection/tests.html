@@ -1809,11 +1809,11 @@
 						{ key: "col3", headerText: "col3", dataType: "string", width: "200px" }
 					],
 					dataSource: [
-					   { id: 1, col1: 1, col2: new Date("2015/01/02"), col3: "test1" },
-					   { id: 2, col1: 2, col2: new Date("2015/01/03"), col3: "test2" },
-					   { id: 3, col1: 3, col2: new Date("2015/01/04"), col3: "test3" },
-					   { id: 4, col1: 4, col2: new Date("2015/01/05"), col3: "test4" },
-					   { id: 5, col1: 5, col2: new Date("2015/01/06"), col3: "test5" }
+						{ id: 1, col1: 1, col2: new Date("2015/01/02"), col3: "test1" },
+						{ id: 2, col1: 2, col2: new Date("2015/01/03"), col3: "test2" },
+						{ id: 3, col1: 3, col2: new Date("2015/01/04"), col3: "test3" },
+						{ id: 4, col1: 4, col2: new Date("2015/01/05"), col3: "test4" },
+						{ id: 5, col1: 5, col2: new Date("2015/01/06"), col3: "test5" }
 					],
 					features: [
 						{
@@ -2153,6 +2153,41 @@
 
 				ok(cell.prev().hasClass("ui-iggrid-selectedcell") && cell.prev().hasClass("ui-iggrid-activecell"), "Verify previous cell is now active and selected.");
 				equal(scrLeft, $("#grid_232818_hscroller").scrollLeft(), "The scrollLeft position in the unfixed area should not changed.");
+			});
+
+			//bug 233614
+			test("Test if shift+click on the same selection produces changing/ed events.", 1, function () {
+				var grid = $("<table></table>").attr("id", "sameshiftselect").appendTo($("#gridsContainer")), called = 0;
+				grid.igGrid({
+					autoGenerateColumns: false,
+					width: "600px",
+					height: "400px",
+					defaultColumnWidth: "100px",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" }
+					],
+					features: [
+						{
+							name: "Selection",
+							multipleSelection: true,
+							rowSelectionChanged: function (evt, ui) {
+								called++;
+							}
+						}
+					],
+					dataSource: adventureWorks,
+					responseDataKey: "ProductID"
+				});
+				clickElement(grid.igGrid("cellAt", 0, 0), false, false);
+				clickElement(grid.igGrid("cellAt", 0, 5), false, true);
+				clickElement(grid.igGrid("cellAt", 0, 5), false, true);
+				strictEqual(called, 2, "rowSelectionChanged should be fired twice");
+				grid.igGrid("destroy").remove();
 			});
 
 			function clickElement(element, ctrl, shift) {
