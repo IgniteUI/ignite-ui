@@ -925,7 +925,7 @@
 				}, 500);
 			});
 
-		    //bug #232276
+			//bug #232276
 			test("Ensure moving throws an exception when column virtualization is enabled", 1, function () {
 				var grid = $("<table></table").attr("id", "moving_cv").appendTo($("#container"));
 				try {
@@ -957,46 +957,6 @@
 				}
 				ok(false, "The grid didn't thrown an exception");
 				grid.igGrid("destroy").remove();
-			});
-
-		    // Bug #232101: The position of ColumnMoving icon differs between virtualized and non-virtualized grid
-			test("Ensure the last header does not have extra paddings.", 2, function () {
-			    var lastHeader,
-                    grid = $("<table></table").attr("id", "bug_232101").appendTo($("#container"));
-
-                stop();
-			    grid.igGrid({
-			        dataSource: [
-                        { id: 1, "Name": "John Smith", "Age": 45 },
-                        { id: 2, "Name": "Mary Johnson", "Age": 32 },
-                        { id: 3, "Name": "Bob Ferguson", "Age": 27 },
-                        { id: 4, "Name": "John Smith", "Age": 45 }
-			        ],
-			        autoGenerateColumns: false,
-			        renderCheckboxes: true,
-			        width: "100%",
-			        height: "300px",
-			        virtualization: true,
-			        virtualizationMode: "continuous",
-			        avgRowHeight: "30px",
-			        columns: [
-                        { headerText: "Id", key: "id", dataType: "number", width: "33%" },					
-                        { headerText: "Name", key: "Name", dataType: "string", width: "34%" },
-                        { headerText: "Age", key: "Age", dataType: "string", width: "33%" },
-			        ],
-			        features: [
-                        {
-                            name: "ColumnMoving"
-                        }
-			        ],			        
-			        rendered: function (evt, ui) {
-			            lastHeader = ui.owner.headersTable().find("th").last();
-			            ok(lastHeader.attr("data-vscr-padding-icrement") === undefined, "There shouldn't be padding increment on the last header.");
-			            ok(lastHeader.css("padding-right") === lastHeader.css("padding-left"), "There shouldn't be any padding difference between left and right.");
-			            ui.owner.destroy();
-			            start();
-			        }
-			    });
 			});
 
 			function getColIndex(grid, key) {
