@@ -37,7 +37,7 @@
 	var _aNull = function (val) { return val === null || val === undefined; };
 
 	$.widget("ui.igGridColumnFixing", {
-	    /* parentWidgetName="igGrid"*/
+		/* parentWidgetName="igGrid"*/
 		/*
 		igGridColumnFixing widget
 		The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn't know about it.
@@ -605,7 +605,7 @@
 			if ($.type(arguments[ 1 ]) === "boolean") {// in previous version 2nd argument was isGroupHeader, 3rd - target, 4th - after
 				target = arguments[ 2 ];
 				after = arguments[ 3 ];
-						}
+			}
 			var col, res, children, isGroupHeader, colKey, mch,
 				grid = this.grid, cols, aObj,
 				scrollContainer = this._containers.body.unfixedContainer,
@@ -645,8 +645,8 @@
 			res.children = children;
 			res = this._couldPerformUnfixing(res, target);
 			if (!res.result) {
-					return res;
-				}
+				return res;
+			}
 			/* find target column - when unfixing column target should be specified */
 			if (!target) {
 				/* get unfixed columns */
@@ -705,10 +705,10 @@
 			} else if ($(".igscroll-hcontainer", this.grid.container()).length &&
 				!this.grid._vdisplaycontainer().length) {
 				if (this.grid.fixedBodyContainer().length) {
-						$(".igscroll-hcontainer", this.grid.container())
-						.css("left", this.grid.fixedBodyContainer().width());
+					$(".igscroll-hcontainer", this.grid.container())
+					.css("left", this.grid.fixedBodyContainer().width());
 				} else {
-						$(".igscroll-hcontainer", this.grid.container()).css("left", "");
+					$(".igscroll-hcontainer", this.grid.container()).css("left", "");
 				}
 			}
 			return res;
@@ -722,7 +722,7 @@
 			this.syncHeights(true);
 		},
 		syncHeights: function (check, clearRowsHeights) {
-		    /* If the 'check' argument is set to true, checks whether the heights of fixed and unfixed tables are equal, if not sync them. Similar check is made for heights of table rows. If the clearRowsHeights argument is set to true, clears rows heights before syncing them.
+			/* If the 'check' argument is set to true, checks whether the heights of fixed and unfixed tables are equal, if not sync them. Similar check is made for heights of table rows. If the clearRowsHeights argument is set to true, clears rows heights before syncing them.
             ```
                 $(".selector").%%WidgetName%%("syncHeights", true, true);
             ```
@@ -844,7 +844,7 @@
 			*/
 			if (this.grid._isMultiColumnGrid && !this.grid.columnByKey(colKey)) {
 				return true;
-						}
+			}
 			return false;
 		},
 		_fixColumnInternal: function (colKey, target, after) {
@@ -855,7 +855,7 @@
 				"columnIdentifier": colKey,
 				"isGroupHeader": isGroupHeader,
 				owner: grid
-					});
+			});
 			if (noCancel) {
 				res = this.fixColumn(colKey, target, after);
 				if (res.error === this.internalErrors.fixingRefused || res.result === false) {
@@ -871,8 +871,8 @@
 						"isGroupHeader": isGroupHeader,
 						owner: grid
 					});
-					}
 				}
+			}
 			return res;
 		},
 		_isVirtualGrid: function () {
@@ -885,7 +885,7 @@
 		_getColById: function (colId) {
 			if ($.type(colId) === "string") {
 				return this.grid.columnByKey(colId);
-					}
+			}
 			return this.grid.options.columns[ colId ];
 		},
 		/******** Update containers width ********/
@@ -929,7 +929,7 @@
 				$tbl.find(">colgroup>col").each(function (ind, col) {
 					w += parseInt(col.style.width, 10) || 0;
 				});
-				}
+			}
 			return (w + delta) + "px";
 		},
 		_updateTblWidths: function ($fixedTbl, $unfixedTbl, colWidth) {
@@ -963,11 +963,11 @@
 				if (grid.options.showHeader) {
 					$cntnr = $("#" + grid.id() + "_headers_v");
 					$cntnr.width($cntnr.width() - colWidth);
-			}
+				}
 				if (grid.options.showFooter) {
 					$cntnr = grid._fixedfooters();
 					$cntnr.width($cntnr.width() - colWidth);
-			}
+				}
 				/*$virtTbl.width(parseFloat($virtTbl[0].style.width) - colWidth); */
 				$displCntnr.width($displCntnr.width() - colWidth);
 			}
@@ -1060,13 +1060,13 @@
 			area.to   = $ufTbl;
 			if (isToFix) {
 				area = this._swapElements(area);
-				}
+			}
 			if (grid.options.fixedHeaders === true) {
 				grid._moveCols({
-									from: area.from.children("colgroup"),
-									to: area.to.children("colgroup"),
-									ignoreDataSkip: true
-		},
+					from: area.from.children("colgroup"),
+					to: area.to.children("colgroup"),
+					ignoreDataSkip: true
+				},
 								movedCol, targetCol, after);
 			}
 			if (grid._isMultiColumnGrid) {
@@ -1077,21 +1077,21 @@
 											unfixedThead: $ufTbl.children("thead"),
 											isToFix: isToFix
 										}, movedCol.oCols);
-			} else {
+				} else {
 					/* fix non-data column */
 					grid._moveColumnInBodyFooter({
-													trsFrom: area.from.find("thead").children("tr[data-mch-level=" + grid._maxLevel + "]"),
-													trsTo: area.to.find("thead").children("tr[data-mch-level=" + grid._maxLevel + "]"),
-													ignoreDataSkip: true
-												},
+						trsFrom: area.from.find("thead").children("tr[data-mch-level=" + grid._maxLevel + "]"),
+						trsTo: area.to.find("thead").children("tr[data-mch-level=" + grid._maxLevel + "]"),
+						ignoreDataSkip: true
+					},
 												movedCol, targetCol, after);
-			}
 				}
+			}
 			grid._moveColumnInBodyFooter({
-											trsFrom: area.from.find("thead").children("tr:not([data-mch-level])"),
-											trsTo: area.to.find("thead").children("tr:not([data-mch-level])"),
-											ignoreDataSkip: true
-		},
+				trsFrom: area.from.find("thead").children("tr:not([data-mch-level])"),
+				trsTo: area.to.find("thead").children("tr:not([data-mch-level])"),
+				ignoreDataSkip: true
+			},
 										movedCol, targetCol, after);
 			/** // perform DOM move for THEAD elements **/
 
@@ -1102,16 +1102,16 @@
 				area = this._swapElements(area);
 			}
 			grid._moveColumnInBodyFooter({
-											trsFrom: area.from.children("tbody").children("tr"),
-											trsTo: area.to.children("tbody").children("tr"),
-											ignoreDataSkip: true
-		},
+				trsFrom: area.from.children("tbody").children("tr"),
+				trsTo: area.to.children("tbody").children("tr"),
+				ignoreDataSkip: true
+			},
 										movedCol, targetCol, after);
 			grid._moveCols({
-								from: area.from.children("colgroup"),
-								to: area.to.children("colgroup"),
-								ignoreDataSkip: true
-							},
+				from: area.from.children("colgroup"),
+				to: area.to.children("colgroup"),
+				ignoreDataSkip: true
+			},
 							movedCol, targetCol, after);
 			/** // perform DOM move for TBODY elements **/
 
@@ -1124,17 +1124,17 @@
 			}
 			if (grid.options.fixedFooters === true) {
 				grid._moveCols({
-									from: area.from.children("colgroup"),
-									to: area.to.children("colgroup"),
-									ignoreDataSkip: true
-								},
+					from: area.from.children("colgroup"),
+					to: area.to.children("colgroup"),
+					ignoreDataSkip: true
+				},
 								movedCol, targetCol, after);
-				}
+			}
 			grid._moveColumnInBodyFooter({
-											trsFrom: area.from.children("tfoot").children("tr"),
-											trsTo: area.to.children("tfoot").children("tr"),
-											ignoreDataSkip: true
-		},
+				trsFrom: area.from.children("tfoot").children("tr"),
+				trsTo: area.to.children("tfoot").children("tr"),
+				ignoreDataSkip: true
+			},
 								movedCol, targetCol, after);
 			/** // perform DOM move for TFOOT elements **/
 			this._updateHScrollbarWidth(w);
@@ -1166,14 +1166,14 @@
 				grid._gridInnerWidth = grid.scrollContainer().width();
 				if (grid.options.height) {
 					grid._gridInnerWidth += grid._scrollbarWidth();
-			}
+				}
 			} else {
 				grid._gridInnerWidth = //this.element.width() + this._scrollbarWidth();
 					grid._vdisplaycontainer().width() + grid._scrollbarWidth();
 			}
 		},
 		_refreshDOMOnUnfixing: function (colObj) {
-			var grid = this.grid, fDir = this.options.fixingDirection;
+			var grid = this.grid, fDirRight = this.options.fixingDirection === "right";
 			this._populateContainers();
 			if ($.ig.util.isIE10) {
 				grid._hscrollbar().width("");
@@ -1194,7 +1194,7 @@
 				if (this._isContinuousVirtualization()) {
 					grid._setScrollContainerScrollTop(0);
 				}
-				if (fDir === "right") {
+				if (fDirRight) {
 					this._adjustVirtWidthOnFixingRight(false);
 				}
 			} else {
@@ -1203,8 +1203,11 @@
 			}
 			/* M.H. 23 Aug 2013 Fix for bug #150279: When fixingDirection is "right" and row selectors are enabled unfixing columns breaks the grid. */
 			if (grid._fixedColumns.length === 0 &&
-				(!this._getDataSkippedColumnsLength(true) || fDir === "right")) {
+				(!this._getDataSkippedColumnsLength(true) || fDirRight)) {
 				this._removeFixedContainer();
+				if (fDirRight && !grid.options.fixedHeaders) {
+					grid._hscrollbarcontent().css("overflow-y", "scroll");
+				}
 			} else if (this.options.syncRowHeights) {
 				/* M.H. 13 Dec 2013 Fix for bug #159796: Fixing the first column causes misalignment between rows in fixed/unfixed area(in the new theme) */
 				this.checkAndSyncHeights();
@@ -1215,8 +1218,7 @@
 			grid._updateVerticalScrollbarCellPadding();
 		},
 		_refreshDOMOnFixing: function (id, isInit) {
-			var grid = this.grid, fDir = this.options.fixingDirection,
-				v = this._isVirtualGrid();
+			var grid = this.grid, fDir = this.options.fixingDirection, v = this._isVirtualGrid();
 			this._updateGridWidth();
 			if (isInit) {
 				/* M.H. 12 Dec 2013 Fix for bug #159796: Fixing the first column causes misalignment between rows in fixed/unfixed area(in the new theme) */
@@ -1225,6 +1227,7 @@
 						this._containers.body.unfixedTable.addClass(this.css.unfixedTableLeft);
 					} else {
 						this._containers.body.unfixedTable.addClass(this.css.unfixedTableRight);
+						this._adjustWidthOnFixingRight();
 					}
 				}
 			}
@@ -1293,7 +1296,7 @@
 				colObj.result = false;
 				colObj.error = this.internalErrors.alreadyUnfixed;
 				return colObj;
-				}
+			}
 			/* try to unfix hidden column */
 			if (colObj.col.hidden) {
 				colObj.result = false;
@@ -1390,7 +1393,7 @@
 			}
 			if (isNaN(widthFixedCntr)) {
 				widthFixedCntr = 0;
-				}
+			}
 			colWidth = this._getColumnWidth(colObj.col, $th);
 			colObj.colWidth = colWidth;
 			/* M.H. 24 Jan 2017 Fix for bug 231299: minimalVisibleAreaWidth option in iggrid column fixing throwing error */
@@ -1603,7 +1606,7 @@
 			if (scrollContainer.data("igScroll")) {
 				scrollContainer.igScroll("refresh");
 				if (this._containers.body.fixedTable.length > 0) {
-				scrollContainer.igScroll("option", "syncedElemsV", [ this._containers.body.fixedTable ]);
+					scrollContainer.igScroll("option", "syncedElemsV", [ this._containers.body.fixedTable ]);
 				}
 
 				if (grid.options.virtualization === true || grid.options.rowVirtualization === true) {
@@ -1619,7 +1622,7 @@
 					/* Set igScroll settings when having virtualization after all is rendered*/
 					scrollContainer.on("iggridrendered", function () {
 						if (applySettings) {
-						scrollContainer.igScroll("option", scrollSettings);
+							scrollContainer.igScroll("option", scrollSettings);
 						}
 						/* When there are initially fixed columns with virtualization this makes sure the vertical scrollbar has proper height */
 						grid._enableVirtualTouchScrollbars(scrollContainer);
@@ -1634,7 +1637,7 @@
 						$(".igscroll-hnative-outer", grid.container()).css("left", fixedContainer.width());
 					} else if ($(".igscroll-hcontainer", grid.container()).length) {
 						$(".igscroll-hcontainer", grid.container()).css("left", fixedContainer.width());
-				}
+					}
 				}
 			} else {
 				/* Wait until the scroll igScroll is instanciated and update then all again */
@@ -1654,7 +1657,7 @@
 					fixedContainer.igScroll("option", "syncedElemsV", [ this._containers.body.unfixedTable ]);
 				}
 				if (applySettings) {
-				fixedContainer.igScroll("option", scrollSettings);
+					fixedContainer.igScroll("option", scrollSettings);
 				}
 			} else {
 				/* Wait until the scroll igScroll is instanciated and update then all again */
@@ -1700,7 +1703,7 @@
 				this._refreshDOMOnFixing(null, true);
 				if (this.options.syncRowHeights) {
 					this.checkAndSyncHeights();
-			}
+				}
 				/* M.H. 8 Sep 2014 Fix for bug #178635: The scrollbar shrinks when you fix a column. */
 				if (this._isVirtualGrid()) {
 					this.grid._hscrollbarcontent().css("overflow-y", "hidden");
@@ -1717,10 +1720,10 @@
 			}
 		},
 		fixDataSkippedColumns: function () {
-		    /* @Deprecated@
+			/* @Deprecated@
 			This function is deprecated - use function fixNonDataColumns.
 			*/
-		    /* @Deprecated@ We support it because of backward compatibility */
+			/* @Deprecated@ We support it because of backward compatibility */
 			this.fixNonDataColumns();
 		},
 		unfixNonDataColumns: function () {
@@ -1751,7 +1754,7 @@
 			}
 		},
 		unfixDataSkippedColumns: function () {
-		    /* @Deprecated@
+			/* @Deprecated@
 			This function is deprecated - use function unfixNonDataColumns.
 			*/
 			this.unfixNonDataColumns();
@@ -1814,7 +1817,7 @@
 			var grid = this.grid, scrollContainer, v = this._isVirtualGrid();
 			if (v) {
 				this._removeFixedContainerVirtualization();
-				}
+			}
 			if (!this._containers) {
 				this._populateContainers();
 			}
@@ -1829,7 +1832,7 @@
 					.removeClass(this.css.unfixedTableRight);
 				if (!v) {
 					this._containers.body.unfixedTable.css("height", "");
-			}
+				}
 			}
 			/* M.H. 26 Feb 2013 Fix for bug #134003: When the fixingDirection is "right" mouse wheel scroll does not work when you hover the unfixed area. */
 			if (!_aNull(this._DOMMouseScroll)) {
@@ -1841,18 +1844,18 @@
 			grid.fixedContainer().remove();
 			if (this.options.fixingDirection === "right" && !v) {
 				scrollContainer.css({ "overflow-y": "auto" });
-				}
+			}
 			if (!grid._outerHScrollbar) {
 				/* M.H. 21 Feb 2013 Fix for bug #133521: When you fix and unfix a column the width of the columns changes and scrolling the grid to the right misaligns it. */
 				grid._hscrollbar().css({
 					width: "100%",
 					left: 0
 				});
-				}
+			}
 			/* M.H. 24 Feb 2013 Fix for bug #133421: Columns and headers are misaligned on fixing a column when grid and its columns doesn't have width set */
 			if (grid.options.width === null && grid.container()[ 0 ].style.width === "") {
 				grid.container().css("width", "");
-				}
+			}
 			if (grid.options.enableHoverStyles) {
 				this._dettachHoverEvents();
 			}
@@ -1883,7 +1886,7 @@
 					an = a.name;
 					if (an === "id" || an === "ID") {
 						av += "_fixed";
-			}
+					}
 					html += " " + an + "=\"" + av + "\"";
 				}
 				if (synch) {
@@ -1891,7 +1894,7 @@
 						tr.offsetHeight;
 					this._heights[ type ].push({ h: h, tr: tr });
 					html += " height=\"" + h + "px\""; // sync rowsHeights if option is enabled
-			}
+				}
 				html += "></tr>";
 			}
 			return html;
@@ -1953,17 +1956,17 @@
 			this._containers[ type ].fixedTable = $fixedTable;
 			this._containers[ type ].unfixedContainer = $table.closest("div");
 			this._containers[ type ].unfixedTable = $table;
-				$fixedContainer
-					.css({
-						"overflow": "hidden",
-						"position": "relative"
-					});
+			$fixedContainer
+				.css({
+					"overflow": "hidden",
+					"position": "relative"
+				});
 			if (type === "header") {
 				this._containers.header
 					.fixedContainer
 					.addClass(this._containers.header.unfixedContainer.attr("class"));
-				}
-				return $fixedContainer;
+			}
+			return $fixedContainer;
 		},
 		_scrollTopFixedContainer: function (direction) {
 			var fC = this._scrollContainers.fCntnr,
@@ -2023,7 +2026,7 @@
 				fc.igScroll({
 					modifyDOM: false,
 					scrollbarType: "none"
-			});
+				});
 				/* S.K. 19 Aug 2016 Disable keyboard navigation of igScroll */
 				fc.data("igScroll")._bKeyboardNavigation = false;
 				/* M.H. 17 Jul 2014 Fix for bug #175880: Cannot scroll the fixed area on Internet Explorer under touch devices */
@@ -2157,7 +2160,7 @@
 
 			if ($.ig.util.isIE) {
 				fixedBodyContainer.children("table").height(scrollContainer.children("table").height());
-				}
+			}
 			scrollContainerHeight = scrollContainer.height();
 			fixedBodyContainer.height(scrollContainerHeight);
 			/* M.H. 10 Feb 2016 Fix for bug 143586: CellClick event doesn't fire for fixed columns. */
@@ -2229,7 +2232,7 @@
 					"width": "0px",
 					"overflow": "hidden",
 					"position": "relative"
-			});
+				});
 			scrollContainer = grid.scrollContainer();
 			if (scrollContainer.length) {
 				scrCntnrTbl = scrollContainer.children("table");
@@ -2261,7 +2264,7 @@
 			if (grid.options.height !== null && $.ig.util.isIE) {
 				fixedBodyContainer.find("table")
 					.height(scrCntnrTbl.height());
-				}
+			}
 			/* M.H. 26 Feb 2013 Fix for bug #133862: When height is not defined and column is fixed filtering a column makes the footer too big and the grid keeps its original height. */
 			if (grid.options.height !== null) {
 				scrollContainerHeight = scrollContainer.height();
@@ -2281,7 +2284,7 @@
 					fixedHeaderContainer.prependTo($mainFixedContainer);
 					/* M.H. 22 Feb 2013 Fix for bug #133539: When the grid has vertical scrollbar and caption fixing a column makes the headers misaligned. */
 					grid._renderFixedCaption();
-					} else {
+				} else {
 					/* M.H. 4 Mar 2015 Fix for bug #189443: When columns are auto generated and heigth is not set fixing a column and data binding a grid causes a misalignment */
 					/* order of TBODY/TFOOT/THEAD should be the same in both fixed/unfixed tables */
 					if (grid.element.find("thead").next().is("tbody")) {
@@ -2291,10 +2294,10 @@
 							$("<thead />").insertAfter(fixedBodyContainer.find("colgroup"));
 						} else {
 							$("<thead />").insertAfter(fixedBodyContainer.find("tbody"));
+						}
 					}
 				}
 			}
-				}
 			if (grid.options.showFooter) {
 				if (grid.options.fixedFooters && grid.options.height !== null) {
 					fixedFooterContainer = this._renderContainer($mainFixedContainer,
@@ -2645,6 +2648,20 @@
 				$unfixedTable = containers.body.unfixedTable;
 				if ($fixedTable.height() !== $unfixedTable.height()) {
 					$fixedTable.height($unfixedTable.height());
+				}
+			}
+		},
+		/* M.H. 15 Mar 2017 Fix for bug 231651: There is a gap between fixed and unfixed areas when fixing direction is right and autofitLastColumn is true. */
+		_adjustWidthOnFixingRight: function () {
+			if (this.options.fixingDirection !== "right" || this.grid._gridHasWidthInPercent() ||
+				this._isVirtualGrid()) {
+				return;
+			}
+			var $mfc, grid = this.grid, c = this._containers.body;
+			if (c.unfixedContainer.width() - c.unfixedTable.width() >= 0) {
+				$mfc = (this._mainFixedCntnr || this._containers.body.fixedContainer);
+				if ($mfc.length) {
+					$mfc[ 0 ].style.width = (parseFloat(grid.options.width) - grid.element.width()) + "px";
 				}
 			}
 		},
@@ -3262,17 +3279,19 @@
 		},
 		/* M.H. 6 Jun 2016 Fix for bug 220191: When rowselectors are enabled and grid width is greater than sum of column widths and autofitLastColumn is true horizontal scrollbar is shown */
 		_lastColumnWidthAutoAdjusted: function (e, args) {
-			if (this.grid.hasFixedColumns()) {
+			var grid = this.grid;
+			if (grid.hasFixedColumns()) {
 				/* M.H. 7 Jun 2016 Fix for bug 220336: There is blank space for horizontal scrollbar when there are fixed columns and fixing direction is right */
-				if (this.options.fixingDirection === "right" && !this.grid._initialized) {
-					this.grid._hscrollbarcontent().css("overflow-y", "hidden");
+				if (this.options.fixingDirection === "right" && !grid._initialized) {
+					grid._hscrollbarcontent().css("overflow-y", "hidden");
 					this._updateHScrollbarWidth();
+					this._adjustWidthOnFixingRight();
 				}
 				if (args && args.specialColumnsWidth) {
 					this._recalcTableWidths();
 					this._updateHScrollbarWidth();
 					this._updateGridWidth();
-					this.grid._updateHScrollbarVisibility();
+					grid._updateHScrollbarVisibility();
 				}
 			}
 		},
@@ -3363,17 +3382,14 @@
 			_togglefromfc: function (event, columnKey) {
 				var i, cols = this.grid.options.columns, colsLength = cols.length, col, ret;
 
-			for (i = 0; i < colsLength; i++) {
-				col = cols[ i ];
-				if (col.key === columnKey) {
-					if (col.fixed === true) {
-						ret = this._unfixColumnInternal(columnKey);
-					} else {
-						ret = this._fixColumnInternal(columnKey);
+				for (i = 0; i < colsLength; i++) {
+					col = cols[ i ];
+					if (col.key === columnKey) {
+						ret = (col.fixed === true) ?
+							this._unfixColumnInternal(columnKey) : this._fixColumnInternal(columnKey);
+						break;
+					}
 				}
-					break;
-}
-			}
 				/* M.H. 10 Jun 2013 Fix for bug #144214: The "Fix Column" option changes even when column fixing is refused. */
 				return (ret.error === undefined);
 				},
@@ -3420,46 +3436,46 @@
 				/* overriding grid _renderRow */
 				if (!this.grid.hasFixedColumns()) {
 					return this._gridRenderRowHandler(rec, tr, rowId);
-			}
-			var i, col, content, $fixedRow, $unfixedRow, fixedCells, unfixedCells,
-				counterFixed = 0, counterUnfixed = 0, $td,
-				$tr = $(tr), grid = this.grid,
-				cols = grid.options.columns, colsLength = cols.length,
-				isFixedRow = this.grid._isFixedElement($tr);
+				}
+				var i, col, content, $fixedRow, $unfixedRow, fixedCells, unfixedCells,
+					counterFixed = 0, counterUnfixed = 0, $td,
+					$tr = $(tr), grid = this.grid,
+					cols = grid.options.columns, colsLength = cols.length,
+					isFixedRow = this.grid._isFixedElement($tr);
 
-			if (isFixedRow) {
-				$fixedRow = $tr;
-				$unfixedRow = grid.element.find("tbody tr:nth-child(" + ($tr.index() + 1) + ")");
-} else {
-	$unfixedRow = $tr;
-	$fixedRow = this.grid.fixedTable().find("tbody tr:nth-child(" + ($tr.index() + 1) + ")");
-			}
-			fixedCells = $fixedRow.find(">td:not([data-skip])");
-			unfixedCells = $unfixedRow.find(">td:not([data-skip])");
+				if (isFixedRow) {
+					$fixedRow = $tr;
+					$unfixedRow = grid.element.find("tbody tr:nth-child(" + ($tr.index() + 1) + ")");
+				} else {
+					$unfixedRow = $tr;
+					$fixedRow = this.grid.fixedTable().find("tbody tr:nth-child(" + ($tr.index() + 1) + ")");
+				}
+				fixedCells = $fixedRow.find(">td:not([data-skip])");
+				unfixedCells = $unfixedRow.find(">td:not([data-skip])");
 				/* render fixed records */
 				for (i = 0; i < colsLength; i++) {
 					col = cols[ i ];
 					if (col.hidden === true) {
 						continue;
-				}
-				if (col.fixed === true) {
-					$td = fixedCells.eq(counterFixed++);
-				} else {
-					$td = unfixedCells.eq(counterUnfixed++);
-				}
-				if (col.template && col.template.length) {
-					content = grid._renderTemplatedCell(rec, col);
-					if (content.indexOf("<td") === 0) {
-						$td.html($(content).html());
+					}
+					if (col.fixed === true) {
+						$td = fixedCells.eq(counterFixed++);
 					} else {
-					$td.html(content);
+						$td = unfixedCells.eq(counterUnfixed++);
+					}
+					if (col.template && col.template.length) {
+						content = grid._renderTemplatedCell(rec, col);
+						if (content.indexOf("<td") === 0) {
+							$td.html($(content).html());
+						} else {
+							$td.html(content);
+						}
+					} else {
+						$td.html(String(grid._renderCell(rec[ col.key ], col, rec)));
+					}
 				}
-				} else {
-					$td.html(String(grid._renderCell(rec[ col.key ], col, rec)));
-				}
-			}
 				return tr;
-				},
+			},
 			_renderRecordsForTable: function (start, end/*, table, tbody, isFixed*/) {
 				var $fTable;
 				if (this.grid.hasFixedColumns()) {
@@ -3467,28 +3483,27 @@
 					if ($fTable.length) {
 					this._gridRenderRecordsForTableHandler.call(this.grid,
 							start, end, $fTable, $fTable.children("tbody"), true);
+					}
 				}
-			}
-			this._gridRenderRecordsForTableHandler.apply(this.grid, arguments);
-			if ($fTable &&
-					this.options.syncRowHeights && this._applySyncRowHeights !== false) {
-				this._syncHeightsForTables($fTable, this.grid.element);
-			}
+				this._gridRenderRecordsForTableHandler.apply(this.grid, arguments);
+				if ($fTable &&
+						this.options.syncRowHeights && this._applySyncRowHeights !== false) {
+					this._syncHeightsForTables($fTable, this.grid.element);
+				}
 			},
-			_renderNewRow: function (rec) {//, key
+			_renderNewRow: function (rec) {
 				var grid = this.grid,
 					tbody = this.grid.element.children("tbody"),
 					index = tbody.children("[data-container!=\"true\"]").length,
 					virt = (grid.options.virtualization === true || grid.options.rowVirtualization === true);
-
-			this._gridRenderNewRowHandler.apply(this.grid, arguments);
-			if (!virt) {
-				if (grid.hasFixedColumns()) {
-					MSApp.execUnsafeLocalFunction(function () {
-						grid.fixedTable().children("tbody").append(grid._renderRecord(rec, index, true));
-			});
-			}
-			}
+				this._gridRenderNewRowHandler.apply(this.grid, arguments);
+				if (!virt) {
+					if (grid.hasFixedColumns()) {
+						MSApp.execUnsafeLocalFunction(function () {
+							grid.fixedTable().children("tbody").append(grid._renderRecord(rec, index, true));
+						});
+					}
+				}
 			},
 			_updateVScrollbarCellPaddingHelper: function (paddingIncrement, skipHeaderFooters) {
 				if (!this.grid.hasFixedColumns()) {
@@ -3496,7 +3511,7 @@
 					return;
 				}
 				var grid = this.grid, gridOpts = grid.options, fTable, hTable, container,
-					fDirRight = (this.options.fixingDirection === "right");
+					fDirRight = (this.options.fixingDirection === "right"), c = this._containers;
 				if (!skipHeaderFooters && gridOpts.height) {
 					// remove for the fixed containers
 					if (!fDirRight && grid._initialized) {
@@ -3504,7 +3519,13 @@
 						grid._removeCellPadding(grid.fixedBodyContainer(), "tbody", "td", true);
 						grid._removeCellPadding(grid.fixedFootersTable(), "tfoot", "td", true);
 					}
-					paddingIncrement = grid._scrollbarWidth();
+					/* M.H. 15 Mar 2017 Fix for bug 231651: There is a gap between fixed and unfixed areas when fixing direction is right and autofitLastColumn is true. */
+					if (fDirRight) {
+						paddingIncrement -= (c.body.fixedContainer.width() - c.body.fixedTable.width());
+						if (paddingIncrement <= 0) {
+							return;
+						}
+					}
 					if (gridOpts.showHeader) {
 						hTable = !fDirRight ? grid.headersTable() : grid.fixedHeadersTable();
 						grid._increaseLastHeaderCellVScrollbarPadding(hTable, paddingIncrement);
@@ -3648,53 +3669,53 @@ if (grid._isMultiColumnGrid) {
 				var w = this._calcTblWidth($e, delta);
 				$e[ 0 ].style.width = w;
 				return w;
-				},
+			},
 			_containerResized: function (isFixed, deltaWidth) {
 				/* when grid container is resized and width is in percentage then we should sync header heights and row heights between fixed and unfixed area */
 				if (!this.grid.hasFixedColumns()) {
 					return;
-			}
-			var grid = this.grid, w, v = this._isVirtualGrid();
-			if (!this._containers || !this._containers.body) {
-				this._populateContainers();
-			}
+				}
+				var grid = this.grid, w, v = this._isVirtualGrid();
+				if (!this._containers || !this._containers.body) {
+					this._populateContainers();
+				}
 
-			if (isFixed) {
-				deltaWidth = -deltaWidth || 0;
-				w = this._resizeEl(this._containers.body.fixedTable, deltaWidth);
-				if (grid.options.fixedHeaders && grid.options.showHeader) {
-					w = this._resizeEl(this._containers.header.fixedTable, deltaWidth);
-}
-if (grid.options.fixedFooters && grid.options.showFooter) {
-					w = this._resizeEl(this._containers.footer.fixedTable, deltaWidth);
-}
-if (v) {
-					this._resizeEl(this._containers.body.fixedContainer, deltaWidth);
+				if (isFixed) {
+					deltaWidth = -deltaWidth || 0;
+					w = this._resizeEl(this._containers.body.fixedTable, deltaWidth);
 					if (grid.options.fixedHeaders && grid.options.showHeader) {
-						w = this._resizeEl(this._containers.header.fixedContainer, deltaWidth);
-}
+						w = this._resizeEl(this._containers.header.fixedTable, deltaWidth);
+					}
 					if (grid.options.fixedFooters && grid.options.showFooter) {
-						w = this._resizeEl(this._containers.footer.fixedContainer, deltaWidth);
-}
-					this._updateVirtualDOMWidth(deltaWidth);
-} else {
-					this._mainFixedCntnr[ 0 ].style.width = w;
-}
-this._updateHScrollbarWidth();
-this._updateGridWidth();
-	/* M.H. 14 Mar 2016 Fix for bug 215862: Resizing fixed columns doesn't show horizontal scrollbar */
-	grid._updateHScrollbarVisibility();
-			}
-			if (grid._gridHasWidthInPercent()) {
-				this._setMinWidthForGridContainer();
-			}
+						w = this._resizeEl(this._containers.footer.fixedTable, deltaWidth);
+					}
+					if (v) {
+						this._resizeEl(this._containers.body.fixedContainer, deltaWidth);
+						if (grid.options.fixedHeaders && grid.options.showHeader) {
+							w = this._resizeEl(this._containers.header.fixedContainer, deltaWidth);
+						}
+						if (grid.options.fixedFooters && grid.options.showFooter) {
+							w = this._resizeEl(this._containers.footer.fixedContainer, deltaWidth);
+						}
+						this._updateVirtualDOMWidth(deltaWidth);
+					} else {
+						this._mainFixedCntnr[ 0 ].style.width = w;
+					}
+					this._updateHScrollbarWidth();
+					this._updateGridWidth();
+					/* M.H. 14 Mar 2016 Fix for bug 215862: Resizing fixed columns doesn't show horizontal scrollbar */
+					grid._updateHScrollbarVisibility();
+				}
+				if (grid._gridHasWidthInPercent()) {
+					this._setMinWidthForGridContainer();
+				}
 				/* if offset top of the last row is different between fixed and unfixed area we should sync heights of table rows(in fixed/unfixed tables) */
 				/* we do not check offset of each table row and do not sync heights of all table rows because this could cause performance issue */
 				/* M.H. 6 Jan 2014 Fix for bug #160621: By setting a column as fixed, Row height does not auto resize when resizing the column. */
 				/*if (Math.abs(this._containers.body.fixedTable.outerHeight() - this._containers.body.unfixedTable.outerHeight()) > 1) { */
 				if (this.options.syncRowHeights) {
 					this.checkAndSyncHeights();
-			}
+				}
 			},
 			_checkGridSupportedFeatures: function () {
 				/* Throw an exception for unsupported integration scenarios */
@@ -4063,22 +4084,22 @@ this._updateGridWidth();
 				$hScrlBar = $hScrlBarInner.parent();
 				if (!this.grid._gridHasWidthInPercent) {
 					$hScrlBar.width(this._containers.body.unfixedContainer.width());
-			}
-			$hScrlBarInner.width(this._containers.body.unfixedTable.width());
-			$hScrlBar.css("overflow-y", "hidden");
+				}
+				$hScrlBarInner.width(this._containers.body.unfixedTable.width());
+				$hScrlBar.css("overflow-y", "hidden");
 				/* width of headers/footers table are not correct */
 				if (this._containers.header) {
 					this._containers.header.unfixedTable.css("width", "");
 					this._containers.header.unfixedTable.css("width",
 															this._calcTblWidth(this._containers.header.unfixedTable, 0));
-			}
-			if (this._containers.footer) {
-				this._containers.footer.unfixedTable.css("width", "");
-				this._containers.footer.unfixedTable.css("width",
-														this._calcTblWidth(this._containers.footer.unfixedTable, 0));
-			}
-			this._updateGridWidth();
-			this.grid._updateHScrollbarVisibility();
+				}
+				if (this._containers.footer) {
+					this._containers.footer.unfixedTable.css("width", "");
+					this._containers.footer.unfixedTable.css("width",
+															this._calcTblWidth(this._containers.footer.unfixedTable, 0));
+				}
+				this._updateGridWidth();
+				this.grid._updateHScrollbarVisibility();
 			},
 			/* M.H. 8 Sep 2016 Fix for bug 223810: UI in fixed columns is not updated after rollback is called with updateUI=true */
 			_rollbackApplied: function () {

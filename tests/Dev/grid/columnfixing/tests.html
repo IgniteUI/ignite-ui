@@ -1200,6 +1200,40 @@
 				}
 			});
 
+			// bug 231651: There is a gap between fixed and unfixed areas when fixing direction is right and autofitLastColumn is true.
+			test("There is a gap between fixed and unfixed areas when fixing direction is right and autofitLastColumn is true.", function () {
+				var ds = [], i, $grid, id = "grid_bugs",
+					grid = $("<table></table>").attr("id", id).appendTo($(".mainContainer"));
+				grid.igGrid({
+					width: "500px",
+					height: 250,
+					autoGenerateColumns: false,
+					autofitLastColumn: true,
+					dataSource: northwindEmployees,
+					dataSourceType: "json",
+					//fixedHeaders: false,
+					columns: [
+						{ headerText: "Employee ID", key: "ID", dataType: "number", width: "150px" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "150px" },
+						{ headerText: "Title", key: "Title", dataType: "string", width: "150px" }
+					],
+					features: [
+						{
+							name: "ColumnFixing",
+							fixingDirection: "right",
+							columnSettings: [{
+								columnKey: "ID",
+								isFixed: true
+							}]
+						}
+					]
+				});
+				
+				ok(grid.parent().width() - grid.width() <= 0,
+						"Test for a gap between fixed container and table");
+				ok(!$("#" + id + "_hscroller_container").is(":visible"), "Horizontal scrollbar should be hidden");
+			});
+
 			// M.H. Test bug 231299: minimalVisibleAreaWidth option in iggrid column fixing throwing error
 			test("minimalVisibleAreaWidth option in iggrid column fixing throwing error", 1, function () {
 				var grid = $("#grid1");

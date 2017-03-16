@@ -9574,7 +9574,7 @@
 			// we have to do this here, because we don't know if we need a scroll bar or not, before data is actually rendered
 			// if colgroupsRerendered is true this function should always be called
 			// after a corresponding call to renderColgroup as there are fields than need to be calculated there
-			var grid = this, calcGridWidth,
+			var grid = this, calcGridWidth, fixedCols = this.hasFixedColumns(),
 				hasFixedHeader = this.options.height !== null &&
 				this.options.fixedHeaders === true &&
 				this.options.showHeader &&
@@ -9622,7 +9622,7 @@
 						/* M.H. 18 Apr 2016 Fix for bug 216301: Horizontal scrollbar disappears when
 						resizing a column, fixing and unfixing it after that with virtualization */
 						/* when there are initially fixed columns grid width shouldn't include width of fixed cols */
-						if (this.hasFixedColumns() && !this._initialized) {
+						if (fixedCols && !this._initialized) {
 							gridWidth = 0;
 							/* get sum of visible and ufnixed column width */
 							$.each(this.options.columns, function (ind, col) {
@@ -9691,7 +9691,6 @@
 					} else if (hasWidthInPercent) {
 						gridWidth = this.container().width();
 					}
-
 					if (!this._allColumnWidthsInPercentage || !hasWidthInPercent) {
 						if (hasVirtualization === false) {
 							this._gridInnerWidth = this.scrollContainer().width();
