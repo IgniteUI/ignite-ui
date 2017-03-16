@@ -864,14 +864,14 @@
 					equal($("#grid1").find("tr").length, 10);
 					equal($("#grid1").igGrid("allRows").length, 10);
 					equal($("#grid1").igGrid("rows").length, 10);
-					equal($("#grid1_summaries_footer_row_text_container_count_ID").text(), "Count = 10.00");
+					equal($("#grid1_summaries_footer_row_text_container_count_ID").text(), "Count = 10");
 					$(document).undelegate("#grid1", "iggridappendrowsondemandrowsrequested");
 					$(document).delegate("#grid1", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
 						// load data
 						equal($("#grid1").find("tr").length, 15);
 						equal($("#grid1").igGrid("allRows").length, 15);
 						equal($("#grid1").igGrid("rows").length, 15);
-						equal($("#grid1_summaries_footer_row_text_container_count_ID").text(), "Count = 15.00");
+						equal($("#grid1_summaries_footer_row_text_container_count_ID").text(), "Count = 15");
 						$(document).undelegate("#grid1", "iggridappendrowsondemandrowsrequested");
 						start();
 					});
