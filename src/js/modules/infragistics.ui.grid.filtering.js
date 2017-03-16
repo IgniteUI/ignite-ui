@@ -1452,12 +1452,12 @@
 		events: {
 			/* cancel="true" Event fired before a filtering operation is executed (remote request or local).
 			Return false in order to cancel filtering operation.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".
-			Use ui.columnKey to get column key. Applicable only when filtering mode is "simple".
-			Use ui.newExpressions to get filtering expressions. Filtering expressions could be changed in this event handler and after that data binding is applied. In this way the user could control filtering more easily before applying data-binding.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.columnIndex" argType="number" Gets the column index. Applicable only when filtering mode is "simple".
+			eventArgument="ui.columnKey" argType="string" Gets the column key. Applicable only when filtering mode is "simple".
+			eventArgument="ui.newExpressions" argType="array" Gets the filtering expressions. Filtering expressions could be changed in this event handler and after that data binding is applied. In this way the user could control filtering more easily before applying data-binding.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%datafiltering", function (evt, ui) {
@@ -1486,12 +1486,12 @@
 			*/
 			dataFiltering: "dataFiltering",
 			/* Event fired after the filtering has been executed and results are rendered.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".
-			Use ui.columnKey to get column key.Applicable only when filtering mode is "simple".
-			Use ui.expressions to get filtered expressions.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.columnIndex" argType="number" Gets the column index. Applicable only when filtering mode is "simple".
+			eventArgument="ui.columnKey" argType="string" Gets the column key. Applicable only when filtering mode is "simple".
+			eventArgument="ui.expressions" argType="array" Gets the filtered expressions.
             ```
                 //Delegate
                  $(document).delegate(".selector", "%%WidgetNameLowered%%datafiltered", function (evt, ui) {
@@ -1521,10 +1521,10 @@
 			dataFiltered: "dataFiltered",
 			/* cancel="true" Event fired before the filter dropdown is opened for a specific column.
 			Return false in order to cancel dropdown opening.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dropDown to get reference to dropdown DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.dropDown" argType="$" Gets reference to dropdown DOM element.
 			            ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownopening", function (evt, ui) {
@@ -1549,10 +1549,10 @@
 			*/
 			dropDownOpening: "dropDownOpening",
 			/* Event fired after the filter dropdown is opened for a specific column.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dropDown to get reference to dropdown DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.dropDown" argType="$" Gets reference to the dropdown DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownopened", function (evt, ui) {
@@ -1578,10 +1578,10 @@
 			dropDownOpened: "dropDownOpened",
 			/* cancel="true" Event fired before the filter dropdown starts closing.
 			Return false in order to cancel dropdown closing.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dropDown to get reference to dropdown DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.dropDown" argType="$" Gets reference to the dropdown DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownclosing", function (evt, ui) {
@@ -1606,10 +1606,10 @@
 			*/
 			dropDownClosing: "dropDownClosing",
 			/* Event fired after a filter column dropdown is completely closed.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dropDown to get reference to dropdown DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.dropDown" argType="$" Gets reference to the dropdown DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownclosed", function (evt, ui) {
@@ -1635,10 +1635,10 @@
 			dropDownClosed: "dropDownClosed",
 			/* cancel="true" Event fired before the advanced filtering dialog is opened.
 			Return false in order to cancel filter dialog opening.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dialog to get reference to filtering dialog DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.dialog" argType="$" Gets reference to the filtering dialog DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogopening", function (evt, ui) {
@@ -1663,10 +1663,10 @@
 			*/
 			filterDialogOpening: "filterDialogOpening",
 			/* Event fired after the advanced filter dialog is already opened.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dialog to get reference to filtering dialog DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.dialog" argType="$" Gets reference to the filtering dialog DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogopened", function (evt, ui) {
@@ -1691,12 +1691,12 @@
 			*/
 			filterDialogOpened: "filterDialogOpened",
 			/* Event fired every time the advanced filter dialog changes its position.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dialog to get reference to filtering dialog DOM element.
-			Use ui.originalPosition to get the original position of the groupby dialog div as { top, left } object, relative to the page.
-			Use ui.position to get the current position of the groupby dialog div as { top, left } object, relative to the page.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.dialog" argType="$" Gets reference to filtering dialog DOM element.
+			eventArgument="ui.originalPosition" argType="object" Gets the original position of the groupby dialog div as { top, left } object, relative to the page.
+			eventArgument="ui.position" argType="object" Gets the current position of the groupby dialog div as { top, left } object, relative to the page.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogmoving", function (evt, ui) {
@@ -1722,10 +1722,10 @@
 			filterDialogMoving: "filterDialogMoving",
 			/* cancel="true" Event fired before a filter row is added to the advanced filter dialog.
 			Return false in order to cancel filter adding to the advanced filtering dialog.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.filtersTableBody to get reference to filters table body DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.filtersTableBody" argType="$" Gets reference to filters table body DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogfilteradding", function (evt, ui) {
@@ -1750,10 +1750,10 @@
 			*/
 			filterDialogFilterAdding: "filterDialogFilterAdding",
 			/* Event fired after a filter row is added to the advanced filter dialog.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.filter to get reference to filters table row DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.filter" argType="$" Gets reference to the filters table row DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogfilteradded", function (evt, ui) {
@@ -1779,9 +1779,9 @@
 			filterDialogFilterAdded: "filterDialogFilterAdded",
 			/* cancel="true" Event fired before the advanced filter dialog is closed.
 			Return false in order to cancel filtering dialog closing.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogclosing", function (evt, ui) {
@@ -1804,9 +1804,9 @@
 			*/
 			filterDialogClosing: "filterDialogClosing",
 			/* Event fired after the advanced filter dialog has been closed.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogclosed", function (evt, ui) {
@@ -1830,10 +1830,10 @@
 			filterDialogClosed: "filterDialogClosed",
 			/* cancel="true" Event fired before the contents of the advanced filter dialog are rendered.
 			Return false in order to cancel filtering dialog rendering.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dialogElement to get reference to filtering dialog DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.dialogElement" argType="$" Gets reference to the filtering dialog DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogcontentsrendering", function (evt, ui) {
@@ -1858,10 +1858,10 @@
 			*/
 			filterDialogContentsRendering: "filterDialogContentsRendering",
 			/* Event fired after the contents of the advanced filter dialog are rendered.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dialogElement to get reference to filtering dialog DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.dialogElement" argType="$" Gets reference to the filtering dialog DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogcontentsrendered", function (evt, ui) {
@@ -1886,10 +1886,10 @@
 			*/
 			filterDialogContentsRendered: "filterDialogContentsRendered",
 			/* Event fired when the OK button in the advanced filter dialog is pressed.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dialog to get reference to filtering dialog DOM element.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridFiltering.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.dialog" argType="$" Gets reference to filtering dialog DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogfiltering", function (evt, ui) {

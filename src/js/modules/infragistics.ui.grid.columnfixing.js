@@ -45,11 +45,11 @@
 		/* property showing whether it should be rendered in feature chooser */
 		renderInFeatureChooser: true,
 		events: {
-			/* cancel="true" Event which is fired when column fixing operation is initiated
-			Function takes arguments evt and args.
-			use args.columnIdentifier to get columnKey or columnIndex
-			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)
-			use args.owner to get a reference to the widget
+			/* cancel="true" Event which is fired when column fixing operation is initiated.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.columnIdentifier" argType="object" Gets the columnKey or the columnIndex.
+			eventArgument="args.isGroupHeader" argType="bool" Gets whether the header cell has children(use this argument ONLY when multi-column-headers are enabled).
+			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnfixing", function (evt, args) {
@@ -74,10 +74,10 @@
 			*/
 			columnFixing: "columnFixing",
 			/* Event which is fired when column fixing operation is finished
-			Function takes arguments evt and args.
-			use args.columnIdentifier to get columnKey or columnIndex
-			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)
-			use args.owner to get a reference to the widget
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.columnIdentifier" argType="object" Gets the columnKey or the columnIndex.
+			eventArgument="args.isGroupHeader" argType="bool" Gets whether header cell has children(use this argument ONLY when multi-column-headers are enabled).
+			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnfixed", function (evt, args) {
@@ -102,10 +102,10 @@
 			*/
 			columnFixed: "columnFixed",
 			/* cancel="true" Event which is fired when column unfixing operation is initiated
-			Function takes arguments evt and args.
-			use args.columnIdentifier to get columnKey or columnIndex
-			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)
-			use args.owner to get a reference to the widget
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.columnIdentifier" argType="object" Gets the columnKey or the columnIndex.
+			eventArgument="args.isGroupHeader" argType="bool" Gets whether header cell has children(use this argument ONLY when multi-column-headers are enabled).
+			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnunfixing", function (evt, args) {
@@ -130,10 +130,10 @@
 			*/
 			columnUnfixing: "columnUnfixing",
 			/* Event which is fired when column unfixing operation is done
-			Function takes arguments evt and args.
-			use args.columnIdentifier to get columnKey or columnIndex
-			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)
-			use args.owner to get a reference to the widget
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.columnIdentifier" argType="object" Gets the columnKey or the columnIndex.
+			eventArgument="args.isGroupHeader" argType="bool" Gets whether header cell has children(use this argument ONLY when multi-column-headers are enabled).
+			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnunfixed", function (evt, args) {
@@ -158,11 +158,11 @@
 			*/
 			columnUnfixed: "columnUnfixed",
 			/* Event which is fired when column fixing operation has failed - e.g. sum of the width of the fixed columns container and width of the column to be fixed exceeds the grid width
-			Function takes arguments evt and args.
-			use args.columnIdentifier to get columnKey or columnIndex
-			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)
-			use args.errorMessage to get error message describing the reason fixing has failed
-			use args.owner to get a reference to the grid widget
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.columnIdentifier" argType="object" Gets the columnKey or the columnIndex.
+			eventArgument="args.isGroupHeader" argType="bool" Gets whether header cell has children(use this argument ONLY when multi-column-headers are enabled).
+			eventArgument="args.errorMessage" argType="string" Gets the error message describing the reason fixing has failed.
+			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnfixingrefused", function (evt, args) {
@@ -189,11 +189,11 @@
 			*/
 			columnFixingRefused: "columnFixingRefused",
 			/* Event which is fired when column unfixing operation has failed - e.g.: there is only one fixed visible column(and tries to unfix it) and at least one fixed hidden column
-			Function takes arguments evt and args.
-			use args.columnIdentifier to get columnKey or columnIndex
-			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)
-			use args.errorMessage to get error message describing the reason unfixing has failed
-			use args.owner to get a reference to the grid widget
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.columnIdentifier" argType="object" Gets the columnKey or the columnIndex.
+			eventArgument="args.isGroupHeader" argType="bool" Gets whether header cell has children(use this argument ONLY when multi-column-headers are enabled).
+			eventArgument="args.errorMessage" argType="string" Gets the error message describing the reason fixing has failed.
+			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnunfixingrefused", function (evt, args) {

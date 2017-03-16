@@ -654,11 +654,12 @@
 		},
 		events: {
 			/* cancel="true" Event which is fired when a drag operation begins on a column header
-			use args.columnKey to get the column key of the column being dragged
-			use args.columnIndex to get the column index of the column being dragged
-			use args.owner to get a reference to the widget
-			use args.header to get a reference to the orginal th being dragged
-			use args.helper to get a reference to cloned DOM element that's actually being dragged
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.columnKey" argType="string" Gets the column key of the column being dragged.
+			eventArgument="args.columnIndex" argType="number" Gets the column index of the column being dragged.
+			eventArgument="args.owner" argType="$" Gets a reference to the widget.
+			eventArgument="args.header" argType="$" Gets a reference to the orginal th being dragged.
+			eventArgument="args.header" argType="$" Gets a reference to cloned DOM element that's actually being dragged.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columndragstart", function (evt, args) {
@@ -697,11 +698,12 @@
 			*/
 			columnDragStart: "columnDragStart",
 			/* Event which is fired when a drag operation ends on a column header
-			use args.columnKey to get the column key of the column that was being dragged
-			use args.columnIndex to get the column index of the column that was being dragged
-			use args.owner to get a reference to the widget
-			use args.header to get a reference to the orginal th that was being dragged
-			use args.helper to get a reference to cloned DOM element that was actually being dragged
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.columnKey" argType="string" Gets the column key of the column that was being dragged.
+			eventArgument="args.columnIndex" argType="number" Gets the column index of the column that was being dragged.
+			eventArgument="args.owner" argType="$" Gets a reference to the widget.
+			eventArgument="args.header" argType="$" Gets a reference to the orginal th that was being dragged.
+			eventArgument="args.helper" argType="$" Gets a reference to cloned DOM element that was actually being dragged.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columndragend", function (evt, args) {
@@ -740,11 +742,12 @@
 			*/
 			columnDragEnd: "columnDragEnd",
 			/* Event which is fired when a drag operation is canceled
-			use args.columnKey to get the column key of the column that was being dragged
-			use args.columnIndex to get the column index of the column that was being dragged
-			use args.owner to get a reference to the widget
-			use args.header to get a reference to the orginal th that was being dragged
-			use args.helper to get a reference to cloned DOM element that was actually being dragged
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.columnKey" argType="string" Gets the column key of the column that was being dragged.
+			eventArgument="args.columnIndex" argType="number" Gets the column index of the column that was being dragged.
+			eventArgument="args.owner" argType="$" Gets a reference to the widget.
+			eventArgument="args.header" argType="$" Gets a reference to the orginal th being dragged.
+			eventArgument="args.helper" argType="$" Gets a reference to cloned DOM element that was actually being dragged.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columndragcanceled", function (evt, args) {
@@ -783,10 +786,11 @@
 			*/
 			columnDragCanceled: "columnDragCanceled",
 			/* cancel="true" Event which is fired when a column moving operation is initiated
-			use args.columnKey to get the column key of the column that was being moved
-			use args.columnIndex to get the column index of the column that was being moved
-			use args.targetIndex to get the new column index of the column that was being moved
-			use args.owner to get a reference to the widget
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.columnKey" argType="string" Gets the column key of the column that was being moved.
+			eventArgument="args.columnIndex" argType="number" Gets the column index of the column that was being moved.
+			eventArgument="args.targetIndex" argType="number" Gets the new column index of the column that was being moved.
+			eventArgument="args.owner" argType="$" Gets a reference to the widget.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnmoving", function (evt, args) {
@@ -822,10 +826,11 @@
 			*/
 			columnMoving: "columnMoving",
 			/* Event which is fired when a column moving operation completes
-			use args.columnKey to get the column key of the column that was moved
-			use args.oldIndex to get the previous column index of the column that was moved
-			use args.newIndex to get the new column index of the column that was being moved
-			use args.owner to get a reference to the widget
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.columnKey" argType="string" Gets the column key of the column that was moved.
+			eventArgument="args.oldIndex" argType="number" Gets the previous column index of the column that was moved.
+			eventArgument="args.newIndex" argType="number" Gets the new column index of the column that was being moved.
+			eventArgument="args.owner" argType="object" Gets a reference to the widget.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnmoved", function (evt, args) {
@@ -861,10 +866,10 @@
 			*/
 			columnMoved: "columnMoved",
 			/* cancel="true" event fired before the moving dialog is opened.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.movingDialogElement" argType="$" Gets a reference to the moving dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogopening", function (evt, ui) {
@@ -894,10 +899,10 @@
 			*/
 			movingDialogOpening: "movingDialogOpening",
 			/* event fired after the column chooser is already opened.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the ColumnMoving widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the ColumnMoving widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.movingDialogElement" argType="$" Gets a reference to the moving dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogopened", function (evt, ui) {
@@ -927,12 +932,12 @@
 			*/
 			movingDialogOpened: "movingDialogOpened",
 			/* event fired every time the moving dialog changes its position.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the ColumnMoving widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.
-			Use ui.originalPosition to get the original position of the moving dialog div as { top, left } object, relative to the page.
-			Use ui.position to get the current position of the moving dialog div as { top, left } object, relative to the page.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the ColumnMoving widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.movingDialogElement" argType="$" Gets a reference to the moving dialog element. This is a jQuery object.
+			eventArgument="ui.originalPosition" argType="object" Gets the original position of the moving dialog div as { top, left } object, relative to the page.
+			eventArgument="ui.position" argType="object" Gets the current position of the moving dialog div as { top, left } object, relative to the page.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%movingmovingdialogdragged", function (evt, ui) {
@@ -968,10 +973,10 @@
 			*/
 			movingDialogDragged: "movingDialogDragged",
 			/* cancel="true" event fired before the moving dialog is closed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the ColumnMoving widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the ColumnMoving widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.movingDialogElement" argType="$" Gets a reference to the moving dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogclosed", function (evt, ui) {
@@ -1001,10 +1006,10 @@
 			*/
 			movingDialogClosing: "movingDialogClosing",
 			/* event fired after the moving dialog has been closed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the ColumnMoving widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the ColumnMoving widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.movingDialogElement" argType="$" Gets a reference to the moving dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogclosed", function (evt, ui) {
@@ -1034,10 +1039,10 @@
 			*/
 			movingDialogClosed: "movingDialogClosed",
 			/* cancel="true" event fired before the contents of the model dialog are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the ColumnMoving widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the ColumnMoving widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.movingDialog" argType="$" Gets a reference to the Moving Dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogcontentsrendering", function (evt, ui) {
@@ -1067,10 +1072,10 @@
 			*/
 			movingDialogContentsRendering: "movingDialogContentsRendering",
 			/* event fired after the contents of the model dialog are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the ColumnMoving widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the ColumnMoving widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.movingDialog" argType="$" Gets a reference to the Moving Dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogcontentsrendered", function (evt, ui) {
@@ -1100,13 +1105,13 @@
 			*/
 			movingDialogContentsRendered: "movingDialogContentsRendered",
 			/* event fired when move up button is pressed in the moving dialog
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the ColumnMoving widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
-			Use ui.columnKey to get the column key of the column that was being moved
-			Use ui.columnIndex to get the column index of the column that was being moved
-			Use ui.targetIndex to get the new column index of the column that was being moved
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the ColumnMoving widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.movingDialog" argType="$" Gets a reference to the Moving Dialog element. This is a jQuery object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key of the column that was being moved.
+			eventArgument="ui.columnIndex" argType="number" Gets the column index of the column that was being moved.
+			eventArgument="ui.targetIndex" argType="number"Gets the new column index of the column that was being moved.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogmoveupbuttonpressed", function (evt, ui) {
@@ -1145,13 +1150,13 @@
 			*/
 			movingDialogMoveUpButtonPressed: "movingDialogMoveUpButtonPressed",
 			/* event fired when move down button is pressed in the moving dialog
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the ColumnMoving widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
-			Use ui.columnKey to get the column key of the column that was being moved
-			Use ui.columnIndex to get the column index of the column that was being moved
-			Use ui.targetIndex to get the new column index of the column that was being moved
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the ColumnMoving widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.movingDialog" argType="$" Gets a reference to the Moving Dialog element. This is a jQuery object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key of the column that was being moved.
+			eventArgument="ui.columnIndex" argType="number" Gets the column index of the column that was being moved.
+			eventArgument="ui.targetIndex" argType="number"Gets the new column index of the column that was being moved.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogmovedownbuttonpressed", function (evt, ui) {
@@ -1190,13 +1195,13 @@
 			*/
 			movingDialogMoveDownButtonPressed: "movingDialogMoveDownButtonPressed",
 			/* cancel="true" event fired when column moving is initiated through dragging it in the moving dialog
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the ColumnMoving widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
-			Use ui.columnKey to get the column key of the column that was being moved
-			Use ui.columnIndex to get the column index of the column that was being moved
-			Use ui.targetIndex to get the new column index of the column that was being moved
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the ColumnMoving widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.movingDialog" argType="$" Gets a reference to the Moving Dialog element. This is a jQuery object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key of the column that was being moved.
+			eventArgument="ui.columnIndex" argType="number" Gets the column index of the column that was being moved.
+			eventArgument="ui.targetIndex" argType="number"Gets the new column index of the column that was being moved.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogdragcolumnmoving", function (evt, ui) {
@@ -1235,13 +1240,13 @@
 			*/
 			movingDialogDragColumnMoving: "movingDialogDragColumnMoving",
 			/* event fired when column moving is completed through dragging it in the moving dialog
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the ColumnMoving widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
-			Use ui.columnKey to get the column key of the column that was being moved
-			Use ui.columnIndex to get the column index of the column that was being moved
-			Use ui.targetIndex to get the new column index of the column that was being moved
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the ColumnMoving widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.movingDialog" argType="$" Gets a reference to the Moving Dialog element. This is a jQuery object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key of the column that was being moved.
+			eventArgument="ui.columnIndex" argType="number" Gets the column index of the column that was being moved.
+			eventArgument="ui.targetIndex" argType="number"Gets the new column index of the column that was being moved.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%movingdialogdragcolumnmoved", function (evt, ui) {
