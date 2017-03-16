@@ -244,9 +244,6 @@
 
         //Get
         var class = $(".selector").igDialog("option", "imageClass");
-
-        //Set
-        $(".selector").igDialog("option", "imageClass", "dialog-header-image");
       ]]></codeSamples>
     </option>
     <option name="mainElement" type="domelement" defValue="null">
