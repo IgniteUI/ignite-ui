@@ -834,6 +834,21 @@
 							customSummary: null
 						}
 					],
+					/* type="bool|array" Enables/disables default summaries per group data island or specifies summaries that are general to all columns.
+					```
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "GroupBy",
+									groupSummaries: true
+								}
+							]
+						});
+					```
+					bool type="bool" Enables/disable summaries per group data island. If enabled the default summaries per column will be applied.
+					array type="array" Specifies certain summaries for all columns. See $.ig.util.defaultSummaryMethods for applicable columns per summary.	If custom summary is defined it will be applied to all columns no matter what.
+					*/
 					groupSummaries: [
 						{
 							/* type="string|function" Specifies the summary name or function that will be applied.
@@ -858,7 +873,7 @@
 														{
 															//	Set a custom function to calculate the difference between
 															//	the minimum and the maximum values in the group
-															summaryFunction: function(data) {
+															summaryFunction: function(data, dataType) {
 																var valuesList = data.array, min = valuesList[0], max = valuesList[0];
 																for(i = 1; i < valuesList.length; i++) {
 																	if(valuesList[i] < min)	min = valuesList[i];
@@ -5626,7 +5641,14 @@
 				} else if (typeof summaries[ i ].summaryFunction === "string") {
 					defaultSummary = getDefaultSummaryByName(summaries[ i ].summaryFunction);
 					if (!defaultSummary.length) {
-						summaryFunctions.push(summaries[ i ]);
+						summaries[ i ].summaryFunction = window[ summaries[ i ].summaryFunction ];
+						customSummarySetting = {
+							label: "Custom = ",
+							summaryTemplate: "{label}{value}",
+							applyFormat: false
+						};
+
+						summaryFunctions.push($.extend(customSummarySetting, summaries[ i ]));
 					} else if (defaultSummary[ 0 ].dataType === "any" ||
 								defaultSummary[ 0 ].dataType.indexOf(colType) !== -1) {
 						defaultSummarySetting = {
