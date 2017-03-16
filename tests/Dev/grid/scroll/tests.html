@@ -443,6 +443,51 @@
 			equal($("#grid_igscrolls_container").length, 0, "There is no scrollbars container element");
 			table.remove();
 		});
+		
+		var newdatasource = [
+			{ "ProductID": 738, "Name": "LL Road Frame - Black, 52", "ProductNumber": "FR-R38B-52", "MakeFlag": true, "FinishedGoodsFlag": true, "Color": "Black", "SafetyStockLevel": 500, "ReorderPoint": 375, "StandardCost": 204.6251, "ListPrice": 337.2200, "Size": "52", "SizeUnitMeasureCode": "CM ", "WeightUnitMeasureCode": "LB ", "Weight": 2.40, "DaysToManufacture": 1, "ProductLine": "R ", "Class": "L ", "Style": "U ", "ProductSubcategoryID": 14, "ProductModelID": 9, "SellStartDate": "\/Date(993934800000)\/", "SellEndDate": null, "DiscontinuedDate": null, "rowguid": "18fc5d72-a012-4dc7-bb35-0d01a84d0219", "ModifiedDate": "\/Date(1078992096827)\/" }, 
+			{ "ProductID": 739, "Name": "HL Mountain Frame - Silver, 42", "ProductNumber": "FR-M94S-42", "MakeFlag": true, "FinishedGoodsFlag": true, "Color": "Silver", "SafetyStockLevel": 500, "ReorderPoint": 375, "StandardCost": 747.2002, "ListPrice": 1364.5000, "Size": "42", "SizeUnitMeasureCode": "CM ", "WeightUnitMeasureCode": "LB ", "Weight": 2.72, "DaysToManufacture": 1, "ProductLine": "M ", "Class": "H ", "Style": "U ", "ProductSubcategoryID": 12, "ProductModelID": 5, "SellStartDate": "\/Date(993934800000)\/", "SellEndDate": null, "DiscontinuedDate": null, "rowguid": "8ae32663-8d6f-457d-8343-5b181fec43a7", "ModifiedDate": "\/Date(1078992096827)\/" }, 
+			{ "ProductID": 740, "Name": "HL Mountain Frame - Silver, 44", "ProductNumber": "FR-M94S-44", "MakeFlag": true, "FinishedGoodsFlag": true, "Color": "Silver", "SafetyStockLevel": 500, "ReorderPoint": 375, "StandardCost": 706.8110, "ListPrice": 1364.5000, "Size": "44", "SizeUnitMeasureCode": "CM ", "WeightUnitMeasureCode": "LB ", "Weight": 2.76, "DaysToManufacture": 1, "ProductLine": "M ", "Class": "H ", "Style": "U ", "ProductSubcategoryID": 12, "ProductModelID": 5, "SellStartDate": "\/Date(993934800000)\/", "SellEndDate": "\/Date(1025384400000)\/", "DiscontinuedDate": null, "rowguid": "1909c60c-c490-411d-b3e6-12ddd7832482", "ModifiedDate": "\/Date(1078992096827)\/" }, 
+			{ "ProductID": 741, "Name": "HL Mountain Frame - Silver, 48", "ProductNumber": "FR-M94S-52", "MakeFlag": true, "FinishedGoodsFlag": true, "Color": "Silver", "SafetyStockLevel": 500, "ReorderPoint": 375, "StandardCost": 706.8110, "ListPrice": 1364.5000, "Size": "48", "SizeUnitMeasureCode": "CM ", "WeightUnitMeasureCode": "LB ", "Weight": 2.80, "DaysToManufacture": 1, "ProductLine": "M ", "Class": "H ", "Style": "U ", "ProductSubcategoryID": 12, "ProductModelID": 5, "SellStartDate": "\/Date(993934800000)\/", "SellEndDate": "\/Date(1025384400000)\/", "DiscontinuedDate": null, "rowguid": "b181ec1f-ca20-4724-b2eb-15f3e455142e", "ModifiedDate": "\/Date(1078992096827)\/" }, 
+			{ "ProductID": 742, "Name": "HL Mountain Frame - Silver, 46", "ProductNumber": "FR-M94S-46", "MakeFlag": true, "FinishedGoodsFlag": true, "Color": "Silver", "SafetyStockLevel": 500, "ReorderPoint": 375, "StandardCost": 747.2002, "ListPrice": 1364.5000, "Size": "46", "SizeUnitMeasureCode": "CM ", "WeightUnitMeasureCode": "LB ", "Weight": 2.84, "DaysToManufacture": 1, "ProductLine": "M ", "Class": "H ", "Style": "U ", "ProductSubcategoryID": 12, "ProductModelID": 5, "SellStartDate": "\/Date(993934800000)\/", "SellEndDate": null, "DiscontinuedDate": null, "rowguid": "a189d86e-d923-4336-b13d-a5db6f426540", "ModifiedDate": "\/Date(1078992096827)\/" }, 
+			{ "ProductID": 743, "Name": "HL Mountain Frame - Black, 42", "ProductNumber": "FR-M94B-42", "MakeFlag": true, "FinishedGoodsFlag": true, "Color": "Black", "SafetyStockLevel": 500, "ReorderPoint": 375, "StandardCost": 739.0410, "ListPrice": 1349.6000, "Size": "42", "SizeUnitMeasureCode": "CM ", "WeightUnitMeasureCode": "LB ", "Weight": 2.72, "DaysToManufacture": 1, "ProductLine": "M ", "Class": "H ", "Style": "U ", "ProductSubcategoryID": 12, "ProductModelID": 5, "SellStartDate": "\/Date(993934800000)\/", "SellEndDate": null, "DiscontinuedDate": null, "rowguid": "27db28f8-5ab8-4091-b94e-6f1b2d8e7ab0", "ModifiedDate": "\/Date(1078992096827)\/" }, 
+			{ "ProductID": 744, "Name": "HL Mountain Frame - Black, 44", "ProductNumber": "FR-M94B-44", "MakeFlag": true, "FinishedGoodsFlag": true, "Color": "Black", "SafetyStockLevel": 500, "ReorderPoint": 375, "StandardCost": 699.0928, "ListPrice": 1349.6000, "Size": "44", "SizeUnitMeasureCode": "CM ", "WeightUnitMeasureCode": "LB ", "Weight": 2.76, "DaysToManufacture": 1, "ProductLine": "M ", "Class": "H ", "Style": "U ", "ProductSubcategoryID": 12, "ProductModelID": 5, "SellStartDate": "\/Date(993934800000)\/", "SellEndDate": "\/Date(1025384400000)\/", "DiscontinuedDate": null, "rowguid": "cb443286-6b25-409f-a10b-1ad4eeb4bd4e", "ModifiedDate": "\/Date(1078992096827)\/" }, 
+			{ "ProductID": 745, "Name": "HL Mountain Frame - Black, 48", "ProductNumber": "FR-M94B-48", "MakeFlag": true, "FinishedGoodsFlag": true, "Color": "Black", "SafetyStockLevel": 500, "ReorderPoint": 375, "StandardCost": 699.0928, "ListPrice": 1349.6000, "Size": "48", "SizeUnitMeasureCode": "CM ", "WeightUnitMeasureCode": "LB ", "Weight": 2.80, "DaysToManufacture": 1, "ProductLine": "M ", "Class": "H ", "Style": "U ", "ProductSubcategoryID": 12, "ProductModelID": 5, "SellStartDate": "\/Date(993934800000)\/", "SellEndDate": "\/Date(1025384400000)\/", "DiscontinuedDate": null, "rowguid": "1fee0573-6676-432d-8d6d-41ba9faa5865", "ModifiedDate": "\/Date(1078992096827)\/" }
+		];
+
+		// Bug 234065
+		test("igScroll Bug Test #234065: test if scrolling to the bottom of a grid and update the datasource to have less records on iPad leaves blank area.", function () {
+			$.ig.util.isTouch = true;
+			var table = $("<table></table>").attr("id", "grid").appendTo($("#gridsContainer")), $grid, scrollContainer;
+			$grid = table.igGrid({
+				autoGenerateColumns: false,
+				localSchemaTransform: true,
+                columns: [
+					{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "200px" },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+                    { headerText: "List Price", key: "ListPrice", dataType: "number", width: "200px" },
+                    { headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "200px" }
+                ],
+                dataSource: adventureWorks,
+				scrollbars: true,
+				primaryKey: "ProductID",
+				autoCommit: true,
+				height: '500px'
+			});
+			
+			//Pass to the igScroll that it is touch only device 
+			scrollContainer = $("#grid_scroll");
+			scrollContainer.data("igScroll")._bMixedEnvironment = false;
+			
+			//Scroll to bottom
+			scrollContainer.igScroll("option", "scrollTop", 100000);
+			
+			$grid.igGrid("option", "dataSource", newdatasource);
+			equal(scrollContainer.igScroll("option", "scrollTop"), 0, "The scroll position should be at the top after changing the dataSource");
+			table.remove();
+			$.ig.util.isTouch = false;
+		});
 	</script>
 </head>
 <body>
