@@ -1041,7 +1041,7 @@
       <returns returnType="date">			.</returns>
     </method>
     <method name="getSelectedText" inherited="true">
-      <description>エディター内の選択されたテキストを取得します。</description>
+      <description>編集モードでエディターから選択されたテキストを取得します。このメソッドは、keydown または keyup などのキー イベントでエディターにフォーカスがある場合のみ使用できます。このメソッドをエディターにフォーカスがない状態で呼び出した場合、空文字列になる場合があります。</description>
       <codeSamples><![CDATA[ 
         $(".selector").igDatePicker("getSelectedText");
       ]]></codeSamples>
