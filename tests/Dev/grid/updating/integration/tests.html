@@ -446,6 +446,40 @@
 
 		});
 
+		//bug 234239
+		test("Test id deleting a row updates the vertical scrollbar when having virtualization.", function () {
+			var data = [];
+			for (var i = 0; i < 2; i++) {
+				data.push({ ID: i, Name: 'Name 1' });
+			}
+			data.push({ ID: 2, Name: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis commodi, unde aut, facere tempora quibusdam ratione officia itaque! .' });
+
+			$('<table id="grid_234239"></table>').appendTo("#gridContainer").igGrid({
+				width: '400px',
+				height: '200px',
+				rowVirtualization: true,
+				virtualizationMode: 'continuous',
+				autoCommit: true,
+				dataSource: data,
+				primaryKey: 'ID',
+				columns: [
+					{ headerText: "ID", key: "ID", dataType: "number", width: "20%" },
+					{ headerText: "Name", key: "Name", dataType: "string", width: "40%" },
+				],
+				features: [
+					{ name: 'Updating', mode: "cell" }
+				]
+			});
+
+			//container height
+			var h = $("#grid_234239_scrollContainer > div").height();
+			//delete row
+			$("#grid_234239").igGridUpdating("deleteRow", 2);
+
+			ok(h > $("#grid_234239_scrollContainer > div").height(), "When deleting row the container height shoudl be recalculated.");
+			equal($("#grid_234239_scrollContainer > div").height(), $("#grid_234239 > tbody").height(), "Scrollbar height should be equal to content height.");
+		});
+
 		//bug 232372
 		test("Verify that an error is thrown for unsupported scenario: Updating + Virtualization when autoCommit:false.", 2, function () {
 			var errorCount = 0;
