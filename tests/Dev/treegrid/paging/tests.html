@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -56,33 +56,7 @@
 	<script type="text/javascript">
 
 		$(document).ready(function() {
-			var treegrid = $("#treegrid"), o = {},
-				testId_1,
-				testId_2,
-				testId_3,
-				testId_4,
-				testId_5,
-				testId_6,
-				testId_7,
-				testId_8,
-				testId_9,
-				testId_10,
-				testId_11,
-				testId_12,
-				testId_13,
-				testId_14,
-				testId_15,
-				//basic treegrid paging tests 
-				testId_16,
-				testId_17,
-				// Test option renderContextRowFunc
-				testId_18,
-				// treegrid paging integration tests - with filtering and sorting
-				// allLevels
-				testId_19,
-				// rootLevel
-				testId_20,
-				testId_21;
+			var treegrid = $("#treegrid"), o = {};
 			/*  igTreeGrid Integration  */
 			module("igTreeGrid Paging Integration", {
 				setup: function() {
@@ -90,19 +64,13 @@
 					//in this module the creation of the tree grid is in every test, because the options are different it is not possible to combine them
 				},
 				teardown: function () {
-					//treegrid.igTreeGrid("destroy");
+					treegrid.igTreeGrid("destroy");
 				}
 			});
-			testId_1 = "test 1: test paging and records on the last page";
-			testId_2 = "test 2: test paging and column fixing";
-			testId_3 = "test 3: test paging when pagingOnRootRecordsOnly is disabled";
-			testId_4 = "test 4: test paging in hierarchical data source when pagingOnRootRecordsOnly is disabled";
-			testId_5 = "test 5: test paging label changes when collapsing rows";
-			testId_21 = "test 21: test tooltips when editing a record on certain page";
-			
+
 
 			//185605 - Treegrid shows more pages than it actually has
-			test(testId_1, function () {
+			test("test paging and records on the last page", function () {
 				stop();
 				createTreeGrid({
 					features: [
@@ -119,7 +87,7 @@
 				ok(treegrid.find("tbody tr").length !== 0, "there should be some records rendered at the last page");
 			});
 
-			test(testId_3, function() {
+			test("test paging when pagingOnRootRecordsOnly is disabled", function() {
 				var ps = 2,
 					pagerLabel,
 					pageNumber;
@@ -150,7 +118,7 @@
 				verifyPaging("treegrid", 2, 2, 3, flatDS.length);
 			});
 
-			test(testId_4, function() {
+			test("test paging in hierarchical data source when pagingOnRootRecordsOnly is disabled", function() {
 				var ps = 3,
 					pageNumber,
 					pagerLabel,
@@ -179,7 +147,7 @@
 			});
 
 			//bug #188124
-			test(testId_5, function() {
+			test("test paging label changes when collapsing rows", function() {
 				stop();
 				createTreeGrid({
 					features: [
@@ -195,7 +163,8 @@
 			});
 
 			//Bug #229997 - When paging is enabled after editing a value in TreeGrid the tooltip shows incorrect text
-			test(testId_21, function () {
+			test("test tooltips when editing a record on certain page", function () {
+				stop();
 				createTreeGrid({ autoCommit: true, initialExpandDepth: 1, features: [{ name: "Tooltips", visibility: "always" }, { name: "Updating" }, { name: "Paging", mode: "allLevels", pageSize: 5 }] }, false);
 				treegrid.igTreeGridPaging("pageIndex", 1);
 				treegrid.igTreeGridUpdating("updateRow", 11, { firstName: "test" });
@@ -221,13 +190,12 @@
 					o = { name: "Paging", mode: "allLevels" }
 				},
 				teardown: function () {
-					//treegrid.igTreeGrid("destroy");
+					treegrid.igTreeGrid("destroy");
 				}
 			});
 
-			testId_6 = "Use PK as context row key";
-			test(testId_6, function () {
-				var contextRow, handler, id = 'treegrid2';
+			test("Use PK as context row key", function () {
+				var contextRow, handler, id = 'treegrid';
 				stop();
 				createTreeGrid({
 					primaryKey: 'id',
@@ -239,25 +207,20 @@
 						})
 					],
 				}, true, null, null, id);
-				$(document).delegate('#' + id, "igtreegridpagingcontextrowrendered", function check1(evt, ui) {
+				$(document).one("igtreegridpagingcontextrowrendered", '#' + id, function (evt, ui) {
 					contextRow = getContextRow(id);
 					equal(contextRow.text(), 'Root');
-					$(document).undelegate('#' + id, "igtreegridpagingcontextrowrendered");
-					start();
-					$(document).delegate('#' + id, "igtreegridpagingcontextrowrendered", function check2(evt, ui) {
-							equal(contextRow.text(), '0 > 4');
-							$(document).undelegate('#' + id, "igtreegridpagingcontextrowrendered");
-							start();
-						});
-						$('#' + id).igTreeGridPaging("pageIndex", 1);
-						stop();
+					$(document).one("igtreegridpagingcontextrowrendered", '#' + id, function (evt, ui) {
+						equal(contextRow.text(), '0 > 4');
+						start();
+					});
+					$('#' + id).igTreeGridPaging("pageIndex", 1);
 				});
 				stop();
 			});
 
-			testId_7 = "Set up breadcrumbKey option";
-			test(testId_7, function () {
-				var contextRow, handler, id = 'treegrid2';
+			test("Set up breadcrumbKey option", function () {
+				var contextRow, handler, id = 'treegrid';
 				stop();
 				createTreeGrid({
 					primaryKey: 'id',
@@ -270,25 +233,20 @@
 						})
 					],
 				}, true, null, null, id);
-				$(document).delegate('#' + id, "igtreegridpagingcontextrowrendered", function check1(evt, ui) {
+				$(document).one("igtreegridpagingcontextrowrendered", '#' + id, function (evt, ui) {
 					contextRow = getContextRow(id);
 					equal(contextRow.text(), 'Root');
-					$(document).undelegate('#' + id, "igtreegridpagingcontextrowrendered");
-					start();
-					$(document).delegate('#' + id, "igtreegridpagingcontextrowrendered", function check2(evt, ui) {
+					$(document).one("igtreegridpagingcontextrowrendered", '#' + id, function (evt, ui) {
 						equal(contextRow.text(), 'Project Plan > Collect a feedback');
-						$(document).undelegate('#' + id, "igtreegridpagingcontextrowrendered");
 						start();
 					});
 					$('#' + id).igTreeGridPaging("pageIndex", 1);
-					stop();
 				});
 				stop();
 			});
 
-			testId_8 = "Test breadcrumbDelimiter option";
-			test(testId_8, function () {
-				var contextRow, handler, id = 'treegrid2';
+			test("Test breadcrumbDelimiter option", function () {
+				var contextRow, handler, id = 'treegrid';
 				stop();
 				createTreeGrid({
 					primaryKey: 'id',
@@ -302,25 +260,20 @@
 						})
 					],
 				}, true, null, null, id);
-				$(document).delegate('#' + id, "igtreegridpagingcontextrowrendered", function check1(evt, ui) {
+				$(document).one("igtreegridpagingcontextrowrendered", '#' + id, function (evt, ui) {
 					contextRow = getContextRow(id);
 					equal(contextRow.text(), 'Root');
-					$(document).undelegate('#' + id, "igtreegridpagingcontextrowrendered");
-					start();
-					$(document).delegate('#' + id, "igtreegridpagingcontextrowrendered", function check2(evt, ui) {
+					$(document).one("igtreegridpagingcontextrowrendered", '#' + id, function (evt, ui) {
 						equal(contextRow.text(), 'Project Plan ibn Collect a feedback');
-						$(document).undelegate('#' + id, "igtreegridpagingcontextrowrendered");
 						start();
 					});
 					$('#' + id).igTreeGridPaging("pageIndex", 1);
-					stop();
 				});
 				stop();
 			});
 
-			testId_9 = "Test contextRowRootText option";
-			test(testId_9, function () {
-				var contextRow, handler, id = 'treegrid2';
+			test("Test contextRowRootText option", function () {
+				var contextRow, handler, id = 'treegrid';
 				stop();
 				createTreeGrid({
 					primaryKey: 'id',
@@ -334,22 +287,19 @@
 						})
 					],
 				}, true, null, null, id);
-				$(document).delegate('#' + id, "igtreegridpagingcontextrowrendered", function check1(evt, ui) {
+				$(document).one("igtreegridpagingcontextrowrendered", '#' + id, function (evt, ui) {
 					contextRow = getContextRow(id);
 					equal(contextRow.text(), 'I am Groot!');
-					$(document).undelegate('#' + id, "igtreegridpagingcontextrowrendered");
 					start();
 				});
 				stop();
 			});
 
-			testId_10 = "Test contextRowLoadingText option";
-			test(testId_10, function () {
-				var contextRow, handler, id = 'treegrid2', tmpRowsToShowLoadingMessage;
+			test("Test contextRowLoadingText option", function () {
+				var contextRow, handler, id = 'treegrid', tmpRowsToShowLoadingMessage;
 				tmpRowsToShowLoadingMessage = $.ui.igTreeGridPaging.prototype.rowsToShowLoadingMessage;
 				$.ui.igTreeGridPaging.prototype.rowsToShowLoadingMessage = 0;
 				stop();
-				
 				createTreeGrid({
 					primaryKey: 'id',
 					width: '800px',
@@ -367,9 +317,8 @@
 				equal(contextRow.text(), 'Reloading...');
 			});
 
-			testId_11 = "Test creating row with getContextRow method";
-			test(testId_11, function () {
-				var contextRow, handler, id = 'treegrid2';
+			test("Test creating row with getContextRow method", function () {
+				var contextRow, handler, id = 'treegrid';
 				stop();
 				createTreeGrid({
 					primaryKey: 'id',
@@ -389,9 +338,8 @@
 				equal(contextRow.length, 1, 'The context row is not rendered!');
 			});
 
-			testId_12 = "Test creating row's span with getContextRowTextArea method";
-			test(testId_12, function () {
-				var contextRow, handler, id = 'treegrid2';
+			test("Test creating row's span with getContextRowTextArea method", function () {
+				var contextRow, handler, id = 'treegrid';
 				stop();
 				createTreeGrid({
 					primaryKey: 'id',
@@ -403,20 +351,18 @@
 						})
 					],
 				}, true, null, null, id);
-				$(document).delegate('#' + id, "igtreegridpagingcontextrowrendered", function (evt, ui) {
+				$(document).one("igtreegridpagingcontextrowrendered", '#' + id, function (evt, ui) {
 					contextRow = getContextRow(id);
 					contextRow.find('.ui-igtreegrid-contextrow-content').remove();
 					$('#' + id).igTreeGridPaging('getContextRowTextArea');
 					equal(contextRow.find('.ui-igtreegrid-contextrow-content').length, 1, 'The context row is not rendered!');
-					$(document).undelegate('#' + id, "igtreegridpagingcontextrowrendered");
 					start();
 				});
 				stop();
 			});
 
-			testId_13 = "Get row with getContextRow method";
-			test(testId_13, function () {
-				var contextRow, handler, id = 'treegrid2';
+			test("Get row with getContextRow method", function () {
+				var contextRow, handler, id = 'treegrid';
 				stop();
 				createTreeGrid({
 					primaryKey: 'id',
@@ -433,9 +379,8 @@
 				equal(contextRow[0].tagName, 'TR', 'The context row is not rendered!');
 			});
 
-			testId_14 = "Get breadcrumb span with getContextRowTextArea method";
-			test(testId_14, function () {
-				var contextRow, handler, id = 'treegrid2';
+			test("Get breadcrumb span with getContextRowTextArea method", function () {
+				var contextRow, handler, id = 'treegrid';
 				stop();
 				createTreeGrid({
 					primaryKey: 'id',
@@ -447,7 +392,7 @@
 						})
 					],
 				}, true, null, null, id);
-				$(document).delegate('#' + id, "igtreegridpagingcontextrowrendered", function (evt, ui) {
+				$(document).one("igtreegridpagingcontextrowrendered", '#' + id, function (evt, ui) {
 					contextRow = getContextRow(id);
 					$('#' + id).igTreeGridPaging('getContextRowTextArea');
 					equal(contextRow.find('.ui-igtreegrid-contextrow-content').length, 1, 'The context row is not rendered!');
@@ -456,10 +401,10 @@
 				stop();
 			});
 
-			testId_15 = "Test parent context row";
-			test(testId_15, function () {
-				var contextRow, handler, id = 'treegrid2', i, contextRowCells,
+			test("Test parent context row", function () {
+				var contextRow, handler, id = 'treegrid', i, contextRowCells,
 					parentRow = ['0', 'Project Plan', '6/2/2014', '8/22/2014', '60d', '32%'];
+				stop();
 				createTreeGrid({
 					primaryKey: 'id',
 					width: '800px',
@@ -470,24 +415,18 @@
 						})
 					],
 				}, true, null, null, id);
-				$(document).delegate('#' + id, "igtreegridpagingcontextrowrendered", function check1(evt, ui) {
-					$(document).undelegate('#' + id, "igtreegridpagingcontextrowrendered");
-					start();
-					$(document).delegate('#' + id, "igtreegridpagingcontextrowrendered", function check2(evt, ui) {
-						setTimeout(function () {
-							contextRow = getContextRow(id);
-							contextRowCells = contextRow.find('td');
-							equal(contextRowCells.length, parentRow.length, 'length');
-							for (i = 0; i < contextRowCells.length; i++) {
-								equal(contextRowCells.eq(i).text(), parentRow[i]);
-							}
-							$(document).undelegate('#' + id, "igtreegridpagingcontextrowrendered");
-							start();
-						}, 500);
-					});
-					$('#' + id).igTreeGridPaging("pageIndex", 1);
-					stop();
+				$(document).one("igtreegridpagingcontextrowrendered", '#' + id, function (evt, ui) {
+					setTimeout(function () {
+						contextRow = getContextRow(id);
+						contextRowCells = contextRow.find('td');
+						equal(contextRowCells.length, parentRow.length, 'length');
+						for (i = 0; i < contextRowCells.length; i++) {
+							equal(contextRowCells.eq(i).text(), parentRow[i]);
+						}
+						start();
+					}, 500);
 				});
+				$('#' + id).igTreeGridPaging("pageIndex", 1);
 				stop();
 			});
 
@@ -501,14 +440,10 @@
 					//treegrid.igTreeGrid("destroy");
 				}
 			});
-			testId_16 = "Mode: 'rootLevelOnly'";
-			testId_17 = "Mode: 'allLevels'";
-			testId_18 = "Test option renderContextRowFunc";
-			testId_19 = "Apply filtering and sorting when mode is allLevels";
-			testId_20 = "Apply filtering and sorting when mode is rootLevelOnly";
-			test(testId_16, function () {
+
+			test("Mode: 'rootLevelOnly'", function () {
 				// basic testing for grid with paging mode: "rootLevelOnly"
-				var gridId = "treegrid_basic",
+				var gridId = "treegrid",
 					$grid, pageSize = 3;
 				stop();
 				createTreeGrid({
@@ -523,7 +458,6 @@
 				// all records are expanded
 				ok($grid.find(">tbody>tr[aria-level!=0]:visible").length > 0, "Child records should be rendered as well");
 				// collapse record and check whether  paging label/index/dropdown are not changed
-				stop();
 				$grid.igTreeGrid("collapseRow", 0, function () {
 					verifyPaging(gridId, 1, 3, 1, 4);
 					start();
@@ -543,11 +477,12 @@
 					equal($grid.find(">tbody>tr").length, "1", "Test whether only first root record is visible and expansion state is persisted");
 					ok(!isRowExpanded($grid.find(">tbody>tr:first")), "Test whether the root record is collapsed");
 				});
-
+				stop();
 			});
-			test(testId_17, function () {
+
+			test("Mode: 'allLevels'", function () {
 				// basic testing for grid with paging mode: "allLevels"
-				var gridId = "treegrid_basic",
+				var gridId = "treegrid",
 					$grid, pageSize = 5;
 				stop();
 				createTreeGrid({
@@ -558,15 +493,13 @@
 					],
 					width: 600
 				}, undefined, undefined, undefined, gridId);
-
+			
 				stop();
-
+			
 				setTimeout(function () {
-					start();
-
+			
 					equal($("#" + gridId + ">tbody>tr").length, pageSize, "Count of records should be " + pageSize);
 					$grid = $("#" + gridId);
-					stop();
 					$grid.igTreeGrid("collapseRow", 0, function () {
 						verifyPaging(gridId, 1, 5, 1, 15);
 						// go to the last page
@@ -586,7 +519,7 @@
 			/*  //igTreeGridPaging basic tests */
 
 			/* igTreeGrid Paging test option renderContextRowFunc */
-			test(testId_18, function () {
+			test("Test option renderContextRowFunc", function () {
 				var ps = 2, htmlBrCrmb = '', gridId = 'treegrid',
 					pagerLabel,
 					pageNumber,
@@ -645,16 +578,17 @@
 					//in this module the creation of the tree grid is in every test, because the options are different it is not possible to combine them
 				},
 				teardown: function () {
-					//treegrid.igTreeGrid("destroy");
+					treegrid.igTreeGrid("destroy");
 				}
 			});
-			test(testId_19, function () {
+
+			test("Apply filtering and sorting when mode is allLevels", function () {
 				// test filtering and sorting
 				// apply filtering EmployeeID > 1
 				// go to last page
 				// sort EmployeeID desc
 				// go to first page
-				var gridId = "treegrid_basic",
+				var gridId = "treegrid",
 					$grid, pageSize = 5, trs, attrChecks;
 				stop();
 				createTreeGrid({
@@ -682,12 +616,13 @@
 								($(trs[pageSize - 1]).attr("data-id") === "21")
 				ok(attrChecks, "Check attribute data-id for the first and last record.");
 			});
-			test(testId_20, function () {
+
+			test("Apply filtering and sorting when mode is rootLevelOnly", function () {
 				// test filtering and sorting when paging mode is rootLevelOnly
 				// apply filtering for EmployeeID > 1
 				// go to the last page
 				// apply sorting DESC for EmployeeID
-				var gridId = "treegrid_basic",
+				var gridId = "treegrid",
 					$grid, pageSize = 2, trs, attrChecks;
 				stop();
 				createTreeGrid({
@@ -720,7 +655,7 @@
 			});
 
 			//185609 - When renderExpandColumn, ColumnFixing and Paging are enabled then going to the second page desyncronize the row heights
-			test(testId_2, function () {
+			test("test 2: test paging and column fixing", function () {
 				var ps = 2,
 					pagerLabel,
 					pageNumber;
@@ -734,12 +669,10 @@
 					//expand column should be in the fixed area
 					width: 600
 				});
-				stop();
 				setTimeout(function () {
-					start();
 					//only records from the first level should be taken into account, acording to the currect grid settings
 					equal(treegrid.find("tbody tr[aria-level='0']").length, ps, "Page size is not correct");
-
+			
 					pagerLabel = "1 - " + ps + " of " + flatDS.filter(function (element) {
 						return element.PID == -1
 					}).length + " records";
@@ -748,19 +681,15 @@
 
 					//go to second page
 					treegrid.igTreeGridPaging("pageIndex", 1);
-
-					stop();
-
 					setTimeout(function () {
-						start();
 						equal(treegrid.find("tbody tr[aria-level='0']").length, ps, "Page size is not correct");
-
+			
 						pageNumber = treegrid.igTreeGridPaging("pageIndex") + 1;
 						pagerLabel = pageNumber * ps - (ps - 1) + " - " + pageNumber * ps +
 							" of " + flatDS.filter(function (element) { return element.PID == -1 }).length + " records";
 						equal($("#treegrid_pager_label").text(),
 							pagerLabel, "Pager label is correct");
-
+			
 						//verify are row heights syncronized
 						treegrid.find("tbody tr").each(function (index, element) {
 							equal($(element).position().top,
@@ -770,9 +699,10 @@
 								$("#treegrid_container tbody tr:eq(" + index + ")").outerHeight(),
 								"The height of the fixed and unfixed rows");
 						});
+						start();
 					}, 1000);
-
 				}, 500);
+				stop();
 			});
 			/* //igTreeGrid Paging test with filtering and sorting */
 
@@ -788,11 +718,7 @@
 		<ol id="qunit-tests"></ol>
 	</div>
 	<div id="container" style="float: left;">
-		<h2>Paging with mode:rootLevel</h2>
-		<table id="treegrid_basic"></table>
-		<hr />
 		<table id="treegrid"></table>
-		<table id="treegrid2"></table>
 	</div>
 </body>
 </html>
