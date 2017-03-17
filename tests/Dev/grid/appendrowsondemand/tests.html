@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 
-    <link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
-    <link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.tree.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
-    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.tree.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
     <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
@@ -31,7 +31,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
@@ -1056,21 +1056,114 @@
 		}
 
 		function runAppendRowsOnDemandWithHidingTests() {
-		    test("Bug #231273 - AppendRowsOnDemand duplicates rows when the \"Load more data\" button is clicked  for the second time after hiding column.", function () {
-		        // load data
-		        $("#grid1_loadMoreButton").click();
-		        equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
-		        // hide Name column
-		        $(document).delegate("#grid1", "iggridhidingcolumnhidden", function check1(evt, ui) {
-                    // currentChunkIndex should not reset to 0
-		            equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
-		            $(document).undelegate("#grid1", "iggridhidingcolumnhidden");
-		            start();
-		        });
-		        stop();
-		        $("#grid1_Name div.ui-iggrid-indicatorcontainer span.ui-iggrid-hiding-indicator").click();
-		        
-		    });
+			test("Bug #231273 - AppendRowsOnDemand duplicates rows when the \"Load more data\" button is clicked  for the second time after hiding column.", function () {
+				// load data
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+				// hide Name column
+				$(document).delegate("#grid1", "iggridhidingcolumnhidden", function check1(evt, ui) {
+					// currentChunkIndex should not reset to 0
+					equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+					$(document).undelegate("#grid1", "iggridhidingcolumnhidden");
+					start();
+				});
+				stop();
+				$("#grid1_Name div.ui-iggrid-indicatorcontainer span.ui-iggrid-hiding-indicator").click();
+				
+			});
+		}
+
+		function runAppendRowsOnDemandWithUpdatingTests() {
+			test("testDeletingRowsAutoCommitTrue", function () {
+				var $grid = $("#grid1");
+				$grid.igGridUpdating("deleteRow", 1);
+				equal($grid.igGrid("allRows").length, 5);
+				equal($grid.data("igGrid").dataSource.dataView().length, 5);
+				equal($grid.igGrid("allTransactions").length, 1);
+				equal($grid.igGrid("pendingTransactions").length, 0);
+				$grid.igGridUpdating("deleteRow", 4);
+				equal($grid.igGrid("allRows").length, 5);
+				equal($grid.igGrid("allTransactions").length, 2);
+				equal($grid.igGrid("pendingTransactions").length, 0);
+				equal($grid.data("igGrid").dataSource.dataView().length, 5);
+				// load data
+				$grid.data("igGrid").container().find(".ui-iggrid-loadmorebutton>input").click();
+				equal($grid.igGrid("allRows").length, 10);
+				equal($grid.data("igGrid").dataSource.dataView().length, 10);
+				equal($grid.igGrid("allTransactions").length, 2);
+				equal($grid.igGrid("pendingTransactions").length, 0);
+			});
+
+			test("testDeletingRowsAutoCommitFalse", function () {
+				var $grid = $("#grid2");
+				$grid.igGridUpdating("deleteRow", 1);
+				equal($grid.igGrid("allRows").length, 5);
+				equal($grid.igGrid("allTransactions").length, 1);
+				equal($grid.igGrid("pendingTransactions").length, 1);
+				$grid.igGridUpdating("deleteRow", 4);
+				equal($grid.igGrid("allRows").length, 5);
+				// load data
+				$grid.data("igGrid").container().find(".ui-iggrid-loadmorebutton>input").click();
+				equal($grid.igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+				equal($grid.igGrid("allRows").length, 10);
+				equal($grid.data("igGrid").dataSource.dataView().length, 10);
+				$grid.igGrid("commit");
+				equal($grid.igGrid("allRows").length, 10);
+				equal($grid.data("igGrid").dataSource.dataView().length, 10);
+				equal($grid.igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+			});
+
+			test("testAddingRowsAutoCommitTrue", function () {
+				var $grid = $("#grid1");
+				$grid.igGridUpdating("addRow", { ProductID: 1000, Name: "Name1", ProductNumber: "Number1", Color: "red", SafetyStockLevel: "1000", StandardCost: 10 });
+				equal($grid.igGrid("allRows").length, 5);
+				equal($grid.igGrid("allTransactions").length, 1);
+				equal($grid.igGrid("pendingTransactions").length, 0);
+				equal($grid.data("igGrid").dataSource.dataView().length, 5);
+				equal($grid.data("igGrid").dataSource.data()[$grid.data("igGrid").dataSource.data().length - 1].ProductID, 1000);
+			});
+
+			test("testAddingRowsAutoCommitFalse", function () {
+				var $grid = $("#grid2");
+				$grid.igGridUpdating("addRow", { ProductID: 1000, Name: "Name1", ProductNumber: "Number1", Color: "red", SafetyStockLevel: "1000", StandardCost: 10 });
+				equal($grid.igGrid("allRows").length, 6);
+				equal($grid.igGrid("allTransactions").length, 1);
+				equal($grid.igGrid("pendingTransactions").length, 1);
+				equal($grid.data("igGrid").dataSource.dataView().length, 5);
+				$grid.igGrid("commit");
+				equal($grid.igGrid("allRows").length, 5);
+				equal($grid.data("igGrid").dataSource.dataView().length, 5);
+				equal($grid.igGrid("allTransactions").length, 1);
+				equal($grid.igGrid("pendingTransactions").length, 0);
+				equal($grid.data("igGrid").dataSource.data()[$grid.data("igGrid").dataSource.data().length - 1].ProductID, 1000);
+			});
+			test("testAddingRowsAutoCommitTrueEmptyDs", function () {
+				var $grid = $("#grid1");
+				$grid.data("igGrid").container().find(".ui-iggrid-loadmorebutton>input").click();
+				equal($grid.igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+				$grid.igGrid("option", "dataSource", []);
+				equal($grid.igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+				$grid.igGridAppendRowsOnDemand("option", "chunkSize", 2);
+				$grid.igGridUpdating("addRow", { ProductID: 1000, Name: "Name1", ProductNumber: "Number1", Color: "red", SafetyStockLevel: "1000", StandardCost: 10 });
+				equal($grid.data("igGrid").dataSource.dataView().length, 1);
+				$grid.igGridUpdating("addRow", { ProductID: 1001, Name: "Name2", ProductNumber: "Number2", Color: "red", SafetyStockLevel: "1000", StandardCost: 10 });
+				equal($grid.data("igGrid").dataSource.dataView().length, 2);
+				$grid.igGridUpdating("addRow", { ProductID: 1002, Name: "Name3", ProductNumber: "Number3", Color: "red", SafetyStockLevel: "1000", StandardCost: 10 });
+				equal($grid.igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+				equal($grid.data("igGrid").dataSource.dataView().length, 2);
+				$grid.data("igGrid").container().find(".ui-iggrid-loadmorebutton>input").click();
+				equal($grid.igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+				equal($grid.data("igGrid").dataSource.dataView().length, 3);
+				$grid.igGridUpdating("addRow", { ProductID: 1003, Name: "Name4", ProductNumber: "Number4", Color: "red", SafetyStockLevel: "1000", StandardCost: 10 });
+				equal($grid.data("igGrid").dataSource.dataView().length, 4);
+				equal($grid.igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+				$grid.igGridUpdating("deleteRow", 1000);
+				$grid.igGridUpdating("deleteRow", 1001);
+				equal($grid.igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+				$grid.igGridUpdating("deleteRow", 1002);
+				$grid.igGridUpdating("deleteRow", 1003);
+				equal($grid.igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+			});
 		}
 
 		module("Basic AppendRowsOnDemand Tests", {
@@ -1895,45 +1988,120 @@
 		runRemoteARODIntegarionWithLocalSortingAndFilteringTests();
 
 		module("AppendRowsOnDemand with Hiding Tests", {
-		    setup: function () {
-		        //pause testing until grid is rendered
-		        stop();
-		        $('<table id="grid1"></table>').appendTo(document.body).igGrid({
-		            dataSource: adventureWorks,
-		            width: 600,
-		            height: 500,
-		            autoGenerateColumns: false,
-		            columns: [
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					dataSource: adventureWorks,
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					columns: [
 						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
 						{ headerText: "Product Name", key: "Name", dataType: "string" },
 						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
 						{ headerText: "Color", key: "Color", dataType: "string" },
 						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
 						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
-		            ],
-		            features: [
+					],
+					features: [
 						{
-						    name: "AppendRowsOnDemand",
-						    type: "local",
-						    loadTrigger: "button",
-						    chunkSize: 5
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "button",
+							chunkSize: 5
 						},
-                        {
-                            name: "Hiding"
-                        }
-		            ],
-		            rendered: function () {
-		                //resume testing
-		                start();
-		            }
-		        });
-		    },
-		    teardown: function () {
-		        $("#grid1").igGrid('destroy').remove();
-		    }
+						{
+							name: "Hiding"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+			}
 		});
 
 		runAppendRowsOnDemandWithHidingTests();
+
+		module("AppendRowsOnDemand with Updating Tests", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop(); stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					dataSource: $.extend([], adventureWorks),
+					width: 600,
+					height: 500,
+					primaryKey: "ProductID",
+					autoCommit: true,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Updating"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
+					dataSource: $.extend([], adventureWorks),
+					width: 600,
+					height: 500,
+					primaryKey: "ProductID",
+					autoCommit: false,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Updating"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+				$("#grid2").igGrid('destroy').remove();
+			}
+		});
+
+		runAppendRowsOnDemandWithUpdatingTests();
 
 		module("AppendRowsOnDeman Bug Automation Tests", {
 			teardown: function () {

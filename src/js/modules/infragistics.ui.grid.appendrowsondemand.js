@@ -471,8 +471,7 @@
 
 			if (success === true) {
 				currentPage = this.grid.dataSource.dataView()
-					.slice(this.grid.dataSource.settings.paging.pageIndex *
-					this.grid.dataSource.settings.paging.pageSize);
+					.slice(this.grid.allRows().length);
 			}
 			this._requestPending = false;
 			this.grid.dataSource.settings.paging.pageIndex = 0;
@@ -591,6 +590,39 @@
 		_hidingFinishing: function () {
 			this._keepCurrentChunkIndex = true;
 		},
+		_gridCommit: function () {
+			this._keepCurrentChunkIndex = true;
+			this.grid.dataSource._dataView = this.grid.dataSource.data().slice(0,
+				(this.options.currentChunkIndex + 1) * this.options.chunkSize);
+		},
+		_internalRowDeleted: function () {
+			var record = this.grid.dataSource.data()[ this.grid.dataSource.dataView().length ];
+			if (this.options.type === "remote") {
+				return;
+			}
+
+			if (record) {
+				this._pushRecordIntoView(record);
+			}
+			this.options.currentChunkIndex = Math.min(this.options.currentChunkIndex,
+				Math.max(
+					Math.ceil(this.grid.dataSource.data().length / this.options.chunkSize) - 1,
+					0));
+		},
+		_internalRowAdded: function (row) {
+			/*
+			Removes the new row from the DOM and from the data view, because the row is already at the end of the data and will be visualized when the user reaches the end
+			*/
+			var updating = this.grid.element.data("igGridUpdating");
+			if (this.grid.options.autoCommit === true) {
+				if ((this.grid.dataSource.dataView().length > this.options.chunkSize) &&
+					(this.grid.dataSource.dataView().length % this.options.chunkSize) !== 0) {
+					this.grid.dataSource.dataView().pop();
+					row = updating._combineRowElements(row.row);
+					row.remove();
+				}
+			}
+		},
 		_syncCurrentChunkIndex: function () {
 			if ((this.options.type === "remote") &&
 				(this.grid.dataSource.settings.filtering.type === "local")) {
@@ -602,6 +634,10 @@
 				}
 				this._keepCurrentChunkIndex = true;
 			}
+		},
+		_pushRecordIntoView: function (record) {
+			this.grid.renderNewRow(record);
+			this.grid.dataSource.dataView().push(record);
 		},
 		nextChunk: function () {
 			/*Loads the next chunk of data.
