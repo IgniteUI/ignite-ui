@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8">
@@ -1280,7 +1280,6 @@
 						{ name: "ColumnFixing" }
 					]
 				});
-				//	stop();
 				$("#treegrid").igTreeGridColumnFixing("fixColumn", "employeeID");
 				$("#treegrid_fixed tbody tr:first span.ui-igcheckbox-normal").click();
 				verifyRowNotSelected($("#treegrid_fixed tbody tr:first"));
@@ -1305,7 +1304,6 @@
 				equal($("#treegrid_fixed tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
 					"4.2.3.2.1",
 					"The last row selector number is '4.2.3.2.1'");
-				start();
 			});
 
 			testName = "test selecting a row does not mark its checkbox in tri state mode with paging";
@@ -1860,7 +1858,7 @@
 			});
 
 			//bug 219952
-			test("Test if expanding action is  consistent when there is selection and it applies activation to the expansion indicator cell when there is virtualization", function () {
+			test("Test if expanding action is consistent when there is selection and it applies activation to the expansion indicator cell when there is virtualization", function () {
 				stop();
 				createTreeGrid({
 					features: [
@@ -2101,6 +2099,7 @@
 			mouseUp.originalEvent.preventDefault = function () { };
 			mouseDown.originalEvent.originalTarget = mouseUp.originalEvent.originalTarget = element;
 			mouseDown.target = mouseUp.target = element;
+			mouseDown.isSimulated = true;
 
 			pointerDown.target = element;
 			pointerUp.target = element;
