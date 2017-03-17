@@ -822,6 +822,8 @@
 					columns: $.extend(true, [], cols)
 				});
 				cols.pop();
+				//when columns are set rendered event is fired, which applies additional start()
+				stop();
 				treegrid.igTreeGrid("option", "columns", $.extend(true, [], cols));
 
 				$.each(treegrid.igTreeGrid("container").find("thead tr[data-header-row] th"), function (index) {
@@ -848,6 +850,7 @@
 					columns: $.extend(true, [], cols)
 				});
 				cols.pop();
+				stop();
 				treegrid.igTreeGrid("option", "columns", $.extend(true, [], cols));
 
 				equal(treegrid.igTreeGrid("container").find("thead tr[data-header-row] th[data-skip='true']").length,
@@ -868,7 +871,7 @@
 
 			//Bug #229993 - Tooltip is incorrect for newly added child row in tree grid
 			test(testId_232, function () {
-				
+				stop();
 				createTreeGrid({ autoCommit: true, initialExpandDepth: 1, features: [{ name: "Tooltips", visibility: "always" }, { name: "Updating" }] }, false);
 				treegrid.igTreeGridUpdating("addChild", { employeeID: 22, firstName: "Tsanna", lastName: "Belcheva" }, 7);
 
