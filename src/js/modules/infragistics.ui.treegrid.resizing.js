@@ -53,7 +53,7 @@
 		destroy: function () {
 		/*
 		```
-			$(".selector").igTreeGridResizing("destroy");
+			$(".selector").%%WidgetName%%("destroy");
 		```
 		*/
 			$.ui.igGridResizing.prototype.destroy.apply(this, arguments);

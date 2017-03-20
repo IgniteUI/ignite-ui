@@ -46,7 +46,7 @@
 			/* type="bool" Specifies whether to enable or disable adding children to rows.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features:	[
 						{
 							name:	"Updating",
@@ -56,17 +56,17 @@
 				});
 
 				//Get
-				var	addChild	=	$(".selector").igTreeGridUpdating("option",	"enableAddChild");
+				var	addChild	=	$(".selector").%%WidgetName%%("option",	"enableAddChild");
 
 				//Set
-				$(".selector").igTreeGridUpdating("option",	"enableAddChild",	false);
+				$(".selector").%%WidgetName%%("option",	"enableAddChild",	false);
 			```
 			*/
 			enableAddChild: true,
 			/* type="string" Specifies the add child tooltip text.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features:	[
 						{
 							name:	"Updating",
@@ -76,17 +76,17 @@
 				});
 
 				//Get
-				var	childTooltip	=	$(".selector").igTreeGridUpdating("option",	"addChildTooltip");
+				var	childTooltip	=	$(".selector").%%WidgetName%%("option",	"addChildTooltip");
 
 				//Set
-				$(".selector").igTreeGridUpdating("option",	"addChildTooltip",	"Add	a	row	here");
+				$(".selector").%%WidgetName%%("option",	"addChildTooltip",	"Add	a	row	here");
 			```
 			*/
 			addChildTooltip: null,
 			/* type="string" Specifies the label of the add child button in touch environment.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features:	[
 						{
 							name:	"Updating",
@@ -96,10 +96,10 @@
 				});
 
 				//Get
-				var	childButtonLabel	=	$(".selector").igTreeGridUpdating("option",	"addChildButtonLabel");
+				var	childButtonLabel	=	$(".selector").%%WidgetName%%("option",	"addChildButtonLabel");
 
 				//Set
-				$(".selector").igTreeGridUpdating("option",	"addChildButtonLabel",	"add child");
+				$(".selector").%%WidgetName%%("option",	"addChildButtonLabel",	"add child");
 			```
 			*/
 			addChildButtonLabel: null

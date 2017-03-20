@@ -47,7 +47,7 @@
 			/* type="number" specifies from which data bound level to be applied sorting - 0 is the first level
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%%ParentWidgetName%%({
 					features : [
 						{
 							name : "Sorting",
@@ -57,14 +57,14 @@
 				});
 
 				//Get
-				var fromLevel = $(".selector").igTreeGridSorting("option", "fromLevel");
+				var fromLevel = $(".selector").%%WidgetName%%("option", "fromLevel");
 			```
 			*/
 			fromLevel: 0,
 			/* type="number" specifies to which data bound level to be applied sorting - if -1 sorting should be applied to the last data bound level
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
 							name : "Sorting",
@@ -74,7 +74,7 @@
 				});
 
 				//Get
-				var toLevel = $(".selector").igTreeGridSorting("option", "toLevel");
+				var toLevel = $(".selector").%%WidgetName%%("option", "toLevel");
 			```
 			*/
 			toLevel: -1

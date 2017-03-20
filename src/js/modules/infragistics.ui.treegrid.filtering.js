@@ -55,7 +55,7 @@
 				/* type="string" the property in the response that will hold the total number of records in the data source
 				```
 					//Initialize
-					$(".selector").igTreeGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -65,13 +65,13 @@
 					});
 
 					//Get
-					var recordCountKey = $(".selector").igTreeGridFiltering("option", "recordCountKey");
+					var recordCountKey = $(".selector").%%WidgetName%%("option", "recordCountKey");
 				```
 				*/
 				recordCountKey: null,
 				/* type="number" specifies from which data bound level to be applied filtering - 0 is the first level
 				```
-					$(".selector").igTreeGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -81,13 +81,13 @@
 					});
 
 					//Get
-					var fromLevel = $(".selector").igTreeGridFiltering("option", "fromLevel");
+					var fromLevel = $(".selector").%%WidgetName%%("option", "fromLevel");
 				```
 				*/
 				fromLevel: 0,
 				/* type="number" specifies to which data bound level to be applied filtering - if -1 filtering should be applied to the last data bound level
 				```
-					$(".selector").igTreeGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -97,13 +97,13 @@
 					});
 
 					//Get
-					var toLevel = $(".selector").igTreeGridFiltering("option", "toLevel");
+					var toLevel = $(".selector").%%WidgetName%%("option", "toLevel");
 				```
 				*/
 				toLevel: -1,
 				/* type="showWithAncestors|showWithAncestorsAndDescendants" If displayMode is showWithAncestorsAndDescendants, show all records that match filtering conditions and their child records, even if child records don"t match filtering conditions. If displayMode is showWithAncestors show only those records that match filtering conditions and do not show child records(if any) that don"t match filtering conditions
 				```
-					$(".selector").igTreeGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -113,7 +113,7 @@
 					});
 
 					//Get
-					var displayMode = $(".selector").igTreeGridFiltering("option", "displayMode");
+					var displayMode = $(".selector").%%WidgetName%%("option", "displayMode");
 				```
 				*/
 				displayMode: "showWithAncestors",
@@ -122,7 +122,7 @@
 				This is used mainly for internal purposes.
 				```
 					//Initialize
-					$(".selector").igTreeGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features: [
 							{
 								name : "Filtering",
@@ -132,7 +132,7 @@
 					});
 
 					//Get
-					var matchFiltering = $(".selector").igTreeGridFiltering("option", "matchFiltering");
+					var matchFiltering = $(".selector").%%WidgetName%%("option", "matchFiltering");
 				```
 				*/
 				matchFiltering: "__matchFiltering",

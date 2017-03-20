@@ -83,7 +83,7 @@
 				});
 
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						contextRowRendering: function (evt, ui) { ... }
@@ -124,7 +124,7 @@
 				});
 
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features: [{
 						name: "Paging",
 						contextRowRendered: function (evt, ui) { ... }
@@ -138,7 +138,7 @@
 			/* type="rootLevelOnly|allLevels" Sets gets paging mode.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
 							name : "Paging",
@@ -148,7 +148,7 @@
 				});
 
 				//Get
-				var mode = $(".selector").igTreeGridPaging("option", "mode");
+				var mode = $(".selector").%%WidgetName%%("option", "mode");
 			```
 			rootLevelOnly type="string" Only pages records at the root of the tree grid are displayed.
 			allLevels type="string" includes all visible records in paging.*/
@@ -156,7 +156,7 @@
 			/* type="none|parent|breadcrumb" When data flows to the next page there are a couple of different modes that can help communicate the context of a leaf level row. When mode option is "rootLevelOnly" then the context row always shows the value of the contextRowRootText option.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
 							name : "Paging",
@@ -166,10 +166,10 @@
 				});
 
 				//Get
-				var mode = $(".selector").igTreeGridPaging("option", "contextRowMode");
+				var mode = $(".selector").%%WidgetName%%("option", "contextRowMode");
 
 				//Set
-				$(".selector").igTreeGridPaging("option", "contextRowMode", "parent");
+				$(".selector").%%WidgetName%%("option", "contextRowMode", "parent");
 			```
 			none type="string" Does not render the contextual row
 			parent type="string" Renders a read-only representation of the immediate parent row
@@ -179,7 +179,7 @@
 			/* type="string" Sets/gets the text message shown while loading content of the context row(while processing breadcrumb/immediate parent row). It is set via $.html(). If set to null loading message is not shown.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
 							name : "Paging",
@@ -190,17 +190,17 @@
 				});
 
 				//Get
-				var loadingText = $(".selector").igTreeGridPaging("option", "contextRowLoadingText");
+				var loadingText = $(".selector").%%WidgetName%%("option", "contextRowLoadingText");
 
 				//Set
-				$(".selector").igTreeGridPaging("option", "contextRowLoadingText", "Loading context row");
+				$(".selector").%%WidgetName%%("option", "contextRowLoadingText", "Loading context row");
 			```
 			*/
 			contextRowLoadingText: $.ig.TreeGridPaging.locale.contextRowLoadingText,
 			/* type="string" Sets/gets the content of the context row when the first record in the page is root(hasn't ancestors) record. It is set via $.html()
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
 							name : "Paging",
@@ -211,17 +211,17 @@
 				});
 
 				//Get
-				var rootText = $(".selector").igTreeGridPaging("option", "contextRowRootText");
+				var rootText = $(".selector").%%WidgetName%%("option", "contextRowRootText");
 
 				//Set
-				$(".selector").igTreeGridPaging("option", "contextRowRootText", "First page");
+				$(".selector").%%WidgetName%%("option", "contextRowRootText", "First page");
 			```
 			*/
 			contextRowRootText: $.ig.TreeGridPaging.locale.contextRowRootText,
 			/* type="string" Sets/gets the column key of ancestor to be shown in the breadcrumb trail. It is used only when contextRowMode is breadcrumb
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
 							name : "Paging",
@@ -232,17 +232,17 @@
 				});
 
 				//Get
-				var breadcrumbKey = $(".selector").igTreeGridPaging("option", "breadcrumbKey");
+				var breadcrumbKey = $(".selector").%%WidgetName%%("option", "breadcrumbKey");
 
 				//Set
-				$(".selector").igTreeGridPaging("option", "breadcrumbKey", "firstName");
+				$(".selector").%%WidgetName%%("option", "breadcrumbKey", "firstName");
 			```
 			*/
 			breadcrumbKey: null,
 			/* type="string" Sets/gets (it is set via  $.html()) delimiter between ancestors in the breadcrumb trail. It is used only when contextRowMode is breadcrumb
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
 							name : "Paging",
@@ -253,10 +253,10 @@
 				});
 
 				//Get
-				var delimiter = $(".selector").igTreeGridPaging("option", "breadcrumbDelimiter");
+				var delimiter = $(".selector").%%WidgetName%%("option", "breadcrumbDelimiter");
 
 				//Set
-				$(".selector").igTreeGridPaging("option", "breadcrumbDelimiter", ">>");
+				$(".selector").%%WidgetName%%("option", "breadcrumbDelimiter", ">>");
 			```
 			*/
 			breadcrumbDelimiter: " &gt; ",
@@ -272,7 +272,7 @@
 				}
 
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
 							name : "Paging",
@@ -283,10 +283,10 @@
 				});
 
 				//Get
-				var contextRowFunc = $(".selector").igTreeGridPaging("option", "renderContextRowFunc");
+				var contextRowFunc = $(".selector").%%WidgetName%%("option", "renderContextRowFunc");
 
 				//Set
-				$(".selector").igTreeGridPaging("option", "renderContextRowFunc", contextRowFunc);
+				$(".selector").%%WidgetName%%("option", "renderContextRowFunc", contextRowFunc);
 			```
 			*/
 			renderContextRowFunc: null

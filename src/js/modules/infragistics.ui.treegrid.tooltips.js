@@ -64,7 +64,7 @@
 		destroy: function () {
 		/*
 		```
-			$(".selector").igTreeGridSorting("destroy");
+			$(".selector").%%WidgetName%%("destroy");
 		```
 		*/
 			$.ui.igGridTooltips.prototype.destroy.apply(this, arguments);

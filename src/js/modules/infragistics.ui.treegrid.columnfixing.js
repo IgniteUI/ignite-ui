@@ -206,7 +206,7 @@
 		destroy: function () {
 		/*
 		```
-			$(".selector").igTreeGridColumnFixing("destroy");
+			$(".selector").%%WidgetName%%("destroy");
 		```
 		*/
 			$.ui.igGridColumnFixing.prototype.destroy.apply(this, arguments);

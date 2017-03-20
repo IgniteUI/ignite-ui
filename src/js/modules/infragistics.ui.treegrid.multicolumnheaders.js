@@ -55,7 +55,7 @@
 		destroy: function () {
 		/*
 		```
-			$(".selector").igTreeGridHiding("destroy");
+			$(".selector").%%WidgetName%%("destroy");
 		```
 		*/
 			$.ui.igGridMultiColumnHeaders.prototype.destroy.apply(this, arguments);

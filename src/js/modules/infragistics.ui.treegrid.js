@@ -62,7 +62,7 @@
 			/* type="string" Specifies the indentation (in pixels or percent) for a tree grid row. Nested indentation is achieved by calculating the level times the indentation value. Ex: '10px' or '5%'. Default is 30.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					indentation: "50px"
 				});
 
@@ -74,7 +74,7 @@
 			/* type="number" if initial indentation level is set then it is used to be calculated width of the data skip column(usually used when remote load on demand is enabled)
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					initialIndentationLevel : 10
 				});
 
@@ -86,91 +86,91 @@
 			/* type="bool" Specifies if rows(that have child rows) will have an expander image that will allow end users to expand and collapse them. This option can be set only at initialization.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					showExpansionIndicator : false
 				});
 
 				//Get
-				var log = $(".selector").igTreeGrid("option", "showExpansionIndicator");
+				var log = $(".selector").%%WidgetName%%("option", "showExpansionIndicator");
 			```
 			*/
 			showExpansionIndicator: true,
 			/* type="string" Specifies the expansion indicator tooltip text.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					expandTooltipText : "Click here to expand the row"
 				});
 
 				//Get
-				var collapseTooltip = $(".selector").igTreeGrid("option", "expandTooltipText");
+				var collapseTooltip = $(".selector").%%WidgetName%%("option", "expandTooltipText");
 			```
 			*/
 			expandTooltipText: $.ig.Grid.locale.expandTooltip,
 			/* type="string" Specifies the collapse indicator tooltip text.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					collapseTooltip : "Click here to collapse the row"
 				});
 
 				//Get
-				var collapseTooltip = $(".selector").igTreeGrid("option", "collapseTooltipText");
+				var collapseTooltip = $(".selector").%%WidgetName%%("option", "collapseTooltipText");
 			```
 			*/
 			collapseTooltipText: $.ig.Grid.locale.collapseTooltip,
 			/* type="string" Unique identifier used in a self-referencing flat data source. Used with primaryKey to create a relationship among flat data sources.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					foreignKey: "PID"
 				});
 
 				//Get
-				var foreignKey = $(".selector").igTreeGrid("option", "foreignKey");
+				var foreignKey = $(".selector").%%WidgetName%%("option", "foreignKey");
 			```
 			*/
 			foreignKey: null,
 			/* type="number" Specifies the depth down to which the tree grid would be expanded upon initial render. To expand all rows set value to -1. Default is -1.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					initialExpandDepth: 3
 				});
 
 				//Get
-				var initialExpandDepth = $(".selector").igTreeGrid("option", "initialExpandDepth");
+				var initialExpandDepth = $(".selector").%%WidgetName%%("option", "initialExpandDepth");
 			```
 			*/
 			initialExpandDepth: -1,
 			/* type="number"      Specifies the foreign key value in the data source to treat as the root level once the grid is data bound. Defaults to -1 (which includes the entire data source)
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					foreignKeyRootValue: "FKRV"
 				});
 
 				//Get
-				var foreignKeyRootValue = $(".selector").igTreeGrid("option", "foreignKeyRootValue");
+				var foreignKeyRootValue = $(".selector").%%WidgetName%%("option", "foreignKeyRootValue");
 			```
 			*/
 			foreignKeyRootValue: -1,
 			/* type="bool" Specify whether to render non-data column which contains expander indicators
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					renderExpansionIndicatorColumn : true
 				});
 
 				//Get
-				var renderExpansionIndicatorColumn = $(".selector").igTreeGrid("option", "renderExpansionIndicatorColumn");
+				var renderExpansionIndicatorColumn = $(".selector").%%WidgetName%%("option", "renderExpansionIndicatorColumn");
 			```
 			*/
 			renderExpansionIndicatorColumn: false,
 			/* type="string|object" a reference or name of a javascript function which changes first data cell - renders indentation according to databound level
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					renderFirstDataCellFunction : function(markup, rowData){
 						var idxStart, TDSmarkup;
 						idxStart = markup.indexOf("<td");
@@ -180,7 +180,7 @@
 				});
 
 				//Get
-				var renderFirstDataCellFunction = $(".selector").igTreeGrid("option", "renderFirstDataCellFunction");
+				var renderFirstDataCellFunction = $(".selector").%%WidgetName%%("option", "renderFirstDataCellFunction");
 			```
 			*/
 			renderFirstDataCellFunction: null,
@@ -192,17 +192,17 @@
 				});
 
 				//Get
-				var childDataKey = $(".selector").igTreeGrid("option", "childDataKey");
+				var childDataKey = $(".selector").%%WidgetName%%("option", "childDataKey");
 
 				//Set
-				$(".selector").igTreeGrid("option", "childDataKey", "Sales Data");
+				$(".selector").%%WidgetName%%("option", "childDataKey", "Sales Data");
 			```
 			*/
 			childDataKey: "childData",
 			/* type="string|object" a reference or name of a javascript function which renders expand indicators(called ONLY IF option renderExpansionIndicatorColumn is true)
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					renderExpansionCellFunction :  function(rowData) {
 							var html = '<td data-expand-cell="1" data-skip="true">', span = "";
 							if(rowData.hasExpandCell){
@@ -218,26 +218,26 @@
 				});
 
 				//Get
-				var renderExpansionCellFunction = $(".selector").igTreeGrid("option", "renderExpansionCellFunction");
+				var renderExpansionCellFunction = $(".selector").%%WidgetName%%("option", "renderExpansionCellFunction");
 			```
 			*/
 			renderExpansionCellFunction: null,
 			/*Specifies to the tree grid if data is loaded on demand from a remote server. Default is false.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					enableRemoteLoadOnDemand : true
 				});
 
 				//Get
-				var enableRemoteLoadOnDemand = $(".selector").igTreeGrid("option", "enableRemoteLoadOnDemand");
+				var enableRemoteLoadOnDemand = $(".selector").%%WidgetName%%("option", "enableRemoteLoadOnDemand");
 			```
 			*/
 			enableRemoteLoadOnDemand: false,
 			/* type="object" Options object to configure data source-specific settings
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					dataSourceSettings : {
 						expandedKey: "isExpanded",
 						dataLevelKey: "dataLevel"
@@ -245,7 +245,7 @@
 				});
 
 				//Get
-				var dataSourceSettings = $(".selector").igTreeGrid("option", "dataSourceSettings");
+				var dataSourceSettings = $(".selector").%%WidgetName%%("option", "dataSourceSettings");
 			```
 			*/
 			dataSourceSettings: {
@@ -253,12 +253,12 @@
 				The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.
 				```
 					//Initialize
-					$(".selector").igTreeGrid({
+					$(".selector").%%WidgetName%%({
 						propertyExpanded : "PE"
 					});
 
 					//Get
-					var propertyExpanded = $(".selector").igTreeGrid("option", "propertyExpanded");
+					var propertyExpanded = $(".selector").%%WidgetName%%("option", "propertyExpanded");
 				```
 				*/
 				propertyExpanded: null,
@@ -266,54 +266,54 @@
 				The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.
 				```
 					//Initialize
-					$(".selector").igTreeGrid({
+					$(".selector").%%WidgetName%%({
 						propertyDataLevel : "PDL"
 					});
 
 					//Get
-					var propertyDataLevel = $(".selector").igTreeGrid("option", "propertyDataLevel");
+					var propertyDataLevel = $(".selector").%%WidgetName%%("option", "propertyDataLevel");
 				```
 				*/
 				propertyDataLevel: null,
 				/* The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.
 				```
 					//Initialize
-					$(".selector").igTreeGrid({
+					$(".selector").%%WidgetName%%({
 						dataSourceSettings: {
 							expandedKey : "PE"
 						}
 					});
 
 					//Get
-					var expandedKey = $(".selector").igTreeGrid("option", "expandedKey");
+					var expandedKey = $(".selector").%%WidgetName%%("option", "expandedKey");
 				```
 				*/
 				expandedKey: "__ig_options.expanded",
 				/* The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.
 				```
 					//Initialize
-					$(".selector").igTreeGrid({
+					$(".selector").%%WidgetName%%({
 						dataSourceSettings: {
 							dataLevelKey : "PDL"
 						}
 					});
 
 					//Get
-					var dataLevelKey = $(".selector").igTreeGrid("option", "dataLevelKey");
+					var dataLevelKey = $(".selector").%%WidgetName%%("option", "dataLevelKey");
 				```
 				*/
 				dataLevelKey: "__ig_options.dataLevel",
 				/* type="bool" if set to TRUE it is expected that the source of data is normalized and transformed(has set dataLevel and expansion state). The source of data is used as flatDataView. Usually used when the paging is remote and paging mode is allLevels, or features are remote(and the processing of the returned result should be made on the server)
 				```
 					//Initialize
-					$(".selector").igTreeGrid({
+					$(".selector").%%WidgetName%%({
 						dataSourceSettings : {
 							initialFlatDataView: true
 						}
 					});
 
 					//Get
-					var dataSourceSettings = $(".selector").igTreeGrid("option", "dataSourceSettings");
+					var dataSourceSettings = $(".selector").%%WidgetName%%("option", "dataSourceSettings");
 				```
 				*/
 				initialFlatDataView: false
@@ -339,7 +339,7 @@
 				});
 
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					rowExpanding: function (evt, ui) {...}
 				});
 			```
@@ -365,7 +365,7 @@
 				});
 
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					rowExpanded: function (evt, ui) {...}
 				});
 			```
@@ -390,7 +390,7 @@
 				});
 
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					rowCollapsing: function (evt, ui) {...}
 				});
 			```
@@ -418,7 +418,7 @@
 				});
 
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%WidgetName%%({
 					rowCollapsed: function (evt, ui) {...}
 				});
 			```

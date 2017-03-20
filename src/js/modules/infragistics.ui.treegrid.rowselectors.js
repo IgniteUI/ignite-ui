@@ -46,7 +46,7 @@
 			/* type="sequential|hierarchical" Determines row numbering format.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
 							name : "RowSelectors",
@@ -58,7 +58,7 @@
 					]
 				});
 				//Get
-				var rowSelectorNumberingMode = $(".selector").igTreeGridRowSelectors("option", "requireSelection");
+				var rowSelectorNumberingMode = $(".selector").%%WidgetName%%("option", "requireSelection");
 			```
 			sequential type="string" Defines numbering format to be the index of the visible records.
 			hierarchical type="string" Defines numbering format to be concatenation of the parent and children indexes.
@@ -67,7 +67,7 @@
 			/* type="biState|triState" Gets the type of checkboxes rendered in the row selector. Can be set only at initialization.
 			```
 				//Initialize
-				$(".selector").igTreeGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
 							name : "RowSelectors",
@@ -80,7 +80,7 @@
 					]
 				});
 				//Get
-				var checkBoxMode = $(".selector").igTreeGridRowSelectors("option", "checkBoxMode");
+				var checkBoxMode = $(".selector").%%WidgetName%%("option", "checkBoxMode");
 			```
 				biState type="string" Checkboxes are rendered and support two states(checked and unchecked). Checkboxes do not cascade down or up in this mode.
 				triState type="string" Checkboxes are rendered and support three states(checked, partial and unchecked). Checkboxes cascade up and down in this mode.
