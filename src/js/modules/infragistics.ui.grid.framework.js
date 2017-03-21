@@ -7765,6 +7765,9 @@
 				hasFixedFooters = o.showFooter &&
 				o.fixedFooters === true &&
 				o.height !== null,
+                hasVirtualization = this.options.virtualization === true ||
+		        this.options.columnVirtualization === true ||
+		        this.options.rowVirtualization === true,
 				emptySpace, paddingIncrement;
 			if (o.height === null) {
 				//if the grid has no height there is no vertical scrollbar
@@ -7785,11 +7788,14 @@
 			} else {
 				paddingIncrement = 0;
 			}
-			if (!hasFixedHeaders && !hasFixedFooters &&
-				!(emptySpace >= 0 && emptySpace < paddingIncrement)) {
-				//if the grid doesn't hava fixed headers or footers the vertical scrollbar
-				//is across the whole table, including the header and the footer,
-				//and no padding adjustment is required
+		    /* T.I. 21 March 2017 Fix for bug #232101: The position of ColumnMoving icon
+                differs between virtualized and non-virtualized grid */
+			if (hasVirtualization || (!hasFixedHeaders && !hasFixedFooters &&
+				!(emptySpace >= 0 && emptySpace < paddingIncrement))) {
+			    //if the grid doesn't have fixed headers or footers, or we have
+			    //virtualization enabled, the vertical scrollbar
+			    //is across the whole table, including the header and the footer,
+			    //and no padding adjustment is required
 				return;
 			}
 			/* if there is empty space it should be substracted from the padding */
@@ -9762,9 +9768,6 @@
 					//such that they do not go over the vertical scrollbar
 					this._updateVerticalScrollbarCellPadding();
 				}
-			}
-			if (hasWidthInPercent && hasVirtualization) {
-				this._updateVerticalScrollbarCellPadding();
 			}
 			/* M.H. 6 Jun 2016 Fix for bug 220191: When rowselectors are enabled and grid width is greater than sum of column widths and autofitLastColumn is true horizontal scrollbar is shown */
 			this._trigger("_lastColumnWidthAutoAdjusted", null, {

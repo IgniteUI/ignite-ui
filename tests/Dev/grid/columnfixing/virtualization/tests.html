@@ -333,52 +333,6 @@
 				}, 100);
 			});
 
-			// Bug 223662 - Test if cont virtualization with post-fixed cols applied padding to the last cell
-			test("Test bug 223662", function () {
-				var gridId = "grid1_lcp", grid = $("<table></table>").attr("id", gridId).appendTo(document.body),
-					allRows, i, expectedWidth, cell;
-				grid.igGrid({
-					autoGenerateColumns: false,
-					columns: [
-						{ headerText: "ProductID", key: "ProductID", dataType: "number" },
-						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
-						{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
-						{ headerText: "Product Description2", key: "ProductDescription2", dataType: "string" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string" },
-						{ headerText: "Seller", key: "Seller", dataType: "string" },
-						{ headerText: "Country", key: "Country", dataType: "string" },
-						{ headerText: "Position", key: "Position", dataType: "string" }
-					],
-					primaryKey: "ProductID",
-					dataSource: $.extend(true, [], namedData),
-					width: "100%",
-					height: "300px",
-					rowVirtualization: true,
-					defaultColumnWidth: "300px",
-					virtualizationMode: "continuous",
-					dataRendered: function () {
-						grid.igGridColumnFixing("fixColumn", "UnitsInStock", false);
-					},
-					features: [
-						{
-							name: "ColumnFixing"
-						}
-					]
-				});
-				allRows = grid.find("tr");
-				expectedWidth = grid.data("igGrid")._scrollbarWidthResolved;
-				for (i = 0; i < allRows.length; i++) {
-					cell = allRows.eq(i).children("td:last");
-					// assume symetrical
-					equal(
-						parseInt(cell.css("padding-right"), 10),
-						expectedWidth + parseInt(cell.css("padding-left"), 10),
-						"The last cell has the proper padding-right"
-					);
-				}
-				grid.igGrid("destroy").remove();
-			});
-
 			function testVirtualRows(gridId, startIndex, endIndex, comment) {
 				var $vContainer = $('#' + gridId + '_virtualContainer'),
 						dsRow, sInd,
