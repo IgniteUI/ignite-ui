@@ -7765,9 +7765,9 @@
 				hasFixedFooters = o.showFooter &&
 				o.fixedFooters === true &&
 				o.height !== null,
-                hasVirtualization = this.options.virtualization === true ||
-		        this.options.columnVirtualization === true ||
-		        this.options.rowVirtualization === true,
+                hasVirtualization = o.virtualization === true ||
+		        o.columnVirtualization === true ||
+		        o.rowVirtualization === true,
 				emptySpace, paddingIncrement;
 			if (o.height === null) {
 				//if the grid has no height there is no vertical scrollbar
