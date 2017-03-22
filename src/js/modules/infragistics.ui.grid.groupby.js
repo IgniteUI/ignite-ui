@@ -3103,15 +3103,18 @@
 			});
 			/* render NOT grouped columns */
 			columnsRes.forEach(function (col) {
-				var cs;
-				if (!groupedCols.find(function (c) { return c.key === col.key; })) {
-					if (self.options.type === "remote" && (col.unboundDS === true || col.unbound === true)) {
+				var cs, colKey = col.key, i, gcLength = groupedCols.length;
+				for (i = 0; i < gcLength; i++) {
+					if (groupedCols[ i ].key === colKey) {
 						return true;
 					}
-					cs = self._findColumnSetting(col.key);
-					if (!cs || cs.allowGrouping) {
-						self._renderDialogUngroupedColumn(col, layout);
-					}
+				}
+				if (self.options.type === "remote" && (col.unboundDS === true || col.unbound === true)) {
+					return true;
+				}
+				cs = self._findColumnSetting(col.key);
+				if (!cs || cs.allowGrouping) {
+					self._renderDialogUngroupedColumn(col, layout);
 				}
 			});
 		},
