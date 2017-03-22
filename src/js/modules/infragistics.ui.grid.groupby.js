@@ -2774,14 +2774,15 @@
 					if (o.groupedColumns) {
 						o.groupedColumns = this._tempGroupedColumns;
 					}
-
 					if (this.grid.options.columnLayouts) {
 						this.grid.options.columnLayouts = this._tempOptions.columnLayouts;
 					}
-
 					if (this.grid.dataSource.settings.sorting.expressions) {
+						/* M.H. 22 Mar 2017 Fix for bug 228981: When grouping by a column in the child layout via the modal dialog and the data source is remote the groups are not properly sorted */
 						this.grid.dataSource.settings.sorting.expressions =
-							this._filterExpressionsByLayout(this._tempSortingExpr);
+							!this.grid._isHierarchicalGrid || this.options.type === "remote" ?
+								this._tempSortingExpr :
+								this._filterExpressionsByLayout(this._tempSortingExpr);
 					}
 					this._setExprFormatter(this.grid.dataSource.settings.sorting.expressions);
 					/* M.H. 20 March 2012 Fix for bug #105273 */
@@ -3084,30 +3085,32 @@
 			}
 		},
 		_renderColumnsDialog: function (columns, layout) {
-			var self = this, columnsRes = [  ];
-
+			/* render columns in dialog for the specified layout
+			if layout is not specified => root layout*/
+			var self = this, columnsRes = [  ], groupedCols;
 			if (this.grid._isMultiColumnGrid) {
 				this._getAllColumns(columns, columnsRes);
 			} else {
 				columnsRes = columns;
 			}
-
-			$.each(columnsRes, function (columnIndex, column) {
-				var cs = self._findColumnSetting(column.key);
-				/* M.H. 7 Sep 2012 Fix for bug #120471 - do not show unbound columns in column list of the advanced dialog
-				 M.H. 12 Sep 2012 Fix for bug #121078 - Selecting a child grid where there"s at least one unbound column causes a JS error when GroupBy is remote and inherited
-				 M.H. 10 Oct 2012 Fix for bug #123203 - Unbound column(s) are not listed in local group-by"s modal dialog */
-				if (self.options.type === "remote" && (column.unboundDS === true || column.unbound === true)) {
+			/* get all grouped columns for the specified layout(they are in proper order)
+			grouped columns for the specified layout */
+			groupedCols = (self._tempOrderedGroupedCols || [ ]).filter(function (col) {
+				if (col.layout === layout || (!col.layout && !layout)) {
+					self._renderDialogGroupedColumn(col.col, layout);
 					return true;
 				}
-				/* M.H. 21 March 2012 Fix for bug #105590 */
-				if (!cs || cs.allowGrouping) {
-					/* M.H. 19 Sep 2013 Fix for bug #131441: checkColumnIsGrouped API doesn"t work */
-					if (self._checkColumnIsGroupedInternal(
-						column.key, layout, self._tempGroupedColumns, self._tempOptions)) {
-						self._renderDialogGroupedColumn(column, layout);
-					} else {
-						self._renderDialogUngroupedColumn(column, layout);
+			});
+			/* render NOT grouped columns */
+			columnsRes.forEach(function (col) {
+				var cs;
+				if (!groupedCols.find(function (c) { return c.key === col.key; })) {
+					if (self.options.type === "remote" && (col.unboundDS === true || col.unbound === true)) {
+						return true;
+					}
+					cs = self._findColumnSetting(col.key);
+					if (!cs || cs.allowGrouping) {
+						self._renderDialogUngroupedColumn(col, layout);
 					}
 				}
 			});
@@ -3135,17 +3138,11 @@
 		},
 		_isToRenderClearAllButton: function () {
 			/* M.H. 8 March 2012 Fix for bug #103407 */
-			if (this.options.modalDialogGroupByOnClick === true) {
+			if (this.options.modalDialogGroupByOnClick ||
+				this._tempGroupedColumns.length > 0 ||
+				this._checkRenderLayoutsClearAll(this.grid.options)) {
 				return true;
 			}
-			if (this._tempGroupedColumns.length > 0) {
-				return true;
-			}
-
-			if (this._checkRenderLayoutsClearAll(this.grid.options) === true) {
-				return true;
-			}
-
 			return false;
 		},
 		_checkRenderLayoutsClearAll: function (layout) {
