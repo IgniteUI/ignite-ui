@@ -1557,14 +1557,15 @@
 		},
 		events: {
 			/* cancel="true" Event which is fired when the grouped columns collection is about to change. This event is fired even when button OK is clicked from the modal dialog(after event modalDialogButtonApplyClick is fired)
-			use args.owner in order to access the GroupBy widget object
-			use args.owner.grid to access the grid widget option
-			use args.groupedColumns to get a reference to the current groupedColumns.
-			use args.newGroupedColumns to get an object of the new grouped columns that should be applied.(it is set ONLY if called from modal dialog)
-			use args.key to get a reference to the current column"s key that"s being grouped(not set if called from modal dialog)
-			use args.layout to get a reference to the current layout object, if any(not set if called from modal dialog)
-			use args.grid to get a reference to the current child grid element, in case it's an hierarchical grid(not set if called from modal dialog)
-			use args.triggeredBy to get which user interaction triggers the event - possible options are dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.groupedColumns" argType="array" Gets a reference to the current groupedColumns.
+			eventArgument="ui.newGroupedColumns" argType="object" Gets the object of the new grouped columns that should be applied.(it is set ONLY if called from modal dialog)
+			eventArgument="ui.key" argType="string" Gets a reference to the current column's key that's being grouped(not set if called from modal dialog).
+			eventArgument="ui.layout" argType="object" Gets a reference to the current layout object, if any(not set if called from modal dialog).
+			eventArgument="ui.grid" argType="object" Gets a reference to the current child grid element, in case it's an hierarchical grid(not set if called from modal dialog).
+			eventArgument="ui.triggeredBy" argType="string" Gets which user interaction triggers the event - possible options are dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbygroupedcolumnschanging", function (evt, ui) {
@@ -1601,13 +1602,14 @@
 			*/
 			groupedColumnsChanging: "groupedColumnsChanging",
 			/* event which is fired when the groupedColumns collection has changed. This event is fired also when group/ungroup from GroupBy modal dialog but key, layout and grid are not set
-			use args.owner in order to access the GroupBy widget object
-			use args.owner.grid to access the grid widget option
-			use args.groupedColumns to get a reference to the current groupedColumns
-			use args.key to get a reference to the current column"s key that"s being grouped
-			use args.layout to get a reference to the current layout object, if any
-			use args.grid to get a reference to the current child grid element, in case it's an hierarchical grid(not set if called from modal dialog)
-			use args.triggeredBy to get which user interaction triggers the event - possible options are dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.groupedColumns" argType="array" Gets a reference to the current groupedColumns.
+			eventArgument="ui.key" argType="string" Gets a reference to the current column's key that's being grouped(not set if called from modal dialog).
+			eventArgument="ui.layout" argType="object" Gets a reference to the current layout object, if any(not set if called from modal dialog).
+			eventArgument="ui.grid" argType="object" Gets a reference to the current child grid element, in case it's an hierarchical grid(not set if called from modal dialog).
+			eventArgument="ui.triggeredBy" argType="string" Gets which user interaction triggers the event - possible options are dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbygroupedcolumnschanged", function (evt, ui) {
@@ -1644,12 +1646,12 @@
 			*/
 			groupedColumnsChanged: "groupedColumnsChanged",
 			/* cancel="false" Event fired every time the GroupBy Dialog changes its position.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupBy widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.modalDialogElement to get a reference to the Column Chooser element. This is a jQuery object.
-			Use ui.originalPosition to get the original position of the GroupBy Dialog div as { top, left } object, relative to the page.
-			Use ui.position to get the current position of the GroupBy Dialog div as { top, left } object, relative to the page.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="ui.originalPosition" argType="object" Gets the original position of the GroupBy Dialog div as { top, left } object, relative to the page.
+			eventArgument="ui.position" argType="object" Gets the current position of the GroupBy Dialog div as { top, left } object, relative to the page.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogmoving", function (evt, ui) {
@@ -1683,10 +1685,10 @@
 			*/
 			modalDialogMoving: "modalDialogMoving",
 			/* cancel="true" event fired before the modal dialog is closed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupBy widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogclosing", function (evt, ui) {
@@ -1714,10 +1716,10 @@
 			*/
 			modalDialogClosing: "modalDialogClosing",
 			/* event fired after the modal dialog has been closed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupBy widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogclosed", function (evt, ui) {
@@ -1745,10 +1747,10 @@
 			*/
 			modalDialogClosed: "modalDialogClosed",
 			/* cancel="true" event fired before the modal dialog is opened.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupBy widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogopening", function (evt, ui) {
@@ -1776,10 +1778,10 @@
 			*/
 			modalDialogOpening: "modalDialogOpening",
 			/* event fired after the modal dialog is already opened.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupBy widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.modalDialogElement" argType="$"Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogopened", function (evt, ui) {
@@ -1807,10 +1809,10 @@
 			*/
 			modalDialogOpened: "modalDialogOpened",
 			/* cancel="true" event fired before the contents of the modal dialog are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupby widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogcontentsrendering", function (evt, ui) {
@@ -1838,10 +1840,10 @@
 			*/
 			modalDialogContentsRendering: "modalDialogContentsRendering",
 			/* event fired after the contents of the modal dialog are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupBy widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogcontentsrendered", function (evt, ui) {
@@ -1869,13 +1871,13 @@
 			*/
 			modalDialogContentsRendered: "modalDialogContentsRendered",
 			/* cancel="true" event fired when the button is Apply is clicked.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupby widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
-			Use ui.groupedColumns to get the array of grouped columns
-			Use ui.groupedColumnLayouts to get array of column layouts
-			Use ui.sortingExpr to get array of sorted columns
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="ui.groupedColumns" argType="array" Gets the array of grouped columns.
+			eventArgument="ui.groupedColumnLayouts" argType="array" Gets the array of column layouts.
+			eventArgument="ui.sortingExpr" argType="array" Gets the array of sorted columns.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogbuttonapplyclick", function (evt, ui) {
@@ -1912,10 +1914,10 @@
 			*/
 			modalDialogButtonApplyClick: "modalDialogButtonApplyClick",
 			/* cancel="true" event fired when reset button is clicked.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupby widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogbuttonresetclick", function (evt, ui) {
@@ -1943,11 +1945,11 @@
 			*/
 			modalDialogButtonResetClick: "modalDialogButtonResetClick",
 			/* cancel="true" event fired when column in modal dialog is clicked to be grouped.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupby widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.key to get the key of the column to be grouped.
-			Use ui.layout to get the layout of the columns
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.key" argType="string" The key of the column to be grouped.
+			eventArgument="ui.layout" argType="object" Gets a reference to the current layout object, if any.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialoggroupingcolumn", function (evt, ui) {
@@ -1978,12 +1980,12 @@
 			*/
 			modalDialogGroupingColumn: "modalDialogGroupingColumn",
 			/* event fired when column in modal dialog is clicked to be grouped.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupby widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.key to get the key of the column to be grouped.
-			Use args.groupedColumns to get a reference to the current groupedColumns
-			Use ui.layout to get the layout of the columns
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.key" argType="string" The key of the column to be grouped.
+			eventArgument="ui.groupedColumns" argType="array" Gets a reference to the current groupedColumns.
+			eventArgument="ui.layout" argType="object" Gets a reference to the current layout object, if any.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialoggroupcolumn", function (evt, ui) {
@@ -2017,11 +2019,11 @@
 			*/
 			modalDialogGroupColumn: "modalDialogGroupColumn",
 			/* cancel="true" event fired when column in modal dialog is clicked to be ungrouped.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupby widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.key to get the key of the column to be grouped.
-			Use ui.layout to get the layout of the columns
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.key" argType="string" The key of the column to be grouped.
+			eventArgument="ui.layout" argType="string" Get a reference to the current layout object, if any.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogungroupingcolumn", function (evt, ui) {
@@ -2052,12 +2054,12 @@
 			*/
 			modalDialogUngroupingColumn: "modalDialogUngroupingColumn",
 			/* event fired when column in modal dialog is clicked to be ungrouped.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupby widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use args.groupedColumns to get a reference to the current groupedColumns
-			Use ui.key to get the key of the column to be grouped.
-			Use ui.layout to get the layout of the columns
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.groupedColumns" argType="array" Gets a reference to the current groupedColumns.
+			eventArgument="ui.key" argType="string" gets the key of the column to be grouped.
+			eventArgument="ui.layout" argType="object" Get a reference to the current layout object, if any.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogungroupcolumn", function (evt, ui) {
@@ -2091,12 +2093,12 @@
 			*/
 			modalDialogUngroupColumn: "modalDialogUngroupColumn",
 			/* cancel="true" event fired when column in modal dialog is sorted.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridGroupby widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.key to get the key of the column to be grouped.
-			Use ui.layout to get the layout of the columns
-			Use ui.isAsc to get whether column should be sorted ascending or descending
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets access the GroupBy widget object.
+			eventArgument="ui.owner.grid" argType="object" Gets access the grid widget option.
+			eventArgument="ui.key" argType="string" Gets the key of the column to be grouped.
+			eventArgument="ui.layout" argType="object" Get a reference to the current layout object, if any.
+			eventArgument="ui.isAsc" argType="bool" Gets whether column should be sorted ascending or descending.
 			```
 				 //Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogsortgroupedcolumn", function (evt, ui) {
