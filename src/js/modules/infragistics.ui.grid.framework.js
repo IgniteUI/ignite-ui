@@ -5075,6 +5075,10 @@
 					dataSource._initSchema();
 				}
 			}
+			/* M.H. 23 Mar 2017 Fix for bug 232173: In remote GroupBy scenario the child layouts cannot be grouped */
+			if (dataSource && dataSource.settings) {
+				dataSource.settings.key = this.options.key;
+			}
 			return dataSource;
 		},
 		_generateColumns: function () {
