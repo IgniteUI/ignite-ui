@@ -3512,7 +3512,10 @@
 				}
 				var grid = this.grid, gridOpts = grid.options, fTable, hTable, container,
 					fDirRight = (this.options.fixingDirection === "right"), c = this._containers;
-				if (!skipHeaderFooters && gridOpts.height) {
+				if (!gridOpts.height) {
+					return;
+				}
+				if (!skipHeaderFooters) {
 					// remove for the fixed containers
 					if (!fDirRight && grid._initialized) {
 						grid._removeHeaderCellPadding(grid.fixedHeadersTable(), true);
@@ -3534,9 +3537,9 @@
 						fTable = !fDirRight ? grid.footersTable() : grid.fixedFootersTable();
 						grid._increaseLastCellVScrollbarPadding(fTable, "tfoot", "td", paddingIncrement);
 					}
-					container = !fDirRight ? grid.element : grid.fixedTable();
-					grid._increaseLastCellVScrollbarPadding(container, "tbody", "td", paddingIncrement);
 				}
+				container = !fDirRight ? grid.element : grid.fixedTable();
+				grid._increaseLastCellVScrollbarPadding(container, "tbody", "td", paddingIncrement);
 			},
 			/* // Override functions */
 			_syncHeightsForTables: function ($fixedTable, $unfixedTable, resetHeights) {

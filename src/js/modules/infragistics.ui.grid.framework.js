@@ -12792,7 +12792,7 @@
 				/* this._avgRowHeight = this._calculateAvgRowHeight(); */
 				/* this._setScrollContainerHeight(this._totalRowCount * this._avgRowHeight); */
 				this._renderRecords(firstVisibleTRIndex, endIndexToBeLoaded);
-				this._avgRowHeight = this._calculateAvgRowHeight()
+				this._avgRowHeight = this._calculateAvgRowHeight();
 				this._updateVirtualScrollContainer();
 				/*reset _startRowIndex to ensure that when row is deleted from the last data chunk this index is correct */
 				this._startRowIndex = firstVisibleTRIndex;
