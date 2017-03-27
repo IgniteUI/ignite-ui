@@ -6701,13 +6701,31 @@ $(".selector").igDataChart("option", "series",
         <option name="tooltipTemplate" type="string" defValue="null">
           <description>The name of template or the template itself that chart tooltip will use to render.</description>
           <codeSamples><![CDATA[
+<!--
+There are a number of properties available to the template related to the item or series it is used for.
+  ${element}            -- The reference to tooltip DOM element.
+  ${item}               -- The reference to current series item object.
+  ${chart}              -- The reference to chart object.
+  ${series}             -- The reference to current series object.
+  ${actualItemBrush}    -- The item brush.
+  ${actualSeriesBrush}  -- The series brush.
+-->
+<!-- Custom Tooltip Template -->
+<script id="usEnergyProductionTemplate" type="text/x-jquery-tmpl">
+	<div>
+		<span style="color: ${actualSeriesBrush}">US </span>
+		<span>${item.Year}</span><br />
+		Total Energy: <span style="font-weight: bold">${item.UnitedStates}</span>
+	</div>
+</script>
+
 //Initialization
 $(".selector").igDataChart({
         series: [{
             name: "series1",
             type: "column",
-			showTooltip: true,
-            tooltipTemplate: "cityTooltip"
+            showTooltip: true,
+            tooltipTemplate: "usEnergyProductionTemplate"
         }]
     });
 
@@ -6720,8 +6738,8 @@ $(".selector").igDataChart("option", "series",
     [{
             name: "series1",
             type: "column",
-			showTooltip: true,
-            tooltipTemplate: "cityTooltip"
+            showTooltip: true,
+            tooltipTemplate: "usEnergyProductionTemplate"
     }]
 );
           ]]></codeSamples>
