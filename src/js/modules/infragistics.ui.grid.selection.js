@@ -1489,7 +1489,9 @@
 				this._selection.rangeSelectStart === undefined) {
 				this._selection.rangeSelectStart = tId;
 				this._selection.rangeSelectEnd = null;
-			} else if (this._selection.rangeSelectEnd === tId) {
+			} else if (this._selection.rangeSelectEnd === tId ||
+				(this._selection.rangeSelectStart === this._selection.rangeSelectEnd &&
+				this._selection.rangeSelectStart === tId)) {
 				// clicking on the same row with shift should not cause further selection changes
 				return;
 			} else {
@@ -3063,8 +3065,9 @@
 					this._requestTrigger("SelectionChanged", suppress, info);
 				}
 			}
-			/* finally change the range select starting point */
+			/* finally change the range select start and end point */
 			this.rangeSelectStart = identifier;
+			this.rangeSelectEnd = identifier;
 		},
 		rangeSelect: function (range, add, prevRange, info, suppress) {
 			var i;

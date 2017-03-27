@@ -2184,6 +2184,7 @@
 					responseDataKey: "ProductID"
 				});
 				clickElement(grid.igGrid("cellAt", 0, 0), false, false);
+				clickElement(grid.igGrid("cellAt", 0, 0), false, true);
 				clickElement(grid.igGrid("cellAt", 0, 5), false, true);
 				clickElement(grid.igGrid("cellAt", 0, 5), false, true);
 				strictEqual(called, 2, "rowSelectionChanged should be fired twice");
