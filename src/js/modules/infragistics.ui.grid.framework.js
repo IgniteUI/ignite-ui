@@ -7441,7 +7441,9 @@
 				If there are jQuery widgets instantiated on some of the child elements destroy
 				will not be called - this could cause memory leaks. */
 				if (this._isHierarchicalGrid) {
-					this.element.children("tbody").children("tr[data-container]").empty();
+					/* M.H. 27 Mar 2017 Fix for bug 230050: Filtering a child grid in igHierarchicalGrid and hiding a column of the root grid no longer allows to clear filtering to that child grid */
+					this.element.children("tbody").children("tr[data-container]").children().remove();
+					/*this.element.children("tbody").children("tr[data-container]").empty();*/
 				}
 				/* clear tbody and render data */
 				this._cleanupTBody();
