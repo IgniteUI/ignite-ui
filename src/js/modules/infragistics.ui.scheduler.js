@@ -1,0 +1,110 @@
+/*!@license
+* Infragistics.Web.ClientUI Scheduler <build_number>
+*
+* Copyright (c) 2011-<year> Infragistics Inc.
+*
+* http://www.infragistics.com/
+*
+* Depends on:
+* jquery-1.9.1.js
+* jquery.ui.core.js
+* jquery.ui.widget.js
+* infragistics.templating.js
+* infragistics.util.js
+* infragistics.util.jquery.js
+* infragistics.dataSource.js
+*
+* Example to use:
+*   <script type="text/javascript">
+*   $(function () {
+*       $("#scheduler").igScheduler();
+*   });
+*   </script>
+*   <input id="scheduler" />
+*/
+
+(function (factory) {
+	if (typeof define === "function" && define.amd) {
+
+		// AMD. Register as an anonymous module.
+		define( [
+			"jquery",
+			"jquery-ui",
+			"./infragistics.util",
+			"./infragistics.util.jquery",
+			"./infragistics.datasource",
+			"./infragistics.ui.scroll",
+			"./infragistics.scheduler.core",
+			"./infragistics.ui.scheduler.core"
+		], factory );
+	} else {
+
+		// Browser globals
+		factory(jQuery);
+	}
+}
+(function ($) {
+    /*
+		igScheduler is a control that is not scheduling right now.
+	*/
+	$.widget("ui.igScheduler", /*$.ui.igSchedulerCore,*/ {
+        options: {
+			datePickerOptions: {
+				
+			}
+        },
+        _create: function () {
+        	//this._super(); // Uncomment when the control become _super cool.
+        	this.element.css("height", 800); 
+        	this._renderHeader(); // Tuka sme nie braaatq i seeestri
+        	this._renderBody(); // Tuka sa Joetata
+			this._attachAppointmentEvents(); // Tisho ti si tuka braaaat
+		},
+		_renderHeader: function() {
+			this._header = $("<div></div>").appendTo(this.element);
+			this._renderNavigator();
+			this._renderTabs();
+		},
+		_renderNavigator: function() {
+			
+			// create containers (add to DOM), attach classes and events, apply options.
+			this._navigator = $("<div></div>").appendTo(this._header);
+			this._middleButton = $("<div></div>").appendTo(this._navigator).on("click", function () {
+				if (!this.data("datepicker")) {
+					this.datepicker(this.options.datePickerOptions);
+					this._hideDDButton();
+				}
+				this.datepicker("show");
+			});
+		},
+		_renderTabs: function () {
+
+		},
+		_renderBody: function() {
+			this._body = $("<div></div>").css("height", "100%").appendTo(this.element);
+			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
+		},
+		_hideDDButton: function() {
+			
+		},
+		_closeCalendar: function(data) {
+			//update all UI with data
+			//this.dataSource.update();
+			//this.views(2).setDate(data);
+		},
+		_changeView: function () {
+
+		},
+
+		_attachAppointmentEvents: function () {
+			
+		},
+		_setOption: function (key, value, checkPrev) {
+			this._scheduler.igSchedulerCore("option", key, value);
+		}
+	});
+	
+	$.extend($.ui.igScheduler, { version: "<build_number>" });
+    return $.ui.igScheduler;// REMOVE_FROM_COMBINED_FILES
+}));// REMOVE_FROM_COMBINED_FILES
+	
