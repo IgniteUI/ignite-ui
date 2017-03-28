@@ -7771,9 +7771,12 @@
 				hasFixedFooters = o.showFooter &&
 				o.fixedFooters === true &&
 				o.height !== null,
-                hasVirtualization = o.virtualization === true ||
-		        o.columnVirtualization === true ||
-		        o.rowVirtualization === true,
+				hasVirtualization = o.virtualization === true ||
+				o.columnVirtualization === true ||
+				o.rowVirtualization === true,
+				skipCheck = !hasVirtualization && o.height &&
+							(!hasFixedFooters || !hasFixedHeaders) &&
+							this.hasFixedColumns() && this.fixingDirection() === "right",
 				emptySpace, paddingIncrement;
 			if (o.height === null) {
 				//if the grid has no height there is no vertical scrollbar
@@ -7794,14 +7797,14 @@
 			} else {
 				paddingIncrement = 0;
 			}
-		    /* T.I. 21 March 2017 Fix for bug #232101: The position of ColumnMoving icon
-                differs between virtualized and non-virtualized grid */
-			if (hasVirtualization || (!hasFixedHeaders && !hasFixedFooters &&
+			/* T.I. 21 March 2017 Fix for bug #232101: The position of ColumnMoving icon
+				differs between virtualized and non-virtualized grid */
+			if (hasVirtualization || (!skipCheck && !hasFixedHeaders && !hasFixedFooters &&
 				!(emptySpace >= 0 && emptySpace < paddingIncrement))) {
-			    //if the grid doesn't have fixed headers or footers, or we have
-			    //virtualization enabled, the vertical scrollbar
-			    //is across the whole table, including the header and the footer,
-			    //and no padding adjustment is required
+				//if the grid doesn't have fixed headers or footers, or we have
+				//virtualization enabled, the vertical scrollbar
+				//is across the whole table, including the header and the footer,
+				//and no padding adjustment is required
 				return;
 			}
 			/* if there is empty space it should be substracted from the padding */

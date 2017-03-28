@@ -1844,6 +1844,10 @@
 			grid.fixedContainer().remove();
 			if (this.options.fixingDirection === "right" && !v) {
 				scrollContainer.css({ "overflow-y": "auto" });
+				/* M.H. 28 Mar 2017 Fix for bug 229818: Fixed column is trimmed when fixing direction is right */
+				this.grid._hscrollbarcontent().css({
+					"overflow-y": "scroll"
+				});
 			}
 			if (!grid._outerHScrollbar) {
 				/* M.H. 21 Feb 2013 Fix for bug #133521: When you fix and unfix a column the width of the columns changes and scrolling the grid to the right misaligns it. */
@@ -3517,10 +3521,13 @@
 				}
 				if (!skipHeaderFooters) {
 					// remove for the fixed containers
-					if (!fDirRight && grid._initialized) {
-						grid._removeHeaderCellPadding(grid.fixedHeadersTable(), true);
-						grid._removeCellPadding(grid.fixedBodyContainer(), "tbody", "td", true);
-						grid._removeCellPadding(grid.fixedFootersTable(), "tfoot", "td", true);
+					if (grid._initialized) {
+						grid._removeHeaderCellPadding(!fDirRight ? grid.fixedHeadersTable() : grid.headersTable(),
+														true);
+						grid._removeCellPadding(!fDirRight ? grid.fixedBodyContainer() : grid.element,
+														"tbody", "td", true);
+						grid._removeCellPadding(!fDirRight ? grid.fixedFootersTable() : grid.footersTable(),
+														"tfoot", "td", true);
 					}
 					/* M.H. 15 Mar 2017 Fix for bug 231651: There is a gap between fixed and unfixed areas when fixing direction is right and autofitLastColumn is true. */
 					if (fDirRight) {
