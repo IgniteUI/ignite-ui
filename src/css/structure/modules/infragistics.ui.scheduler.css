@@ -1,1 +1,12 @@
-﻿
+﻿.ui-igscheduler {
+	height: 800px;
+}
+.ui-igscheduler-header {
+	width: 100%;
+	height: 100px;
+	background-color: #000;
+}
+
+.ui-igscheduler-body {
+	height: 100%;
+}

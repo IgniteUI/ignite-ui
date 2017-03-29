@@ -58,23 +58,19 @@
         	scheduler: "ui-igscheduler",
         	/* Class applied to the top element when editor is rendered in container. Default value is 'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default' */
         	container: "ui-widget ui-corner-all ui-state-default",
+
+        	header: "ui-igscheduler-header",
+			
+        	body: "ui-igscheduler-body"
+		
         },
         events: {
         	/* igWidget events go here */
         	viewChanging: "viewChanging",
         	viewChanged: "viewChanged",
 
-        	datePickerOpening: "datePickerOpening",
-        	datePickerOpened: "datePickerOpened",
-        	datePickerClosing: "datePickerClosing",
-        	datePickerClosed: "datePickerClosed",
         	daySelecting: "daySelecting",
         	daySelected: "daySelected",
-
-        	monthChanging: "monthChanging",
-        	monthChanged: "monthChanged",
-        	yearChanging: "yearChanging",
-        	yearChanged: "yearChanged",
 
         	appointmentOpening: "appointmentOpening",
         	appointmentOpened: "appointmentOpened",
@@ -83,13 +79,13 @@
         },
         _create: function () {
 
-        	this.element.css("height", 800).addClass(this.css.container).addClass(this.css.scheduler);
+        	this.element.addClass(this.css.scheduler).addClass(this.css.container);
         	this._renderHeader();
         	this._renderBody();
 			this._attachAppointmentEvents();
 		},
 		_renderHeader: function() {
-			this._header = $("<div></div>").css({ width: "100%", height: 100, "background-color": "#000" }).appendTo(this.element);
+			this._header = $("<div></div>").addClass(this.css.header).appendTo(this.element);
 			this._renderNavigator();
 			this._renderTabs();
 		},
@@ -109,7 +105,7 @@
 
 		},
 		_renderBody: function() {
-			this._body = $("<div></div>").css("height", "100%").appendTo(this.element);
+			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);
 			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
 		},
 		_hideDDButton: function() {
