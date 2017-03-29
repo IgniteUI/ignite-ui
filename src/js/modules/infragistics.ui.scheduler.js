@@ -48,9 +48,13 @@
 		igScheduler is a control that is not scheduling right now.
 	*/
 	$.widget("ui.igScheduler", {
-        options: {
+		options: {
 			datePickerOptions: {
-				
+				changeYear: true,
+				changeMonth: true,
+				showButtonPanel: true,
+				currentText: "Today",
+				dateFormat: "dd MM yy"
 			},
 			views: null
         },
@@ -70,7 +74,7 @@
        
         	backButton:"ui-igscheduler-navigator-back-button",
 
-        	forwardButton: "ui-igscheduler-navigator-forward-button"
+        	forwardButton: "ui-igscheduler-navigator-forward-button",
 		
         	body: "ui-igscheduler-body",
 		
@@ -105,26 +109,24 @@
 			this._renderTabs();
 		},
 		_renderNavigator: function() {
-			
+			var self = this;
 			// create containers (add to DOM), attach classes and events, apply options.
 			this._navigator = $("<div></div>").addClass(this.css.navigator).appendTo(this._header);
 			this._middleButton = $("<div></div>").addClass(this.css.middleButton).appendTo(this._navigator).on("click", function () {
-				if (!this.data("datepicker")) {
-					this.datepicker(this.options.datePickerOptions);
-					this._hideDDButton();
-				}
-				this.datepicker("show");
+				self._calendar.datepicker("show");
 			});
+			this._createCalendar();
+		},
+		_createCalendar: function () {
+			var pickerOptions = $.extend(true, {}, this.options.datePickerOptions);
+			
+			pickerOptions = $.extend(true, pickerOptions, { onSelect: this._dateSelected });
+			this._calendar = $("<input />").appendTo(this._middleButton).datepicker(pickerOptions);
+		},
+		_dateSelected: function (dateText, inst) {
+			var date = $(this).datepicker("getDate");
 
-			this._backButton = $("<div></div>").addClass(this.css.backButton).appendTo(this._navigator).on("click", function () {
-				//go back a month
-				//go back the predifined Agenda period
-			});
-
-			this._forwardButton = $("<div></div>").addClass(this.css.forwardButton).appendTo(this._navigator).on("click", function () {
-				//go back a month
-				//go back the predifined Agenda period
-			});
+			// Select Date in scheduler
 		},
 		_renderTabs: function () {
 			//When we have a view option we can change the logic to use switch/for
@@ -133,18 +135,20 @@
 			$.each(this.options.views, function (index, value) {
 				self._tab = $("<div></div>").addClass(self.css.tabs).appendTo(self._tabs);
 				self._tab.on({
-					"click.tab": self._attachTabEvents(value)
+					"click.tab": function () {
+						self._attachTabEvents(value);
+					}
 				});
 			});
 		},
 		_attachTabEvents: function (mode) {
 			switch (mode) {
 				case "month":
-					self._setOption("options", "viewMode", "monthView");
+					this._setOption("options", "viewMode", "monthView");
 					break;
 
 				case "agenda":
-					self._setOption("options", "viewMode", "agendaView");
+					this._setOption("options", "viewMode", "agendaView");
 					break;
 			}
 		},
