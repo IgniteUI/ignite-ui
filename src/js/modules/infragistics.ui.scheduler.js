@@ -76,8 +76,6 @@
 
         	forwardButton: "ui-igscheduler-navigator-forward-button",
 		
-        	body: "ui-igscheduler-body",
-		
         	/*Class applied to the tabs container*/
         	tabsContainer: "ui-tabs-container",
         	/*Class applied to the view tabs*/
@@ -110,12 +108,21 @@
 		},
 		_renderNavigator: function() {
 			var self = this;
-			// create containers (add to DOM), attach classes and events, apply options.
+
 			this._navigator = $("<div></div>").addClass(this.css.navigator).appendTo(this._header);
 			this._middleButton = $("<div></div>").addClass(this.css.middleButton).appendTo(this._navigator).on("click", function () {
 				self._calendar.datepicker("show");
 			});
 			this._createCalendar();
+			this._backButton = $("<div></div>").addClass(this.css.backButton).appendTo(this._navigator).on("click", function () {
+				//go back a month
+				//go back the predifined Agenda period
+			});
+
+			this._forwardButton = $("<div></div>").addClass(this.css.forwardButton).appendTo(this._navigator).on("click", function () {
+				//go back a month
+				//go back the predifined Agenda period
+			});
 		},
 		_createCalendar: function () {
 			var pickerOptions = $.extend(true, {}, this.options.datePickerOptions);
@@ -126,7 +133,9 @@
 		_dateSelected: function (dateText, inst) {
 			var date = $(this).datepicker("getDate");
 
-			// Select Date in scheduler
+			// Change navigator text
+
+			// Select Date and Date Range in scheduler
 		},
 		_renderTabs: function () {
 			//When we have a view option we can change the logic to use switch/for
@@ -155,14 +164,6 @@
 		_renderBody: function() {
 			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);
 			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
-		},
-		_hideDDButton: function() {
-			
-		},
-		_closeCalendar: function(data) {
-			//update all UI with data
-			//this.dataSource.update();
-			//this.views(2).setDate(data);
 		},
 		_changeView: function () {
 
