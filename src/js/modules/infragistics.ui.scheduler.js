@@ -51,7 +51,8 @@
         options: {
 			datePickerOptions: {
 				
-			}
+			},
+			views: null
         },
         css: {
         	/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
@@ -71,6 +72,12 @@
 
         	forwardButton: "ui-igscheduler-navigator-forward-button"
 		
+        	body: "ui-igscheduler-body",
+		
+        	/*Class applied to the tabs container*/
+        	tabsContainer: "ui-tabs-container",
+        	/*Class applied to the view tabs*/
+			tabs: "ui-tabs"
         },
         events: {
         	/* igWidget events go here */
@@ -120,7 +127,26 @@
 			});
 		},
 		_renderTabs: function () {
+			//When we have a view option we can change the logic to use switch/for
+			var self = this;
+			this._tabs = $("<div></div>").addClass(this.css.tabsContainer).appendTo(this._header);
+			$.each(this.options.views, function (index, value) {
+				self._tab = $("<div></div>").addClass(self.css.tabs).appendTo(self._tabs);
+				self._tab.on({
+					"click.tab": self._attachTabEvents(value)
+				});
+			});
+		},
+		_attachTabEvents: function (mode) {
+			switch (mode) {
+				case "month":
+					self._setOption("options", "viewMode", "monthView");
+					break;
 
+				case "agenda":
+					self._setOption("options", "viewMode", "agendaView");
+					break;
+			}
 		},
 		_renderBody: function() {
 			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);

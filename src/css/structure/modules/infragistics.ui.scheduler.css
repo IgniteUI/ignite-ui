@@ -49,3 +49,17 @@
     width:30px;
     background:green;
 }
+.ui-tabs-container {
+	width: 350px;
+	height: 100%;
+	background-color: white;
+	float: right;
+}
+
+.ui-tabs {
+	width: 150px;
+	height: 75%;
+	background-color: green;
+	float:left;
+	margin-top: 10px;
+}
