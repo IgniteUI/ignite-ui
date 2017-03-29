@@ -53,6 +53,12 @@
 				
 			}
         },
+        css: {
+        	/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
+        	scheduler: "ui-igscheduler",
+        	/* Class applied to the top element when editor is rendered in container. Default value is 'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default' */
+        	container: "ui-widget ui-corner-all ui-state-default",
+        },
         events: {
         	/* igWidget events go here */
         	viewChanging: "viewChanging",
@@ -77,13 +83,13 @@
         },
         _create: function () {
 
-        	this.element.css("height", 800); 
+        	this.element.css("height", 800).addClass(this.css.container).addClass(this.css.scheduler);
         	this._renderHeader();
         	this._renderBody();
 			this._attachAppointmentEvents();
 		},
 		_renderHeader: function() {
-			this._header = $("<div></div>").appendTo(this.element);
+			this._header = $("<div></div>").css({ width: "100%", height: 100, "background-color": "#000" }).appendTo(this.element);
 			this._renderNavigator();
 			this._renderTabs();
 		},
