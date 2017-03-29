@@ -135,51 +135,60 @@
 		},
 		events: {
 			/* cancel="true" Event which is fired when a hierarchical row is about to be expanded
-				use args.owner to access the hierarchical grid object
-				use args.parentrow to access the row element for the row that's about to be expanded
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
+				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that's about to be expanded.
 			*/
 			rowExpanding: "rowExpanding",
 			/* Event which is fired after a hierarchical row has been expanded
-				use args.owner to access the hierarchical grid object
-				use args.parentrow to access the row element for the row that was expanded
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
+				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that was expanded.
 			*/
 			rowExpanded: "rowExpanded",
 			/* cancel="true" Event which is fired when a hierarchical row is about to be collapsed
-				use args.owner to access the hierarchical grid object
-				use args.parentrow to access the row element for the row that's about to be collapsed
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
+				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that's about to be collapsed.
 			*/
 			rowCollapsing: "rowCollapsing",
 			/* Event which is fired when a hierarchical row has been collapsed
-				use args.owner to access the hierarchical grid object
-				use args.parentrow to access the row element for the row that was collapsd
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
+				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that was collapsed.
 			*/
 			rowCollapsed: "rowCollapsed",
 			/* cancel="true" Event which is fired when children are about to be populated (Load on demand)
-				use args.owner to access the hierarchical grid object
-				use args.parentrow to access the row element for the row that's about to be populated
-				use args.id to get the data ID of the row
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
+				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that's about to be populated.
+				eventArgument="args.id" argType="object" Gets the data ID of the row.
 			*/
 			childrenPopulating: "childrenPopulating",
 			/* Event which is fired when children have been populated (Load on demand)
-				use args.owner to access the hierarchical grid object
-				use args.parentrow to access the row element for the row that was populated
-				use args.id to get the data ID of the row
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
+				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that was populated.
+				eventArgument="args.id" argType="object" Gets the data ID of the row.
 			*/
 			childrenPopulated: "childrenPopulated",
 			/*  Event fired when child grid is rendered
-				use args.owner to access the hierarchical grid object
-				use args.parentrow to access the row element for the row that's about to be populated
-				use args.childgrid to get reference to the child grid
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
+				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that's about to be populated.
+				eventArgument="args.childgrid" argType="object" Gets reference to the child grid.
 			*/
 			childGridRendered: "childGridRendered",
 			/*
 				event fired before a child grid is going to be created, allows the developer to override the child grid creation
 				cancel="true"
+				eventArgument="evt" argType="event" jQuery event object.
 			*/
 			childGridCreating: "igchildgridcreating",
 			/*
 				event fired after a child grid is created
 				cancel="false"
+				eventArgument="evt" argType="event" jQuery event object.
 			*/
 			childGridCreated: "igchildgridcreated"
 		},

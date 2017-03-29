@@ -56,11 +56,11 @@
         },
         events: {
             /* cancel="true" Event fired before a group collapsing operation is executed.
-            The handler function takes arguments evt and ui.
-            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.
-            Use ui.owner.grid to get the reference to the grid widget.
-            Use ui.column to get the column object for the current group that is collapsing.
-            Use ui.element to get a reference to the jQuery object for the column being collapsing (th).
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the GridMultiColumnHeaders widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.column" argType="object" Gets the column object for the current group that is collapsing.
+			eventArgument="ui.element" argType="$" get a reference to the jQuery object for the column being collapsing (th).
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%groupcollapsing", function (evt, ui) {
@@ -90,11 +90,11 @@
 			*/
             groupCollapsing: "groupCollapsing",
             /* Event fired after the group collapsing has been executed and results are rendered.
-            The handler function takes arguments evt and ui.
-            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.
-            Use ui.owner.grid to get the reference to the grid widget.
-            Use ui.column to get the column object for the current group that is collapsed.
-            Use ui.element to get a reference to the jQuery object for the column being collapsed (th).
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the GridMultiColumnHeaders widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.column" argType="object" Gets the column object for the current group that is collapsed.
+			eventArgument="ui.element" argType="$" get a reference to the jQuery object for the column being collapsed (th).
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%groupcollapsed", function (evt, ui) {
@@ -124,11 +124,11 @@
             */
             groupCollapsed: "groupCollapsed",
             /* cancel="true" Event fired before a group expanding operation is executed.
-            The handler function takes arguments evt and ui.
-            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.
-            Use ui.owner.grid to get the reference to the grid widget.
-            Use ui.column to get the column object for the current group that is expanding.
-            Use ui.element to get a reference to the jQuery object for the column being expanded (th).
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the GridMultiColumnHeaders widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.column" argType="object" Gets the column object for the current group that is expanding.
+			eventArgument="ui.element" argType="$" Gets a reference to the jQuery object for the column being expanded (th).
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%groupexpanded", function (evt, ui) {
@@ -158,11 +158,11 @@
 			*/
             groupExpanding: "groupExpanding",
             /* Event fired after the group expanding has been executed and results are rendered.
-            The handler function takes arguments evt and ui.
-            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.
-            Use ui.owner.grid to get the reference to the grid widget.
-            Use ui.column to get the column object for the current group that is expanded.
-            Use ui.element to get a reference to the jQuery object for the column being expanded (th).
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the GridMultiColumnHeaders widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the grid widget.
+			eventArgument="ui.owner.column" argType="object" Gets the column object for the current group that is expanded.
+			eventArgument="ui.element" argType="$" Gets a reference to the jQuery object for the column being expanded (th).
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%groupexpanded", function (evt, ui) {

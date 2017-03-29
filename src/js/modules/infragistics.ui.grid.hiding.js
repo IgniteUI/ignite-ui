@@ -492,11 +492,11 @@
 		},
 		events: {
 			/* cancel="true" event fired before a hiding operation is executed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.
-			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnIndex" argType="number" Gets the hidden column index. Has a value only if the column's key is a number.
+			eventArgument="ui.columnKey" argType="string" Gets the hidden column key. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnhiding", function (evt, ui) {
@@ -527,10 +527,10 @@
 			*/
 			columnHiding: "columnHiding",
 			/* event fired when trying to hide all columns in fixed or unfixed area.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnKeys" argType="array" Array of column keys. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnhidingrefused", function (evt, ui) {
@@ -561,10 +561,10 @@
 			*/
 			columnHidingRefused: "columnHidingRefused",
 			/* event fired when trying to show column(s) in fixed area and total width of fixed are will be larger than whole grid width.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnKeys" argType="array" Array of column keys. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnshowingrefused", function (evt, ui) {
@@ -595,10 +595,10 @@
 			*/
 			columnShowingRefused: "columnShowingRefused",
 			/* cancel="true" event fired before a hiding operation is executed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnKeys to get array of the hidden column keys. In case when click on Reset button in column chooser then this is an array of column keys.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnKeys" argType="array" Gets the array of the hidden column keys. Only when you click on Reset button in column chooser there is an array of column keys.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%multicolumnhiding", function (evt, ui) {
@@ -628,11 +628,11 @@
 			*/
 			multiColumnHiding: "multiColumnHiding",
 			/* event fired after the hiding has been executed and results are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.
-			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnIndex" argType="number" Gets the hidden column index. Has a value only if the column's key is a number.
+			eventArgument="ui.columnKey" argType="string" Gets the hidden column key. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnhidden", function (evt, ui) {
@@ -663,11 +663,11 @@
 			*/
 			columnHidden: "columnHidden",
 			/* cancel="true" event fired before a showing operation is executed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnIndex to get the shown column index.
-			Use ui.columnKey to get the shown column key.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnIndex" argType="number" Gets the shown column index.
+			eventArgument="ui.columnKey" argType="string" Gets the shown column key.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnshowing", function (evt, ui) {
@@ -698,11 +698,11 @@
 			*/
 			columnShowing: "columnShowing",
 			/* event fired after the showing has been executed and results are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnIndex to get the shown column index.
-			Use ui.columnKey to get the shown column key.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnIndex" argType="number" Gets the shown column index.
+			eventArgument="ui.columnKey" argType="string" Gets the shown column key.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnshown", function (evt, ui) {
@@ -733,10 +733,10 @@
 			*/
 			columnShown: "columnShown",
 			/* cancel="true" event fired before the column chooser is opened.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooseropening", function (evt, ui) {
@@ -764,10 +764,10 @@
 			*/
 			columnChooserOpening: "columnChooserOpening",
 			/* event fired after the column chooser is already opened.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooseropened", function (evt, ui) {
@@ -794,12 +794,12 @@
 			*/
 			columnChooserOpened: "columnChooserOpened",
 			/* event fired every time the column chooser changes its position.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
-			Use ui.originalPosition to get the original position of the column chooser div as { top, left } object, relative to the page.
-			Use ui.position to get the current position of the column chooser div as { top, left } object, relative to the page.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
+			eventArgument="ui.originalPosition" argType="object" Gets the original position of the column chooser div as { top, left } object, relative to the page.
+			eventArgument="ui.position" argType="object" Gets the current position of the column chooser div as { top, left } object, relative to the page.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchoosermoving", function (evt, ui) {
@@ -833,10 +833,10 @@
 			*/
 			columnChooserMoving: "columnChooserMoving",
 			/* cancel="true" event fired before the column chooser is closed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooserclosing", function (evt, ui) {
@@ -863,10 +863,10 @@
 			*/
 			columnChooserClosing: "columnChooserClosing",
 			/* event fired after the column chooser has been closed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooserclosed", function (evt, ui) {
@@ -893,10 +893,10 @@
 			*/
 			columnChooserClosed: "columnChooserClosed",
 			/* cancel="true" event fired before the contents of the column chooser are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchoosercontentsrendering", function (evt, ui) {
@@ -924,10 +924,10 @@
 			*/
 			columnChooserContentsRendering: "columnChooserContentsRendering",
 			/* event fired after the contents of the column chooser are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchoosercontentsrendered", function (evt, ui) {
@@ -955,19 +955,19 @@
 			*/
 			columnChooserContentsRendered: "columnChooserContentsRendered",
 			/* event fired when button Apply in column chooser is clicked
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
-			Use ui.columnsToShow to get array of columns identifiers which should be shown
-			Use ui.columnsToHide to get array of columns identifiers which should be hidden
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
+			eventArgument="ui.columnsToShow" argType="array" Gets the array of columns identifiers which should be shown.
+			eventArgument="ui.columnsToHide" argType="array" Gets the array of columns identifiers which should be hidden.
 			*/
 			columnChooserButtonApplyClick: "columnChooserButtonApplyClick",
 			/* event fired when button Reset in column chooser is clicked
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridHiding widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridHiding widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnChooserElement" argType="$" Gets a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnchooserbuttonresetclick", function (evt, ui) {
