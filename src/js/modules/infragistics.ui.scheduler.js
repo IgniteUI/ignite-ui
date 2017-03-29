@@ -61,7 +61,15 @@
 
         	header: "ui-igscheduler-header",
 			
-        	body: "ui-igscheduler-body"
+        	body: "ui-igscheduler-body",
+
+        	navigator: "ui-igscheduler-navigator",
+
+        	middleButton: "ui-igscheduler-navigator-middle-button",
+       
+        	backButton:"ui-igscheduler-navigator-back-button",
+
+        	forwardButton: "ui-igscheduler-navigator-forward-button"
 		
         },
         events: {
@@ -92,13 +100,23 @@
 		_renderNavigator: function() {
 			
 			// create containers (add to DOM), attach classes and events, apply options.
-			this._navigator = $("<div></div>").appendTo(this._header);
-			this._middleButton = $("<div></div>").appendTo(this._navigator).on("click", function () {
+			this._navigator = $("<div></div>").addClass(this.css.navigator).appendTo(this._header);
+			this._middleButton = $("<div></div>").addClass(this.css.middleButton).appendTo(this._navigator).on("click", function () {
 				if (!this.data("datepicker")) {
 					this.datepicker(this.options.datePickerOptions);
 					this._hideDDButton();
 				}
 				this.datepicker("show");
+			});
+
+			this._backButton = $("<div></div>").addClass(this.css.backButton).appendTo(this._navigator).on("click", function () {
+				//go back a month
+				//go back the predifined Agenda period
+			});
+
+			this._forwardButton = $("<div></div>").addClass(this.css.forwardButton).appendTo(this._navigator).on("click", function () {
+				//go back a month
+				//go back the predifined Agenda period
 			});
 		},
 		_renderTabs: function () {
