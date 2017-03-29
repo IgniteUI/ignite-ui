@@ -47,18 +47,40 @@
     /*
 		igScheduler is a control that is not scheduling right now.
 	*/
-	$.widget("ui.igScheduler", /*$.ui.igSchedulerCore,*/ {
+	$.widget("ui.igScheduler", {
         options: {
 			datePickerOptions: {
 				
 			}
         },
+        events: {
+        	/* igWidget events go here */
+        	viewChanging: "viewChanging",
+        	viewChanged: "viewChanged",
+
+        	datePickerOpening: "datePickerOpening",
+        	datePickerOpened: "datePickerOpened",
+        	datePickerClosing: "datePickerClosing",
+        	datePickerClosed: "datePickerClosed",
+        	daySelecting: "daySelecting",
+        	daySelected: "daySelected",
+
+        	monthChanging: "monthChanging",
+        	monthChanged: "monthChanged",
+        	yearChanging: "yearChanging",
+        	yearChanged: "yearChanged",
+
+        	appointmentOpening: "appointmentOpening",
+        	appointmentOpened: "appointmentOpened",
+        	appointmentClosing: "appointmentClosing",
+        	appointmentClosed: "appointmentClosed"
+        },
         _create: function () {
-        	//this._super(); // Uncomment when the control become _super cool.
+
         	this.element.css("height", 800); 
-        	this._renderHeader(); // Tuka sme nie braaatq i seeestri
-        	this._renderBody(); // Tuka sa Joetata
-			this._attachAppointmentEvents(); // Tisho ti si tuka braaaat
+        	this._renderHeader();
+        	this._renderBody();
+			this._attachAppointmentEvents();
 		},
 		_renderHeader: function() {
 			this._header = $("<div></div>").appendTo(this.element);
@@ -101,6 +123,15 @@
 		},
 		_setOption: function (key, value, checkPrev) {
 			this._scheduler.igSchedulerCore("option", key, value);
+		},
+		setDate: function () {
+
+		},
+		getDate: function () {
+
+		},
+		view: function () {
+
 		}
 	});
 	
