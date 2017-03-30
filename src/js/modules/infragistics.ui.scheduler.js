@@ -118,14 +118,33 @@
 
 			this.middleButtonTextContainer = $("<span></span>").addClass(this.css.middleButtonSpan).appendTo(this._middleButton);
 
-			this._backButton = $("<div></div>").addClass(this.css.backButton).appendTo(this._navigator).on("click", function () {
-				self._updateMiddleButtonText("Jan 2018");
-			});
+			//self._updateMiddleButtonText(date);
 
-			this._forwardButton = $("<div></div>").addClass(this.css.forwardButton).appendTo(this._navigator).on("click", function () {
+			this._backButton = $("<div></div>").addClass(this.css.backButton).appendTo(this._navigator).on("click", function () {
+				var date = self._calendar.datepicker("getDate");
+				var month = date.getMonth();
 				//go back a month
 				//go back the predifined Agenda period
 				//check what is the tab/view and based on this pass the formated date as param 
+				
+				if (self._scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
+					//set the datepicker date to a previous month
+					this._calendar.datepicker("setDate", date.setMonth(date.getMonth() - 1));
+					//update the month in the igSchedule
+				}
+				//agendaView
+				else {
+					//var range = self._scheduler.igSchedulerCore("option", "agendaViewDateRange");
+					date = $.datepicker._curInst.selectedDate;
+					self._scheduler.igSchedulerCore("option", "agendaViewDateRange", range);
+				}
+				var firstDate = self._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
+				//set the text when in 
+				this._calendar.datepicker("setDate", firstDate);
+				self._updateMiddleButtonText(firstDate);
+			});
+
+			this._forwardButton = $("<div></div>").addClass(this.css.forwardButton).appendTo(this._navigator).on("click", function () {
 				self._updateMiddleButtonText("Dec 2018");
 			});
 		},
@@ -137,17 +156,14 @@
 					var date = $(this).datepicker("getDate");
 					// Change navigator text
 					self._updateMiddleButtonText(date);
-
-					//$.datepicker._formatDate(this._calender, 30, 3, 2017);
-					// Select Date and Date Range in scheduler
 				}
 			});
 			this._calendar = $("<input />").appendTo(this._middleButton).datepicker(pickerOptions);
+			this._calendar.datepicker("setDate", new Date());
 		},
 		_updateMiddleButtonText: function (date) {
-			//TODO Instead of checking if the view is a month or agenda and set the format to be either MM yy or dd MM yy.
-			//just make sure the method is passed the correctly formatted param 			
-			formatedDate = $.datepicker._formatDate(this._calendar.data("datepicker"), date.getDate(), date.getMonth() , date.getFullYear());
+			//expect dateFormat is being set based on the tab/viewMode
+			formatedDate = $.datepicker._formatDate(this._calendar.data("datepicker"), date.getDate(), date.getMonth(), date.getFullYear());
 			$(".middle-button-text").text(formatedDate);
 			
 		},
@@ -188,7 +204,7 @@
 			switch (mode) {
 				case "month":
 					this._setOption("option", "viewMode", "monthView");
-					this.options.datePickerOptions.dateFormat = "MM yy";
+					this._calendar.datepicker("option", "dateFormat", "MM yy");
 					this._calendar.datepicker("hide");
 					this._middleButton.removeClass(this.css.middleButton);
 					break;
