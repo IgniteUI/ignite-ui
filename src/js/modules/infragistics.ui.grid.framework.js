@@ -6018,7 +6018,7 @@
 			through a subset of the rows when using continuous virtualization in Chrome, Firefox, and Safari */
 			this._documentEvents = {
 				DOMMouseScroll: function (event) { // Firefox
-					var dir = "down", delta, step, deltaX;
+					var dir = "down", delta, step, deltaX, oldScrollX, scrolledX = 0, scrolledY = 0;
 					step = grid.options.virtualizationMouseWheelStep === null ?
 						parseInt(grid.options.avgRowHeight, 10) :
 						grid.options.virtualizationMouseWheelStep;
@@ -6029,18 +6029,23 @@
 					}  // else default => scroll down
 					/* determine if mouse over  is true */
 					if (grid._isMouseOverVirtualTable && !event.ctrlKey) {
+						/* S.K. bug 234211: We get how much we have scrolled on the X and Y axis and based on that determine if we should prevent page scroll */
 						if (event.originalEvent.axis === 2) {
-							grid._onVirtualVerticalScroll(event, step, dir); // define this # of pixels automatically
+							scrolledY = grid._onVirtualVerticalScroll(event, step, dir); // define this # of pixels automatically
 						}
 						deltaX = event.originalEvent.offsetX;
+						oldScrollX = grid._vdisplaycontainer().scrollLeft();
 						if (event.originalEvent.axis === 1) {
 							grid._vdisplaycontainer().scrollLeft(grid._vdisplaycontainer().scrollLeft() - delta);
 						}
-						event.preventDefault();
+						scrolledX = grid._vdisplaycontainer().scrollLeft() - oldScrollX;
+						if (scrolledY !== 0 || scrolledX !== 0) {
+							event.preventDefault();
+						}
 					}
 				},
 				mousewheel: function (event) { // IE, Chrome, Safari, Opera
-					var dir = "down", delta, step;
+					var dir = "down", delta, step, oldScrollX, scrolledX = 0, scrolledY = 0;
 					step = grid.options.virtualizationMouseWheelStep === null ?
 						parseInt(grid.options.avgRowHeight, 10) :
 						grid.options.virtualizationMouseWheelStep;
@@ -6052,16 +6057,21 @@
 						dir = "up";
 					}
 					if (grid._isMouseOverVirtualTable && !event.ctrlKey) {
+						/* S.K. bug 234211: We get how much we have scrolled on the X and Y axis and based on that determine if we should prevent page scroll */
 						if (delta !== 0) {
-							grid._onVirtualVerticalScroll(event, step, dir); // define this # of pixels automatically
+							scrolledY = grid._onVirtualVerticalScroll(event, step, dir); // define this # of pixels automatically
 						}
+						oldScrollX = grid._vdisplaycontainer().scrollLeft();
 						grid._vdisplaycontainer()
 							.scrollLeft(grid._vdisplaycontainer().scrollLeft() - event.originalEvent.wheelDeltaX);
-						event.preventDefault();
+						scrolledX = grid._vdisplaycontainer().scrollLeft() - oldScrollX;
+						if (scrolledY !== 0 || scrolledX !== 0) {
+							event.preventDefault();
+						}
 					}
 				},
 				wheel: function (event) { // Standards based wheel event
-					var dir = "down", step, delta;
+					var dir = "down", step, delta, oldScrollX, scrolledX = 0, scrolledY = 0;
 					step = grid.options.virtualizationMouseWheelStep === null ?
 						parseInt(grid.options.avgRowHeight, 10) :
 						grid.options.virtualizationMouseWheelStep;
@@ -6070,12 +6080,17 @@
 						dir = "up";
 					}
 					if (grid._isMouseOverVirtualTable && !event.ctrlKey) {
+						/* S.K. bug 234211: We get how much we have scrolled on the X and Y axis and based on that determine if we should prevent page scroll */
 						if (delta !== 0) {
-							grid._onVirtualVerticalScroll(event, step, dir); // define this # of pixels automatically
+							scrolledY = grid._onVirtualVerticalScroll(event, step, dir); // define this # of pixels automatically
 						}
+						oldScrollX = grid._vdisplaycontainer().scrollLeft();
 						grid._vdisplaycontainer()
 							.scrollLeft(grid._vdisplaycontainer().scrollLeft() + event.originalEvent.deltaX);
-						event.preventDefault();
+						scrolledX = grid._vdisplaycontainer().scrollLeft() - oldScrollX;
+						if (scrolledY !== 0 || scrolledX !== 0) {
+							event.preventDefault();
+						}
 					}
 				}
 			};
@@ -6335,7 +6350,7 @@
 			/* this._startRowIndex = Math.ceil(scrollContainer.scrollTop() * this._totalRowCount / (scrollContainer[0].scrollHeight - scrollContainer[0].offsetHeight)); */
 			scrollTopDiff = scrollContainer.scrollTop() - this._oldScrollTop;
 			if (Math.abs(scrollTopDiff) < 5 && $.ig.util.isFF && !isIE) {
-				return;
+				return scrollTopDiff;
 			}
 			if (mode === undefined || mode === "") {
 				mode = "continuous";
@@ -6386,6 +6401,7 @@
 			if (this._persistVirtualScrollTop) {
 				this._saveFirstVisibleTRIndex();
 			}
+			return scrollTopDiff;
 		},
 		_scrollContainer: function () {
 			if (!this._scrollContainerObj || this._scrollContainerObj.length === 0) {
