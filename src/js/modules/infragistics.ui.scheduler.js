@@ -171,10 +171,7 @@
 			});
 			var firstDate = this._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
 			this._setOption("option", "viewMode", "monthView");
-			this.options.datePickerOptions.dateFormat = "MM yy";
-			this._updateMiddleButtonText(firstDate);
-			this._calendar.datepicker("hide");
-			this._middleButton.removeClass(this.css.middleButtonHover);
+			this._calendarMode("month");
 		},
 		_renderTab: function (value) {
 			var self = this;
@@ -195,21 +192,32 @@
 				switch (mode) {
 					case "month":
 						this._setOption("option", "viewMode", "monthView");
-						this.options.datePickerOptions.dateFormat = "MM yy";
-						this._updateMiddleButtonText(firstDate);
-						this._calendar.datepicker("hide");
-						this._middleButton.removeClass(this.css.middleButtonHover);
+						this._calendarMode("month");
 						break;
 
 					case "agenda":
 						this._setOption("option", "viewMode", "agendaView");
-						this.options.datePickerOptions.dateFormat = "dd MM yy";
-						this._updateMiddleButtonText(firstDate);
-						this._calendar.datepicker("show");
-						this._middleButton.addClass(this.css.middleButtonHover);
+						this._calendarMode("agenda");
 						break;
 				}
 				this._triggerViewChanged(event);
+			}
+		},
+		_calendarMode: function (mode) {
+			switch (mode) {
+				case "month":
+					this.options.datePickerOptions.dateFormat = "MM yy";
+					this._updateMiddleButtonText(firstDate);
+					this._calendar.datepicker("hide");
+					this._middleButton.removeClass(this.css.middleButtonHover);
+					break;
+
+				case "agenda":
+					this.options.datePickerOptions.dateFormat = "dd MM yy";
+					this._updateMiddleButtonText(firstDate);
+					this._calendar.datepicker("show");
+					this._middleButton.addClass(this.css.middleButtonHover);
+					break;
 			}
 		},
 		_triggerRendering: function () {
