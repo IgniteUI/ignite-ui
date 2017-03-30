@@ -56,7 +56,8 @@
 				currentText: "Today",
 				dateFormat: "MM yy"
 			},
-			views: null
+			views: null,
+
         },
         css: {
         	/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
@@ -89,23 +90,28 @@
         },
         events: {
         	/* igWidget events go here */
+        	rendering: "rendering",
+			rendered: "rendered",
         	viewChanging: "viewChanging",
         	viewChanged: "viewChanged",
-
         	daySelecting: "daySelecting",
         	daySelected: "daySelected",
-
         	appointmentOpening: "appointmentOpening",
         	appointmentOpened: "appointmentOpened",
         	appointmentClosing: "appointmentClosing",
         	appointmentClosed: "appointmentClosed"
         },
         _create: function () {
-
+        	this._render();
+			this._attachAppointmentEvents();
+        },
+        _render: function () {
+        	this._triggerRendering(event);
         	this.element.addClass(this.css.scheduler).addClass(this.css.container);
         	this._renderBody();
         	this._renderHeader();
-			this._attachAppointmentEvents();
+        	this._attachAppointmentEvents();
+        	this._triggerRendered(event);
 		},
 		_renderHeader: function() {
 			this._header = $("<div></div>").addClass(this.css.header).appendTo(this.element);
@@ -206,6 +212,20 @@
 				this._triggerViewChanged(event);
 			}
 		},
+		_triggerRendering: function () {
+			var args = {
+				owner: this,
+				element: event.target
+			};
+			return this._trigger(this.events.rendering, event, args);
+		},
+		_triggerRendered: function () {
+			var args = {
+				owner: this,
+				element: event.target
+			};
+			return this._trigger(this.events.rendered, event, args);
+		},
 		_triggerViewChanged: function (event) {
 			var args = {
 				owner: this,
@@ -224,15 +244,20 @@
 			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);
 			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
 		},
-		_changeView: function () {
-
-		},
-
 		_attachAppointmentEvents: function () {
 			
 		},
 		_setOption: function (key, value, checkPrev) {
 			this._scheduler.igSchedulerCore("option", key, value);
+		},
+		_destroy: function() {
+			this._calendar.datepicker("destroy");
+			this._scheduler.igSchedulerCore("destroy");
+			this._detachEvents();
+			return this;
+		},
+		_detachEvents: function(){
+			this._tab.off(".tab");
 		},
 		setDate: function () {
 
