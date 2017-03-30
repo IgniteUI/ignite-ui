@@ -79,7 +79,7 @@
 
         	middleButtonSpan: "middle-button-text",
 		
-			middleButtonHover: "middle-button-hover",
+        	disabledButton: "ui-btn-disabled",
         	/*Class applied to the tabs container*/
         	tabsContainer: "ui-tabs-container",
         	/*Class applied to the view tabs*/
@@ -169,8 +169,7 @@
 			$.each(this.options.views, function (index, value) {
 				self._renderTab(value);
 			});
-			var firstDate = this._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
-			this._setOption("option", "viewMode", "monthView");
+			
 			this._calendarMode("month");
 		},
 		_renderTab: function (value) {
@@ -186,17 +185,12 @@
 			noCancel = this._triggerViewChanging(event);
 
 			if (noCancel) {
-
-				var firstDate = this._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
-
 				switch (mode) {
 					case "month":
-						this._setOption("option", "viewMode", "monthView");
 						this._calendarMode("month");
 						break;
 
 					case "agenda":
-						this._setOption("option", "viewMode", "agendaView");
 						this._calendarMode("agenda");
 						break;
 				}
@@ -204,21 +198,22 @@
 			}
 		},
 		_calendarMode: function (mode) {
+			var firstDate = this._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
 			switch (mode) {
 				case "month":
+					this._setOption("option", "viewMode", "monthView");
 					this.options.datePickerOptions.dateFormat = "MM yy";
-					this._updateMiddleButtonText(firstDate);
 					this._calendar.datepicker("hide");
-					this._middleButton.removeClass(this.css.middleButtonHover);
+					this._middleButton.removeClass(this.css.middleButton);
 					break;
 
 				case "agenda":
+					this._setOption("option", "viewMode", "agendaView");
 					this.options.datePickerOptions.dateFormat = "dd MM yy";
-					this._updateMiddleButtonText(firstDate);
-					this._calendar.datepicker("show");
-					this._middleButton.addClass(this.css.middleButtonHover);
+					this._middleButton.addClass(this.css.disabledButton);
 					break;
 			}
+			this._updateMiddleButtonText(firstDate);
 		},
 		_triggerRendering: function () {
 			var args = {
