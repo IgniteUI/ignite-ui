@@ -321,10 +321,11 @@
 		},
 		events: {
 			/* cancel="true" Fired when a row is about to be expanded.
-				use args.owner to access the instance of the igTreeGrid
-				use args.row to access the row element (as a wrapped jQuery object) that is about to be expanded
-				use args.fixedRow to access the row element (as a jQuery wrapped object) in a fixed column that is about to expanded. If there are no fixed columns then this property returns undefined.
-				use args.dataLevel to access the level in the hierarchy associated with the row
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="args.owner" argType="object" Gets the instance of the igTreeGrid.
+				eventArgument="args.row" argType="$" Gets the row element (as a wrapped jQuery object) that is about to be expanded.
+				eventArgument="args.fixedRow" argType="$" Gets the row element (as a jQuery wrapped object) in a fixed column that is about to be expanded. If there are no fixed columns then this property returns undefined.
+				eventArgument="args.dataLevel" argType="number" Gets the level in the hierarchy associated with the row.
 			```
 				//Delegate
 				$(document).delegate(".selector", "igtreegridrowexpanding", function (evt, ui) {
@@ -346,11 +347,12 @@
 			*/
 			rowExpanding: "rowExpanding",
 			/* Fired when a row is expanded.
-				use args.owner to access the instance of the igTreeGrid
-				use args.row to access the row element (as a wrapped jQuery object) that is about to be expanded
-				use args.fixedRow to access the row element (as a jQuery wrapped object) in a fixed column that is about to expanded. If there are no fixed columns then this property returns undefined.
-				use args.dataLevel to access the level in the hierarchy associated with the row
-				use args.dataRecord to access the source data record
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="args.owner" argType="object" Gets the instance of the igTreeGrid.
+				eventArgument="args.row" argType="$" Gets the row element (as a wrapped jQuery object) that is about to be expanded.
+				eventArgument="args.fixedRow" argType="$" Gets the row element (as a jQuery wrapped object) in a fixed column that is about to be expanded. If there are no fixed columns then this property returns undefined.
+				eventArgument="args.dataLevel" argType="number" Gets the level in the hierarchy associated with the row.
+				eventArgument="args.dataRecord" argType="object" Gets the source data record.
 			```
 				//Delegate
 				$(document).delegate(".selector", "igtreegridrowexpanded", function (evt, ui) {
@@ -372,10 +374,11 @@
 			*/
 			rowExpanded: "rowExpanded",
 			/* cancel="true" Fired when a row is about to be collapsed.
-				use args.owner to access the instance of the igTreeGrid
-				use args.row to access the row element (as a wrapped jQuery object) that is about to be expanded
-				use args.fixedRow to access the row element (as a jQuery wrapped object) in a fixed column that is about to expanded. If there are no fixed columns then this property returns undefined.
-				use args.dataLevel to access the level in the hierarchy associated with the row
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="args.owner" argType="object" Gets the instance of the igTreeGrid.
+				eventArgument="args.row" argType="$" Gets the row element (as a wrapped jQuery object) that is about to be expanded.
+				eventArgument="args.fixedRow" argType="$" Gets the row element (as a jQuery wrapped object) in a fixed column that is about to be expanded. If there are no fixed columns then this property returns undefined.
+				eventArgument="args.dataLevel" argType="number" Gets the level in the hierarchy associated with the row.
 			```
 				//Delegate
 				$(document).delegate(".selector", "igtreegridrowcollapsing", function (evt, ui) {
@@ -397,11 +400,12 @@
 			*/
 			rowCollapsing: "rowCollapsing",
 			/* Fired after a row is collapsed
-				use args.owner to access the instance of the igTreeGrid
-				use args.row to access the row element (as a wrapped jQuery object) that is about to be expanded
-				use args.fixedRow to access the row element (as a jQuery wrapped object) in a fixed column that is about to expanded. If there are no fixed columns then this property returns undefined.
-				use args.dataLevel to access the level in the hierarchy associated with the row
-				use args.dataRecord to access the source data record
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="args.owner" argType="object" Gets the instance of the igTreeGrid.
+				eventArgument="args.row" argType="$" Gets the row element (as a wrapped jQuery object) that is about to be expanded.
+				eventArgument="args.fixedRow" argType="$" Gets the row element (as a jQuery wrapped object) in a fixed column that is about to be expanded. If there are no fixed columns then this property returns undefined.
+				eventArgument="args.dataLevel" argType="number" Gets the level in the hierarchy associated with the row.
+				eventArgument="args.dataRecord" argType="object" Gets the source data record.
 			```
 				//Delegate
 				$(document).delegate(".selector", "igtreegridrowcollapsed", function (evt, ui) {

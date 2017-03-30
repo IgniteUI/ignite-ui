@@ -463,11 +463,11 @@
 		},
 		events: {
 			/* cancel="true" Event fired before a hiding operation is executed on a collection of columns.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridResponsive widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.
-			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridResponsive widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the igGrid widget.
+			eventArgument="ui.columnIndex" argType="number" Gets the hidden column index. Has a value only if the column's key is a number.
+			eventArgument="ui.columnKey" argType="string" Gets the hidden column key. Has a value only if the column's key is a string.
 			```
 				//Delegate
 				$(document).delegate(".selector", "iggridresponsiveresponsivecolumnhiding", function (evt, ui) {
@@ -492,11 +492,11 @@
 			*/
 			responsiveColumnHiding: "responsiveColumnHiding",
 			/* Event fired after a hiding operation is executed on the collection of columns.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridResponsive widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.
-			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridResponsive widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the igGrid widget.
+			eventArgument="ui.columnIndex" argType="number" Gets the hidden column index. Has a value only if the column's key is a number.
+			eventArgument="ui.columnKey" argType="string" Gets the hidden column key. Has a value only if the column's key is a string.
 			```
 				//Delegate
 				$(document).delegate(".selector", "iggridresponsiveresponsivecolumnhidden", function (evt, ui) {
@@ -521,11 +521,11 @@
 			*/
 			responsiveColumnHidden: "responsiveColumnHidden",
 			/* cancel="true" Event fired before a showing operation is executed on a collection of columns.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridResponsive widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.columnIndex to get the shown column index. Has a value only if the column's key is a number.
-			Use ui.columnKey to get the shown column key. Has a value only if the column's key is a string.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridResponsive widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the igGrid widget.
+			eventArgument="ui.columnIndex" argType="number" Gets the shown column index. Has a value only if the column's key is a number.
+			eventArgument="ui.columnKey" argType="string" Gets the shown column key. Has a value only if the column's key is a string.
 			```
 				//Delegate
 				$(document).delegate(".selector", "iggridresponsiveresponsivecolumnshowing", function (evt, ui) {
@@ -550,11 +550,11 @@
 			*/
 			responsiveColumnShowing: "responsiveColumnShowing",
 			/* Event fired after a showing operation is executed on the collection of columns.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridResponsive widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.columnIndex to get the shown column index. Has a value only if the column's key is a number.
-			Use ui.columnKey to get the shown column key. Has a value only if the column's key is a string.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridResponsive widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the igGrid widget.
+			eventArgument="ui.columnIndex" argType="number" Gets the shown column index. Has a value only if the column's key is a number.
+			eventArgument="ui.columnKey" argType="string" Gets the shown column key. Has a value only if the column's key is a string.
 			```
 				//Delegate
 				$(document).delegate(".selector", "iggridresponsiveresponsivecolumnshown", function (evt, ui) {
@@ -579,11 +579,11 @@
 			*/
 			responsiveColumnShown: "responsiveColumnShown",
 			/* Event which is fired when the widget detects an environment change.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridResponsive widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
-			Use ui.previousMode to get the previously assumed mode.
-			Use ui.mode to get the newly assumed mode.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridResponsive widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the igGrid widget.
+			eventArgument="ui.previousMode" argType="string" Gets the previously assumed mode.
+			eventArgument="ui.mode" argType="string" Gets the newly assumed mode.
 			```
 				//Delegate
 				$(document).delegate(".selector", "iggridresponsiveresponsivemodechanged", function (evt, ui) {

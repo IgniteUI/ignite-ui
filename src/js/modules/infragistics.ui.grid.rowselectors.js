@@ -289,14 +289,14 @@
 		},
 		events: {
 			/* Event fired after a row selector is clicked.
-			Function takes arguments evt and ui.
-			Use ui.row to get reference to the row the clicked row selector resides in.
-			Use ui.fixedRow to get reference to the fixed row the clicked row selector resides in(if there are fixed columns).
-			Use ui.rowIndex to get the index of the row the clicked row selector resides in.
-			Use ui.rowKey to get the key of the row the clicked row selector resides in.
-			Use ui.rowSelector to get reference to the row selector cell.
-			Use ui.owner to get reference to RowSelectors.
-			Use ui.grid to get reference to the grid the RowSelectors are initialized for.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.row" argType="$" Gets reference to the row the clicked row selector resides in.
+			eventArgument="ui.fixedRow" argType="$" Gets reference to the fixed row the clicked row selector resides in(if there are fixed columns).
+			eventArgument="ui.rowIndex" argType="number" Gets the index of the row the clicked row selector resides in.
+			eventArgument="ui.rowKey" argType="string" Gets the key of the row the clicked row selector resides in.
+			eventArgument="ui.rowSelector" argType="$" Gets a reference to the row selector cell.
+			eventArgument="ui.owner" argType="object" Gets reference to RowSelectors.
+			eventArgument="ui.grid" argType="object" Gets a reference to the grid the RowSelectors are initialized for.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%rowselectorclicked", function (evt, ui) {
@@ -332,16 +332,16 @@
 			*/
 			rowSelectorClicked: "rowSelectorClicked",
 			/* cancel="true" Event fired when a row selector checkbox is changing.
-			Function takes arguments evt and ui.
-			Use ui.row to get reference to the row the clicked row selector resides in.
-			Use ui.rowIndex to get the index of the row the clicked row selector resides in.
-			Use ui.rowKey to get the key of the row the clicked row selector resides in.
-			Use ui.rowSelector to get reference to the row selector cell.
-			Use ui.owner to get reference to igRowSelectors.
-			Use ui.grid to get reference to the grid the RowSelectors are initialized for.
-			Use ui.currentState to get the current state of the checkbox ("on","off").
-			Use ui.newState to get the new state of the checkbox ("on","off").
-			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.row" argType="$" Gets a reference to the row the clicked row selector resides in.
+			eventArgument="ui.rowIndex" argType="number" Gets the index of the row the clicked row selector resides in.
+			eventArgument="ui.rowKey" argType="object" Gets the key of the row the clicked row selector resides in.
+			eventArgument="ui.rowSelector" argType="$" Gets a reference to the row selector cell.
+			eventArgument="ui.owner" argType="object" Gets a reference to the igGridRowSelectors.
+			eventArgument="ui.grid" argType="object" Gets a reference to the grid the RowSelectors are initialized for.
+			eventArgument="ui.currentState" argType="string" Gets the current state of the checkbox ("on","off").
+			eventArgument="ui.newState" argType="string" Gets the new state of the checkbox ("on","off").
+			eventArgument="ui.isHeader" argType="bool" Checks if the header check box is the one being clicked. In this case no row related args are passed.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%checkboxstatechanging", function (evt, ui) {
@@ -387,15 +387,15 @@
 			*/
 			checkBoxStateChanging: "checkBoxStateChanging",
 			/* Event fired after a row selector checkbox had changed state.
-			Function takes arguments evt and ui.
-			Use ui.row to get reference to the row the clicked row selector resides in.
-			Use ui.rowIndex to get the index of the row the clicked row selector resides in.
-			Use ui.rowKey to get the key of the row the clicked row selector resides in.
-			Use ui.rowSelector to get reference to the row selector cell.
-			Use ui.owner to get reference to igRowSelectors.
-			Use ui.grid to get reference to the grid the RowSelectors are initialized for.
-			Use ui.state to get the state of the checkbox ("on","off").
-			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.row" argType="$" Gets a reference to the row the clicked row selector resides in.
+			eventArgument="ui.rowIndex" argType="number" Gets the index of the row the clicked row selector resides in.
+			eventArgument="ui.rowKey" argType="string" Gets the key of the row the clicked row selector resides in.
+			eventArgument="ui.rowSelector" argType="$" Gets reference to the row selector cell.
+			eventArgument="ui.owner" argType="object" Gets reference to the igGridRowSelectors.
+			eventArgument="ui.grid" argType="object" Gets reference to the grid the RowSelectors are initialized for.
+			eventArgument="ui.state" argType="string" Gets the state of the checkbox ("on","off").
+			eventArgument="ui.isHeader" argType="bool" Checks if the header check box is the one being clicked. In this case no row related args are passed.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%checkboxstatechanged", function (evt, ui) {

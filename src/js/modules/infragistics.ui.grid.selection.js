@@ -254,16 +254,16 @@
 		events: {
 			/* cancel="true" Event fired before row(s) are about to be selected (cancellable).
 			Return false in order to cancel selection changing.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridSelection.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.row to get reference to row object.
-			Use ui.row.element to get reference to row DOM element.
-			Use ui.row.index to get row index.
-			Use ui.row.id to get the row id if primary key is defined or persistence is enabled.
-			Use ui.selectedRows to get reference to rows object array.
-			Use ui.startIndex to get the start index for a range row selection.
-			Use ui.endIndex to get the end index for a range row selection.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridSelection.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.row" argType="object" Gets reference to the row object.
+			eventArgument="ui.row.element" argType="$" Gets a reference to row DOM element.
+			eventArgument="ui.row.index" argType="number" Gets the row index.
+			eventArgument="ui.row.id" argType="number" Gets the row id if primary key is defined or persistence is enabled.
+			eventArgument="ui.selectedRows" argType="array" Gets reference to rows object array.
+			eventArgument="ui.startIndex" argType="number" Gets the start index for a range row selection.
+			eventArgument="ui.endIndex" argType="number" Gets the end index for a range row selection.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%rowselectionchanging", function (evt, ui) {
@@ -295,14 +295,14 @@
 			*/
 			rowSelectionChanging: "rowSelectionChanging",
 			/* Event fired after row(s) are selected.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridSelection.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.row to get reference to row object.
-			Use ui.row.element to get reference to row DOM element.
-			Use ui.row.index to get row index.
-			Use ui.row.id to get the row id if primary key is defined or persistence is enabled.
-			Use ui.selectedRows to get reference to rows object array.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridSelection.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.row" argType="object" Gets reference to the row object.
+			eventArgument="ui.row.element" argType="$" Gets a reference to row DOM element.
+			eventArgument="ui.row.index" argType="number" Gets the row index.
+			eventArgument="ui.row.id" argType="number" Gets the row id if primary key is defined or persistence is enabled.
+			eventArgument="ui.selectedRows" argType="array" Gets reference to rows object array.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%rowselectionchanged", function (evt, ui) {
@@ -335,21 +335,21 @@
 			rowSelectionChanged: "rowSelectionChanged",
 			/* cancel="true" Event fired before cell(s) are about to be selected (cancellable).
 			Return false in order to cancel cell selection changing.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridSelection.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.cell to get reference to cell object.
-			Use ui.cell.element to get reference to cell DOM element.
-			Use ui.cell.columnKey to get reference to column key.
-			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.
-			Use ui.cell.index to get column index.
-			Use ui.cell.row to get reference to row DOM element.
-			Use ui.cell.rowIndex to get row index.
-			Use ui.selectedCells to get reference to selected cells object array.
-			Use ui.firstColumnIndex to get the column index for the first cell in a range selection.
-			Use ui.firstRowIndex to get the row index for the first cell in a range selection.
-			Use ui.lastColumnIndex to get the column index for the last cell in a range selection.
-			Use ui.lastRowIndex to get the row index for the last cell in a range selection.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridSelection.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.cell" argType="object" Gets reference to the cell object.
+			eventArgument="ui.cell.element" argType="$" Gets reference to cell DOM element.
+			eventArgument="ui.cell.columnKey" argType="string" Gets reference to column key.
+			eventArgument="ui.cell.rowId" argType="object" Gets the row id if primary key is defined or persistence is enabled.
+			eventArgument="ui.cell.index" argType="number" Gets column index.
+			eventArgument="ui.cell.row" argType="$" Gets reference to row DOM element.
+			eventArgument="ui.cell.rowIndex" argType="number" Gets the row index.
+			eventArgument="ui.selectedCells" argType="array" Gets reference to selected cells object array.
+			eventArgument="ui.firstColumnIndex" argType="number" Gets the column index for the first cell in a range selection.
+			eventArgument="ui.firstRowIndex" argType="number" Gets the row index for the first cell in a range selection.
+			eventArgument="ui.lastColumnIndex" argType="number" Gets the column index for the last cell in a range selection.
+			eventArgument="ui.lastRowIndex" argType="number" Gets the row index for the last cell in a range selection.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%cellselectionchanging", function (evt, ui) {
@@ -375,17 +375,17 @@
 			*/
 			cellSelectionChanging: "cellSelectionChanging",
 			/* cancel="true" Event fired after cell(s) are selected.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridSelection.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.cell to get reference to cell object.
-			Use ui.cell.element to get reference to cell DOM element.
-			Use ui.cell.columnKey to get reference to column key.
-			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.
-			Use ui.cell.index to get column index.
-			Use ui.cell.row to get reference to row DOM element.
-			Use ui.cell.rowIndex to get row index.
-			Use ui.selectedCells to get reference to selected cells object array.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridSelection.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.cell" argType="object" Gets reference to the cell object.
+			eventArgument="ui.cell.element" argType="$" Gets reference to cell DOM element.
+			eventArgument="ui.cell.columnKey" argType="string" Gets reference to column key.
+			eventArgument="ui.cell.rowId" argType="object" Gets the row id if primary key is defined or persistence is enabled.
+			eventArgument="ui.cell.index" argType="number" Gets column index.
+			eventArgument="ui.cell.row" argType="$" Gets reference to row DOM element.
+			eventArgument="ui.cell.rowIndex" argType="number" Gets the row index.
+			eventArgument="ui.selectedCells" argType="array" Gets reference to selected cells object array.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%cellselectionchanged", function (evt, ui) {
@@ -412,16 +412,16 @@
 			cellSelectionChanged: "cellSelectionChanged",
 			/* cancel="true" Event fired before a cell becomes active (focus style applied) (cancellable).
 			Return false in order to cancel active cell changing.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridSelection.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.cell to get reference to cell object.
-			Use ui.cell.element to get reference to cell DOM element.
-			Use ui.cell.columnKey to get column key.
-			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.
-			Use ui.cell.index to get column index.
-			Use ui.cell.row to get reference to row DOM element.
-			Use ui.cell.rowIndex to get row index.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridSelection.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.cell" argType="object" Gets reference to the cell object.
+			eventArgument="ui.cell.element" argType="$" Gets reference to cell DOM element.
+			eventArgument="ui.cell.columnKey" argType="string" Gets the column key.
+			eventArgument="ui.cell.rowId" argType="object" Gets the row id if primary key is defined or persistence is enabled.
+			eventArgument="ui.cell.index" argType="number" Gets the column index.
+			eventArgument="ui.cell.row" argType="$" Gets reference to row DOM element.
+			eventArgument="ui.cell.rowIndex" argType="number" Gets the row index.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%activecellchanging", function (evt, ui) {
@@ -445,16 +445,16 @@
 			*/
 			activeCellChanging: "activeCellChanging",
 			/* Event fired after a cell becomes active (focus style applied).
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridSelection.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.cell to get reference to cell object.
-			Use ui.cell.element to get reference to cell DOM element.
-			Use ui.cell.columnKey to get column key.
-			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.
-			Use ui.cell.index to get column index.
-			Use ui.cell.row to get reference to row DOM element.
-			Use ui.cell.rowIndex to get row index.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridSelection.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.cell" argType="object" Gets reference to the cell object.
+			eventArgument="ui.cell.element" argType="$" Gets reference to cell DOM element.
+			eventArgument="ui.cell.columnKey" argType="string" Gets the column key.
+			eventArgument="ui.cell.rowId" argType="object" Gets the row id if primary key is defined or persistence is enabled.
+			eventArgument="ui.cell.index" argType="number" Gets the column index.
+			eventArgument="ui.cell.row" argType="$" Gets reference to row DOM element.
+			eventArgument="ui.cell.rowIndex" argType="number" Gets the row index.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%activecellchanged", function (evt, ui) {
@@ -479,13 +479,13 @@
 			activeCellChanged: "activeCellChanged",
 			/* cancel="true" Event fired before a row becomes active (focus style applied) (cancellable).
 			Return false in order to cancel active row changing.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridSelection.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.row to get reference to row object.
-			Use ui.row.element to get reference to active row DOM element.
-			Use ui.row.index to get active row index.
-			Use ui.row.id to get the active row id if primary key is defined or persistence is enabled.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridSelection.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.row" argType="object" Gets a reference to the row object.
+			eventArgument="ui.row.element" argType="$" Gets a reference to active row DOM element.
+			eventArgument="ui.row.index" argType="number" Gets the active row index.
+			eventArgument="ui.row.id" argType="object" Gets the active row id if primary key is defined or persistence is enabled.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%activerowchanging", function (evt, ui) {
@@ -509,13 +509,13 @@
 			*/
 			activeRowChanging: "activeRowChanging",
 			/* Event fired after a row becomes active (focus style applied).
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridSelection.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.row to get reference to row object.
-			Use ui.row.element to get reference to active row DOM element.
-			Use ui.row.index to get active row index.
-			Use ui.row.id to get the active row id if primary key is defined or persistence is enabled.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridSelection.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.row" argType="object" Gets a reference to the row object.
+			eventArgument="ui.row.element" argType="$" Gets a reference to active row DOM element.
+			eventArgument="ui.row.index" argType="number" Gets the active row index.
+			eventArgument="ui.row.id" argType="object" Gets the active row id if primary key is defined or persistence is enabled.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%activerowchanged", function (evt, ui) {

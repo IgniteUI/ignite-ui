@@ -831,11 +831,11 @@
 		events: {
 			/* cancel="true" Event fired before the page index is changed.
 			Return false in order to cancel page index changing.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridPaging.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.currentPageIndex to get current page index.
-			Use ui.newPageIndex to get new page index.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridPaging.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.currentPageIndex" argType="number" Gets current page index.
+			eventArgument="ui.newPageIndex" argType="number" Gets new page index.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%pageindexchanging", function (evt, ui) {
@@ -866,10 +866,10 @@
 			*/
 			pageIndexChanging: "pageIndexChanging",
 			/* Event fired after the page index is changed , but before grid data rebinds
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridPaging.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.pageIndex to get current page index.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridPaging.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.pageIndex" argType="number" Gets the current page index.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%pageindexchanged", function (evt, ui) {
@@ -898,10 +898,11 @@
 			pageIndexChanged: "pageIndexChanged",
 			/* cancel="true" Event fired when the page size is about to be changed from the page size dropdown.
 			Return false in order to cancel page size changing.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridPaging.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.currentPageSize to get current page size.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridPaging.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.currentPageSize" argType="number" Gets the current page size.
+
 			Use ui.newPageSize to get new page size.
 			```
 				//Bind after initialization
@@ -933,10 +934,10 @@
 			*/
 			pageSizeChanging: "pageSizeChanging",
 			/* Event fired after the page size is changed from the page size dropdown.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridPaging.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.pageSize to get current page size.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridPaging.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.currentPageSize" argType="number" Gets the current page size.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%pagesizechanged", function (evt, ui) {
@@ -964,11 +965,11 @@
 			*/
 			pageSizeChanged: "pageSizeChanged",
 			/* cancel="true" Event fired before the pager footer is rendered (the whole area below the grid records).
-			Return false in order to cancel pager footer rendering.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridPaging.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dataSource to get reference to grid's data source.
+			/* Event fired after the page size is changed from the page size dropdown.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridPaging.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.dataSource" argType="object" Gets a reference to grid's data source.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%pagerrendering", function (evt, ui) {
@@ -996,10 +997,10 @@
 			*/
 			pagerRendering: "pagerRendering",
 			/* Event fired after the pager footer is rendered
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridPaging.
-			Use ui.owner.grid to get reference to the grid.
-			Use ui.dataSource to get reference to grid's data source.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets reference to GridPaging.
+			eventArgument="ui.owner.grid" argType="object" Gets reference to the grid.
+			eventArgument="ui.dataSource" argType="object" Gets a reference to grid's data source.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%pagerrendered", function (evt, ui) {

@@ -942,9 +942,9 @@
 		events: {
 			/* cancel="true" Event fired before drop down is opened for a specific column summary
 			Return false in order to cancel opening the drop down.
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key of the column where drop down is opening.
-			Use ui.owner in order to access the igGridSummaries widget object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.columnKey" argType="string" Gets column key of the column where drop down is opening.
+			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownopening", function (evt, ui) {
@@ -972,9 +972,9 @@
 			*/
 			dropDownOpening: "dropDownOpening",
 			/* Event fired after the summaries dropdown is opened for a specific column
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key of the column where drop down is shown.
-			Use ui.owner in order to access the igGridSummaries widget object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key of the column where drop down is shown.
+			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownopened", function (evt, ui) {
@@ -1003,9 +1003,9 @@
 			dropDownOpened: "dropDownOpened",
 			/* cancel="true" Event fired before the dropdown for a summary column starts closing
 			Return false in order to cancel closing the drop down.
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key of the column where drop down is closing.
-			Use ui.owner in order to access the igGridSummaries widget object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key of the column where drop down is closing.
+			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownclosing", function (evt, ui) {
@@ -1033,9 +1033,9 @@
 			*/
 			dropDownClosing: "dropDownClosing",
 			/* Event fired after the dropdown for a summary column is closed
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key of the column where drop down is closing.
-			Use ui.owner in order to access the igGridSummaries widget object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key of the column where drop down is closing.
+			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownclosed", function (evt, ui) {
@@ -1064,8 +1064,8 @@
 			dropDownClosed: "dropDownClosed",
 			/* cancel="true" Event fired before summaries calculations are made
 			Return false in order to cancel calculation of summaries.
-			Function takes arguments evt and ui.
-			Use ui.owner in order to access the igGridSummaries widget object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariescalculating", function (evt, ui) {
@@ -1090,9 +1090,9 @@
 			*/
 			summariesCalculating: "summariesCalculating",
 			/* Event fired after summaries calculation are completely made
-			Function takes arguments evt and ui.
-			Use ui.data to get data for calculated summaries
-			Use ui.owner in order to access the igGridSummaries widget object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.data" argType="array" Gets the data for calculated summaries.
+			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariescalculated", function (evt, ui) {
@@ -1120,11 +1120,11 @@
 			*/
 			summariesCalculated: "summariesCalculated",
 			/* Event fired when user selects/deselects summary method from checkbox
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key of the column where it is changed selection of summary method
-			Use ui.isSelected to get whether method is selected or not
-			Use ui.methodName to get summary method name
-			Use ui.owner in order to access the igGridSummaries widget object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key of the column where it is changed selection of summary method.
+			eventArgument="ui.isSelected" argType="bool" Gets whether method is selected or not.
+			eventArgument="ui.methodName" argType="string" Gets the summary method name.
+			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariesmethodselectionchanged", function (evt, ui) {
@@ -1159,9 +1159,9 @@
 			summariesMethodSelectionChanged: "summariesMethodSelectionChanged",
 			/* cancel="true" Event is fired bofore summary rows start toggling
 			Return false in order to cancel showing/hiding of summaries.
-			Function takes arguments evt and ui.
-			Use ui.isToShow to get whether summaries are shown or not.
-			Use ui.owner in order to access the igGridSummaries widget object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.isToShow" argType="bool" Gets whether summaries are shown or not.
+			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariestoggling", function (evt, ui) {
@@ -1189,9 +1189,9 @@
 			*/
 			summariesToggling: "summariesToggling",
 			/* Event is fired after summary rows are toggled
-			Function takes arguments evt and ui.
-			Use ui.isToShow to get whether summaries are shown or not.
-			Use ui.owner in order to access the igGridSummaries widget object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.isToShow" argType="bool" Gets whether summaries are shown or not.
+			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariestoggled", function (evt, ui) {
@@ -1219,10 +1219,10 @@
 			*/
 			summariesToggled: "summariesToggled",
 			/* Event is fired when OK button is clicked in drop down
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key for which OK button is clicked.
-			Use ui.eventData to get data about which summary methods are(not) selected. Format of event data is {type: "min", active: false};
-			Use ui.owner in order to access the igGridSummaries widget object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key for which OK button is clicked.
+			eventArgument="ui.eventData" argType="object" Gets data for summary methods. Format of event data is {type: "min", active: false};
+			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownokclicked", function (evt, ui) {
@@ -1253,9 +1253,9 @@
 			*/
 			dropDownOKClicked: "dropDownOKClicked",
 			/* Event is fired when Cancel button is clicked in drop down.
-			Function takes arguments evt and ui.
-			Use ui.columnKey to get column key for which Cancel button is clicked.
-			Use ui.owner in order to access the igGridSummaries widget object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key for which Cancel button is clicked.
+			eventArgument="ui.owner" argType="object" Gets the igGridSummaries widget object.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdowncancelclicked", function (evt, ui) {

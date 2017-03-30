@@ -57,11 +57,11 @@
 		events: {
 			/* cancel="true" Event fired before rendering context row content.
 			Return false in order to cancel this event.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igTreeGridPaging.
-			Use ui.dataRow to get reference to the first data row. Null if there are no records.
-			Use ui.currentPageIndex to get current page index.
-			Use ui.contextRowMode to get the current context row mode.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to igTreeGridPaging.
+			eventArgument="ui.dataRow" argType="object" Gets reference to the first data row. Null if there are no records.
+			eventArgument="ui.currentPageIndex" argType="number" Gets current page index.
+			eventArgument="ui.contextRowMode" argType="string" Gets the current context row mode.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridpagingcontextrowrendering", function (evt, ui) {
@@ -93,12 +93,12 @@
 			*/
 			contextRowRendering: "contextRowRendering",
 			/* Event fired context row content is rendered.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igTreeGridPaging.
-			Use ui.dataRow to get reference to the first data row. Null if there are no records.
-			Use ui.currentPageIndex to get current page index.
-			Use ui.parentRows to get array of the parent rows(of the ui.dataRow). If the dataRow is null(for instance filter is applied and no records are shown) then it is empty array. Otherwise it contains all ancestors ordered by level(including the current dataRow) - the first item is root level, the last array item is the current ui.dataRow
-			Use ui.contextRowMode to get the current context row mode.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to igTreeGridPaging.
+			eventArgument="ui.dataRow" argType="object" Gets reference to the first data row. Null if there are no records.
+			eventArgument="ui.currentPageIndex" argType="number" Gets current page index.
+			eventArgument="ui.parentRows" argType="array" Gets array of the parent rows(of the ui.dataRow). If the dataRow is null(for instance filter is applied and no records are shown) then it is empty array. Otherwise it contains all ancestors ordered by level(including the current dataRow) - the first item is root level, the last array item is the current ui.dataRow
+			eventArgument="ui.contextRowMode" argType="string" Gets the current context row mode.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridpagingcontextrowrendered", function (evt, ui) {

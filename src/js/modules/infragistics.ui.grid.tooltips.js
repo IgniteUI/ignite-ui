@@ -296,13 +296,14 @@
 		},
 		events: {
 			/* cancel="true" event fired when the mouse has hovered on an element long enough to display a tooltip
-			use args.owner to get a reference to the widget
-			use args.tooltip to get or set the string to be displayed
-			use args.value to get the value of the cell the tooltip is displayed for
-			use args.element to get a reference to the cell the tooltip is displayed for
-			use args.index to get the row index of the cell the tooltip is displayed for
-			use args.columnKey to get the column key of the cell the tooltip is displayed for
-			use args.columnIndex to get the column index of the cell the tooltip is displayed for
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the widget.
+			eventArgument="args.tooltip" argType="string" Gets or set the string to be displayed.
+			eventArgument="args.value" argType="object" Gets the value of the cell the tooltip is displayed for.
+			eventArgument="args.element" argType="$" Gets a reference to the cell the tooltip is displayed for.
+			eventArgument="args.index" argType="number" Gets the row index of the cell the tooltip is displayed for.
+			eventArgument="args.columnKey" argType="string" Gets the column key of the cell the tooltip is displayed for.
+			eventArgument="args.columnIndex" argType="number" Gets the column index of the cell the tooltip is displayed for.
 			```
 				//Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -344,13 +345,14 @@
 			*/
 			tooltipShowing: "tooltipShowing",
 			/* event fired after a tooltip is shown
-			use args.owner to get a reference to the widget
-			use args.tooltip to get the string displayed in the tooltip
-			use args.value to get the value of the cell the tooltip is displayed for
-			use args.element to get a reference to the cell the tooltip is displayed for
-			use args.index to get the row index of the cell the tooltip is displayed for
-			use args.columnKey to get the column key of the cell the tooltip is displayed for
-			use args.columnIndex to get the column index of the cell the tooltip is displayed for
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the widget.
+			eventArgument="args.tooltip" argType="string" Gets the string displayed in the tooltip.
+			eventArgument="args.value" argType="object" Gets the value of the cell the tooltip is displayed for.
+			eventArgument="args.element" argType="$" Gets a reference to the cell the tooltip is displayed for.
+			eventArgument="args.index" argType="number" Gets the row index of the cell the tooltip is displayed for.
+			eventArgument="args.columnKey" argType="string" Gets the column key of the cell the tooltip is displayed for.
+			eventArgument="args.columnIndex" argType="number" Gets the column index of the cell the tooltip is displayed for.
 			```
 				//Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -392,13 +394,15 @@
 			*/
 			tooltipShown: "tooltipShown",
 			/* cancel="true" event fired when the mouse has left an element and the tooltip is about to hide
-			use args.owner to get a reference to the widget
-			use args.tooltip to get the string displayed in the tooltip
-			use args.value to get the value of the cell the tooltip is displayed for
-			use args.element to get a reference to the cell the tooltip is displayed for
-			use args.index to get the row index of the cell the tooltip is displayed for
-			use args.columnKey to get the column key of the cell the tooltip is displayed for
-			use args.columnIndex to get the column index of the cell the tooltip is displayed for
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the widget.
+			eventArgument="args.tooltip" argType="string" Gets the string displayed in the tooltip.
+			eventArgument="args.value" argType="object" Gets the value of the cell the tooltip is displayed for.
+			eventArgument="args.element" argType="$" Gets a reference to the cell the tooltip is displayed for.
+			eventArgument="args.index" argType="number" Gets the row index of the cell the tooltip is displayed for.
+			eventArgument="args.columnKey" argType="string" Gets the column key of the cell the tooltip is displayed for.
+			eventArgument="args.columnIndex" argType="number" Gets the column index of the cell the tooltip is displayed for.
+
 			```
 				//Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -439,13 +443,14 @@
 			*/
 			tooltipHiding: "tooltipHiding",
 			/* event fired after a tooltip is hidden
-			use args.owner to get a reference to the widget
-			use args.tooltip to get the string displayed in the tooltip
-			use args.value to get the value of the cell the tooltip was displayed for
-			use args.element to get a reference to the cell the tooltip was displayed for
-			use args.index to get the row index of the cell the tooltip was displayed for
-			use args.columnKey to get the column key of the cell the tooltip was displayed for
-			use args.columnIndex to get the column index of the cell the tooltip was displayed for
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="args.owner" argType="object" Gets a reference to the widget.
+			eventArgument="args.tooltip" argType="string" Gets the string displayed in the tooltip.
+			eventArgument="args.value" argType="object" Gets the value of the cell the tooltip is displayed for.
+			eventArgument="args.element" argType="$" Gets a reference to the cell the tooltip is displayed for.
+			eventArgument="args.index" argType="number" Gets the row index of the cell the tooltip is displayed for.
+			eventArgument="args.columnKey" argType="string" Gets the column key of the cell the tooltip is displayed for.
+			eventArgument="args.columnIndex" argType="number" Gets the column index of the cell the tooltip is displayed for.
 			```
 				//Initialize
 				$(".selector").%%ParentWidgetName%%({

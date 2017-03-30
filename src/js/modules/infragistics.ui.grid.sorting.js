@@ -901,12 +901,12 @@
 		events: {
 			/* cancel="true" Event fired before sorting is invoked for a certain column.
 			Return false in order to cancel column sorting.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridSorting.
-			Use ui.owner.grid to get reference to grid.
-			Use ui.columnKey to get column key.
-			Use ui.direction to get sorting direction.
-			Use ui.newExpressions to get sorting expressions.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.columnKey" argType="string" Gets the column key.
+			eventArgument="ui.direction" argType="string" Gets the sorting direction.
+			eventArgument="ui.newExpressions" argType="array" Gets sorting expressions.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnsorting", function (evt, ui) {
@@ -934,12 +934,12 @@
 			*/
 			columnSorting: "columnSorting",
 			/* cancel="false" Event fired after the column has already been sorted and data - re-rendered.
-			Function takes arguments evt and ui.
-			Use ui.owner to get reference to GridSorting.
-			Use ui.owner.grid to get reference to grid.
-			Use ui.columnKey to get column key.
-			Use ui.direction to get sorting direction.
-			Use ui.expressions to get sorted expressions.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.columnKey" argType="string" Gets the column key.
+			eventArgument="ui.direction" argType="string" Gets the sorting direction.
+			eventArgument="ui.expressions" argType="expressions" Gets the sorted expressions.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnsorted", function (evt, ui) {
@@ -967,10 +967,10 @@
 			*/
 			columnSorted: "columnSorted",
 			/* cancel="true" event fired before the modal dialog is opened.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridSorting widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.columnChooserElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogopening", function (evt, ui) {
@@ -997,10 +997,10 @@
 			*/
 			modalDialogOpening: "modalDialogOpening",
 			/* event fired after the modal dialog is already opened.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridSorting widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogopened", function (evt, ui) {
@@ -1027,12 +1027,12 @@
 			*/
 			modalDialogOpened: "modalDialogOpened",
 			/* event fired every time the modal dialog changes its position.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridSorting widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
-			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.
-			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="ui.originalPosition" argType="object" Gets the the original position of the modal dialog div as { top, left } object, relative to the page.
+			eventArgument="ui.position" argType="object" Gets the current position of the modal dialog div as { top, left } object, relative to the page.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogmoving", function (evt, ui) {
@@ -1065,10 +1065,10 @@
 			*/
 			modalDialogMoving: "modalDialogMoving",
 			/* cancel="true" event fired before the modal dialog is closed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridSorting widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogclosing", function (evt, ui) {
@@ -1095,10 +1095,10 @@
 			*/
 			modalDialogClosing: "modalDialogClosing",
 			/* event fired after the modal dialog has been closed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridSorting widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogclosed", function (evt, ui) {
@@ -1125,10 +1125,10 @@
 			*/
 			modalDialogClosed: "modalDialogClosed",
 			/* cancel="true" event fired before the contents of the modal dialog are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridSorting widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogcontentsrendering", function (evt, ui) {
@@ -1155,10 +1155,10 @@
 			*/
 			modalDialogContentsRendering: "modalDialogContentsRendering",
 			/* event fired after the contents of the modal dialog are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridSorting widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogcontentsrendered", function (evt, ui) {
@@ -1185,12 +1185,12 @@
 			*/
 			modalDialogContentsRendered: "modalDialogContentsRendered",
 			/* cancel="true" event fired when sorting of column is changed in modal dialog. Column should be sorted
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridSorting widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
-			Use ui.columnKey to get the column key
-			Use ui.isAsc to get whether column should be ascending or not. If true it should be ascending
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key.
+			eventArgument="ui.isAsc" argType="bool" Gets whether column should be ascending or not. If true it should be ascending
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogsortingchanged", function (evt, ui) {
@@ -1223,11 +1223,11 @@
 			*/
 			modalDialogSortingChanged: "modalDialogSortingChanged",
 			/* cancel="true" event fired when button to unsort column is clicked in modal dialog
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridSorting widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
-			Use ui.columnKey to get the column key
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogbuttonunsortclick", function (evt, ui) {
@@ -1257,11 +1257,11 @@
 			*/
 			modalDialogButtonUnsortClick: "modalDialogButtonUnsortClick",
 			/* cancel="true" event fired when column(which is not sorted) is clicked to be sorted in modal dialog
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridSorting widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
-			Use ui.columnKey to get the column key
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogsortclick", function (evt, ui) {
@@ -1291,11 +1291,12 @@
 			*/
 			modalDialogSortClick: "modalDialogSortClick",
 			/* cancel="true" event fired when button Apply in modal dialog is clicked
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridSorting widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
-			Use ui.columnsToSort to get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="ui.columnKey" argType="string" Gets the column key.
+			eventArgument="ui.columnsToSort" argType="array" Gets the array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogbuttonapplyclick", function (evt, ui) {
@@ -1324,10 +1325,10 @@
 			*/
 			modalDialogButtonApplyClick: "modalDialogButtonApplyClick",
 			/* cancel="true" event fired when the button to reset sorting is clicked.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the GridSorting widget.
-			Use ui.owner.grid to get the reference to the grid widget.
-			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to GridSorting.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
+			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogbuttonresetclick", function (evt, ui) {

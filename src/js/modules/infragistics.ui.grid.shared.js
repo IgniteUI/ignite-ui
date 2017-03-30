@@ -80,23 +80,23 @@
 		},
 		events: {
 			/* cancel="true" event fired before the modal dialog is opened.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridModalDialog widget.
+			eventArgument="ui.owner.grid" argType="object" Gets the reference to the igGrid widget.
 			*/
 			modalDialogOpening: "modalDialogOpening",
 			/* event fired after the modal dialog is already opened.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridModalDialog widget.
+			eventArgument="ui.modalDialog" argType="$" Gets a reference to the igGridModalDialog element.
 			*/
 			modalDialogOpened: "modalDialogOpened",
 			/* event fired every time the modal dialog changes its position.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element
-			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.
-			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridModalDialog widget.
+			eventArgument="ui.modalDialog" argType="$" Gets a reference to the igGridModalDialog element.
+			eventArgument="ui.originalPosition" argType="object" Gets the original position of the modal dialog div as { top, left } object, relative to the page.
+			eventArgument="ui.position" argType="object" Gets the current position of the modal dialog div as { top, left } object, relative to the page.
 			*/
 			modalDialogMoving: "modalDialogMoving",
 			/* cancel="true" event fired before the modal dialog is closed.
@@ -106,33 +106,33 @@
 			*/
 			modalDialogClosing: "modalDialogClosing",
 			/* event fired after the modal dialog has been closed.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridModalDialog widget.
+			eventArgument="ui.modalDialog" argType="$" Gets a reference to the igGridModalDialog element.
 			*/
 			modalDialogClosed: "modalDialogClosed",
 			/* cancel="true" event fired before the contents of the modal dialog are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridModalDialog widget.
+			eventArgument="ui.modalDialog" argType="$" Gets a reference to the igGridModalDialog element.
 			*/
 			modalDialogContentsRendering: "modalDialogContentsRendering",
 			/* event fired after the contents of the modal dialog are rendered.
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridModalDialog widget.
+			eventArgument="ui.modalDialog" argType="$" Gets a reference to the igGridModalDialog element.
 			*/
 			modalDialogContentsRendered: "modalDialogContentsRendered",
 			/* cancel="true" event fired when the button OK/Apply is clicked
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridModalDialog widget.
+			eventArgument="ui.modalDialog" argType="$" Gets a reference to the igGridModalDialog element.
 			*/
 			buttonOKClick: "buttonOKClick",
 			/* cancel="true" event fired when the button Cancel is clicked
-			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridModalDialog widget.
-			Use ui.modalDialog to get the reference to the igGridModalDialog element
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets the reference to the igGridModalDialog widget.
+			eventArgument="ui.modalDialog" argType="$" Gets a reference to the igGridModalDialog element.
 			*/
 			buttonCancelClick: "buttonCancelClick"
 		},
