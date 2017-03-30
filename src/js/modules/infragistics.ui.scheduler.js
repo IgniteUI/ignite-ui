@@ -49,15 +49,7 @@
 	*/
 	$.widget("ui.igScheduler", {
 		options: {
-			datePickerOptions: {
-				changeYear: true,
-				changeMonth: true,
-				showButtonPanel: true,
-				currentText: "Today",
-				dateFormat: "MM yy"
-			},
-			views: null,
-
+			views: null
         },
         css: {
         	/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
@@ -85,9 +77,6 @@
         	/*Class applied to the view tabs*/
 			tabs: "ui-tabs"
         },
-        options: {
-
-        },
         events: {
         	/* igWidget events go here */
         	rendering: "rendering",
@@ -108,8 +97,8 @@
         _render: function () {
         	this._triggerRendering(event);
         	this.element.addClass(this.css.scheduler).addClass(this.css.container);
-        	this._renderBody();
         	this._renderHeader();
+        	this._renderBody();
         	this._attachAppointmentEvents();
         	this._triggerRendered(event);
 		},
@@ -141,7 +130,7 @@
 			});
 		},
 		_createCalendar: function () {
-			var pickerOptions = $.extend(true, {}, this.options.datePickerOptions);
+			var pickerOptions = { dateFormat: "MM yy" };
 			var self = this;
 			pickerOptions = $.extend(true, pickerOptions, {
 				onSelect: function (dateText, inst) {
@@ -149,7 +138,6 @@
 					// Change navigator text
 					self._updateMiddleButtonText(date);
 
-					debugger
 					//$.datepicker._formatDate(this._calender, 30, 3, 2017);
 					// Select Date and Date Range in scheduler
 				}
@@ -169,8 +157,6 @@
 			$.each(this.options.views, function (index, value) {
 				self._renderTab(value);
 			});
-			
-			this._calendarMode("month");
 		},
 		_renderTab: function (value) {
 			var self = this;
@@ -187,17 +173,17 @@
 			if (noCancel) {
 				switch (mode) {
 					case "month":
-						this._calendarMode("month");
+						this._viewMode("month");
 						break;
 
 					case "agenda":
-						this._calendarMode("agenda");
+						this._viewMode("agenda");
 						break;
 				}
 				this._triggerViewChanged(event);
 			}
 		},
-		_calendarMode: function (mode) {
+		_viewMode: function (mode) {
 			var firstDate = this._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
 			switch (mode) {
 				case "month":
@@ -246,6 +232,7 @@
 		_renderBody: function() {
 			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);
 			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
+			this._viewMode("month");
 		},
 		_attachAppointmentEvents: function () {
 			
