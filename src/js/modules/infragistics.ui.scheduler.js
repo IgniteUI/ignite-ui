@@ -78,6 +78,7 @@
 
         	middleButtonSpan: "middle-button-text",
 		
+			middleButtonHover: "middle-button-hover",
         	/*Class applied to the tabs container*/
         	tabsContainer: "ui-tabs-container",
         	/*Class applied to the view tabs*/
@@ -102,8 +103,8 @@
         _create: function () {
 
         	this.element.addClass(this.css.scheduler).addClass(this.css.container);
-        	this._renderHeader();
         	this._renderBody();
+        	this._renderHeader();
 			this._attachAppointmentEvents();
 		},
 		_renderHeader: function() {
@@ -140,7 +141,7 @@
 				onSelect: function (dateText, inst) {
 					var date = $(this).datepicker("getDate");
 					// Change navigator text
-					self._updateMiddleButtonText(this.value);
+					self._updateMiddleButtonText(date);
 
 					debugger
 					//$.datepicker._formatDate(this._calender, 30, 3, 2017);
@@ -149,19 +150,25 @@
 			});
 			this._calendar = $("<input />").appendTo(this._middleButton).datepicker(pickerOptions);
 		},
-		_updateMiddleButtonText: function (formatedDate) {
+		_updateMiddleButtonText: function (date) {
 			//TODO Instead of checking if the view is a month or agenda and set the format to be either MM yy or dd MM yy.
-			//just make sure the method is passed the correctly formatted param 
+			//just make sure the method is passed the correctly formatted param 			
+			formatedDate = $.datepicker._formatDate(this._calendar.data("datepicker"), date.getDate(), date.getMonth() , date.getFullYear());
 			$(".middle-button-text").text(formatedDate);
 			
 		},
 		_renderTabs: function () {
-			//When we have a view option we can change the logic to use switch/for
 			var self = this;
 			this._tabs = $("<div></div>").addClass(this.css.tabsContainer).appendTo(this._header);
 			$.each(this.options.views, function (index, value) {
 				self._renderTab(value);
 			});
+			var firstDate = this._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
+			this._setOption("option", "viewMode", "monthView");
+			this.options.datePickerOptions.dateFormat = "MM yy";
+			this._updateMiddleButtonText(firstDate);
+			this._calendar.datepicker("hide");
+			this._middleButton.removeClass(this.css.middleButtonHover);
 		},
 		_renderTab: function (value) {
 			var self = this;
@@ -173,17 +180,27 @@
 			});
 		},
 		_tabSwitcher: function (mode, event) {
-
 			noCancel = this._triggerViewChanging(event);
 
 			if (noCancel) {
+
+				var firstDate = this._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
+
 				switch (mode) {
 					case "month":
 						this._setOption("option", "viewMode", "monthView");
+						this.options.datePickerOptions.dateFormat = "MM yy";
+						this._updateMiddleButtonText(firstDate);
+						this._calendar.datepicker("hide");
+						this._middleButton.removeClass(this.css.middleButtonHover);
 						break;
 
 					case "agenda":
 						this._setOption("option", "viewMode", "agendaView");
+						this.options.datePickerOptions.dateFormat = "dd MM yy";
+						this._updateMiddleButtonText(firstDate);
+						this._calendar.datepicker("show");
+						this._middleButton.addClass(this.css.middleButtonHover);
 						break;
 				}
 				this._triggerViewChanged(event);

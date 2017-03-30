@@ -185,9 +185,8 @@
                 monthViewWeekNumberVisibility: "visible",
                 monthViewScrollDirection: "vertical",
                 dataSource: ds,
-                viewChanging: function () {
-                	return false;
-                }
+                agendaViewDateRange: { minimumDate: new Date() },
+                datePickerOptions: { dateFormat: "MM yy" }
             });
 
             $("#scheduler").igScheduler("option", "monthViewLeadingDayVisibility", "visible");
