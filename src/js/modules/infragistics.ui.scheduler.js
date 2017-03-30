@@ -54,7 +54,7 @@
 				changeMonth: true,
 				showButtonPanel: true,
 				currentText: "Today",
-				dateFormat: "dd MM yy"
+				dateFormat: "MM yy"
 			},
 			views: null
         },
@@ -75,11 +75,16 @@
         	backButton:"ui-igscheduler-navigator-back-button",
 
         	forwardButton: "ui-igscheduler-navigator-forward-button",
+
+        	middleButtonSpan: "middle-button-text",
 		
         	/*Class applied to the tabs container*/
         	tabsContainer: "ui-tabs-container",
         	/*Class applied to the view tabs*/
 			tabs: "ui-tabs"
+        },
+        options: {
+
         },
         events: {
         	/* igWidget events go here */
@@ -114,28 +119,41 @@
 				self._calendar.datepicker("show");
 			});
 			this._createCalendar();
+
+			this.middleButtonTextContainer = $("<span></span>").addClass(this.css.middleButtonSpan).appendTo(this._middleButton);
+
 			this._backButton = $("<div></div>").addClass(this.css.backButton).appendTo(this._navigator).on("click", function () {
-				//go back a month
-				//go back the predifined Agenda period
+				self._updateMiddleButtonText("Jan 2018");
 			});
 
 			this._forwardButton = $("<div></div>").addClass(this.css.forwardButton).appendTo(this._navigator).on("click", function () {
 				//go back a month
 				//go back the predifined Agenda period
+				//check what is the tab/view and based on this pass the formated date as param 
+				self._updateMiddleButtonText("Dec 2018");
 			});
 		},
 		_createCalendar: function () {
 			var pickerOptions = $.extend(true, {}, this.options.datePickerOptions);
-			
-			pickerOptions = $.extend(true, pickerOptions, { onSelect: this._dateSelected });
+			var self = this;
+			pickerOptions = $.extend(true, pickerOptions, {
+				onSelect: function (dateText, inst) {
+					var date = $(this).datepicker("getDate");
+					// Change navigator text
+					self._updateMiddleButtonText(this.value);
+
+					debugger
+					//$.datepicker._formatDate(this._calender, 30, 3, 2017);
+					// Select Date and Date Range in scheduler
+				}
+			});
 			this._calendar = $("<input />").appendTo(this._middleButton).datepicker(pickerOptions);
 		},
-		_dateSelected: function (dateText, inst) {
-			var date = $(this).datepicker("getDate");
-
-			// Change navigator text
-
-			// Select Date and Date Range in scheduler
+		_updateMiddleButtonText: function (formatedDate) {
+			//TODO Instead of checking if the view is a month or agenda and set the format to be either MM yy or dd MM yy.
+			//just make sure the method is passed the correctly formatted param 
+			$(".middle-button-text").text(formatedDate);
+			
 		},
 		_renderTabs: function () {
 			//When we have a view option we can change the logic to use switch/for
