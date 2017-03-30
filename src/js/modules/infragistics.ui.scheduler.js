@@ -142,24 +142,48 @@
 			var self = this;
 			this._tabs = $("<div></div>").addClass(this.css.tabsContainer).appendTo(this._header);
 			$.each(this.options.views, function (index, value) {
-				self._tab = $("<div></div>").addClass(self.css.tabs).appendTo(self._tabs);
-				self._tab.on({
-					"click.tab": function () {
-						self._attachTabEvents(value);
-					}
-				});
+				self._renderTab(value);
 			});
 		},
-		_attachTabEvents: function (mode) {
-			switch (mode) {
-				case "month":
-					this._setOption("options", "viewMode", "monthView");
-					break;
+		_renderTab: function (value) {
+			var self = this;
+			this._tab = $("<div></div>").addClass(self.css.tabs).appendTo(this._tabs);
+			this._tab.on({
+				"click.tab": function (event) {
+					self._tabSwitcher(value, event);
+				}
+			});
+		},
+		_tabSwitcher: function (mode, event) {
 
-				case "agenda":
-					this._setOption("options", "viewMode", "agendaView");
-					break;
+			noCancel = this._triggerViewChanging(event);
+
+			if (noCancel) {
+				switch (mode) {
+					case "month":
+						this._setOption("option", "viewMode", "monthView");
+						break;
+
+					case "agenda":
+						this._setOption("option", "viewMode", "agendaView");
+						break;
+				}
+				this._triggerViewChanged(event);
 			}
+		},
+		_triggerViewChanged: function (event) {
+			var args = {
+				owner: this,
+				element: event.target
+			};
+			return this._trigger(this.events.viewChanged, event, args);
+		},
+		_triggerViewChanging: function (event) {
+			var args = {
+				owner: this,
+				element: event.target
+			};
+			return this._trigger(this.events.viewChanging, event, args);
 		},
 		_renderBody: function() {
 			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);

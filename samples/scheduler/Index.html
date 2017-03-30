@@ -184,7 +184,10 @@
 				views:["month", "agenda"],
                 monthViewWeekNumberVisibility: "visible",
                 monthViewScrollDirection: "vertical",
-                dataSource: ds
+                dataSource: ds,
+                viewChanging: function () {
+                	return false;
+                }
             });
 
             $("#scheduler").igScheduler("option", "monthViewLeadingDayVisibility", "visible");
