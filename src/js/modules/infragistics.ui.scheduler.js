@@ -119,7 +119,7 @@
 
 			this._navigator = $("<div></div>").addClass(this.css.navigator).appendTo(this._header);
 
-			this._backButton = $("<div><span><img></span></div>").addClass(this.css.backButton).appendTo(this._navigator).on("click", function () {
+			this._backButton = $("<div><span><img></span></div>").addClass(this.css.backButton).attr("title", "Previous").appendTo(this._navigator).on("click", function () {
 				var date = self._calendar.datepicker("getDate");
 				var month = date.getMonth();
 				//go back a month
@@ -143,7 +143,7 @@
 				self._updateMiddleButtonText(firstDate);
 			});
 
-			this._middleButton = $("<div></div>").addClass(this.css.middleButton).appendTo(this._navigator).on("click", function () {
+			this._middleButton = $("<div></div>").addClass(this.css.middleButton).attr("title", "Date Range").appendTo(this._navigator).on("click", function () {
 				// Uncommnet this when setting viewMode is fixed
 				//var view = self._scheduler.igSchedulerCore("option", "viewMode");
 				//if (view == "monthView") {
@@ -159,7 +159,7 @@
 
 			//self._updateMiddleButtonText(date);
 
-			this._forwardButton = $("<div><span><img></span></div>").addClass(this.css.forwardButton).appendTo(this._navigator).on("click", function () {
+			this._forwardButton = $("<div><span><img></span></div>").addClass(this.css.forwardButton).attr("title", "Next").appendTo(this._navigator).on("click", function () {
 				self._updateMiddleButtonText("Dec 2018");
 			});
 		},
