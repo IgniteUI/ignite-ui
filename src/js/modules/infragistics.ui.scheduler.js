@@ -221,7 +221,7 @@
 
 				case "agenda":
 					this._setOption("option", "viewMode", "agendaView");
-					this.options.datePickerOptions.dateFormat = "dd MM yy";
+					this._calendar.datepicker("option", "dateFormat", "dd MM yy");
 					this._middleButton.removeClass(this.css.disabledMiddleButton);
 					this._middleButton.addClass(this.css.middleButton);
 					break;
