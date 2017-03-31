@@ -49,12 +49,18 @@
 	*/
 	$.widget("ui.igScheduler", {
 		options: {
-			// List of views shown in the control
+			/* List of views shown in the control */
 			views: ["month", "agenda"],
-			// Default mode loaded on initialization
+			/* Default mode loaded on initialization */
 			viewMode: "month",
-			// The number of days shown in agend view mode. This option is coming from the translated the schedule.core.
-			agendaViewDataRange: 3
+			/* Default selected date, after schedule initialization */
+			currentDate: null,
+			/* The number of days shown in agend view mode. This option is coming from the translated the schedule.core. */
+			agendaViewDataRange: 3,
+			/*  Gets/Sets time zone offset from UTC, in minutes. The client date values are displayed with this offset instead of the local one. */
+			displayTimeOffset: null,
+			/* Shows/Hides today button */
+			showTodayButton: true
 		},
 		css: {
 			/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
@@ -65,6 +71,8 @@
 			header: "ui-igscheduler-header",
 
 			body: "ui-igscheduler-body",
+			
+			todayButton: "ui-igscheduler-today-button",
 
 			navigator: "ui-igscheduler-navigator",
 
@@ -88,6 +96,10 @@
 			rendering: "rendering",
 			/* Event which is raised after rendering of the scheduler completes. */
 			rendered: "rendered",
+			/* Event which is raised before the scheduler is bound to the data source */
+			dataBinding: "dataBinding",
+			/* Event which is raised after the scheduler is bound to the data source */
+			dataBound: "dataBound",
 			/* Event which is raised before the view is changed, using the menu buttons. */
 			viewChanging: "viewChanging",
 			/* Event which is raised after the view is changed, using the menu buttons. */
@@ -131,6 +143,7 @@
 		},
 		_renderHeader: function () {
 			this._header = $("<div></div>").addClass(this.css.header).appendTo(this.element);
+			this._renderTodayButton();
 			this._renderNavigator();
 			this._renderTabs();
 		},
@@ -138,6 +151,15 @@
 			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);
 			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
 			this._viewMode("month");
+		},
+		_renderTodayButton: function () {
+			if (this.options.showTodayButton) {
+				this._todayButton = $("<div></div>").addClass(this.css.todayButton).appendTo(this._header).on("click", function () {
+					this._selectDate(new Date());
+				});
+				this._todayButton.append("<span>Today</span>");
+				
+			}
 		},
 		_renderNavigator: function () {
 			var self = this;
@@ -259,6 +281,10 @@
 			}
 			this._updateMiddleButtonText(firstDate);
 		},
+		_selectDate: function(date) {
+			
+			// Select day in the scheduler and in the navigator
+		},
 		_attachSchedulerEventHandlers: function () {
 			var self = this;
 
@@ -274,7 +300,7 @@
 			this._scheduler.off("igschedulercoredaydoubleclicked", this._onDayDoubleClicked);
 		},
 		_onDayClicked: function (event, args) {
-			//this._openAppointmentDialog();
+				//this._openAppointmentDialog();
 		},
 		_onDayDoubleClicked: function (event, args) {
 		},
@@ -289,34 +315,34 @@
 			this._options.$appointmentDialog = $("<div>Appointment form in progress.</div>")
 				.appendTo(this.element)
 				.dialog({
-					autoOpen: false,
-					modal: true
-				});
+						autoOpen: false,
+						modal: true
+			});
 		},
 		_triggerRendering: function () {
 			var args = {
-				owner: this,
-				element: event.target
+					owner: this,
+					element: event.target
 			};
 			return this._trigger(this.events.rendering, event, args);
 		},
 		_triggerRendered: function () {
 			var args = {
-				owner: this,
-				element: event.target
+					owner: this,
+					element: event.target
 			};
 			return this._trigger(this.events.rendered, event, args);
 		},
 		_triggerViewChanged: function (event) {
 			var args = {
-				owner: this,
-				element: event.target
+					owner: this,
+					element: event.target
 			};
 		},
 		_triggerViewChanging: function (event) {
 			var args = {
-				owner: this,
-				element: event.target
+					owner: this,
+					element: event.target
 			};
 			return this._trigger(this.events.viewChanging, event, args);
 		},
@@ -335,21 +361,21 @@
 		},
 		getDate: function () {
 
-			// Get date in the schedule and navigator.
+				// Get date in the schedule and navigator.
 		},
 		setDate: function (date) {
 
-			// Set date in the schedule and navigator.
-			// Define getDate and setDate in one method?
+				// Set date in the schedule and navigator.
+				// Define getDate and setDate in one method?
 		},
 		getViewMode: function () {
 
-			// Method that will return current view. Maybe not needed if we have 'viewMode' option.
+				// Method that will return current view. Maybe not needed if we have 'viewMode' option.
 		},
 		setViewMode: function (viewMode) {
 
-			// Method that will set current view. Maybe not needed if we have 'viewMode' option and we can set it at runtime.
-			// If getViewMode and setViewMode exist, than can be combined in one method.
+				// Method that will set current view. Maybe not needed if we have 'viewMode' option and we can set it at runtime.
+				// If getViewMode and setViewMode exist, than can be combined in one method.
 		},
 		getAppointments(range) {
 
@@ -358,32 +384,32 @@
 		addAppointment: function (settings) {
 
 			var settings = {
-				startTime: new Date(2017, 4, 20, 12, 0, 0),
-				endTime: new Date(2017, 4, 20, 12, 30, 0),
-				Subject: "Scheduler Sync",
-				Location: "Saturn",
-				allDay: false
+					startTime: new Date(2017, 4, 20, 12, 0, 0),
+					endTime: new Date(2017, 4, 20, 12, 30, 0),
+					Subject: "Scheduler Sync",
+					Location: "Saturn",
+					allDay: false
 			};
 		},
 		todayButton: function () {
 			
-			// Get reference to the today UI button
+				// Get reference to the today UI button
 		},
 		previousButton: function () {
 
-			// Get reference to the previous UI button
+				// Get reference to the previous UI button
 		},
 		navigationDateButton: function() {
 			
-			// Get reference to the navigation date UI button
+				// Get reference to the navigation date UI button
 		},
 		nextButton: function () {
 
-			// Get reference to the next UI button
+				// Get reference to the next UI button
 		},
 		calendar: function () {
 
-			// Get reference to the calendar
+				// Get reference to the calendar
 			return this._calendar;
 		}
 	});

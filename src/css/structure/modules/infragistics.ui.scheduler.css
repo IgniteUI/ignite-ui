@@ -22,6 +22,15 @@
 	
 }
 
+.ui-igscheduler-today-button {
+	position: relative;
+	float: left;
+	margin: 10px 20px;
+	padding: 5px 20px;
+	border-radius: 4px;
+}
+
+.ui-igscheduler-today-button,
 .ui-igscheduler-navigator-back-button,
 .ui-igscheduler-navigator-middle-button,
 .ui-igscheduler-navigator-forward-button,
@@ -42,7 +51,8 @@
 .ui-igscheduler-navigator-back-button:hover,
 .ui-igscheduler-navigator-middle-button:hover,
 .ui-igscheduler-navigator-forward-button:hover,
-.ui-tabs:hover {
+.ui-igscheduler-today-button:hover,
+.ui-igscheduler-tabs:hover {
 	background-color: #f5f5f5;
 }
 
