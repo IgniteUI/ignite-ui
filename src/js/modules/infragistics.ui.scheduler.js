@@ -158,7 +158,7 @@
 				this._todayButton = $("<div></div>").addClass(this.css.todayButton).appendTo(this._header).on("click", function () {
 					self._selectDate(new Date());
 				});
-				this._todayButton.append("<span>Today</span>");
+				this._todayButton.append("<span>" + $.ig.Scheduler.locale.todayButton + "</span>");
 				
 			}
 		},
@@ -167,7 +167,7 @@
 
 			this._navigator = $("<div></div>").addClass(this.css.navigator).appendTo(this._header);
 
-			this._backButton = $("<div><span><img></span></div>").addClass(this.css.backButton).attr("title", "Previous").appendTo(this._navigator).on("click", function () {
+			this._backButton = $("<div><span><img></span></div>").addClass(this.css.backButton).attr("title", $.ig.Scheduler.locale.previous).appendTo(this._navigator).on("click", function () {
 				var date = self._calendar.datepicker("getDate");
 				var month = date.getMonth();
 				//go back a month
@@ -191,7 +191,7 @@
 				self._updateMiddleButtonText(firstDate);
 			});
 
-			this._middleButton = $("<div></div>").addClass(this.css.middleButton).attr("title", "Date Range").appendTo(this._navigator).on("click", function () {
+			this._middleButton = $("<div></div>").addClass(this.css.middleButton).attr("title", $.ig.Scheduler.locale.dateRange).appendTo(this._navigator).on("click", function () {
 				// Uncommnet this when setting viewMode is fixed
 				//var view = self._scheduler.igSchedulerCore("option", "viewMode");
 				//if (view == "monthView") {
@@ -207,7 +207,7 @@
 
 			//self._updateMiddleButtonText(date);
 
-			this._forwardButton = $("<div><span><img></span></div>").addClass(this.css.forwardButton).attr("title", "Next").appendTo(this._navigator).on("click", function () {
+			this._forwardButton = $("<div><span><img></span></div>").addClass(this.css.forwardButton).attr("title", $.ig.Scheduler.locale.next).appendTo(this._navigator).on("click", function () {
 				self._updateMiddleButtonText("Dec 2018");
 			});
 		},
@@ -240,7 +240,7 @@
 		},
 		_renderTab: function (value) {
 			var self = this;
-			this["_" + value + "View"] = $("<div><span>"+ value[0].toUpperCase() + value.slice(1) +"</span></div>").addClass(self.css.tabs).appendTo(this._tabs).on({
+			this["_" + value + "View"] = $("<div><span>" + $.ig.Scheduler.locale[value] + "</span></div>").addClass(self.css.tabs).appendTo(this._tabs).on({
 				"click.tab": function (event) {
 					self._tabSwitcher(value, event);
 				}
@@ -325,20 +325,21 @@
 					owner: this,
 					element: event.target
 			};
-			return this._trigger(this.events.rendering, event, args);
+			this._trigger(this.events.rendering, event, args);
 		},
 		_triggerRendered: function () {
 			var args = {
 					owner: this,
 					element: event.target
 			};
-			return this._trigger(this.events.rendered, event, args);
+			this._trigger(this.events.rendered, event, args);
 		},
 		_triggerViewChanged: function (event) {
 			var args = {
 					owner: this,
 					element: event.target
 			};
+			this._trigger(this.events.changed, event, args);
 		},
 		_triggerViewChanging: function (event) {
 			var args = {
