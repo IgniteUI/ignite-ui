@@ -3,7 +3,7 @@
 }
 .ui-igscheduler-header {
 	width: 100%;
-	height: 60px;
+	height: 70px;
 	background-color: #f5f5f5;
 	/*display: -webkit-box;
     -webkit-box-pack: start;
@@ -17,7 +17,6 @@
 
 .ui-igscheduler-navigator {
 	float: left;
-	margin: 10px 0 0 10px;
 	padding: 10px;
 	
 }
@@ -48,6 +47,7 @@
 .ui-igscheduler-navigator-middle-button,
 .ui-igscheduler-navigator-disabled-middle-button,
 .ui-igscheduler-navigator-disabled-middle-button:hover {
+	top: -12px;
 	height:30px;
     width:160px;
 }
@@ -65,11 +65,21 @@
 }
 
 .ui-tabs {
-	width: 150px;
-	height: 75%;
-	background-color: green;
-	float:left;
-	margin-top: 10px;
+	position: relative;
+	display: inline-block;
+    float: left;
+    vertical-align: middle;
+    cursor: pointer;
+    white-space: nowrap;
+	width: 40%;
+	height: 100%;
+	box-shadow: 0 1px 3px transparent;
+    border-width: 1px;
+    border-style: solid;
+    background-color: #fff;
+    border-color: #ddd;
+    color: #333;
+	background-color: #fff;
 }
 .hasDatepicker {
 	visibility: hidden;
