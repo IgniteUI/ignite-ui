@@ -153,9 +153,10 @@
 			this._viewMode("month");
 		},
 		_renderTodayButton: function () {
+			var self = this;
 			if (this.options.showTodayButton) {
 				this._todayButton = $("<div></div>").addClass(this.css.todayButton).appendTo(this._header).on("click", function () {
-					this._selectDate(new Date());
+					self._selectDate(new Date());
 				});
 				this._todayButton.append("<span>Today</span>");
 				
