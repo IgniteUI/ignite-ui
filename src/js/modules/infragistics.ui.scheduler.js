@@ -64,7 +64,7 @@
 			/**/
 			agendaViewSettings: {
 				/* The number of days shown in agend view mode. This option is coming from the translated the schedule.core. */
-				dataRangeInterval: 7
+				dateRangeInterval: 7
 			},
 			/**/
 			monthViewSettings: {
@@ -85,15 +85,15 @@
 
 			navigator: "ui-igscheduler-navigator",
 
-			middleButton: "ui-igscheduler-navigator-middle-button",
+			dateRangeButton: "ui-igscheduler-navigator-date-range-button",
 
-			disabledMiddleButton: "ui-igscheduler-navigator-disabled-middle-button",
+			disabledDateRangeButton: "ui-igscheduler-navigator-disabled-date-range-button",
 
 			backButton: "ui-igscheduler-navigator-back-button",
 
 			forwardButton: "ui-igscheduler-navigator-forward-button",
 
-			middleButtonSpan: "middle-button-text",
+			dateRangeButtonSpan: "date-range-button-text",
 			/*Class applied to the tabs container*/
 			tabsContainer: "ui-igscheduler-tabs-container",
 			/*Class applied to the view tabs*/
@@ -163,7 +163,7 @@
 		},
 		_renderTodayButton: function () {
 			var self = this;
-			if (this.options.showTodayButton) {
+			if (this.options.enableTodayButton) {
 				this._todayButton = $("<div></div>")
 								.addClass(this.css.todayButton)
 								.appendTo(this._header)
@@ -189,8 +189,8 @@
 								this._selectDate(date, -1);
 							});
 
-			this._middleButton = $("<div></div>")
-								.addClass(this.css.middleButton)
+			this._dateRangeButton = $("<div></div>")
+								.addClass(this.css.dateRangeButton)
 								.attr("title", $.ig.SchedulerLocale.locale.dateRange)
 								.appendTo(this._navigator)
 								.on("click", function () {
@@ -206,9 +206,9 @@
 								});
 
 			this._createCalendar();
-			this.middleButtonTextContainer = $("<span></span>")
-											.addClass(this.css.middleButtonSpan)
-											.appendTo(this._middleButton);
+			this.dateRangeButtonTextContainer = $("<span></span>")
+											.addClass(this.css.dateRangeButtonSpan)
+											.appendTo(this._dateRangeButton);
 
 			this._forwardButton = $("<div><span><img></span></div>")
 								.addClass(this.css.forwardButton)
@@ -227,22 +227,22 @@
 					var date = $(this).datepicker("getDate");
 
 					// Change navigator text
-					self._updateMiddleButtonText(date);
+					self._updatedateRangeButtonText(date);
 				}
 			});
 			this._calendar = $("<input />")
-							.appendTo(this._middleButton)
+							.appendTo(this._dateRangeButton)
 							.datepicker(pickerOptions);
 
 			//for some reason the method setDate can not be called now, so call it in the back/forward button navigation
 			this._calendar.datepicker("setDate", new Date());
 		},
-		_updateMiddleButtonText: function (date) {
+		_updatedateRangeButtonText: function (date) {
 
 			//expect dateFormat is being set based on the tab/viewMode
 			formatedDate = $.datepicker
 						._formatDate(this._calendar.data("datepicker"), date.getDate(), date.getMonth(), date.getFullYear());
-			$(".middle-button-text").text(formatedDate);
+			$(".date-range-button-text").text(formatedDate);
 
 		},
 		_renderTabs: function () {
@@ -286,18 +286,18 @@
 					this._setOption("option", "viewMode", "monthView");
 					this._calendar.datepicker("option", "dateFormat", "MM yy");
 					this._calendar.datepicker("hide");
-					this._middleButton.removeClass(this.css.middleButton);
-					this._middleButton.addClass(this.css.disabledMiddleButton);
+					this._dateRangeButton.removeClass(this.css.dateRangeButton);
+					this._dateRangeButton.addClass(this.css.disabledDateRangeButton);
 					break;
 
 				case "agenda":
 					this._setOption("option", "viewMode", "agendaView");
 					this._calendar.datepicker("option", "dateFormat", "dd MM yy");
-					this._middleButton.removeClass(this.css.disabledMiddleButton);
-					this._middleButton.addClass(this.css.middleButton);
+					this._dateRangeButton.removeClass(this.css.disabledDateRangeButton);
+					this._dateRangeButton.addClass(this.css.dateRangeButton);
 					break;
 			}
-			this._updateMiddleButtonText(firstDate);
+			this._updatedateRangeButtonText(firstDate);
 		},
 		_selectDate: function(date, delta) {
 
@@ -324,7 +324,7 @@
 
 			//set the text when in
 			this._calendar.datepicker("setDate", firstDate);
-			self._updateMiddleButtonText(firstDate);
+			self._updatedateRangeButtonText(firstDate);
 		},
 		_attachSchedulerEventHandlers: function () {
 			var self = this;
@@ -422,7 +422,7 @@
 
 				// Get reference to the previous UI button
 		},
-		dateRangeButton: function() {
+		datedateRangeButton: function() {
 
 				// Get reference to the navigation date UI button
 		},
