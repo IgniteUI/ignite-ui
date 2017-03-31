@@ -119,7 +119,7 @@
 
 			this._navigator = $("<div></div>").addClass(this.css.navigator).appendTo(this._header);
 
-			this._backButton = $("<div></div>").addClass(this.css.backButton).appendTo(this._navigator).on("click", function () {
+			this._backButton = $("<div><span><img></span></div>").addClass(this.css.backButton).appendTo(this._navigator).on("click", function () {
 				var date = self._calendar.datepicker("getDate");
 				var month = date.getMonth();
 				//go back a month
@@ -159,7 +159,7 @@
 
 			//self._updateMiddleButtonText(date);
 
-			this._forwardButton = $("<div></div>").addClass(this.css.forwardButton).appendTo(this._navigator).on("click", function () {
+			this._forwardButton = $("<div><span><img></span></div>").addClass(this.css.forwardButton).appendTo(this._navigator).on("click", function () {
 				self._updateMiddleButtonText("Dec 2018");
 			});
 		},
@@ -174,6 +174,7 @@
 				}
 			});
 			this._calendar = $("<input />").appendTo(this._middleButton).datepicker(pickerOptions);
+			//for some reason the method setDate can not be called now, so call it in the back/forward button navigation
 			this._calendar.datepicker("setDate", new Date());
 		},
 		_updateMiddleButtonText: function (date) {
