@@ -10,8 +10,8 @@
 (function ($) {
     $.ig = $.ig || {};
 
-    if (!$.ig.Scheduler) {
-	    $.ig.Scheduler = {
+    if (!$.ig.SchedulerLocale) {
+    	$.ig.SchedulerLocale = {
 		    locale: {
 		        agenda: "Agenda",
                 month: "Month",

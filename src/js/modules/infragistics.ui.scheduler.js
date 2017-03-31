@@ -55,12 +55,21 @@
 			viewMode: "month",
 			/* Default selected date, after schedule initialization */
 			currentDate: null,
-			/* The number of days shown in agend view mode. This option is coming from the translated the schedule.core. */
-			agendaViewDataRange: 3,
-			/*  Gets/Sets time zone offset from UTC, in minutes. The client date values are displayed with this offset instead of the local one. */
+			/*  Gets time zone offset from UTC, in minutes. The client date values are displayed with this offset instead of the local one. */
 			displayTimeOffset: null,
 			/* Shows/Hides today button */
-			showTodayButton: true
+			enableTodayButton: true,
+			/* The number of days shown in agend view mode. This option is coming from the translated the schedule.core. */
+			// agendaDateRangeInterval: 7,
+			/**/
+			agendaViewSettings: {
+				/* The number of days shown in agend view mode. This option is coming from the translated the schedule.core. */
+				dataRangeInterval: 7
+			},
+			/**/
+			monthViewSettings: {
+
+			}
 		},
 		css: {
 			/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
@@ -158,7 +167,7 @@
 				this._todayButton = $("<div></div>").addClass(this.css.todayButton).appendTo(this._header).on("click", function () {
 					self._selectDate(new Date());
 				});
-				this._todayButton.append("<span>" + $.ig.Scheduler.locale.todayButton + "</span>");
+				this._todayButton.append("<span>" + $.ig.SchedulerLocale.locale.todayButton + "</span>");
 				
 			}
 		},
@@ -167,31 +176,12 @@
 
 			this._navigator = $("<div></div>").addClass(this.css.navigator).appendTo(this._header);
 
-			this._backButton = $("<div><span><img></span></div>").addClass(this.css.backButton).attr("title", $.ig.Scheduler.locale.previous).appendTo(this._navigator).on("click", function () {
+			this._backButton = $("<div><span><img></span></div>").addClass(this.css.backButton).attr("title", $.ig.SchedulerLocale.locale.previous).appendTo(this._navigator).on("click", function () {
 				var date = self._calendar.datepicker("getDate");
-				var month = date.getMonth();
-				//go back a month
-				//go back the predifined Agenda period
-				//check what is the tab/view and based on this pass the formated date as param 
-
-				if (self._scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
-					//set the datepicker date to a previous month
-					this._calendar.datepicker("setDate", date.setMonth(date.getMonth() - 1));
-					//update the month in the igSchedule
-				}
-					//agendaView
-				else {
-					//var range = self._scheduler.igSchedulerCore("option", "agendaViewDateRange");
-					date = $.datepicker._curInst.selectedDate;
-					self._scheduler.igSchedulerCore("option", "agendaViewDateRange", range);
-				}
-				var firstDate = self._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
-				//set the text when in 
-				this._calendar.datepicker("setDate", firstDate);
-				self._updateMiddleButtonText(firstDate);
+				this._selectDate(date, -1);
 			});
 
-			this._middleButton = $("<div></div>").addClass(this.css.middleButton).attr("title", $.ig.Scheduler.locale.dateRange).appendTo(this._navigator).on("click", function () {
+			this._middleButton = $("<div></div>").addClass(this.css.middleButton).attr("title", $.ig.SchedulerLocale.locale.dateRange).appendTo(this._navigator).on("click", function () {
 				// Uncommnet this when setting viewMode is fixed
 				//var view = self._scheduler.igSchedulerCore("option", "viewMode");
 				//if (view == "monthView") {
@@ -205,10 +195,9 @@
 			this._createCalendar();
 			this.middleButtonTextContainer = $("<span></span>").addClass(this.css.middleButtonSpan).appendTo(this._middleButton);
 
-			//self._updateMiddleButtonText(date);
-
-			this._forwardButton = $("<div><span><img></span></div>").addClass(this.css.forwardButton).attr("title", $.ig.Scheduler.locale.next).appendTo(this._navigator).on("click", function () {
-				self._updateMiddleButtonText("Dec 2018");
+			this._forwardButton = $("<div><span><img></span></div>").addClass(this.css.forwardButton).attr("title", $.ig.SchedulerLocale.locale.next).appendTo(this._navigator).on("click", function () {
+				var date = self._calendar.datepicker("getDate");
+				this._selectDate(date, 1);
 			});
 		},
 		_createCalendar: function () {
@@ -240,7 +229,7 @@
 		},
 		_renderTab: function (value) {
 			var self = this;
-			this["_" + value + "View"] = $("<div><span>" + $.ig.Scheduler.locale[value] + "</span></div>").addClass(self.css.tabs).appendTo(this._tabs).on({
+			this["_" + value + "View"] = $("<div><span>" + $.ig.SchedulerLocale.locale[value] + "</span></div>").addClass(self.css.tabs).appendTo(this._tabs).on({
 				"click.tab": function (event) {
 					self._tabSwitcher(value, event);
 				}
@@ -282,9 +271,27 @@
 			}
 			this._updateMiddleButtonText(firstDate);
 		},
-		_selectDate: function(date) {
+		_selectDate: function(date, delta) {
 			
 			// Select day in the scheduler and in the navigator
+			
+			//check what is the tab/view and based on this pass the formated date as param 
+			if (self._scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
+				//set the datepicker date to a previous month
+				this._calendar.datepicker("setDate", date.setMonth(date.getMonth() - 1));
+				//update the month in the igSchedule
+			}
+				//agendaView
+			else {
+				//var range = self._scheduler.igSchedulerCore("option", "agendaViewDateRange");
+				date = $.datepicker._curInst.selectedDate;
+				self._scheduler.igSchedulerCore("option", "agendaViewDateRange", range);
+			}
+
+			var firstDate = self._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
+			//set the text when in 
+			this._calendar.datepicker("setDate", firstDate);
+			self._updateMiddleButtonText(firstDate);
 		},
 		_attachSchedulerEventHandlers: function () {
 			var self = this;
@@ -361,31 +368,9 @@
 			this._detachSchedulerEventHandlers();
 			this._tab.off(".tab");
 		},
-		getDate: function () {
+		addAppointment: function (appointment) {
 
-				// Get date in the schedule and navigator.
-		},
-		setDate: function (date) {
-
-				// Set date in the schedule and navigator.
-				// Define getDate and setDate in one method?
-		},
-		getViewMode: function () {
-
-				// Method that will return current view. Maybe not needed if we have 'viewMode' option.
-		},
-		setViewMode: function (viewMode) {
-
-				// Method that will set current view. Maybe not needed if we have 'viewMode' option and we can set it at runtime.
-				// If getViewMode and setViewMode exist, than can be combined in one method.
-		},
-		getAppointments(range) {
-
-			// Get appointments for a defined time range.
-		},
-		addAppointment: function (settings) {
-
-			var settings = {
+			var appointment = {
 					startTime: new Date(2017, 4, 20, 12, 0, 0),
 					endTime: new Date(2017, 4, 20, 12, 30, 0),
 					Subject: "Scheduler Sync",
@@ -394,7 +379,7 @@
 			};
 		},
 		removeAppointment: function() {
-			
+			// ?
 		},
 		todayButton: function () {
 			
@@ -404,7 +389,7 @@
 
 				// Get reference to the previous UI button
 		},
-		navigationDateButton: function() {
+		dateRangeButton: function() {
 			
 				// Get reference to the navigation date UI button
 		},
@@ -412,7 +397,7 @@
 
 				// Get reference to the next UI button
 		},
-		calendar: function () {
+		getCalendar: function () {
 
 				// Get reference to the calendar
 			return this._calendar;
