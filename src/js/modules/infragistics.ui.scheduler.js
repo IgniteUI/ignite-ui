@@ -97,7 +97,9 @@
 			/*Class applied to the tabs container*/
 			tabsContainer: "ui-igscheduler-tabs-container",
 			/*Class applied to the view tabs*/
-			tabs: "ui-igscheduler-tabs"
+			tabs: "ui-igscheduler-tabs",
+			
+			selectedTab: "ui-igscheduler-tabs-selected"
 		},
 		events: {
 			/* igWidget events go here */
@@ -288,6 +290,8 @@
 					this._calendar.datepicker("hide");
 					this._dateRangeButton.removeClass(this.css.dateRangeButton);
 					this._dateRangeButton.addClass(this.css.disabledDateRangeButton);
+					this._monthView.addClass(this.css.selectedTab);
+					this._agendaView.removeClass(this.css.selectedTab);
 					break;
 
 				case "agenda":
@@ -295,6 +299,8 @@
 					this._calendar.datepicker("option", "dateFormat", "dd MM yy");
 					this._dateRangeButton.removeClass(this.css.disabledDateRangeButton);
 					this._dateRangeButton.addClass(this.css.dateRangeButton);
+					this._agendaView.addClass(this.css.selectedTab);
+					this._monthView.removeClass(this.css.selectedTab);
 					break;
 			}
 			this._updatedateRangeButtonText(firstDate);

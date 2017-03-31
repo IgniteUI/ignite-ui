@@ -51,9 +51,13 @@
 .ui-igscheduler-navigator-back-button:hover,
 .ui-igscheduler-navigator-date-range-button:hover,
 .ui-igscheduler-navigator-forward-button:hover,
-.ui-igscheduler-today-button:hover,
-.ui-igscheduler-tabs:hover {
+.ui-igscheduler-today-button:hover
+ {
 	background-color: #f5f5f5;
+}
+
+.ui-igscheduler-tabs:hover {
+	background-color: #fff;
 }
 
 .ui-igscheduler-navigator-back-button {
@@ -96,8 +100,13 @@
     background-color: #fff;
     border-color: #ddd;
     color: #333;
+	background-color: #f5f5f5;
+}
+
+.ui-igscheduler-tabs-selected {
 	background-color: #fff;
 }
+
 .hasDatepicker {
 	position: absolute;
 	bottom: -10px;
