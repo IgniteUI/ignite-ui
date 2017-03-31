@@ -146,7 +146,14 @@
 			});
 
 			this._middleButton = $("<div></div>").addClass(this.css.middleButton).appendTo(this._navigator).on("click", function () {
-				self._calendar.datepicker("show");
+				// Uncommnet this when setting viewMode is fixed
+				//var view = self._scheduler.igSchedulerCore("option", "viewMode");
+				//if (view == "monthView") {
+				//	return;
+				//}
+				//else {
+					self._calendar.datepicker("show");
+				//}
 			});
 
 			this._createCalendar();
