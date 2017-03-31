@@ -49,13 +49,13 @@
 	*/
 	$.widget("ui.igScheduler", {
 		options: {
-			views: null
-		},
-		css: {
-			/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
-			scheduler: "ui-igscheduler",
-			/* Class applied to the top element when editor is rendered in container. Default value is 'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default' */
-			container: "ui-widget ui-corner-all ui-state-default",
+			views: ["month", "agenda"]
+        },
+        css: {
+        	/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
+        	scheduler: "ui-igscheduler",
+        	/* Class applied to the top element when editor is rendered in container. Default value is 'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default' */
+        	container: "ui-widget ui-corner-all ui-state-default",
 
 			header: "ui-igscheduler-header",
 
@@ -63,9 +63,11 @@
 
 			navigator: "ui-igscheduler-navigator",
 
-			middleButton: "ui-igscheduler-navigator-middle-button",
+        	middleButton: "ui-igscheduler-navigator-middle-button",
 
-			backButton: "ui-igscheduler-navigator-back-button",
+        	disabledMiddleButton: "ui-igscheduler-navigator-disabled-middle-button",
+       
+        	backButton: "ui-igscheduler-navigator-back-button",
 
 			forwardButton: "ui-igscheduler-navigator-forward-button",
 
@@ -118,14 +120,6 @@
 			var self = this;
 
 			this._navigator = $("<div></div>").addClass(this.css.navigator).appendTo(this._header);
-			this._middleButton = $("<div></div>").addClass(this.css.middleButton).appendTo(this._navigator).on("click", function () {
-				self._calendar.datepicker("show");
-			});
-			this._createCalendar();
-
-			this.middleButtonTextContainer = $("<span></span>").addClass(this.css.middleButtonSpan).appendTo(this._middleButton);
-
-			//self._updateMiddleButtonText(date);
 
 			this._backButton = $("<div></div>").addClass(this.css.backButton).appendTo(this._navigator).on("click", function () {
 				var date = self._calendar.datepicker("getDate");
@@ -150,6 +144,15 @@
 				this._calendar.datepicker("setDate", firstDate);
 				self._updateMiddleButtonText(firstDate);
 			});
+
+			this._middleButton = $("<div></div>").addClass(this.css.middleButton).appendTo(this._navigator).on("click", function () {
+				self._calendar.datepicker("show");
+			});
+
+			this._createCalendar();
+			this.middleButtonTextContainer = $("<span></span>").addClass(this.css.middleButtonSpan).appendTo(this._middleButton);
+
+			//self._updateMiddleButtonText(date);
 
 			this._forwardButton = $("<div></div>").addClass(this.css.forwardButton).appendTo(this._navigator).on("click", function () {
 				self._updateMiddleButtonText("Dec 2018");
@@ -214,12 +217,14 @@
 					this._calendar.datepicker("option", "dateFormat", "MM yy");
 					this._calendar.datepicker("hide");
 					this._middleButton.removeClass(this.css.middleButton);
+					this._middleButton.addClass(this.css.disabledMiddleButton);
 					break;
 
 				case "agenda":
 					this._setOption("option", "viewMode", "agendaView");
 					this.options.datePickerOptions.dateFormat = "dd MM yy";
-					this._middleButton.addClass(this.css.disabledButton);
+					this._middleButton.removeClass(this.css.disabledMiddleButton);
+					this._middleButton.addClass(this.css.middleButton);
 					break;
 			}
 			this._updateMiddleButtonText(firstDate);
