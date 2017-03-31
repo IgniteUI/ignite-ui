@@ -391,6 +391,9 @@
 					allDay: false
 			};
 		},
+		removeAppointment: function() {
+			
+		},
 		todayButton: function () {
 			
 				// Get reference to the today UI button
