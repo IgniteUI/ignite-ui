@@ -9663,8 +9663,8 @@ $(".selector").igDataChart("endTiledZoomingIfRunning");
       <description>Gets the item item index associated with the specified series pixel coordinate.</description>
       <codeSamples><![CDATA[ var item = $(".selector").igDataChart("getItemIndexFromSeriesPixel", series1, {x:0.5, y:0.5}); ]]></codeSamples>
       <param name="targetName" type="string" optional="false">			The name of the series to target.</param>
-      <param name="seriesPoint" type="object" optional="false">			The world position (in the form {x: [number from 0 to 1], y: [number from 0 to 1]} ) that represents a position in the space of the axes.</param>
-      <returns returnType="number">			Item index or -1 if no item is assocated with the specified world position.</returns>
+      <param name="seriesPoint" type="object" optional="false">			The pixel space(in the form {x: [number from 0 to 1], y: [number from 0 to 1]} ) that represents a position in the space of the axes.</param>
+      <returns returnType="number">			Item index or -1 if no item is assocated with the specified pixel space.</returns>
     </method>
     <method name="getItemSpan">
       <description>For a category plotted series, gets the current width of the items within the categories. This only returns a value if the items have some form of width (e.g. columns, bars, etc.) otherwise 0 is returned.</description>
