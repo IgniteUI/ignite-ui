@@ -65,14 +65,14 @@
     width:30px;
 	border-radius: 0 4px 4px 0;
 }
-.ui-tabs-container {
+.ui-igscheduler-tabs-container {
 	width: 350px;
 	height: 100%;
 	background-color: white;
 	float: right;
 }
 
-.ui-tabs {
+.ui-igscheduler-tabs {
 	position: relative;
 	display: inline-block;
     float: left;

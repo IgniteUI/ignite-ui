@@ -72,12 +72,10 @@
 			forwardButton: "ui-igscheduler-navigator-forward-button",
 
 			middleButtonSpan: "middle-button-text",
-
-			disabledButton: "ui-btn-disabled",
 			/*Class applied to the tabs container*/
-			tabsContainer: "ui-tabs-container",
+			tabsContainer: "ui-igscheduler-tabs-container",
 			/*Class applied to the view tabs*/
-			tabs: "ui-tabs"
+			tabs: "ui-igscheduler-tabs"
 		},
 		events: {
 			/* igWidget events go here */
