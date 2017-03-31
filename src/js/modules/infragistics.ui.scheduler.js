@@ -49,7 +49,12 @@
 	*/
 	$.widget("ui.igScheduler", {
 		options: {
-			views: ["month", "agenda"]
+			// List of views shown in the control
+			views: ["month", "agenda"],
+			// Default mode loaded on initialization
+			viewMode: "month",
+			// The number of days shown in agend view mode. This option is coming from the translated the schedule.core.
+			agendaViewDataRange: 3
 		},
 		css: {
 			/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
@@ -66,7 +71,7 @@
 			middleButton: "ui-igscheduler-navigator-middle-button",
 
 			disabledMiddleButton: "ui-igscheduler-navigator-disabled-middle-button",
-	   
+
 			backButton: "ui-igscheduler-navigator-back-button",
 
 			forwardButton: "ui-igscheduler-navigator-forward-button",
@@ -79,15 +84,31 @@
 		},
 		events: {
 			/* igWidget events go here */
+			/* Event which is raised before rendering of the scheduler completes. */
 			rendering: "rendering",
+			/* Event which is raised after rendering of the scheduler completes. */
 			rendered: "rendered",
+			/* Event which is raised before the view is changed, using the menu buttons. */
 			viewChanging: "viewChanging",
+			/* Event which is raised after the view is changed, using the menu buttons. */
 			viewChanged: "viewChanged",
-			daySelecting: "daySelecting",
+			/* Event which is raised when day is selected from the datepicker calendar */
 			daySelected: "daySelected",
+			/* Event which is raised before month is changed using previous and next buttons (fired only in Month View) */
+			monthChanging: "monthChanging",
+			/* Event which is raised after month is changed using previous and next buttons (fired only in Month View) */
+			monthChanged: "monthChanging",
+			/* Event which is raised before agenda view range is changed using previous and next buttons (fired only in Agenda View) */
+			agendaRangeChanging: "agendaRangeChanging",
+			/* Event which is raised before agenda view range is changed using previous and next buttons (fired only in Agenda View) */
+			agendaRangeChanged: "agendaRangeChanged",
+			/* Event which is raised before opening dialog window for adding/editing appointment */
 			appointmentOpening: "appointmentOpening",
+			/* Event which is raised after opening dialog window for adding/editing appointment */
 			appointmentOpened: "appointmentOpened",
+			/* Event which is raised before closing dialog window for adding/editing appointment */
 			appointmentClosing: "appointmentClosing",
+			/* Event which is raised after closing dialog window for adding/editing appointment */
 			appointmentClosed: "appointmentClosed"
 		},
 		_createWidget: function (options) {
@@ -106,13 +127,17 @@
 			this._renderHeader();
 			this._renderBody();
 			this._attachSchedulerEventHandlers();
-			this._attachAppointmentEvents();
 			this._triggerRendered(event);
 		},
 		_renderHeader: function () {
 			this._header = $("<div></div>").addClass(this.css.header).appendTo(this.element);
 			this._renderNavigator();
 			this._renderTabs();
+		},
+		_renderBody: function () {
+			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);
+			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
+			this._viewMode("month");
 		},
 		_renderNavigator: function () {
 			var self = this;
@@ -234,6 +259,40 @@
 			}
 			this._updateMiddleButtonText(firstDate);
 		},
+		_attachSchedulerEventHandlers: function () {
+			var self = this;
+
+			this._scheduler.on("igschedulercoredayclicked", function (event, args) {
+				self._onDayClicked(event, args);
+			});
+			this._scheduler.on("igschedulercoredaydoubleclicked", function (event, args) {
+				self._onDayDoubleClicked(event, args);
+			});
+		},
+		_detachSchedulerEventHandlers: function () {
+			this._scheduler.off("igschedulercoredayclicked", this._onDayClicked);
+			this._scheduler.off("igschedulercoredaydoubleclicked", this._onDayDoubleClicked);
+		},
+		_onDayClicked: function (event, args) {
+			//this._openAppointmentDialog();
+		},
+		_onDayDoubleClicked: function (event, args) {
+		},
+		_openAppointmentDialog: function (appointment) {
+			if (this._options.$appointmentDialog === undefined) {
+				this._renderAppointmentDialog();
+			}
+
+			this._options.$appointmentDialog.dialog("open");
+		},
+		_renderAppointmentDialog: function () {
+			this._options.$appointmentDialog = $("<div>Appointment form in progress.</div>")
+				.appendTo(this.element)
+				.dialog({
+					autoOpen: false,
+					modal: true
+				});
+		},
 		_triggerRendering: function () {
 			var args = {
 				owner: this,
@@ -261,47 +320,6 @@
 			};
 			return this._trigger(this.events.viewChanging, event, args);
 		},
-		_renderBody: function () {
-			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);
-			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
-			this._viewMode("month");
-		},
-		_attachSchedulerEventHandlers: function () {
-			var self = this;
-
-			this._scheduler.on("igschedulercoredayclicked", function (event, args) {
-				self._onDayClicked(event, args);
-			});
-			this._scheduler.on("igschedulercoredaydoubleclicked", function (event, args) {
-				self._onDayDoubleClicked(event, args);
-			});
-		},
-		_detachSchedulerEventHandlers: function () {
-			this._scheduler.off("igschedulercoredayclicked", this._onDayClicked);
-			this._scheduler.off("igschedulercoredaydoubleclicked", this._onDayDoubleClicked);
-		},
-		_attachAppointmentEvents: function () {
-		},
-		_onDayClicked: function (event, args) {
-			//this._openAppointmentDialog();
-		},
-		_onDayDoubleClicked: function (event, args) {
-		},
-		_openAppointmentDialog: function (appointment) {
-			if (this._options.$appointmentDialog === undefined) {
-				this._renderAppointmentDialog();
-			}
-
-			this._options.$appointmentDialog.dialog("open");
-		},
-		_renderAppointmentDialog: function () {
-			this._options.$appointmentDialog = $("<div>Appointment form in progress.</div>")
-				.appendTo(this.element)
-				.dialog({
-					autoOpen: false,
-					modal: true
-				});
-		},
 		_setOption: function (key, value, checkPrev) {
 			this._scheduler.igSchedulerCore("option", key, value);
 		},
@@ -312,16 +330,61 @@
 			return this;
 		},
 		_detachEvents: function () {
+			this._detachSchedulerEventHandlers();
 			this._tab.off(".tab");
-		},
-		setDate: function () {
-
 		},
 		getDate: function () {
 
+			// Get date in the schedule and navigator.
 		},
-		view: function () {
+		setDate: function (date) {
 
+			// Set date in the schedule and navigator.
+			// Define getDate and setDate in one method?
+		},
+		getViewMode: function () {
+
+			// Method that will return current view. Maybe not needed if we have 'viewMode' option.
+		},
+		setViewMode: function (viewMode) {
+
+			// Method that will set current view. Maybe not needed if we have 'viewMode' option and we can set it at runtime.
+			// If getViewMode and setViewMode exist, than can be combined in one method.
+		},
+		getAppointments(range) {
+
+			// Get appointments for a defined time range.
+		},
+		addAppointment: function (settings) {
+
+			var settings = {
+				startTime: new Date(2017, 4, 20, 12, 0, 0),
+				endTime: new Date(2017, 4, 20, 12, 30, 0),
+				Subject: "Scheduler Sync",
+				Location: "Saturn",
+				allDay: false
+			};
+		},
+		todayButton: function () {
+			
+			// Get reference to the today UI button
+		},
+		previousButton: function () {
+
+			// Get reference to the previous UI button
+		},
+		navigationDateButton: function() {
+			
+			// Get reference to the navigation date UI button
+		},
+		nextButton: function () {
+
+			// Get reference to the next UI button
+		},
+		calendar: function () {
+
+			// Get reference to the calendar
+			return this._calendar;
 		}
 	});
 

@@ -55,7 +55,6 @@
 .ui-igscheduler-navigator-middle-button,
 .ui-igscheduler-navigator-disabled-middle-button,
 .ui-igscheduler-navigator-disabled-middle-button:hover {
-	top: -12px;
 	height:30px;
     width:160px;
 }
