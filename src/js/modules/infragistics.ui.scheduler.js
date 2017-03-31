@@ -50,12 +50,12 @@
 	$.widget("ui.igScheduler", {
 		options: {
 			views: ["month", "agenda"]
-        },
-        css: {
-        	/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
-        	scheduler: "ui-igscheduler",
-        	/* Class applied to the top element when editor is rendered in container. Default value is 'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default' */
-        	container: "ui-widget ui-corner-all ui-state-default",
+		},
+		css: {
+			/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
+			scheduler: "ui-igscheduler",
+			/* Class applied to the top element when editor is rendered in container. Default value is 'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default' */
+			container: "ui-widget ui-corner-all ui-state-default",
 
 			header: "ui-igscheduler-header",
 
@@ -63,11 +63,11 @@
 
 			navigator: "ui-igscheduler-navigator",
 
-        	middleButton: "ui-igscheduler-navigator-middle-button",
+			middleButton: "ui-igscheduler-navigator-middle-button",
 
-        	disabledMiddleButton: "ui-igscheduler-navigator-disabled-middle-button",
-       
-        	backButton: "ui-igscheduler-navigator-back-button",
+			disabledMiddleButton: "ui-igscheduler-navigator-disabled-middle-button",
+	   
+			backButton: "ui-igscheduler-navigator-back-button",
 
 			forwardButton: "ui-igscheduler-navigator-forward-button",
 
