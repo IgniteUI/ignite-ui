@@ -186,8 +186,7 @@
 		},
 		_renderTab: function (value) {
 			var self = this;
-			this._tab = $("<div></div>").addClass(self.css.tabs).appendTo(this._tabs);
-			this._tab.on({
+			this["_" + value + "View"] = $("<div><span>"+ value[0].toUpperCase() + value.slice(1) +"</span></div>").addClass(self.css.tabs).appendTo(this._tabs).on({
 				"click.tab": function (event) {
 					self._tabSwitcher(value, event);
 				}
@@ -248,7 +247,6 @@
 				owner: this,
 				element: event.target
 			};
-			return this._trigger(this.events.viewChanged, event, args);
 		},
 		_triggerViewChanging: function (event) {
 			var args = {
