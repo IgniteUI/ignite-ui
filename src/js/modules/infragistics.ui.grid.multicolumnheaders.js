@@ -355,7 +355,9 @@
                                 "_" + col.group[ i ].key +
                                 ((i === length - 1) ? "" : " ");
                 }
-            }
+            } else if (col.headerText === undefined) {
+				col.headerText = col.key;
+			}
 
             this._renderCollapsibleHeaderIndicator($th, col);
             /* K.D. July 10, 2015 Adding ARIA attributes */

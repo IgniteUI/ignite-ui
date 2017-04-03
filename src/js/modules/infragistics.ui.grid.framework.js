@@ -5082,7 +5082,7 @@
 			return dataSource;
 		},
 		_generateColumns: function () {
-			var r, key, i, hasExplicitCols = this.options.columns.length > 0,
+			var r, key, i, c, cols,
 				hasHeaders = false, len, col,
 				isTable = false, arr = [],
 				ds = this.options.dataSource,
@@ -5129,15 +5129,6 @@
 				}
 				if ($.type(r) === "array" || isTable) {
 					// check if we aren't binding to a table that has headers defined already
-					/*
-					if (hasExplicitCols && this.options.columns[0].headerText) {
-						hasHeaders = true;
-						for (i = 0; i < this.options.columns.length; i++) {
-							headers.push(this.options.columns[i].headerText);
-						}
-						this.options.columns = [];
-					}
-					*/
 					/*jscs:disable*/
 					hasHeaders = this._tb_h;
 					/*jscs:enable*/
@@ -5182,29 +5173,40 @@
 				} else {
 					for (key in r) {
 						// also detect type
-						if (r.hasOwnProperty(key) && this.columnByKey(key) === null) {
-							/*L.A. 04 October 2012 - Fixing bug #123318
-							If a column has a null value for the first call and autoGenerateColumns is true the column isn't generated. */
-							colType = $.ig.getColType(r[ key ]);
-							if (((cdp && cdp !== key) || !cdp) &&
-								(colType !== "object" || r[ key ] === null) && key !== "ig_pk") {
-								col = {
-									headerText: key,
-									key: key,
-									dataType: $.ig.getColType(r[ key ]),
-									hidden: false
-								};
-								this.options.columns.push(col);
-								/* M.H. 9 Aug 2012 Fix for bug #118689 */
-								if (this._isMultiColumnGrid) {
-									col.level0 = true;
-									col.level = 0;
-									this._oldCols.push(col);
+						if (r.hasOwnProperty(key)) {
+							c = this.columnByKey(key);
+							if (c === null) {
+								/*L.A. 04 October 2012 - Fixing bug #123318
+								If a column has a null value for the first call and autoGenerateColumns is true the column isn't generated. */
+								colType = $.ig.getColType(r[ key ]);
+								if (((cdp && cdp !== key) || !cdp) &&
+									(colType !== "object" || r[ key ] === null) && key !== "ig_pk") {
+									col = {
+										headerText: key,
+										key: key,
+										dataType: $.ig.getColType(r[ key ]),
+										hidden: false
+									};
+									this.options.columns.push(col);
+									/* M.H. 9 Aug 2012 Fix for bug #118689 */
+									if (this._isMultiColumnGrid) {
+										col.level0 = true;
+										col.level = 0;
+										this._oldCols.push(col);
+									}
+									this._visibleColumnsArray = undefined;
 								}
-								this._visibleColumnsArray = undefined;
+							} else if (c.headerText === undefined) {
+								c.headerText = c.key;
 							}
 						}
 					}
+				}
+			} else {
+				cols = this.options.columns;
+				for (i = 0; i < cols.length; i++) {
+					cols[ i ].headerText = cols[ i ].headerText === undefined ? cols[ i ].key :
+																	cols[ i ].headerText;
 				}
 			}
 			this._trigger("_columnsgenerated", null, { owner: this, key: this.options.key });
@@ -9156,6 +9158,9 @@
 				} else {
 					cols = this.options.columns;
 					for (i = 0; i < cols.length; i++) {
+						if (cols[ i ].headerText === undefined) {
+							cols[ i ].headerText = cols[ i ].key;
+						}
 						if (!cols[ i ].dataType && this.dataSource.data().length > 0) {
 							cols[ i ].dataType = $.ig.getColType(this.dataSource.data()[ 0 ][ cols[ i ].key ]);
 						} else if (!cols[ i ].dataType && this.dataSource.data().length === 0) {
@@ -11205,6 +11210,7 @@
 			}
 		},
 		_createHeaderColumnMarkup: function (column, index) {
+			column.headerText = column.headerText === undefined ? column.key : column.headerText;
 			var headerClass = this.css.headerClass,
 				customClass = column.headerCssClass ? column.headerCssClass : "",
 				/* ar = this.options.accessibilityRendering, */
