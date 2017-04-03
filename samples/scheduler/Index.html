@@ -54,6 +54,16 @@
     <script src="js/infragistics.ui.scheduler.core.js"></script>
 	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.js"></script>
 
+    <!-- popover -->
+    <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+
+    <!-- editors -->
+    <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+
     <style  type="text/css">
 
 .ui-igscheduler { color: purple; text-align: center; }
@@ -196,7 +206,11 @@
             $("#scheduler").igScheduler("option", "monthViewVerticalSeparatorVisibility", "visible");
 
             isInitialized = true;
+            setTimeout(function () {
+                $(window).trigger('resize');
+            }, 1000);
         });
+
     </script>
 </body>
 </html>
