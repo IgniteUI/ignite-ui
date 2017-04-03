@@ -107,7 +107,7 @@
 	background-color: #fff;
 }
 
-.hasDatepicker {
+.ui-igscheduler-header .hasDatepicker {
 	position: absolute;
 	bottom: -10px;
 	left: -30px;
