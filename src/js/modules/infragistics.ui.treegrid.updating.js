@@ -275,6 +275,10 @@
 			}
 		},
 		/* touch support */
+		_touchStart: function (evt) {
+			this._super(evt);
+			this.hideAddChildButton();
+		},
 		_touchEnd: function (evt) {
 			/* P.Zh. 1 Mar 2016 Fix for bug #214773: [Mobile] Swipe on the right does not work for showing "add child" button */
 			var changedTouchX = evt.originalEvent.changedTouches && evt.originalEvent.changedTouches[ 0 ] ?
