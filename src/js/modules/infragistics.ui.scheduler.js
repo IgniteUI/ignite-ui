@@ -344,7 +344,7 @@
 			// Select day in the scheduler and in the navigator
 
 			//check what is the tab/view and based on this pass the formated date as param
-			if (self._scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
+			if (this._scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
 
 				//set the datepicker date to a previous month
 				this._calendar.datepicker("setDate", date.setMonth(date.getMonth() - 1));
@@ -357,14 +357,14 @@
 
 				//var range = self._scheduler.igSchedulerCore("option", "agendaViewDateRange");
 				date = $.datepicker._curInst.selectedDate;
-				self._scheduler.igSchedulerCore("option", "agendaViewDateRange", range);
+				this._scheduler.igSchedulerCore("option", "agendaViewDateRange", range);
 			}
 
-			var firstDate = self._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
+			var firstDate = this._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
 
 			//set the text when in
 			this._calendar.datepicker("setDate", firstDate);
-			self._updatedateRangeButtonText(firstDate);
+			this._updatedateRangeButtonText(firstDate);
 		},
 		_attachSchedulerEventHandlers: function () {
 			this._scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
