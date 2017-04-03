@@ -11681,13 +11681,14 @@
 			}
 			return $footer;
 		},
-		_renderRecord: function (data, rowIndex, isFixed) {
+		_renderRecord: function (data, rowIndex, isFixed, dataIndex) {
 			// generate a Tr and append it to the table
 			var key = this.options.primaryKey,/*ar = this.options.accessibilityRendering,*/
 				gridId = this.id(), cellClass,
 				grid = this, dstr = "", cols = this.options.columns, noVisibleColumns, temp;
 			dstr += "<tr";
-			if (rowIndex % 2 !== 0 && this.options.alternateRowStyles) {
+			dataIndex = isNaN(dataIndex) ? rowIndex : dataIndex;
+			if ( dataIndex % 2 !== 0 && this.options.alternateRowStyles) {
 				dstr += " class=\"" + grid.css.recordAltClass + "\"";
 			}
 			/*jscs:disable*/

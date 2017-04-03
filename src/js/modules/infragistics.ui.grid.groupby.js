@@ -3593,11 +3593,12 @@
 			}
 		},
 		_generateGroupByRowsMarkup: function (ds, start, end) {
-			var i, html = "", dsRow, rowHtml, idx, pre, app, grid = this.grid;
+			var i, html = "", dsRow, rowHtml, idx, pre, app, grid = this.grid, dataRecCount = 0;
 			for (i = start; i <= end; i++) {
 				dsRow = ds[ i ];
 				if (!dsRow.__gbRecord && !dsRow.__gbSummaryRecord) {
-					rowHtml = grid._renderRecord(dsRow, i);
+					rowHtml = grid._renderRecord(dsRow, i, false, dataRecCount);
+					dataRecCount++;
 					idx = rowHtml.indexOf(">") + 1;
 					pre = rowHtml.substring(0, idx);
 					app = rowHtml.substring(idx);
