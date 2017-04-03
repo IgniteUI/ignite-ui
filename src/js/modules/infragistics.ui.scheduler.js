@@ -222,7 +222,7 @@
 							.appendTo(this._navigator)
 							.on("click", function () {
 								var date = self._calendar.datepicker("getDate");
-								this._selectDate(date, -1);
+								self._selectDate(date, -1);
 							});
 
 			this._dateRangeButton = $("<div></div>")
@@ -252,7 +252,7 @@
 								.appendTo(this._navigator)
 								.on("click", function () {
 									var date = self._calendar.datepicker("getDate");
-									this._selectDate(date, 1);
+									self._selectDate(date, 1);
 								});
 		},
 		_createCalendar: function () {
