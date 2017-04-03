@@ -89,9 +89,9 @@
 
 			disabledDateRangeButton: "ui-igscheduler-navigator-disabled-date-range-button",
 
-			backButton: "ui-igscheduler-navigator-back-button",
+			previousButton: "ui-igscheduler-navigator-previous-button",
 
-			forwardButton: "ui-igscheduler-navigator-forward-button",
+			nextButton: "ui-igscheduler-navigator-next-button",
 
 			dateRangeButtonSpan: "date-range-button-text",
 			/*Class applied to the tabs container*/
@@ -216,8 +216,8 @@
 							.addClass(this.css.navigator)
 							.appendTo(this._header);
 
-			this._backButton = $("<div><span><img></span></div>")
-							.addClass(this.css.backButton)
+			this._previousButton = $("<div><span><img></span></div>")
+							.addClass(this.css.previousButton)
 							.attr("title", $.ig.SchedulerLocale.locale.previous)
 							.appendTo(this._navigator)
 							.on("click", function () {
@@ -246,8 +246,8 @@
 											.addClass(this.css.dateRangeButtonSpan)
 											.appendTo(this._dateRangeButton);
 
-			this._forwardButton = $("<div><span><img></span></div>")
-								.addClass(this.css.forwardButton)
+			this._nextButton = $("<div><span><img></span></div>")
+								.addClass(this.css.nextButton)
 								.attr("title", $.ig.SchedulerLocale.locale.next)
 								.appendTo(this._navigator)
 								.on("click", function () {
@@ -263,17 +263,17 @@
 					var date = $(this).datepicker("getDate");
 
 					// Change navigator text
-					self._updatedateRangeButtonText(date);
+					self._datedateRangeButtonText(date);
 				}
 			});
 			this._calendar = $("<input />")
 							.appendTo(this._dateRangeButton)
 							.datepicker(pickerOptions);
 
-			//for some reason the method setDate can not be called now, so call it in the back/forward button navigation
+			//for some reason the method setDate can not be called now, so call it in the previous/next button navigation
 			this._calendar.datepicker("setDate", new Date());
 		},
-		_updatedateRangeButtonText: function (date) {
+		_datedateRangeButtonText: function (date) {
 
 			//expect dateFormat is being set based on the tab/viewMode
 			formatedDate = $.datepicker
@@ -337,7 +337,7 @@
 					this._monthView.removeClass(this.css.selectedTab);
 					break;
 			}
-			this._updatedateRangeButtonText(firstDate);
+			this._datedateRangeButtonText(firstDate);
 		},
 		_selectDate: function(date, delta) {
 
@@ -364,7 +364,7 @@
 
 			//set the text when in
 			this._calendar.datepicker("setDate", firstDate);
-			this._updatedateRangeButtonText(firstDate);
+			this._datedateRangeButtonText(firstDate);
 		},
 		_attachSchedulerEventHandlers: function () {
 			this._scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));

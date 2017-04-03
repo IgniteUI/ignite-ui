@@ -31,9 +31,9 @@
 }
 
 .ui-igscheduler-today-button,
-.ui-igscheduler-navigator-back-button,
+.ui-igscheduler-navigator-previous-button,
 .ui-igscheduler-navigator-date-range-button,
-.ui-igscheduler-navigator-forward-button,
+.ui-igscheduler-navigator-next-button,
 .ui-igscheduler-navigator-disabled-date-range-button,
 .ui-igscheduler-navigator-disabled-date-range-button:hover
 {
@@ -48,9 +48,9 @@
 	background-color: #fff;
 }
 
-.ui-igscheduler-navigator-back-button:hover,
+.ui-igscheduler-navigator-previous-button:hover,
 .ui-igscheduler-navigator-date-range-button:hover,
-.ui-igscheduler-navigator-forward-button:hover,
+.ui-igscheduler-navigator-next-button:hover,
 .ui-igscheduler-today-button:hover
  {
 	background-color: #f5f5f5;
@@ -60,7 +60,7 @@
 	background-color: #fff;
 }
 
-.ui-igscheduler-navigator-back-button {
+.ui-igscheduler-navigator-previous-button {
     height:30px;
     width:30px;
 	border-radius: 4px 0 0 4px;
@@ -73,7 +73,7 @@
     width:160px;
 }
 
-.ui-igscheduler-navigator-forward-button {
+.ui-igscheduler-navigator-next-button {
     height:30px;
     width:30px;
 	border-radius: 0 4px 4px 0;
