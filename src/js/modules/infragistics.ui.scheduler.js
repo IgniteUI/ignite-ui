@@ -195,7 +195,7 @@
 		_renderBody: function () {
 			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);
 			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
-			this._viewMode("month");
+			//this._viewMode("month");
 		},
 		_renderTodayButton: function () {
 			var self = this;

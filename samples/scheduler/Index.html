@@ -4,7 +4,9 @@
     <title>igScheduler Test</title>
 
 	<link type="text/css" href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 
+	<link type="text/css" href="css/jquery.ui.scheduler.core.css" rel="stylesheet" />
 	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.scheduler.css" rel="stylesheet" />
 
     <!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
@@ -49,6 +51,7 @@
     <script src="js/scheduler.js.sample.testdata.js"></script>
 
     <!-- scheduler -->
+	<script src="js/i18n/infragistics.scheduler.core-en.js"></script>
 	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-en.js"></script>
     <script src="js/infragistics.scheduler.core.js"></script>
     <script src="js/infragistics.ui.scheduler.core.js"></script>
@@ -62,7 +65,6 @@
     <!-- editors -->
     <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
     <script src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
-    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 
     <style  type="text/css">
 
@@ -163,7 +165,7 @@
 </head>
 <body>
    <div id="scheduler"></div>
-
+	<input id="check" />
     <script type="text/javascript">
         var isInitialized = false;
 
@@ -188,6 +190,8 @@
 		    var max = $.ig.Date.prototype.addMonths(firstOfThisMonth, monthsToSpanInFuture + 1);
 
             var ds = $.ig.DataSourceFactory.prototype.create1(min, max, appointmentCount, resourceCount);
+			
+            //$("#check").igCheckboxEditor();
 
             $("#scheduler").igScheduler({
                 height: "100%",
@@ -196,7 +200,9 @@
                 monthViewWeekNumberVisibility: "visible",
                 monthViewScrollDirection: "vertical",
                 dataSource: ds,
-                agendaViewDateRange: { minimumDate: new Date() },
+                agendaViewDateRange: new $.ig.scheduler.DateTimeRange(today, $.ig.Date.prototype.addDays(today, 7)),
+                minimumDate: today,
+                maximumDate: $.ig.Date.prototype.addDays(today, 7),
                 datePickerOptions: { dateFormat: "MM yy" },
 				viewMode: "monthView"
             });
