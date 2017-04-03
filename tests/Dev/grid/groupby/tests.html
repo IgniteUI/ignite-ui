@@ -3154,7 +3154,7 @@
 			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
 			//add custom summary
 			$.ig.util.defaultSummaryMethods.push({
-				active: true, applyFormat: false, dataType: ["number"], label: "Over 100,000$: ", order: 5, name: function (data) {
+				active: true, applyFormat: false, dataType: ["number"], label: "Over 100,000$: ", name: "test",  order: 5, summaryFunction: function (data) {
 					var count = 0;
 					for (var i = 0; i < data.length; i++) {
 						if (data[i] > 100000) {
