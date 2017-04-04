@@ -170,10 +170,10 @@
         var isInitialized = false;
 
         //  Total number of appointments that will be generated
-        var appointmentCount = 1;
+        var appointmentCount = 100;
 
         //  Total number of resources
-        var resourceCount = 1;
+        var resourceCount = 100;
 
         //  Number of months prior to the current one to span for appointments
 		var monthsToSpanInPast = 1;
@@ -202,7 +202,7 @@
                 dataSource: ds,
                 agendaViewDateRange: new $.ig.scheduler.DateTimeRange(today, $.ig.Date.prototype.addDays(today, 7)),
                 minimumDate: today,
-                maximumDate: $.ig.Date.prototype.addDays(today, 7),
+                maximumDate: $.ig.Date.prototype.addDays(today, 90),
                 datePickerOptions: { dateFormat: "MM yy" },
 				viewMode: "monthView"
             });

@@ -195,7 +195,7 @@
 		_renderBody: function () {
 			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);
 			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
-			this._viewMode("month");
+			this._viewMode(this.options.viewMode);
 		},
 		_renderTodayButton: function () {
 			var self = this;
@@ -318,7 +318,7 @@
 		_viewMode: function (mode) {
 			var firstDate = this._scheduler.igSchedulerCore("option", "minimumDate");
 			switch (mode) {
-				case "month":
+				case "monthView":
 					this._setOption("option", "viewMode", "monthView");
 					this._calendar.datepicker("option", "dateFormat", "MM yy");
 					this._calendar.datepicker("hide");
@@ -328,7 +328,7 @@
 					this._agendaView.removeClass(this.css.selectedTab);
 					break;
 
-				case "agenda":
+				case "agendaView":
 					this._setOption("option", "viewMode", "agendaView");
 					this._calendar.datepicker("option", "dateFormat", "dd MM yy");
 					this._dateRangeButton.removeClass(this.css.disabledDateRangeButton);
