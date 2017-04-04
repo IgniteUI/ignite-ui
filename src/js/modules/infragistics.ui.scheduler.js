@@ -231,14 +231,14 @@
 								.appendTo(this._navigator)
 								.on("click", function () {
 									// Uncommnet this when setting viewMode is fixed
-									//var view = self._scheduler.igSchedulerCore("option", "viewMode");
-									//if (view == "monthView") {
-									//	return;
-									//}
-									//else {
+									var view = self._scheduler.igSchedulerCore("option", "viewMode");
+									if (view == "monthView") {
+										return;
+									}
+									else {
 										self._calendar.datepicker("show");
 
-									//}
+									}
 								});
 
 			this._createCalendar();
@@ -305,11 +305,11 @@
 			if (noCancel) {
 				switch (mode) {
 					case "month":
-						this._viewMode("month");
+						this._viewMode("monthView");
 						break;
 
 					case "agenda":
-						this._viewMode("agenda");
+						this._viewMode("agendaView");
 						break;
 				}
 				this._triggerViewChanged(event);
@@ -319,7 +319,7 @@
 			var firstDate = this._scheduler.igSchedulerCore("option", "minimumDate");
 			switch (mode) {
 				case "monthView":
-					this._setOption("option", "viewMode", "monthView");
+					this._setOption("viewMode", "monthView");
 					this._calendar.datepicker("option", "dateFormat", "MM yy");
 					this._calendar.datepicker("hide");
 					this._dateRangeButton.removeClass(this.css.dateRangeButton);
@@ -329,7 +329,7 @@
 					break;
 
 				case "agendaView":
-					this._setOption("option", "viewMode", "agendaView");
+					this._setOption("viewMode", "agendaView");
 					this._calendar.datepicker("option", "dateFormat", "dd MM yy");
 					this._dateRangeButton.removeClass(this.css.disabledDateRangeButton);
 					this._dateRangeButton.addClass(this.css.dateRangeButton);
