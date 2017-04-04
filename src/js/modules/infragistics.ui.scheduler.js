@@ -227,7 +227,7 @@
 							.appendTo(this._navigator)
 							.on("click", function () {
 								var date = self._calendar.datepicker("getDate");
-								self._selectDate(date, -1);
+								self._changeTimePeriod(date, -1);
 							});
 
 			this._dateRangeButton = $("<div></div>")
@@ -257,7 +257,7 @@
 								.appendTo(this._navigator)
 								.on("click", function () {
 									var date = self._calendar.datepicker("getDate");
-									self._selectDate(date, 1);
+									self._changeTimePeriod(date, 1);
 								});
 		},
 		_createCalendar: function () {
@@ -266,9 +266,10 @@
 			pickerOptions = $.extend(true, pickerOptions, {
 				onSelect: function (dateText, inst) {
 					var date = $(this).datepicker("getDate");
+					//var date = new Date(inst.selectedYear, inst.selectedMonth, inst.selectedDay.toDecimal());
 
 					// Change navigator text
-					self._datedateRangeButtonText(date);
+					self._dateRangeButtonText(date);
 				}
 			});
 			this._calendar = $("<input />")
@@ -278,7 +279,7 @@
 			//for some reason the method setDate can not be called now, so call it in the previous/next button navigation
 			this._calendar.datepicker("setDate", new Date());
 		},
-		_datedateRangeButtonText: function (date) {
+		_dateRangeButtonText: function (date) {
 
 			//expect dateFormat is being set based on the tab/viewMode
 			formatedDate = $.datepicker
@@ -342,7 +343,23 @@
 					this._monthView.removeClass(this.css.selectedTab);
 					break;
 			}
-			this._datedateRangeButtonText(firstDate);
+			this._dateRangeButtonText(firstDate);
+		},
+		_changeTimePeriod: function(date, delta) {
+			// Get minimum date 
+			//this.options.selectedDate
+			var minDate = new Date(this._scheduler.igSchedulerCore("option", "minimumDate"));
+			var maxDate = new Date(this._scheduler.igSchedulerCore("option", "maximumDate"));
+			if (this._scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
+				this._scheduler.igSchedulerCore("option", "minimumDate", new Date(minDate.setMonth(minDate.getMonth() + delta)));
+				this._scheduler.igSchedulerCore("option", "maximumDate", new Date(maxDate.setMonth(maxDate.getMonth() + delta)));
+				this._dateRangeButtonText(minDate);
+			} else {
+				// agendaView
+				var agendaRange = this.options.agendaViewSettings.dateRangeInterval;
+				var firstAgendaDate = new Date(this._scheduler.igSchedulerCore("option", "agendaViewDateRange").start() + agendaRange);
+				var lastAgendaDate = new Date(this._scheduler.igSchedulerCore("option", "agendaViewDateRange").end() + agendaRange);
+			}
 		},
 		_selectDate: function(date, delta) {
 
@@ -367,9 +384,9 @@
 
 			var firstDate = this._scheduler.igSchedulerCore("option", "minimumDate");
 
-			//set the text when in
+			//set the text
 			this._calendar.datepicker("setDate", firstDate);
-			this._datedateRangeButtonText(firstDate);
+			this._dateRangeButtonText(firstDate);
 		},
 		_changeMonth: function(){
 			
