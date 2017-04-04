@@ -316,7 +316,7 @@
 			}
 		},
 		_viewMode: function (mode) {
-			var firstDate = this._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
+			var firstDate = this._scheduler.igSchedulerCore("option", "minimumDate");
 			switch (mode) {
 				case "month":
 					this._setOption("option", "viewMode", "monthView");
@@ -360,7 +360,7 @@
 				this._scheduler.igSchedulerCore("option", "agendaViewDateRange", range);
 			}
 
-			var firstDate = this._scheduler.igSchedulerCore("option", "agendaViewDateRange").minimumDate;
+			var firstDate = this._scheduler.igSchedulerCore("option", "minimumDate");
 
 			//set the text when in
 			this._calendar.datepicker("setDate", firstDate);
