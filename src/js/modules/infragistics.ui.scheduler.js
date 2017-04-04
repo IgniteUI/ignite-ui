@@ -170,7 +170,8 @@
 				$appointmentDialogCancelButton: undefined,
 				$appointmentPopover: undefined,
 				$dayPopover: undefined,
-				$dayPopoverCreateButton: undefined
+				$dayPopoverCreateButton: undefined,
+				appointmentDialogDatesInputFormat: "dd/MM/yyyy hh:mm tt"
 			};
 
 			$.Widget.prototype._createWidget.apply(this, arguments);
@@ -465,7 +466,10 @@
 				.append($fromLabel)
 				.append(this._options.$appointmentDialogFrom));
 
-			this._options.$appointmentDialogFrom.igDatePicker()
+			this._options.$appointmentDialogFrom.igDatePicker({
+				dateDisplayFormat: "dateTime",
+				dateInputFormat: this._options.appointmentDialogDatesInputFormat
+			})
 		},
 		_renderAppointmentDialogTo: function (form) {
 			var $toContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
@@ -479,7 +483,10 @@
 				.append($toLabel)
 				.append(this._options.$appointmentDialogTo));
 
-			this._options.$appointmentDialogTo.igDatePicker();
+			this._options.$appointmentDialogTo.igDatePicker({
+				dateDisplayFormat: "dateTime",
+				dateInputFormat: this._options.appointmentDialogDatesInputFormat
+			});
 		},
 		_renderAppointmentDialogAllDay: function (form) {
 			var $allDayContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
@@ -493,13 +500,14 @@
 				.append($allDayLabel)
 				.append(this._options.$appointmentDialogAllDay));
 
-			this._options.$appointmentDialogAllDay.igCheckboxEditor();
+			//this._options.$appointmentDialogAllDay.igCheckboxEditor();
 		},
 		_renderAppointmentDialogActions: function (form) {
 			var $actionsContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup);
 
-			this._options.$appointmentDialogSaveButton = $("<button></button")
+			this._options.$appointmentDialogSaveButton = $("<input type='submit' />")
 				.addClass(this.css.appointmentDialogSaveButton)
+				.on("click", $.proxy(this._onAppointmentCreateClicked, this))
 				.text("Save");
 
 			this._options.$appointmentDialogCancelButton = $("<button></button")
@@ -531,6 +539,17 @@
 						title: "Create new appointment"
 					}
 				});
+		},
+		_onAppointmentCreateClicked: function() {
+			// extract data from the UI and create object
+			this.createAppointment();
+		},
+		createAppointment: function (appointment) {			
+		},
+		deleteAppointment: function () {
+		},
+		editAppointment: function() {
+
 		},
 		_onDayPopoverCreateButtonClicked: function () {
 			this._options.$dayPopover.igPopover("hide");
@@ -583,19 +602,6 @@
 		_detachEvents: function () {
 			this._detachSchedulerEventHandlers();
 			this._tab.off(".tab");
-		},
-		addAppointment: function (appointment) {
-
-			var appointment = {
-					startTime: new Date(2017, 4, 20, 12, 0, 0),
-					endTime: new Date(2017, 4, 20, 12, 30, 0),
-					Subject: "Scheduler Sync",
-					Location: "Saturn",
-					allDay: false
-			};
-		},
-		removeAppointment: function() {
-			// ?
 		},
 		todayButton: function () {
 
