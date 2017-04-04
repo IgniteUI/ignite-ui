@@ -376,22 +376,20 @@
 			this._scheduler.off("igschedulercoredaydoubleclicked", this._onDayDoubleClicked);
 		},
 		_onDayClicked: function (event, args) {
-			var self = this,
-				dayDetails = {
+			var self = this, selectedDay,
+				selectedDayElement,	dayDetails = {
 					day: args.day,
 					month: args.month,
 					year: args.year
 				};
 
-			// ui-igscheduler-monthview-day-selected is applied after the click
-			setTimeout(function (args) {
-				if (self._options.$dayPopover === undefined) {
-					self._renderDayPopover();
-				}
+			if (self._options.$dayPopover === undefined) {
+				self._renderDayPopover();
+			}
 
-				var selectedDay = self.element.find(".ui-igscheduler-monthview-day-selected:not(.null)");
-				self._showDayPopover(selectedDay, args);
-			}, 100, dayDetails);
+			var selectedDay = new Date(args.year, args.month - 1, args.day);
+			var selectedDayElement = this._scheduler.igSchedulerCore("getElementForDay", selectedDay);
+			self._showDayPopover($(selectedDayElement), args);
 		},
 		_onDayDoubleClicked: function (event, args) {
 		},
@@ -555,12 +553,12 @@
 			this._options.$dayPopover.igPopover("hide");
 			this._openAppointmentDialog();
 		},
-		_showDayPopover: function (element, args) {
+		_showDayPopover: function ($element, args) {
 			this._options.$dayPopover.igPopover("option", "contentTemplate")
 				.find(this.css.dayPopoverCreateButton)
 				.attr("data-args", args);
 
-			this._options.$dayPopover.igPopover("show", element);
+			this._options.$dayPopover.igPopover("show", $element);
 		},
 		_triggerRendering: function () {
 			var args = {
