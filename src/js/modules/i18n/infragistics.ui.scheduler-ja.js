@@ -1,4 +1,4 @@
-/*!@license
+﻿/*!@license
 * Infragistics.Web.ClientUI Scheduler localization resources <build_number>
 *
 * Copyright (c) 2011-<year> Infragistics Inc.
@@ -13,12 +13,12 @@
     if (!$.ig.Scheduler) {
 	    $.ig.Scheduler = {
 		    locale: {
-		        agendaView: "Agenda",
-                monthView: "Month",
-                next: "Next",
-                previous: "Previous",
-                dateRange: "Date Range",
-                todayButton: "Today"
+		        agendaView: "予定一覧",
+		        monthView: "月",
+		        next: "次へ",
+		        previous: "前へ",
+		        dateRange: "日付範囲",
+		        todayButton: "今日"
 		    }
 	    };
     }
