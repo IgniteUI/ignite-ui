@@ -185,7 +185,7 @@
 				return true;
 			}
 			funcNav = function ($tbody, e) { /*, direction */
-				var $tr, $nextEl;
+				var $tr, $nextEl, activeElem = this._selection.activeElement || this._storedActiveElement;
 				/* because Control key is pressed it should be removed old(if any) selection */
 				if (e.ctrlKey) {
 					this.clearSelection();
@@ -201,7 +201,7 @@
 					$nextEl = $tr.children("td:visible:not([data-skip])").last();
 				}
 				self._storedActiveIndex = null;
-				self._navigateOwn($nextEl, this._selection.activeElement,
+				self._navigateOwn($nextEl, activeElem,
 										e.keyCode, false, e.shiftKey);
 			};
 			return this._navigateTo(event, dir, funcNav);
@@ -246,12 +246,13 @@
 					self._initLoadingIndicator();
 				}
 				self._loadingIndicator.show();
-				setTimeout(function () {
+				self.grid.element.bind("iggridvirtualrecordsrender.navigate", function () {
 					if (self._loadingIndicator) {
 						self._loadingIndicator.hide();
 					}
 					funcNavigate.call(self, self.grid.element.children("tbody"), event, dir);
-				}, 300);
+					self.grid.element.unbind("iggridvirtualrecordsrender.navigate");
+				});
 			} else {
 				funcNavigate.call(self, this.grid.element.children("tbody"), event, dir);
 			}

@@ -12532,8 +12532,11 @@
 				/* get its data index */
 				endIndexToBeLoaded = lastVisibleTRIndex;
 				startIndexToBeLoaded = endIndexToBeLoaded - parseInt(this._virtualRowCount, 0) + 1;
+				if (startIndexToBeLoaded >= scrollData.firstRowDataIndex) {
+					startIndexToBeLoaded = scrollData.firstRowDataIndex - parseInt(this._virtualRowCount, 0) + 1;
+				}
 				/* TODO: if start is < 0, recalc */
-				if (startIndexToBeLoaded < 0) {
+				if (startIndexToBeLoaded < 0 || !virtualScrollerY) {
 					startIndexToBeLoaded = 0;
 					endIndexToBeLoaded = startIndexToBeLoaded + this._virtualRowCount - 1;
 				}
