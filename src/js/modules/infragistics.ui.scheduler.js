@@ -199,9 +199,14 @@
 			this._viewMode(this.options.viewMode);
 			this._selectDate(this.options.selectedDate);
 		},
-		_setDefaults: function() {
+		_setDefaults: function () {
+			var selDate = this.options.selectedDate,
+				interval = this.options.agendaViewSettings.dateRangeInterval;
+
+			this._scheduler.igSchedulerCore("option", "monthViewSelectedDate", selDate);
 			this._scheduler.igSchedulerCore("option", "minimumDate", this.options.selectedDate);
-			this._scheduler.igSchedulerCore("option", "maximumDate", this.options.selectedDate);
+			this._scheduler.igSchedulerCore("option", "monthViewScrollMode", "paged");
+			this._scheduler.igSchedulerCore("option", "agendaViewDateRange", new $.ig.scheduler.DateTimeRange(selDate, new $.ig.Date.prototype.addDays(selDate, interval)));
 		},
 		_renderTodayButton: function () {
 			var self = this;

@@ -6,7 +6,6 @@
 	<link type="text/css" href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
 	<link type="text/css" href="css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 
-	<link type="text/css" href="css/jquery.ui.scheduler.core.css" rel="stylesheet" />
 	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.scheduler.css" rel="stylesheet" />
 
     <!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
@@ -111,8 +110,6 @@
                 monthViewWeekNumberVisibility: "visible",
                 monthViewScrollDirection: "vertical",
                 dataSource: ds,
-                agendaViewDateRange: new $.ig.scheduler.DateTimeRange(today, $.ig.Date.prototype.addDays(today, 7)),
-                datePickerOptions: { dateFormat: "MM yy" },
 				viewMode: "monthView"
             });
 
