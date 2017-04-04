@@ -54,13 +54,12 @@
 			/* Default mode loaded on initialization */
 			viewMode: "month",
 			/* Default selected date, after schedule initialization */
-			currentDate: null,
+			selectedDate: new Date(),
 			/*  Gets time zone offset from UTC, in minutes. The client date values are displayed with this offset instead of the local one. */
 			displayTimeOffset: null,
 			/* Shows/Hides today button */
 			enableTodayButton: true,
-			/* The number of days shown in agend view mode. This option is coming from the translated the schedule.core. */
-			// agendaDateRangeInterval: 7,
+			/* Minumum data da */
 			/**/
 			agendaViewSettings: {
 				/* The number of days shown in agend view mode. This option is coming from the translated the schedule.core. */
@@ -68,7 +67,7 @@
 			},
 			/**/
 			monthViewSettings: {
-
+				monthViewDayOfWeekHeaderVisibility: false
 			}
 		},
 		css: {
@@ -196,7 +195,12 @@
 		_renderBody: function () {
 			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);
 			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
+			this._setDefaults();
 			this._viewMode(this.options.viewMode);
+		},
+		_setDefaults: function() {
+			this._scheduler.igSchedulerCore("option", "minimumDate", this.options.selectedDate);
+			this._scheduler.igSchedulerCore("option", "maximumDate", this.options.selectedDate);
 		},
 		_renderTodayButton: function () {
 			var self = this;
@@ -366,6 +370,9 @@
 			//set the text when in
 			this._calendar.datepicker("setDate", firstDate);
 			this._datedateRangeButtonText(firstDate);
+		},
+		_changeMonth: function(){
+			
 		},
 		_attachSchedulerEventHandlers: function () {
 			this._scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
