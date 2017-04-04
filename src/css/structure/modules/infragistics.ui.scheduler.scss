@@ -1,0 +1,162 @@
+$schedulerHeaderHeight : 70px;
+
+.ui-igscheduler
+{
+  height     : calc(100% - #{$schedulerHeaderHeight});
+  box-sizing : border-box;
+}
+
+.ui-igscheduler-header
+{
+  position         : relative;
+  height           : $schedulerHeaderHeight;
+  background-color : #fff;
+}
+
+.ui-igscheduler-body
+{
+  height : 100%;
+}
+
+.ui-igscheduler-today-button,
+.ui-igscheduler-navigator
+{
+  float  : left;
+  margin : 19px 5px;
+  height : 30px;
+  box-sizing: border-box;
+}
+
+.ui-igscheduler-today-button
+{
+
+  background            : #f5f5f5;
+  border                : 1px solid #dcdcdc;
+  border-radius         : 0;
+  color                 : #444;
+  cursor                : pointer;
+  font-size             : 14px;
+  font-weight           : bold;
+  height                : 30px;
+  line-height           : 30px;
+  min-width             : 54px;
+  outline               : none;
+  padding               : 0 8px;
+  margin-left           : 15px;
+  text-align            : center;
+  -o-transition         : all .218s;
+  -webkit-transition    : all .218s;
+  -webkit-user-select   : none;
+}
+
+
+.ui-igscheduler-today-button,
+.ui-igscheduler-navigator-back-button,
+.ui-igscheduler-navigator-date-range-button,
+.ui-igscheduler-navigator-forward-button,
+.ui-igscheduler-navigator-disabled-date-range-button,
+.ui-igscheduler-navigator-disabled-date-range-button:hover
+{
+  position   : relative;
+  display    : inline-block;
+  border     : 1px solid #ddd;
+  background : #fff;
+  color      : #333;
+}
+
+.ui-igscheduler-navigator-back-button:hover,
+.ui-igscheduler-navigator-date-range-button:hover,
+.ui-igscheduler-navigator-forward-button:hover,
+.ui-igscheduler-today-button:hover
+{
+  background-color : #f5f5f5;
+}
+
+.ui-igscheduler-tabs:hover
+{
+  background-color : #fff;
+}
+
+.ui-igscheduler-navigator-back-button
+{
+  height        : 30px;
+  width         : 30px;
+  border-radius : 4px 0 0 4px;
+}
+
+.ui-igscheduler-navigator-date-range-button,
+.ui-igscheduler-navigator-disabled-date-range-button
+{
+  height     : 30px;
+  width      : 160px;
+  text-align : center;
+  padding    : 1px;
+  box-sizing : border-box;
+}
+
+.ui-igscheduler-navigator-forward-button
+{
+  height        : 30px;
+  width         : 30px;
+  border-radius : 0 4px 4px 0;
+}
+
+.ui-igscheduler-tabs-container
+{
+  position : absolute;
+  right    : 15px;
+  top      : calc(50% - 16px);
+}
+
+.ui-igscheduler-tabs
+{
+  position         : relative;
+  display          : inline-block;
+  float            : left;
+  vertical-align   : middle;
+  cursor           : pointer;
+  white-space      : nowrap;
+  border-left      : 1px solid #ddd;
+  border-right     : 1px solid #ddd;
+  color            : #333;
+  background-color : #f5f5f5;
+  &:last-of-type
+  {
+    border-left : none;
+  }
+}
+
+.ui-igscheduler-tabs
+{
+  background            : #f5f5f5;
+  border                : 1px solid #dcdcdc;
+  border-radius         : 2px;
+  color                 : #444;
+  cursor                : pointer;
+  font-size             : 14px;
+  font-weight           : bold;
+  height                : 30px;
+  line-height           : 30px;
+  min-width             : 54px;
+  outline               : none;
+  padding               : 0 8px;
+  text-align            : center;
+  transition            : all .218s;
+  -moz-border-radius    : 2px;
+  -moz-transition       : all .218s;
+  -moz-user-select      : none;
+  -o-transition         : all .218s;
+  -webkit-border-radius : 2px;
+  -webkit-transition    : all .218s;
+  -webkit-user-select   : none;
+}
+
+.hasDatepicker
+{
+  position   : absolute;
+  bottom     : -10px;
+  left       : -30px;
+  visibility : hidden;
+  width      : 0;
+  height     : 0;
+}
