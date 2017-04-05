@@ -221,7 +221,7 @@
                 var i = 0;
                 var northwindProductsJSON = [];
                 for (i = 0 ; i < 100 ; i++) {
-                	northwindProductsJSON.push({ "ID": i, "Name": "Bread " + i, "Description": "Whole grain bread" + i, "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": "\/Date(1159660800000)\/", "Rating": 4, "Price": "2.5", "Category": { "ID": i % 3, "Name": "Food " + i, "Date": "\/Date(1159660800000)\/" } });
+                	northwindProductsJSON.push({ "ID": i, "Name": "Bread " + i, "Description": "Whole grain bread" + i, "Rating": 4, "Price": "2.5", "Category": { "ID": i % 3, "Name": "Food " + i, "Date": "\/Date(1159660800000)\/" } });
                 }
                 $("#mappedGrid").igGrid({
 					dataSource: data,

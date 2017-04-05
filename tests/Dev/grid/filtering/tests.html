@@ -84,9 +84,9 @@
 		}
 
 		var northwindProductsJSON = [
-			{ "ID": 0, "Name": "Bread", "Description": "Whole grain bread", "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "CategoryID": 0 },
-			{ "ID": 1, "Name": "Milk", "Description": "Low fat milk", "ReleaseDate": "\/Date(812505600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "CategoryID": 1 },
-			{ "ID": 2, "Name": "Vint Soda", "Description": "Americana Variety - Mix of 6 flavors", "ReleaseDate": "\/Date(970358400000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "20.9", "CategoryID": 1 },
+			{ "ID": 0, "Name": "Bread", "Description": "Whole grain bread", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "CategoryID": 0 },
+			{ "ID": 1, "Name": "Milk", "Description": "Low fat milk", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "CategoryID": 1 },
+			{ "ID": 2, "Name": "Vint Soda", "Description": "Americana Variety - Mix of 6 flavors", "DiscontinuedDate": null, "Rating": 3, "Price": "20.9", "CategoryID": 1 },
 		],
 
 		northWindCategoriesJSON = [
@@ -634,7 +634,7 @@
 				var i = 0;
 				var sampleData = [];
 				for (i = 0 ; i < 100 ; i++) {
-					sampleData.push({ "ID": i, "Name": "Bread " + i, "Description": "Whole grain bread" + i, "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": "\/Date(1159660800000)\/", "Rating": 4, "Price": "2.5", "Category": { "ID": i % 3, "Name": "Food " + i, "Date": "\/Date(1159660800000)\/" } });
+					sampleData.push({ "ID": i, "Name": "Bread " + i, "Description": "Whole grain bread" + i, "Rating": 4, "Price": "2.5", "Category": { "ID": i % 3, "Name": "Food " + i, "Date": "\/Date(1159660800000)\/" } });
 				}
 
 				$("#mappedGrid").igGrid({
@@ -1394,7 +1394,7 @@
 
 				var sampleData = { Records: [] };
 				for (i = 0 ; i < 100 ; i++) {
-					sampleData.Records.push({ "ID": i, "Name": "Bread " + i, "Description": "Whole grain bread" + i, "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": "\/Date(1159660800000)\/", "Rating": 4, "Price": "2.5", "Category": { "ID": i % 3, "Name": "Food " + i, "Date": "\/Date(1159660800000)\/" } });
+					sampleData.Records.push({ "ID": i, "Name": "Bread " + i, "Description": "Whole grain bread" + i, "Rating": 4, "Price": "2.5", "Category": { "ID": i % 3, "Name": "Food " + i, "Date": "\/Date(1159660800000)\/" } });
 				}
 				stop();
 				$('<table id="mapperAndFilteringIssue"></table>').appendTo(document.body).igGrid({

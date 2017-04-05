@@ -1075,12 +1075,12 @@
 		//bug 214717
 		test("Test adding child row when there's a mapper function in the columns definition", function () {
 			var data = [
-				{ "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller", "CategoryID": 0, "Category": { "ID": 0, "Name": "Name0", "Active": true, "Date": "\/Date(1059660800000)\/" } },
-				{ "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith", "CategoryID": 1, "Category": { "ID": 1, "Name": "Name1", "Active": false, "Date": "\/Date(1159660800000)\/" } },
-				{ "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio", "CategoryID": 1, "Category": { "ID": 2, "Name": "Name2", "Active": false, "Date": "\/Date(1252660800000)\/" } },
-				{ "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan", "CategoryID": 2, "Category": { "ID": 0, "Name": "Name", "Active": true, "Date": "\/Date(1349660800000)\/" } },
-				{ "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling", "CategoryID": 1, "Category": { "ID": 1, "Name": "Name1", "Active": true, "Date": "\/Date(1619660800000)\/" } },
-				{ "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan", "CategoryID": 2, "Category": { "ID": 1, "Name": "Name1", "Active": false, "Date": "\/Date(1009660800000)\/" } }
+				{ "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller", "CategoryID": 0, "Category": { "ID": 0, "Name": "Name0", "Active": true, "Date": "1952-02-19T00:00:00Z" } },
+				{ "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith", "CategoryID": 1, "Category": { "ID": 1, "Name": "Name1", "Active": false, "Date": "1952-02-19T00:00:00Z" } },
+				{ "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio", "CategoryID": 1, "Category": { "ID": 2, "Name": "Name2", "Active": false, "Date": "1952-02-19T00:00:00Z" } },
+				{ "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan", "CategoryID": 2, "Category": { "ID": 0, "Name": "Name", "Active": true, "Date": "1952-02-19T00:00:00Z" } },
+				{ "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling", "CategoryID": 1, "Category": { "ID": 1, "Name": "Name1", "Active": true, "Date": "1952-02-19T00:00:00Z" } },
+				{ "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan", "CategoryID": 2, "Category": { "ID": 1, "Name": "Name1", "Active": false, "Date": "1952-02-19T00:00:00Z" } }
 			];
 			stop();
 			createTreeGrid({

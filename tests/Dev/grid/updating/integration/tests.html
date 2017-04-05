@@ -304,7 +304,7 @@
 		asyncTest(testId_12, function () {
 			var $grid1 = $("#grid1");
 			// add new row
-			$grid1.igGridUpdating("addRow", { "ProductID": 1001, "Name": "Adjustable Race 1001", "ProductNumber": "AR-1001", "MakeFlag": false, "FinishedGoodsFlag": false, "Color": null, "SafetyStockLevel": 1000, "ReorderPoint": 750, "StandardCost": 0.0000, "ListPrice": 0.0000, "Size": null, "SizeUnitMeasureCode": null, "WeightUnitMeasureCode": null, "Weight": null, "DaysToManufacture": 0, "ProductLine": null, "Class": null, "Style": null, "ProductSubcategoryID": null, "ProductModelID": null, "SellStartDate": "\/Date(896648400000)\/", "SellEndDate": null, "DiscontinuedDate": null, "rowguid": "694215b7-08f7-4c0d-acb1-d734ba44c0c8", "ModifiedDate": "\/Date(1078992096827)\/" });
+			$grid1.igGridUpdating("addRow", { "ProductID": 1001, "Name": "Adjustable Race 1001", "ProductNumber": "AR-1001", "MakeFlag": false, "FinishedGoodsFlag": false, "Color": null, "SafetyStockLevel": 1000, "ReorderPoint": 750, "StandardCost": 0.0000, "ListPrice": 0.0000, "Size": null, "SizeUnitMeasureCode": null, "WeightUnitMeasureCode": null, "Weight": null, "DaysToManufacture": 0, "ProductLine": null, "Class": null, "Style": null, "ProductSubcategoryID": null, "ProductModelID": null, "SellEndDate": null, "DiscontinuedDate": null, "rowguid": "694215b7-08f7-4c0d-acb1-d734ba44c0c8" });
 			setTimeout(function () {
 				var row = $("#grid1>tbody>tr[data-id='1001']");
 				equal($("#grid1>tbody>tr[data-id='1001']").length, 1, "Row with id 1001 is not in the view port");
