@@ -2872,7 +2872,7 @@
 			equal(summaryRow.find("td[aria-describedby='grid_InvoiceNumber']").text(), "Count: 4", "Setting the summary template containing the label and value displays correctly");
 			equal(summaryRow.find("td[aria-describedby='grid_Price']").text(), "Above $50,000: 3", "Setting custom summary functions results in a correct summary");
 			equal(summaryRow.find("td[aria-describedby='grid_OrderDate']").text(), "Min = 3/2/2015", "Summary for a 'date' dataType column is correctly calculated and is formatted");
-
+			$grid.remove();
 		});
 
 		//test GroupBy Summaries Rendering
@@ -2957,6 +2957,7 @@
 			//verify related summary row is not visible
 			summaryRow = $grid.find("tr[data-id = '" + grRowID + "_summary']");
 			equal(summaryRow.length, 0, "Summary row should not be visible.");
+			$grid.remove();
 		});
 
 		test("GroupBy Summaries - disable summaries for column. ", function () {
@@ -3005,6 +3006,7 @@
 					}
 				}
 			}
+			$grid.remove();
 		});
 
 		test("GroupBy Summaries - disable all summaries.", function () {
@@ -3043,6 +3045,7 @@
 
 			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
 			equal(summaryRows.length, 0, "There should be no summary rows.");
+			$grid.remove();
 		});
 
 		test("Group Summaries - enable for column.", function () {
@@ -3092,6 +3095,7 @@
 					}
 				}
 			}
+			$grid.remove();
 		});
 
 		test("Group Summaries - enable default column summaries for column and specified only for all else.", function () {
@@ -3147,6 +3151,7 @@
 					}
 				}
 			}
+			$grid.remove();
 		});
 
 		test("Group Summaries - specify custom summary in $.ig.util.defaultSummaryMethods array .", function () {
@@ -3203,7 +3208,7 @@
 			cell = $(summaryRows[1]).find("td[aria-describedBy='grid_Price']");
 			equal(cell.find("p").length, 6, "There should be 6 summaries for Price column.");
 			equal(cell.find("p").last().html(), "Over 100,000$: 197", "Custom summary text and value should be correct.");
-
+			$grid.remove();
 		});
 
 		test("Group Summaries - specify custom summary in top level groupSummaries array.", function () {
@@ -3250,6 +3255,7 @@
 					equal($(tds[j]).find("p").first().html(), "Custom text: Custom Value");
 				}
 			}
+			$grid.remove();
 		});
 
 		test("Group Summaries - modify default summaries.", function () {
@@ -3298,6 +3304,7 @@
 					ok($(tds[j]).find("p").first().html().indexOf("Total: ") !== -1, "Summary should contain the updated label.");
 				}
 			}
+			$grid.remove();
 		});
 
 		test("Group Summaries - summaries formatting from locale settings.", function () {
@@ -3342,7 +3349,7 @@
 			//verify summary value uses the defaylt regional date pattern
 			equal(cell.find("p:eq(1)").html(), "Min = 24/01/2015", "Verify format is applied for min value.");
 			equal(cell.find("p:eq(2)").html(), "Max = 22/01/2017", "Verify format is applied for max value.");
-
+			$grid.remove();
 			$.ig.regional.defaults = defaults;
 		});
 
@@ -3389,6 +3396,7 @@
 				equal(cell.attr("aria-describedby"), id + "_" + cols[i].key, "Cells should have attribute aria-describedby in the following format '{grid ID}_{column key}'");
 				equal(cell.attr("role"), "gridcell", "Cells should have attribute role='gridcell'.")
 			}
+			$grid.remove();
 		});
 
 		test("Group Summaries And Column moving", function () {
@@ -3440,6 +3448,7 @@
 					var ind = $(summaryRows[i]).find("td[aria-describedBy='grid_Price']").index();
 					equal(ind, 5, "Moved cell index should changed for summary row.");
 				}
+				$grid.remove();
 			}, 400);
 		});
 
@@ -3498,6 +3507,7 @@
 						equal(tdCount, 7, "There should be 7 tds in the summary row.");
 						equal($(summaryRows[i]).find("td[aria-describedBy='grid_OrderDate']").length, 1, "Summary cell for shown column should be in the summary row.");
 					}
+					$grid.remove();
 				}, 300);
 
 			}, 300);
@@ -3558,6 +3568,7 @@
 					equal(td.outerWidth(), th.outerWidth(), "Width of column header and summary cells should have the same width.");
 				}
 			}
+			$grid.remove();
 		});
 
 		test("Group Summaries + Grid Summaries", function () {
@@ -3598,6 +3609,7 @@
 
 			var dataRecsCount = $grid.data("igGrid").dataSource.data().length;
 			equal(value, dataRecsCount, "Count summary should not be affected by the summary rows.");
+			$grid.remove();
 		});
 		test("Group Summaries + Tooltips", function () {
 			var id = "grid";
@@ -3650,6 +3662,7 @@
 			$(target).trigger(event);
 
 			equal($("#grid_tooltips:visible").length, 0, "Tooltips should not show for summary row cells.");
+			$grid.remove();
 		});
 
 		test("Hierarchical Group Summaries", function () {
@@ -3738,6 +3751,7 @@
 
 					var summaryRows = $("#Hgrid_1_Products_child").find("tbody > tr.ui-iggrid-summaryrow");
 					equal(summaryRows.length, 2, "There should be 2 summary rows.");
+					hgrid.remove();
 				}, 800);
 			}, 800);
 

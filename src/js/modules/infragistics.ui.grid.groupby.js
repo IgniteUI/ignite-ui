@@ -5611,7 +5611,7 @@
 					(defaultSummaries[ i ].dataType === "any" ||
 						defaultSummaries[ i ].dataType.indexOf(colType) !== -1)) {
 					summaryFunctions.push({
-						summaryFunction: defaultSummaries[ i ].name,
+						summaryFunction: defaultSummaries[ i ].summaryFunction,
 						label: defaultSummaries[ i ].label,
 						summaryTemplate: "{label}{value}",
 						applyFormat: defaultSummaries[ i ].applyFormat
@@ -5634,7 +5634,7 @@
 			for (i = 0; i < summaries.length; i++) {
 				if (typeof summaries[ i ].summaryFunction === "function") {
 					customSummarySetting = {
-						summaryFunction: summaries[ 0 ].summaryFunction,
+						summaryFunction: summaries[ i ].summaryFunction,
 						label: "Custom = ",
 						summaryTemplate: "{label}{value}",
 						applyFormat: false
@@ -5654,8 +5654,8 @@
 						summaryFunctions.push($.extend(customSummarySetting, summaries[ i ]));
 					} else if (defaultSummary[ 0 ].dataType === "any" ||
 								defaultSummary[ 0 ].dataType.indexOf(colType) !== -1) {
+						summaries[ i ].summaryFunction = defaultSummary[ 0 ].summaryFunction;
 						defaultSummarySetting = {
-							summaryFunction: defaultSummary[ 0 ].name,
 							label: defaultSummary[ 0 ].label,
 							summaryTemplate: "{label}{value}",
 							applyFormat: defaultSummary[ 0 ].applyFormat
