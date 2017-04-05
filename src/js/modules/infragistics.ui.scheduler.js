@@ -66,15 +66,15 @@
 			},
 			/**/
 			monthViewSettings: {
-				monthViewAgendaVisibility: "collapsed",
-				monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
-				viewSplitOrientation: "horizontal",
-				monthViewHorizontalSeparatorVisibility: "collapsed",
-				monthViewVerticalSeparatorVisibility: "collapsed",
-				monthViewDayOfWeekHeaderVisibility: "collapsed",
-				monthViewWeekNumberVisibility: "collapsed",
-				monthViewLeadingDayVisibility: "collapsed",
-				monthViewTrailingDayVisibility: "collapsed"
+				isAgendaVisible: false, //monthViewAgendaVisibility: "collapsed",
+				agendaVisibilityType: "onlyAppointmentsForSelectedMonthViewDay", //monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
+				viewSplitOrientation: "horizontal", //viewSplitOrientation: "horizontal",
+				isHorizontalSeparatorVisibile: true, //monthViewHorizontalSeparatorVisibility: "collapsed",
+				isVerticalSeparatorVisibile: false, //monthViewVerticalSeparatorVisibility: "collapsed",
+				showWeekdays: true, //monthViewDayOfWeekHeaderVisibility: "collapsed",
+				showWeekNumbers: false, //monthViewWeekNumberVisibility: "collapsed",
+				showPreviousMonthDays: false, //monthViewLeadingDayVisibility: "collapsed",
+				showNextMonthDays: false //monthViewTrailingDayVisibility: "collapsed"
 			},
 			/**/
 			width: null,
@@ -192,6 +192,12 @@
 		_render: function () {
 			this._triggerRendering(event);
 			this.element.addClass(this.css.scheduler).addClass(this.css.container);
+			if (this.options.width) {
+				this.element.css("width", this.options.width);
+			}
+			if (this.options.height) {
+				this.element.css("height", this.options.height);
+			}
 			this._renderHeader();
 			this._renderBody();
 			this._attachSchedulerEventHandlers();
@@ -205,19 +211,37 @@
 		},
 		_renderBody: function () {
 			this._body = $("<div></div>").addClass(this.css.body).appendTo(this.element);
-			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
 			this._setDefaults();
+			this._scheduler = $("<div></div>").appendTo(this._body).igSchedulerCore(this.options);
 			this._viewMode(this.options.viewMode);
 			this._selectDate(this.options.selectedDate);
 		},
 		_setDefaults: function () {
 			var selDate = this.options.selectedDate,
-				interval = this.options.agendaViewSettings.dateRangeInterval;
+				interval = this.options.agendaViewSettings.dateRangeInterval,
+				settings = this.options.monthViewSettings;
 
-			this._scheduler.igSchedulerCore("option", "monthViewSelectedDate", selDate);
-			this._scheduler.igSchedulerCore("option", "minimumDate", this.options.selectedDate);
-			this._scheduler.igSchedulerCore("option", "monthViewScrollMode", "paged");
-			this._scheduler.igSchedulerCore("option", "agendaViewDateRange", new $.ig.scheduler.DateTimeRange(selDate, new $.ig.Date.prototype.addDays(selDate, interval)));
+			this.options.monthViewSelectedDate = selDate;
+			this.options.minimumDate = this.options.selectedDate;
+
+			// Fixed options
+			this.options.width = "100%";
+			this.options.height = "100%";
+			this.options.monthViewScrollMode = "paged";
+
+			// Agenda View Settings
+			this.options.agendaViewDateRange = new $.ig.scheduler.DateTimeRange(selDate, new $.ig.Date.prototype.addDays(selDate, interval));
+
+			// Month View Settings
+			this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
+			this.options.monthViewAgendaAppointmentScope = settings.agendaVisibilityType;
+			this.options.viewSplitOrientation = settings.viewSplitOrientation,
+			this.options.monthViewHorizontalSeparatorVisibility = settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed",
+			this.options.monthViewVerticalSeparatorVisibility = settings.isVerticalSeparatorVisibile ? "visible" : "collapsed",
+			this.options.monthViewDayOfWeekHeaderVisibility = settings.showWeekdays ? "visible" : "collapsed",
+			this.options.monthViewWeekNumberVisibility = settings.showWeekNumbers ? "visible" : "collapsed",
+			this.options.monthViewLeadingDayVisibility = settings.showPreviousMonthDays ? "visible" : "collapsed",
+			this.options.monthViewTrailingDayVisibility = settings.showNextMonthDays ? "visible" : "collapsed"
 		},
 		_renderTodayButton: function () {
 			var self = this;
@@ -238,7 +262,7 @@
 							.addClass(this.css.navigator)
 							.appendTo(this._header);
 
-			this._previousButton = $("<div><span><img></span></div>")
+			this._previousButton = $("<div><span></span></div>")
 							.addClass(this.css.previousButton)
 							.attr("title", $.ig.SchedulerLocale.locale.previous)
 							.appendTo(this._navigator)
@@ -267,7 +291,7 @@
 											.addClass(this.css.dateRangeButtonSpan)
 											.appendTo(this._dateRangeButton);
 
-			this._nextButton = $("<div><span><img></span></div>")
+			this._nextButton = $("<div><span></span></div>")
 								.addClass(this.css.nextButton)
 								.attr("title", $.ig.SchedulerLocale.locale.next)
 								.appendTo(this._navigator)

@@ -107,6 +107,20 @@
                 views: ["month", "agenda"],
                 viewMode: "monthView",
                 dataSource: ds,
+                agendaViewSettings: {
+                	// dateRangeInterval: 3
+                },
+                monthViewSettings: {
+                	//isAgendaVisible: true, //monthViewAgendaVisibility: "collapsed",
+                	//agendaVisibilityType: "onlyAppointmentsForSelectedMonthViewDay", //monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
+                	//viewSplitOrientation: "horizontal", //viewSplitOrientation: "horizontal",
+                	//isHorizontalSeparatorVisibile: false, //monthViewHorizontalSeparatorVisibility: "collapsed",
+                	isVerticalSeparatorVisibile: true, //monthViewVerticalSeparatorVisibility: "collapsed",
+                	//showWeekdays: false, //monthViewDayOfWeekHeaderVisibility: "collapsed",
+                	showWeekNumbers: true, //monthViewWeekNumberVisibility: "collapsed",
+                	showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
+                	showNextMonthDays: true //monthViewTrai
+                }
             });
 
             isInitialized = true;
