@@ -2495,7 +2495,9 @@
 					element: $(),
 					index: -1
 				};
-				if (this._pkProp) {
+				if (this._pkProp && a.range && a.range.length > 0) {
+					args.row.id = a.range[ a.range.length - 1 ].id;
+				} else if (this._pkProp) {
 					args.row.id = a.id;
 				}
 			}
