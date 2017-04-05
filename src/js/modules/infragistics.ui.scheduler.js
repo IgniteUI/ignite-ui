@@ -324,6 +324,7 @@
 
 					// Change navigator text
 					self._dateRangeButtonText(date);
+					self._selectDate(date);
 				}
 			});
 			this._calendar = $("<input />")
@@ -394,14 +395,13 @@
 					this._setOption("viewMode", "agendaView");
 					this._calendar.datepicker("option", "dateFormat", "dd MM yy");
 					this._dateRangeButtonText(this.options.selectedDate);
-					this._selectDate(this.options.selectedDate);
+					this._selectDate(this._scheduler.igSchedulerCore("option", "monthViewSelectedDate"));
 					this._dateRangeButton.removeClass(this.css.disabledDateRangeButton);
 					this._dateRangeButton.addClass(this.css.dateRangeButton);
 					this._agendaView.addClass(this.css.selectedTab);
 					this._monthView.removeClass(this.css.selectedTab);
 					break;
 			}
-			this._dateRangeButtonText(firstDate);
 		},
 		_changeTimePeriod: function (date, delta) {
 			var minDate, newDate, startAgendaRangeDate, agendaRange;
@@ -420,15 +420,19 @@
 			}
 			this._dateRangeButtonText(newDate);
 		},
-		_selectDate: function(date) {
-			this.options.selectedDate = date;
-			if (this._scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
-				this._calendar.datepicker("setDate", date);
-				this._setOption("monthViewSelectedDate", new Date(date));
-			} else {
-				var newRange = new $.ig.scheduler.DateTimeRange(date, new $.ig.Date.prototype.addDays(date, this.options.agendaViewSettings.dateRangeInterval));
-				this._setOption("agendaViewDateRange", newRange);
+		_selectDate: function (date) {
+			if (this.options.selectedDate !== date) {
+				this.options.selectedDate = date;
 			}
+			this._dateRangeButtonText(date);
+			if (this._calendar.datepicker("getDate") !== date) {
+				this._calendar.datepicker("setDate", date);
+			}
+			this._setOption("monthViewSelectedDate", date);
+			this._scheduler.igSchedulerCore("option", "minimumDate", this.options.selectedDate);
+			var newRange = new $.ig.scheduler
+						.DateTimeRange(date, new $.ig.Date.prototype.addDays(date, this.options.agendaViewSettings.dateRangeInterval));
+			this._setOption("agendaViewDateRange", newRange);
 		},
 		_changeMonth: function(){
 			
@@ -436,7 +440,8 @@
 		_attachSchedulerEventHandlers: function () {
 			this._scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
 			this._scheduler.on("igschedulercoredaydoubleclicked", $.proxy(this._onDayDoubleClicked, this));
-			this._scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this))
+			this._scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
+			this._scheduler.on("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
 		},
 		_detachSchedulerEventHandlers: function () {
 			this._scheduler.off("igschedulercoredayclicked", this._onDayClicked);
@@ -462,6 +467,12 @@
 		},
 		_onMonthViewSelectedDateChanged: function (event, args) {
 			this._selectDate(args.selectedDate);
+		},
+		_onAppointmentSelected: function (event, args) {
+			var newSelectedDay = args.selectedAppointment.start();
+			this.options.selectedDate = newSelectedDay;
+			this._dateRangeButtonText(newSelectedDay);
+			this._calendar.datepicker("setDate", newSelectedDay);
 		},
 		_openAppointmentDialog: function (appointment) {
 			if (this._options.$appointmentDialog === undefined) {
