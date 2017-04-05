@@ -4,6 +4,7 @@
     <title>igScheduler Test</title>
 
 	<link type="text/css" href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
 	<link type="text/css" href="css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 
 	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.scheduler.css" rel="stylesheet" />
@@ -75,7 +76,6 @@
 </head>
 <body>
    <div id="scheduler"></div>
-	<input id="check" />
     <script type="text/javascript">
         var isInitialized = false;
 
@@ -100,12 +100,10 @@
 		    var max = $.ig.Date.prototype.addMonths(firstOfThisMonth, monthsToSpanInFuture + 1);
 
             var ds = $.ig.DataSourceFactory.prototype.create1(min, max, appointmentCount, resourceCount);
-			
-            //$("#check").igCheckboxEditor();
 
             $("#scheduler").igScheduler({
-                height: "100%",
-                width: "100%",
+                height: "90%",
+                width: "90%",
                 views: ["month", "agenda"],
                 viewMode: "monthView",
                 dataSource: ds,
