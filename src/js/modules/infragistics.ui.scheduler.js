@@ -59,7 +59,6 @@
 			displayTimeOffset: null,
 			/* Shows/Hides today button */
 			enableTodayButton: true,
-			/* Minumum data da */
 			/**/
 			agendaViewSettings: {
 				/* The number of days shown in agend view mode. This option is coming from the translated the schedule.core. */
@@ -67,8 +66,20 @@
 			},
 			/**/
 			monthViewSettings: {
-				monthViewDayOfWeekHeaderVisibility: false
-			}
+				monthViewAgendaVisibility: "collapsed",
+				monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
+				viewSplitOrientation: "horizontal",
+				monthViewHorizontalSeparatorVisibility: "collapsed",
+				monthViewVerticalSeparatorVisibility: "collapsed",
+				monthViewDayOfWeekHeaderVisibility: "collapsed",
+				monthViewWeekNumberVisibility: "collapsed",
+				monthViewLeadingDayVisibility: "collapsed",
+				monthViewTrailingDayVisibility: "collapsed"
+			},
+			/**/
+			width: null,
+			/**/
+			height: null
 		},
 		css: {
 			/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
@@ -371,15 +382,10 @@
 			}
 		},
 		_selectDate: function(date) {
-
-			//on initalization the selectedDate should be set to the datePicker as well as the calendar
+			this.options.selectedDate = date;
 			if (this._scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
-
-				//set the datepicker date to a previous month
 				this._calendar.datepicker("setDate", date);
 				this._setOption("monthViewSelectedDate", new Date(date));
-
-				//update the date in the calendar in the igScheduler
 			} else {
 				var newRange = new $.ig.scheduler.DateTimeRange(date, new $.ig.Date.prototype.addDays(date, this.options.agendaViewSettings.dateRangeInterval));
 				this._setOption("agendaViewDateRange", newRange);
@@ -391,6 +397,7 @@
 		_attachSchedulerEventHandlers: function () {
 			this._scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
 			this._scheduler.on("igschedulercoredaydoubleclicked", $.proxy(this._onDayDoubleClicked, this));
+			this._scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this))
 		},
 		_detachSchedulerEventHandlers: function () {
 			this._scheduler.off("igschedulercoredayclicked", this._onDayClicked);
@@ -413,6 +420,9 @@
 			self._showDayPopover($(selectedDayElement), args);
 		},
 		_onDayDoubleClicked: function (event, args) {
+		},
+		_onMonthViewSelectedDateChanged: function (event, args) {
+			this._selectDate(args.selectedDate);
 		},
 		_openAppointmentDialog: function (appointment) {
 			if (this._options.$appointmentDialog === undefined) {

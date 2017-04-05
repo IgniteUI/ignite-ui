@@ -106,16 +106,10 @@
             $("#scheduler").igScheduler({
                 height: "100%",
                 width: "100%",
-				views:["month", "agenda"],
-                monthViewWeekNumberVisibility: "visible",
-                monthViewScrollDirection: "vertical",
+                views: ["month", "agenda"],
+                viewMode: "monthView",
                 dataSource: ds,
-				viewMode: "monthView"
             });
-
-            $("#scheduler").igScheduler("option", "monthViewLeadingDayVisibility", "visible");
-            $("#scheduler").igScheduler("option", "monthViewTrailingDayVisibility", "visible");
-            $("#scheduler").igScheduler("option", "monthViewVerticalSeparatorVisibility", "visible");
 
             isInitialized = true;
             setTimeout(function () {
