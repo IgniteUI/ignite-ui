@@ -366,8 +366,6 @@
 			this._dateRangeButtonText(firstDate);
 		},
 		_changeTimePeriod: function(date, delta) {
-			// Get minimum date 
-			//this.options.selectedDate
 			var minDate = new Date(this._scheduler.igSchedulerCore("option", "minimumDate"));
 			var maxDate = new Date(this._scheduler.igSchedulerCore("option", "maximumDate"));
 			if (this._scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
@@ -375,10 +373,13 @@
 				this._scheduler.igSchedulerCore("option", "maximumDate", new Date(maxDate.setMonth(maxDate.getMonth() + delta)));
 				this._dateRangeButtonText(minDate);
 			} else {
-				// agendaView
 				var agendaRange = this.options.agendaViewSettings.dateRangeInterval;
-				var firstAgendaDate = new Date(this._scheduler.igSchedulerCore("option", "agendaViewDateRange").start() + agendaRange);
-				var lastAgendaDate = new Date(this._scheduler.igSchedulerCore("option", "agendaViewDateRange").end() + agendaRange);
+					var currentStartAgendaRangeDate = this._scheduler.igSchedulerCore("option", "agendaViewDateRange").start();
+					var newStartAgendaRangeDate = currentStartAgendaRangeDate;
+					var selDate = new Date(newStartAgendaRangeDate.setDate(newStartAgendaRangeDate.getDate() + agendaRange));
+					this._scheduler.igSchedulerCore("option", "agendaViewDateRange", new $.ig.scheduler.DateTimeRange(
+						newStartAgendaRangeDate, new $.ig.Date.prototype.addDays(newStartAgendaRangeDate, agendaRange)));
+				this._dateRangeButtonText(currentStartAgendaRangeDate);
 			}
 		},
 		_selectDate: function(date) {
