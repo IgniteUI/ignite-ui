@@ -207,7 +207,7 @@
 							var html = '<td data-expand-cell="1" data-skip="true">', span = "";
 							if(rowData.hasExpandCell){
 								if(rowData.expand){
-									span = '<span data-expandcell-indicator="1" class="ui-igtreegrid-expansion-column-container" style="padding-left:30px;"><span data-expand-button class="ui-icon ui-igtreegrid-expansion-indicator ui-icon-minus" title="Click here to collapse the row" tabIndex="0"></span></span>';						
+									span = '<span data-expandcell-indicator="1" class="ui-igtreegrid-expansion-column-container" style="padding-left:30px;"><span data-expand-button class="ui-icon ui-igtreegrid-expansion-indicator ui-icon-minus" title="Click here to collapse the row" tabIndex="0"></span></span>';
 								} else {
 									span = '<span data-expandcell-indicator="1" class="ui-igtreegrid-expansion-column-container" style="padding-left:30px;"><span data-expand-button class="ui-icon ui-igtreegrid-expansion-indicator ui-icon-plus" title="Click here to expand the row" tabIndex="0"></span></span>';
 								}
@@ -463,7 +463,8 @@
 			);
 			this.options.dataSourceSettings.expandedKey = this.options.dataSourceSettings.propertyExpanded ||
 				this.options.dataSourceSettings.expandedKey;
-			this.options.dataSourceSettings.dataLevelKey = this.options.dataSourceSettings.propertyDataLevel ||
+			this.options.dataSourceSettings.dataLevelKey =
+				this.options.dataSourceSettings.propertyDataLevel ||
 				this.options.dataSourceSettings.dataLevelKey;
 			$.ui.igGrid.prototype._create.apply(this, arguments);
 			this.element.attr("role", "treegrid");
@@ -640,6 +641,12 @@
 				this._renderExtraFooterCellHandler = $.proxy(this._renderExtraFooterCells, this);
 				this._headerInitCallbacks.push({ type: "TreeGrid", func: this._renderExtraHeaderCellHandler });
 				this._footerInitCallbacks.push({ type: "TreeGrid", func: this._renderExtraFooterCellHandler });
+			} else {
+				/* M.H. 5 Apr 2017 Fix for bug 203117: When treegrid is re-databound the expansion states are not persisted */
+				if (this._inferOpType() === "remote" &&
+					this.dataSource && this.dataSource.schema()) {
+					this.dataSource._data = [];
+				}
 			}
 			$.ui.igGrid.prototype.dataBind.apply(this, arguments);
 		},
@@ -731,7 +738,6 @@
 					schema.fields[ j ].mapper = cols[ i ].mapper;
 					j++;
 				}
-				schema.searchField = this.options.responseDataKey;
 			} else if (this.options.autoGenerateColumns) {
 				schema = {};
 				schema.fields = [];
@@ -763,6 +769,10 @@
 						}
 					}
 				}
+			}
+			/* M.H. 5 Apr 2017 Fix for bug 203117: When treegrid is re-databound the expansion states are not persisted */
+			if (schema) {
+				schema.searchField = this.options.responseDataKey;
 			}
 			this._trigger(
 				this.events.schemaGenerated,
@@ -1709,9 +1719,9 @@
 						/* P.Zh. 22 Feb 2016 Fix for bug #214523: renderNewChild does not work correctly when you call it for rendering a subchild */
 						throw new Error($.ig.Grid.locale.recordNotFound.replace("{id}", parentId));
 					}
-					//change the parent record expanded property, since it's not updated when a new child record is added
-					parent[this.options.dataSourceSettings.expandedKey] = true;
-					//refresh the flatDataView with the new child record
+					/* change the parent record expanded property, since it's not updated when a new child record is added*/
+					parent[ this.options.dataSourceSettings.expandedKey ] = true;
+					/*refresh the flatDataView with the new child record*/
 					this.dataSource.generateFlatDataView();
 					dl = parent[ dlprop ] + 1;
 					prevRow = this.rowById(parentId);
