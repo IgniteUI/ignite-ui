@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <title>igScheduler Test</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 	<link type="text/css" href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
 	<link type="text/css" href="css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
 	<link type="text/css" href="css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
@@ -102,8 +102,8 @@
             var ds = $.ig.DataSourceFactory.prototype.create1(min, max, appointmentCount, resourceCount);
 
             $("#scheduler").igScheduler({
-                height: "90%",
-                width: "90%",
+                height: "100%",
+                width: "100%",
                 views: ["month", "agenda"],
                 viewMode: "monthView",
                 dataSource: ds,
