@@ -1079,13 +1079,13 @@
 				event.stopPropagation();
 				overlay.remove();
 			});
-			overlay.find("[data-rs-select-all]").bind("keypress", function (event) {
+			overlay.find("[data-rs-select-all]").bind("keydown", function (event) {
 				if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 					self._selectAllFromOverlay();
 					overlay.remove();
 				}
 			});
-			overlay.find("[data-rs-deselect-all]").bind("keypress", function (event) {
+			overlay.find("[data-rs-deselect-all]").bind("keydown", function (event) {
 				if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 					self._deselectAllFromOverlay();
 					overlay.remove();
@@ -1096,7 +1096,7 @@
 				event.stopPropagation();
 				overlay.remove();
 			});
-			overlay.find("[data-rs-close-all]").bind("keypress", function (event) {
+			overlay.find("[data-rs-close-all]").bind("keydown", function (event) {
 				if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 					overlay.remove();
 				}
