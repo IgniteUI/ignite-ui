@@ -2191,6 +2191,59 @@
 				grid.igGrid("destroy").remove();
 			});
 
+			//bug 229391
+
+			test("rowSelectionChanging  event - test ui.row.id parameter when selecting all rows via the row selector's overlay.", function () {
+				var grid = $("<table></table>").attr("id", "grid_229391").appendTo($("#gridsContainer")), eventTriggered = false;
+				grid.igGrid({
+					autoGenerateColumns: false,
+					width: "600px",
+					height: "400px",
+					defaultColumnWidth: "100px",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" }
+					],
+					features: [
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							enableRowNumbering: false
+						},
+						{
+							name: "Paging",
+							pageSize: 2
+						}
+					],
+					dataSource: adventureWorks,
+					primaryKey: "ProductID"
+				});
+
+				//select all
+				$("#grid_229391_headers").find("th.ui-iggrid-rowselector-header > span[data-role='checkbox']").click();
+
+				$(document).delegate("#grid_229391", "iggridselectionrowselectionchanging", function (evt, ui) {
+					eventTriggered = true;
+					equal(ui.row.id, 999, "ui.row.id should be populated.");
+				});
+
+				$("#grid_229391_container").find("a[data-rs-select-all]").mouseup();
+				
+				stop();
+				setTimeout(function () {
+					start();
+					ok(eventTriggered, "Event should have been triggered.");
+				}, 200);
+			});
+
 			function clickElement(element, ctrl, shift) {
 				var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
 				if (!(element instanceof jQuery)) {
