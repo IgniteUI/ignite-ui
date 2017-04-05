@@ -66,9 +66,19 @@
 			},
 			/**/
 			monthViewSettings: {
+				/* type="bool" Returns/sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.
+				*/
 				isAgendaVisible: false, //monthViewAgendaVisibility: "collapsed",
-				agendaVisibilityType: "onlyAppointmentsForSelectedMonthViewDay", //monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
-				viewSplitOrientation: "horizontal", //viewSplitOrientation: "horizontal",
+				/* type="string" Returns/sets the scope of appointments that are displayed in a MonthView's AgendaView.
+				allAppointments type="string" Indicates that appointments for all days should be displayed in an AgendaView when it is a secondary view within a MonthView.
+				onlyAppointmentsForSelectedMonthViewDay type="string" Indicates that only appointments for the day that is current selected in the associated MonthView should be displayed in an AgendaView that is associated with a MonthView as a secondary view.
+				*/
+				agendaVisibilityType: null, //monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
+				/* type="string" Returns/sets the ig.scheduler.SchedulerViewSplitOrientation which determines whether the primary and secondary views are split vertically or horizontally.
+				vertical type="string" Identifies a vertical split between the Scheduler's views.
+				horizontal type="string" Identifies a horizontal split between the Scheduler's views.
+				*/
+				viewSplitOrientation: null, //viewSplitOrientation: "horizontal",
 				isHorizontalSeparatorVisibile: true, //monthViewHorizontalSeparatorVisibility: "collapsed",
 				isVerticalSeparatorVisibile: false, //monthViewVerticalSeparatorVisibility: "collapsed",
 				showWeekdays: true, //monthViewDayOfWeekHeaderVisibility: "collapsed",
@@ -234,14 +244,18 @@
 
 			// Month View Settings
 			this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
-			this.options.monthViewAgendaAppointmentScope = settings.agendaVisibilityType;
-			this.options.viewSplitOrientation = settings.viewSplitOrientation,
-			this.options.monthViewHorizontalSeparatorVisibility = settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed",
-			this.options.monthViewVerticalSeparatorVisibility = settings.isVerticalSeparatorVisibile ? "visible" : "collapsed",
-			this.options.monthViewDayOfWeekHeaderVisibility = settings.showWeekdays ? "visible" : "collapsed",
-			this.options.monthViewWeekNumberVisibility = settings.showWeekNumbers ? "visible" : "collapsed",
-			this.options.monthViewLeadingDayVisibility = settings.showPreviousMonthDays ? "visible" : "collapsed",
-			this.options.monthViewTrailingDayVisibility = settings.showNextMonthDays ? "visible" : "collapsed"
+			if (settings.agendaVisibilityType !== null) {
+				this.options.monthViewAgendaAppointmentScope = settings.agendaVisibilityType;
+			}
+			if (settings.viewSplitOrientation !== null) {
+				this.options.viewSplitOrientation = settings.viewSplitOrientation;
+			}
+			this.options.monthViewHorizontalSeparatorVisibility = settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed";
+			this.options.monthViewVerticalSeparatorVisibility = settings.isVerticalSeparatorVisibile ? "visible" : "collapsed";
+			this.options.monthViewDayOfWeekHeaderVisibility = settings.showWeekdays ? "visible" : "collapsed";
+			this.options.monthViewWeekNumberVisibility = settings.showWeekNumbers ? "visible" : "collapsed";
+			this.options.monthViewLeadingDayVisibility = settings.showPreviousMonthDays ? "visible" : "collapsed";
+			this.options.monthViewTrailingDayVisibility = settings.showNextMonthDays ? "visible" : "collapsed";
 		},
 		_renderTodayButton: function () {
 			var self = this;
