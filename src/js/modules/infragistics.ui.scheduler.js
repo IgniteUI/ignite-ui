@@ -404,13 +404,11 @@
 			this._dateRangeButtonText(firstDate);
 		},
 		_changeTimePeriod: function (date, delta) {
-			var minDate, maxDate, newDate, startAgendaRangeDate, agendaRange;
+			var minDate, newDate, startAgendaRangeDate, agendaRange;
 
 			var minDate = new Date(this._scheduler.igSchedulerCore("option", "minimumDate"));
-			var maxDate = new Date(this._scheduler.igSchedulerCore("option", "maximumDate"));
 			if (this._scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
 				this._scheduler.igSchedulerCore("option", "minimumDate", new Date(minDate.setMonth(minDate.getMonth() + delta)));
-				this._scheduler.igSchedulerCore("option", "maximumDate", new Date(maxDate.setMonth(maxDate.getMonth() + delta)));
 				newDate = minDate;
 			} else {
 				var agendaRange = this.options.agendaViewSettings.dateRangeInterval;
