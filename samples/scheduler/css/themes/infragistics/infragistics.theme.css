@@ -5673,13 +5673,12 @@ input.ui-igbutton {
   margin-left: 0;
   margin-top: 0;
 }
-/* ----------
+/* ============
   Scheduler
-------------*/
+============= */
 .ui-igscheduler-core .ui-igscheduler-agendaview-day-header {
   background-color: #f0f0f0;
   color: #777;
-  margin-top: 3px;
 }
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected {
   background-color: #4897aa;
@@ -5691,9 +5690,6 @@ input.ui-igbutton {
   background-color: #4897aa;
   color: #fff;
   cursor: default;
-}
-.ui-igscheduler-core .ui-igscheduler-agendaview-message {
-  font-size: 1.1em;
 }
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-start-time {
   color: #4897aa;
@@ -5712,9 +5708,11 @@ input.ui-igbutton {
 }
 .ui-igscheduler-navigator-previous-button,
 .ui-igscheduler-navigator-next-button {
-  width: 30px;
-  height: 30px;
-  background: #f0f0f0;
+  background: #dadada;
+}
+.ui-igscheduler-navigator-previous-button:hover,
+.ui-igscheduler-navigator-next-button:hover {
+  background: #e8e8e8;
 }
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-location {
   color: #777;
@@ -5730,34 +5728,28 @@ input.ui-igbutton {
   color: #4897aa;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day-of-week-header {
-  padding: 2px;
   color: #777;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day-horizontal-separator {
   background-color: #eee;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day-selected {
-  background-color: #9ecbd6;
-  color: #fff;
+  background-color: #f0f0f0;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day-today-indicator {
-  background-color: #f96232;
+  background: #f96232;
   border-radius: 50%;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day-vertical-separator {
   background-color: #eee;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-month-header {
-  font-size: 1.3em;
-  padding: .3em .1em;
   background-color: #4897aa;
   color: white;
   text-align: center;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-week-header {
-  font-size: .75em;
   color: black;
-  padding-right: 5px;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day-leading {
   background-color: #f0f0f0;
@@ -5770,48 +5762,4 @@ input.ui-igbutton {
 .ui-igscheduler-selectall {
   background-color: #4897aa;
 }
-/* scroll bar related */
-.igscroll-varrow {
-  background-color: #f1f1f1;
-  opacity: 0.9 !important;
-}
-.igscroll-harrow {
-  background-color: #f1f1f1;
-  opacity: 0.9 !important;
-}
-.igscroll-varrow:hover {
-  background-color: #c8c8c8;
-}
-.igscroll-harrow:hover {
-  background-color: #c8c8c8;
-}
-.igscroll-varrow:active {
-  background-color: #8f8f8f;
-}
-.igscroll-harrow:active {
-  background-color: #8f8f8f;
-}
-.igscroll-vtrack {
-  background-color: #f1f1f1;
-}
-.igscroll-htrack {
-  background-color: #f1f1f1;
-}
-.igscroll-vdrag {
-  border-radius: 0;
-  width: 13px !important;
-  left: 1px;
-}
-.igscroll-hdrag {
-  border-radius: 0;
-  height: 13px !important;
-  top: 1px !important;
-}
-#scheduler {
-  background-color: white;
-  border: none;
-}
-#check {
-  display: none;
-}
-/* ENDDDDDDD*/
+/* Scheduler END */

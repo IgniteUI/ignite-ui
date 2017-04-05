@@ -46,7 +46,8 @@
   display: inline-block;
   border: 1px solid #ddd;
   background: #fff;
-  color: #333; }
+  color: #333;
+  cursor: pointer; }
 
 .ui-igscheduler-navigator-back-button:hover,
 .ui-igscheduler-navigator-date-range-button:hover,
@@ -97,25 +98,22 @@
 .ui-igscheduler-tabs {
   background: #f5f5f5;
   border: 1px solid #dcdcdc;
-  border-radius: 2px;
   color: #444;
   cursor: pointer;
   font-size: 14px;
   font-weight: bold;
-  height: 30px;
-  line-height: 30px;
+  height: 27px;
   min-width: 54px;
+  line-height: 27px;
   outline: none;
   padding: 0 8px;
   text-align: center;
   transition: all .218s;
-  -moz-border-radius: 2px;
   -moz-transition: all .218s;
-  -moz-user-select: none;
   -o-transition: all .218s;
-  -webkit-border-radius: 2px;
   -webkit-transition: all .218s;
-  -webkit-user-select: none; }
+  -webkit-user-select: none;
+  -moz-user-select: none; }
 
 .hasDatepicker {
   position: absolute;
@@ -124,3 +122,89 @@
   visibility: hidden;
   width: 0;
   height: 0; }
+
+.ui-igscheduler-navigator-next-button,
+.ui-igscheduler-navigator-previous-button {
+  width: 30px;
+  height: 30px;
+  position: relative; }
+  .ui-igscheduler-navigator-next-button span,
+  .ui-igscheduler-navigator-previous-button span {
+    cursor: pointer;
+    display: block;
+    height: 30px;
+    width: 30px; }
+    .ui-igscheduler-navigator-next-button span:after,
+    .ui-igscheduler-navigator-previous-button span:after {
+      background: transparent;
+      content: "";
+      width: 7px;
+      height: 7px;
+      position: absolute;
+      border-top: 2px solid #999;
+      border-left: 2px solid #999; }
+
+.ui-igscheduler-navigator-next-button span:after {
+  top: 16px;
+  right: 13px;
+  -webkit-transform: translateY(-60%) rotate(135deg);
+  -ms-transform: translateY(-60%) rotate(135deg);
+  transform: translateY(-60%) rotate(135deg);
+  -webkit-transition: all ease 224ms;
+  transition: all ease 224ms; }
+
+.ui-igscheduler-navigator-previous-button span:after {
+  top: 16px;
+  left: 13px;
+  -webkit-transform: translateY(-60%) rotate(315deg);
+  -ms-transform: translateY(-60%) rotate(315deg);
+  transform: translateY(-60%) rotate(315deg);
+  -webkit-transition: all ease 224ms;
+  transition: all ease 224ms; }
+
+.ui-igscheduler-core .ui-igscheduler-monthview-day-of-week-header {
+  padding: 2px; }
+
+.ui-igscheduler-core .ui-igscheduler-agendaview-day-header {
+  margin-top: 3px; }
+
+.ui-igscheduler-core .ui-igscheduler-agendaview-message {
+  font-size: 1.1em; }
+
+.ui-igscheduler-core .ui-igscheduler-monthview-month-header {
+  font-size: 1.3em;
+  padding: .3em .1em; }
+
+.ui-igscheduler-core .ui-igscheduler-monthview-week-header {
+  font-size: .75em;
+  padding-right: 5px; }
+
+#check {
+  display: none; }
+
+#scheduler {
+  background: #fff;
+  border: none; }
+
+.ui-igscheduler-header::after,
+.ui-igscheduler-navigator::after,
+.ui-igscheduler-tabs-container::after {
+  content: "";
+  display: table;
+  clear: both; }
+
+@media screen and (max-width: 768px) {
+  .ui-igscheduler-monthview-day {
+    font-size: 12px; }
+
+  .ui-igscheduler-header {
+    height: auto; }
+
+  .ui-igscheduler-tabs-container {
+    position: static;
+    margin-bottom: 10px; }
+
+  .ui-igscheduler-monthview-activity-indicator {
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50%; } }

@@ -7245,15 +7245,17 @@ input.ui-igbutton
   //color: red
 }
 
-/* ----------
+
+
+/* ============
   Scheduler
-------------*/
+============= */
+
 
 .ui-igscheduler-core .ui-igscheduler-agendaview-day-header
 {
   background-color : @igGray1;
   color            : @igGray9;
-  margin-top       : 3px;
 }
 
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected
@@ -7269,11 +7271,6 @@ input.ui-igbutton
   background-color : @accent2;
   color            : #fff;
   cursor           : default;
-}
-
-.ui-igscheduler-core .ui-igscheduler-agendaview-message
-{
-  font-size : 1.1em;
 }
 
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-start-time
@@ -7304,9 +7301,10 @@ input.ui-igbutton
 .ui-igscheduler-navigator-previous-button,
 .ui-igscheduler-navigator-next-button
 {
-  width      : 30px;
-  height     : 30px;
-  background : @igGray1;
+  background : @igGray4;
+  &:hover {
+    background : @igGray3;
+  }
 }
 
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-location
@@ -7332,7 +7330,7 @@ input.ui-igbutton
 
 .ui-igscheduler-core .ui-igscheduler-monthview-day-of-week-header
 {
-  padding : 2px;
+
   color   : @igGray9;
 }
 
@@ -7343,13 +7341,12 @@ input.ui-igbutton
 
 .ui-igscheduler-core .ui-igscheduler-monthview-day-selected
 {
-  background-color : @accent1;
-  color            : #fff;
+  background-color : @igGray1;
 }
 
 .ui-igscheduler-core .ui-igscheduler-monthview-day-today-indicator
 {
-  background-color : @chartGradualPalette3;
+  background:  @chartGradualPalette3;
   border-radius    : 50%;
 }
 
@@ -7359,11 +7356,8 @@ input.ui-igbutton
 }
 
 
-
 .ui-igscheduler-core .ui-igscheduler-monthview-month-header
 {
-  font-size        : 1.3em;
-  padding          : .3em .1em;
   background-color : @accent2;
   color            : white;
   text-align       : center;
@@ -7371,9 +7365,7 @@ input.ui-igbutton
 
 .ui-igscheduler-core .ui-igscheduler-monthview-week-header
 {
-  font-size     : .75em;
   color         : black;
-  padding-right : 5px;
 }
 
 .ui-igscheduler-core .ui-igscheduler-monthview-day-leading
@@ -7393,73 +7385,6 @@ input.ui-igbutton
   background-color : @accent2;
 }
 
-/* scroll bar related */
 
-.igscroll-varrow
-{
-  background-color : #f1f1f1;
-  opacity          : 0.9 !important;
-}
 
-.igscroll-harrow
-{
-  background-color : #f1f1f1;
-  opacity          : 0.9 !important;
-}
-
-.igscroll-varrow:hover
-{
-  background-color : #c8c8c8;
-}
-
-.igscroll-harrow:hover
-{
-  background-color : #c8c8c8;
-}
-
-.igscroll-varrow:active
-{
-  background-color : #8f8f8f;
-}
-
-.igscroll-harrow:active
-{
-  background-color : #8f8f8f;
-}
-
-.igscroll-vtrack
-{
-  background-color : #f1f1f1;
-}
-
-.igscroll-htrack
-{
-  background-color : #f1f1f1;
-}
-
-.igscroll-vdrag
-{
-  border-radius : 0;
-  width         : 13px !important;
-  left          : 1px;
-}
-
-.igscroll-hdrag
-{
-  border-radius : 0;
-  height        : 13px !important;
-  top           : 1px !important;
-}
-
-#scheduler
-{
-  background-color : white;
-  border           : none;
-}
-
-#check
-{
-  display : none;
-}
-
-/* ENDDDDDDD*/
+/* Scheduler END */
