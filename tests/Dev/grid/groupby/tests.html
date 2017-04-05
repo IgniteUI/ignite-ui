@@ -3097,6 +3097,54 @@
 			}
 			$grid.remove();
 		});
+		
+		test("GroupBy Summaries - enable one default summary for all columns.", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+				columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+                    { headerText: "State", key: "State", dataType: "string", width: "15%" },
+                    { headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "10%", format: "currency" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+				],
+				autofitLastColumn: false,
+				autoGenerateColumns: false,
+				dataSource: carSalesDB,
+				autoCommit: true,
+				features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: [
+						{
+							summaryFunction: "Count"
+						}
+					],
+					columnSettings: [
+						{
+							columnKey: "ExisitingCustomer",
+							isGroupBy: true
+						}
+					]
+				}]
+			});
+
+			var summaryRowTDs = $grid.find("tbody > tr.ui-iggrid-summaryrow").eq(0).find("td");
+			equal(summaryRowTDs.eq(1).text(), "Count = 490", "The default summary label and value should be correct");
+			equal(summaryRowTDs.eq(2).text(), "Count = 490", "The default summary label and value should be correct");
+			equal(summaryRowTDs.eq(3).text(), "Count = 490", "The default summary label and value should be correct");
+			equal(summaryRowTDs.eq(4).text(), "Count = 490", "The default summary label and value should be correct");
+			equal(summaryRowTDs.eq(5).text(), "Count = 490", "The default summary label and value should be correct");
+			equal(summaryRowTDs.eq(6).text(), "Count = 490", "The default summary label and value should be correct");
+			equal(summaryRowTDs.eq(7).text(), "Count = 490", "The default summary label and value should be correct");
+			$grid.remove();
+		});
 
 		test("Group Summaries - enable default column summaries for column and specified only for all else.", function () {
 			var id = "grid";

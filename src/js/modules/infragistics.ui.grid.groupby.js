@@ -5644,24 +5644,26 @@
 				} else if (typeof summaries[ i ].summaryFunction === "string") {
 					defaultSummary = getDefaultSummaryByName(summaries[ i ].summaryFunction);
 					if (!defaultSummary.length) {
-						summaries[ i ].summaryFunction = window[ summaries[ i ].summaryFunction ];
 						customSummarySetting = {
 							label: "Custom = ",
 							summaryTemplate: "{label}{value}",
 							applyFormat: false
 						};
 
-						summaryFunctions.push($.extend(customSummarySetting, summaries[ i ]));
+						customSummarySetting = $.extend(customSummarySetting, summaries[ i ]);
+						customSummarySetting.summaryFunction = window[ summaries[ i ].summaryFunction ];
+						summaryFunctions.push(customSummarySetting);
 					} else if (defaultSummary[ 0 ].dataType === "any" ||
 								defaultSummary[ 0 ].dataType.indexOf(colType) !== -1) {
-						summaries[ i ].summaryFunction = defaultSummary[ 0 ].summaryFunction;
 						defaultSummarySetting = {
 							label: defaultSummary[ 0 ].label,
 							summaryTemplate: "{label}{value}",
 							applyFormat: defaultSummary[ 0 ].applyFormat
 						};
 
-						summaryFunctions.push($.extend(defaultSummarySetting, summaries[ i ]));
+						defaultSummarySetting = $.extend(defaultSummarySetting, summaries[ i ]);
+						defaultSummarySetting.summaryFunction = defaultSummary[ 0 ].summaryFunction;
+						summaryFunctions.push(defaultSummarySetting);
 					}
 				}
 			}
