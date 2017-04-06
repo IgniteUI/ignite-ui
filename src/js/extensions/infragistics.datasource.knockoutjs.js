@@ -279,6 +279,10 @@
 			this._removeTransactionByTransactionId(t.tid);
 		},
 		dataAt: function (path, keyspath) {
+			/* Searches the hierarchial data based on the path of ids and layouts. Returns the data for the child from the related layout.
+			paramType="string" path - a string that lists the expanded records' keys in the format "pk:value", separted via the specified pathSeparator, for example: "ID:0/ID:1"
+			paramType="object" keyspath - a string that lists the parent layouts hierarchy, for example: "Layout1/Layout2"
+			*/
 			// search the data. the data source must be indexed to speed up this access.
 			var data = this.kods, paths = path.split("/"),
 				kp = keyspath.split("/"), k, i, tmp, j, cd = null,
