@@ -1102,7 +1102,7 @@
 				owner: this,
 				element: event.target
 			};
-			this._trigger(this.events.rendering, event, args);
+			return this._trigger(this.events.rendering, event, args);
 		},
 		_triggerRendered: function () {
 			var args = {
@@ -1111,13 +1111,6 @@
 			};
 			this._trigger(this.events.rendered, event, args);
 		},
-		_triggerViewChanged: function (event) {
-			var args = {
-				owner: this,
-				element: event.target
-			};
-			this._trigger(this.events.viewChanged, event, args);
-		},
 		_triggerViewChanging: function (event) {
 			var args = {
 				owner: this,
@@ -1125,12 +1118,20 @@
 			};
 			return this._trigger(this.events.viewChanging, event, args);
 		},
+		_triggerViewChanged: function (event) {
+			var args = {
+				owner: this,
+				element: event.target
+			};
+			this._trigger(this.events.viewChanged, event, args);
+		},
+
 		_triggerDataBinding: function () {
 			var args = {
 				owner: this,
 				element: event.target
 			};
-			this._trigger(this.events.dataBinding, event, args);
+			return this._trigger(this.events.dataBinding, event, args);
 		},
 		_triggerDataBound: function () {
 			var args = {
@@ -1151,7 +1152,7 @@
 				owner: this,
 				element: event.target
 			};
-			this._trigger(this.events.monthChanging, event, args);
+			return this._trigger(this.events.monthChanging, event, args);
 		},
 		_triggerMonthChanged: function () {
 			var args = {
@@ -1165,7 +1166,7 @@
 				owner: this,
 				element: event.target
 			};
-			this._trigger(this.events.agendaRangeChanging, event, args);
+			return this._trigger(this.events.agendaRangeChanging, event, args);
 		},
 		_triggerAgendaRangeChanged: function () {
 			var args = {
@@ -1180,7 +1181,7 @@
 				owner: this,
 				element: event.target
 			};
-			this._trigger(this.events.appointmentOpening, event, args)
+			return this._trigger(this.events.appointmentOpening, event, args)
 		},
 		_triggerAppointmentOpened: function () {
 			var args = {
@@ -1194,7 +1195,7 @@
 				owner: this,
 				element: event.target
 			};
-			this._trigger(this.events.appointmentClosing, event, args);
+			return this._trigger(this.events.appointmentClosing, event, args);
 		},
 		_triggerAppointmentClosed: function () {
 			var args = {
