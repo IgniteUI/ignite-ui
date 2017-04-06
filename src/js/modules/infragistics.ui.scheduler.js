@@ -459,47 +459,55 @@
 
             var newRange = new $.ig.scheduler
 						.DateTimeRange(date, new $.ig.Date.prototype.addDays(date, this.options.agendaViewSettings.dateRangeInterval));
-            this._setOption("agendaViewDateRange", newRange);
-        },
-        _changeMonth: function () {
-
-        },
-        _attachSchedulerEventHandlers: function () {
-            this._scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
-            this._scheduler.on("igschedulercoredaydoubleclicked", $.proxy(this._onDayDoubleClicked, this));
-            this._scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
-            this._scheduler.on("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
-        },
-        _detachSchedulerEventHandlers: function () {
-            this._scheduler.off("igschedulercoredayclicked", this._onDayClicked);
-            this._scheduler.off("igschedulercoredaydoubleclicked", this._onDayDoubleClicked);
-        },
-        _onDayClicked: function (event, args) {
-            var self = this, selectedDay;
+			this._setOption("agendaViewDateRange", newRange);
+		},
+		_changeMonth: function () {
+			
+		},
+		_attachSchedulerEventHandlers: function () {
+			this._scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
+			this._scheduler.on("igschedulercoredaydoubleclicked", $.proxy(this._onDayDoubleClicked, this));
+			this._scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
+			this._scheduler.on("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
+			this._scheduler.on("igschedulercoreappointmentclicked", $.proxy(this._onAppointmentClicked, this));
+			this._scheduler.on("igschedulercoreappointmentdoubleclicked", $.proxy(this._onAppointmentDoubleClicked, this));
+		},
+		_detachSchedulerEventHandlers: function () {
+			this._scheduler.off("igschedulercoredayclicked", this._onDayClicked);
+			this._scheduler.off("igschedulercoredaydoubleclicked", this._onDayDoubleClicked);
+		},
+		_onDayClicked: function (event, args) {
+			console.log("day clicked");
+			var self = this, selectedDay;
 
             if (self._options.$dayPopover === undefined) {
                 self._renderDayPopover();
             }
 
-            var selectedDay = new Date(args.year, args.month - 1, args.day);
-            var selectedDayElement = this._scheduler.igSchedulerCore("getElementForDay", selectedDay);
-            self._showDayPopover($(selectedDayElement));
-        },
-        _onDayDoubleClicked: function (event, args) {
-        },
-        _onMonthViewSelectedDateChanged: function (event, args) {
-            this._selectDate(args.selectedDate);
-        },
-        _onAppointmentSelected: function (event, args) {
-            var newSelectedDay = args.selectedAppointment.start();
-            this.options.selectedDate = newSelectedDay;
-            this._dateRangeButtonText(newSelectedDay);
-            this._calendar.datepicker("setDate", newSelectedDay);
-        },
-        _openAppointmentDialog: function (appointment) {
-            if (this._options.$appointmentDialog === undefined) {
-                this._renderAppointmentDialog();
-            }
+			var selectedDay = new Date(args.year, args.month - 1, args.day);
+			var selectedDayElement = this._scheduler.igSchedulerCore("getElementForDay", selectedDay);
+			self._showDayPopover($(selectedDayElement));
+		},
+		_onDayDoubleClicked: function (event, args) {
+		},
+		_onMonthViewSelectedDateChanged: function (event, args) {
+			this._selectDate(args.selectedDate);
+		},
+		_onAppointmentClicked: function (event, args) {
+		},
+		_onAppointmentDoubleClicked: function (event, args) {
+			//args.appointment
+		},
+		_onAppointmentSelected: function (event, args) {
+			var newSelectedDay = args.selectedAppointment.start();
+			this.options.selectedDate = newSelectedDay;
+			this._dateRangeButtonText(newSelectedDay);
+			this._calendar.datepicker("setDate", newSelectedDay);
+		},
+		_openAppointmentDialog: function (appointment) {
+			if (this._options.$appointmentDialog === undefined) {
+				this._renderAppointmentDialog();
+			}
 
             this._clearAppointmentDialogData();
             this._options.$appointmentDialog.dialog("open");
@@ -791,6 +799,7 @@
             };
 
             this.createAppointment(appointment);
+            this._options.$appointmentDialog.dialog("close");
         },
         createAppointment: function (appointment) {
             var dataSource, appointmentOperationResult, newAppointment;
