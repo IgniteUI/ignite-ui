@@ -121,6 +121,8 @@
 
             selectedTab: "ui-igscheduler-tabs-selected",
 
+            sideBySideGroup: "ui-igscheduler-side-by-side-group",
+
             dayPopover: "ui-igscheduler-day-popover",
 
             dayPopoverContent: "ui-igscheduler-day-popover-content",
@@ -150,6 +152,7 @@
             appointmentDialogSaveButton: "ui-igscheduler-appointment-dialog-save-button",
 
             appointmentDialogCancelButton: "ui-igscheduler-appointment-dialog-cancel-button"
+
         },
         events: {
             /* igWidget events go here */
@@ -572,8 +575,10 @@
             picker.igDateEditor("option", "maxValue", maxValue);
         },
         _renderAppointmentDialog: function () {
-            var self = this, $appointmentDialogForm = $("<form></form>")
-				.addClass(this.css.appointmentDialogForm);
+        	var self = this, $appointmentDialogForm = $("<form></form>")
+					.addClass(this.css.appointmentDialogForm),
+            	$subjectLocationContainer = $("<div></div>")
+        			.addClass(this.css.sideBySideGroup);
 
             this._options.$appointmentDialog = $appointmentDialogForm
 				.appendTo(this.element)
@@ -584,8 +589,9 @@
 				    width: "500px",
 				    resizable: false,
 				    create: function () {
-				        self._renderAppointmentDialogSubject($appointmentDialogForm);
-				        self._renderAppointmentDialogLocation($appointmentDialogForm);
+				    	$appointmentDialogForm.append($subjectLocationContainer);
+				    	self._renderAppointmentDialogSubject($subjectLocationContainer);
+				    	self._renderAppointmentDialogLocation($subjectLocationContainer);
 				        self._renderAppointmentDialogFromDateTime($appointmentDialogForm);
 				        self._renderAppointmentDialogToDateTime($appointmentDialogForm);
 				        self._renderAppointmentDialogAllDay($appointmentDialogForm);
@@ -594,7 +600,7 @@
 				    }
 				});
         },
-        _renderAppointmentDialogSubject: function (form) {
+        _renderAppointmentDialogSubject: function (container) {
             var $subjectContainer = $("<div></div").addClass(this.css.appointmentDialogFormGroup),
 				$subjectLabel = $("<label></label>")
 					.text("Subject");
@@ -602,7 +608,7 @@
             this._options.$appointmentDialogSubject = $("<input type='text' />")
 				.addClass(this.css.appointmentDialogSubject);
 
-            form.append($subjectContainer
+            container.append($subjectContainer
 				.append($subjectLabel)
 				.append(this._options.$appointmentDialogSubject));
 
@@ -610,7 +616,7 @@
                 placeHolder: "Subject"
             });
         },
-        _renderAppointmentDialogLocation: function (form) {
+        _renderAppointmentDialogLocation: function (container) {
             var $locationContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$locationLabel = $("<label></label>")
 					.text("Location");
@@ -618,7 +624,7 @@
             this._options.$appointmentDialogLocation = $("<input type='text' />")
 				.addClass(this.css.appointmentDialogLocation);
 
-            form.append($locationContainer
+            container.append($locationContainer
 				.append($locationLabel)
 				.append(this._options.$appointmentDialogLocation));
 
@@ -626,9 +632,10 @@
                 placeHolder: "Location"
             });
         },
-        _renderAppointmentDialogFromDateTime: function (form) {
+        _renderAppointmentDialogFromDateTime: function (container) {
             var self = this,
-				$fromContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+				$fromContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup)
+					.addClass(this.css.sideBySideGroup),
 				$fromLabel = $("<label></label>").text("From"),
 				fromDateOptions, fromTimeOptions;
 
@@ -638,7 +645,7 @@
             this._options.$appointmentDialogFromTime = $("<input type='date' />")
 				.addClass(this.css.appointmentDialogFromTime);
 
-            form.append($fromContainer
+            container.append($fromContainer
 				.append($fromLabel)
 				.append(this._options.$appointmentDialogFromDate)
 				.append(this._options.$appointmentDialogFromTime));
@@ -661,9 +668,10 @@
 
             this._options.$appointmentDialogFromTime.igDateEditor(fromTimeOptions);
         },
-        _renderAppointmentDialogToDateTime: function (form) {
+        _renderAppointmentDialogToDateTime: function (container) {
             var self = this,
-				$toContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+				$toContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup)
+					.addClass(this.css.sideBySideGroup),
 				$toLabel = $("<label></label>").text("To"),
 				toDateOptions, toTimeOptions;
 
@@ -673,7 +681,7 @@
             this._options.$appointmentDialogToTime = $("<input type='date' />")
 				.addClass(this.css.appointmentDialogToTime);
 
-            form.append($toContainer
+            container.append($toContainer
 				.append($toLabel)
 				.append(this._options.$appointmentDialogToDate)
 				.append(this._options.$appointmentDialogToTime));
@@ -696,7 +704,7 @@
 
             this._options.$appointmentDialogToTime.igDateEditor(toTimeOptions);
         },
-        _renderAppointmentDialogAllDay: function (form) {
+        _renderAppointmentDialogAllDay: function (container) {
             var self = this,
 				$allDayContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$allDayLabel = $("<label></label>").text("All Day");
@@ -704,7 +712,7 @@
             this._options.$appointmentDialogAllDay = $("<input type='checkbox' />")
 				.addClass(this.css.appointmentDialogAllDay);
 
-            form.append($allDayContainer
+            container.append($allDayContainer
 				.append($allDayLabel)
 				.append(this._options.$appointmentDialogAllDay));
 
@@ -719,14 +727,14 @@
                 }
             });
         },
-        _renderAppointmentDialogDescription: function (form) {
+        _renderAppointmentDialogDescription: function (container) {
             var $descriptionContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$descirptionLabel = $("<label></label>").text("Description");
 
             this._options.$appointmentDialogDescription = $("<textarea></textarea>")
 				.addClass(this.css.appointmentDialogDescription);
 
-            form.append($descriptionContainer
+            container.append($descriptionContainer
 				.append($descirptionLabel)
 				.append(this._options.$appointmentDialogDescription));
 
@@ -735,7 +743,7 @@
                 height: 100
             });
         },
-        _renderAppointmentDialogActions: function (form) {
+        _renderAppointmentDialogActions: function (container) {
             var $actionsContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup);
 
             this._options.$appointmentDialogSaveButton = $("<input type='submit' />")
@@ -748,7 +756,7 @@
 				.on("click", $.proxy(this._onCancelAppointmentClicked, this))
 				.text("Cancel");
 
-            form.append($actionsContainer
+            container.append($actionsContainer
 				.append(this._options.$appointmentDialogSaveButton)
 				.append(this._options.$appointmentDialogCancelButton));
         },
