@@ -5,7 +5,7 @@
 *
 * http://www.infragistics.com/
 *
-* Depends on: 
+* Depends on:
 *	jquery-1.9.1.js
 *	jquery.ui.core.js
 *	jquery.ui.widget.js
@@ -26,7 +26,7 @@
 *	infragistics.ui.pivotdataselector.js
 *	infragistics.ui.pivotgrid.js
 */
-
+/*jscs:disable*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -454,60 +454,61 @@
 				size: 250
 			}
 		},
+		/*jscs:enable*/
 		_create: function () {
 			var $this = this, elementName, splitter, panel, pivotGrid, dataSelector,
 				panels, dataSelectorLocation, dataSource;
 
-			elementName = this.element[0].nodeName.toUpperCase();
+			elementName = this.element[ 0 ].nodeName.toUpperCase();
 			if (elementName !== "DIV") {
 				throw new Error(elementName + $.ig.PivotDataSelector.locale.invalidBaseElement);
 			}
-
 			this.element.addClass("ui-igpivotview");
-
 			if (this.options.width) {
 				this.element.width(this.options.width);
 			}
-
 			if (this.options.height) {
 				this.element.height(this.options.height);
 			}
-
 			dataSelectorLocation = this.options.dataSelectorPanel.location;
-
-			// Create the layout for the PivotView.
+			/*  Create the layout for the PivotView.*/
 			splitter = $("<div></div>").appendTo(this.element);
-			// Append the panel for the PivotGrid.
+			/*  Append the panel for the PivotGrid.*/
 			panel = $("<div></div>").appendTo(splitter);
-			// Add the placeholder for the PivotGrid.
-			pivotGrid = $("<table></table>").attr("id", this.element.attr("id") + "_pivotGrid").appendTo(panel);
-			// Depending on the DataSelector location, prepend or append the DataSelector panel.
-			panel = $("<div></div>")[dataSelectorLocation === "right" ? "appendTo" : "prependTo"](splitter);
-			// Add the placeholder for the DataSelector.
-			dataSelector = $("<div></div>").attr("id", this.element.attr("id") + "_dataSelector").appendTo(panel);
+			/*  Add the placeholder for the PivotGrid.*/
+			pivotGrid = $("<table></table>")
+						.attr("id", this.element.attr("id") + "_pivotGrid")
+						.appendTo(panel);
+			/*  Depending on the DataSelector location, prepend or append the DataSelector panel.*/
+			panel = $("<div></div>")[
+						dataSelectorLocation === "right" ?
+							"appendTo" : "prependTo"
+						](splitter);
+			/*  Add the placeholder for the DataSelector.*/
+			dataSelector = $("<div></div>")
+							.attr("id", this.element.attr("id") + "_dataSelector")
+							.appendTo(panel);
 
-			panels = [this.options.pivotGridPanel, this.options.dataSelectorPanel];
+			panels = [ this.options.pivotGridPanel, this.options.dataSelectorPanel ];
 			if (dataSelectorLocation !== "right") {
 				panels.reverse();
 			}
-
-			// Prepare the data source.
+			/*  Prepare the data source.*/
 			dataSource = $.ig.Pivot._pivotShared._createDataSource(
 				this.options.dataSource,
 				this.options.dataSourceOptions
 			);
-
-			// N.A. - Fix for bug #134667.
-			// First render the data selector and then the splitter to
-			// ensure that the splitter's panels will contain dom elements
-			// when it calculates the panels.
-			// 1. Create the data selector.
+			/*  N.A. - Fix for bug #134667.*/
+			/*  First render the data selector and then the splitter to*/
+			/*  ensure that the splitter's panels will contain dom elements*/
+			/*  when it calculates the panels.*/
+			/*  1. Create the data selector.*/
 			dataSelector.igPivotDataSelector($.extend(true, this.options.dataSelectorOptions, {
 				dataSource: dataSource
-				//width: (dataSelectorLocation === "right" ? splitter.igSplitter("secondPanel") : splitter.igSplitter("firstPanel")).width(),
-				//height: splitter.igSplitter("option", "height")
+				/* width: (dataSelectorLocation === "right" ? splitter.igSplitter("secondPanel") : splitter.igSplitter("firstPanel")).width(),*/
+				/* height: splitter.igSplitter("option", "height")*/
 			}));
-			// 2. Create the splitter.
+			/*  2. Create the splitter.*/
 			splitter.igSplitter({
 				width: this.options.width || this.element.width(),
 				height: this.options.height || this.element.height(),
@@ -519,22 +520,24 @@
 			});
 
 			if ($.ui.igSplitter.prototype.css.verticalPanel) {
-				$($.ui.igSplitter.prototype.css.verticalPanel.replace(/ui-/g, ".ui-").replace(/ /g, "")).css("overflow", "hidden");
+				$($.ui.igSplitter.prototype.css.verticalPanel
+					.replace(/ui-/g, ".ui-")
+					.replace(/ /g, ""))
+					.css("overflow", "hidden");
 			}
-
-			// 3. Create the pivot grid.
+			/*  3. Create the pivot grid.*/
 			pivotGrid.igPivotGrid($.extend(true, this.options.pivotGridOptions, {
 				dataSource: dataSource,
-				width: (dataSelectorLocation === "right" ? splitter.igSplitter("firstPanel") : splitter.igSplitter("secondPanel")).width(),
+				width: (dataSelectorLocation === "right" ?
+							splitter.igSplitter("firstPanel") :
+					splitter.igSplitter("secondPanel")).width(),
 				height: splitter.igSplitter("option", "height")
 			}));
-
-			// Refresh the layout of the splitter panels.
+			/*  Refresh the layout of the splitter panels.*/
 			splitter.igSplitter("refreshLayout");
-			// Set the sizes of the pivot grid and the data selector.
+			/*  Set the sizes of the pivot grid and the data selector.*/
 			this._setSize();
-
-			// Bind the defer update of the data selector to the pivot grid.
+			/*  Bind the defer update of the data selector to the pivot grid.*/
 			dataSelector.bind("igpivotdataselectordeferupdatechanged", function (evt, ui) {
 				pivotGrid.igPivotGrid("option", "deferUpdate", ui.deferUpdate);
 			});
@@ -556,14 +559,14 @@
 			case "width":
 			case "height":
 				$.Widget.prototype._setOption.call(this, arguments);
-				// Currently igSplitter does not support resizing.
-				this.splitter().element[key](value);
+				/*  Currently igSplitter does not support resizing.*/
+				this.splitter().element[ key ](value);
 				this._setSize();
 				break;
 			}
 		},
 		_setSize: function () {
-			// Resize the PivotGrid when the splitter is resized.
+			/*  Resize the PivotGrid when the splitter is resized.*/
 			var splitter = this.splitter(), pivotGrid = this.pivotGrid(), dataSelector = this.dataSelector(),
 				height = this.element.height(),
 				dataSelectorLocation, pivotGridPanelWidth, dataSelectorPanelWidth;
@@ -576,12 +579,10 @@
 				pivotGridPanelWidth = splitter.secondPanel().width();
 				dataSelectorPanelWidth = splitter.firstPanel().width();
 			}
-
-			// Resize the grid.
+			/*  Resize the grid.*/
 			pivotGrid.option("width", pivotGridPanelWidth);
 			pivotGrid.option("height", height);
-
-			// Resize the data selector.
+			/*  Resize the data selector.*/
 			dataSelector.option("width", dataSelectorPanelWidth);
 			dataSelector.option("height", height);
 		},
@@ -591,31 +592,37 @@
 			*/
 			try {
 				return this.element.find(":ui-igPivotGrid").data(_igPivotGrid);
-			} catch(e) {
-				if (e === "Syntax error, unrecognized expression: Syntax error, unrecognized expression: ui-igPivotGrid" || 
-					e.message === "Syntax error, unrecognized expression: ui-igPivotGrid") {
+			} catch (e) {
+				if (e ===
+						"Syntax error, unrecognized expression: " +
+						"Syntax error, unrecognized expression: ui-igPivotGrid" ||
+					e.message ===
+						"Syntax error, unrecognized expression: ui-igPivotGrid") {
 					return this.element.find(":ui-igpivotgrid").data(_igPivotGrid);
 				}
-
 				throw e;
 			}
-			
 		},
 		dataSelector: function () {
 			/* Returns the igPivotDataSelector instance of the pivot view.
 				returnType="object"
 			*/
 			try {
-				return this.element.find(":ui-igPivotDataSelector").data(_igPivotDataSelector);    
-			} catch(e) {
-				if (e === "Syntax error, unrecognized expression: Syntax error, unrecognized expression: ui-igPivotDataSelector" || 
-					e.message === "Syntax error, unrecognized expression: ui-igPivotDataSelector") {
-					return this.element.find(":ui-igpivotdataselector").data(_igPivotDataSelector);
+				return this.element
+							.find(":ui-igPivotDataSelector")
+							.data(_igPivotDataSelector);
+			} catch (e) {
+				if (e ===
+						"Syntax error, unrecognized expression:" +
+						" Syntax error, unrecognized expression: ui-igPivotDataSelector" ||
+					e.message ===
+						"Syntax error, unrecognized expression: ui-igPivotDataSelector") {
+					return this.element
+								.find(":ui-igpivotdataselector")
+								.data(_igPivotDataSelector);
 				}
-					
 				throw e;
 			}
-			
 		},
 		splitter: function () {
 			/* Returns the igSplitter instance used to separate the pivot grid and the data selector.
@@ -623,15 +630,16 @@
 			*/
 			try {
 				return this.element.find(":ui-igSplitter").data(_igSplitter);
-			} catch(e) {
-				if (e === "Syntax error, unrecognized expression: Syntax error, unrecognized expression: ui-igSplitter" || 
-					e.message === "Syntax error, unrecognized expression: ui-igSplitter") {
+			} catch (e) {
+				if (e ===
+						"Syntax error, unrecognized expression: " +
+						"Syntax error, unrecognized expression: ui-igSplitter" ||
+					e.message ===
+						"Syntax error, unrecognized expression: ui-igSplitter") {
 					return this.element.find(":ui-igsplitter").data(_igSplitter);
 				}
-				
 				throw e;
 			}
-			
 		},
 		destroy: function () {
 			/* destroy is part of the jQuery UI widget API and does the following:
@@ -645,9 +653,9 @@
 				this.element.find(":ui-igPivotDataSelector").igPivotDataSelector("destroy");
 				this.element.find(":ui-igSplitter").igSplitter("destroy").remove();
 				$.Widget.prototype.destroy.call(this);
-			} catch(e) {
-				if (typeof e === "string") { 
-					if (e.indexOf("unrecognized expression: ui-ig") !== -1) { 
+			} catch (e) {
+				if (typeof e === "string") {
+					if (e.indexOf("unrecognized expression: ui-ig") !== -1) {
 						this.element.find(":ui-igpivotgrid").igPivotGrid("destroy");
 						this.element.find(":ui-igpivotdataselector").igPivotDataSelector("destroy");
 						this.element.find(":ui-igsplitter").igSplitter("destroy").remove();
@@ -656,16 +664,14 @@
 						return;
 					}
 				} else {
-					if (e.message.indexOf("unrecognized expression: ui-ig") !== -1) { 
+					if (e.message.indexOf("unrecognized expression: ui-ig") !== -1) {
 						this.element.find(":ui-igpivotgrid").igPivotGrid("destroy");
 						this.element.find(":ui-igpivotdataselector").igPivotDataSelector("destroy");
 						this.element.find(":ui-igsplitter").igSplitter("destroy").remove();
-
 						$.Widget.prototype.destroy.call(this);
 						return;
 					}
 				}
-
 				throw e;
 			}
 		}
