@@ -144,6 +144,8 @@
 			appointmentDialogToTime: "ui-igscheduler-appointment-dialog-to-time",
 
 			appointmentDialogAllDay: "ui-igscheduler-appointment-dialog-all-day",
+			
+			appointmentDialogDescription: "ui-igscheduler-appointment-dialog-description",
 
 			appointmentDialogSaveButton: "ui-igscheduler-appointment-dialog-save-button",
 
@@ -192,6 +194,7 @@
 				$appointmentDialogToDate: undefined,
 				$appointmentDialogToTime: undefined,
 				$appointmentDialogAllDay: undefined,
+				$appointmentDialogDescription: undefined,
 				$appointmentDialogSaveButton: undefined,
 				$appointmentDialogCancelButton: undefined,
 				$appointmentPopover: undefined,
@@ -508,6 +511,7 @@
 			this._setAppointmentDialogTimePickersDisabled(false);
 			this._options.$appointmentDialogAllDay.igCheckboxEditor(
 				"option", "checked", false);
+			this._options.$appointmentDialogDescription.igTextEditor("value", "");
 		},
 		_setAppointmentDialogDefaultDateTime: function (setTimeOnly) {
 			var selectedDate = this.options.selectedDate,
@@ -577,6 +581,7 @@
 						self._renderAppointmentDialogFromDateTime($appointmentDialogForm);
 						self._renderAppointmentDialogToDateTime($appointmentDialogForm);
 						self._renderAppointmentDialogAllDay($appointmentDialogForm);
+						self._renderAppointmentDialogDescription($appointmentDialogForm);
 						self._renderAppointmentDialogActions($appointmentDialogForm);
 					}
 				});
@@ -706,6 +711,22 @@
 				}
 			});
 		},
+		_renderAppointmentDialogDescription: function(form) {
+			var $descriptionContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+				$descirptionLabel = $("<label></label>").text("Description");
+
+			this._options.$appointmentDialogDescription = $("<textarea></textarea>")
+				.addClass(this.css.appointmentDialogDescription);
+
+			form.append($descriptionContainer
+				.append($descirptionLabel)
+				.append(this._options.$appointmentDialogDescription));
+
+			this._options.$appointmentDialogDescription.igTextEditor({
+				textMode: "multiline",
+				height: 100
+			});
+		},
 		_renderAppointmentDialogActions: function (form) {
 			var $actionsContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup);
 
@@ -765,9 +786,10 @@
 				subject: this._options.$appointmentDialogSubject.igTextEditor("value"),
 				location: this._options.$appointmentDialogLocation.igTextEditor("value"),
 				start: start,
-				end: end
+				end: end,
+				description: this._options.$appointmentDialogDescription.igTextEditor("value")
 			};
-			
+
 			this.createAppointment(appointment);
 		},
 		createAppointment: function (appointment) {
