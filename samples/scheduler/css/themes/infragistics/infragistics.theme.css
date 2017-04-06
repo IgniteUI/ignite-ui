@@ -5692,13 +5692,13 @@ input.ui-igbutton {
   cursor: default;
 }
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-start-time {
-  color: #4897aa;
+  color: #444;
 }
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-end-time {
-  color: #777;
+  color: #888;
 }
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-subject {
-  color: #777;
+  color: #333;
 }
 .ui-igscheduler-navigator-previous-button {
   float: left;
@@ -5722,7 +5722,8 @@ input.ui-igbutton {
   color: #444;
 }
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-horizontal-separator {
-  background-color: #777;
+  background-color: #dadada;
+  margin: 10px 0;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day {
   color: #4897aa;
@@ -5735,10 +5736,17 @@ input.ui-igbutton {
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day-selected {
   background-color: #f0f0f0;
+  color: #4897aa;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day-today-indicator {
-  background: #f96232;
-  border-radius: 50%;
+  background: transparent;
+}
+.ui-igscheduler-monthview-day-today span {
+  color: #4897aa;
+}
+.ui-igscheduler-core .ui-igscheduler-agendaview-day-header {
+  background: #fff;
+  border-color: #dadada;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day-vertical-separator {
   background-color: #eee;
@@ -5751,13 +5759,13 @@ input.ui-igbutton {
 .ui-igscheduler-core .ui-igscheduler-monthview-week-header {
   color: black;
 }
-.ui-igscheduler-core .ui-igscheduler-monthview-day-leading {
-  background-color: #f0f0f0;
-  color: #888;
-}
+.ui-igscheduler-core .ui-igscheduler-monthview-day-leading,
 .ui-igscheduler-core .ui-igscheduler-monthview-day-trailing {
-  background-color: #f0f0f0;
-  color: #888;
+  background-color: #fff;
+}
+.ui-igscheduler-core .ui-igscheduler-monthview-day-leading span,
+.ui-igscheduler-core .ui-igscheduler-monthview-day-trailing span {
+  color: #bcbcbc;
 }
 .ui-igscheduler-selectall {
   background-color: #4897aa;

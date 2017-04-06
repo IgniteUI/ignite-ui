@@ -166,7 +166,12 @@
   padding: 2px; }
 
 .ui-igscheduler-core .ui-igscheduler-agendaview-day-header {
-  margin-top: 3px; }
+  padding: 10px !important;
+  margin-bottom: 10px !important;
+  border-bottom-width: 1px;
+  border-bottom-style: solid; }
+  .ui-igscheduler-core .ui-igscheduler-agendaview-day-header span {
+    text-transform: capitalize; }
 
 .ui-igscheduler-core .ui-igscheduler-agendaview-message {
   font-size: 1.1em; }
@@ -193,7 +198,18 @@
   display: table;
   clear: both; }
 
-@media screen and (max-width: 768px) {
+.ui-igscheduler-agenda-appt-color-bar {
+  width: 4px !important; }
+
+.ui-igscheduler-monthview-day-today span {
+  font-weight: bold; }
+
+@media screen and (max-width: 960px) {
+  .ui-igscheduler-core .ui-igscheduler-agenda-appt-start-time span,
+  .ui-igscheduler-core .ui-igscheduler-agenda-appt-end-time span,
+  .ui-igscheduler-core .ui-igscheduler-agenda-appt-subject span {
+    font-size: 12px; }
+
   .ui-igscheduler-monthview-day {
     font-size: 12px; }
 
@@ -206,5 +222,4 @@
 
   .ui-igscheduler-monthview-activity-indicator {
     width: 6px !important;
-    height: 6px !important;
-    border-radius: 50%; } }
+    height: 6px !important; } }
