@@ -5680,6 +5680,9 @@ input.ui-igbutton {
   background-color: #f0f0f0;
   color: #777;
 }
+.ui-igscheduler-header {
+  border-color: #dadada;
+}
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected {
   background-color: #4897aa;
   color: #fff;
@@ -5767,7 +5770,19 @@ input.ui-igbutton {
 .ui-igscheduler-core .ui-igscheduler-monthview-day-trailing span {
   color: #bcbcbc;
 }
+.ui-igscheduler-agendaview {
+  border-color: #ccc;
+}
 .ui-igscheduler-selectall {
   background-color: #4897aa;
+}
+.ui-igscheduler-appointment-dialog-save-button,
+.ui-igscheduler-appointment-dialog-cancel-button {
+  border-color: #dadada;
+  background: #dadada;
+}
+.ui-igscheduler-appointment-dialog-save-button:hover,
+.ui-igscheduler-appointment-dialog-cancel-button:hover {
+  background: #e8e8e8;
 }
 /* Scheduler END */
