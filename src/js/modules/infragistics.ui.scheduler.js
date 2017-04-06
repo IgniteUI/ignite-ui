@@ -334,34 +334,34 @@
 			}
 		},
 		css: {
-			/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
+			/* Class applied to the main/top element. Default value is 'ui-igscheduler' */
 			scheduler: "ui-igscheduler",
-			/* Class applied to the top element when editor is rendered in container. Default value is 'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default' */
+			/* Class applied to the top element when editor is rendered in container. Default value is 'ui-widget ui-corner-all ui-state-default' */
 			container: "ui-widget ui-corner-all ui-state-default",
-
-            header: "ui-igscheduler-header",
-
-            body: "ui-igscheduler-body",
-
-            todayButton: "ui-igscheduler-today-button",
-
-            navigator: "ui-igscheduler-navigator",
-
-            dateRangeButton: "ui-igscheduler-navigator-date-range-button",
-
-            disabledDateRangeButton: "ui-igscheduler-navigator-disabled-date-range-button",
-
-            previousButton: "ui-igscheduler-navigator-previous-button",
-
-            nextButton: "ui-igscheduler-navigator-next-button",
-
-            dateRangeButtonSpan: "date-range-button-text",
-            /*Class applied to the tabs container*/
-            tabsContainer: "ui-igscheduler-tabs-container",
-            /*Class applied to the view tabs*/
-            tabs: "ui-igscheduler-tabs",
-
-            selectedTab: "ui-igscheduler-tabs-selected",
+			/* Class applied to the header element, which contains date and view navigations. Default value is 'ui-igscheduler-header' */
+			header: "ui-igscheduler-header",
+			/* Class applied to the body element, which contains the schedule view(s). Default value is 'ui-igscheduler-body' */
+			body: "ui-igscheduler-body",
+			/* Class applied to the today button element. Default value is 'ui-igscheduler-today-button' */
+			todayButton: "ui-igscheduler-today-button",
+			/* Class applied to the date navigation container element. Default value is 'ui-igscheduler-navigator' */
+			navigator: "ui-igscheduler-navigator",
+			/* Class applied to the date display element, which serves as drop down button in AgendaView mode. Default value is 'ui-igscheduler-navigator-date-range-button' */
+			dateRangeButton: "ui-igscheduler-navigator-date-range-button",
+			/* Class applied to the date display element in MonthView. Default value is 'ui-igscheduler-navigator-disabled-date-range-button' */
+			disabledDateRangeButton: "ui-igscheduler-navigator-disabled-date-range-button",
+			/* Class applied to the date display span element. Default value is 'date-range-button-text' */
+			dateRangeButtonSpan: "date-range-button-text",
+			/* Class applied to the previous button element. Default value is 'ui-igscheduler-navigator-previous-button' */
+			previousButton: "ui-igscheduler-navigator-previous-button",
+			/* Class applied to the next button element. Default value is 'ui-igscheduler-navigator-next-button' */
+			nextButton: "ui-igscheduler-navigator-next-button",
+			/* Class applied to the tabs container. Default value is 'ui-igscheduler-tabs-container' */
+			tabContainer: "ui-igscheduler-tabs-container",
+			/* Class applied to the individual view mode tabs. Default value is 'ui-igscheduler-tabs' */
+			tabs: "ui-igscheduler-tabs",
+			/* Class applied to the selected view tab. Default value is 'ui-igscheduler-tabs-selected' */
+			selectedTab: "ui-igscheduler-tabs-selected",
 
             sideBySideGroup: "ui-igscheduler-side-by-side-group",
 
@@ -1131,40 +1131,59 @@
         _destroyAppointmentDialog: function () {
             // TODO: implement it after igCheckboxEditor is working
         },
-        _destroy: function () {
-            this._calendar.datepicker("destroy");
-            this._destroyAppointmentDialog();
-            this._scheduler.igSchedulerCore("destroy");
-            this._detachEvents();
-            return this;
-        },
-        _detachEvents: function () {
-            this._detachSchedulerEventHandlers();
-            this._tab.off(".tab");
-        },
-        todayButton: function () {
+		_destroy: function () {
+			this._calendar.datepicker("destroy");
+			this._destroyAppointmentDialog();
+			this._scheduler.igSchedulerCore("destroy");
+			this._detachEvents();
+			return this;
+		},
+		_detachEvents: function () {
+			this._detachSchedulerEventHandlers();
+			this._tab.off(".tab");
+		},
+		todayButton: function () {
+			/* Gets reference to the today UI button.
+			```
+			$(".selector").%%WidgetName%%("todayButton");
+			```
+			returnType="$" The visual editor element. */
+			return this._todayButton;
+		},
+		previousButton: function () {
+			/* Gets reference to the previous UI button.
+			```
+			$(".selector").%%WidgetName%%("previousButton");
+			```
+			returnType="$" The visual editor element. */
+			return this._previousButton;
+		},
+		dateRangeButton: function () {
+			/* Gets reference to the date range UI button.
+			```
+			$(".selector").%%WidgetName%%("dateRangeButton");
+			```
+			returnType="$" The visual editor element. */
+			return this._dateRangeButton;
+		},
+		nextButton: function () {
+			/* Gets reference to the next UI button.
+			```
+			$(".selector").%%WidgetName%%("nextButton");
+			```
+			returnType="$" The visual editor element. */
+			return this._nextButton;
+		},
+		getCalendar: function () {
+			/* Gets reference to the jQuery calendar UI control.
+			```
+			$(".selector").%%WidgetName%%("getCalendar");
+			```
+			returnType="$" The visual editor element. */
+			return this._calendar;
+		}
+	});
 
-            // Get reference to the today UI button
-        },
-        previousButton: function () {
-
-            // Get reference to the previous UI button
-        },
-        dateRangeButton: function () {
-
-            // Get reference to the navigation date UI button
-        },
-        nextButton: function () {
-
-            // Get reference to the next UI button
-        },
-        getCalendar: function () {
-
-            // Get reference to the calendar
-            return this._calendar;
-        }
-    });
-
-    $.extend($.ui.igScheduler, { version: "<build_number>" });
-    return $.ui.igScheduler;// REMOVE_FROM_COMBINED_FILES
+	$.extend($.ui.igScheduler, { version: "<build_number>" });
+	return $.ui.igScheduler;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES
