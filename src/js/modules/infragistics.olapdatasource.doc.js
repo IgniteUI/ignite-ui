@@ -2,7 +2,7 @@
 * Infragistics.Web.ClientUI Data Binding Plugin <build_number>
 *
 * Copyright (c) 2011-<year> Infragistics Inc.
-* 
+*
 * igOlapXmlaDataSource is an OLAP data source that connects to Xmla Analysis Services over HTTP.
 *
 * http://www.infragistics.com/
@@ -80,22 +80,22 @@
             The object is treated as a key/value store where each property name is used as the key and the property value as the value.
             */
             executeProperties: null,
-            /* type="object" optional="true" a javascript object containing information about how the request to the xmla server should be processed 
+            /* type="object" optional="true" a javascript object containing information about how the request to the xmla server should be processed
             */
             mdxSettings: {
-                /* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on ROWS axis. Default value is true 
+                /* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on ROWS axis. Default value is true
                 */
                 nonEmptyOnRows: true,
-                /* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on COLUMNS axis. Default value is true 
+                /* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on COLUMNS axis. Default value is true
                 */
                 nonEmptyOnColumns: true,
-                /* type="bool" optional="true" a value indicating whether a members' set expressions on ROWS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true 
+                /* type="bool" optional="true" a value indicating whether a members' set expressions on ROWS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true
                 */
                 addCalculatedMembersOnRows: true,
-                /* type="bool" optional="true" a value indicating whether a members' set expressions on COLUMNS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true 
+                /* type="bool" optional="true" a value indicating whether a members' set expressions on COLUMNS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true
                 */
                 addCalculatedMembersOnColumns: true,
-                /* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on ROWS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES 
+                /* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on ROWS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES
                 */
                 dimensionPropertiesOnRows: [],
                 /* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on COLUMNS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES
@@ -104,26 +104,26 @@
             }
         },
         initialize: function () {
-            /* Initializes the data source and returns a promise that will be resolved once the data source is initialized. 
-            The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data. 
+            /* Initializes the data source and returns a promise that will be resolved once the data source is initialized.
+            The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data.
             The data source is not functional until it has been initialized and all other methods other than initialize() will throw an error if isInitialized() returns false.
             returnType="promise" a promise object with result of type $.ig.OlapMetadataTreeItem that will be resolved once the data source is initialized.
             */
         },
         isInitialized: function () {
-            /* Retrieves the initialization state of the data source. 
+            /* Retrieves the initialization state of the data source.
             returnType="bool" true if the data source has been initialized, otherwise - false.
             */
             return this.dataSource().isInitialized();
         },
         isModified: function () {
-            /* Indicates whether the data source is modified. 
+            /* Indicates whether the data source is modified.
             returnType="bool" true if the data source has been modified since last time update() methos is called, otherwise false.
             */
             return this.dataSource().isInitialized();
         },
         isUpdating: function () {
-            /* Indicates whether the update() method execution is in progress. 
+            /* Indicates whether the update() method execution is in progress.
             returnType="bool" true if the update() method execution is in progress, otherwise false.
             */
             return this.dataSource().isInitialized();
@@ -172,7 +172,7 @@
         },
         setMeasureGroup: function (measureGroupName) {
             /* Sets the current measure group for the data source and updates the measureGroup() and metadataTree() properties.
-            Even though the catalogs/cubes/measureGroups items are cascading(e.g. in order to load the cubes a catalog has to be set) in order to construct the metadata tree a measure group is not required as it just filters the resulting metadata. 
+            Even though the catalogs/cubes/measureGroups items are cascading(e.g. in order to load the cubes a catalog has to be set) in order to construct the metadata tree a measure group is not required as it just filters the resulting metadata.
             Once setCube(cubeName) is called the metadata tree would be loaded and the measureGroup() property would be filled with the default '(All)' measure group which indicates that no measure group is selected.
             paramType="string" optional="false" the name of the measure group.
             returnType="promise" a promise object with result of type $.ig.OlapMetadataTreeItem.
@@ -334,16 +334,16 @@
             */
         },
         addFilterMember: function (hierarchyUniqueName, memberUniqueName) {
-            /* Adds a member to list of filter members that will be present in result. 
+            /* Adds a member to list of filter members that will be present in result.
             If a member of given hierarchy is added to this filter list then only those members which are present in this filter list will be present for that hierarchy in the result.
             paramType="string" optional="false" the unique name of the hierarchy this member belongs to.
-            paramType="string" optional="false" the unique name of the member to be added.            
+            paramType="string" optional="false" the unique name of the member to be added.
             */
         },
         removeFilterMember: function (hierarchyUniqueName, memberUniqueName) {
             /* Removes a member from the list of filter members that will be present in result.
             paramType="string" optional="false" the unique name of the hierarchy this member belongs to.
-            paramType="string" optional="false" the unique name of the member to be removed.            
+            paramType="string" optional="false" the unique name of the member to be removed.
             */
         },
         removeAllFilterMembers: function (hierarchyUniqueName) {
@@ -368,7 +368,7 @@
         }
     });
 
-    /* An olap data source that interoperates with array of java script objects. 
+    /* An olap data source that interoperates with array of java script objects.
     Behind the scenes $.ig.FlatdataSource creates and operates with $.ig.DataSource object. */
     $.ig.OlapFlatDataSource = $.ig.OlapFlatDataSource || Class.extend({
         /* A javascript object containing the data souce configuration options as properties */
@@ -466,8 +466,8 @@
                             /* type="string" A caption for the hierarchy.
                             */
                             caption: null,
-                            /* type="string" The path to be used when displaying the hierarchy in the user interface. 
-                                Nested folders are indicated by a backslash (\). 
+                            /* type="string" The path to be used when displaying the hierarchy in the user interface.
+                                Nested folders are indicated by a backslash (\).
                                 The folder hierarchy will appear under parent dimension node.
                             */
                             displayFolder: null,
@@ -493,26 +493,26 @@
             }
         },
         initialize: function () {
-            /* Initializes the data source and returns a promise that will be resolved once the data source is initialized. 
-            The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data. 
+            /* Initializes the data source and returns a promise that will be resolved once the data source is initialized.
+            The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data.
             The data source is not functional until it has been initialized and all other methods other than initialize() will throw an error if isInitialized() returns false.
             returnType="promise" a promise object with result of type $.ig.OlapMetadataTreeItem that will be resolved once the data source is initialized.
             */
         },
         isInitialized: function () {
-            /* Retrieves the initialization state of the data source. 
+            /* Retrieves the initialization state of the data source.
             returnType="bool" true if the data source has been initialized, otherwise false.
             */
             return this.dataSource().isInitialized();
         },
         isModified: function () {
-            /* Indicates whether the data source is modified. 
+            /* Indicates whether the data source is modified.
             returnType="bool" true if the data source has been modified since last time update() methos is called, otherwise false.
             */
             return this.dataSource().isInitialized();
         },
         isUpdating: function () {
-            /* Indicates whether the update() method execution is in progress. 
+            /* Indicates whether the update() method execution is in progress.
             returnType="bool" true if the update() method execution is in progress, otherwise false.
             */
             return this.dataSource().isInitialized();
@@ -689,16 +689,16 @@
             */
         },
         addFilterMember: function (hierarchyUniqueName, memberUniqueName) {
-            /* Adds a member to list of filter members that will be present in result. 
+            /* Adds a member to list of filter members that will be present in result.
             If a member of given hierarchy is added to this filter list then only those members which are present in this filter list will be present for that hierarchy in the result.
             paramType="string" optional="false" the unique name of the hierarchy this member belongs to.
-            paramType="string" optional="false" the unique name of the member to be added.            
+            paramType="string" optional="false" the unique name of the member to be added.
             */
         },
         removeFilterMember: function (hierarchyUniqueName, memberUniqueName) {
             /* Removes a member from the list of filter members that will be present in result.
             paramType="string" optional="false" the unique name of the hierarchy this member belongs to.
-            paramType="string" optional="false" the unique name of the member to be removed.            
+            paramType="string" optional="false" the unique name of the member to be removed.
             */
         },
         removeAllFilterMembers: function (hierarchyUniqueName) {
@@ -837,13 +837,13 @@
             */
             viewSettings: {
                 /* type="bool" optional="false" a value indicating whether parent for columns is in front of its children.
-                If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified. 
+                If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified.
                 Child members immediately follow their parent members.
                 If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.
                 */
                 isParentInFrontForColumns: false,
                 /* type="bool" optional="false" a value indicating whether parent for rows is in front of its children.
-                If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified. 
+                If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified.
                 Child members immediately follow their parent members.
                 If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.
                 */
@@ -857,13 +857,13 @@
             }
         },
         initialize: function () {
-            /* Initializes the table view object as its rowHeaders, columnHeaders and resultCells are created for the result object the table view is related to. 
+            /* Initializes the table view object as its rowHeaders, columnHeaders and resultCells are created for the result object the table view is related to.
             Applies the items from the columnSortDirections and levelDortDirections to produce the sorted result.
             */
         },
         viewSettings: function () {
             /* Returns the configuration object this table view is created with.
-            returnType="object" an object containing the table view configuration options as properties as decribed in table view constructor. 
+            returnType="object" an object containing the table view configuration options as properties as decribed in table view constructor.
             */
         },
         columnSortDirections: function (columnSortDirections) {
@@ -885,7 +885,7 @@
             */
         },
         levelSortDirections: function (levelSortDirections) {
-            /* Gets or sets the level sort direction items, which will be applied when the $.ig.OlapTableView is 
+            /* Gets or sets the level sort direction items, which will be applied when the $.ig.OlapTableView is
             paramType="array" optional="true" an array of objects, which have the following properties:
             - levelUniqueName (string): the name of the level to be sorted.
             - sortDirection (string: ascending|descending): indicates the sort direction for the level. The allowed values are 'ascending' (default) and 'descending'.
@@ -899,8 +899,8 @@
             */
         },
         appliedSortDirectionsMap: function () {
-            /* Returns a javascript object, which maps the applied level sort directions to the axis name, hierarchy index in the axis and the level depth. 
-            It is used internally to determine, which $.ig.OlapTableViewHeaderCell needs to display a sorting indicator in the user interface. 
+            /* Returns a javascript object, which maps the applied level sort directions to the axis name, hierarchy index in the axis and the level depth.
+            It is used internally to determine, which $.ig.OlapTableViewHeaderCell needs to display a sorting indicator in the user interface.
             returnType="object" an object, which maps the applied sort.
             */
         },
@@ -916,7 +916,7 @@
         },
         resultCells: function () {
             /* Returns the table result cells ordered as if the grid is iterated row by row.
-            returnType="array" an array of objects of type $.ig.OlapTableViewResultCell. 
+            returnType="array" an array of objects of type $.ig.OlapTableViewResultCell.
             */
         },
         result: function () {
@@ -1176,7 +1176,7 @@
             */
         },
         hierarchyDisplayFolder: function (value) {
-            /* Returns the hierarchy display folder path to be used when displaying the hierarchy in the user interface. 
+            /* Returns the hierarchy display folder path to be used when displaying the hierarchy in the user interface.
             Folder names will be separated by a semicolon (;). Nested folders are indicated by a backslash (\).
             returnType="string" the hierarchy display folder path.
             */
@@ -1220,7 +1220,7 @@
 
             $.ig.AggregatorType.prototype.sum = 1;
             The aggregated function adds all values.
-            
+
             $.ig.AggregatorType.prototype.count = 2;
             The aggregated function will count the number of the values.
 
@@ -1267,7 +1267,7 @@
             */
         },
         measureDisplayFolder: function (value) {
-            /* Returns the measure display folder path to be used when displaying the measure in the user interface. 
+            /* Returns the measure display folder path to be used when displaying the measure in the user interface.
             Folder names will be separated by a semicolon (;). Nested folders are indicated by a backslash (\).
             returnType="string" the measure display folder path.
             */
@@ -1471,7 +1471,7 @@
             */
         },
         drilledDown: function (value) {
-            /* Returns a value that indicates whether at least one child of this member appears on the axis, immediately following all occurrences of that member. This can be used by applications to display a "+" or a "-" next to the member. 
+            /* Returns a value that indicates whether at least one child of this member appears on the axis, immediately following all occurrences of that member. This can be used by applications to display a "+" or a "-" next to the member.
             returnType="bool" a value that indicates whether at least one child of this member appears on the axis, immediately following all occurrences of that member.
             */
         },
