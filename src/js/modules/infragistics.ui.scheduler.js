@@ -1084,8 +1084,18 @@
 			return result;
 			//}
 		},
-		deleteAppointment: function () {
+		deleteAppointment: function (appointment) {
+		    if (!appointment) {
+		        return;
+		    }
 
+		    var dataSource, appointmentDataObject;
+		    dataSource = this._scheduler.igSchedulerCore("option", "dataSource");
+
+		    appointmentDataObject = appointment.dataObject();
+		    var result = dataSource.deleteAppointment(appointment);
+
+		    return result;
 		},
 		editAppointment: function () {
 
