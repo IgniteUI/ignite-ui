@@ -357,7 +357,7 @@
 			/* Class applied to the next button element. Default value is 'ui-igscheduler-navigator-next-button' */
 			nextButton: "ui-igscheduler-navigator-next-button",
 			/* Class applied to the tabs container. Default value is 'ui-igscheduler-tabs-container' */
-			tabContainer: "ui-igscheduler-tabs-container",
+			tabsContainer: "ui-igscheduler-tabs-container",
 			/* Class applied to the individual view mode tabs. Default value is 'ui-igscheduler-tabs' */
 			tabs: "ui-igscheduler-tabs",
 			/* Class applied to the selected view tab. Default value is 'ui-igscheduler-tabs-selected' */
