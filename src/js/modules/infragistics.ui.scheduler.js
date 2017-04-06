@@ -44,58 +44,300 @@
     }
 }
 (function ($) {
-    /*
-		igScheduler is a control that is not scheduling right now.
+	/*
+		igScheduler is a schedule control.
 	*/
-    $.widget("ui.igScheduler", {
-        options: {
-            /* List of views shown in the control */
-            views: ["month", "agenda"],
-            /* Default mode loaded on initialization */
-            viewMode: "month",
-            /* Default selected date, after schedule initialization */
-            selectedDate: new Date(),
-            /*  Gets time zone offset from UTC, in minutes. The client date values are displayed with this offset instead of the local one. */
-            displayTimeOffset: null,
-            /* Shows/Hides today button */
-            enableTodayButton: true,
-            /**/
-            agendaViewSettings: {
-                /* The number of days shown in agend view mode. This option is coming from the translated the schedule.core. */
-                dateRangeInterval: 7
-            },
-            /**/
-            monthViewSettings: {
-                /* type="bool" Returns/sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.
+	$.widget("ui.igScheduler", {
+		options: {
+			/* type="array" Lists of all the views, rendered in the Scheduler.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					views: ["month", "agenda"]
+				});
+
+				//Get
+				var views = $(".selector").%%WidgetName%%("option", "views");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "width", ["month", "agenda"]);
+				```
+			*/
+			views: [ "month", "agenda" ],
+			/* type="month|agenda" Gets/Sets current view mode in the Scheduler.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					viewMode: "agenda"
+				});
+
+				//Get
+				var mode = $(".selector").%%WidgetName%%("option", "viewMode");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "width", "agenda");
+				```
+			month type="string" Enables MonthView in the Scheduler.
+			agenda type="string" Enables AgendaView in the Scheduler.
+			*/
+			viewMode: "month",
+			/* type="date" Gets/Sets selected date in the Scheduler.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					selectedDate: new Date(2017, 3, 5)
+				});
+
+				//Get
+				var date = $(".selector").%%WidgetName%%("option", "selectedDate");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "selectedDate", new Date(2017, 3, 5));
+				```
+			*/
+			selectedDate: new Date(),
+			/* type="bool" Gets/Sets time zone offset from UTC, in minutes. The client date values are displayed with this offset instead of the local one.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					displayTimeOffset: 180
+				});
+
+				//Get
+				var offset = $(".selector").%%WidgetName%%("option", "displayTimeOffset");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "displayTimeOffset", 180);
+				```
+			*/
+			displayTimeOffset: null,
+			/* type="bool" Enables/Disables today button.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					enableTodayButton: false
+				});
+
+				//Get
+				var isEnabled = $(".selector").%%WidgetName%%("option", "enableTodayButton");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "enableTodayButton", false);
+				```
+			*/
+			enableTodayButton: true,
+			/* type="string|number|null" Gets/Sets the width of the control.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					width : 700
+				});
+
+				//Get
+				var width = $(".selector").%%WidgetName%%("option", "width");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "width", 700);
+				```
+				string The widget width can be set in pixels (px) and percentage (%).
+				number The widget width can be set as a number in pixels.
+				null type="object" will stretch to fit data, if no other widths are defined.
+			*/
+			width: null,
+			/* type="string|number|null" Gets/Sets the height of the control.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					height : 250
+				});
+
+				//Get
+				var height = $(".selector").%%WidgetName%%("option", "height");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "height", 250);
+				```
+				string The height can be set in pixels (px) and percentage (%).
+				number The height can be set as a number in pixels.
+				null type="object" will fit the editor inside its parent container, if no other heights are defined.
+			*/
+			height: null,
+			/* type="object" Gets/Sets AgendaView settings.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					agendaViewSettings: {
+						dateRangeInterval: 3
+					}
+				});
+
+				//Get
+				var setting = $(".selector").%%WidgetName%%("option", "agendaViewSettings");
+				```
+			*/
+			agendaViewSettings: {
+				/* type="number" Gets/Sets the number of days shown in AgendaView mode. */
+				dateRangeInterval: 7
+			},
+			/* type="object" Gets/Sets MonthView settings.
+				```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					monthViewSettings: {
+						isAgendaVisible: true,
+						agendaVisibilityType: "onlyAppointmentsForSelectedMonthViewDay",
+						viewSplitOrientation: "vertical",
+						isHorizontalSeparatorVisibile: true,
+						isVerticalSeparatorVisibile: true,
+						isWeekdayVisisble: true,
+						isWeekNumberVisible: true,
+						isPreviousMonthShown: true,
+						isNextMonthShown: true
+					}
+				});
+
+				//Get
+				var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
+				```
+			*/
+			monthViewSettings: {
+				/* type="bool" Gets/Sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						monthViewSettings: {
+							isAgendaVisible: true
+						}
+					});
+
+					//Get
+					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isAgendaVisible;
+					```
 				*/
-                isAgendaVisible: false, //monthViewAgendaVisibility: "collapsed",
-                /* type="string" Returns/sets the scope of appointments that are displayed in a MonthView's AgendaView.
+				isAgendaVisible: false,
+				/* type="string" Gets/Sets the scope of appointments that are displayed in a MonthView's AgendaView.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						monthViewSettings: {
+							agendaVisibilityType: "onlyAppointmentsForSelectedMonthViewDay"
+						}
+					});
+
+					//Get
+					var type = $(".selector").%%WidgetName%%("option", "monthViewSettings").agendaVisibilityType;
+					```
 				allAppointments type="string" Indicates that appointments for all days should be displayed in an AgendaView when it is a secondary view within a MonthView.
 				onlyAppointmentsForSelectedMonthViewDay type="string" Indicates that only appointments for the day that is current selected in the associated MonthView should be displayed in an AgendaView that is associated with a MonthView as a secondary view.
 				*/
-                agendaVisibilityType: null, //monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
-                /* type="string" Returns/sets the ig.scheduler.SchedulerViewSplitOrientation which determines whether the primary and secondary views are split vertically or horizontally.
+				agendaVisibilityType: null,
+				/* type="string" Gets/Sets the orientation, which determines whether the MonthView and AgendaView views are split vertically or horizontally. This option can be used when the AgendaView is displayed in the MonthView.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						monthViewSettings: {
+							viewSplitOrientation: "vertical"
+						}
+					});
+
+					//Get
+					var orientation = $(".selector").%%WidgetName%%("option", "monthViewSettings").viewSplitOrientation;
+					```
 				vertical type="string" Identifies a vertical split between the Scheduler's views.
 				horizontal type="string" Identifies a horizontal split between the Scheduler's views.
 				*/
-                viewSplitOrientation: null, //viewSplitOrientation: "horizontal",
-                isHorizontalSeparatorVisibile: true, //monthViewHorizontalSeparatorVisibility: "collapsed",
-                isVerticalSeparatorVisibile: false, //monthViewVerticalSeparatorVisibility: "collapsed",
-                showWeekdays: true, //monthViewDayOfWeekHeaderVisibility: "collapsed",
-                showWeekNumbers: false, //monthViewWeekNumberVisibility: "collapsed",
-                showPreviousMonthDays: false, //monthViewLeadingDayVisibility: "collapsed",
-                showNextMonthDays: false //monthViewTrailingDayVisibility: "collapsed"
-            },
-            /**/
-            width: null,
-            /**/
-            height: null
-        },
-        css: {
-            /* Class applied to the main/top element. Default value is 'ui-igedit-input' */
-            scheduler: "ui-igscheduler",
-            /* Class applied to the top element when editor is rendered in container. Default value is 'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default' */
-            container: "ui-widget ui-corner-all ui-state-default",
+				viewSplitOrientation: null,
+				/* type="bool" Gets/sets the visibility of the horizontal separators between weeks in the MonthView.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						monthViewSettings: {
+							isHorizontalSeparatorVisibile: true
+						}
+					});
+
+					//Get
+					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isHorizontalSeparatorVisibile;
+					```
+				*/
+				isHorizontalSeparatorVisibile: true,
+				/* type="bool" Gets/sets the visibility of the vertical separators between days of the week in a MonthView.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						monthViewSettings: {
+							isVerticalSeparatorVisibile: true
+						}
+					});
+
+					//Get
+					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isVerticalSeparatorVisibile;
+					```
+				*/
+				isVerticalSeparatorVisibile: false,
+				/* type="bool" Gets/sets the visibility of the weekday names in MonthView.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						monthViewSettings: {
+							isWeekdayVisisble: true
+						}
+					});
+
+					//Get
+					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isWeekdayVisisble;
+					```
+				*/
+				isWeekdayVisisble: true,
+				/* type="bool" Gets/sets the visibility of the week numbers in a MonthView.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						monthViewSettings: {
+							isWeekNumberVisible: true
+						}
+					});
+
+					//Get
+					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isWeekNumberVisible;
+					```
+				*/
+				isWeekNumberVisible: false,
+				/* type="bool" Gets/sets the visibility of the days from the previous month that occur in the first week of a given month.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						monthViewSettings: {
+							isPreviousMonthShown: true
+						}
+					});
+
+					//Get
+					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isPreviousMonthShown;
+					```
+				*/
+				isPreviousMonthShown: true,
+				/* type="bool" Gets/sets the visibility of the days from the next month that occur in the last week of a given month.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						monthViewSettings: {
+							isNextMonthShown: true
+						}
+					});
+
+					//Get
+					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isNextMonthShown;
+					```
+				*/
+				isNextMonthShown: true
+			}
+		},
+		css: {
+			/* Class applied to the main/top element. Default value is 'ui-igedit-input' */
+			scheduler: "ui-igscheduler",
+			/* Class applied to the top element when editor is rendered in container. Default value is 'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default' */
+			container: "ui-widget ui-corner-all ui-state-default",
 
             header: "ui-igscheduler-header",
 
@@ -264,25 +506,25 @@
             // Agenda View Settings
             this.options.agendaViewDateRange = new $.ig.scheduler.DateTimeRange(selDate, new $.ig.Date.prototype.addDays(selDate, interval));
 
-            // Month View Settings
-            this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
-            if (settings.agendaVisibilityType !== null) {
-                this.options.monthViewAgendaAppointmentScope = settings.agendaVisibilityType;
-            }
-            if (settings.viewSplitOrientation !== null) {
-                this.options.viewSplitOrientation = settings.viewSplitOrientation;
-            }
-            this.options.monthViewHorizontalSeparatorVisibility = settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed";
-            this.options.monthViewVerticalSeparatorVisibility = settings.isVerticalSeparatorVisibile ? "visible" : "collapsed";
-            this.options.monthViewDayOfWeekHeaderVisibility = settings.showWeekdays ? "visible" : "collapsed";
-            this.options.monthViewWeekNumberVisibility = settings.showWeekNumbers ? "visible" : "collapsed";
-            this.options.monthViewLeadingDayVisibility = settings.showPreviousMonthDays ? "visible" : "collapsed";
-            this.options.monthViewTrailingDayVisibility = settings.showNextMonthDays ? "visible" : "collapsed";
-        },
-        _renderTodayButton: function () {
-            var self = this;
-            if (this.options.enableTodayButton) {
-                this._todayButton = $("<div></div>")
+			// Month View Settings
+			this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
+			if (settings.agendaVisibilityType !== null) {
+				this.options.monthViewAgendaAppointmentScope = settings.agendaVisibilityType;
+			}
+			if (settings.viewSplitOrientation !== null) {
+				this.options.viewSplitOrientation = settings.viewSplitOrientation;
+			}
+			this.options.monthViewHorizontalSeparatorVisibility = settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed";
+			this.options.monthViewVerticalSeparatorVisibility = settings.isVerticalSeparatorVisibile ? "visible" : "collapsed";
+			this.options.monthViewDayOfWeekHeaderVisibility = settings.isWeekdayVisisble ? "visible" : "collapsed";
+			this.options.monthViewWeekNumberVisibility = settings.isWeekNumberVisible ? "visible" : "collapsed";
+			this.options.monthViewLeadingDayVisibility = settings.isPreviousMonthShown ? "visible" : "collapsed";
+			this.options.monthViewTrailingDayVisibility = settings.isNextMonthShown ? "visible" : "collapsed";
+		},
+		_renderTodayButton: function () {
+			var self = this;
+			if (this.options.enableTodayButton) {
+				this._todayButton = $("<div></div>")
 								.addClass(this.css.todayButton)
 								.appendTo(this._header)
 								.on("click", function () {
