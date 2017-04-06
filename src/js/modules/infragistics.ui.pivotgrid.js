@@ -5,7 +5,7 @@
 *
 * http://www.infragistics.com/
 *
-* Depends on: 
+* Depends on:
 *	jquery-1.9.1.js
 *	jquery.ui.core.js
 *	jquery.ui.widget.js
@@ -23,11 +23,11 @@
 *	infragistics.ui.grid.multicolumnheaders.js
 *	infragistics.ui.pivot.shared.js
 */
-
+/*jscs:disable*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
-		// AMD. Register as an anonymous module.
+		/*  AMD. Register as an anonymous module.*/
 		define( [
 			"jquery",
 			"jquery-ui",
@@ -38,30 +38,30 @@
 		], factory );
 	} else {
 
-		// Browser globals
+		/*  Browser globals*/
 		factory(jQuery);
 	}
 }
 (function ($) {
     function Matrix() {
-        this[0] = [];
+        this[ 0 ] = [  ];
     }
-    Matrix.prototype = [];
+    Matrix.prototype = [  ];
     Matrix.prototype.set = function (row, column, value) {
         if (this.length < row + 1) {
             this.setRowCount(row + 1);
         }
-        if (this[0].length < column + 1) {
+        if (this[ 0 ].length < column + 1) {
             this.setColumnCount(column + 1);
         }
-        this[row][column] = value;
+        this[ row ][ column ] = value;
     };
     Matrix.prototype.setRowCount = function (rowCount) {
         var i, oldRowCount = this.length;
         this.length = rowCount;
         for (i = oldRowCount; i < rowCount; i++) {
-            this[i] = [];
-            this[i].length = this[0].length;
+            this[ i ] = [  ];
+            this[ i ].length = this[ 0 ].length;
         }
     };
     Matrix.prototype.setColumnCount = function (columnCount) {
@@ -128,8 +128,8 @@
             filterDropDown: "ui-igpivot-filterdropdown ui-widget ui-widget-content",
             /* Class applied to the tree containing the filter members. */
             filterMembers: "ui-igpivot-filtermembers"
-            ///* Class applied to the overlay element, which is over the pivot grid when a filter drop down is open. */
-            //filterDropDownOverlay: "ui-igpivot-overlay"
+            /* Class applied to the overlay element, which is over the pivot grid when a filter drop down is open. */
+            /* filterDropDownOverlay: "ui-igpivot-overlay"*/
         },
         options: {
             /* type="string|number|null"
@@ -189,22 +189,22 @@
                     The object is treated as a key/value store where each property name is used as the key and the property value as the value.
                     */
                     executeProperties: null,
-                    /* type="object" optional="true" a javascript object containing information about how the request to the xmla server should be processed 
+                    /* type="object" optional="true" a javascript object containing information about how the request to the xmla server should be processed
                     */
                     mdxSettings: {
-                        /* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on ROWS axis. Default value is true 
+                        /* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on ROWS axis. Default value is true
                         */
                         nonEmptyOnRows: true,
-                        /* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on COLUMNS axis. Default value is true 
+                        /* type="bool" optional="true" a value indicating whether a NON EMPTY clause is present on COLUMNS axis. Default value is true
                         */
                         nonEmptyOnColumns: true,
-                        /* type="bool" optional="true" a value indicating whether a members' set expressions on ROWS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true 
+                        /* type="bool" optional="true" a value indicating whether a members' set expressions on ROWS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true
                         */
                         addCalculatedMembersOnRows: true,
-                        /* type="bool" optional="true" a value indicating whether a members' set expressions on COLUMNS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true 
+                        /* type="bool" optional="true" a value indicating whether a members' set expressions on COLUMNS axis should be wrapped with AddCalculatedMembers MDX method. Default value is true
                         */
                         addCalculatedMembersOnColumns: true,
-                        /* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on ROWS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES 
+                        /* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on ROWS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES
                         */
                         dimensionPropertiesOnRows: [],
                         /* type="array" optional="true" a string array with the names of intrinsic non-context sensitive member properties applied on COLUMNS axis. By defult CHILDREN_CARDINALITY and PARENT_UNIQUE_NAME properties are always added to DIMENSION PROPERTIES
@@ -221,15 +221,15 @@
                     /* type="string" Specifies a remote URL accepted by $.ig.DataSource in order to request data from it.
                     */
                     dataSourceUrl: null,
-                    /* type="string" Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property. 
+                    /* type="string" Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.
                     */
                     dataSourceType: null,
-                    /* type="string" see $.ig.DataSource. 
-                    string Specifies the name of the property in which data records are held if the response is wrapped. 
+                    /* type="string" see $.ig.DataSource.
+                    string Specifies the name of the property in which data records are held if the response is wrapped.
                     null Option is ignored.
                     */
                     responseDataKey: null,
-                    /* type="string" 
+                    /* type="string"
                     string Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.
                     null Option is ignored.
                     */
@@ -296,8 +296,8 @@
                                     /* type="string" A caption for the hierarchy.
                                     */
                                     caption: null,
-                                    /* type="string" The path to be used when displaying the hierarchy in the user interface. 
-                                    Nested folders are indicated by a backslash (\). 
+                                    /* type="string" The path to be used when displaying the hierarchy in the user interface.
+                                    Nested folders are indicated by a backslash (\).
                                     The folder hierarchy will appear under parent dimension node.
                                     */
                                     displayFolder: null,
@@ -396,14 +396,14 @@
                 /* type="ascending|descending" optional="true" Specifies the sort direction. If no direction is specified, the level is going to be sorted in the direction specified by the firstLevelSortDirection option.
                 */
                 sortDirection: null,
-                // Not supported in 13.1
+                /*  Not supported in 13.1*/
                 /* type="system|alphabetical" optional="true" Specifies what type of sorting will be applied to the header cells. If no behavior is specified, the level is going to be sorted with the behavior specified in the defaultLevelSortBehavior option.
                                     system type="string" Sorts the headers by a specified sort key.
                                     alphabetical type="string" Sorts alphabetically the header captions.
                 */
                 sortBehavior: null
             }],
-            // Not supported in 13.1
+            /*  Not supported in 13.1*/
             /* type="system|alphabetical" Specifies the default sort behavior for the levels if no sort behavior is specified in an item from the levelSortDirections option.
                                 system type="string" Sorts the headers by a specified sort key.
                                 alphabetical type="string" Sorts alphabetically the header captions.
@@ -426,7 +426,7 @@
                 /* type="string" Caption text that will be shown above the pivot grid header.
                 */
                 caption: null,
-                /* type="object" A list of grid features definitions. The supported features are Resizing and Tooltips. Each feature goes with its separate options that are documented for the feature accordingly. 
+                /* type="object" A list of grid features definitions. The supported features are Resizing and Tooltips. Each feature goes with its separate options that are documented for the feature accordingly.
                 */
                 features: [],
                 /* type="number" Initial tabIndex attribute that will be set on the container element.
@@ -444,11 +444,11 @@
             dragAndDropSettings: {
                 /* type="parent|selector|element" Which element the draggable helper should be appended to while dragging. */
                 appendTo: "body",
-                /* type="boolean|selector|element|string|array" Specifies the containment for the drag helper. The area inside of which the 
+                /* type="boolean|selector|element|string|array" Specifies the containment for the drag helper. The area inside of which the
                 helper is contained would be scrollable while dragging.
                 */
                 containment: false,
-                /* type="number" Specifies z-index that would be set for the drag helper. 
+                /* type="number" Specifies z-index that would be set for the drag helper.
                 */
                 zIndex: 10
             },
@@ -668,7 +668,7 @@
                 key: "empty_cell",
                 axisName: "empty_axis",
                 memberIndex: 0,
-                // Setting tuple index to 0 will enable sorting.
+                /*  Setting tuple index to 0 will enable sorting.*/
                 tupleIndex: 0
             },
             hoverScrollOffset: 5,
@@ -679,52 +679,74 @@
             top: 0,
             left: 0
         },
+		/*jscs:enable*/
         _create: function () {
             var $this = this;
 
             this._onFiltersChanged = function (collection, collectionChangedArgs) {
                 var dropArea = $("#" + $this.element.attr("id") + "_filters .ui-igpivot-droparea");
-                $this._onDataSourceCollectionChanged(collection, collectionChangedArgs, dropArea, $this.options.disableFiltersDropArea);
-				$this._updateDropArea(dropArea, $this._ds.filters(), $this.options.disableFiltersDropArea, $this.options.disableFiltersDropArea ?
+                $this._onDataSourceCollectionChanged(collection,
+														collectionChangedArgs,
+														dropArea,
+														$this.options.disableFiltersDropArea);
+				$this._updateDropArea(dropArea,
+										$this._ds.filters(),
+										$this.options.disableFiltersDropArea,
+										$this.options.disableFiltersDropArea ?
 						$.ig.PivotGrid.locale.disabledFiltersHeader :
 						$.ig.PivotGrid.locale.filtersHeader);
-                // Flag for future use.
-                // $this._filtersChanged = true;
+                /*  Flag for future use.*/
+                /*  $this._filtersChanged = true;*/
             };
             this._onRowAxisChanged = function (collection, collectionChangedArgs) {
                 var dropArea = $("#" + $this.element.attr("id") + "_rows .ui-igpivot-droparea");
-                $this._onDataSourceCollectionChanged(collection, collectionChangedArgs, dropArea, $this.options.disableRowsDropArea);
-				$this._updateDropArea(dropArea, $this._ds.rowAxis(), $this.options.disableRowsDropArea, $this.options.disableRowsDropArea ?
+                $this._onDataSourceCollectionChanged(collection,
+													collectionChangedArgs,
+													dropArea,
+													$this.options.disableRowsDropArea);
+				$this._updateDropArea(dropArea,
+										$this._ds.rowAxis(),
+										$this.options.disableRowsDropArea,
+										$this.options.disableRowsDropArea ?
 						$.ig.PivotGrid.locale.disabledRowsHeader :
 						$.ig.PivotGrid.locale.rowsHeader);
-                // Flag for future use.
-                // $this._rowsChanged = true;
+                /*  Flag for future use.*/
+                /*  $this._rowsChanged = true;*/
             };
             this._onColumnAxisChanged = function (collection, collectionChangedArgs) {
                 var dropArea = $("#" + $this.element.attr("id") + "_columns .ui-igpivot-droparea");
-                $this._onDataSourceCollectionChanged(collection, collectionChangedArgs, dropArea, $this.options.disableColumnsDropArea);
-				$this._updateDropArea(dropArea, $this._ds.columnAxis(), $this.options.disableColumnsDropArea, $this.options.disableColumnsDropArea ?
+                $this._onDataSourceCollectionChanged(collection,
+													collectionChangedArgs,
+													dropArea,
+													$this.options.disableColumnsDropArea);
+				$this._updateDropArea(dropArea,
+										$this._ds.columnAxis(),
+										$this.options.disableColumnsDropArea,
+										$this.options.disableColumnsDropArea ?
 						$.ig.PivotGrid.locale.disabledColumnsHeader :
 						$.ig.PivotGrid.locale.columnsHeader);
                 $this._columnsChanged = true;
             };
             this._onMeasuresChanged = function (collection, collectionChangedArgs) {
                 var dropArea = $("#" + $this.element.attr("id") + "_measures .ui-igpivot-droparea");
-                $this._onDataSourceCollectionChanged(collection, collectionChangedArgs, dropArea, $this.options.disableMeasuresDropArea);
-				$this._updateDropArea(dropArea, $this._ds.measures(), $this.options.disableMeasuresDropArea, $this.options.disableMeasuresDropArea ?
-						$.ig.PivotGrid.locale.disabledMeasuresHeader :
-						$.ig.PivotGrid.locale.measuresHeader);
-                // Flag for future use.
-                // $this._measuresChanged = true;
+                $this._onDataSourceCollectionChanged(collection,
+													collectionChangedArgs,
+													dropArea,
+													$this.options.disableMeasuresDropArea);
+				$this._updateDropArea(dropArea,
+										$this._ds.measures(),
+										$this.options.disableMeasuresDropArea,
+										$this.options.disableMeasuresDropArea ?
+											$.ig.PivotGrid.locale.disabledMeasuresHeader :
+											$.ig.PivotGrid.locale.measuresHeader);
+                /*  Flag for future use.*/
+                /*  $this._measuresChanged = true;*/
             };
-
             this.element.addClass(this.css.pivotGrid);
-
             this._setDataSource();
         },
         _setOption: function (key, value) {
             var grid, w, lastCol;
-
             switch (key) {
                 case "dataSource":
                     this._clearDataSource();
@@ -759,7 +781,7 @@
 						w = grid.element.outerWidth();
 						grid.option(key, value);
 						/* M.H. 28 Nov 2016 Fix for bug 212672: Headers and rows don't extend full length of grid after collapsing seperator. */
-						lastCol = grid.element.find(">colgroup>col:last")[0];
+						lastCol = grid.element.find(">colgroup>col:last")[ 0 ];
 						grid._setGridContentWidth((lastCol && lastCol.style.width === "auto") ? value : w);
 						grid._hscrollbarcontent().css("overflow-y", "hidden");
 					}
@@ -791,25 +813,20 @@
         },
         _setDataSource: function () {
             var $this = this, dataSource;
-
             this._renderEmptyGrid();
-
             this._ds = dataSource = this._createDataSource(
                 this.options.dataSource,
                 this.options.dataSourceOptions
             );
-
             if (!dataSource) {
                 return;
             }
-
-            if (this.options.rowHeadersLayout === "tree" && 
+            if (this.options.rowHeadersLayout === "tree" &&
                 dataSource.dataSource().measureListLocation() === 0 &&
-                dataSource.dataSource().sourceOptions().measures() && 
+                dataSource.dataSource().sourceOptions().measures() &&
                 dataSource.dataSource().sourceOptions().measures().contains(",")) {
                 this._ds.setMeasureListIndex(0);
             }
-
             this.timestamp = new Date().getTime();
             $(dataSource).bind("initialized.pivotgrid" + this.timestamp, function (evt, evtArgs) {
                 var args = $.extend({
@@ -883,19 +900,21 @@
         },
         _createTableView: function (dataSource) {
             var viewSettings, hasColumns, hasRows, rowHeadersLayout,
-                map, appliedColumnSortDirections, appliedLevelSortDirections, userLevelSortDirections, mergedLevelSortDirections;
+                map, appliedColumnSortDirections, appliedLevelSortDirections,
+				userLevelSortDirections, mergedLevelSortDirections;
 
-            // Prepare the column sort directions.
-            // Clear the sorting if the hierarchies in the columns have changed.
-            appliedColumnSortDirections = this._columnsChanged ? [] : this.appliedColumnSortDirections();
-
-            // Prepare the level sort directions.
+            /*  Prepare the column sort directions.*/
+            /*  Clear the sorting if the hierarchies in the columns have changed.*/
+            appliedColumnSortDirections = this._columnsChanged ?
+											[  ] :
+											this.appliedColumnSortDirections();
+            /*  Prepare the level sort directions.*/
             map = function (array) {
                 var i, m = {};
                 if ($.isArray(array)) {
                     for (i = 0; i < array.length; i++) {
-                        if (!_aNull(array[i].levelUniqueName)) {
-                            m[array[i].levelUniqueName] = array[i];
+                        if (!_aNull(array[ i ].levelUniqueName)) {
+                            m[ array[ i ].levelUniqueName ] = array[ i ];
                         }
                     }
                 }
@@ -903,15 +922,15 @@
             };
             appliedLevelSortDirections = map(this.appliedLevelSortDirections());
             userLevelSortDirections = map(this.options.levelSortDirections);
-            // Merge the level sort directions from the UI to the ones that
-            // are specified in the view settings.
-            mergedLevelSortDirections = $.extend(userLevelSortDirections, appliedLevelSortDirections);
+            /*  Merge the level sort directions from the UI to the ones that*/
+            /*  are specified in the view settings.*/
+            mergedLevelSortDirections = $.extend(userLevelSortDirections,
+												appliedLevelSortDirections);
             mergedLevelSortDirections = $.map(mergedLevelSortDirections, function (sd) {
                 return sd;
             });
 
             rowHeadersLayout = this._resolveRowHeadersLayout();
-
             viewSettings = {
                 compactRowHeaderIndentation: this.options.compactRowHeaderIndentation,
                 isParentInFrontForColumns: this.options.isParentInFrontForColumns,
@@ -919,25 +938,25 @@
                 isParentInFrontForRows: this.options.isParentInFrontForRows,
                 compactColumnHeaders: this.options.compactColumnHeaders,
                 rowHeadersLayout: rowHeadersLayout
-            };    
-            
+            };
             hasColumns = dataSource.columnAxis().length > 0;
             hasRows = dataSource.rowAxis().length > 0;
-
-            // We use the OlapTableView in order to populate an $.ig.DataSource.
-            this._tableView = new $.ig.OlapTableView(dataSource.result(), hasColumns, hasRows, viewSettings);
+            /*  We use the OlapTableView in order to populate an $.ig.DataSource.*/
+            this._tableView = new $.ig.OlapTableView(dataSource.result(),
+														hasColumns,
+														hasRows,
+														viewSettings);
             this._tableView.columnSortDirections(appliedColumnSortDirections);
             this._tableView.levelSortDirections(mergedLevelSortDirections);
             this._tableView.initialize();
 
             this._columnsChanged = false;
         },
-        
         _resolveRowHeadersLayout: function() {
-            if (this.options.rowHeadersLayout !== undefined && this.options.rowHeadersLayout !== null) {
+            if (this.options.rowHeadersLayout !== undefined &&
+					this.options.rowHeadersLayout !== null) {
                 return this.options.rowHeadersLayout;
             }
-            
             if (this.options.compactRowHeaders === true) {
                 return "superCompact";
             }
@@ -950,21 +969,22 @@
             this._rowsMatrix = new Matrix();
             this._fillMatrixWithHeaderCells(this._rowsMatrix, this._tableView.rowHeaders());
             this._maxMemberIndex = dataSource.columnAxis().length - 1;
-
             cols = this._generateAllGridColumns(this._tableView.columnHeaders());
-            // rowHeaders = this._generateRowHeaders(tableView.rowHeaders());
+            /*  rowHeaders = this._generateRowHeaders(tableView.rowHeaders());*/
             dataCols = this._generateDataColumns(this._tableView.columnHeaders());
-
-            data = this._transformGridData(this._tableView.resultCells(), dataCols, dataCols.length, this._rowsMatrix.length);
+            data = this._transformGridData(this._tableView.resultCells(),
+											dataCols,
+											dataCols.length,
+											this._rowsMatrix.length);
             settings = { dataSource: data };
             gridDataSource = new $.ig.DataSource(settings);
             options = {
-                // dataSource: gridDataSource,
-                // columns: dataCols,
-                // columns: cols, // multi-column headers; 
-                // features: [{ 
-                //      name: "MultiColumnHeaders" // multi-column headers is a requirement of the pivot grid 
-                // }]
+                /*  dataSource: gridDataSource,*/
+                /*  columns: dataCols,*/
+                /*  columns: cols, // multi-column headers; */
+                /*  features: [{ */
+                /*       name: "MultiColumnHeaders" // multi-column headers is a requirement of the pivot grid */
+                /*  }]*/
                 headerRendered: function (event, ui) {
                     if ($this._ds) {
                         $this._onGridHeadersRendered(event, ui);
@@ -976,17 +996,15 @@
                     }
                 }
             };
-
-            // Deep merge with the options.gridOptions.
+            /*  Deep merge with the options.gridOptions.*/
             $.extend(true, options, this.options.gridOptions);
-
-            // The data source and the columns are set now (i.e. later, after the merge)
-            // in order to ensure we are overwriting anything that the developer has set.
-            // The pivot grid doesn't allow any initial columns or data sources
-            // to be set in its options.gridOptions.
+            /*  The data source and the columns are set now (i.e. later, after the merge)*/
+            /*  in order to ensure we are overwriting anything that the developer has set.*/
+            /*  The pivot grid doesn't allow any initial columns or data sources*/
+            /*  to be set in its options.gridOptions.*/
             options.dataSource = gridDataSource;
             options.columns = cols;
-            // Disable the options, which are not suppoerted by igPivotGrid.
+            /*  Disable the options, which are not suppoerted by igPivotGrid.*/
             options.autoGenerateColumns = false;
             options.virtualization = false;
             options.fixedFooters = false;
@@ -994,28 +1012,26 @@
             options.renderCheckBoxes = false;
             options.autoFitLastColumn = false;
             options.autoAdjustHeight = true;
-            // For width and height use igPivotGrid's options.
+            /*  For width and height use igPivotGrid's options.*/
             options.width = this.options.width;
             options.height = this.options.height;
-
-            // Merge the features. the PivotGrid requires multi-column headers
-            $.merge(options.features, [{ name: "MultiColumnHeaders"}]);
-
+            /*  Merge the features. the PivotGrid requires multi-column headers*/
+            $.merge(options.features, [ { name: "MultiColumnHeaders" } ]);
             return options;
         },
         _addSortingMarkup: function (sortingMarkupSettings) {
-            var sortMap = sortingMarkupSettings.sortMap, stringTemplate = sortingMarkupSettings.stringTemplate, sortDirection,
-                replaceString = sortingMarkupSettings.replaceString, markup = sortingMarkupSettings.markup;
-
+            var sortMap = sortingMarkupSettings.sortMap,
+				stringTemplate = sortingMarkupSettings.stringTemplate, sortDirection,
+                replaceString = sortingMarkupSettings.replaceString,
+				markup = sortingMarkupSettings.markup;
             if (sortingMarkupSettings.condition) {
-                sortDirection = sortMap[sortingMarkupSettings.axisName];
+                sortDirection = sortMap[ sortingMarkupSettings.axisName ];
                 if (sortDirection) {
-                    sortDirection = sortDirection[sortingMarkupSettings.hierarchyOffset];
+                    sortDirection = sortDirection[ sortingMarkupSettings.hierarchyOffset ];
                     if (sortDirection) {
-                        sortDirection = sortDirection[sortingMarkupSettings.levelNumber];
+                        sortDirection = sortDirection[ sortingMarkupSettings.levelNumber ];
                     }
                 }
-
                 if (sortDirection === "ascending") {
                     markup = markup.replace(stringTemplate, replaceString + "='ascending'");
                     markup += sortingMarkupSettings.ascIcon;
@@ -1028,46 +1044,60 @@
             } else {
                 markup = markup.replace(stringTemplate, "");
             }
-
             return markup;
         },
         _fillMatrixWithHeaderCells: function (matrix, headerCells) {
-            var expandIcon, expandItemIcon, collapseIcon, collapseItemIcon, sortHeaderRowsAscendingIcon, sortHeaderRowsDescendingIcon,
-                itemSortHeaderRowsAscendingIcon, itemSortHeaderRowsDescendingIcon, headerCell, levelSortDirectionsMap, headerMarkup, text, rowSpan, columnSpan,
-                rowIndex, columnIndex, hierarchy, endNodeIndent, headerCellIndent, headerCellLinkIndent, axisName, tupleIndex, memberIndex, css, applyIndent,
-                isExpandable, isItemExpandable, isExpanded, isItemExpanded, isTreeLayout, expandButtonMarkup, itemExpandButtonMarkup, indent, i, linkText,
+            var expandIcon, expandItemIcon, collapseIcon, collapseItemIcon,
+				sortHeaderRowsAscendingIcon, sortHeaderRowsDescendingIcon,
+                itemSortHeaderRowsAscendingIcon, itemSortHeaderRowsDescendingIcon,
+				headerCell, levelSortDirectionsMap, headerMarkup, text, rowSpan, columnSpan,
+                rowIndex, columnIndex, hierarchy, endNodeIndent,
+				headerCellIndent, headerCellLinkIndent, axisName, tupleIndex, memberIndex, css, applyIndent,
+                isExpandable, isItemExpandable, isExpanded, isItemExpanded,
+				isTreeLayout, expandButtonMarkup, itemExpandButtonMarkup, indent, i, linkText,
                 dataSource = this._ds, $this = this, expandedItems, sortingMarkupSettings;
 
             if (!headerCells || headerCells.length === 0) {
-                // Render an empty header cell.
+                /*  Render an empty header cell.*/
                 matrix.set(0, 0, "<th class='ui-iggrid-header ui-widget-header'></th>");
                 return;
             }
-
-            expandIcon = "<span data-expand='true' class='" + this.css.expandButton + "' style='margin-left: $$margin$$px;'></span>";
-            collapseIcon = "<span data-expand='false' class='" + this.css.collapseButton + "' style='margin-left: $$margin$$px;'></span>";
-            expandItemIcon = "<span data-item-expand='true' class='" + this.css.expandButton + "' style='margin-left: $$margin$$px;'></span>";
-            collapseItemIcon = "<span data-item-expand='false' class='" + this.css.collapseButton + "' style='margin-left: $$margin$$px;'></span>";
-            sortHeaderRowsAscendingIcon = "<span data-sortheader='asc' class='" + this.css.headerRowsAscending + "'></span>";
-            sortHeaderRowsDescendingIcon = "<span data-sortheader='desc' class='" + this.css.headerRowsDescending + "'></span>";
-            itemSortHeaderRowsAscendingIcon = "<span data-item-sortheader='asc' class='" + this.css.headerRowsAscending + "'></span>";
-            itemSortHeaderRowsDescendingIcon = "<span data-item-sortheader='desc' class='" + this.css.headerRowsDescending + "'></span>";
+            expandIcon = "<span data-expand='true' class='" +
+												this.css.expandButton +
+												"' style='margin-left: $$margin$$px;'></span>";
+            collapseIcon = "<span data-expand='false' class='" +
+												this.css.collapseButton +
+												"' style='margin-left: $$margin$$px;'></span>";
+            expandItemIcon = "<span data-item-expand='true' class='" +
+												this.css.expandButton +
+												"' style='margin-left: $$margin$$px;'></span>";
+            collapseItemIcon = "<span data-item-expand='false' class='" +
+												this.css.collapseButton +
+												"' style='margin-left: $$margin$$px;'></span>";
+            sortHeaderRowsAscendingIcon = "<span data-sortheader='asc' class='" +
+												this.css.headerRowsAscending + "'></span>";
+            sortHeaderRowsDescendingIcon = "<span data-sortheader='desc' class='" +
+												this.css.headerRowsDescending + "'></span>";
+            itemSortHeaderRowsAscendingIcon = "<span data-item-sortheader='asc' class='" +
+													this.css.headerRowsAscending + "'></span>";
+            itemSortHeaderRowsDescendingIcon = "<span data-item-sortheader='desc' class='" +
+													this.css.headerRowsDescending + "'></span>";
 
             isTreeLayout = this.options.rowHeadersLayout === "tree";
             if (isTreeLayout) {
                 expandedItems = {};
                 for (i = 0; i < headerCells.length; i++) {
-                    if (headerCells[i].isItemExpanded()) {
-                        expandedItems[i] = headerCells[i].levelNumber();
+                    if (headerCells[ i ].isItemExpanded()) {
+                        expandedItems[ i ] = headerCells[ i ].levelNumber();
                     }
                 }
             }
-
             levelSortDirectionsMap = this._tableView.appliedSortDirectionsMap();
-            
-            applyIndent = !(this.options.rowHeadersLayout === "standard" || (this.options.rowHeadersLayout === null && this.options.compactRowHeaders === false));
+            applyIndent = !(this.options.rowHeadersLayout === "standard" ||
+								(this.options.rowHeadersLayout === null &&
+								this.options.compactRowHeaders === false));
             for (i = 0; i < headerCells.length; i++) {
-                headerCell = headerCells[i];
+                headerCell = headerCells[ i ];
 
                 text = headerCell.caption();
                 rowSpan = headerCell.rowSpan();
@@ -1079,36 +1109,32 @@
                 memberIndex = headerCell.memberIndex();
                 isExpandable = headerCell.isExpandable();
                 isExpanded = headerCell.isExpanded();
-                headerCellIndent = isTreeLayout ? headerCell.indent() : this.options.compactRowHeaderIndentation * headerCell.levelNumber();
-                
+                headerCellIndent = isTreeLayout ?
+									headerCell.indent() :
+									this.options.compactRowHeaderIndentation * headerCell.levelNumber();
                 if (this.options.rowHeaderLinkGroupIndentation) {
                     headerCellLinkIndent = this.options.rowHeaderLinkGroupIndentation;
                 }
-
                 if (isTreeLayout) {
                     isItemExpandable = headerCell.isItemExpandable();
-                    isItemExpanded = headerCell.isItemExpanded();    
+                    isItemExpanded = headerCell.isItemExpanded();
                 }
-                
                 css = "ui-iggrid-header ui-widget-header " + this.css.pivotGridHeader;
-
                 headerMarkup = "<th $$data-sortheader$$ $$data-item-sortheader$$ " +
                     "class='" + css + "' " +
                     "title='" + text + "' " +
-                    "data-skip='true' " + // A.T. important for features 
+                    "data-skip='true' " + // A.T. important for features
                     "rowspan='" + rowSpan + "' " +
                     "colspan='" + columnSpan + "' " +
                     "data-axis='" + axisName + "' " +
                     "data-tuple='" + tupleIndex + "' " +
                     "data-member='" + memberIndex + "'>";
-
                 if (isItemExpandable) {
                     indent = applyIndent ? headerCell.indent() : 0;
                     itemExpandButtonMarkup = isItemExpanded ? collapseItemIcon : expandItemIcon;
                     itemExpandButtonMarkup = itemExpandButtonMarkup.replace("$$margin$$", indent);
                     headerMarkup += itemExpandButtonMarkup;
                 }
-
                 if (isExpandable) {
                     if (isTreeLayout) {
                         headerMarkup += "<span class='ui-iggrid-headertext'>" + text + "</span>";
@@ -1118,7 +1144,7 @@
                             sortMap: levelSortDirectionsMap,
                             axisName: headerCell.axisName(),
                             hierarchyOffset: headerCell.hierarchyNumber() + 1,
-                            levelNumber: headerCell.levelNumber() - expandedItems[i],
+                            levelNumber: headerCell.levelNumber() - expandedItems[ i ],
                             replaceString: "data-sortheader",
                             stringTemplate: "$$data-sortheader$$",
                             markup: headerMarkup,
@@ -1129,21 +1155,20 @@
                         headerMarkup = $this._addSortingMarkup(sortingMarkupSettings);
 
                         expandButtonMarkup = isExpanded ? collapseIcon : expandIcon;
-                        expandButtonMarkup = expandButtonMarkup.replace("$$margin$$", headerCellLinkIndent);
+                        expandButtonMarkup = expandButtonMarkup
+										.replace("$$margin$$", headerCellLinkIndent);
                         headerMarkup += expandButtonMarkup;
-
-                    	/*jshint -W083*/
-                        hierarchy = dataSource.rowAxis()[headerCell.memberIndex()];
-                        linkText = dataSource.getCoreElement(function(element) { 
+						/*jshint -W083*/
+                        hierarchy = dataSource.rowAxis()[ headerCell.memberIndex() ];
+                        linkText = dataSource.getCoreElement(function(element) {
                             return element.hierarchyUniqueName() === hierarchy.uniqueName() &&
-                                    element.depth() === (headerCell.levelNumber() + 1); 
+                                    element.depth() === (headerCell.levelNumber() + 1);
                         }, $.ig.Level.prototype.getType());
-                    	/*jshint +W083*/
-
+						/*jshint +W083*/
                         if (linkText) {
-                            headerMarkup += "<span class='ui-igpivot-rowheaderlink'>" + linkText.caption() + "</span>";
+                            headerMarkup += "<span class='ui-igpivot-rowheaderlink'>" +
+												linkText.caption() + "</span>";
                         }
-
                         sortingMarkupSettings = {
                             condition: isExpanded,
                             sortMap: levelSortDirectionsMap,
@@ -1156,16 +1181,15 @@
                             ascIcon: itemSortHeaderRowsAscendingIcon,
                             descIcon: itemSortHeaderRowsDescendingIcon
                         };
-
                         headerMarkup = $this._addSortingMarkup(sortingMarkupSettings);
                     } else {
                         indent = applyIndent ? headerCellIndent : 0;
                         expandButtonMarkup = isExpanded ? collapseIcon : expandIcon;
                         expandButtonMarkup = expandButtonMarkup.replace("$$margin$$", indent);
-
                         headerMarkup += expandButtonMarkup;
-                        headerMarkup += "<span class='ui-iggrid-headertext' style='display:inline;'>" + text + "</span>";
-
+                        headerMarkup +=
+							"<span class='ui-iggrid-headertext' style='display:inline;'>" +
+											text + "</span>";
                         sortingMarkupSettings = {
                             condition: isExpanded,
                             sortMap: levelSortDirectionsMap,
@@ -1178,44 +1202,54 @@
                             ascIcon: sortHeaderRowsAscendingIcon,
                             descIcon: sortHeaderRowsDescendingIcon
                         };
-
                         headerMarkup = $this._addSortingMarkup(sortingMarkupSettings);
                     }
-                } else if (!isTreeLayout || (isTreeLayout && itemExpandButtonMarkup && itemExpandButtonMarkup.contains("$$margin$$"))) {
+                } else if (!isTreeLayout ||
+							(isTreeLayout &&
+							itemExpandButtonMarkup &&
+							itemExpandButtonMarkup.contains("$$margin$$"))) {
                     indent = applyIndent ? headerCellIndent : 0;
-                    text = "<span class='ui-iggrid-headertext' style='margin-left:" + indent + "px;'>" + text + "</span>";
+                    text = "<span class='ui-iggrid-headertext' style='margin-left:" +
+							indent + "px;'>" + text + "</span>";
                     headerMarkup += text;
                 } else {
                     headerMarkup += "<span class='ui-iggrid-headertext'>" + text + "</span>";
                 }
 
-                if (isTreeLayout && ((isExpandable && !isItemExpandable) || (!isExpandable && !isItemExpandable))) {
+                if (isTreeLayout &&
+						((isExpandable && !isItemExpandable) ||
+						(!isExpandable && !isItemExpandable))) {
                     indent = applyIndent ? headerCellIndent : 0;
                     endNodeIndent = $(".ui-iggrid-headerbutton.ui-icon").eq(0).width() + indent;
-                    headerMarkup = headerMarkup.replace("class='ui-iggrid-headertext'", "class='ui-iggrid-headertext' style='margin-left:" + endNodeIndent + "px;'");
+                    headerMarkup = headerMarkup.replace("class='ui-iggrid-headertext'",
+														"class='ui-iggrid-headertext' style='margin-left:" +
+															endNodeIndent + "px;'");
                 }
-
                 sortingMarkupSettings = {
-                    condition: isTreeLayout && isItemExpanded && headerMarkup.contains("$$data-item-sortheader$$"),
+                    condition: isTreeLayout &&
+								isItemExpanded &&
+								headerMarkup.contains("$$data-item-sortheader$$"),
                     sortMap: levelSortDirectionsMap,
                     axisName: headerCell.axisName(),
                     hierarchyOffset: headerCell.hierarchyNumber() + 1,
-                    levelNumber: headerCell.levelNumber() - 1 > 0 ? headerCell.levelNumber() - 1 : 0,
+                    levelNumber: headerCell.levelNumber() - 1 > 0 ?
+									headerCell.levelNumber() - 1 : 0,
                     replaceString: "data-sortheader",
                     stringTemplate: "$$data-item-sortheader$$",
                     markup: headerMarkup,
                     ascIcon: sortHeaderRowsAscendingIcon,
                     descIcon: sortHeaderRowsDescendingIcon
                 };
-
                 headerMarkup = $this._addSortingMarkup(sortingMarkupSettings);
-
                 sortingMarkupSettings = {
-                    condition: isTreeLayout && isItemExpanded && headerMarkup.contains("$$data-item-sortheader$$"),
+                    condition: isTreeLayout &&
+								isItemExpanded &&
+								headerMarkup.contains("$$data-item-sortheader$$"),
                     sortMap: levelSortDirectionsMap,
                     axisName: headerCell.axisName(),
                     hierarchyOffset: headerCell.hierarchyNumber() + 1,
-                    levelNumber: headerCell.levelNumber() - 1 > 0 ? headerCell.levelNumber() - 1 : 0,
+                    levelNumber: headerCell.levelNumber() - 1 > 0 ?
+									headerCell.levelNumber() - 1 : 0,
                     replaceString: "data-item-sortheader",
                     stringTemplate: "$$data-item-sortheader$$",
                     markup: headerMarkup,
@@ -1232,112 +1266,112 @@
             }
         },
         _generateAllGridColumns: function (headers) {
-            // A.T. the headers collection contains a list of all headers
-            // some of which are multicolumn headers
-            // so whenever we reach a column with a larger 
-            var cols, levels = [], i;
+            /*  A.T. the headers collection contains a list of all headers*/
+            /*  some of which are multicolumn headers*/
+            /*  so whenever we reach a column with a larger */
+            var cols, levels = [  ], i;
             if (!headers || headers.length === 0) {
-                // Render an empty header cell.
-                return [this._const.emptyCell];
+                /*  Render an empty header cell.*/
+                return [ this._const.emptyCell ];
             }
 
             for (i = 0; i < headers.length; i++) {
-                if (!levels[headers[i].rowIndex()]) {
-                    levels[headers[i].rowIndex()] = [];
+                if (!levels[ headers[ i ].rowIndex() ]) {
+                    levels[ headers[ i ].rowIndex() ] = [  ];
                 }
-                levels[headers[i].rowIndex()].push(headers[i]);
+                levels[ headers[ i ].rowIndex() ].push(headers[ i ]);
             }
             this._maxLevel = levels.length;
             cols = this._processHeadersTree(levels);
-            // this._processMultiColumnHeadersRecursive(cols, headers, 0, headers.length);
+            /*  this._processMultiColumnHeadersRecursive(cols, headers, 0, headers.length);*/
             return cols;
         },
         _generateDataColumns: function (headers) {
-            var cols = [], i;
+            var cols = [  ], i;
             if (!headers || headers.length === 0) {
-                // Render an empty header cell.
-                return [this._const.emptyCell];
+                /*  Render an empty header cell.*/
+                return [ this._const.emptyCell ];
             }
 
             for (i = 0; i < headers.length; i++) {
-                if (headers[i].memberIndex() !== this._maxMemberIndex) {
-                    // A.T. skip headers who aren't on the last level - that's the case when we have more than 1 hierarchies for the columns
+                if (headers[ i ].memberIndex() !== this._maxMemberIndex) {
+                    /*  A.T. skip headers who aren't on the last level - that's the case when we have more than 1 hierarchies for the columns*/
                     continue;
                 }
-                if (headers[i].columnSpan() === 1 && (headers[i].isExpandable() === false || !headers[i].isExpanded())) {
+                if (headers[ i ].columnSpan() === 1 &&
+					(headers[ i ].isExpandable() === false ||
+						!headers[ i ].isExpanded())) {
                     cols.push({
-                        headerText: headers[i].caption(),
+                        headerText: headers[ i ].caption(),
                         key:
-                            headers[i].axisName() + "_" +
-                            headers[i].tupleIndex() + "_" +
-                            headers[i].memberIndex() + "_" +
-                            headers[i].isExpandable()
+                            headers[ i ].axisName() + "_" +
+                            headers[ i ].tupleIndex() + "_" +
+                            headers[ i ].memberIndex() + "_" +
+                            headers[ i ].isExpandable()
                     });
                 } else if (this.options.compactColumnHeaders) {
                     cols.push({
-                        headerText: headers[i].caption(),
+                        headerText: headers[ i ].caption(),
                         key:
-                            headers[i].axisName() + "_" +
-                            headers[i].tupleIndex() + "_" +
-                            headers[i].memberIndex() + "_" +
-                            headers[i].isExpandable()
+                            headers[ i ].axisName() + "_" +
+                            headers[ i ].tupleIndex() + "_" +
+                            headers[ i ].memberIndex() + "_" +
+                            headers[ i ].isExpandable()
                     });
                 }
             }
             return cols;
         },
         _transformGridData: function (cells, columns, columnsCount, maxRowCount) {
-            // PP TFS #130374
-            // pass maxRowCount as it's calculated for rowsMatrix
-            var data = [], cellOrdinal, i, colIndex;
+            /*  PP TFS #130374*/
+            /*  pass maxRowCount as it's calculated for rowsMatrix*/
+            var data = [  ], cellOrdinal, i, colIndex;
             if (!cells || cells.length === 0) {
-                // PP TFS #130374
-                // we still can have rows even there we have no cells generated
+                /*  PP TFS #130374*/
+                /*  we still can have rows even there we have no cells generated*/
                 if (maxRowCount > 0) {
                     for (i = 0; i < maxRowCount; i++) {
                         data.push({});
                     }
                     return data;
                 }
-
-                // Render an empty header cell.
-                return [{}];
+                /*  Render an empty header cell.*/
+                return [ {} ];
             }
-
             for (i = 0; i < maxRowCount; i++) {
                 data.push({});
             }
-
-            // Set the data
+            /*  Set the data*/
             for (i = 0; i < cells.length; i++) {
-                cellOrdinal = cells[i].cellOrdinal();
+                cellOrdinal = cells[ i ].cellOrdinal();
                 colIndex = cellOrdinal % columnsCount;
-                // data[Math.floor(cellOrdinal / columnsCount)][columns[colIndex].key] = cells[i].value();
-                // A.T. should we use formatted value or the data value, in  the data source?
-                data[Math.floor(cellOrdinal / columnsCount)][columns[colIndex].key] = cells[i].formattedValue();
+                /*  data[Math.floor(cellOrdinal / columnsCount)][columns[colIndex].key] = cells[i].value();*/
+                /*  A.T. should we use formatted value or the data value, in  the data source?*/
+                data[ Math.floor(cellOrdinal / columnsCount) ][ columns[ colIndex ].key ] =
+						cells[ i ].formattedValue();
             }
             return data;
         },
         _processHeadersTree: function (tree) {
-            var cols = [], i, j, parent, parents;
-            for (i = 0; tree.length >= 1 && i < tree[0].length; i++) {
-                // Push root items.
-                this._createHeader(cols, tree[0][i]);
+            var cols = [  ], i, j, parent, parents;
+            for (i = 0; tree.length >= 1 && i < tree[ 0 ].length; i++) {
+                /*  Push root items.*/
+                this._createHeader(cols, tree[ 0 ][ i ]);
             }
-            // Fill all children items, by finding their parent .
+            /*  Fill all children items, by finding their parent .*/
             for (i = 1; i < tree.length; i++) {
-                // Process levels.
-                // Insert the tree[i] items into their respective places in cols.
+                /*  Process levels.*/
+                /*  Insert the tree[ i ] items into their respective places in cols.*/
                 parents = this._parentsForLevel(i, cols);
-                for (j = 0; j < tree[i].length; j++) { // process individual header cells 
-                    // Find the item's parent.
-                    parent = this._findParent(parents, tree[i][j]);
+                for (j = 0; j < tree[ i ].length; j++) { // process individual header cells
+                    /*  Find the item's parent.*/
+                    parent = this._findParent(parents, tree[ i ][ j ]);
                     if (parent) {
-                        this._createHeader(parent, tree[i][j]);
+                        this._createHeader(parent, tree[ i ][ j ]);
                     } else {
-                        // Go one level up.
+                        /*  Go one level up.*/
                         if (i - 1 >= 1) {
-                            this._findAndCreateUp(i - 1, i, cols, tree, tree[i][j]);
+                            this._findAndCreateUp(i - 1, i, cols, tree, tree[ i ][ j ]);
                         }
                     }
                 }
@@ -1346,24 +1380,24 @@
         },
         _findAndCreateUp: function (level, itemsLevel, cols, tree, item) {
             var parents, j, currentItem, parent;
-
-            // Insert the tree[i] items into their respective places in cols.
+            /*  Insert the tree[ i ] items into their respective places in cols.*/
             parents = this._parentsForLevel(level, cols);
-
-            for (j = 0; j < tree[itemsLevel].length; j++) {
-                // Process individual header cells. 
-                // Find the item's parent 
-                // itemsLevel - level is optional - this is the rowSpan of the potential parent,
-                // in case it's not 1
-                currentItem = tree[itemsLevel][j];
-                if (currentItem.axisName() === item.axisName() && currentItem.columnIndex() === item.columnIndex() &&
-                        currentItem.memberIndex() === item.memberIndex() && currentItem.tupleIndex() === item.tupleIndex() &&
+            for (j = 0; j < tree[ itemsLevel ].length; j++) {
+                /*  Process individual header cells. */
+                /*  Find the item's parent */
+                /*  itemsLevel - level is optional - this is the rowSpan of the potential parent,*/
+                /*  in case it's not 1*/
+                currentItem = tree[ itemsLevel ][ j ];
+                if (currentItem.axisName() === item.axisName() &&
+						currentItem.columnIndex() === item.columnIndex() &&
+                        currentItem.memberIndex() === item.memberIndex() &&
+						currentItem.tupleIndex() === item.tupleIndex() &&
                         currentItem.caption() === item.caption()) {
                     parent = this._findParent(parents, currentItem, itemsLevel - level + 1);
                     if (parent) {
                         this._createHeader(parent, currentItem);
                     } else {
-                        // Go one level up
+                        /*  Go one level up*/
                         if (level - 1 >= 1) {
                             this._findAndCreateUp(level - 1, itemsLevel, cols, tree, item);
                         }
@@ -1372,31 +1406,39 @@
             }
         },
         _parentsForLevel: function (level, root) {
-            var parents = [], i;
+            var parents = [  ], i;
             for (i = 0; i < root.length; i++) {
-                this._parentsForLevelRecursive(parents, root[i], 1, level);
+                this._parentsForLevelRecursive(parents, root[ i ], 1, level);
             }
             return parents;
         },
         _parentsForLevelRecursive: function (parents, currentParent, currentLevel, level) {
             var extraLevel = currentParent.rowspan > 1 ? currentParent.rowspan - 1 : 0, i;
             if (currentLevel === level) {
-                // for (i = 0; currentParent.group && i < currentParent.group.length; i++) {
-                //  if (currentParent.group[i]) {
+                /*  for (i = 0; currentParent.group && i < currentParent.group.length; i++) {*/
+                /*   if (currentParent.group[ i ]) {*/
                 parents.push(currentParent);
-                //      parents.push(currentParent);
-                //  }
-                // }
-            } else if (currentLevel < level && currentParent.group !== null && currentParent.group !== undefined) {
+                /*       parents.push(currentParent);*/
+                /*   }*/
+                /*  }*/
+            } else if (currentLevel < level &&
+						currentParent.group !== null &&
+						currentParent.group !== undefined) {
                 for (i = 0; i < currentParent.group.length; i++) {
-                    this._parentsForLevelRecursive(parents, currentParent.group[i], currentLevel + 1 + extraLevel, level);
+                    this._parentsForLevelRecursive(parents,
+													currentParent.group[ i ],
+													currentLevel + 1 + extraLevel,
+													level);
                 }
             }
         },
         _createHeader: function (parent, col) {
             var column = {
                 headerText: col.caption(),
-                key: col.axisName() + "_" + col.tupleIndex() + "_" + col.memberIndex() + "_" + col.isExpandable(),
+                key: col.axisName() + "_" +
+						col.tupleIndex() + "_" +
+						col.memberIndex() + "_" +
+						col.isExpandable(),
                 rowspan: col.rowSpan(),
                 colSpan: col.columnSpan(),
                 colIndex: col.columnIndex(),
@@ -1408,29 +1450,37 @@
                 hierarchyNumber: col.hierarchyNumber(),
                 levelNumber: col.levelNumber()
             };
-            // There is a case where a header can have colSpan of 1, but still have children.
-            if (!this.options.compactColumnHeaders && (col.columnSpan() > 1 || (col.columnSpan() === 1 && col.isExpanded() && col.isExpandable()))) {
-                // multi
-                column.group = [];
+            /*  There is a case where a header can have colSpan of 1, but still have children.*/
+            if (!this.options.compactColumnHeaders &&
+					(col.columnSpan() > 1 ||
+						(col.columnSpan() === 1 &&
+						col.isExpanded() && col.isExpandable()))) {
+                /*  multi*/
+                column.group = [  ];
             }
             parent.push(column);
         },
         _findParent: function (cols, header, rowSpan) {
-            // Process cols recursively, until the level maches, and the header also matches the parent.
-            // Traverse cols.
+            /*  Process cols recursively, until the level maches, and the header also matches the parent.*/
+            /*  Traverse cols.*/
             var i;
             if (!cols || cols.length === undefined || cols.length === null) {
                 return null;
             }
             for (i = 0; i < cols.length; i++) {
-                if (rowSpan === undefined || (rowSpan !== undefined && cols[i].rowspan === rowSpan)) {
-                    // if (cols[i].colSpan  >= header.columnSpan() && header.columnIndex() >= cols[i].colIndex) {
-                    if (cols[i].colSpan + cols[i].colIndex >= header.columnSpan() + header.columnIndex() && cols[i].colIndex <= header.columnIndex()) {
-                        // return cols[i];
-                        if (!cols[i].group) {
-                            cols[i].group = [];
+                if (rowSpan === undefined ||
+					(rowSpan !== undefined &&
+						cols[ i ].rowspan === rowSpan)) {
+                    /*  if (cols[i].colSpan  >= header.columnSpan() && header.columnIndex() >= cols[i].colIndex) {*/
+                    if (cols[ i ].colSpan + cols[ i ].colIndex >=
+								header.columnSpan() +
+								header.columnIndex() &&
+						cols[ i ].colIndex <= header.columnIndex()) {
+                        /*  return cols[ i ];*/
+                        if (!cols[ i ].group) {
+                            cols[ i ].group = [  ];
                         }
-                        return cols[i].group;
+                        return cols[ i ].group;
                     }
                 }
             }
@@ -1443,7 +1493,7 @@
             return this.element.data(_igGrid);
         },
         updateGrid: function () {
-            /* Triggers an update on the data source and the igPivotGrid.  
+            /* Triggers an update on the data source and the igPivotGrid.
             */
             this._updateGrid(false, true);
         },
@@ -1451,32 +1501,30 @@
             var dataSource = this._ds, container,
                 shouldUpdate = deferUpdateOverride || this.options.deferUpdate === false,
                 promise;
-
             if (!init && !shouldUpdate) {
                 return;
             }
-
-            // Show a progress indicator - that's the case when the grid has already been created
-            // and we've started expanding/collapsing.
+            /*  Show a progress indicator - that's the case when the grid has already been created*/
+            /*  and we've started expanding/collapsing.*/
             if (this.element.data(_igGrid)) {
                 container = this.grid().container();
-                $("#" + this.grid().element.attr("id") + "_columns_overlay").css("display", "none");
-                $("#" + this.grid().element.attr("id") + "_measures_overlay").css("display", "none");
+                $("#" + this.grid().element.attr("id") + "_columns_overlay")
+					.css("display", "none");
+                $("#" + this.grid().element.attr("id") + "_measures_overlay")
+					.css("display", "none");
                 container.css("position", "relative");
-                // Create the block area.
+                /*  Create the block area.*/
                 $("<div class='" + this.css.blockArea + "'></div>")
                     .appendTo(container)
-                // Set the "excludeFromHeight" attribute.
-                // See infragistics.ui.grid.framework.js.
+                /*  Set the "excludeFromHeight" attribute.*/
+                /*  See infragistics.ui.grid.framework.js.*/
                     .data("efh", "1");
             }
-
             if (init) {
                 promise = dataSource.initialize();
             } else {
                 promise = dataSource.update();
             }
-
             return promise;
         },
         _onGridUpdated: function () {
@@ -1500,15 +1548,13 @@
             if (grid) {
                 this._gridScrollOffsets.top = grid.scrollContainer().scrollTop();
                 this._gridScrollOffsets.left = $("#" + id + "_hscroller").scrollLeft();
-                // Clear the widget. 
+                /*  Clear the widget. */
                 this.element.igGrid("destroy");
                 this.element.empty();
             }
-
-            // Reinitialize the widget.
+            /*  Reinitialize the widget.*/
             this.element.igGrid(options);
-
-            // Make the Grid container droppable.
+            /*  Make the Grid container droppable.*/
             container = this.grid().container();
             container.addClass(this.css.pivotGrid);
             this._makeDroppable(container);
@@ -1532,30 +1578,31 @@
 		_renderExtraColInColgroup: function (colgroup) {
 			/* Add extra col elements.
 			Set the extra COL elements to the grid's table, based on the value of rowsMatrix.length */
-			var i, col, extraColsCount = this._rowsMatrix.length > 0 ? this._rowsMatrix[0].length : 1;
+			var i, col, extraColsCount = this._rowsMatrix.length > 0 ? this._rowsMatrix[ 0 ].length : 1;
 			for (i = 0; i < extraColsCount; i++) {
-				// PP TFS 142541; 142542
-				// because of bug in jQuery 2.0.0 keep setting attribute value separate from tag creation
-				col = $("<col></col>").prependTo(colgroup).attr('data-skip', 'true');
+				/*  PP TFS 142541; 142542*/
+				/*  because of bug in jQuery 2.0.0 keep setting attribute value separate from tag creation*/
+				col = $("<col></col>").prependTo(colgroup).attr("data-skip", "true");
 			}
-			// M.H. 24 Sep 2015 Fix for bug 207137: igPivotGrid resizing is blinking when height is not set
+			/*  M.H. 24 Sep 2015 Fix for bug 207137: igPivotGrid resizing is blinking when height is not set*/
 			if (extraColsCount) {
-				colgroup.attr('data-cols-injected', 'true');
+				colgroup.attr("data-cols-injected", "true");
 			}
 		},
         _onGridHeadersRendered: function (event, ui) {
-            // Iterate through all column headers.
-            // var headers = sender.owner.options.columns, table = sender.table;
-            var $this = this, headers = ui.owner._oldCols, table = ui.table, id = this.element.attr("id"),
-                appliedColumnSortDirectionsMap,
-                first, firstParent, rowsCellColSpan, rowsCellRowSpan, columnsCellColSpan, filtersCellColSpan, row,
+            /*  Iterate through all column headers.*/
+            /*  var headers = sender.owner.options.columns, table = sender.table;*/
+            var $this = this, headers = ui.owner._oldCols,
+				table = ui.table, id = this.element.attr("id"),
+                appliedColumnSortDirectionsMap, first, firstParent, rowsCellColSpan,
+				rowsCellRowSpan, columnsCellColSpan, filtersCellColSpan, row,
                 droppableOptions, dropArea, header, dataSource = this._ds,
                 colgroup, i, length, sortableHeaders;
 
             table.addClass(this.css.pivotGrid);
-            // We need to render the extra THs for every row.
-            // For that reason we need the row's string before it's passed to the grid for rendering
-            // Override the renderRecord functionality.
+            /*  We need to render the extra THs for every row.*/
+            /*  For that reason we need the row's string before it's passed to the grid for rendering*/
+            /*  Override the renderRecord functionality.*/
             ui.owner._renderRecord = function (data, rowIndex) {
                 return $this._renderPivotRecord.call(this, $this._rowsMatrix, data, rowIndex);
             };
@@ -1567,130 +1614,163 @@
 			if (headers === null || headers === undefined) {
 				headers = ui.owner.options.columns;
 			}
-            // Prepare the column sort directions map.
+            /*  Prepare the column sort directions map.*/
             appliedColumnSortDirectionsMap = {};
             $.each(this._tableView.appliedColumnSortDirections(), function (ind, csd) {
-                appliedColumnSortDirectionsMap[csd.tupleIndex] = csd.sortDirection;
+                appliedColumnSortDirectionsMap[ csd.tupleIndex ] = csd.sortDirection;
             });
-            // Traverse the headers.
+            /*  Traverse the headers.*/
             this._processHeaderMarkupRecursive(
-                this.grid().element[0].id,
+                this.grid().element[ 0 ].id,
                 headers,
                 appliedColumnSortDirectionsMap,
                 this._tableView.appliedSortDirectionsMap()
             );
-            // Prepare for the extra cells.
+            /*  Prepare for the extra cells.*/
             first = table.find("tr").first();
             firstParent = first.parent();
-            // Calculate the row and column spans.
-            rowsCellColSpan = this._rowsMatrix.length > 0 ? this._rowsMatrix[0].length : 1;
+            /*  Calculate the row and column spans.*/
+            rowsCellColSpan = this._rowsMatrix.length > 0 ? this._rowsMatrix[ 0 ].length : 1;
             rowsCellRowSpan = this._maxLevel;
             columnsCellColSpan = ui.owner.options.columns.length;
             filtersCellColSpan = rowsCellColSpan + columnsCellColSpan;
-            if (table.find(".ui-igpivot-droparea[data-role=rows], .ui-igpivot-droparea[data-role=columns], .ui-igpivot-droparea[data-role=measures], .ui-igpivot-droparea[data-role=filters]").length === 0) {
+            if (table.find(".ui-igpivot-droparea[data-role=rows], " +
+							".ui-igpivot-droparea[data-role=columns], " +
+							".ui-igpivot-droparea[data-role=measures], " +
+							".ui-igpivot-droparea[data-role=filters]").length === 0) {
                 droppableOptions = this._createDropAreaOptions();
-                // Rows
+                /*  Rows*/
                 if (!this.options.hideRowsDropArea) {
-                    header = $("<th id='" + id + "_rows' rowSpan='" + rowsCellRowSpan + "' colSpan='" + rowsCellColSpan + "' data-skip='true' class='" + this.css.dropAreaHeader + "'></th>").prependTo(first);
+                    header = $("<th id='" + id + "_rows' rowSpan='" + rowsCellRowSpan +
+								"' colSpan='" + rowsCellColSpan + "' data-skip='true' class='" +
+								this.css.dropAreaHeader + "'></th>")
+							.prependTo(first);
 
-                    // N.A. - Fix for bug #130370.
-                    // The following line sets the height of the header explicitly
-                    // so all its children with height 100% will resize to fit the
-                    // available height.
+                    /*  N.A. - Fix for bug #130370.*/
+                    /*  The following line sets the height of the header explicitly*/
+                    /*  so all its children with height 100% will resize to fit the*/
+                    /*  available height.*/
                     header.height(header.height());
 
-                    dropArea = $("<ul data-role='rows' class='" + this.css.dropArea + "'></ul>").appendTo(header);
+                    dropArea = $("<ul data-role='rows' class='" + this.css.dropArea + "'></ul>")
+								.appendTo(header);
                     if (!this.options.disableRowsDropArea/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
                         dropArea.droppable(droppableOptions);
                     }
                 } else {
-                    $("<th rowSpan='" + rowsCellRowSpan + "' colSpan='" + rowsCellColSpan + "' data-skip='true' class='ui-iggrid-header ui-widget-header'></th>").prependTo(first);
+                    $("<th rowSpan='" + rowsCellRowSpan + "' colSpan='" +
+						rowsCellColSpan + "' data-skip='true' class='ui-iggrid-header ui-widget-header'></th>")
+					.prependTo(first);
                 }
                 if (!this.options.hideColumnsDropArea || !this.options.hideMeasuresDropArea) {
                     row = $("<tr></tr>").prependTo(firstParent);
                 }
-                // Columns
+                /*  Columns*/
                 if (!this.options.hideColumnsDropArea) {
-                    header = $("<th id='" + id + "_columns' rowSpan='1' colSpan='" + columnsCellColSpan + "' data-skip='true' class='" + this.css.dropAreaHeader + "'></th>").prependTo(row);
-                    dropArea = $("<ul data-role='columns' class='" + this.css.dropArea + "'></ul>").appendTo(header);
+                    header = $("<th id='" + id + "_columns' rowSpan='1' colSpan='" +
+								columnsCellColSpan + "' data-skip='true' class='" +
+								this.css.dropAreaHeader + "'></th>")
+							.prependTo(row);
+                    dropArea = $("<ul data-role='columns' class='" +
+									this.css.dropArea + "'></ul>").appendTo(header);
                     if (!this.options.disableColumnsDropArea/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
                         dropArea.droppable(droppableOptions);
                         if ($("#" + id + "_columns_overlay").length < 1) {
-                            $("<div id='" + id + "_columns_overlay' data-role='columns' class='" + this.css.overlayDropArea + " ui-igpivot-droparea ui-droppable'></div>")
-                                .appendTo(this.element)
-                                .droppable(droppableOptions);
+                            $("<div id='" + id + "_columns_overlay' data-role='columns' class='" +
+								this.css.overlayDropArea + " ui-igpivot-droparea ui-droppable'></div>")
+                            .appendTo(this.element)
+                            .droppable(droppableOptions);
                         }
                     }
                 } else if (!this.options.hideMeasuresDropArea) {
-                    $("<th rowSpan='1' colSpan='" + columnsCellColSpan + "' data-skip='true' class='ui-iggrid-header ui-widget-header'></th>").prependTo(row);
+                    $("<th rowSpan='1' colSpan='" + columnsCellColSpan +
+						"' data-skip='true' class='ui-iggrid-header ui-widget-header'></th>")
+					.prependTo(row);
                 }
-                // Measures
+                /*  Measures*/
                 if (!this.options.hideMeasuresDropArea) {
-                    header = $("<th id='" + id + "_measures' rowSpan='1' colSpan='" + rowsCellColSpan + "' data-skip='true' class='" + this.css.dropAreaHeader + "'></th>").prependTo(row);
-                    dropArea = $("<ul data-role='measures' class='" + this.css.dropArea + "'></ul>").appendTo(header);
+                    header = $("<th id='" + id + "_measures' rowSpan='1' colSpan='" +
+								rowsCellColSpan + "' data-skip='true' class='" +
+								this.css.dropAreaHeader + "'></th>").prependTo(row);
+                    dropArea = $("<ul data-role='measures' class='" +
+								this.css.dropArea + "'></ul>").appendTo(header);
                     if (!this.options.disableMeasuresDropArea/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
                         dropArea.droppable(droppableOptions);
                     }
                 } else if (!this.options.hideColumnsDropArea) {
-                    $("<th rowSpan='1' colSpan='" + rowsCellColSpan + "' data-skip='true' class='ui-iggrid-header ui-widget-header'></th>").prependTo(row);
+					$("<th rowSpan='1' colSpan='" + rowsCellColSpan +
+						"' data-skip='true' class='ui-iggrid-header ui-widget-header'></th>")
+					.prependTo(row);
                 }
-                // Filters
+                /*  Filters*/
                 if (!this.options.hideFiltersDropArea) {
                     row = $("<tr></tr>").prependTo(firstParent);
-                    header = $("<th id='" + id + "_filters' rowSpan='1' colSpan='" + filtersCellColSpan + "' data-skip='true' class='" + this.css.dropAreaHeader + "'></th>").prependTo(row);
-                    dropArea = $("<ul data-role='filters' class='" + this.css.dropArea + "'></ul>").appendTo(header);
+                    header = $("<th id='" + id + "_filters' rowSpan='1' colSpan='" +
+								filtersCellColSpan + "' data-skip='true' class='" +
+								this.css.dropAreaHeader + "'></th>").prependTo(row);
+                    dropArea = $("<ul data-role='filters' class='" +
+									this.css.dropArea + "'></ul>").appendTo(header);
                     if (!this.options.disableFiltersDropArea/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
                         dropArea.droppable(droppableOptions);
                     }
                 }
             } else {
-                // Rows
-                $("#" + id + "_rows").attr("rowSpan", rowsCellRowSpan).attr("colSpan", rowsCellColSpan);
-                // Columns
-                $("#" + id + "_columns").attr("rowSpan", 1).attr("colSpan", columnsCellColSpan);
-                // Measures
-                $("#" + id + "_measures").attr("rowSpan", 1).attr("colSpan", rowsCellColSpan);
-                // Filters
-                $("#" + id + "_fiters").attr("rowSpan", 1).attr("colSpan", filtersCellColSpan);
+                /*  Rows*/
+                $("#" + id + "_rows")
+					.attr("rowSpan", rowsCellRowSpan)
+					.attr("colSpan", rowsCellColSpan);
+                /*  Columns*/
+                $("#" + id + "_columns")
+					.attr("rowSpan", 1)
+					.attr("colSpan", columnsCellColSpan);
+                /*  Measures*/
+                $("#" + id + "_measures")
+					.attr("rowSpan", 1)
+					.attr("colSpan", rowsCellColSpan);
+                /*  Filters*/
+                $("#" + id + "_fiters")
+					.attr("rowSpan", 1)
+					.attr("colSpan", filtersCellColSpan);
             }
-            // Find the COLGROUPs
+            /*  Find the COLGROUPs*/
             colgroup = table.find("colgroup");
-            // If the grid is rendered using one table element, there will be no COLGROUP element.
+            /*  If the grid is rendered using one table element, there will be no COLGROUP element.*/
             if (colgroup.length === 0) {
-                // Add COL elements if the grid was rendered without them.
-                // Determine the number of COL elements that need to be added.
+                /*  Add COL elements if the grid was rendered without them.*/
+                /*  Determine the number of COL elements that need to be added.*/
                 if (this.grid()._isMultiColumnGrid) {
-                    // If the grid has multi column headers (there is an actual hierarchy in the headers),
-                    // count all leaf headers - they have the attribute 'data-isheadercell'.
+                    /*  If the grid has multi column headers (there is an actual hierarchy in the headers),*/
+                    /*  count all leaf headers - they have the attribute 'data-isheadercell'.*/
                     length = table.find("th[data-isheadercell]").length;
                 } else {
-                    // Even if the grid has the multi column headers feature enabled,
-                    // if the specified columns don't have an actual hierarchy,
-                    // the grid will have _isMultiColumnHeader set to false and
-                    // there will be no leaf headers with 'data-isheadercell'.
-                    // In this case the headers are a flat list.
+                    /*  Even if the grid has the multi column headers feature enabled,*/
+                    /*  if the specified columns don't have an actual hierarchy,*/
+                    /*  the grid will have _isMultiColumnHeader set to false and*/
+                    /*  there will be no leaf headers with 'data-isheadercell'.*/
+                    /*  In this case the headers are a flat list.*/
                     length = headers.length;
                 }
-                // Create the COLGROUP and fill it with COL elements.
+                /*  Create the COLGROUP and fill it with COL elements.*/
                 colgroup = "<colgroup>";
                 for (i = 0; i < length; i++) {
                     colgroup += "<col></col>";
                 }
                 colgroup += "</colgroup>";
-                // Add the COLGROUP to the headers table.
+                /*  Add the COLGROUP to the headers table.*/
                 colgroup = $(colgroup).prependTo(table);
             }
-			// Add extra col elements.
-			// Set the extra COL elements to the grid's table, based on the value of rowsMatrix.length
+			/*  Add extra col elements.*/
+			/*  Set the extra COL elements to the grid's table, based on the value of rowsMatrix.length*/
 			this._renderExtraColInColgroup(colgroup);
-            // Moved this event binding to the _onDataRendered function - bug 138842.
-            //table.find("span[data-expand]").bind("click", function (evt) {
-            //    $this._onToggleTupleMember(evt);
-            //    return false;
-            //});
+            /*  Moved this event binding to the _onDataRendered function - bug 138842.*/
+            /* table.find("span[data-expand]").bind("click", function (evt) {*/
+            /*     $this._onToggleTupleMember(evt);*/
+            /*     return false;*/
+            /* });*/
             if (this.options.allowSorting) {
                 sortableHeaders = table.find(".ui-igpivotgrid-header[data-sort]");
-                sortableHeaders.children(".ui-iggrid-headertext,.ui-iggrid-sortindicator").bind("click", function (evt) {
+                sortableHeaders.children(".ui-iggrid-headertext,.ui-iggrid-sortindicator")
+					.bind("click", function (evt) {
                     $this._onSort(evt);
                 });
                 sortableHeaders.filter("[data-axis='empty_axis']").bind("click", function (evt) {
@@ -1698,11 +1778,13 @@
                 });
             }
             if (this.options.allowHeaderColumnsSorting) {
-                table.find(".ui-igpivotgrid-header[data-sortheader]").children(".ui-iggrid-headertext,.ui-iggrid-sortindicator").bind("click", function (evt) {
+                table.find(".ui-igpivotgrid-header[data-sortheader]")
+					.children(".ui-iggrid-headertext,.ui-iggrid-sortindicator")
+					.bind("click", function (evt) {
                     $this._onSortHeader(evt);
                 });
             }
-            // Fill the drop areas with metadata elements.
+            /*  Fill the drop areas with metadata elements.*/
             if (!this.options.hideFiltersDropArea) {
                 this._fillDropArea("#" + id + "_filters .ui-igpivot-droparea", dataSource.filters(),
                     this.options.disableFiltersDropArea, this.options.disableFiltersDropArea ?
@@ -1716,19 +1798,21 @@
                         $.ig.PivotGrid.locale.rowsHeader);
             }
             if (!this.options.hideColumnsDropArea) {
-                this._fillDropArea("#" + id + "_columns .ui-igpivot-droparea", dataSource.columnAxis(),
+                this._fillDropArea("#" + id + "_columns .ui-igpivot-droparea",
+					dataSource.columnAxis(),
                     this.options.disableColumnsDropArea, this.options.disableColumnsDropArea ?
                         $.ig.PivotGrid.locale.disabledColumnsHeader :
                         $.ig.PivotGrid.locale.columnsHeader);
             }
             if (!this.options.hideMeasuresDropArea) {
-                this._fillDropArea("#" + id + "_measures .ui-igpivot-droparea", dataSource.measures(),
+                this._fillDropArea("#" + id + "_measures .ui-igpivot-droparea",
+					dataSource.measures(),
                     this.options.disableMeasuresDropArea, this.options.disableMeasuresDropArea ?
                         $.ig.PivotGrid.locale.disabledMeasuresHeader :
                         $.ig.PivotGrid.locale.measuresHeader);
             }
             this._measureHeaders(headers);
-            // Attach to events in the headers table
+            /*  Attach to events in the headers table*/
             table.find("thead span.ui-iggrid-headerbutton.ui-icon").bind("click", function (evt) {
                 $this._onToggleTupleMember(evt);
                 return false;
@@ -1736,39 +1820,41 @@
             this._triggerPivotGridHeadersRendered(event, ui);
         },
         _renderPivotRecord: function (matrix, data, rowIndex) {
-            // Generate a TR and append it to the table.
+            /*  Generate a TR and append it to the table.*/
             var i, key = this.options.primaryKey, /*ar = this.options.accessibilityRendering, */temp,
                 grid = this, dstr = "", cols = this.options.columns, noVisibleColumns, str = "",
                 cellClass;
 
-            // Take into account any offset.
-            // A.T. TODO: refactor this so that the pivot grid doesn't know about paging.
-            // There are visualization (misalignment issues with this, so commenting for now)
-            // rowIndex += grid.dataSource.pageIndex() * grid.dataSource.pageSize();
+            /*  Take into account any offset.*/
+            /*  A.T. TODO: refactor this so that the pivot grid doesn't know about paging.*/
+            /*  There are visualization (misalignment issues with this, so commenting for now)*/
+            /*  rowIndex += grid.dataSource.pageIndex() * grid.dataSource.pageSize();*/
             dstr += "<tr";
             if (rowIndex % 2 !== 0 && this.options.alternateRowStyles) {
                 dstr += " class='" + grid.css.recordAltClass + "'";
             }
 			/*jshint -W106*/
+			/*jscs:disable*/
             if (!_aNull(key)) {
                 dstr += " data-id='" + this._kval_from_key(key, data) + "'";
             } else if (!_aNull(data.ig_pk)) {
-                dstr += " data-id='" + data.ig_pk + "'";
+				dstr += " data-id='" + data.ig_pk + "'";
             }
-        	/*jshint +W106*/
-            // Data index to which the row is bound.
+			/*jscs:enable*/
+			/*jshint +W106*/
+            /*  Data index to which the row is bound.*/
             if (this.options.virtualization && this.options.virtualizationMode === "continuous") {
                 dstr += " data-row-idx='" + rowIndex + "'";
             }
-            //if (ar) {
+            /* if (ar) {*/
 			dstr += " role='row'>";
-            // } else {
-                // dstr += ">";
-            // }
-            // var str = "", matrix = $this.element.data("igPivotGrid")._rowsMatrix;
-            for (i = 0; i < matrix[rowIndex].length; i++) {
-                if (matrix[rowIndex][i]) {
-                    str += matrix[rowIndex][i];
+            /*  } else {*/
+                /*  dstr += ">";*/
+            /*  }*/
+            /*  var str = "", matrix = $this.element.data("igPivotGrid")._rowsMatrix;*/
+            for (i = 0; i < matrix[ rowIndex ].length; i++) {
+                if (matrix[ rowIndex ][ i ]) {
+                    str += matrix[ rowIndex ][ i ];
                 }
             }
             if (str !== "") {
@@ -1776,30 +1862,34 @@
             }
             noVisibleColumns = true;
             $(cols).each(function (colIndex) {
-                if (cols[colIndex].hidden || cols[colIndex].fixed === true) {
+                if (cols[ colIndex ].hidden || cols[ colIndex ].fixed === true) {
                     return;
                 }
                 cellClass = false;
                 noVisibleColumns = false;
-                //if (ar) {
-				dstr += '<td role="gridcell" aria-describedby="' + grid.id() + '_' + this.key + '" tabindex="' + grid.options.tabIndex + '"';
-                // } else {
-                    // dstr += '<td';
-                // }
-                if (cols[colIndex].template && cols[colIndex].template.length) {
+                /* if (ar) {*/
+				dstr += "<td role='gridcell' aria-describedby='" +
+							grid.id() + "_" + this.key +
+							"' tabindex='" + grid.options.tabIndex + "'";
+                /*  } else {*/
+                    /*  dstr += '<td';*/
+                /*  }*/
+                if (cols[ colIndex ].template && cols[ colIndex ].template.length) {
                     temp = grid._renderTemplatedCell(data, this);
                     if (temp.indexOf("<td") === 0) {
                         dstr += temp.substring(3);
                     } else {
-                        dstr += '>' + temp;
+                        dstr += ">" + temp;
                         cellClass = true;
                     }
                     dstr = grid._editCellStyle(dstr, data, this.key, this, cellClass);
                 } else {
-                	dstr += grid._addCellStyle(data, this.key ? this.key : colIndex, cols[colIndex]) + '>' +
-						grid._renderCell(data[this.key ? this.key : colIndex], this, data);
+					dstr += grid._addCellStyle(data, this.key ?
+														this.key : colIndex,
+													cols[ colIndex ]) + ">" +
+						grid._renderCell(data[ this.key ? this.key : colIndex ], this, data);
                 }
-                dstr += '</td>';
+                dstr += "</td>";
             });
             if (noVisibleColumns) {
                 dstr += "<td role='gridcell'></td>";
@@ -1807,7 +1897,10 @@
             dstr += "</tr>";
             return dstr;
         },
-        _processHeaderMarkupRecursive: function (tableId, headers, columnSortDirectionsMap, levelSortDirectionsMap) {
+        _processHeaderMarkupRecursive: function (tableId,
+												headers,
+												columnSortDirectionsMap,
+												levelSortDirectionsMap) {
             var i, headerCell, expanded, expandable, sortDirection,
                 expandIcon, collapseIcon,
                 allowSorting, allowHeaderColumnsSorting,
@@ -1817,45 +1910,45 @@
             allowSorting = this.options.allowSorting;
             allowHeaderColumnsSorting = this.options.allowHeaderColumnsSorting;
             expandIcon = "<span data-expand='true' class='" + this.css.expandButton + "'/>";
-            collapseIcon = "<span data-expand='false' class='" + this.css.collapseButton + "'/>";
-            sortRowsAscendingIcon = "<span data-sort='asc' class='" + this.css.rowsAscending + "'/>";
-            sortRowsDescendingIcon = "<span data-sort='desc' class='" + this.css.rowsDescending + "'/>";
-            sortHeaderColumnsAscendingIcon = "<span data-sortheader='asc' class='" + this.css.headerColumnsAscending + "'></span>";
-            sortHeaderColumnsDescendingIcon = "<span data-sortheader='desc' class='" + this.css.headerColumnsDescending + "'></span>";
-
+            collapseIcon = "<span data-expand='false' class='" +
+								this.css.collapseButton + "'/>";
+            sortRowsAscendingIcon = "<span data-sort='asc' class='" +
+								this.css.rowsAscending + "'/>";
+            sortRowsDescendingIcon = "<span data-sort='desc' class='" +
+								this.css.rowsDescending + "'/>";
+            sortHeaderColumnsAscendingIcon = "<span data-sortheader='asc' class='" +
+								this.css.headerColumnsAscending + "'></span>";
+            sortHeaderColumnsDescendingIcon = "<span data-sortheader='desc' class='" +
+												this.css.headerColumnsDescending + "'></span>";
             for (i = 0; i < headers.length; i++) {
-                headerCell = $("#" + tableId + "_" + headers[i].key);
+                headerCell = $("#" + tableId + "_" + headers[ i ].key);
                 headerCell
                     .addClass(this.css.pivotGridHeader)
-                    .attr("data-axis", headers[i].axisName)
-                    .attr("data-member", headers[i].memberIndex)
-                    .attr("data-tuple", headers[i].tupleIndex);
-
-                if (headers[i].axisName !== this._const.emptyCell.axisName) {
-                    headerCell.attr("title", headers[i].headerText);
+                    .attr("data-axis", headers[ i ].axisName)
+                    .attr("data-member", headers[ i ].memberIndex)
+                    .attr("data-tuple", headers[ i ].tupleIndex);
+                if (headers[ i ].axisName !== this._const.emptyCell.axisName) {
+                    headerCell.attr("title", headers[ i ].headerText);
                 }
-
-                // if (headerCell.find("span[data-expand], span[data-sortheader]").length > 0) {
-                //     headerCell.find("span[data-expand], span[data-sortheader]").remove();
-                // }
-
-                if (this.options.compactColumnHeaders && headers[i].levelNumber > 0) {
-                    headerCell.css("padding-top", this.options.compactColumnHeaderIndentation * headers[i].levelNumber);
+                /*  if (headerCell.find("span[data-expand], span[data-sortheader]").length > 0) {*/
+                /*      headerCell.find("span[data-expand], span[data-sortheader]").remove();*/
+                /*  }*/
+                if (this.options.compactColumnHeaders && headers[ i ].levelNumber > 0) {
+                    headerCell.css("padding-top",
+						this.options.compactColumnHeaderIndentation * headers[ i ].levelNumber);
                 }
-
-                expandable = headers[i].expandable;
-                expanded = headers[i].expanded;
-
+                expandable = headers[ i ].expandable;
+                expanded = headers[ i ].expanded;
                 if (expandable && !expanded) {
                     $(expandIcon).insertBefore(headerCell.children(".ui-iggrid-headertext"));
                 } else if (expandable && expanded) {
                     $(collapseIcon).insertBefore(headerCell.children(".ui-iggrid-headertext"));
 
-                    sortDirection = levelSortDirectionsMap[headers[i].axisName];
+                    sortDirection = levelSortDirectionsMap[ headers[ i ].axisName ];
                     if (sortDirection) {
-                        sortDirection = sortDirection[headers[i].hierarchyNumber];
+                        sortDirection = sortDirection[ headers[ i ].hierarchyNumber ];
                         if (sortDirection) {
-                            sortDirection = sortDirection[headers[i].levelNumber];
+                            sortDirection = sortDirection[ headers[ i ].levelNumber ];
                         }
                     }
                     if (sortDirection === "ascending") {
@@ -1870,7 +1963,7 @@
                 }
 
                 if (!expandable || (expandable && !expanded)) {
-                    sortDirection = columnSortDirectionsMap[headers[i].tupleIndex];
+                    sortDirection = columnSortDirectionsMap[ headers[ i ].tupleIndex ];
                     if (sortDirection === "ascending") {
                         headerCell.attr("data-sort", "ascending");
                         $(sortRowsAscendingIcon).appendTo(headerCell);
@@ -1881,59 +1974,69 @@
                         headerCell.attr("data-sort", "");
                     }
                 }
-
-                // Process the header's children.
-                if (headers[i].group) {
-                    this._processHeaderMarkupRecursive(tableId, headers[i].group, columnSortDirectionsMap, levelSortDirectionsMap);
+                /*  Process the header's children.*/
+                if (headers[ i ].group) {
+                    this._processHeaderMarkupRecursive(tableId,
+														headers[ i ].group,
+														columnSortDirectionsMap,
+														levelSortDirectionsMap);
                 }
             }
         },
         _fillDropArea: function (dropAreaSelector, items, isDisabled, emptyMessage) {
             var dropArea = $(dropAreaSelector), i, length;
-
-            // Remove old items.
+            /*  Remove old items.*/
             dropArea.empty();
 
             if (items.length > 0) {
-                // Fill the drop are with items.
+                /*  Fill the drop are with items.*/
                 for (i = 0, length = items.length; i < length; i++) {
-                    this._createMetadataElement(items[i], isDisabled, "appendTo", dropArea);
+                    this._createMetadataElement(items[ i ], isDisabled, "appendTo", dropArea);
                 }
             } else {
                 dropArea.text(emptyMessage);
             }
         },
         _measureHeaders: function (headers) {
-            var $this = this, id = this.element.attr("id"), grid = this.grid(), table = grid.headersTable(),
-                extraColsCount, extraColsWidth, maxWidth, header, measureTh, colsWidth, areaWrapper;
-
-            extraColsCount = this._rowsMatrix.length > 0 ? this._rowsMatrix[0].length : 1;
-
+            var $this = this, id = this.element.attr("id"), grid = this.grid(),
+				table = grid.headersTable(), extraColsCount, extraColsWidth,
+				maxWidth, header, measureTh, colsWidth, areaWrapper;
+            extraColsCount = this._rowsMatrix.length > 0 ? this._rowsMatrix[ 0 ].length : 1;
             if (this.options.defaultRowHeaderWidth) {
-                // Set the user's row header width to all extra columns.
-                table.find("col:lt(" + extraColsCount + ")").width(this.options.defaultRowHeaderWidth);
-                // Measure all drop areas and see if they need scrolls.
+                /*  Set the user's row header width to all extra columns.*/
+                table.find("col:lt(" + extraColsCount + ")")
+					.width(this.options.defaultRowHeaderWidth);
+                /*  Measure all drop areas and see if they need scrolls.*/
                 if (!$.ig.util.isTouchDevice()) {
-                    table.find(".ui-igpivot-droparea[data-role=rows], .ui-igpivot-droparea[data-role=columns], .ui-igpivot-droparea[data-role=measures], .ui-igpivot-droparea[data-role=filters]")
-                        .each(function () { $this._measureDropArea($(this)); });
+                    table.find(".ui-igpivot-droparea[data-role=rows], " +
+								".ui-igpivot-droparea[data-role=columns], .ui-igpivot-droparea[data-role=measures], " +
+								".ui-igpivot-droparea[data-role=filters]")
+						.each(function () { $this._measureDropArea($(this)); });
                 } else {
-                    table.find(".ui-igpivot-droparea[data-role=rows], .ui-igpivot-droparea[data-role=columns], .ui-igpivot-droparea[data-role=measures], .ui-igpivot-droparea[data-role=filters]").each(function (ind, el) {
-                    	// Wrap the drop area with a DIV and make it an igScroll.
-                    	areaWrapper = $("<div id='" + $(el).attr("data-role") + "_wrapper' style='overflow: hidden;'></div>")
+                    table.find(".ui-igpivot-droparea[data-role=rows], " +
+							".ui-igpivot-droparea[data-role=columns], .ui-igpivot-droparea[data-role=measures], " +
+							".ui-igpivot-droparea[data-role=filters]")
+						.each(function (ind, el) {
+						/*  Wrap the drop area with a DIV and make it an igScroll.*/
+						areaWrapper = $("<div id='" + $(el).attr("data-role") +
+										"_wrapper' style='overflow: hidden;'></div>")
 										.css("width", $(el).width() + "px")
 										.css("height", $(el).height() + "px");
-                    	$(el).wrap(areaWrapper).parent("div").igScroll();
+						$(el).wrap(areaWrapper).parent("div").igScroll();
                     });
                 }
                 extraColsWidth = this.options.defaultRowHeaderWidth * extraColsCount;
             } else {
-                // Find the greater width between the filters and rows drop areas.
+                /*  Find the greater width between the filters and rows drop areas.*/
                 maxWidth = 0;
                 table.find("#" + id + "_measures, #" + id + "_rows").each(function (ind, el) {
                     var clone, parent;
                     clone = $(el).clone(false);
-                    clone.children(".ui-igpivot-droparea").append("<li class='" + $this.css.insertItem + "'></li>");
-                    parent = $("<div class='ui-widget ui-widget-header ui-iggrid ui-igpivotgrid'></div>").append(clone).css({
+                    clone.children(".ui-igpivot-droparea")
+						.append("<li class='" + $this.css.insertItem + "'></li>");
+                    parent =
+						$("<div class='ui-widget ui-widget-header ui-iggrid ui-igpivotgrid'></div>")
+						.append(clone).css({
                         "position": "absolute",
                         "visibility": "hidden",
                         "height": "auto",
@@ -1946,20 +2049,23 @@
                     maxWidth = Math.max(maxWidth, parent.outerWidth(true));
                     parent.remove();
                 });
-                // Distribute the width between the extra columns.
-                table.find("col:lt(" + extraColsCount + ")").width(Math.ceil(maxWidth / extraColsCount));
+                /*  Distribute the width between the extra columns.*/
+                table.find("col:lt(" + extraColsCount + ")")
+					.width(Math.ceil(maxWidth / extraColsCount));
                 extraColsWidth = maxWidth;
             }
 
-            // Measure the grid's headers if the grid is rendered using several tables.
+            /*  Measure the grid's headers if the grid is rendered using several tables.*/
             if (grid.options.defaultColumnWidth) {
                 table.find("col:gt(" + extraColsCount + ")").width(grid.options.defaultColumnWidth);
             } else {
-                // Get a header from the grid's table and use it to create an element,
-                // which will be used to measure the leaf headers.
+                /*  Get a header from the grid's table and use it to create an element,*/
+                /*  which will be used to measure the leaf headers.*/
                 header = table.find("th:not(.ui-igpivot-dropareaheader):first");
-                // Prepare the measuring element.
-                measureTh = $("<th class='" + header.attr("class") + "' style='position:absolute;visibility:hidden;height:auto;width:auto;overflow:visible;text-overflow:clip;left:-1000px;top:-1000px;'></th>")
+                /*  Prepare the measuring element.*/
+                measureTh = $("<th class='" + header.attr("class") +
+						"' style='position:absolute;visibility:hidden;height:auto;width:auto;overflow:visible;" +
+									"text-overflow:clip;left:-1000px;top:-1000px;'></th>")
                     .css({
                         "font-family": header.css("fontFamily"),
                         "font-size": header.css("fontSize"),
@@ -1969,51 +2075,54 @@
                         "font-variant": header.css("fontVariant"),
                         "font-weight": header.css("fontWeight")
                     }).appendTo(document.body);
-                // Traverse and measure the headers.
+                /*  Traverse and measure the headers.*/
                 colsWidth = this._measureHeadersRecursive(
-                    this.grid().element[0].id,
+                    this.grid().element[ 0 ].id,
                     headers,
-                // Reuse the measure element for performance reasons.
+                /*  Reuse the measure element for performance reasons.*/
                     measureTh,
                     extraColsCount
                 );
-                // Remove the measuring element from the DOM.
+                /*  Remove the measuring element from the DOM.*/
                 measureTh.remove();
             }
-
-            if (table.find("col").length - extraColsCount === 1 || (extraColsWidth + colsWidth) < table.width()) {
-                // Set the width of the last column to auto so it can stretch to fill the remaining space.
+            if (table.find("col").length - extraColsCount === 1 ||
+				(extraColsWidth + colsWidth) < table.width()) {
+                /*  Set the width of the last column to auto so it can stretch to fill the remaining space.*/
                 table.find("col:last").width("auto");
             }
         },
         _measureHeadersRecursive: function (tableId, headers, measureTh, extraColsCount) {
             var i, headerCell, totalWidth, width;
             totalWidth = 0;
-            // Enumerate all headers.
+            /*  Enumerate all headers.*/
             for (i = 0; i < headers.length; i++) {
-                if (headers[i].axisName === this._const.emptyCell.axisName) {
-                    // N.A. - Fix for bug #135880.
+                if (headers[ i ].axisName === this._const.emptyCell.axisName) {
+                    /*  N.A. - Fix for bug #135880.*/
                     break;
                 }
 
-                headerCell = $("#" + tableId + "_" + headers[i].key);
-                // Process the header's children.
-                if (headers[i].group) {
-                    // Accumulate the widths of the child headers.
-                    totalWidth += this._measureHeadersRecursive(tableId, headers[i].group, measureTh, extraColsCount);
+                headerCell = $("#" + tableId + "_" + headers[ i ].key);
+                /*  Process the header's children.*/
+                if (headers[ i ].group) {
+                    /*  Accumulate the widths of the child headers.*/
+                    totalWidth += this._measureHeadersRecursive(tableId,
+															headers[ i ].group,
+															measureTh,
+															extraColsCount);
                 } else {
-                    // This header has no children - measure its desired width.
-                    // N.A. - Add 10 to prevent ellipsis when the sort indicator appears. Not sure why the ellipsis appears.
-                    width = measureTh.html(headerCell[0].innerHTML)[0].offsetWidth + 10;
+                    /*  This header has no children - measure its desired width.*/
+                    /*  N.A. - Add 10 to prevent ellipsis when the sort indicator appears. Not sure why the ellipsis appears.*/
+                    width = measureTh.html(headerCell[ 0 ].innerHTML)[ 0 ].offsetWidth + 10;
                     totalWidth += width;
-                    // Assign the desired width of the header to its corresponding col element.
+                    /*  Assign the desired width of the header to its corresponding col element.*/
                     this.grid().headersTable()
                         .find("col:eq(" + (headerCell.data("columnIndex") + extraColsCount) + ")")
                         .width(width);
-                    // Assign width to igGrid's column so that resizing works properly.
-                    // If there is no width set, a horizontal scroll will not appear when
-                    // the user resizes a column.
-                    headers[i].width = width;
+                    /*  Assign width to igGrid's column so that resizing works properly.*/
+                    /*  If there is no width set, a horizontal scroll will not appear when*/
+                    /*  the user resizes a column.*/
+                    headers[ i ].width = width;
                 }
             }
             return totalWidth;
@@ -2027,10 +2136,13 @@
             parent = dropArea.parent("th");
             id = parent.attr("id");
 
-            // N.A. - Fix for bug #134655.
+            /*  N.A. - Fix for bug #134655.*/
             parentClone = $(parent).clone(false);
-            parentClone.children(".ui-igpivot-droparea").append("<li class='" + $this.css.insertItem + "'></li>");
-            parentContainer = $("<div class='ui-widget ui-widget-header ui-iggrid ui-igpivotgrid'></div>").append(parentClone).css({
+            parentClone.children(".ui-igpivot-droparea")
+						.append("<li class='" + $this.css.insertItem + "'></li>");
+            parentContainer =
+				$("<div class='ui-widget ui-widget-header ui-iggrid ui-igpivotgrid'></div>")
+					.append(parentClone).css({
                 "position": "absolute",
                 "visibility": "hidden",
                 "height": "auto",
@@ -2041,7 +2153,7 @@
                 "top": "-1000px"
             }).appendTo(document.body);
 
-            // Determine if the drop are has items, which are not visible.
+            /*  Determine if the drop are has items, which are not visible.*/
             parentWidth = parent.width();
             if (parentContainer.find(".ui-igpivot-droparea").outerWidth(true) > parentWidth) {
                 dropArea.css({
@@ -2050,40 +2162,44 @@
                     "margin": 0,
                     "padding": 0
                 });
-                // Add the left scroll button.
-                scrollLeft = $("<span class='" + this.css.scrollButton + "'><a class='" + this.css.scrollLeft + "' /></span>")
+                /*  Add the left scroll button.*/
+                scrollLeft = $("<span class='" +
+								this.css.scrollButton + "'><a class='" +
+								this.css.scrollLeft + "' /></span>")
                     .insertBefore(dropArea);
-                // Add the right scroll button.
-                scrollRight = $("<span class='" + this.css.scrollButton + "'><a class='" + this.css.scrollRight + "' /></span>")
+                /*  Add the right scroll button.*/
+                scrollRight = $("<span class='" +
+									this.css.scrollButton + "'><a class='" +
+									this.css.scrollRight + "' /></span>")
                     .insertAfter(dropArea);
-                
-                if(0 === parentWidth) {
+                if (0 === parentWidth) {
                     dropArea.width("auto");
                 } else {
-                    dropArea.width(parentWidth - scrollLeft.outerWidth(true) - scrollRight.outerWidth(true));
+                    dropArea.width(parentWidth -
+									scrollLeft.outerWidth(true) -
+									scrollRight.outerWidth(true));
                 }
-
-                // Prepare the scroll bounds.
-                left = this._headerScrollOffsets[id] || 0;
+                /*  Prepare the scroll bounds.*/
+                left = this._headerScrollOffsets[ id ] || 0;
                 minLeft = 0;
-                maxLeft = dropArea[0].scrollWidth;
-                // Prepare a scroll function, which will be called to move the drop area.
+                maxLeft = dropArea[ 0 ].scrollWidth;
+                /*  Prepare a scroll function, which will be called to move the drop area.*/
                 scrollToLeft = function () {
-                    // Normalize left offset for the scrolling.
+                    /*  Normalize left offset for the scrolling.*/
                     if (left < minLeft) {
                         left = minLeft;
                     }
                     if (left > maxLeft) {
                         left = maxLeft;
                     }
-                    // Move the drop area.
-                    // dropArea.css("left", left);
+                    /*  Move the drop area.*/
+                    /*  dropArea.css("left", left);*/
                     dropArea.scrollLeft(left);
-                    $this._headerScrollOffsets[id] = left;
+                    $this._headerScrollOffsets[ id ] = left;
                 };
                 scrollToLeft();
-                // Handle the mouseover events of the scroll buttons.
-                // setInterval is used to call the scrollToLeft function and perform smooth scrolling.
+                /*  Handle the mouseover events of the scroll buttons.*/
+                /*  setInterval is used to call the scrollToLeft function and perform smooth scrolling.*/
                 mouseover = this._getEvent("mouseover");
                 mouseout = this._getEvent("mouseout");
                 scrollLeft.bind(mouseover, function () {
@@ -2099,34 +2215,33 @@
                     }, $this._const.hoverScrollInterval);
                 }).bind(mouseout, function () { clearInterval(timer); });
             } else {
-                // Remove the cached scroll offset for this drop area.
-                delete this._headerScrollOffsets[id];
+                /*  Remove the cached scroll offset for this drop area.*/
+                delete this._headerScrollOffsets[ id ];
             }
 
             parentContainer.remove();
         },
         _getKPIs: function (dataSource) {
-            var measures, kpi, kpiObject, KPIs = [], i;
+            var measures, kpi, kpiObject, KPIs = [  ], i;
 
             measures =  dataSource.measures();
             for (i = measures.length - 1; i >= 0; i--) {
                 kpiObject = {};
-            	/*jshint -W083*/
-                if("KpiMeasure" === measures[i].getType().typeName()) {
+				/*jshint -W083*/
+                if ("KpiMeasure" === measures[ i ].getType().typeName()) {
                     kpi = dataSource.getCoreElements(function(el) {
-                        return el.uniqueName() === measures[i].uniqueName();
+                        return el.uniqueName() === measures[ i ].uniqueName();
                     }, $.ig.KpiMeasure.prototype.getType());
                 }
-            	/*jshint +W083*/
+				/*jshint +W083*/
                 if (undefined !== kpi && 1 === kpi.length) {
-                    if (null !== kpi[0].graphic()) {
-                        kpiObject.name = kpi[0].caption();
-                        kpiObject.graphic = kpi[0].graphic();
+                    if (null !== kpi[ 0 ].graphic()) {
+                        kpiObject.name = kpi[ 0 ].caption();
+                        kpiObject.graphic = kpi[ 0 ].graphic();
                         KPIs.push(kpiObject);
                     }
                 }
             }
-
             return KPIs;
         },
         _getKPICells: function (KPIs, dataSource) {
@@ -2135,83 +2250,76 @@
 
             if (0 !== KPIs.length) {
                 if (1 === dataSource.measures().length) {
-                    KPIs[0].cells = $("." + this.css.pivotGrid + " td");
+                    KPIs[ 0 ].cells = $("." + this.css.pivotGrid + " td");
                 } else {
                     for (m = KPIs.length - 1; m >= 0; m--) {
-                        KPIs[m].cells = $();
+                        KPIs[ m ].cells = $();
                         headers = $();
-                        headers = headers.add("th.ui-igpivotgrid-header[title='" + KPIs[m].name + "']");
-
+                        headers = headers
+									.add("th.ui-igpivotgrid-header[title='" + KPIs[ m ].name + "']");
                         switch (dataSource.getMeasureListLocation()) {
                             case "rows":
                                 for (k = 0; k < headers.length; k++) {
                                     rowspan = parseInt(headers.eq(k).attr("rowspan"), 10);
                                     rows = headers.eq(k).parent();
-
                                     for (i = 0; i < rowspan; i++) {
-                                        for (j = 0; j < rows.find('td').length; j++) {
-                                            KPIs[m].cells = KPIs[m].cells.add(rows.find('td').eq(j)[0]);
+                                        for (j = 0; j < rows.find("td").length; j++) {
+                                            KPIs[ m ].cells = KPIs[ m ]
+																.cells
+																.add(rows.find("td").eq(j)[ 0 ]);
                                         }
-
                                         rows = rows.next();
                                     }
                                 }
-                                
                                 break;
                             case "columns":
                                 colspanOffset = 0;
-                                columnIndexes = [];
+                                columnIndexes = [  ];
                                 allColumns = headers.parent().find("th[data-skip!=true]");
-                                
                                 for (i = 0, j = 0; i < allColumns.length; i++) {
                                     colspanValue = parseInt(allColumns.eq(i).attr("colspan"), 10);
                                     colspan = isNaN(colspanValue) ? 1 : colspanValue;
 
-                                    if (allColumns.eq(i)[0] === headers.eq(j)[0]) {
+                                    if (allColumns.eq(i)[ 0 ] === headers.eq(j)[ 0 ]) {
                                         for (k = 0; k < colspan; k++) {
                                             columnIndexes.push(i + k + colspanOffset);
                                         }
-                                        
                                         j++;
                                     }
-
                                     colspanOffset += colspan > 1 ? colspan - 1 : 0;
                                 }
-
                                 allRows = $("." + this.css.pivotGrid + " tbody tr");
-                                rowCells = allRows.find('td');
+                                rowCells = allRows.find("td");
                                 for (i = 0; i < allRows.length; i++) {
                                     for (j = 0, k = 0; j < rowCells.length; j++) {
-                                        if (j === columnIndexes[k]) {
-                                            KPIs[m].cells = KPIs[m].cells.add(allRows.eq(i).find('td').eq(j)[0]);
+                                        if (j === columnIndexes[ k ]) {
+                                            KPIs[ m ].cells = KPIs[ m ]
+																.cells
+																.add(allRows.eq(i).find("td").eq(j)[ 0 ]);
                                             k++;
                                         }
                                     }
                                 }
-
                                 break;
                         }
                     }
                 }
-
                 return KPIs;
             }
-
-            return [];
+            return [  ];
         },
         _addKPIImages: function (KPIs) {
             var i, j, imgString, currentCell, val, x, y;
 
             for (i = 0; i < KPIs.length; i++) {
-                for (j = 0; j < KPIs[i].cells.length; j++) {
-                    currentCell = KPIs[i].cells.eq(j);
-                    //Cylinder, Faces, Gauge, None, ReversedGauge, ReversedStatusArrow, RoadSigns, Shapes
-                    //StandartdArrow, StatusArrow, Thermometer, ThreeStateImages, TrafficLight, VarianceArrow
+                for (j = 0; j < KPIs[ i ].cells.length; j++) {
+                    currentCell = KPIs[ i ].cells.eq(j);
+                    /* Cylinder, Faces, Gauge, None, ReversedGauge, ReversedStatusArrow, RoadSigns, Shapes*/
+                    /* StandartdArrow, StatusArrow, Thermometer, ThreeStateImages, TrafficLight, VarianceArrow*/
                     if (!isNaN(currentCell.text())) {
                         imgString = "<div class='ui-igpivotgrid-kpis'";
                         imgString += " title='" + currentCell.text() + "'";
                         imgString += " style='background-position: ";
-
                         val = parseFloat(currentCell.text());
                         if (0 < val) {
                             x = 0;
@@ -2220,8 +2328,7 @@
                         } else {
                             x = 16;
                         }
-
-                        switch (KPIs[i].graphic.toLowerCase()) {
+                        switch (KPIs[ i ].graphic.toLowerCase()) {
                             case "road signs":
                                 y = 0;
                                 break;
@@ -2259,10 +2366,9 @@
                                 y = 176;
                                 break;
                         }
-
                         imgString += "-" + x + "px -" + y + "px";
                         imgString += "'></div>";
-                        KPIs[i].cells.eq(j)[0].innerHTML = imgString;
+                        KPIs[ i ].cells.eq(j)[ 0 ].innerHTML = imgString;
                     }
                 }
             }
@@ -2271,11 +2377,10 @@
             var maxWidth = 0, childrenWidth, headers, headerChildren, rowsDropAreaWidth, row;
 
             if (this.options.height !== null) {
-                headers = grid.element.find('th');
+                headers = grid.element.find("th");
             } else {
                 headers = grid.headersTable().find("tbody th");
             }
-            
             headers.each(function() {
                 childrenWidth = parseInt($(this).css("border-right-width").replace("px", ""), 10);
 
@@ -2287,11 +2392,12 @@
 
                 maxWidth = maxWidth < childrenWidth ? childrenWidth : maxWidth;
             });
-
-            grid.headersTable().find("col").eq(0).width(maxWidth + headers.outerWidth() - headers.width());
-
-            //Adjust the width neccessary to display the row's dimensions
-            row = "#" + this.element[0].id + "_rows";
+            grid.headersTable()
+				.find("col")
+				.eq(0)
+				.width(maxWidth + headers.outerWidth() - headers.width());
+            /* Adjust the width neccessary to display the row's dimensions*/
+            row = "#" + this.element[ 0 ].id + "_rows";
             rowsDropAreaWidth = $(row).width() - (2 * $(row + " span").width());
             $(row + " ul").width(rowsDropAreaWidth);
         },
@@ -2300,8 +2406,10 @@
 				overlayDropAreaOptions = this._createDropAreaOptions(), dataSource = this._ds, headersCols,
 				colgroup, i, j, colAttributes, KPIs, headerCell, sortableItems, headerCells, headerItemCells;
 
-			// TFS 188134 - making the tree layout's row header auto-sizing respect the defaultRowHeaderWidth property
-			if ($this.options.rowHeadersLayout === "tree" && !$this.options.defaultRowHeaderWidth && this._ds.rowAxis().length !== 0) {
+			/*  TFS 188134 - making the tree layout's row header auto-sizing respect the defaultRowHeaderWidth property*/
+			if ($this.options.rowHeadersLayout === "tree" &&
+					!$this.options.defaultRowHeaderWidth &&
+					this._ds.rowAxis().length !== 0) {
 				$this._adjustRowHeadersWidth(grid);
 			}
 			if ("OlapXmlaDataSource" === dataSource.getType().typeName()) {
@@ -2310,7 +2418,7 @@
 				this._addKPIImages(KPIs, dataSource);
 			}
 			table.addClass(this.css.pivotGrid);
-			// Attach to events in the data table.
+			/*  Attach to events in the data table.*/
 			table.find("tbody th > span[data-expand]").bind("click", function (evt) {
 				$this._onToggleTupleMember(evt);
 				return false;
@@ -2319,26 +2427,27 @@
 				$this._onToggleTupleMember(evt);
 				return false;
 			});
-			// table.find("tbody th a.ui-igpivot-rowheaderlink").bind("click", function (evt) {
-			//		evt.preventDefault();
-			//		$this._onToggleTupleMember(evt);
-			//		return false;
-			// });
+			/*  table.find("tbody th a.ui-igpivot-rowheaderlink").bind("click", function (evt) {*/
+			/* 		evt.preventDefault();*/
+			/* 		$this._onToggleTupleMember(evt);*/
+			/* 		return false;*/
+			/*  });*/
 			if (this.options.allowHeaderRowsSorting) {
 				if (this.options.rowHeadersLayout === "tree") {
-					headerCell = "tbody th.ui-igpivotgrid-header[data-item-sortheader],tbody th.ui-igpivotgrid-header[data-sortheader]";
+					headerCell = "tbody th.ui-igpivotgrid-header[data-item-sortheader]," +
+									"tbody th.ui-igpivotgrid-header[data-sortheader]";
 					sortableItems = ".ui-iggrid-sortindicator";
 
 					headerItemCells = table.find(headerCell).find("span[data-item-expand]");
 					for (i = 0; i < headerItemCells.length; i++) {
-						if ($(headerItemCells[i]).data().itemExpand === false) {
+						if ($(headerItemCells[ i ]).data().itemExpand === false) {
 							sortableItems += ",.ui-iggrid-headertext:eq(" + i + ")";
 						}
 					}
 
 					headerCells = table.find(headerCell).find("span[data-expand]");
 					for (i = 0; i < headerCells.length; i++) {
-						if ($(headerCells[i]).data().expand === false) {
+						if ($(headerCells[ i ]).data().expand === false) {
 							sortableItems += ",.ui-igpivot-rowheaderlink:eq(" + i + ")";
 						}
 					}
@@ -2351,38 +2460,41 @@
 					$this._onSortHeader(evt);
 				});
 			}
-			// fixedHeaders will be true if the grid is rendered
-			// using two table elements.
+			/*  fixedHeaders will be true if the grid is rendered*/
+			/*  using two table elements.*/
 			if (grid.options.fixedHeaders) {
-				// Find the COLGROUPs
-				// MS TFS 143250
-				headersCols = grid.headersTable().find("colgroup").find('col');
+				/*  Find the COLGROUPs*/
+				/*  MS TFS 143250*/
+				headersCols = grid.headersTable().find("colgroup").find("col");
 				colgroup = table.find("colgroup");
-                
-				colgroup.empty(); 
-				for(i = 0; i < headersCols.length; i++) {
+				colgroup.empty();
+				for (i = 0; i < headersCols.length; i++) {
 					colgroup.append($("<col></col>"));
-					colAttributes = headersCols.eq(i)[0].attributes;
-					for(j = 0; j < colAttributes.length; j++) {
-						colgroup.find('col').eq(i).attr(colAttributes.item(j).name, colAttributes.item(j).value);
+					colAttributes = headersCols.eq(i)[ 0 ].attributes;
+					for (j = 0; j < colAttributes.length; j++) {
+						colgroup.find("col").eq(i).attr(colAttributes.item(j).name, colAttributes.item(j).value);
 					}
 				}
-				// Update the horizontal scrollbar for the grid.
+				/*  Update the horizontal scrollbar for the grid.*/
 				grid._setGridContentWidth(grid.headersTable().width());
-				// Scroll to the previous positions.
+				/*  Scroll to the previous positions.*/
 				grid.scrollContainer().scrollTop(this._gridScrollOffsets.top);
 				$("#" + id + "_hscroller").scrollLeft(this._gridScrollOffsets.left);
 			}
 			if (!this.options.disableRowsDropArea/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
 				if ($("#" + id + "_rows_overlay").length < 1) {
-					$("<div id='" + id + "_rows_overlay' data-role='rows' class='" + this.css.overlayDropArea + " ui-igpivot-droparea ui-droppable'></div>")
+					$("<div id='" + id + "_rows_overlay' data-role='rows' class='" +
+							this.css.overlayDropArea +
+							" ui-igpivot-droparea ui-droppable'></div>")
 					.appendTo(this.element)
 					.droppable(overlayDropAreaOptions);
 				}
 			}
 			if (!this.options.disableMeasuresDropArea/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
 				if ($("#" + id + "_measures_overlay").length < 1) {
-					$("<div id='" + id + "_measures_overlay' data-role='measures' class='" + this.css.overlayDropArea + " ui-igpivot-droparea ui-droppable'></div>")
+					$("<div id='" + id + "_measures_overlay' data-role='measures' class='" +
+									this.css.overlayDropArea +
+									" ui-igpivot-droparea ui-droppable'></div>")
 					.appendTo(this.element)
 					.droppable(overlayDropAreaOptions);
 				}
@@ -2420,34 +2532,34 @@
                 columnsProps,
                 measuresProps,
                 absoluteOffset;
-
-            // Get the position of the first column header.
+            /*  Get the position of the first column header.*/
             firstColumnHeaderPosition = headersTable.find("th[data-axis]:first").position();
-
-            // Calculate the height of the column header rows.
+            /*  Calculate the height of the column header rows.*/
             columnHeadersHeight = 0;
             if ($.ig.util.isFF) {
-                columnHeadersHeight = headersTable.find("tr[data-header-row], tr[data-mch-level]")[0].scrollHeight;
+                columnHeadersHeight = headersTable
+									.find("tr[data-header-row], tr[data-mch-level]")[ 0 ].scrollHeight;
             } else {
-                headersTable.find("tr[data-header-row], tr[data-mch-level]").each(function (ind, el) {
-                    columnHeadersHeight += el.scrollHeight;
-                });
+                headersTable
+						.find("tr[data-header-row], tr[data-mch-level]")
+						.each(function (ind, el) {
+							columnHeadersHeight += el.scrollHeight;
+						});
             }
-
-            // Position the columns overlay drop area.          
+            /*  Position the columns overlay drop area.          */
             if ((this.options.height !== null) || (this.options.width !== null)) {
-                containerId = this.element.attr('id');
-                container = $("#" + containerId + "_container").length === 1 ? $("#" + containerId + "_container") : $("#" + containerId + "_table_container");
+                containerId = this.element.attr("id");
+                container = $("#" + containerId + "_container").length === 1 ?
+								$("#" + containerId + "_container") :
+								$("#" + containerId + "_table_container");
                 containerParent = container.parent();
                 containerPosition = container.position();
             }
-
             if (this.options.height !== null) {
                 firstRowHeaderPosition = {
                     "top": this.grid().headersTable().height() + containerPosition.top,
                     "left": containerPosition.left
                 };
-
             } else if (this.options.width !== null) {
                 rowHeight = this.grid().headersTable().find("tr").eq(0).height();
                 if (this.grid().headersTable().find("tr[data-mch-level]").length === 0) {
@@ -2457,50 +2569,65 @@
                     };
                 } else {
                     firstRowHeaderPosition = {
-                        "top": (2 * rowHeight) + (this.grid().headersTable().find("tr[data-mch-level]").length * this.grid().headersTable().find("tr[data-mch-level]").eq(0).height()) + containerPosition.top,
+                        "top": (2 * rowHeight) +
+								(this.grid().headersTable().find("tr[data-mch-level]").length *
+									this.grid().headersTable().find("tr[data-mch-level]").eq(0).height()) +
+								containerPosition.top,
                         "left": containerPosition.left
                     };
                 }
             }
-
             if ((this.options.height !== null) || (this.options.width !== null)) {
-                columnsOverlayTop = firstColumnHeaderPosition.top + containerPosition.top + (2 * parseInt(containerParent.css("paddingTop")[0].replace("px", ""), 10));
+                columnsOverlayTop = firstColumnHeaderPosition.top + containerPosition.top +
+										(2 * parseInt(containerParent.css("paddingTop")[ 0 ].replace("px", ""), 10));
                 columnsOverlayLeft = firstColumnHeaderPosition.left + containerPosition.left;
-                rowsOverlayTop = firstRowHeaderPosition.top + (2 * parseInt(containerParent.css("paddingTop")[0].replace("px", ""), 10));
+                rowsOverlayTop = firstRowHeaderPosition.top +
+						(2 * parseInt(containerParent.css("paddingTop")[ 0 ].replace("px", ""), 10));
                 rowsOverlayLeft = firstRowHeaderPosition.left;
-
             } else {
-                firstRowHeaderPosition = this.grid().headersTable().find("tbody tr:first").position();
-                columnsOverlayTop = firstColumnHeaderPosition.top + headersTable.parent().parent().position().top; 
-                columnsOverlayLeft = firstColumnHeaderPosition.left + headersTable.parent().parent().position().left;
-                rowsOverlayTop = firstRowHeaderPosition.top + headersTable.parent().parent().position().top;
-                rowsOverlayLeft = firstRowHeaderPosition.left + headersTable.parent().parent().position().left;
+                firstRowHeaderPosition = this.grid().headersTable()
+										.find("tbody tr:first").position();
+                columnsOverlayTop = firstColumnHeaderPosition.top +
+									headersTable.parent().parent().position().top;
+                columnsOverlayLeft = firstColumnHeaderPosition.left +
+									headersTable.parent().parent().position().left;
+                rowsOverlayTop = firstRowHeaderPosition.top +
+									headersTable.parent().parent().position().top;
+                rowsOverlayLeft = firstRowHeaderPosition.left +
+									headersTable.parent().parent().position().left;
             }
- 
             if (this.options.hideRowsDropArea && this.options.hideColumnsDropArea &&
                 this.options.hideMeasuresDropArea && this.options.hideFiltersDropArea) {
                 firstRow = headersTable.find("tr").eq(0).find("th");
             } else {
                 firstRow = headersTable.find("tr").eq(1).find("th");
             }
-
             ht = firstRow.eq(1);
-            if (headersTable[0].scrollWidth <= this.element.width()) {
-                columnHeadersWidth = ht.width() + (2 * (parseInt(ht.css("paddingLeft")[0].substr(0), 10) + parseInt(ht.css("borderLeftWidth")[0].substr(0), 10)));
+            if (headersTable[ 0 ].scrollWidth <= this.element.width()) {
+                columnHeadersWidth = ht.width() +
+						(2 * (parseInt(ht.css("paddingLeft")[ 0 ].substr(0), 10) +
+								parseInt(ht.css("borderLeftWidth")[ 0 ].substr(0), 10)));
             } else {
-                columnHeadersWidth = ht.width() + (2 * (parseInt(ht.css("paddingLeft")[0].substr(0), 10) + parseInt(ht.css("borderLeftWidth")[0].substr(0), 10))) - (headersTable[0].scrollWidth - this.element.width());
+                columnHeadersWidth = ht.width() +
+							(2 * (parseInt(ht.css("paddingLeft")[ 0 ].substr(0), 10) +
+									parseInt(ht.css("borderLeftWidth")[ 0 ].substr(0), 10))) -
+							(headersTable[ 0 ].scrollWidth - this.element.width());
             }
-
-            // Get the width of the row headers.
+            /*  Get the width of the row headers.*/
             measuresArea = firstRow.eq(0);
-            dataTableHeight = this.element.height() - rowsOverlayTop > dataTable[0].scrollHeight ? dataTable[0].scrollHeight : this.element.height() - headersTable.height();
-            rowHeadersWidth = measuresArea.width() + (2 * (parseInt(measuresArea.css("paddingLeft")[0].replace("px", ""), 10) + parseInt(measuresArea.css("borderLeftWidth")[0].replace("px", ""), 10)));
-            if (headersTable[0].scrollWidth <= this.element.width()) {
-                measuresHeadersWidth = dataTable[0].scrollWidth - rowHeadersWidth;
+            dataTableHeight = this.element.height() - rowsOverlayTop > dataTable[ 0 ].scrollHeight ?
+										dataTable[ 0 ].scrollHeight :
+										this.element.height() - headersTable.height();
+            rowHeadersWidth = measuresArea.width() +
+								(2 * (parseInt(measuresArea.css("paddingLeft")[ 0 ].replace("px", ""), 10) +
+										parseInt(measuresArea.css("borderLeftWidth")[ 0 ].replace("px", ""), 10)));
+            if (headersTable[ 0 ].scrollWidth <= this.element.width()) {
+                measuresHeadersWidth = dataTable[ 0 ].scrollWidth - rowHeadersWidth;
             } else {
-                measuresHeadersWidth = dataTable[0].scrollWidth - rowHeadersWidth - (headersTable[0].scrollWidth - this.element.width());
+                measuresHeadersWidth = dataTable[ 0 ].scrollWidth -
+										rowHeadersWidth -
+										(headersTable[ 0 ].scrollWidth - this.element.width());
             }
-
             absoluteOffset = this._calculateOffset(this.element);
             rowsProps = {
                 "top": rowsOverlayTop + absoluteOffset.top,
@@ -2508,29 +2635,25 @@
                 "width": rowHeadersWidth,
                 "height": dataTableHeight
             };
-
             columnsProps = {
                 "top": columnsOverlayTop + absoluteOffset.top,
                 "left": rowHeadersWidth + absoluteOffset.left,
                 "width": columnHeadersWidth,
                 "height": columnHeadersHeight
             };
-
             measuresProps = {
                 "top": rowsOverlayTop + absoluteOffset.top,
                 "left": rowHeadersWidth + absoluteOffset.left,
                 "width": measuresHeadersWidth,
                 "height": dataTableHeight
             };
-
             $("#" + id + "_rows_overlay").css(rowsProps);
             $("#" + id + "_columns_overlay").css(columnsProps);
             $("#" + id + "_measures_overlay").css(measuresProps);
-
             headersTable.parent().parent().on(
                 "scroll",
-                { 
-                    table: headersTable, 
+                {
+                    table: headersTable,
                     id: id,
                     rowHeadersWidth: rowHeadersWidth,
                     columnHeadersWidth: columnHeadersWidth,
@@ -2544,7 +2667,7 @@
         _calculateOffset: function(jQueryObj) {
             var el = jQueryObj, offset = { top: 0, left: el.offset().left };
 
-            while (el[0].tagName && el.scrollParent()[0].firstChild.name !== "html") {
+            while (el[ 0 ].tagName && el.scrollParent()[ 0 ].firstChild.name !== "html") {
                 offset.top += el.scrollParent().scrollTop();
                 offset.left += el.scrollParent().scrollLeft();
 
@@ -2554,8 +2677,8 @@
             return offset;
         },
         _handlePivotGridScrolling: function(evt) {
-            var scrollTable = evt.data.table.parent().parent(), 
-                id = evt.data.id, 
+            var scrollTable = evt.data.table.parent().parent(),
+                id = evt.data.id,
                 offset = scrollTable.scrollLeft(),
                 rowHeadersWidth = evt.data.rowHeadersWidth,
                 columnHeadersWidth = evt.data.columnHeadersWidth,
@@ -2565,7 +2688,9 @@
 
             $("#" + id + "_columns_overlay").css({
                 "left": columnsOverlayLeft - (rowHeadersWidth > offset ? offset : rowHeadersWidth),
-                "width": rowHeadersWidth > offset ? columnHeadersWidth + offset : scrollTable.width()
+                "width": rowHeadersWidth > offset ?
+							columnHeadersWidth + offset :
+							scrollTable.width()
             });
 
             $("#" + id + "_rows_overlay").css({
@@ -2573,28 +2698,33 @@
             });
 
             $("#" + id + "_measures_overlay").css({
-                "left": rowsOverlayLeft + rowHeadersWidth - (rowHeadersWidth > offset ? offset : rowHeadersWidth),
-                "width": rowHeadersWidth > offset ? measuresHeadersWidth + offset : scrollTable.width()
+                "left": rowsOverlayLeft + rowHeadersWidth -
+						(rowHeadersWidth > offset ? offset : rowHeadersWidth),
+                "width": rowHeadersWidth > offset ?
+						measuresHeadersWidth + offset :
+						scrollTable.width()
             });
         },
         _updateDataSource: function (deferUpdateOverride) {
             this._updateGrid(false, deferUpdateOverride);
         },
         _shouldAppendToTarget: function (target, dragged) {
-            // Calculate the top of the dragged element and the drop target.
-            return target.offset().left + target.width() / 2 < dragged.offset.left + this._const.dragCursorAt.left;
+            /*  Calculate the top of the dragged element and the drop target.*/
+            return target.offset().left + target.width() / 2 <
+					dragged.offset.left + this._const.dragCursorAt.left;
         },
         _onToggleTupleMember: function (evt) {
             var $this = this, target = $(evt.target), header = target.closest("th"),
                 axisName, memberIndex, tupleIndex, expand,
                 noCancel;
 
-            // N.A. - Fix for bug #130737 - Control hangs on double click over expand/collapse button
-            if (!(this._ds.dataSource().measures().inner().count() > 1 && this.options.rowHeadersLayout === "tree" && this._ds.dataSource().measureListLocation() === 0) && 
-                (this._performsToggle || this._ds.isModified())) {
+            /*  N.A. - Fix for bug #130737 - Control hangs on double click over expand/collapse button*/
+            if (!(this._ds.dataSource().measures().inner().count() > 1 &&
+					this.options.rowHeadersLayout === "tree" &&
+					this._ds.dataSource().measureListLocation() === 0) &&
+				(this._performsToggle || this._ds.isModified())) {
                 return;
             }
-
             axisName = header.attr("data-axis");
             memberIndex = parseInt(header.attr("data-member"), 10);
             tupleIndex = parseInt(header.attr("data-tuple"), 10);
@@ -2606,35 +2736,42 @@
             }
 
             if (expand) {
-                noCancel = this._triggerTupleMemberExpanding(evt, axisName, memberIndex, tupleIndex);
+                noCancel = this._triggerTupleMemberExpanding(evt,
+															axisName,
+															memberIndex,
+															tupleIndex);
                 if (noCancel) {
                     this._ds.expandTupleMember(axisName, tupleIndex, memberIndex);
-                    // Set a flag for the toggle operation.
+                    /*  Set a flag for the toggle operation.*/
                     this._performsToggle = true;
                     this._updateGrid(false, true).done(function () {
                         $this._triggerTupleMemberExpanded(null, axisName, memberIndex, tupleIndex);
                     }).always(function () {
-                        // Reset the flag.
+                        /*  Reset the flag.*/
                         $this._performsToggle = false;
                     });
                 }
             } else {
-                noCancel = this._triggerTupleMemberCollapsing(evt, axisName, memberIndex, tupleIndex);
+                noCancel = this._triggerTupleMemberCollapsing(evt,
+															axisName,
+															memberIndex,
+															tupleIndex);
                 if (noCancel) {
                     this._ds.collapseTupleMember(axisName, tupleIndex, memberIndex);
-                    // Set a flag for the toggle operation.
+                    /*  Set a flag for the toggle operation.*/
                     this._performsToggle = true;
                     this._updateGrid(false, true).done(function () {
                         $this._triggerTupleMemberCollapsed(evt, axisName, memberIndex, tupleIndex);
                     }).always(function () {
-                        // Reset the flag.
+                        /*  Reset the flag.*/
                         $this._performsToggle = false;
                     });
                 }
             }
         },
         _onSort: function (evt) {
-            var $this = this, header = $(evt.target).closest("th"), axisName, tupleIndex, tupleIdentifier,
+            var $this = this, header = $(evt.target).closest("th"),
+				axisName, tupleIndex, tupleIdentifier,
                 axis, axes, tuple, memberNames,
                 columnSortDirections, columnSortDirection, levelSortDirections,
                 options, i, noCancel, en;
@@ -2642,61 +2779,57 @@
             if (this._ds.isModified()) {
                 return;
             }
-
             axisName = header.attr("data-axis");
             tupleIndex = parseInt(header.attr("data-tuple"), 10);
-
             if (axisName !== this._const.emptyCell.axisName) {
                 axes = this._ds.result().axes().__inner; //toArray();
                 for (i = 0; i < axes.length; i++) {
-                    if (axisName === axes[i].name()) {
-                        axis = axes[i];
+                    if (axisName === axes[ i ].name()) {
+                        axis = axes[ i ];
                         break;
                     }
                 }
-                // Return if no such axis exists.
+                /*  Return if no such axis exists.*/
                 if (!axis) {
                     return;
                 }
-                // Get the member names in the tuple.
+                /*  Get the member names in the tuple.*/
                 tuple = axis.tuples().item(tupleIndex);
-                memberNames = [];
+                memberNames = [  ];
 
                 en = tuple.members().getEnumerator();
                 while (en.moveNext()) {
                     memberNames.push(en.current().uniqueName());
                 }
 
-                // Join the names for easier comparison.
+                /*  Join the names for easier comparison.*/
                 tupleIdentifier = memberNames.join("|");
             } else {
                 memberNames = null;
                 tupleIdentifier = "";
             }
-
             columnSortDirections = this._tableView.columnSortDirections();
             for (i = 0; i < columnSortDirections.length; i++) {
-                // Find existing sort directions.
-                if ((columnSortDirections[i].memberNames && columnSortDirections[i].memberNames.join("|") === tupleIdentifier) ||
-						(columnSortDirections[i].tupleIndex === tupleIndex)) {
-                    columnSortDirection = columnSortDirections[i];
+                /*  Find existing sort directions.*/
+                if ((columnSortDirections[ i ].memberNames &&
+						columnSortDirections[ i ].memberNames.join("|") === tupleIdentifier) ||
+						(columnSortDirections[ i ].tupleIndex === tupleIndex)) {
+                    columnSortDirection = columnSortDirections[ i ];
                     break;
                 }
             }
-
             if (!evt.ctrlKey) {
-                columnSortDirections = [];
+                columnSortDirections = [  ];
             }
-
             if (columnSortDirection) {
-                // Alternate the existing level sort direction.
+                /*  Alternate the existing level sort direction.*/
 				columnSortDirection.sortDirection = columnSortDirection.sortDirection === "ascending" ?
 					"descending" : "ascending";
                 if (!evt.ctrlKey) {
                     columnSortDirections.push(columnSortDirection);
                 }
             } else {
-                // Create a new column sort direction.
+                /*  Create a new column sort direction.*/
                 columnSortDirection = {
                     memberNames: memberNames,
                     tupleIndex: tupleIndex,
@@ -2704,33 +2837,31 @@
                 };
                 columnSortDirections.push(columnSortDirection);
             }
-
             noCancel = this._triggerSorting(evt, columnSortDirections);
             if (noCancel) {
-                // Remove all level sort directions, which are in the row axis.
-                levelSortDirections = $.grep(this._tableView.levelSortDirections(), function (sortDirection) {
+                /*  Remove all level sort directions, which are in the row axis.*/
+                levelSortDirections = $.grep(this._tableView.levelSortDirections(),
+					function (sortDirection) {
                     var level, hierarchyName;
 
                     level = $this._ds.getCoreElement(function (l) {
                         return l.uniqueName() === sortDirection.levelUniqueName;
                     }, $.ig.Level.prototype.getType());
-
                     if (level) {
                         hierarchyName = level.hierarchyUniqueName();
-                        return $.grep($this._ds.rowAxis(), function (h) { return h.uniqueName() === hierarchyName; }).length === 0;
+                        return $.grep($this._ds.rowAxis(), function (h) {
+								return h.uniqueName() === hierarchyName; }).length === 0;
                     }
-
                     return false;
                 });
                 this._tableView.levelSortDirections(levelSortDirections);
-
                 this._tableView.columnSortDirections(columnSortDirections);
                 this._tableView.initialize();
-
                 options = this._configureOptions(this._ds);
                 this._renderGrid(options);
-
-                this._triggerSorted(evt, columnSortDirections, this._tableView.appliedColumnSortDirections());
+                this._triggerSorted(evt,
+						columnSortDirections,
+						this._tableView.appliedColumnSortDirections());
             }
         },
         _onSortHeader: function (evt) {
@@ -2747,19 +2878,20 @@
             tupleIndex = parseInt(header.attr("data-tuple"), 10);
             memberIndex = parseInt(header.attr("data-member"), 10);
 
-            if (!header.hasClass("ui-iggrid-multiheader-cell") && this.options.rowHeadersLayout === "tree" &&
-                ($(evt.target).hasClass("ui-iggrid-headertext") || $(evt.target).attr("data-sortheader"))) {
+            if (!header.hasClass("ui-iggrid-multiheader-cell") &&
+					this.options.rowHeadersLayout === "tree" &&
+                ($(evt.target).hasClass("ui-iggrid-headertext") ||
+					$(evt.target).attr("data-sortheader"))) {
                 memberIndex += 1;
             }
-
             axes = this._ds.result().axes().__inner; //toArray();
             for (i = 0; i < axes.length; i++) {
-                if (axisName === axes[i].name()) {
-                    axis = axes[i];
+                if (axisName === axes[ i ].name()) {
+                    axis = axes[ i ];
                     break;
                 }
             }
-            // Return if no such axis exists.
+            /*  Return if no such axis exists.*/
             if (!axis) {
                 return;
             }
@@ -2767,31 +2899,30 @@
             tuple = axis.tuples().item(tupleIndex);
             member = tuple.members().item(memberIndex);
             level = this._ds.getCoreElement(function (l) {
-                return l.hierarchyUniqueName() === member.hierarchyUniqueName() && l.depth() === member.depth() + 1;
+                return l.hierarchyUniqueName() === member.hierarchyUniqueName() &&
+						l.depth() === member.depth() + 1;
             }, $.ig.Level.prototype.getType());
-            // Return if no such level exists.
+            /*  Return if no such level exists.*/
             if (!level) {
                 return;
             }
-
             levelName = level.uniqueName();
-
             levelSortDirections = this._tableView.appliedLevelSortDirections();
             for (i = 0; i < levelSortDirections.length; i++) {
-                if (levelSortDirections[i].levelUniqueName === levelName) {
-                    levelSortDirection = levelSortDirections[i];
+                if (levelSortDirections[ i ].levelUniqueName === levelName) {
+                    levelSortDirection = levelSortDirections[ i ];
                     break;
                 }
             }
             if (levelSortDirection) {
-                // Alternate the existing level sort direction.
+                /*  Alternate the existing level sort direction.*/
 				levelSortDirection.sortDirection = levelSortDirection.sortDirection === "ascending" ?
 					"descending" : "ascending";
             } else {
-                // Create a new level sort direction.
+                /*  Create a new level sort direction.*/
                 levelSortDirection = {
                     levelUniqueName: levelName,
-                    // Not supported in 13.1
+                    /*  Not supported in 13.1*/
                     sortBehavior: this.options.defaultLevelSortBehavior,
                     sortDirection: this.options.firstLevelSortDirection
                 };
@@ -2800,20 +2931,21 @@
 
             noCancel = this._triggerHeadersSorting(evt, levelSortDirections);
             if (noCancel) {
-                // If the hierarchy of the level is on the row axis,
-                // clear all column sort directions.
+                /*  If the hierarchy of the level is on the row axis,*/
+                /* clear all column sort directions.*/
                 hierarchyName = level.hierarchyUniqueName();
-                if ($.grep(this._ds.rowAxis(), function (h) { return h.uniqueName() === hierarchyName; }).length > 0) {
-                    this._tableView.columnSortDirections([]);
+                if ($.grep(this._ds.rowAxis(), function (h) {
+						return h.uniqueName() === hierarchyName; })
+					.length > 0) {
+                    this._tableView.columnSortDirections([  ]);
                 }
-
                 this._tableView.levelSortDirections(levelSortDirections);
                 this._tableView.initialize();
-
                 options = this._configureOptions(this._ds);
                 this._renderGrid(options);
-
-                this._triggerHeadersSorted(evt, levelSortDirections, this._tableView.appliedLevelSortDirections());
+                this._triggerHeadersSorted(evt,
+											levelSortDirections,
+											this._tableView.appliedLevelSortDirections());
             }
         },
         expandTupleMember: function (tupleLocation, tupleIndex, memberIndex, shouldUpdate) {
@@ -2897,7 +3029,7 @@
             sortDirection: The direction of the sort - ascending or descending.
             returnType="array"
             */
-            return this._tableView ? this._tableView.appliedColumnSortDirections() : [];
+            return this._tableView ? this._tableView.appliedColumnSortDirections() : [  ];
         },
         appliedLevelSortDirections: function () {
             /* Returns an array with the applied level sort direction items, which were used for the sorting of the header cells. The returned array contains objects with the following properties:
@@ -2905,7 +3037,7 @@
             sortDirection: The direction of the header sort - ascending or descending.
             returnType="array"
             */
-            return this._tableView ? this._tableView.appliedLevelSortDirections() : [];
+            return this._tableView ? this._tableView.appliedLevelSortDirections() : [  ];
         },
         destroy: function () {
             /* destroy is part of the jQuery UI widget API and does the following:
@@ -2919,8 +3051,8 @@
             }
             $("#" + this.element.attr("id") + "_container_block").remove();
             this.element.removeClass(this.css.pivotGrid);
-            $(this._ds).unbind('initialized.pivotgrid' + this.timestamp);
-            $(this._ds).unbind('updated.pivotgrid' + this.timestamp);
+            $(this._ds).unbind("initialized.pivotgrid" + this.timestamp);
+            $(this._ds).unbind("updated.pivotgrid" + this.timestamp);
             $.Widget.prototype.destroy.call(this);
         },
         _triggerPivotGridHeadersRendered: function (evt, ui) {
