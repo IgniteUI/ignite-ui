@@ -1357,20 +1357,22 @@
 		_destroyAppointmentDialog: function () {
 			// TODO: implement it after igCheckboxEditor is working
 		},
-		_detachEvents: function () {
-			this._detachHeaderEventHandlers();
-			this._detachSchedulerEventHandlers();
-		},
 		destroy: function () {
 			/* Destroys the widget
 				```
 					$(".selector").%%WidgetName%%("destroy");
 				```
 			*/
-			this._detachEvents();
+			this._detachHeaderEventHandlers();
+			this._detachSchedulerEventHandlers();
+			this.element.removeAttr("class").removeAttr("style");
 			this._options.$calendar.datepicker("destroy");
 			this._destroyAppointmentDialog();
 			this._options.$scheduler.igSchedulerCore("destroy");
+			this.element.empty();
+			delete this._options;
+			$.Widget.prototype.destroy.apply(this, arguments);
+
 			return this;
 		},
 		todayButton: function () {
