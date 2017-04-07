@@ -18,7 +18,7 @@ $schedulerHeaderHeight: 70px;
 .ui-igscheduler-today-button,
 .ui-igscheduler-navigator {
   float: left;
-  margin: 19px 5px;
+  margin: 20px 5px;
   height: 30px;
   box-sizing: border-box;
 }
@@ -55,7 +55,6 @@ $schedulerHeaderHeight: 70px;
   border: 1px solid #ddd;
   background: #fff;
   color: #333;
-  cursor: pointer;
 }
 
 .ui-igscheduler-navigator-back-button:hover,
@@ -78,10 +77,13 @@ $schedulerHeaderHeight: 70px;
 .ui-igscheduler-navigator-date-range-button,
 .ui-igscheduler-navigator-disabled-date-range-button {
   height: 30px;
-  width: 160px;
+  line-height: 30px;
   text-align: center;
-  padding: 1px;
   box-sizing: border-box;
+  border: none;
+  &:hover {
+    border: none;
+  }
 }
 
 .ui-igscheduler-navigator-forward-button {
@@ -166,6 +168,13 @@ $schedulerHeaderHeight: 70px;
 
     }
   }
+  &:hover {
+    span {
+      &:after {
+        border-color: #333;
+      }
+    }
+  }
 }
 
 .ui-igscheduler-navigator-next-button {
@@ -197,13 +206,14 @@ $schedulerHeaderHeight: 70px;
 }
 
 .ui-igscheduler-core .ui-igscheduler-monthview-day-of-week-header {
-  padding: 2px;
+  padding: 5px 2px;
+  font-size: 14px;
 }
 
 .ui-igscheduler-core .ui-igscheduler-agendaview-day-header {
   padding: 10px !important;
   margin-bottom: 10px !important;
-  border-bottom-width: 1px;
+  border-bottom-width: 2px;
   border-bottom-style: solid;
   span {
     text-transform: capitalize;
@@ -221,7 +231,7 @@ $schedulerHeaderHeight: 70px;
 
 .ui-igscheduler-core .ui-igscheduler-monthview-week-header {
   font-size: .75em;
-  padding-right: 5px;
+  padding:0 5px;
 }
 
 #check {
@@ -326,6 +336,18 @@ $schedulerHeaderHeight: 70px;
   border-top-width: 1px;
 }
 
+.ui-igscheduler-navigator-previous-button {
+  float: left
+}
+
+.ui-igscheduler-navigator-next-button {
+  float: right
+}
+
+.ui-igscheduler-core .ui-igscheduler-agenda-appt-horizontal-separator {
+  margin: 10px 0;
+}
+
 @media screen and (max-width: 960px) {
   .ui-igscheduler-core .ui-igscheduler-agenda-appt-start-time,
   .ui-igscheduler-core .ui-igscheduler-agenda-appt-end-time,
@@ -339,7 +361,7 @@ $schedulerHeaderHeight: 70px;
   .ui-igscheduler-core .ui-igscheduler-monthview-day-leading,
   .ui-igscheduler-core .ui-igscheduler-monthview-day-trailing,
   .ui-igscheduler-core .ui-igscheduler-monthview-day-selected,
-  .ui-igscheduler-monthview-day-today{
+  .ui-igscheduler-monthview-day-today {
     font-size: 12px;
   }
 

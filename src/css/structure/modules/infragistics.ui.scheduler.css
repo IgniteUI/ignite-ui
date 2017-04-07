@@ -13,7 +13,7 @@
 .ui-igscheduler-today-button,
 .ui-igscheduler-navigator {
   float: left;
-  margin: 19px 5px;
+  margin: 20px 5px;
   height: 30px;
   box-sizing: border-box; }
 
@@ -46,8 +46,7 @@
   display: inline-block;
   border: 1px solid #ddd;
   background: #fff;
-  color: #333;
-  cursor: pointer; }
+  color: #333; }
 
 .ui-igscheduler-navigator-back-button:hover,
 .ui-igscheduler-navigator-date-range-button:hover,
@@ -66,10 +65,13 @@
 .ui-igscheduler-navigator-date-range-button,
 .ui-igscheduler-navigator-disabled-date-range-button {
   height: 30px;
-  width: 160px;
+  line-height: 30px;
   text-align: center;
-  padding: 1px;
-  box-sizing: border-box; }
+  box-sizing: border-box;
+  border: none; }
+  .ui-igscheduler-navigator-date-range-button:hover,
+  .ui-igscheduler-navigator-disabled-date-range-button:hover {
+    border: none; }
 
 .ui-igscheduler-navigator-forward-button {
   height: 30px;
@@ -143,6 +145,9 @@
       position: absolute;
       border-top: 2px solid #999;
       border-left: 2px solid #999; }
+  .ui-igscheduler-navigator-next-button:hover span:after,
+  .ui-igscheduler-navigator-previous-button:hover span:after {
+    border-color: #333; }
 
 .ui-igscheduler-navigator-next-button span:after {
   top: 16px;
@@ -163,12 +168,13 @@
   transition: all ease 224ms; }
 
 .ui-igscheduler-core .ui-igscheduler-monthview-day-of-week-header {
-  padding: 2px; }
+  padding: 5px 2px;
+  font-size: 14px; }
 
 .ui-igscheduler-core .ui-igscheduler-agendaview-day-header {
   padding: 10px !important;
   margin-bottom: 10px !important;
-  border-bottom-width: 1px;
+  border-bottom-width: 2px;
   border-bottom-style: solid; }
   .ui-igscheduler-core .ui-igscheduler-agendaview-day-header span {
     text-transform: capitalize; }
@@ -182,7 +188,7 @@
 
 .ui-igscheduler-core .ui-igscheduler-monthview-week-header {
   font-size: .75em;
-  padding-right: 5px; }
+  padding: 0 5px; }
 
 #check {
   display: none; }
@@ -257,6 +263,15 @@
 .ui-igscheduler-agendaview {
   border-top-style: solid;
   border-top-width: 1px; }
+
+.ui-igscheduler-navigator-previous-button {
+  float: left; }
+
+.ui-igscheduler-navigator-next-button {
+  float: right; }
+
+.ui-igscheduler-core .ui-igscheduler-agenda-appt-horizontal-separator {
+  margin: 10px 0; }
 
 @media screen and (max-width: 960px) {
   .ui-igscheduler-core .ui-igscheduler-agenda-appt-start-time span,

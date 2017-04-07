@@ -6074,14 +6074,14 @@ input.ui-igbutton {
 }
 
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected {
-  background-color: @accent2;
+  background-color: @accent1;
   color: #fff;
-  border-color: darken(@accent2, 15%);
+  border-color: darken(@accent1, 15%);
 }
 
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected:hover,
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected:active {
-  background-color: @accent2;
+  background-color: @accent1;
   color: #fff;
   cursor: default;
 }
@@ -6096,24 +6096,9 @@ input.ui-igbutton {
 
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-subject {
   color: #333;
-
 }
 
-.ui-igscheduler-navigator-previous-button {
-  float: left
-}
 
-.ui-igscheduler-navigator-next-button {
-  float: right
-}
-
-.ui-igscheduler-navigator-previous-button,
-.ui-igscheduler-navigator-next-button {
-  background: @igGray4;
-  &:hover {
-    background: @igGray3;
-  }
-}
 
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-location {
   color: @igGray9;
@@ -6125,12 +6110,16 @@ input.ui-igbutton {
 }
 
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-horizontal-separator {
-  background-color: @igGray4;
-  margin: 10px 0;
+  background-color: @igGray3;
+}
+
+.ui-igscheduler-monthview {
+  box-shadow: 1px 2px 15px @igGray6;
+  z-index: 1;
 }
 
 .ui-igscheduler-core .ui-igscheduler-monthview-day {
-  color: @accent2;
+  color: @igGray8;
 }
 
 .ui-igscheduler-core .ui-igscheduler-monthview-day-of-week-header {
@@ -6139,12 +6128,12 @@ input.ui-igbutton {
 }
 
 .ui-igscheduler-core .ui-igscheduler-monthview-day-horizontal-separator {
-  background-color: @igGray2;
+  background-color: @igGray3;
 }
 
 .ui-igscheduler-core .ui-igscheduler-monthview-day-selected {
   background-color: @igGray1;
-  color: @accent2;
+  color: @igGray8;
 }
 
 .ui-igscheduler-core .ui-igscheduler-monthview-day-today-indicator {
@@ -6153,7 +6142,7 @@ input.ui-igbutton {
 
 .ui-igscheduler-monthview-day-today {
   span {
-    color: @accent2;
+    color: @accent1;
   }
 }
 
@@ -6167,9 +6156,9 @@ input.ui-igbutton {
 }
 
 .ui-igscheduler-core .ui-igscheduler-monthview-month-header {
-  background-color: @accent2;
+  background-color: @accent1;
   color: white;
-  text-align: center;
+  text-align: center!important;
 }
 
 .ui-igscheduler-core .ui-igscheduler-monthview-week-header {
@@ -6190,7 +6179,7 @@ input.ui-igbutton {
 }
 
 .ui-igscheduler-selectall {
-  background-color: @accent2;
+  background-color: @accent1;
 }
 
 .ui-igscheduler-appointment-dialog-save-button,
