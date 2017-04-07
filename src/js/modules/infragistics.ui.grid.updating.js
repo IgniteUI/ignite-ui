@@ -5440,11 +5440,19 @@
 			}
 		},
 		_updateRow: function (rowId, updateObj, origObj, row) {
-			var t, autoCommit = this.grid.options.autoCommit;
+			var t, autoCommit = this.grid.options.autoCommit, i,
+				extendedObj, key, colLaytout = this.grid.options.columnLayouts;
 			origObj = origObj || this._getLatestValues(rowId);
 			row = row || this.grid.rowById(rowId);
 			/* update the data source */
-			t = this.grid.dataSource.updateRow(rowId, $.extend({}, origObj, updateObj), autoCommit);
+			extendedObj = $.extend({}, origObj, updateObj);
+			if (colLaytout) {
+				for (i = 0; i < colLaytout.length; i++) {
+					key = colLaytout[ i ].key;
+					delete extendedObj[ key ];
+				}
+			}
+			t = this.grid.dataSource.updateRow(rowId, extendedObj, autoCommit);
 			/* update the grid */
 			this._updateUIForTransaction(t, row);
 			/* M.H. 21 August 2015 Fix for bug 204837:
