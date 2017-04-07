@@ -398,36 +398,87 @@
 		},
 		events: {
 			/* igWidget events go here */
-			/* Event which is raised before rendering of the scheduler completes. */
-			rendering: "rendering",
-			/* Event which is raised after rendering of the scheduler completes. */
-			rendered: "rendered",
-			/* Event which is raised before the scheduler is bound to the data source */
+			/* Event which is raised before agenda view range is changed using previous and next buttons (fired only in Agenda View) */
+			agendaRangeChanging: "agendaRangeChanging",
+			/* Event which is raised before agenda view range is changed using previous and next buttons (fired only in Agenda View) */
+			agendaRangeChanged: "agendaRangeChanged",
+			/* Event which is raised before closing dialog window for adding/editing appointment */
+			appointmentClosing: "appointmentClosing",
+			/* Event which is raised after closing dialog window for adding/editing appointment */
+			appointmentClosed: "appointmentClosed",
+			/* Event which is raised before opening dialog window for adding/editing appointment */
+			appointmentOpening: "appointmentOpening",
+			/* Event which is raised after opening dialog window for adding/editing appointment */
+			appointmentOpened: "appointmentOpened",
+			/* cancel="true" Fired before the scheduler is bound to the data source.
+			```
+				//Bind
+				$(document).delegate(".selector", "igschedulerbinding", function (evt, ui) {
+					//return reference to igScheduler
+					ui.owner;
+				});
+
+				//Initialize
+				$(".selector").igScheduler({
+					dataBinding: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler performing databinding.
+			*/
 			dataBinding: "dataBinding",
-			/* Event which is raised after the scheduler is bound to the data source */
+			/* cancel="false" Fired after the scheduler is bound to a data source.
+			```
+				//Bind
+				$(document).delegate(".selector", "igschedulerdatabound", function (evt, ui) {
+					//return reference to igScheduler
+					ui.owner;
+					//return reference to the data the scheduler has been databound to.
+					TODO
+				});
+			
+				//Initialize
+				$(".selector").igScheduler({
+					dataBound: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler performing databinding.
+				eventArgument=TODO argType="object" Gets a reference to the data the scheduler has been databound to.
+			*/
 			dataBound: "dataBound",
-			/* Event which is raised before the view is changed, using the menu buttons. */
-			viewChanging: "viewChanging",
-			/* Event which is raised after the view is changed, using the menu buttons. */
-			viewChanged: "viewChanged",
 			/* Event which is raised when day is selected from the datepicker calendar */
 			daySelected: "daySelected",
 			/* Event which is raised before month is changed using previous and next buttons (fired only in Month View) */
 			monthChanging: "monthChanging",
 			/* Event which is raised after month is changed using previous and next buttons (fired only in Month View) */
-			monthChanged: "monthChanging",
-			/* Event which is raised before agenda view range is changed using previous and next buttons (fired only in Agenda View) */
-			agendaRangeChanging: "agendaRangeChanging",
-			/* Event which is raised before agenda view range is changed using previous and next buttons (fired only in Agenda View) */
-			agendaRangeChanged: "agendaRangeChanged",
-			/* Event which is raised before opening dialog window for adding/editing appointment */
-			appointmentOpening: "appointmentOpening",
-			/* Event which is raised after opening dialog window for adding/editing appointment */
-			appointmentOpened: "appointmentOpened",
-			/* Event which is raised before closing dialog window for adding/editing appointment */
-			appointmentClosing: "appointmentClosing",
-			/* Event which is raised after closing dialog window for adding/editing appointment */
-			appointmentClosed: "appointmentClosed"
+			monthChanged: "monthChanged",
+			/* cancel="false" Fired before rendering of the scheduler begins.
+			```
+				//Bind
+				$(document).delegate(".selector", "igschedulerrendering", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the data the scheduler is going to render.
+					TODO
+				});
+			
+				//Initialize
+				$(".selector").igScheduler({
+					rendering: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler performing rendering.
+				eventArgument=TODO argType="object" Gets a reference to the data the scheduler is going to render.
+			*/
+			rendering: "rendering",
+			/* Event which is raised after rendering of the scheduler completes. */
+			rendered: "rendered",
+			/* Event which is raised before the view is changed, using the menu buttons. */
+			viewChanging: "viewChanging",
+			/* Event which is raised after the view is changed, using the menu buttons. */
+			viewChanged: "viewChanged"
 		},
 		_createWidget: function (options) {
 			this._options = {
