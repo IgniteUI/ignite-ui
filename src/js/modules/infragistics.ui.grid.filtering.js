@@ -472,7 +472,7 @@
 								name : "Filtering",
 								columnSettings : [{
 									columnKey: "ProductNumber",
-									customConditions: [
+									customConditions: {
 										BE: {
 											labelText: "BE",
 											expressionText: "BE-####",
@@ -485,7 +485,7 @@
 											requireExpr: false,
 											filterFunc: filterProductNumber1
 										}
-									]
+									}
 								}]
 							}
 						]
