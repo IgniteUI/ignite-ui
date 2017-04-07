@@ -79,7 +79,7 @@
 		var testId_6 = "igGrid test 6: test columns collection - widths, types, dataKeyField, etc.";
 		var testId_7 = "igGrid test 7: test showHeader = false";
 		var testId_8 = "igGrid test 8: test fixedHeaders = false";
-		var testId_9 = "igGrid test 9: test headerCaption";
+		var testId_9 = "igGrid test 9: test headerCaption. Test dynamically setting caption.";
 		var testId_10 = "igGrid test 10: test tab index";
 		var testId_11 = "igGrid test 11: test accessibility rendering";
 		var testId_12 = "igGrid test 12: only height defined";
@@ -193,6 +193,57 @@
 			equal($("#" + gridId + "_container").outerWidth(), width, "Width of headers table should be 1000px");
 		}
 		$(function () {
+			module("Test caption", {
+			});
+			test("Horizontal scrollbar should be visible when width of the content is less than view port", function () {
+				var captionHtml = "<div>Products</div>", $caption;
+				createGrid({
+					fixedHeaders: false,
+					caption: captionHtml,
+					width: 450,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				$caption = $("#grid_caption");
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($caption.html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+			test("Test caption container when grid is with fixed header", function () {
+				var captionHtml = "<div>Products</div>", $caption;
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					width: 450,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				$caption = $("#grid_caption");
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($caption.html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+			test("Test caption container for grid without width and height", function () {
+				var captionHtml = "<div>Products</div>", $caption;
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					width: null,
+					height: null,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				$caption = $("#grid_caption");
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($caption.html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
 			module("Dynamically set width of the grid(implement task 219527 - test basic grid scenarios without any features)", {
 				setup: function () {
 
@@ -517,10 +568,13 @@
 				equal($("#northwindGrid1_scroll table thead tr").length, 1, "expected the thead to be inside the data table when fixedHeaders=false");
 			});
 
-			// test headerCaption set to some string
+			// test headerCaption set to some string/html
 			test(testId_9, function () {
+				var newCaptionHtml = "<div>Northwind OData</div>";
 				equal($("#northwindGrid1_caption").length, 1, "Expected the header caption element to be present in the northwindGrid1 grid");
 				equal($("#northwindGrid1_caption").text(), "Northwind OData", "header caption mismatch: expected Northwind OData");
+				$("#northwindGrid1").igGrid("option", "caption", newCaptionHtml);
+				equal($("#northwindGrid1_caption").html(), newCaptionHtml, "Set option caption - test setting HTML for caption element");
 			});
 
 			// test tab index

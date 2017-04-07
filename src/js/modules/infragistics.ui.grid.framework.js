@@ -73,8 +73,6 @@
 			"gridFooterTableClass": "ui-iggrid-footertable ui-widget-footer",
 			/* when fixed headers is enabled, this class is applied to the table that holds the footer elements */
 			"gridFooterClass": "",
-			/* when no headers are shown or fixed headers is false, the caption (if any) needs to be rendered in a separate table */
-			"gridCaptionTableClass": "ui-iggrid-captiontable",
 			/* classes applied to the element that's on top of the header that has some description */
 			"gridHeaderCaptionClass": "ui-iggrid-headercaption ui-widget-header ui-corner-top",
 			/* class applied to the TABLE's TBODY holding data records */
@@ -83,8 +81,6 @@
 			"gridScrollDivClass": "ui-iggrid-scrolldiv ui-widget-content",
 			/* classes applied to the scrolling div container when virtualization is enabled */
 			"gridVirtualScrollDivClass": "ui-iggrid-virtualscrolldiv",
-			/* classes applied to the grid footer caption contents */
-			"gridFooterCaptionClass": "ui-iggrid-footercaption",
 			/* classes applied to the deleted rows of grid before commit */
 			deletedRecord: "ui-iggrid-deletedrecord",
 			/* classes applied to the modified rows of grid before commit */
@@ -2278,7 +2274,7 @@
 					}
 				} else {
 					// L.A. 06 July 2012 Fixing bug #116158 Unable to change Caption dynamically at runtime
-					caption.text(value);
+					caption.html(value);
 				}
 			} else if (key === "alternateRowStyles") {
 				this._renderData();
@@ -3576,7 +3572,10 @@
 		},
 		/* returns the grid caption element (above the headers table) */
 		_caption: function () {
-			return this.container().find("caption");
+			if (!this._captionContainer || this._captionContainer.length === 0) {
+				this._captionContainer = this.container().find("#" + this.id() + "_caption");
+			}
+			return this._captionContainer;
 		},
 		_rootContainer: function () {
 			var rootElement;
@@ -5269,7 +5268,8 @@
 					this.element.addClass(this._isMultiRowGrid() ?
 						this.css.mrlGridTableClass : this.css.gridTableClass);
 					/* if (ar) { */
-					this.element.attr("aria-describedby", containerId);
+					this.element.attr("aria-describedby", _aNull(this.options.caption) ?
+															containerId : this.id() + "_caption");
 					/* } */
 					this._setContainerWidth(this.container());
 
@@ -5425,7 +5425,8 @@
 			/* dataContainer = $('#' + id); */
 			dataContainer = this.element.parent();
 			/* if (this.options.accessibilityRendering) { */
-			this.element.attr("aria-describedby", id);
+			this.element.attr("aria-describedby", _aNull(this.options.caption) ?
+												id : this.id() + "_caption");
 			/* } */
 			dataContainer.addClass(this.css.gridScrollDivClass)
 				.wrap("<div id=\"" + this.id() + "_container\"></div>");
@@ -11151,62 +11152,28 @@
 		},
 		/* Sync scroll containers */
 		_renderCaption: function () {
-			var colgroup, caption, tbl, scrollc;
-			if (this.options.caption !== null) {
-				if (this.container().find(".ui-iggrid-headercaption").length > 0) {
+			var scrollc = this.scrollContainer(), noCancel,
+				captionContainer, caption = this.options.caption;
+			if (!_aNull(caption)) {
+				if (this._caption().length > 0) {
 					return;
 				}
-				if (this.options.fixedHeaders === true && this.options.showHeader === true) {
-					colgroup = this.headersTable().children("colgroup").first();
-					if (colgroup.length === 0) {
-						caption = $("<caption></caption>").prependTo(this.headersTable());
-					} else {
-						//A.Y. Bug 91574. The colgroup should always be the first element of the table.
-						//If we already have a colgroup in the table we need to render the caption after it.
-						caption = $("<caption></caption>").insertAfter(colgroup);
-					}
-					caption.text(this.options.caption)
+				captionContainer = $("<div></div>");
+				noCancel = this._trigger(this.events.captionRendering, null, {
+														owner: this,
+														captionContainer: captionContainer
+				});
+				if (noCancel) {
+					captionContainer.prependTo(this.container());
+					captionContainer
+						.html(caption)
 						.attr("id", this.id() + "_caption")
 						.addClass(this.css.gridHeaderCaptionClass);
-				} else {
-					// M.H. 30 Jan 2014 Fix for bug #116158: Caption property cannot be set dynamically at runtime.
-					// it should be able to set properly caption even if paging header DOM element is rendered
-					scrollc = this.scrollContainer();
-					if (scrollc.length === 0) {
-						tbl = $("<table></table>").prependTo(this.container());
-					} else {
-						tbl = $("<table></table>").insertBefore(scrollc);
-					}
-					/* we need to render the caption in a separate table, which will
-					be a first child of grid"s container. otherwise won"t stick. also if
-					there are no headers, we need to have some table to put the caption in :) */
-					caption = $("<caption></caption>")
-						.appendTo(tbl.css("width", "100%")
-						.addClass(this.css.captionTable))
-						.text(this.options.caption)
-						.attr("id", this.id() + "_caption")
-						.addClass(this.css.gridHeaderCaptionClass);
+					this._trigger(this.events.captionRendered, null, {
+						owner: this,
+						captionContainer: captionContainer
+					});
 				}
-				caption.parent().css("margin", 0);
-			}
-		},
-		/* M.H. 22 Feb 2013 Fix for bug #133539: When the grid has vertical
-		scrollbar and caption fixing a column makes the headers misaligned. */
-		_renderFixedCaption: function () {
-			var colgroup, caption;
-			if (this.options.caption !== null) {
-				if (this.options.fixedHeaders === true && this.options.showHeader === true) {
-					colgroup = this.fixedHeadersTable().children("colgroup").first();
-					if (colgroup.length === 0) {
-						caption = $("<caption></caption>").prependTo(this.fixedHeadersTable());
-					} else {
-						caption = $("<caption></caption>").insertAfter(colgroup);
-					}
-					caption.css("white-space", "nowrap")
-						.text(this.options.caption).attr("id", this.id() + "_caption_fixed")
-						.addClass(this.css.gridHeaderCaptionClass);
-				}
-				caption.parent().css("margin", 0);
 			}
 		},
 		_createHeaderColumnMarkup: function (column, index) {
@@ -11429,7 +11396,7 @@
 						headerParent = $("<table id=\"" + id + "_headers\"></table>")
 							.prependTo(headerParent)
 							.addClass(this._isMultiRowGrid() ?
-							this.css.mrlGridHeaderTableClass : this.css.gridHeaderTableClass)
+								this.css.mrlGridHeaderTableClass : this.css.gridHeaderTableClass)
 							.attr("cellpadding", 0)
 							.attr("cellspacing", 0)
 							.attr("border", "0");
@@ -11442,6 +11409,9 @@
 								.css("white-space", "nowrap");
 							headerScrollDiv.addClass("ui-widget-header ui-helper-reset");
 							headerScrollDiv.append(headerParent);
+							if (headerScrollDiv.next().hasClass("ui-iggrid-headercaption")) {
+								headerScrollDiv.insertAfter(this._caption());
+							}
 						} else if (this.options.rowVirtualization === true) {
 							headerParent.addClass("ui-widget-header ui-helper-reset");
 						}
@@ -11554,6 +11524,7 @@
 					this._headerRenderCancel = true;
 				}
 			}
+			this._renderCaption();
 			/* M.H. 10 May 2012 Fix for bug #108221 - if headerRendering is called AND is
 			canceled then it should not be called internal event headerRenderedInternal */
 			/* if (this._headerRenderCancel !== true) { */

@@ -2173,8 +2173,6 @@
 				this._renderContainerInVirtGrid(this._containers.header.unfixedContainer.closest("tr"),
 																this._containers.header.unfixedTable,
 																"header");
-				/* M.H. 22 Feb 2013 Fix for bug #133539: When the grid has vertical scrollbar and caption fixing a column makes the headers misaligned. */
-				grid._renderFixedCaption();
 				/* render rows */
 				/* header <TR> */
 				html = this._getRowsHtml(this._containers.header.unfixedTable.children("thead"),
@@ -2286,8 +2284,6 @@
 																grid.headersTable(),
 																"header");
 					fixedHeaderContainer.prependTo($mainFixedContainer);
-					/* M.H. 22 Feb 2013 Fix for bug #133539: When the grid has vertical scrollbar and caption fixing a column makes the headers misaligned. */
-					grid._renderFixedCaption();
 				} else {
 					/* M.H. 4 Mar 2015 Fix for bug #189443: When columns are auto generated and heigth is not set fixing a column and data binding a grid causes a misalignment */
 					/* order of TBODY/TFOOT/THEAD should be the same in both fixed/unfixed tables */

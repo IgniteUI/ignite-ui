@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Option caption</title> 
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.11.1.js"></script>
+	<script type="text/javascript" src="http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.11.1/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+
+	<script type="text/javascript">
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igGrid.*'});
+		$.ig.loader(function () {
+			var i, data = [], options, defaultOptions;
+			// generate data source
+			for (i = 0; i < 100; i++) {
+				data.push({
+					"ProductID": i, 
+					"UnitsInStock": i + 1000, 
+					"ProductDescription": "Laptop " + i, 
+					"UnitPrice": "$ " + (i + 100)
+				});
+			}
+			defaultOptions = {
+				autoGenerateColumns: false,
+				jQueryTemplating: false,
+				//caption: "<strong>Chalgatube</strong>",
+				caption: "<strong>Test</strong><br />a",
+				columns: [
+					{ headerText: "Product ID", key: "ProductID", width: "200px", dataType: "string" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", width: "250px", dataType: "number" },
+					{ headerText: "Product Description", key: "ProductDescription", width: "350px", dataType: "string" },
+					{ headerText: "Unit Price", key: "UnitPrice", width: "400px", dataType: "integer" }
+				],
+				dataSource: data,
+				width: null,
+				height: null
+			};
+
+			/* with fixed headers */
+			options = $.extend(true, {}, defaultOptions, {
+				fixedHeaders: true
+			});
+			$("#grid_fixed_headers").igGrid(options);
+			
+			/* without fixed headers */
+			options = $.extend(true, {}, defaultOptions, {
+				fixedHeaders: false
+			});
+			$("#grid_without_fixed_headers").igGrid(options);
+			/* virtual grid */
+			options = $.extend(true, {}, defaultOptions, {
+				//rowVirtualization: true,
+				virtualizationMode: "continuous",
+				features: [
+					{
+						//name: "Paging"
+					},
+					{
+						name: "GroupBy"
+					}
+				]
+			});
+			$("#grid_virtual").igGrid(options);
+		});
+	</script>
+</head>
+<body>
+	Grid with fixed headers
+	<div id="grid_fixed_headers"></div>
+	<hr />
+	Grid without fixed headers
+	<table id="grid_without_fixed_headers"></table>
+	<hr />
+	Virtual grid
+	<table id="grid_virtual"></table>
+
+
+	<table style="table-layout:fixed; border: solid 1px gray; width: 600px;">
+		<colgroup>
+			<col style="width:200px;" />
+			<col style="width:200px;" />
+			<col style="width:200px;" />
+		</colgroup>
+		<caption>
+			<table style="width: 1000px; border: solid 1px red;">
+				<thead>
+					<tr>
+						<th>
+							Col1
+						</th>
+						<th>
+							Col2
+						</th>
+						<th>
+							Col3
+						</th>
+					</tr>
+				</thead>
+			</table>
+		</caption>
+		<thead>
+			<tr>
+				<th>
+					Col1
+				</th>
+				<th>
+					Col2
+				</th>
+				<th>
+					Col3
+				</th>
+			</tr>
+		</thead>
+	</table>
+</body>
+</html>
+
