@@ -1265,7 +1265,7 @@
 						update: {
 							url: "/api/customers/",
 							batch: true
-						}
+						},
 						remove: {
 							url: "/api/customers/",
 							batch: true
