@@ -1087,6 +1087,7 @@
 
 				showTimeOut = $("#grid").igGridTooltips("option", "showDelay");
 				target = $($("#grid tbody tr")[1]).find("td")[6];
+				target.scrollIntoView()
 				event = jQuery.Event("mousemove");
 				pos = getAbsolutePosition(target);
 				event.pageX = pos.X + 3;
@@ -1104,8 +1105,8 @@
 					delta = Math.abs(popover.position().left + popover.width() - $(target).position().left);
 					//popover should be shown to left
 					ok(delta <= 11, "Horizontal position is correct");
-					ok($(target).offset().top < popoverMidpoint, "Popover's midpoint should be bellow the top of the target");
-					ok(popoverMidpoint < $(target).offset().top + $(target).height(), "Popover's midpoint should be bellow the bottom of the target");
+					ok($(target).offset().top < popoverMidpoint, "Popover's midpoint should be bellow the top of the target.Actual top:" + $(target).offset().top + ", midpoint is:" + popoverMidpoint);
+					ok(popoverMidpoint < $(target).offset().top + $(target).height(), "Popover's midpoint should be bellow the bottom of the target.Actual bottom:" + ($(target).offset().top + $(target).height()) + ", midpoint is:" + popoverMidpoint);
 					start();
 				}, showTimeOut + 200);
             });
@@ -1153,8 +1154,10 @@
 						//check position
 						var target = $($("#grid_window tbody tr")[2]).find("td")[2]; //3rd row 3rd cell
 						var pos = getAbsolutePosition(target);
-						ok($('#grid_window_tooltips').offset().left === pos.X + 13, "Tooltip X correct!");
-						ok($('#grid_window_tooltips').offset().top === pos.Y + 18, "Tooltip Y correct!");
+						var left = $('#grid_window_tooltips').offset().left;
+						var top = $('#grid_window_tooltips').offset().top;
+						ok(left <= pos.X + 13 && left >= pos.X - 13, "Tooltip X correct!");
+						ok(top <= pos.Y + 18 && top >= pos.Y - 18, "Tooltip Y correct!");
 
 						$('#grid_window').igGrid("destroy");
 					}, showTimeOut + 500);

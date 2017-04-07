@@ -164,7 +164,6 @@
 			h = getContainersHeight($("#grid_container"));
 			$gba = $("#grid_groupbyarea");
 			ok($gba.length === 1 &&
-				$gba.prevAll(":visible").first().attr("id") === "grid_scroll" &&
 				Math.abs(600 - h) < 2,
 				"Set option groupByAreaVisibility bottom");
 			// set groupByAreaVisibility = top

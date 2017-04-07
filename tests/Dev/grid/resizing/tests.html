@@ -751,9 +751,10 @@
 
 			setTimeout(function () {
 				start();
-				var handle, dim, vCenter, w, 
+				var handle, dim, vCenter, w, textContainer = $('#grid_dblClick_ProductNumber > span.ui-iggrid-headertext'),
 					iWidth = $("#grid_dblClick > colgroup").children().eq(2).width();
-				ok(iWidth <= 175 && iWidth >= 170, "Test width for column Product Number");
+			    //verify that text does not overflow
+				ok(!(textContainer[0].scrollWidth > textContainer.innerWidth()), "Text should not overflow for the header when width is set to '*'.");
 				// resize column product number
 				$("#grid_dblClick").igGridResizing("resize", "ProductNumber", 300);
 				handle = getGridHeaders("grid_dblClick", false)
