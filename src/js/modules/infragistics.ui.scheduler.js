@@ -538,7 +538,7 @@
 								.appendTo(this._options.$navigator)
 								.on("click", function () {
 									// Uncommnet this when setting viewMode is fixed
-									var view = self._options.$scheduler.igSchedulerCore("option", "viewMode");
+									var view = this.options.viewMode;
 									if (view == "monthView") {
 										return;
 									}
@@ -675,7 +675,6 @@
 			}
 		},
 		_viewMode: function (mode) {
-			var firstDate = this._options.$scheduler.igSchedulerCore("option", "monthViewSelectedDate");
 			switch (mode) {
 				case "monthView":
 					this._setOption("viewMode", "monthView");
