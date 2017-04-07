@@ -488,7 +488,7 @@
 			}
 			this._renderHeader();
 			this._renderBody();
-			this._attachSchedulerEventHandlers();
+			this._attachEvents();
 			this._triggerRendered(event);
 		},
 		_renderHeader: function () {
@@ -503,36 +503,6 @@
 			this._options.$scheduler = $("<div></div>").appendTo(this._options.$body).igSchedulerCore(this.options);
 			this._viewMode(this.options.viewMode);
 			this._selectDate(this.options.selectedDate);
-		},
-		_setDefaults: function () {
-			var selDate = this.options.selectedDate,
-				interval = this.options.agendaViewSettings.dateRangeInterval,
-				settings = this.options.monthViewSettings;
-
-			this.options.monthViewSelectedDate = selDate;
-
-			// Fixed options
-			this.options.width = "100%";
-			this.options.height = "100%";
-			this.options.monthViewScrollMode = "paged";
-
-			// Agenda View Settings
-			this.options.agendaViewDateRange = new $.ig.scheduler.DateTimeRange(selDate, new $.ig.Date.prototype.addDays(selDate, interval));
-
-			// Month View Settings
-			this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
-			if (settings.agendaVisibilityType !== null) {
-				this.options.monthViewAgendaAppointmentScope = settings.agendaVisibilityType;
-			}
-			if (settings.viewSplitOrientation !== null) {
-				this.options.viewSplitOrientation = settings.viewSplitOrientation;
-			}
-			this.options.monthViewHorizontalSeparatorVisibility = settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed";
-			this.options.monthViewVerticalSeparatorVisibility = settings.isVerticalSeparatorVisibile ? "visible" : "collapsed";
-			this.options.monthViewDayOfWeekHeaderVisibility = settings.isWeekdayVisisble ? "visible" : "collapsed";
-			this.options.monthViewWeekNumberVisibility = settings.isWeekNumberVisible ? "visible" : "collapsed";
-			this.options.monthViewLeadingDayVisibility = settings.isPreviousMonthShown ? "visible" : "collapsed";
-			this.options.monthViewTrailingDayVisibility = settings.isNextMonthShown ? "visible" : "collapsed";
 		},
 		_renderTodayButton: function () {
 			var self = this;
@@ -577,7 +547,7 @@
 									}
 								});
 
-			this._createCalendar();
+			this._renderCalendar();
 			this._options.$dateRangeButtonTextContainer = $("<span></span>")
 											.addClass(this.css.dateRangeButtonSpan)
 											.appendTo(this._options.$dateRangeButton);
@@ -591,7 +561,7 @@
 									self._changeTimePeriod(date, 1);
 								});
 		},
-		_createCalendar: function () {
+		_renderCalendar: function () {
 			var pickerOptions , viewMode = this.options.viewMode;
 
 			if (viewMode == 'monthView') {
@@ -617,14 +587,6 @@
 			//for some reason the method setDate can not be called now, so call it in the previous/next button navigation
 			this._options.$calendar.datepicker("setDate", new Date());
 		},
-		_dateRangeButtonText: function (date) {
-
-			//expect dateFormat is being set based on the tab/viewMode
-			formatedDate = $.datepicker
-						._formatDate(this._options.$calendar.data("datepicker"), date.getDate(), date.getMonth(), date.getFullYear());
-			$(".date-range-button-text").text(formatedDate);
-
-		},
 		_renderTabs: function () {
 			var self = this;
 			this._options.$tabs = $("<div></div>").addClass(this.css.tabsContainer).appendTo(this._options.$header);
@@ -642,6 +604,59 @@
 												self._tabSwitcher(value, event);
 											}
 										});
+		},
+		_attachEvents: function () {
+			this._attachSchedulerEventHandlers();
+		},
+		_attachSchedulerEventHandlers: function () {
+			this._options.$scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
+			this._options.$scheduler.on("igschedulercoredaydoubleclicked", $.proxy(this._onDayDoubleClicked, this));
+			this._options.$scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
+			this._options.$scheduler.on("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
+			this._options.$scheduler.on("igschedulercoreappointmentclicked", $.proxy(this._onAppointmentClicked, this));
+			this._options.$scheduler.on("igschedulercoreappointmentdoubleclicked", $.proxy(this._onAppointmentDoubleClicked, this));
+		},
+		_detachSchedulerEventHandlers: function () {
+			this._options.$scheduler.off("igschedulercoredayclicked", this._onDayClicked);
+			this._options.$scheduler.off("igschedulercoredaydoubleclicked", this._onDayDoubleClicked);
+		},
+		_setDefaults: function () {
+			var selDate = this.options.selectedDate,
+				interval = this.options.agendaViewSettings.dateRangeInterval,
+				settings = this.options.monthViewSettings;
+
+			this.options.monthViewSelectedDate = selDate;
+
+			// Fixed options
+			this.options.width = "100%";
+			this.options.height = "100%";
+			this.options.monthViewScrollMode = "paged";
+
+			// Agenda View Settings
+			this.options.agendaViewDateRange = new $.ig.scheduler.DateTimeRange(selDate, new $.ig.Date.prototype.addDays(selDate, interval));
+
+			// Month View Settings
+			this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
+			if (settings.agendaVisibilityType !== null) {
+				this.options.monthViewAgendaAppointmentScope = settings.agendaVisibilityType;
+			}
+			if (settings.viewSplitOrientation !== null) {
+				this.options.viewSplitOrientation = settings.viewSplitOrientation;
+			}
+			this.options.monthViewHorizontalSeparatorVisibility = settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed";
+			this.options.monthViewVerticalSeparatorVisibility = settings.isVerticalSeparatorVisibile ? "visible" : "collapsed";
+			this.options.monthViewDayOfWeekHeaderVisibility = settings.isWeekdayVisisble ? "visible" : "collapsed";
+			this.options.monthViewWeekNumberVisibility = settings.isWeekNumberVisible ? "visible" : "collapsed";
+			this.options.monthViewLeadingDayVisibility = settings.isPreviousMonthShown ? "visible" : "collapsed";
+			this.options.monthViewTrailingDayVisibility = settings.isNextMonthShown ? "visible" : "collapsed";
+		},
+		_dateRangeButtonText: function (date) {
+
+			//expect dateFormat is being set based on the tab/viewMode
+			formatedDate = $.datepicker
+						._formatDate(this._options.$calendar.data("datepicker"), date.getDate(), date.getMonth(), date.getFullYear());
+			$(".date-range-button-text").text(formatedDate);
+
 		},
 		_tabSwitcher: function (mode, event) {
 			noCancel = this._triggerViewChanging(event);
@@ -722,18 +737,6 @@
 			var newRange = new $.ig.scheduler
 						.DateTimeRange(date, new $.ig.Date.prototype.addDays(date, this.options.agendaViewSettings.dateRangeInterval));
 			this._setOption("agendaViewDateRange", newRange);
-		},
-		_attachSchedulerEventHandlers: function () {
-			this._options.$scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
-			this._options.$scheduler.on("igschedulercoredaydoubleclicked", $.proxy(this._onDayDoubleClicked, this));
-			this._options.$scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
-			this._options.$scheduler.on("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
-			this._options.$scheduler.on("igschedulercoreappointmentclicked", $.proxy(this._onAppointmentClicked, this));
-			this._options.$scheduler.on("igschedulercoreappointmentdoubleclicked", $.proxy(this._onAppointmentDoubleClicked, this));
-		},
-		_detachSchedulerEventHandlers: function () {
-			this._options.$scheduler.off("igschedulercoredayclicked", this._onDayClicked);
-			this._options.$scheduler.off("igschedulercoredaydoubleclicked", this._onDayDoubleClicked);
 		},
 		_onDayClicked: function (event, args) {
 			var self = this, selectedDay;
@@ -1234,6 +1237,11 @@
 			// TODO: implement it after igCheckboxEditor is working
 		},
 		_destroy: function () {
+			/* Destroys the widget
+				```
+					$(".selector").%%WidgetName%%("destroy");
+				```
+			*/
 			this._options.$calendar.datepicker("destroy");
 			this._destroyAppointmentDialog();
 			this._options.$scheduler.igSchedulerCore("destroy");
