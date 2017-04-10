@@ -4910,7 +4910,7 @@
 				autoCommit = go.autoCommit,
 				v = go.virtualization || go.rowVirtualization || go.columnVirtualization,
 				fv = go.virtualizationMode === "fixed",
-				row, vals, pk, groupBy, grp, idx, nextRow, rowHeight;
+				row, vals, pk, groupBy, grp, idx, nextRow, rowHeight, dataRows;
 			switch (t.type) {
 				case "newrow":
 					/* if the row to be rendered is already found do nothing */
@@ -5002,7 +5002,9 @@
 						break;
 					}
 					if (autoCommit) { // non-virtualization
-						idx = row.index();
+						dataRows = this.grid.element.children("tbody")
+							.children("tr:not([data-container],[data-grouprow],[data-summaryrow])");
+						idx = dataRows.index(row);
 						row = this._combineRowElements(row);
 						nextRow = row.next("tr[data-container='true']");
 						if (nextRow.length === 1) {
