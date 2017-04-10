@@ -360,6 +360,10 @@
 			tabsContainer: "ui-igscheduler-tabs-container",
 			/* Class applied to the individual view mode tabs. Default value is 'ui-igscheduler-tabs' */
 			tabs: "ui-igscheduler-tabs",
+			/* Class applied to the month view tab. Default value is 'ui-igscheduler-month-tab' */
+			monthTab: "ui-igscheduler-month-tab",
+			/* Class applied to the agenda view tab. Default value is 'ui-igscheduler-agenda-tab' */
+			agendaTab: "ui-igscheduler-agenda-tab",
 			/* Class applied to the selected view tab. Default value is 'ui-igscheduler-tabs-selected' */
 			selectedTab: "ui-igscheduler-tabs-selected",
 
@@ -631,7 +635,6 @@
 				this._options.$todayButton = $("<div></div>")
 					.addClass(this.css.todayButton)
 					.appendTo(this._options.$header);
-			this._options.$todayButton.append("<span></span>");
 			this._options.$todayButton.append("<span>" + $.ig.SchedulerLocale.locale.todayButton + "</span>");
 			}
 		},
@@ -697,9 +700,11 @@
 			var self = this;
 
 			this._options[ "$" + value + "ViewButton" ] =
-				$("<div><span></span><span>" + $.ig.SchedulerLocale.locale[value] + "</span></div>")
+				$("<div></div>")
 					.addClass(self.css.tabs)
-					.appendTo(this._options.$tabs);
+					.addClass(self.css[value + "Tab"])
+					.appendTo(this._options.$tabs)
+					.append("<span>" + $.ig.SchedulerLocale.locale[value] + "</span>");
 		},
 		_attachEventHandlers: function () {
 			this._attachHeaderEventHandlers();
