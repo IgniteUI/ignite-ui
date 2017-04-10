@@ -412,9 +412,44 @@
 		},
 		events: {
 			/* igWidget events go here */
-			/* Fired before agenda view range is changed using previous and next buttons (fired only in Agenda View) */
+			/* Fired before agenda view range is changed using previous and next buttons (fired only in Agenda View)
+			```
+				//Bind
+				$(document).delegate(".selector", "igscheduleragendarangechanging", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+
+				});
+			
+				//Initialize
+				$(".selector").igScheduler({
+					agendaRangeChanging: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.dateRangeInterval" type="number" Gets a reference to the days to be shown in AgendaView mode.
+				eventArgument="ui.agendaRangeStartDate" argType="object" Gets a reference to the newly AgendaView start date set.
+			*/
 			agendaRangeChanging: "agendaRangeChanging",
-			/* Fired before agenda view range is changed using previous and next buttons (fired only in Agenda View) */
+			/* Fired after agenda view range is changed using previous and next buttons (fired only in Agenda View)
+			```
+				//Bind
+				$(document).delegate(".selector", "igscheduleragendarangechanged", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+				});
+			
+				//Initialize
+				$(".selector").igScheduler({
+					agendaRangeChanged: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.dateRangeInterval" type="number" Gets a reference to the days to be shown in AgendaView mode.
+				eventArgument="ui.agendaRangeStartDate" argType="object" Gets a reference to the newly AgendaView start date set.
+			*/
 			agendaRangeChanged: "agendaRangeChanged",
 			/* Fired before closing dialog window for adding/editing appointment */
 			appointmentClosing: "appointmentClosing",
@@ -481,9 +516,48 @@
 				eventArgument="ui.date" argType="object" Gets a reference to currently selected date.
 			*/
 			daySelected: "daySelected",
-			/* Fired before month is changed using previous and next buttons (fired only in Month View) */
+			/* Fired before month is changed using previous and next buttons (fired only in Month View)
+			```
+				//Bind
+				$(document).delegate(".selector", "igschedulermonthchanging", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the selected date.
+					ui.newSelectedDate;
+					//return reference to the previously selected date.
+					ui.oldSelectedDate;
+				});
+			
+				//Initialize
+				$(".selector").igScheduler({
+					monthChanging: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.newSelectedDate" argType="object" Gets a reference to newly selected date.
+				eventArgument="ui.oldSelectedDate" argType="object" Gets a reference to the old selected date.
+			*/
 			monthChanging: "monthChanging",
-			/* Fired after month is changed using previous and next buttons (fired only in Month View) */
+			/* Fired after month is changed using previous and next buttons (fired only in Month View)
+			```
+				//Bind
+				$(document).delegate(".selector", "igschedulermonthchanged", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the selected date.
+					ui.newSelectedDate;
+				});
+			
+				//Initialize
+				$(".selector").igScheduler({
+					monthChanged: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.newSelectedDate" argType="object" Gets a reference to newly selected date.
+			*/
 			monthChanged: "monthChanged",
 			/* cancel="false" Fired before rendering of the scheduler begins.
 			```
@@ -854,24 +928,38 @@
 			}
 		},
 		_changeTimePeriod: function (date, delta) {
-			var minDate, startAgendaRangeDate, agendaRange;
-
 			if (this._options.$scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
-				minDate = new Date(this._options.$scheduler.igSchedulerCore("option", "monthViewSelectedDate"));
-				minDate.setMonth(minDate.getMonth() + delta);
-				this._setOption("monthViewSelectedDate", minDate);
-				this._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", minDate);
-				this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", minDate);
-				this.options.selectedDate = minDate;
+				var newDate, startAgendaRangeDate, agendaRange, noCancel;
+				newDate = new Date(this._options.$scheduler.igSchedulerCore("option", "monthViewSelectedDate"));
+				newDate.setMonth(newDate.getMonth() + delta);
+
+				noCancel = this._triggerMonthChanging(event, newDate);
+				if (noCancel) {
+	
+					this._setOption("monthViewSelectedDate", newDate);
+					this._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", newDate);
+					this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", newDate);
+					this.options.selectedDate = newDate;
+					this._dateRangeButtonText(this.options.selectedDate);
+					this._triggerMonthChanged(event);
+				}
+	
 			} else {
-				agendaRange = this.options.agendaViewSettings.dateRangeInterval;
-				startAgendaRangeDate = this._options.$scheduler.igSchedulerCore("option", "agendaViewDateRange").start();
-				startAgendaRangeDate.setDate(startAgendaRangeDate.getDate() + delta * agendaRange);
-				this._setOption("agendaViewDateRange", new $.ig.scheduler.DateTimeRange(
-					startAgendaRangeDate, new $.ig.Date.prototype.addDays(startAgendaRangeDate, agendaRange)));
-				this.options.selectedDate = startAgendaRangeDate;
+					agendaRange = this.options.agendaViewSettings.dateRangeInterval;
+					startAgendaRangeDate = this._options.$scheduler.igSchedulerCore("option", "agendaViewDateRange").start();
+					startAgendaRangeDate.setDate(startAgendaRangeDate.getDate() + delta * agendaRange);
+
+					noCancel = this._triggerAgendaRangeChanging(event, startAgendaRangeDate);
+					if (noCancel) {
+
+					this._setOption("agendaViewDateRange", new $.ig.scheduler.DateTimeRange(
+						startAgendaRangeDate, new $.ig.Date.prototype.addDays(startAgendaRangeDate, agendaRange)));
+					this.options.selectedDate = startAgendaRangeDate;
+					this._dateRangeButtonText(this.options.selectedDate);
+					this._triggerAgendaRangeChanged(event);
+				}
 			}
-			this._dateRangeButtonText(this.options.selectedDate);
+
 		},
 		_selectDate: function (date) {
 			if (this.options.selectedDate !== date) {
@@ -1353,14 +1441,14 @@
 		_hideDayPopover: function() {
 			
 		},
-		_triggerRendering: function () {
+		_triggerRendering: function (event) {
 			var args = {
 				owner: this,
 				element: event.target
 			};
 			return this._trigger(this.events.rendering, event, args);
 		},
-		_triggerRendered: function () {
+		_triggerRendered: function (event) {
 			var args = {
 				owner: this,
 				element: event.target
@@ -1382,21 +1470,21 @@
 			this._trigger(this.events.viewChanged, event, args);
 		},
 
-		_triggerDataBinding: function () {
+		_triggerDataBinding: function (event) {
 			var args = {
 				owner: this,
 				element: event.target
 			};
 			return this._trigger(this.events.dataBinding, event, args);
 		},
-		_triggerDataBound: function () {
+		_triggerDataBound: function (event) {
 			var args = {
 				owner: this,
 				element: event.target
 			};
 			this._trigger(this.events.dataBound, event, args);
 		},
-		_triggerDaySelected: function () {
+		_triggerDaySelected: function (event) {
 			var args = {
 				owner: this,
 				element: event.target,
@@ -1404,28 +1492,34 @@
 			};
 			this._trigger(this.events.daySelected, event, args);
 		},
-		_triggerMonthChanging: function () {
+		_triggerMonthChanging: function (event, newSelectedDate) {
 			var args = {
 				owner: this,
-				element: event.target
+				element: event.target,
+				currentSelectedDate: this.options.selectedDate,
+				newSelectedDate: newSelectedDate
 			};
 			return this._trigger(this.events.monthChanging, event, args);
 		},
-		_triggerMonthChanged: function () {
+		_triggerMonthChanged: function (event) {
 			var args = {
 				owner: this,
-				element: event.target
+				element: event.target,
+				newSelectedDate: this.options.selectedDate
 			};
 			this._trigger(this.events.monthChanged, event, args);
 		},
-		_triggerAgendaRangeChanging: function () {
+		_triggerAgendaRangeChanging: function (event, newAgendaRangeStartDate) {
 			var args = {
 				owner: this,
-				element: event.target
+				element: event.target,
+				dateRangeInterval: this.options.agendaViewSettings.dateRangeInterval,
+				currentAgendaRangeStartDate: this.options.selectedDate,
+				newAgendaRangeStartDate: newAgendaRangeStartDate
 			};
 			return this._trigger(this.events.agendaRangeChanging, event, args);
 		},
-		_triggerAgendaRangeChanged: function () {
+		_triggerAgendaRangeChanged: function (event) {
 			var args = {
 				owner: this,
 				element: event.target
@@ -1433,28 +1527,28 @@
 			this._trigger(this.events.agendaRangeChanged, event, args);
 
 		},
-		_triggerAppointmentOpening: function () {
+		_triggerAppointmentOpening: function (event) {
 			var args = {
 				owner: this,
 				element: event.target
 			};
 			return this._trigger(this.events.appointmentOpening, event, args)
 		},
-		_triggerAppointmentOpened: function () {
+		_triggerAppointmentOpened: function (event) {
 			var args = {
 				owner: this,
 				element: event.target
 			};
 			this._trigger(this.events.appointmentOpened, event, args);
 		},
-		_triggerAppointmentClosing: function () {
+		_triggerAppointmentClosing: function (event) {
 			var args = {
 				owner: this,
 				element: event.target
 			};
 			return this._trigger(this.events.appointmentClosing, event, args);
 		},
-		_triggerAppointmentClosed: function () {
+		_triggerAppointmentClosed: function (event) {
 			var args = {
 				owner: this,
 				element: event.target
