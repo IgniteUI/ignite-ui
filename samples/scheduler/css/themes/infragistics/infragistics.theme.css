@@ -5684,10 +5684,10 @@ input.ui-igbutton {
   border-color: #dadada;
 }
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected {
-  color: #4897aa;
+  color: #9ecbd6;
 }
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected .ui-icon {
-  color: #4897aa;
+  color: #9ecbd6;
 }
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected:hover,
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected:active {
@@ -5727,7 +5727,7 @@ input.ui-igbutton {
   background: transparent;
 }
 .ui-igscheduler-monthview-day-today span {
-  color: #4897aa;
+  color: #9ecbd6;
 }
 .ui-igscheduler-core .ui-igscheduler-agendaview-day-header {
   background: #fff;
