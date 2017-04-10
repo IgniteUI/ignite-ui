@@ -344,6 +344,8 @@
 			body: "ui-igscheduler-body",
 			/* Class applied to the today button element. Default value is 'ui-igscheduler-today-button' */
 			todayButton: "ui-igscheduler-today-button",
+			/* Class applied to the today button icon. Default value is 'ui-icon ui-icon-calendar-day' */
+			todayButtonIcon: "ui-icon ui-icon-calendar-day",
 			/* Class applied to the date navigation container element. Default value is 'ui-igscheduler-navigator' */
 			navigator: "ui-igscheduler-navigator",
 			/* Class applied to the date display element, which serves as drop down button in AgendaView mode. Default value is 'ui-igscheduler-navigator-date-range-button' */
@@ -360,10 +362,10 @@
 			tabsContainer: "ui-igscheduler-tabs-container",
 			/* Class applied to the individual view mode tabs. Default value is 'ui-igscheduler-tabs' */
 			tabs: "ui-igscheduler-tabs",
-			/* Class applied to the month view tab. Default value is 'ui-igscheduler-month-tab' */
-			monthTab: "ui-igscheduler-month-tab",
-			/* Class applied to the agenda view tab. Default value is 'ui-igscheduler-agenda-tab' */
-			agendaTab: "ui-igscheduler-agenda-tab",
+			/* Class applied to the month view tab icon. Default value is 'ui-icon ui-icon-calendar' */
+			monthTabIcon: "ui-icon ui-icon-calendar",
+			/* Class applied to the agenda view tab icon. Default value is 'ui-icon ui-icon-note' */
+			agendaTabIcon: "ui-icon ui-icon-note",
 			/* Class applied to the selected view tab. Default value is 'ui-igscheduler-tabs-selected' */
 			selectedTab: "ui-igscheduler-tabs-selected",
 
@@ -709,6 +711,8 @@
 				this._options.$todayButton = $("<div></div>")
 					.addClass(this.css.todayButton)
 					.appendTo(this._options.$header);
+				this._options.$todayButton
+					.append($("<span></span>").addClass(this.css.todayButtonIcon));
 			this._options.$todayButton.append("<span>" + $.ig.SchedulerLocale.locale.todayButton + "</span>");
 			}
 		},
@@ -776,8 +780,8 @@
 			this._options[ "$" + value + "ViewButton" ] =
 				$("<div></div>")
 					.addClass(self.css.tabs)
-					.addClass(self.css[value + "Tab"])
 					.appendTo(this._options.$tabs)
+					.append($("<span></span>").addClass(self.css[value + "TabIcon"]))
 					.append("<span>" + $.ig.SchedulerLocale.locale[value] + "</span>");
 		},
 		_attachEventHandlers: function () {
@@ -856,6 +860,7 @@
 			this.options.width = "100%";
 			this.options.height = "100%";
 			this.options.monthViewScrollMode = "paged";
+			this.options.monthViewNameHeaderVisibility = "collapsed";
 
 			// Agenda View Settings
 			this.options.agendaViewDateRange = new $.ig.scheduler.DateTimeRange(selDate, new $.ig.Date.prototype.addDays(selDate, interval));
