@@ -1881,6 +1881,38 @@
 			eventArgument="ui.table" argType="dom" Gets a reference to headers table DOM element.
 			*/
 			headerRendered: "headerRendered",
+			/* cancel="true" Event fired before the caption starts its rendering.
+			Return false in order to cancel caption rendering.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					captionRendering: function(evt, ui) {
+						//return reference to %%WidgetName%%
+						ui.owner;
+					}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			captionRendering: "captionRendering",
+			/* Event fired after the caption has been rendered.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					captionRendered: function(evt, ui) {
+						//return reference to %%WidgetName%%
+						ui.owner;
+						//return caption container DOM element
+						ui.captionContainer;
+					}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.captionContainer" argType="dom" Gets a reference to the caption container.
+			*/
+			captionRendered: "captionRendered",
 			/* cancel="true" Event fired before the footer starts its rendering.
 			```
 				//Initialize
@@ -11158,14 +11190,13 @@
 				if (this._caption().length > 0) {
 					return;
 				}
-				captionContainer = $("<div></div>");
 				noCancel = this._trigger(this.events.captionRendering, null, {
-														owner: this,
-														captionContainer: captionContainer
+														owner: this
 				});
 				if (noCancel) {
-					captionContainer.prependTo(this.container());
-					captionContainer
+					captionContainer =
+						$("<div></div>")
+						.prependTo(this.container())
 						.html(caption)
 						.attr("id", this.id() + "_caption")
 						.addClass(this.css.gridHeaderCaptionClass);

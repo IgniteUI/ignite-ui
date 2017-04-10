@@ -195,8 +195,8 @@
 		$(function () {
 			module("Test caption", {
 			});
-			test("Horizontal scrollbar should be visible when width of the content is less than view port", function () {
-				var captionHtml = "<div>Products</div>", $caption;
+			test("Grid with fixedHeaders: false and set width", function () {
+				var captionHtml = "<div>Products</div>";
 				createGrid({
 					fixedHeaders: false,
 					caption: captionHtml,
@@ -207,12 +207,11 @@
 						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
 					]
 				});
-				$caption = $("#grid_caption");
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($caption.html(), captionHtml, "Test caption when option fixedHeaders is false");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
-			test("Test caption container when grid is with fixed header", function () {
-				var captionHtml = "<div>Products</div>", $caption;
+			test("Grid with fixedHeaders: true and set width", function () {
+				var captionHtml = "<div>Products</div>";
 				createGrid({
 					fixedHeaders: true,
 					caption: captionHtml,
@@ -223,12 +222,14 @@
 						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
 					]
 				});
-				$caption = $("#grid_caption");
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($caption.html(), captionHtml, "Test caption when option fixedHeaders is false");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
-			test("Test caption container for grid without width and height", function () {
-				var captionHtml = "<div>Products</div>", $caption;
+			test("Grid with fixedHeaders: true and width: null, height: null", function () {
+				var captionHtml = "<div>Products</div>",
+					captionRenderingCalled = false,
+					captionRenderedCalled = false,
+					captionRenderedEventArg;
 				createGrid({
 					fixedHeaders: true,
 					caption: captionHtml,
@@ -238,11 +239,41 @@
 						{ headerText: "ProductID", key: "ProductID", width: "150px" },
 						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
 						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					],
+					captionRendering: function () {
+						captionRenderingCalled = true;
+					},
+					captionRendered: function (e, args) {
+						captionRenderedCalled = true;
+						captionRenderedEventArgs = args;
+					}
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+				ok(captionRenderingCalled &&
+					captionRenderedCalled &&
+					captionRenderedEventArgs &&
+					captionRenderedEventArgs.captionContainer &&
+					captionRenderedEventArgs.captionContainer.attr("id") === "grid_caption",
+					"Events captionRendering and captionRendered should be called and test event arguments of captionRendered event");
+			});
+			test("Virtual grid", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					width: 300,
+					height: 300,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
 					]
 				});
-				$caption = $("#grid_caption");
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-				equal($caption.html(), captionHtml, "Test caption when option fixedHeaders is false");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 			});
 			module("Dynamically set width of the grid(implement task 219527 - test basic grid scenarios without any features)", {
 				setup: function () {

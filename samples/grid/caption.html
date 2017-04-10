@@ -37,24 +37,25 @@
 					{ headerText: "Unit Price", key: "UnitPrice", width: "400px", dataType: "integer" }
 				],
 				dataSource: data,
-				width: null,
-				height: null
+				width: 300,
+				height: 400
 			};
 
 			/* with fixed headers */
-			options = $.extend(true, {}, defaultOptions, {
-				fixedHeaders: true
+			options = $.extend({}, defaultOptions, {
+				fixedHeaders: true,
+				dataSource: data
 			});
 			$("#grid_fixed_headers").igGrid(options);
 			
 			/* without fixed headers */
-			options = $.extend(true, {}, defaultOptions, {
+			options = $.extend({}, defaultOptions, {
 				fixedHeaders: false
 			});
 			$("#grid_without_fixed_headers").igGrid(options);
 			/* virtual grid */
-			options = $.extend(true, {}, defaultOptions, {
-				//rowVirtualization: true,
+			options = $.extend({}, defaultOptions, {
+				rowVirtualization: true,
 				virtualizationMode: "continuous",
 				features: [
 					{
@@ -70,53 +71,14 @@
 	</script>
 </head>
 <body>
-	Grid with fixed headers
+	<h1>Grid with fixed headers</h1>
 	<div id="grid_fixed_headers"></div>
 	<hr />
-	Grid without fixed headers
+	<h1>Grid without fixed headers</h1>
 	<table id="grid_without_fixed_headers"></table>
 	<hr />
-	Virtual grid
+	<h1>Virtual grid</h1>
 	<table id="grid_virtual"></table>
-
-
-	<table style="table-layout:fixed; border: solid 1px gray; width: 600px;">
-		<colgroup>
-			<col style="width:200px;" />
-			<col style="width:200px;" />
-			<col style="width:200px;" />
-		</colgroup>
-		<caption>
-			<table style="width: 1000px; border: solid 1px red;">
-				<thead>
-					<tr>
-						<th>
-							Col1
-						</th>
-						<th>
-							Col2
-						</th>
-						<th>
-							Col3
-						</th>
-					</tr>
-				</thead>
-			</table>
-		</caption>
-		<thead>
-			<tr>
-				<th>
-					Col1
-				</th>
-				<th>
-					Col2
-				</th>
-				<th>
-					Col3
-				</th>
-			</tr>
-		</thead>
-	</table>
 </body>
 </html>
 
