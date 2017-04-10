@@ -18,7 +18,8 @@
                 next: "Next",
                 previous: "Previous",
                 dateRange: "Date Range",
-                todayButton: "Today"
+                todayButton: "Today",
+		    	nonDivError: "igScheduler can be instantiated only on HTML DIV element."
 		    }
 	    };
     }

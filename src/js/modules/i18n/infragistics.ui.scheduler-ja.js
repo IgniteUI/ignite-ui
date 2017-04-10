@@ -18,7 +18,8 @@
 		        next: "次へ",
 		        previous: "前へ",
 		        dateRange: "日付範囲",
-		        todayButton: "今日"
+		        todayButton: "今日",
+		        nonDivError: "igScheduler can be instantiated only on HTML DIV element."
 		    }
 	    };
     }

@@ -568,7 +568,11 @@
 			this._attachEventHandlers();
 			this._triggerRendered(event);
 		},
-		_renderContainer: function() {
+		_renderContainer: function () {
+			if (!this.element.is("div")) {
+				throw new Error($.ig.SchedulerLocale.locale.nonDivError);
+			}
+
 			this.element
 				.addClass(this.css.scheduler)
 				.addClass(this.css.container);
@@ -590,6 +594,7 @@
 			this._renderTabs();
 		},
 		_renderBody: function () {
+			var self = this;
 			this._options.$body = $("<div></div>")
 				.addClass(this.css.body)
 				.appendTo(this.element);
@@ -599,8 +604,10 @@
 				.appendTo(this._options.$body)
 				.igSchedulerCore(this.options);
 
-			this._viewMode(this.options.viewMode);
-			this._selectDate(this.options.selectedDate);
+			setTimeout(function () {
+				self._viewMode(self.options.viewMode);
+				self._selectDate(self.options.selectedDate);
+			}, 300);
 		},
 		_renderTodayButton: function () {
 			var self = this;
@@ -608,6 +615,7 @@
 				this._options.$todayButton = $("<div></div>")
 					.addClass(this.css.todayButton)
 					.appendTo(this._options.$header);
+			this._options.$todayButton.append("<span></span>");
 			this._options.$todayButton.append("<span>" + $.ig.SchedulerLocale.locale.todayButton + "</span>");
 			}
 		},
@@ -673,7 +681,7 @@
 			var self = this;
 
 			this._options[ "$" + value + "ViewButton" ] =
-				$("<div><span>" + $.ig.SchedulerLocale.locale[value] + "</span></div>")
+				$("<div><span></span><span>" + $.ig.SchedulerLocale.locale[value] + "</span></div>")
 					.addClass(self.css.tabs)
 					.appendTo(this._options.$tabs);
 		},
