@@ -53,34 +53,34 @@
 				```
 				//Initialize
 				$(".selector").%%WidgetName%%({
-					views: ["month", "agenda"]
+					views: ["monthView", "agendaView"]
 				});
 
 				//Get
 				var views = $(".selector").%%WidgetName%%("option", "views");
 
 				//Set
-				$(".selector").%%WidgetName%%("option", "width", ["month", "agenda"]);
+				$(".selector").%%WidgetName%%("option", "width", ["monthView", "agendaView"]);
 				```
 			*/
-			views: ["month", "agenda"],
-			/* type="month|agenda" Gets/Sets current view mode in the Scheduler.
+			views: ["monthView", "agendaView"],
+			/* type="monthView|agendaView" Gets/Sets current view mode in the Scheduler.
 				```
 				//Initialize
 				$(".selector").%%WidgetName%%({
-					viewMode: "agenda"
+					viewMode: "agendaView"
 				});
 
 				//Get
 				var mode = $(".selector").%%WidgetName%%("option", "viewMode");
 
 				//Set
-				$(".selector").%%WidgetName%%("option", "width", "agenda");
+				$(".selector").%%WidgetName%%("option", "width", "agendaView");
 				```
-			month type="string" Enables MonthView in the Scheduler.
-			agenda type="string" Enables AgendaView in the Scheduler.
+			monthView type="string" Enables MonthView in the Scheduler.
+			agendaView type="string" Enables AgendaView in the Scheduler.
 			*/
-			viewMode: "month",
+			viewMode: "monthView",
 			/* type="date" Gets/Sets selected date in the Scheduler.
 				```
 				//Initialize
@@ -527,7 +527,7 @@
 					//return reference to the selected date.
 					ui.newSelectedDate;
 					//return reference to the previously selected date.
-					ui.oldSelectedDate;
+					ui.currentSelectedDate;
 				});
 			
 				//Initialize
@@ -538,7 +538,7 @@
 				eventArgument="evt" argType="event" jQuery event object.
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
 				eventArgument="ui.newSelectedDate" argType="object" Gets a reference to newly selected date.
-				eventArgument="ui.oldSelectedDate" argType="object" Gets a reference to the old selected date.
+				eventArgument="ui.currentSelectedDate" argType="object" Gets a reference to the currently selected date.
 			*/
 			monthChanging: "monthChanging",
 			/* Fired after month is changed using previous and next buttons (fired only in Month View)
@@ -771,7 +771,7 @@
 			var self = this;
 			this._options.$tabs = $("<div></div>").addClass(this.css.tabsContainer).appendTo(this._options.$header);
 			$.each(this.options.views, function (index, value) {
-				self._renderTab(value);
+				self._renderTab(value.replace("View", ""));
 			});
 		},
 		_renderTab: function (value) {
@@ -818,11 +818,11 @@
 			});
 
 			this._options.$monthViewButton.on("click", function () {
-				self._tabSwitcher("month", event);
+				self._tabSwitcher("monthView", event);
 			});
 
 			this._options.$agendaViewButton.on("click", function () {
-				self._tabSwitcher("agenda", event);
+				self._tabSwitcher("agendaView", event);
 			});
 		},
 		_detachHeaderEventHandlers: function () {
@@ -890,25 +890,27 @@
 
 		},
 		_tabSwitcher: function (mode, event) {
-			var noCancel = this._triggerViewChanging(event);
+			var currentSelectedView = this.options.viewMode,
+			noCancel = this._triggerViewChanging(event, mode, currentSelectedView);
 
 			if (noCancel) {
 				switch (mode) {
-					case "month":
+					case "monthView":
 						this._viewMode("monthView");
 						break;
 
-					case "agenda":
+					case "agendaView":
 						this._viewMode("agendaView");
 						break;
 				}
-				this._triggerViewChanged(event);
+				this._triggerViewChanged(event, mode);
 			}
 		},
 		_viewMode: function (mode) {
 			switch (mode) {
 				case "monthView":
 					this._setOption("viewMode", "monthView");
+					this.options.viewMode = "monthView";
 					this._options.$calendar.datepicker("option", "dateFormat", this._options.monthFormat);
 					var minDate = this._options.$scheduler.igSchedulerCore("option", "agendaViewDateRange").start();
 					this._selectDate(minDate);
@@ -923,6 +925,7 @@
 
 				case "agendaView":
 					this._setOption("viewMode", "agendaView");
+					this.options.viewMode = "agendaView";
 					this._options.$calendar.datepicker("option", "dateFormat", this._options.agendaFormat);
 					this._selectDate(this._options.$scheduler.igSchedulerCore("option", "monthViewSelectedDate"));
 					this._options.$dateRangeButton.removeClass(this.css.disabledDateRangeButton);
@@ -1460,17 +1463,20 @@
 			};
 			this._trigger(this.events.rendered, event, args);
 		},
-		_triggerViewChanging: function (event) {
+		_triggerViewChanging: function (event, newSelectedView, currentSelectedView) {
 			var args = {
 				owner: this,
-				element: event.target
+				element: event.target,
+				currentSelectedView: currentSelectedView,
+				newSelectedView: newSelectedView
 			};
 			return this._trigger(this.events.viewChanging, event, args);
 		},
 		_triggerViewChanged: function (event) {
 			var args = {
 				owner: this,
-				element: event.target
+				element: event.target,
+				newSelectedView: this.options.viewMode
 			};
 			this._trigger(this.events.viewChanged, event, args);
 		},
