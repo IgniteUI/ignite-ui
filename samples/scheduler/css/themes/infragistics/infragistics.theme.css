@@ -5684,31 +5684,30 @@ input.ui-igbutton {
   border-color: #dadada;
 }
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected {
-  background-color: #9ecbd6;
-  color: #fff;
-  border-color: #68aebf;
+  color: #4897aa;
+}
+.ui-igscheduler-tabs.ui-igscheduler-tabs-selected .ui-icon {
+  color: #4897aa;
 }
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected:hover,
 .ui-igscheduler-tabs.ui-igscheduler-tabs-selected:active {
-  background-color: #9ecbd6;
-  color: #fff;
-  cursor: default;
+  color: #9ecbd6;
 }
-.ui-igscheduler-core .ui-igscheduler-agenda-appt-start-time {
+.ui-igscheduler-core .ui-igscheduler-agenda-appt-selected,
+.ui-igscheduler-core .ui-igscheduler-agenda-appt-start-time,
+.ui-igscheduler-core .ui-igscheduler-agenda-appt-subject {
   color: #444;
 }
+.ui-igscheduler-core .ui-igscheduler-monthview-day,
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-end-time {
   color: #888;
 }
-.ui-igscheduler-core .ui-igscheduler-agenda-appt-subject {
-  color: #333;
-}
+.ui-igscheduler-core .ui-igscheduler-monthview-day-of-week-header,
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-location {
   color: #777;
 }
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-selected {
   background-color: #f0f0f0;
-  color: #444;
 }
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-horizontal-separator {
   background-color: #e8e8e8;
@@ -5716,12 +5715,6 @@ input.ui-igbutton {
 .ui-igscheduler-monthview {
   box-shadow: 1px 2px 15px #ccc;
   z-index: 1;
-}
-.ui-igscheduler-core .ui-igscheduler-monthview-day {
-  color: #888;
-}
-.ui-igscheduler-core .ui-igscheduler-monthview-day-of-week-header {
-  color: #777;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day-horizontal-separator {
   background-color: #e8e8e8;
@@ -5734,7 +5727,7 @@ input.ui-igbutton {
   background: transparent;
 }
 .ui-igscheduler-monthview-day-today span {
-  color: #9ecbd6;
+  color: #4897aa;
 }
 .ui-igscheduler-core .ui-igscheduler-agendaview-day-header {
   background: #fff;
@@ -5746,7 +5739,6 @@ input.ui-igbutton {
 .ui-igscheduler-core .ui-igscheduler-monthview-month-header {
   background-color: #9ecbd6;
   color: white;
-  text-align: center!important;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-week-header {
   color: black;
@@ -5773,5 +5765,15 @@ input.ui-igbutton {
 .ui-igscheduler-appointment-dialog-save-button:hover,
 .ui-igscheduler-appointment-dialog-cancel-button:hover {
   background: #e8e8e8;
+}
+.ui-igscheduler-navigator-back-button:hover,
+.ui-igscheduler-navigator-date-range-button:hover,
+.ui-igscheduler-navigator-forward-button:hover {
+  background-color: #e8e8e8;
+}
+.ui-igscheduler-today-button:hover,
+.ui-igscheduler-tabs:hover {
+  background-color: #fff;
+  color: #777;
 }
 /* Scheduler END */
