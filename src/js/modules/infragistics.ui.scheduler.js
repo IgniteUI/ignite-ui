@@ -654,6 +654,7 @@
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
 		_create: function () {
+			this._saveInitialState();
 			this._render();
 		},
 		_render: function () {
@@ -1569,6 +1570,60 @@
 		_setOption: function (key, value, checkPrev) {
 			this._options.$scheduler.igSchedulerCore("option", key, value);
 		},
+		_saveInitialState: function () {
+			var index, element = this.element[0], attr;
+
+			// Save DOM
+			if (this.element.children().length > 0) {
+				this._initialDOMContent = this.element.children().clone(true);
+				this._removeAttributes();
+				this.element.empty();
+			}
+
+			// Save Attributes
+			this._initialAttributes = [];
+			attr = element.attributes;
+			for (index = 0; index < attr.length; index++) {
+				if (attr[ index ].name !== "id") {
+					this._initialAttributes.push({
+						name: attr[ index ].name,
+						attrValue: attr[ index ].value
+					});
+				}
+			}
+		},
+		_restoreInitialSate: function () {
+			var index;
+
+			// Restore DOM
+			if(this._initialDOMContent) {
+				this._initialDOMContent.appendTo(this.element);
+				delete this._initialDOMContent;
+			}
+
+			// Restore Attributes
+			if (this._initialAttributes) {
+				for (index = 0; index < this._initialAttributes.length; index++) {
+					if (this._initialAttributes[ index ].name !== "id") {
+						this.element.attr(this._initialAttributes[ index ].name,
+							this._initialAttributes[ index ].attrValue);
+					}
+				}
+				delete this._initialAttributes;
+			}
+		},
+		_removeAttributes: function () {
+			var element = this.element,
+				attr = element[0].attributes,
+				concatenatedAttr = "", i;
+
+			for (i = 0; i < attr.length; i++) {
+				if (attr[i].name !== "id") {
+					concatenatedAttr += (attr[i].name + " ");
+				}
+			}
+			element.removeAttr(concatenatedAttr.trim(" "));
+		},
 		_destroyAppointmentDialog: function () {
 			// TODO: implement it after igCheckboxEditor is working
 		},
@@ -1580,14 +1635,14 @@
 			*/
 			this._detachHeaderEventHandlers();
 			this._detachSchedulerEventHandlers();
-			this.element.removeAttr("class").removeAttr("style");
+			this._removeAttributes();
 			this._options.$calendar.datepicker("destroy");
 			this._destroyAppointmentDialog();
 			this._options.$scheduler.igSchedulerCore("destroy");
 			this.element.empty();
 			delete this._options;
 			$.Widget.prototype.destroy.apply(this, arguments);
-
+			this._restoreInitialSate();
 			return this;
 		},
 		todayButton: function () {

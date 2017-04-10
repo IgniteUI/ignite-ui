@@ -80,7 +80,7 @@
     </style>
 </head>
 <body>
-   <div id="scheduler"></div>
+   <div id="scheduler"><a><p>aaaaaa</p></a><span></span></div>
     <script type="text/javascript">
         var isInitialized = false;
 
@@ -112,6 +112,7 @@
                 views: ["month", "agenda"],
                 viewMode: "monthView",
                 dataSource: ds,
+				selectedDate: new Date(2017, 3, 20),
                 agendaViewSettings: {
                 	// dateRangeInterval: 3
                 },
