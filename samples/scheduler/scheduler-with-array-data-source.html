@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>igScheduler Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link type="text/css" href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link type="text/css" href="css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+    <link type="text/css" href="css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+    <link type="text/css" href="css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+    <link type="text/css" href="css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.scheduler.css" rel="stylesheet" />
+
+    <!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
+    <!--<script src="http://code.jquery.com/jquery-1.9.1.js"></!script>-->
+    <!--<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>-->
+    <script type="text/javascript" src="http://ajax.aspnetcdn.com/ajax/modernizr/modernizr-2.8.3.js"></script>
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.js"></script>
+    <script type="text/javascript" src="http://code.jquery.com/ui/1.11.1/jquery-ui.js"></script>
+
+    <!--
+    <script type="text/javascript" src="http://malihu.github.io/custom-scrollbar/jquery.mCustomScrollbar.concat.js"></script>
+    -->
+    <!-- util -->
+    <script type="text/javascript" src="js/infragistics.util.js"></script>
+    <script type="text/javascript" src="js/infragistics.util.jquery.js"></script>
+    <link type="text/css" href="https://rawgit.com/IgniteUI/ignite-ui/master/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+    <script type="text/javascript" src="js/infragistics.ui.scroll.js"></script>
+
+
+    <!-- ext -->
+    <script src="js/infragistics.ext_core.js"></script>
+    <script src="js/infragistics.ext_text.js"></script>
+    <script src="js/infragistics.ext_collections.js"></script>
+    <script src="js/infragistics.ext_io.js"></script>
+    <script src="js/infragistics.ext_ui.js"></script>
+    <script src="js/infragistics.ext_collectionsExtended.js"></script>
+    <script src="js/infragistics.ext_threading.js"></script>
+    <script src="js/infragistics.ext_web.js"></script>
+
+    <!-- xml -->
+    <script src="js/infragistics.xml.js"></script>
+
+    <!-- dv -->
+    <script src="js/infragistics.dv_core.js"></script>
+    <script src="js/infragistics.dv_jquerydom.js"></script>
+
+    <!-- $.ig.DataSource -->
+    <script src="js/infragistics.datasource.js"></script>
+
+    <!-- Test data -->
+    <script src="js/scheduler.js.sample.testdata.js"></script>
+
+    <!-- scheduler -->
+    <script src="js/i18n/infragistics.scheduler.core-en.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-en.js"></script>
+    <script src="js/infragistics.scheduler.core.js"></script>
+    <script src="js/infragistics.ui.scheduler.core.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.js"></script>
+
+    <!-- popover -->
+    <script src="js/i18n/infragistics.ui.popover-en.js"></script>
+    <script src="js/infragistics.ui.popover.js"></script>
+
+    <!-- editors -->
+    <script src="js/i18n/infragistics.ui.editors-en.js"></script>
+    <script src="js/infragistics.ui.editors.js"></script>
+
+    <!-- notifier -->
+    <script src="js/i18n/infragistics.ui.notifier-en.js"></script>
+    <script src="js/infragistics.ui.notifier.js"></script>
+
+    <style type="text/css">
+        html, body {
+            margin: 0;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="scheduler"></div>
+    <script type="text/javascript">
+        var isInitialized = false;
+
+        //  Total number of appointments that will be generated
+        var appointmentCount = 100;
+
+        //  Total number of resources
+        var resourceCount = 100;
+
+        //  Number of months prior to the current one to span for appointments
+        var monthsToSpanInPast = 1;
+
+        //  Number of months following the current one to span for appointments
+        var monthsToSpanInFuture = 1;
+
+        $(function () {
+            var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
+            scheduleListDataSource.createAppointmentDataObjectCallback(function (obj) {
+				debugger;
+                var $ret = new $.ig.AppointmentDataObject();
+
+                $ret.id(obj.id());
+                $ret.start(obj.start());
+                $ret.end(obj.end());
+                $ret.subject(obj.subject());
+
+                return $ret;
+            });
+
+            var igDataSource = new $.ig.DataSource({
+                dataSource: [
+                    {
+                        Subject: "Daily standup",
+                        Location: "The planet Earth",
+                        Start: new Date(2017, 3, 1, 9, 30),
+                        End: new Date(2017, 3, 1, 10, 00)
+                    }
+                ]
+            });
+
+            scheduleListDataSource.appointmentItemsSource(igDataSource);
+
+            $("#scheduler").igScheduler({
+                height: "100%",
+                width: "100%",
+                views: ["month", "agenda"],
+                viewMode: "monthView",
+                dataSource: scheduleListDataSource,
+                agendaViewSettings: {
+                    // dateRangeInterval: 3
+                },
+                monthViewSettings: {
+                    isAgendaVisible: true, //monthViewAgendaVisibility: "collapsed",
+                    agendaVisibilityType: "allAppointments", //monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
+                    viewSplitOrientation: "horizontal", //viewSplitOrientation: "horizontal",
+                    //isHorizontalSeparatorVisibile: false, //monthViewHorizontalSeparatorVisibility: "collapsed",
+                    isVerticalSeparatorVisibile: true, //monthViewVerticalSeparatorVisibility: "collapsed",
+                    //isWeekdayVisisble: false, //monthViewDayOfWeekHeaderVisibility: "collapsed",
+                    isWeekNumberVisible: true, //monthViewWeekNumberVisibility: "collapsed",
+                    showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
+                    showNextMonthDays: true //monthViewTrai
+                },
+                viewChanging: function () {
+                    //return false;
+                }
+            });
+
+            isInitialized = true;
+        });
+
+    </script>
+</body>
+</html>
