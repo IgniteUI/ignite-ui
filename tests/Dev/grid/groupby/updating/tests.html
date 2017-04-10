@@ -286,7 +286,6 @@
 					ok(false, 'An error is thrown: ' + e.message);
 				}
 				equal(errCount, 0, "No errors should be thrown.");
-				debugger;
 			});
 
 			test("Verify that updating/adding/deleteing rows doesn't update the summaries until the grid is re-bound.", function () {
@@ -347,6 +346,40 @@
 				equal($(summaryIDSummaries[0]).html(), '<p style="margin: 0">Count = 1</p><p style="margin: 0">Min = 100</p><p style="margin: 0">Max = 100</p><p style="margin: 0">Sum = 100</p><p style="margin: 0">Avg = 100</p>', "Verify summaries content is correct.");
 				equal($(summaryIDSummaries[1]).html(), '<p style="margin: 0">Count = 1</p><p style="margin: 0">Min = 0</p><p style="margin: 0">Max = 0</p><p style="margin: 0">Sum = 0</p><p style="margin: 0">Avg = 0</p>', "Verify summaries content is correct.");
 
+			});
+
+			//bug 235417
+			test("Verify zebra style is properly applied when deleting a row in a group.", function () {
+				var opts = {
+						autoCommit: true,
+						features: [
+							{
+								name: "GroupBy",
+								columnSettings: [{
+									columnKey: "InStock",
+									isGroupBy: true
+								}]
+							},
+							{ name: "Updating" }
+						]
+					};
+				//pause testing until grids are initialized
+				createGrid(opts, "grid_235417", 20);
+
+				$("#grid_235417").igGridUpdating("deleteRow", 0);
+
+				//verify rows still have correct zebra style
+
+				var rows = $("#grid_235417").children("tbody")
+							.children("tr:not([data-container],[data-grouprow],[data-summaryrow])");
+				for (var i = 0; i < rows.length; i++) {
+					var row = $(rows[ i ]); 
+					if (i % 2 === 0) {
+						ok(!(row.hasClass("ui-ig-altrecord") && row.hasClass("ui-iggrid-altrecord")), "Row should not have alt style. Index:" + i);
+					} else {
+						ok(row.hasClass("ui-ig-altrecord") && row.hasClass("ui-iggrid-altrecord"), "Row should have alt style. Index:" + i);
+					}
+				}
 			});
 		});
 	</script>
