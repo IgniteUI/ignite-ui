@@ -702,6 +702,7 @@
 		},
 		_renderBody: function () {
 			var self = this;
+
 			this._options.$body = $("<div></div>")
 				.addClass(this.css.body)
 				.appendTo(this.element);
@@ -710,11 +711,11 @@
 			this._options.$scheduler = $("<div></div>")
 				.appendTo(this._options.$body)
 				.igSchedulerCore(this.options);
-
-			setTimeout(function () {
+			this._options.$scheduler.one("igschedulercorelayoutupdated", function () {
+				// Use this event as equivalent of render one, and becuase it fires multiple times, use 'one' the detach it after the first call.
 				self._viewMode(self.options.viewMode);
 				self._selectDate(self.options.selectedDate);
-			}, 300);
+			});
 		},
 		_renderTodayButton: function () {
 			var self = this;
@@ -794,71 +795,6 @@
 					.appendTo(this._options.$tabs)
 					.append($("<span></span>").addClass(self.css[value + "TabIcon"]))
 					.append("<span>" + $.ig.SchedulerLocale.locale[value] + "</span>");
-		},
-		_attachEventHandlers: function () {
-			this._attachHeaderEventHandlers();
-			this._attachSchedulerEventHandlers();
-			this._attachDocumentEventHandlers();
-		},
-		_attachHeaderEventHandlers: function () {
-			var self = this;
-
-			this._options.$todayButton.on("click", function () {
-				self._selectDate(new Date());
-			});
-
-			this._options.$previousButton.on("click", function () {
-				var date = self._options.$calendar.datepicker("getDate");
-				self._changeTimePeriod(date, -1);
-			});
-
-			this._options.$dateRangeButton.on("click", function () {
-				var view = self._options.$scheduler.igSchedulerCore("option", "viewMode");
-
-				if (view == "monthView") {
-					return;
-				}
-				else {
-					self._options.$calendar.datepicker("show");
-				}
-			});
-
-			this._options.$nextButton.on("click", function () {
-				var date = self._options.$calendar.datepicker("getDate");
-				self._changeTimePeriod(date, 1);
-			});
-
-			this._options.$monthViewButton.on("click", function () {
-				self._tabSwitcher("monthView", event);
-			});
-
-			this._options.$agendaViewButton.on("click", function () {
-				self._tabSwitcher("agendaView", event);
-			});
-		},
-		_detachHeaderEventHandlers: function () {
-			this._options.$todayButton.off();
-			this._options.$previousButton.off();
-			this._options.$dateRangeButton.off();
-			this._options.$nextButton.off();
-			this._options.$monthViewButton.off();
-			this._options.$agendaViewButton.off();
-		},
-		_attachSchedulerEventHandlers: function () {
-			this._options.$scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
-			this._options.$scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
-			this._options.$scheduler.on("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
-			this._options.$scheduler.on("igschedulercoreappointmentdoubleclicked", $.proxy(this._onAppointmentDoubleClicked, this));
-		},
-		_detachSchedulerEventHandlers: function () {
-			this._options.$scheduler.off("igschedulercoredayclicked", this._onDayClicked);
-			this._options.$scheduler.off("igschedulercoredaydoubleclicked", this._onDayDoubleClicked);
-		},
-		_attachDocumentEventHandlers: function () {
-			$(document).on("click", $.proxy(this._onDocumentClicked, this));
-		},
-		_detachDocumentEventHandlers: function () {
-			$(document).off("click", $.proxy(this._onDocumentClicked, this));
 		},
 		_setDefaults: function () {
 			var selDate = this.options.selectedDate,
@@ -985,6 +921,71 @@
 			var newRange = new $.ig.scheduler
 						.DateTimeRange(date, new $.ig.Date.prototype.addDays(date, this.options.agendaViewSettings.dateRangeInterval));
 			this._setOption("agendaViewDateRange", newRange);
+		},
+		_attachEventHandlers: function () {
+			this._attachHeaderEventHandlers();
+			this._attachSchedulerEventHandlers();
+			this._attachDocumentEventHandlers();
+		},
+		_attachHeaderEventHandlers: function () {
+			var self = this;
+
+			this._options.$todayButton.on("click", function () {
+				self._selectDate(new Date());
+			});
+
+			this._options.$previousButton.on("click", function () {
+				var date = self._options.$calendar.datepicker("getDate");
+				self._changeTimePeriod(date, -1);
+			});
+
+			this._options.$dateRangeButton.on("click", function () {
+				var view = self._options.$scheduler.igSchedulerCore("option", "viewMode");
+
+				if (view == "monthView") {
+					return;
+				}
+				else {
+					self._options.$calendar.datepicker("show");
+				}
+			});
+
+			this._options.$nextButton.on("click", function () {
+				var date = self._options.$calendar.datepicker("getDate");
+				self._changeTimePeriod(date, 1);
+			});
+
+			this._options.$monthViewButton.on("click", function () {
+				self._tabSwitcher("monthView", event);
+			});
+
+			this._options.$agendaViewButton.on("click", function () {
+				self._tabSwitcher("agendaView", event);
+			});
+		},
+		_detachHeaderEventHandlers: function () {
+			this._options.$todayButton.off();
+			this._options.$previousButton.off();
+			this._options.$dateRangeButton.off();
+			this._options.$nextButton.off();
+			this._options.$monthViewButton.off();
+			this._options.$agendaViewButton.off();
+		},
+		_attachSchedulerEventHandlers: function () {
+			this._options.$scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
+			this._options.$scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
+			this._options.$scheduler.on("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
+			this._options.$scheduler.on("igschedulercoreappointmentdoubleclicked", $.proxy(this._onAppointmentDoubleClicked, this));
+		},
+		_detachSchedulerEventHandlers: function () {
+			this._options.$scheduler.off("igschedulercoredayclicked", this._onDayClicked);
+			this._options.$scheduler.off("igschedulercoredaydoubleclicked", this._onDayDoubleClicked);
+		},
+		_attachDocumentEventHandlers: function () {
+			$(document).on("click", $.proxy(this._onDocumentClicked, this));
+		},
+		_detachDocumentEventHandlers: function () {
+			$(document).off("click", $.proxy(this._onDocumentClicked, this));
 		},
 		_onDayClicked: function (event, args) {
 			var selectedDay;//, selectedDayElement;
