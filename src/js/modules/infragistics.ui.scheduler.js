@@ -1621,6 +1621,7 @@
 			if (this.element.children().length > 0) {
 				this._initialDOMContent = this.element.children().clone(true);
 				this._removeAttributes();
+				this.element.off();
 				this.element.empty();
 			}
 
