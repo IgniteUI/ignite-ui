@@ -1065,23 +1065,26 @@
 			this._selectDate(args.selectedDate);
 		},
 		_onAppointmentClicked: function (event, args) {
-			/*
-			var element, fromTo;
-			this._options.preventDayClickedEvent = true;
+			// TODO: replace 2 with the enum
+			if (args.viewMode === 2) {
+				var element, fromTo;
+				this._options.preventDayClickedEvent = true;
 
-			if (this._options.$appointmentPopover === undefined) {
-				this._renderAppointmentPopover();
+				if (this._options.$appointmentPopover === undefined) {
+					this._renderAppointmentPopover();
+				}
+
+				this._options.currentAppointment = args.appointment;
+				this._options.$appointmentPopoverSubject.text(args.appointment.subject());
+				fromTo = this._formatDateToAMPM(args.appointment.start()) + " - " +
+					this._formatDateToAMPM(args.appointment.end());
+				this._options.$appointmentPopoverFromTo.text(fromTo);
+
+				element = this._options.$scheduler.igSchedulerCore("getElementForActivity", args.appointment,
+					args.viewMode, args.clickedInDate);
+				
+				this._options.$appointmentPopover.igPopover("show", $(element));
 			}
-			
-			this._options.currentAppointment = args.appointment;
-			this._options.$appointmentPopoverSubject.text(args.appointment.subject());
-			fromTo = this._formatDateToAMPM(args.appointment.start()) + " - " +
-				this._formatDateToAMPM(args.appointment.end());
-			this._options.$appointmentPopoverFromTo.text(fromTo);
-
-			element = this._options.$scheduler.igSchedulerCore("getElementForDay", this.options.selectedDate);
-			this._options.$appointmentPopover.igPopover("show", $(element));
-			*/
 		},
 		_onAppointmentSelected: function (event, args) {
 			var newSelectedDay = args.selectedAppointment.start();
