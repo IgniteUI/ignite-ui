@@ -12,7 +12,7 @@
     <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.scheduler.css" rel="stylesheet" />
 
     <!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
-    <!--<script src="http://code.jquery.com/jquery-1.9.1.js"></!script>-->
+    <!--<script src="http://code.jquery.com/jquery-1.9.1.js"></script>-->
     <!--<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>-->
     <script type="text/javascript" src="http://ajax.aspnetcdn.com/ajax/modernizr/modernizr-2.8.3.js"></script>
     <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.js"></script>
@@ -80,44 +80,259 @@
 <body>
     <div id="scheduler"></div>
     <script type="text/javascript">
-        var isInitialized = false;
-
-        //  Total number of appointments that will be generated
-        var appointmentCount = 100;
-
-        //  Total number of resources
-        var resourceCount = 100;
-
-        //  Number of months prior to the current one to span for appointments
-        var monthsToSpanInPast = 1;
-
-        //  Number of months following the current one to span for appointments
-        var monthsToSpanInFuture = 1;
-
         $(function () {
             var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
-            scheduleListDataSource.createAppointmentDataObjectCallback(function (obj) {
-				debugger;
-                var $ret = new $.ig.AppointmentDataObject();
-
-                $ret.id(obj.id());
-                $ret.start(obj.start());
-                $ret.end(obj.end());
-                $ret.subject(obj.subject());
-
-                return $ret;
-            });
-
+          
             var igDataSource = new $.ig.DataSource({
-                dataSource: [
-                    {
-                        Subject: "Daily standup",
-                        Location: "The planet Earth",
-                        Start: new Date(2017, 3, 1, 9, 30),
-                        End: new Date(2017, 3, 1, 10, 00)
-                    }
-                ]
+                dataSource: [{
+                    "id": "ID_1",
+                    "start": new Date("2017-04-08T11:00:00.000Z"),
+                    "end": new Date("2017-04-08T12:00:00.000Z"),
+                    "subject": "tusktorgjs",
+                    "location": null,
+                    "description": "tvwgonioibinroxormobyngccpcxbriueybijbbwnvjgfusawqorsnlutmlfrvroihdlxrpmfwxskgtkjxmklkxlrxoebptouuub"
+                }, {
+                    "id": "ID_5",
+                    "start": new Date("2017-04-24T12:45:00.000Z"),
+                    "end": new Date("2017-04-24T14:45:00.000Z"),
+                    "subject": "bsjdpaxsbq",
+                    "location": null,
+                    "description": "bbdpwlceigmxaebveufvonhmsdfmltnrsfhxjkqkpxudqnwbibexfvtdqkytmautrveiqqiunhvjrsggxqfmaomfvbnsbwqgapgy"
+                }, {
+                    "id": "ID_8",
+                    "start": new Date("2017-04-30T11:00:00.000Z"),
+                    "end": new Date("2017-04-30T12:00:00.000Z"),
+                    "subject": "vpmqbsthpp",
+                    "location": null,
+                    "description": "coxhtrvlutcsxneqrdvsrkiinwinfbkmjeaxwbldxbpmhfoauxscdufuirhtlwsowgtkicmuvhdwyvgutuafuxbotimkgcwpfjlo"
+                }, {
+                    "id": "ID_15",
+                    "start": new Date("2017-04-10T05:45:00.000Z"),
+                    "end": new Date("2017-04-10T06:15:00.000Z"),
+                    "subject": "ogljkqnlcd",
+                    "location": null,
+                    "description": "hjmgkjqhjlimtenhprufcshoycroiapifekbotokxjbrjmwbxbvqmrvqcimmsnrrsdweqadnqodnpcckpxbdonliodkjpdyxsxot"
+                }, {
+                    "id": "ID_16",
+                    "start": new Date("2017-04-03T12:45:00.000Z"),
+                    "end": new Date("2017-04-03T13:45:00.000Z"),
+                    "subject": "csgdsswfwi",
+                    "location": null,
+                    "description": "fcdrpuyesebxpssugpkmdhgqcindaqliqjablmbbgjnisilvgtvnwwpuvslsddgvjavrdqwirlpulhgejudpwbbllkpwwnxhygwi"
+                }, {
+                    "id": "ID_17",
+                    "start": new Date("2017-04-14T07:45:00.000Z"),
+                    "end": new Date("2017-04-15T07:45:00.000Z"),
+                    "subject": "fxlrjbherw",
+                    "location": null,
+                    "description": "lmugicngukpsjiwrwvhggotguhovnhesqqgirpvojxgehpxgoxdrctjhgdmviituxfxwwkglbwkmpclfatvrpxdxmxadfxcyujif"
+                }, {
+                    "id": "ID_19",
+                    "start": new Date("2017-04-09T11:45:00.000Z"),
+                    "end": new Date("2017-04-10T11:45:00.000Z"),
+                    "subject": "lxnukfkwjf",
+                    "location": null,
+                    "description": "mqtcwdiluhnhvbsydtfmkpdbhvtiohvqsyrargrfahjdodhdwmoeilarcxhmyjqqbmddtijenygbffpcuuquqilfnkkvwwupucmm"
+                }, {
+                    "id": "ID_21",
+                    "start": new Date("2017-04-25T13:15:00.000Z"),
+                    "end": new Date("2017-04-27T13:15:00.000Z"),
+                    "subject": "fxyceiwyuf",
+                    "location": null,
+                    "description": "imdkkqfuyrgftxnvofntjvxlrnlywijkggxovqjtnbyqxuavwaqimdytbmbkrsncwyxwuwwrgugjwjmmtxtgyhlysjqfcfncvqce"
+                }, {
+                    "id": "ID_27",
+                    "start": new Date("2017-04-19T09:45:00.000Z"),
+                    "end": new Date("2017-04-19T09:55:00.000Z"),
+                    "subject": "nqknxsbihk",
+                    "location": null,
+                    "description": "qokcmrrdhnmbfijsocwiafpwertkuhsoostqxpwipygardbwwlapfuwcxkummuwgfetxkhsrsgnbkrahxgpyfiwssdlxnncjjowg"
+                }, {
+                    "id": "ID_29",
+                    "start": new Date("2017-04-04T08:00:00.000Z"),
+                    "end": new Date("2017-04-04T08:30:00.000Z"),
+                    "subject": "hqvplmdnmw",
+                    "location": null,
+                    "description": "todgwydkejcekwnsuotkhnmsivwtxsotbsduaeicorobgexjlhehcohvaisvmnpsmixvuippqjfudbjrdneyvfjomusykfsfvsct"
+                }, {
+                    "id": "ID_33",
+                    "start": new Date("2017-04-02T06:45:00.000Z"),
+                    "end": new Date("2017-04-03T06:45:00.000Z"),
+                    "subject": "njljlwwvcc",
+                    "location": null,
+                    "description": "tjyytrfvojdebpiflpgyqvevwebmvduocxwtfhbogduhpmeflgpyuhshylfgxjyfdtvwdmpdgvqkqyiqppvhadeokgjxnmunwlrs"
+                }, {
+                    "id": "ID_36",
+                    "start": new Date("2017-04-26T13:45:00.000Z"),
+                    "end": new Date("2017-04-26T21:45:00.000Z"),
+                    "subject": "gdvqgwlgmf",
+                    "location": null,
+                    "description": "xtpvkqmlqsgjlrhlgmmoujmbonnxwduvmjxltempeianwoqpsmbspegsyyubcelprepeqskxwirqnttpjltpxrummbuonrnrfmew"
+                }, {
+                    "id": "ID_40",
+                    "start": new Date("2017-04-12T10:45:00.000Z"),
+                    "end": new Date("2017-04-12T11:00:00.000Z"),
+                    "subject": "amgupudhww (recurrence)",
+                    "location": null,
+                    "description": "uejbxsdhufdqobmjkccyrqmwrhbnupfquhdttmhumvqeygtjvehfrbfrwudroqispfglxllrqsnkenxkeujprobgttpwidsomxbq"
+                }, {
+                    "id": "ID_41",
+                    "start": new Date("2017-04-14T11:30:00.000Z"),
+                    "end": new Date("2017-04-15T23:30:00.000Z"),
+                    "subject": "iudnijnaod",
+                    "location": null,
+                    "description": "uiyadlxjkvhmudsmkspmkiktuotdcokbpqipejucngmxsihqvlbotnpljatsevromksewmuvwunfxtmdwmmdvewuqtbgqfnbqtfi"
+                }, {
+                    "id": "ID_45",
+                    "start": new Date("2017-04-19T09:15:00.000Z"),
+                    "end": new Date("2017-04-19T10:00:00.000Z"),
+                    "subject": "nhvgtrgyqc",
+                    "location": null,
+                    "description": "nmbmidmdnyhqllwuorcvidjsbxinegodldykcdomvjasvyqlbvxvxhidxsswkgtlhvnugjmtggpxkuptovdlgersrldgwsuiwmkl"
+                }, {
+                    "id": "ID_46",
+                    "start": new Date("2017-04-09T07:15:00.000Z"),
+                    "end": new Date("2017-04-09T08:15:00.000Z"),
+                    "subject": "gbvmgxgqji",
+                    "location": null,
+                    "description": "xlnidyvvtdlocstgvkwqechsspxhxukmcwmpghllkntigqjhtwvpglnrglblpjthuopfrldvarjrhuxxixsrmbvxdsdiyysteotb"
+                }, {
+                    "id": "ID_51",
+                    "start": new Date("2017-04-22T06:45:00.000Z"),
+                    "end": new Date("2017-04-22T07:45:00.000Z"),
+                    "subject": "cppbdmyawe",
+                    "location": null,
+                    "description": "uhgkojmdrmggrjpiibrkljdipekqrmwftjpqhapgidvcpxujnhtrpxrymerwdhecjovrujoguehrcmvvvlgcjkcpidsjbcovbbsy"
+                }, {
+                    "id": "ID_57",
+                    "start": new Date("2017-04-18T09:45:00.000Z"),
+                    "end": new Date("2017-04-18T10:15:00.000Z"),
+                    "subject": "vdflwqndco",
+                    "location": null,
+                    "description": "tayngxffjqwhibgpctuuvtlsrujgvycxmcpowucreoetjcutwmiujdwsbmptfqqndvmbfmvqkvttmvbioojqhllwojseedifccdi"
+                }, {
+                    "id": "ID_60",
+                    "start": new Date("2017-04-29T13:30:00.000Z"),
+                    "end": new Date("2017-04-29T13:45:00.000Z"),
+                    "subject": "ijkrxkhhqq (recurrence)",
+                    "location": null,
+                    "description": "xcgkpeyleioxvtudeqcisukresqpbptiysujkhpsbwojhwooeixbobxbkydimsbgkjeurljpclorhafeigpelxqtrpqqgyummgjt"
+                }, {
+                    "id": "ID_61",
+                    "start": new Date("2017-04-04T10:30:00.000Z"),
+                    "end": new Date("2017-04-04T10:50:00.000Z"),
+                    "subject": "ndagbhabib",
+                    "location": null,
+                    "description": "ucnedxsvyjdloeexuxsvjypfdpcktiacpossryputwcqmescpngsdghdjjoqijmsfulhjcsmuyckhvxfvqmqqhtagquromjcfvpi"
+                }, {
+                    "id": "ID_67",
+                    "start": new Date("2017-04-03T12:15:00.000Z"),
+                    "end": new Date("2017-04-03T13:15:00.000Z"),
+                    "subject": "psdthsqhbk",
+                    "location": null,
+                    "description": "lqfnymgbdtqkfbonjkkotfrxpglcblrpttdjbbornclidslmrjwqxmvcplonovtsnkgbffpvlcxvghykhhksouvfcjudpjfbhoqb"
+                }, {
+                    "id": "ID_68",
+                    "start": new Date("2017-04-06T13:30:00.000Z"),
+                    "end": new Date("2017-04-06T14:00:00.000Z"),
+                    "subject": "iimwpjhqfv",
+                    "location": null,
+                    "description": "jyswpbheeawmxbupcibkdfbvgctjfurydbioklobrkduvgolhojpfqscqnpuemwpvcoqoeouqmlrbdnmmlubqdrmmrsywprqrlsu"
+                }, {
+                    "id": "ID_70",
+                    "start": new Date("2017-04-10T06:00:00.000Z"),
+                    "end": new Date("2017-04-10T07:00:00.000Z"),
+                    "subject": "mxbvqmtmgp (recurrence)",
+                    "location": null,
+                    "description": "eirqobmyesetxekfcjtjjlkqobgmttchqdkvvxxveqtsxmonioumjcudanfinibdbyqctojkfonbqstdtfxugwvsrxslyopochqv"
+                }, {
+                    "id": "ID_71",
+                    "start": new Date("2017-04-29T10:15:00.000Z"),
+                    "end": new Date("2017-04-29T22:15:00.000Z"),
+                    "subject": "oqhifjetbj",
+                    "location": null,
+                    "description": "lmecvejbepvclnvyrtwnhwnfnnggelnykdofmsqdlkkisaqahtgxhhrhxwpgcrqlaldsxxummpuumsbrnvblchlxqgggtlicqpcu"
+                }, {
+                    "id": "ID_76",
+                    "start": new Date("2017-04-16T13:00:00.000Z"),
+                    "end": new Date("2017-04-16T14:00:00.000Z"),
+                    "subject": "qmsckiivne",
+                    "location": null,
+                    "description": "vrhpohshaewnibhcbowpwevfsiuaixigvmqoyvnqfxiwgiltwccqgqbwcuhsucxfjtbtujhhmdlrpbcldcbljhufjnhtfnjwfqii"
+                }, {
+                    "id": "ID_77",
+                    "start": new Date("2017-04-17T05:00:00.000Z"),
+                    "end": new Date("2017-04-17T17:00:00.000Z"),
+                    "subject": "tcjjxkdsgg",
+                    "location": null,
+                    "description": "mrtougmmldmojprueufldnrikosmvdxbrljmsysjktvkjmnduxnwaxubtgulstnjnngsvxbrtxjwwoirsdhltothemogqybfwulo"
+                }, {
+                    "id": "ID_79",
+                    "start": new Date("2017-04-10T06:30:00.000Z"),
+                    "end": new Date("2017-04-10T06:45:00.000Z"),
+                    "subject": "lleejcwtre",
+                    "location": null,
+                    "description": "tcknqfyguewdesdsinjbhxtipqipitffyarvhlsqkvnlhwnngipsxlpqqdqtsowsvbfsjfnovutmvadejajxvcvqtxiesjpjglxf"
+                }, {
+                    "id": "ID_81",
+                    "start": new Date("2017-04-27T12:15:00.000Z"),
+                    "end": new Date("2017-04-28T00:15:00.000Z"),
+                    "subject": "ubppiesgfw",
+                    "location": null,
+                    "description": "mnuuwsokanljkwioihhmqnmxkcgufnyhwvbkfaowdrwvorkcqhlrossudufppntmhubimbssluchelrhurknctdnjsducdjcylsl"
+                }, {
+                    "id": "ID_84",
+                    "start": new Date("2017-04-13T10:00:00.000Z"),
+                    "end": new Date("2017-04-14T22:00:00.000Z"),
+                    "subject": "ixokjlcuhe",
+                    "location": null,
+                    "description": "skfhanilespcximxaikbpwdhnudohfodedcvxcupokgxnoqtvrksupppsnwdnpvmdqcibyprnvthbklywvguomgbhsjnxbhpspmv"
+                }, {
+                    "id": "ID_87",
+                    "start": new Date("2017-04-16T08:00:00.000Z"),
+                    "end": new Date("2017-04-16T09:00:00.000Z"),
+                    "subject": "ptnwaxvdjj",
+                    "location": null,
+                    "description": "jsldbbpiysqwgbueetnpxdbtkrrxlltpheitqesjeirbwrfjgsvubkcpewlvhltoskrorchowtcuxcieodxatdahvdmphihrmidt"
+                }, {
+                    "id": "ID_88",
+                    "start": new Date("2017-04-02T13:30:00.000Z"),
+                    "end": new Date("2017-04-02T21:30:00.000Z"),
+                    "subject": "lfcwqowbaj",
+                    "location": null,
+                    "description": "rksvmbltjvfokxxkmcnjjklordiwrtfkvyytebbtvrsxklniodfdxsvuwcedncpugldflufqmjlnxembpbgugacmhcxqnqvqupti"
+                }, {
+                    "id": "ID_91",
+                    "start": new Date("2017-04-13T12:15:00.000Z"),
+                    "end": new Date("2017-04-13T12:35:00.000Z"),
+                    "subject": "momiokydjx",
+                    "location": null,
+                    "description": "cgbqrofuhgowlkrkoidbfboujcnkqhxnhnhebupdgqvdftkjqviiienemkmrtbbtqosasxcggkegniddctsgrtpsmuifjxdidfwb"
+                }, {
+                    "id": "ID_92",
+                    "start": new Date("2017-04-03T06:15:00.000Z"),
+                    "end": new Date("2017-04-03T06:30:00.000Z"),
+                    "subject": "xbjwpjeosb",
+                    "location": null,
+                    "description": "esogurnhdxmvhogxabirnpejhqylfeckiabilpehtwfpmluswmmwrctirtsdvariwxslpvlbrjfbhwptlkfckhpnqglubpxmqpeb"
+                }, {
+                    "id": "ID_97",
+                    "start": new Date("2017-04-26T10:00:00.000Z"),
+                    "end": new Date("2017-04-27T10:00:00.000Z"),
+                    "subject": "eoupxekrok",
+                    "location": null,
+                    "description": "vrucucghiporgnrxcpnrxhsecjfbgtycqnjroqsgwxxwukwgvssdpejcgjuxkvnieiqkesoptlegxorhjtmpyguhhlxrwoxrjfew"
+                }, {
+                    "id": "ID_99",
+                    "start": new Date("2017-04-14T05:00:00.000Z"),
+                    "end": new Date("2017-04-14T17:00:00.000Z"),
+                    "subject": "csukwfmbcb",
+                    "location": null,
+                    "description": "lbkuubjxvttruasbbvqsxwyehmhukrovubjsxhafkvrsrnpotqjstfevvejvqqidpiahoyeejyxpoxrpepvritqtcvuhtfwgtoxt"
+                }]
             });
+
+            igDataSource.dataBind();
 
             scheduleListDataSource.appointmentItemsSource(igDataSource);
 
