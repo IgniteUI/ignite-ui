@@ -194,9 +194,9 @@ $schedulerHeaderHeight: 70px;
 }
 
 .ui-igscheduler-core .ui-igscheduler-agendaview-day-header {
-  padding: 10px !important;
+  padding: 0 10px 10px 10px !important;
   margin-bottom: 10px !important;
-  border-bottom-width: 2px;
+  border-bottom-width: 1px;
   border-bottom-style: solid;
   span {
     text-transform: capitalize;
@@ -223,7 +223,6 @@ $schedulerHeaderHeight: 70px;
 }
 
 #scheduler {
-  background: #fff;
   border: none;
 }
 
@@ -247,9 +246,10 @@ $schedulerHeaderHeight: 70px;
 
 .ui-igscheduler-monthview-day-today {
   span {
-    font-weight: bold;
+    font-weight: bold!important;
   }
 }
+
 
 /* Popup styles */
 .ui-igscheduler-appointment-form-group {
@@ -315,11 +315,6 @@ $schedulerHeaderHeight: 70px;
   padding-left: 10px !important;
 }
 
-.ui-igscheduler-agendaview {
-  border-top-style: solid;
-  border-top-width: 1px;
-}
-
 .ui-igscheduler-navigator-previous-button {
   float: left
 }
@@ -330,6 +325,11 @@ $schedulerHeaderHeight: 70px;
 
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-horizontal-separator {
   margin: 10px 0;
+}
+
+.ui-igscheduler-monthview > div:focus,
+.igscroll-content > div:focus {
+  outline: none;
 }
 
 @media screen and (max-width: 960px) {
