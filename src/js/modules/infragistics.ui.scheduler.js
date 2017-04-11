@@ -1591,14 +1591,9 @@
 
             var dataSource, appointmentDataObject, appointmentItemsSource;
             dataSource = this.options.dataSource;
-            //dataSource.deleteAppointment(appointment);
             appointmentItemsSource = dataSource.appointmentItemsSource();
 
-            //appointmentDataObject = appointment.dataObject();
-            //var result = dataSource.deleteAppointment(appointment);
             return appointmentItemsSource.deleteRow(appointment.id, true);
-
-            //return result;
         },
         editAppointment: function (appointment, updateAppoinment) {
             if (!appointment) {
