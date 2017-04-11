@@ -82,8 +82,9 @@
     <script type="text/javascript">
         $(function () {
             var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
-          
+           
             var igDataSource = new $.ig.DataSource({
+                primaryKey: "id",
                 dataSource: [{
                     "id": "ID_1",
                     "start": new Date("2017-04-08T11:00:00.000Z"),
