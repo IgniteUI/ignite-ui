@@ -925,8 +925,6 @@
 					this._options.$calendar.datepicker("option", "dateFormat", this._options.monthFormat);
 					var minDate = this._options.$scheduler.igSchedulerCore("option", "agendaViewDateRange").start();
 					this._selectDate(minDate);
-					this._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", minDate);
-					this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", minDate);
 					this._options.$calendar.datepicker("hide");
 					this._options.$dateRangeButton.removeClass(this.css.dateRangeButton);
 					this._options.$dateRangeButton.addClass(this.css.disabledDateRangeButton);
@@ -954,12 +952,7 @@
 				noCancel = this._triggerMonthChanging(event, newDate);
 
 				if (noCancel) {
-
-					this._setOption("monthViewSelectedDate", newDate);
-					this._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", newDate);
-					this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", newDate);
-					this.options.selectedDate = newDate;
-					this._dateRangeButtonText(this.options.selectedDate);
+					this._selectDate(newDate);
 					this._triggerMonthChanged(event);
 				}
 
@@ -971,10 +964,7 @@
 				noCancel = this._triggerAgendaRangeChanging(event, startAgendaRangeDate);
 				
 				if (noCancel) {
-					this._setOption("agendaViewDateRange", new $.ig.scheduler.DateTimeRange(
-						startAgendaRangeDate, new $.ig.Date.prototype.addDays(startAgendaRangeDate, agendaRange)));
-					this.options.selectedDate = startAgendaRangeDate;
-					this._dateRangeButtonText(this.options.selectedDate);
+					this._selectDate(startAgendaRangeDate);
 					this._triggerAgendaRangeChanged(event);
 				}
 			}
