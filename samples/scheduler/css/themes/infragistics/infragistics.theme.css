@@ -5737,6 +5737,7 @@ input.ui-igbutton {
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day-today {
   color: #4897aa;
+  font-weight: bold!important;
 }
 .ui-igscheduler-monthview-day-today span {
   color: #4897aa;
@@ -5753,15 +5754,12 @@ input.ui-igbutton {
   color: white;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-week-header {
-  color: black;
+  color: #444;
 }
 .ui-igscheduler-core .ui-igscheduler-monthview-day-leading,
 .ui-igscheduler-core .ui-igscheduler-monthview-day-trailing {
   background-color: #fff;
-}
-.ui-igscheduler-core .ui-igscheduler-monthview-day-leading span,
-.ui-igscheduler-core .ui-igscheduler-monthview-day-trailing span {
-  color: #bcbcbc;
+  color: #dadada;
 }
 .ui-igscheduler-selectall {
   background-color: #9ecbd6;
