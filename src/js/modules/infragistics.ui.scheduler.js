@@ -435,7 +435,7 @@
 			```
 				eventArgument="evt" argType="event" jQuery event object.
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
-				eventArgument="ui.dateRangeInterval" type="number" Gets a reference to the days to be shown in AgendaView mode.
+				eventArgument="ui.dateRangeInterval" argType="number" Gets a reference to the days to be shown in AgendaView mode.
 				eventArgument="ui.currentAgendaRangeStartDate" argType="object" Gets a reference to the current AgendaView start date.
 				eventArgument="ui.newAgendaRangeStartDate" argType="object" Gets a reference to the newly AgendaView start date.
 			*/
@@ -459,7 +459,7 @@
 			```
 				eventArgument="evt" argType="event" jQuery event object.
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
-				eventArgument="ui.dateRangeInterval" type="number" Gets a reference to the days to be shown in AgendaView mode.
+				eventArgument="ui.dateRangeInterval" argType="number" Gets a reference to the days to be shown in AgendaView mode.
 				eventArgument="ui.newAgendaRangeStartDate" argType="object" Gets a reference to the newly AgendaView start date.
 			*/
 			agendaRangeChanged: "agendaRangeChanged",
