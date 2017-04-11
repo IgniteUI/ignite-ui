@@ -414,7 +414,7 @@
 		},
 		events: {
 			/* igWidget events go here */
-			/* Fired before agenda view range is changed using previous and next buttons (fired only in Agenda View)
+			/* Fired before agenda view range is changed when using previous and next buttons (fired only in Agenda View)
 			```
 				//Bind
 				$(document).delegate(".selector", "igscheduleragendarangechanging", function (evt, ui) {
@@ -440,7 +440,7 @@
 				eventArgument="ui.newAgendaRangeStartDate" argType="object" Gets a reference to the newly AgendaView start date.
 			*/
 			agendaRangeChanging: "agendaRangeChanging",
-			/* Fired after agenda view range is changed using previous and next buttons (fired only in Agenda View)
+			/* Fired after agenda view range is changed when using previous and next buttons (fired only in Agenda View)
 			```
 				//Bind
 				$(document).delegate(".selector", "igscheduleragendarangechanged", function (evt, ui) {
@@ -448,7 +448,7 @@
 					ui.owner;
 					//return reference to the days to be shown in AgendaView mode.
 					ui.dateRangeInterval;
-					//return reference to the new AgendaView start date.
+					//return reference to the AgendaView start date.
 					ui.newAgendaRangeStartDate;
 				});
 			
@@ -528,7 +528,7 @@
 				eventArgument="ui.date" argType="object" Gets a reference to currently selected date.
 			*/
 			daySelected: "daySelected",
-			/* Fired before month is changed using previous and next buttons (fired only in Month View)
+			/* Fired before changing the month begins, when using previous and next buttons (fired only in Month View)
 			```
 				//Bind
 				$(document).delegate(".selector", "igschedulermonthchanging", function (evt, ui) {
@@ -551,7 +551,7 @@
 				eventArgument="ui.currentSelectedDate" argType="object" Gets a reference to the currently selected date.
 			*/
 			monthChanging: "monthChanging",
-			/* Fired after month is changed using previous and next buttons (fired only in Month View)
+			/* Fired after month is changed when using previous and next buttons (fired only in Month View)
 			```
 				//Bind
 				$(document).delegate(".selector", "igschedulermonthchanged", function (evt, ui) {
@@ -600,7 +600,7 @@
 				});
 			
 				//Initialize
-				$(".selector").igTree({
+				$(".selector").igScheduler({
 					rendered: function(evt, ui) {...}
 				});
 			```
@@ -608,9 +608,49 @@
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler that performed the rendering.
 			*/
 			rendered: "rendered",
-			/* Fired before the view is changed, using the menu buttons. */
+			/* Fired before the view is changed, when using the menu buttons.
+			```
+				//Bind
+				$(document).delegate(".selector", "igschedulerviewchanging", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the currently selected view.
+					ui.currentSelectedView
+					//return reference to the newly selected view.
+					ui.newSelectedView;
+				});
+			
+				//Initialize
+				$(".selector").igScheduler({
+					viewChanging: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.currentSelectedView" argType="string" Gets a reference to the currently selected view.
+				eventArgument="ui.newSelectedView" argType="string" Gets a reference to the newly selected view.
+			 */
 			viewChanging: "viewChanging",
-			/* Fired after the view is changed, using the menu buttons. */
+			/* Fired after the view is changed, when using the menu buttons.
+			```
+				//Bind
+				$(document).delegate(".selector", "igschedulerviewchanged", function (evt, ui) {
+					//return reference to the scheduler.
+					ui.owner;
+					//return reference to the newly selected view.
+					ui.newSelectedView;
+				});
+			
+				//Initialize
+				$(".selector").igScheduler({
+					viewChanged: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.newSelectedView" argType="string" Gets a reference to the newly selected view.
+			 */
+			 
 			viewChanged: "viewChanged"
 		},
 		_createWidget: function (options) {
