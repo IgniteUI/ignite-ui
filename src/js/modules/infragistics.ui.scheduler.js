@@ -230,13 +230,13 @@
 				allAppointments type="string" Indicates that appointments for all days should be displayed in an AgendaView when it is a secondary view within a MonthView.
 				onlyAppointmentsForSelectedMonthViewDay type="string" Indicates that only appointments for the day that is current selected in the associated MonthView should be displayed in an AgendaView that is associated with a MonthView as a secondary view.
 				*/
-				agendaVisibilityType: null,
+				agendaVisibilityType: "allAppointments",
 				/* type="string" Gets/Sets the orientation, which determines whether the MonthView and AgendaView views are split vertically or horizontally. This option can be used when the AgendaView is displayed in the MonthView.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
 						monthViewSettings: {
-							viewSplitOrientation: "vertical"
+							viewSplitOrientation: "horizontal"
 						}
 					});
 
@@ -246,7 +246,7 @@
 				vertical type="string" Identifies a vertical split between the Scheduler's views.
 				horizontal type="string" Identifies a horizontal split between the Scheduler's views.
 				*/
-				viewSplitOrientation: null,
+				viewSplitOrientation: "vertical",
 				/* type="bool" Gets/sets the visibility of the horizontal separators between weeks in the MonthView.
 					```
 					//Initialize
@@ -919,7 +919,8 @@
 			this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", date);
 
 			var newRange = new $.ig.scheduler
-						.DateTimeRange(date, new $.ig.Date.prototype.addDays(date, this.options.agendaViewSettings.dateRangeInterval));
+				.DateTimeRange(date, new $.ig.Date.prototype.addDays(date,
+					this.options.agendaViewSettings.dateRangeInterval));
 			this._setOption("agendaViewDateRange", newRange);
 		},
 		_attachEventHandlers: function () {
