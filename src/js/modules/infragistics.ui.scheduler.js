@@ -114,9 +114,6 @@
 
 				//Get
 				var width = $(".selector").%%WidgetName%%("option", "width");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "width", 700);
 				```
 				string The widget width can be set in pixels (px) and percentage (%).
 				number The widget width can be set as a number in pixels.
@@ -132,9 +129,6 @@
 
 				//Get
 				var height = $(".selector").%%WidgetName%%("option", "height");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "height", 250);
 				```
 				string The height can be set in pixels (px) and percentage (%).
 				number The height can be set as a number in pixels.
@@ -698,7 +692,6 @@
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
 				eventArgument="ui.newSelectedView" argType="string" Gets a reference to the newly selected view.
 			 */
-			 
 			viewChanged: "viewChanged"
 		},
 		_createWidget: function (options) {
