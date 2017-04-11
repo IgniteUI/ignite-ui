@@ -2782,7 +2782,8 @@
 					if (this.grid.dataSource.settings.sorting.expressions) {
 						/* M.H. 22 Mar 2017 Fix for bug 228981: When grouping by a column in the child layout via the modal dialog and the data source is remote the groups are not properly sorted */
 						this.grid.dataSource.settings.sorting.expressions =
-							!this.grid._isHierarchicalGrid || this.options.type === "remote" ?
+							!this.grid._isHierarchicalGrid ||
+							(this.options.type === "remote" && !this.grid.options.odata) ?
 								this._tempSortingExpr :
 								this._filterExpressionsByLayout(this._tempSortingExpr);
 					}
@@ -4468,7 +4469,7 @@
 			/* therefore features such as filtering or sorting also need to add extra headers, etc.  */
 			this.grid._trigger("headerExtraCellsModified", null, { owner: this });
 			/* M.H. 17 May 2012 Fix for bug #111331 */
-			if (this.options.type === "remote" || !layout) {
+			if (!layout || (this.options.type === "remote" && !this.grid.options.odata)) {
 				this._addSortingExpression(this.grid.dataSource.settings.sorting.expressions, expr);
 			}
 			if (!layout) {
