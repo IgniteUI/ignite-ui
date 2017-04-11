@@ -58,9 +58,6 @@
 
 				//Get
 				var views = $(".selector").%%WidgetName%%("option", "views");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "width", ["monthView", "agendaView"]);
 				```
 			*/
 			views: ["monthView", "agendaView"],
@@ -96,21 +93,6 @@
 				```
 			*/
 			selectedDate: new Date(),
-			/* type="bool" Gets/Sets time zone offset from UTC, in minutes. The client date values are displayed with this offset instead of the local one.
-				```
-				//Initialize
-				$(".selector").%%WidgetName%%({
-					displayTimeOffset: 180
-				});
-
-				//Get
-				var offset = $(".selector").%%WidgetName%%("option", "displayTimeOffset");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "displayTimeOffset", 180);
-				```
-			*/
-			displayTimeOffset: null,
 			/* type="bool" Enables/Disables today button.
 				```
 				//Initialize
@@ -120,9 +102,6 @@
 
 				//Get
 				var isEnabled = $(".selector").%%WidgetName%%("option", "enableTodayButton");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "enableTodayButton", false);
 				```
 			*/
 			enableTodayButton: true,
@@ -173,10 +152,32 @@
 
 				//Get
 				var setting = $(".selector").%%WidgetName%%("option", "agendaViewSettings");
+
+				//Set
+				var setting = $(".selector").%%WidgetName%%("option", "agendaViewSettings");
+				setting.dateRangeInterval = 1;
+				$(".selector").%%WidgetName%%("option", "agendaViewSettings", settings);
 				```
 			*/
 			agendaViewSettings: {
-				/* type="number" Gets/Sets the number of days shown in AgendaView mode. */
+				/* type="number" Gets/Sets the number of days shown in AgendaView mode. 
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						agendaViewSettings: {
+							dateRangeInterval: 3
+						}
+					});
+
+					//Get
+					var setting = $(".selector").%%WidgetName%%("option", "agendaViewSettings");
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "agendaViewSettings");
+					setting.dateRangeInterval = 1;
+					$(".selector").%%WidgetName%%("option", "agendaViewSettings", settings);
+					```
+				*/
 				dateRangeInterval: 7
 			},
 			/* type="object" Gets/Sets MonthView settings.
@@ -198,6 +199,16 @@
 
 				//Get
 				var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
+
+				//Set
+				var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
+				settings.isHorizontalSeparatorVisibile = false;
+				settings.isVerticalSeparatorVisibile = false;
+				settings.isWeekdayVisisble = false;
+				settings.isWeekNumberVisible = false;
+				settings.isPreviousMonthShown = false;
+				settings.isNextMonthShown = false;
+				$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 				```
 			*/
 			monthViewSettings: {
@@ -258,6 +269,11 @@
 
 					//Get
 					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isHorizontalSeparatorVisibile;
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
+					settings.isHorizontalSeparatorVisibile = false;
+					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
 				isHorizontalSeparatorVisibile: true,
@@ -272,6 +288,11 @@
 
 					//Get
 					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isVerticalSeparatorVisibile;
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
+					settings.isVerticalSeparatorVisibile = false;
+					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
 				isVerticalSeparatorVisibile: false,
@@ -286,6 +307,11 @@
 
 					//Get
 					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isWeekdayVisisble;
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
+					settings.isWeekdayVisisble = false;
+					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
 				isWeekdayVisisble: true,
@@ -300,6 +326,11 @@
 
 					//Get
 					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isWeekNumberVisible;
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
+					settings.isWeekNumberVisible = false;
+					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
 				isWeekNumberVisible: false,
@@ -314,6 +345,11 @@
 
 					//Get
 					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isPreviousMonthShown;
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
+					settings.isPreviousMonthShown = false;
+					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
 				isPreviousMonthShown: true,
@@ -328,6 +364,11 @@
 
 					//Get
 					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isNextMonthShown;
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
+					settings.isNextMonthShown = false;
+					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
 				isNextMonthShown: true
@@ -720,12 +761,12 @@
 			this._render();
 		},
 		_render: function () {
-			this._triggerRendering(event);
+			this._triggerRendering();
 			this._renderContainer();
 			this._renderHeader();
 			this._renderBody();
 			this._attachEventHandlers();
-			this._triggerRendered(event);
+			this._triggerRendered();
 		},
 		_renderContainer: function () {
 			if (!this.element.is("div")) {
@@ -866,12 +907,8 @@
 
 			// Month View Settings
 			this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
-			if (settings.agendaVisibilityType !== null) {
-				this.options.monthViewAgendaAppointmentScope = settings.agendaVisibilityType;
-			}
-			if (settings.viewSplitOrientation !== null) {
-				this.options.viewSplitOrientation = settings.viewSplitOrientation;
-			}
+			this.options.monthViewAgendaAppointmentScope = settings.agendaVisibilityType;
+			this.options.viewSplitOrientation = settings.viewSplitOrientation;
 			this.options.monthViewHorizontalSeparatorVisibility = settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed";
 			this.options.monthViewVerticalSeparatorVisibility = settings.isVerticalSeparatorVisibile ? "visible" : "collapsed";
 			this.options.monthViewDayOfWeekHeaderVisibility = settings.isWeekdayVisisble ? "visible" : "collapsed";
@@ -908,7 +945,7 @@
 		_viewMode: function (mode) {
 			switch (mode) {
 				case "monthView":
-					this._setOption("viewMode", "monthView");
+					this._options.$scheduler.igSchedulerCore("option", "viewMode", "monthView");
 					this.options.viewMode = "monthView";
 					this._options.$calendar.datepicker("option", "dateFormat", this._options.monthFormat);
 					var minDate = this._options.$scheduler.igSchedulerCore("option", "agendaViewDateRange").start();
@@ -921,7 +958,7 @@
 					break;
 
 				case "agendaView":
-					this._setOption("viewMode", "agendaView");
+					this._options.$scheduler.igSchedulerCore("option", "viewMode", "agendaView");
 					this.options.viewMode = "agendaView";
 					this._options.$calendar.datepicker("option", "dateFormat", this._options.agendaFormat);
 					this._selectDate(this._options.$scheduler.igSchedulerCore("option", "monthViewSelectedDate"));
@@ -1578,19 +1615,19 @@
 			var time = hours + ":" + minutes + " " + ampm;
 			return time;
 		},
-		_triggerRendering: function (event) {
+		_triggerRendering: function () {
 			var args = {
 				owner: this,
-				element: event.target
+				element: this.element
 			};
-			return this._trigger(this.events.rendering, event, args);
+			return this._trigger(this.events.rendering, null, args);
 		},
-		_triggerRendered: function (event) {
+		_triggerRendered: function () {
 			var args = {
 				owner: this,
-				element: event.target
+				element: this.element
 			};
-			this._trigger(this.events.rendered, event, args);
+			this._trigger(this.events.rendered, null, args);
 		},
 		_triggerViewChanging: function (event, newSelectedView, currentSelectedView) {
 			var args = {
@@ -1698,7 +1735,68 @@
 			this._trigger(this.events.appointmentClosed, event, args);
 		},
 		_setOption: function (key, value, checkPrev) {
-			this._options.$scheduler.igSchedulerCore("option", key, value);
+			switch (key) {
+				case "viewMode":
+					this._viewMode(value);
+					break;
+				case "selectedDate":
+					this._selectDate(value);
+					break;
+				case "agendaViewSettings":
+					this._setAgendaViewSettings(value);
+					break;
+				case "monthViewSettings":
+					this._setMonthViewSettings(value);
+					break;
+				default:
+					this._options.$scheduler.igSchedulerCore("option", key, value);
+			}
+		},
+		_setAgendaViewSettings: function(settings) {
+			var date = this.options.selectedDate, newValue;
+
+			for (name in settings) {
+				newValue = settings[name];
+				switch (name) {
+					case "dateRangeInterval":
+						this._options.$scheduler.igSchedulerCore("option", "agendaViewDateRange",
+							new $.ig.scheduler.DateTimeRange(date, new $.ig.Date.prototype.addDays(date, newValue)));
+						break;
+				}
+			}
+		},
+		_setMonthViewSettings: function (settings) {
+			var date = this.options.selectedDate, newValue;
+
+			for (name in settings) {
+				newValue = settings[name];
+				switch (name) {
+					case "isHorizontalSeparatorVisibile":
+						this._options.$scheduler.igSchedulerCore("option", "monthViewHorizontalSeparatorVisibility",
+							newValue ? "visible" : "collapsed");
+						break;
+					case "isVerticalSeparatorVisibile":
+						this._options.$scheduler.igSchedulerCore("option", "monthViewVerticalSeparatorVisibility",
+							newValue ? "visible" : "collapsed");
+						break;
+					case "isWeekdayVisisble":
+						this._options.$scheduler.igSchedulerCore("option", "monthViewDayOfWeekHeaderVisibility",
+							newValue ? "visible" : "collapsed");
+						break;
+					case "isWeekNumberVisible":
+						this._options.$scheduler.igSchedulerCore("option", "monthViewWeekNumberVisibility",
+							newValue ? "visible" : "collapsed");
+						break;
+					case "isPreviousMonthShown":
+						this._options.$scheduler.igSchedulerCore("option", "monthViewLeadingDayVisibility",
+							newValue ? "visible" : "collapsed");
+						break;
+					case "isNextMonthShown":
+						this._options.$scheduler.igSchedulerCore("option", "monthViewTrailingDayVisibility",
+							newValue ? "visible" : "collapsed");
+						break;
+				}
+			}
 		},
 		_saveInitialState: function () {
 			var index, element = this.element[0], attr;
@@ -1766,6 +1864,7 @@
 			*/
 			this._detachHeaderEventHandlers();
 			this._detachSchedulerEventHandlers();
+			this._detachDocumentEventHandlers();
 			this._removeAttributes();
 			this._options.$calendar.datepicker("destroy");
 			this._destroyAppointmentDialog();
