@@ -224,8 +224,6 @@
 				continuous type="string" renders a pre-defined number of rows in the grid. On scrolling the continuous virtualization loads another portion of rows and disposes the current one.
 			*/
 			virtualizationMode: "fixed",
-			/* type="bool" *** IMPORTANT *** This is an internal option and should not be used. */
-			requiresDataBinding: true,
 			/* type="bool" Enables virtualization for rows only. [Here you can find more info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
 			```
 				// Initialize
@@ -2424,6 +2422,7 @@
 			/* M.H. 14 June 2012 Fix for bug #114327 */
 			this._isHierarchicalGrid = false;
 			this._hasUnboundColumns = false;
+			this.requiresDataBinding = true;
 			if (this.options._isHierarchicalGrid === true) {
 				this._isHierarchicalGrid = true;
 			}
@@ -4645,11 +4644,9 @@
 				dataSource = this._createDataSource(dataOptions);
 				noCancel = this._trigger(this.events.dataBinding, null,
 					{ owner: this, dataSource: dataSource });
-				if (internal === undefined) {
-					this.options.requiresDataBinding = true;
-				}
+				this.requiresDataBinding = (internal === undefined) ? true : this.requiresDataBinding;
 				if (noCancel) {
-					if (this.options.requiresDataBinding) {
+					if (this.requiresDataBinding) {
 						/* M.H. 23 Jan 2013 Fix for bug #130586 */
 						if (this._hasUnboundColumns) {
 							this._rebindUnboundColumns = true;
@@ -4693,7 +4690,7 @@
 							this._loadingIndicator.show();
 						}
 						this.dataSource.dataBind();
-						this.options.requiresDataBinding = false;
+						this.requiresDataBinding = false;
 					} else {
 						// data source is already bound
 						this._renderGrid();
@@ -9078,7 +9075,7 @@
 				scrollTop = this._getIgScrollPositionTop();
 			/* M.H. 1 Oct 2012 Fix for bug #123198 */
 			/* M.H. 6 Nov 2012 Fix for bug #120553 */
-			if ((this.options.requiresDataBinding === true ||
+			if ((this.requiresDataBinding === true ||
 				this._isToSetUnboundColumns === true ||
 				isRemoteDS) && this._hasUnboundColumns) {
 				this._isToSetUnboundColumns = false;
@@ -9088,7 +9085,6 @@
 				}
 				/* M.H. 7 Sep 2012 Fix for bug #120553 */
 				/* M.H. 12 Sep 2012 Fix for bug #121028 */
-				/* if (this.options.requiresDataBinding === true || this._inferOpType() === "remote") { */
 				/* M.H. 12 Sep 2012 Fix for bug #121019 */
 				cols = this.options.columns;
 				colsLength = cols.length;
@@ -11308,7 +11304,7 @@
 			this._rlm = undefined;
 			this._mrl = undefined;
 			this._rlp = undefined;
-			this.options.requiresDataBinding = true;
+			this.requiresDataBinding = true;
 			/* M.H. 5 Sep 2012 Fix for bug #120472 */
 			this._renderHeaderCalled = false;
 			this.persistenceData = {};
