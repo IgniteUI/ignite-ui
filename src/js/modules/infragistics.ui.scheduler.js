@@ -409,8 +409,15 @@
 
 			appointmentDialogSaveButton: "ui-igscheduler-appointment-dialog-save-button",
 
-			appointmentDialogCancelButton: "ui-igscheduler-appointment-dialog-cancel-button"
+			appointmentDialogCancelButton: "ui-igscheduler-appointment-dialog-cancel-button",
 
+			deleteAppointmentDialogConfirmation: "ui-igscheduler-delete-appotinemtn-dialog-confirmation",
+
+			deleteAppointmentDialogActions: "ui-igscheduler-delete-appointment-dialog-actions",
+
+			deleteAppointmentDialogCancelButton: "ui-igscheduler-delete-appointment-dialog-cancel-button",
+
+			deleteAppointmentDialogDeleteButton: "ui-igscheduler-delete-appointment-dialog-delete-button"
 		},
 		events: {
 			/* igWidget events go here */
@@ -698,7 +705,12 @@
 					spinDelta: 15
 				},
 				appointmentDialogDefaultFromTimeHours: 9,
-				appointmentDialogDefaultToTimeHours: 18
+				appointmentDialogDefaultToTimeHours: 18,
+				preventDayClickedEvent: false,
+				currentAppointment: null,
+				$deleteAppointmentDialog: undefined,
+				$deleteAppointmentDialogCancelButton: undefined,
+				$deleteAppointmentDialogDeleteButton: undefined
 			};
 
 			$.Widget.prototype._createWidget.apply(this, arguments);
@@ -1016,7 +1028,7 @@
 			this._options.$scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
 			this._options.$scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
 			this._options.$scheduler.on("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
-			this._options.$scheduler.on("igschedulercoreappointmentdoubleclicked", $.proxy(this._onAppointmentDoubleClicked, this));
+			this._options.$scheduler.on("igschedulercoreappointmentclicked", $.proxy(this._onAppointmentClicked, this));
 		},
 		_detachSchedulerEventHandlers: function () {
 			this._options.$scheduler.off("igschedulercoredayclicked", this._onDayClicked);
@@ -1029,11 +1041,8 @@
 			$(document).off("click", $.proxy(this._onDocumentClicked, this));
 		},
 		_onDayClicked: function (event, args) {
-			var selectedDay;//, selectedDayElement;
-
-			// TODO: explain
-			if (args.month != this.options.selectedDate.getMonth() + 1) {
-				this._options.$dayPopover.igPopover("hide");
+			if (this._options.preventDayClickedEvent) {
+				this._options.preventDayClickedEvent = false;
 				return;
 			}
 
@@ -1041,25 +1050,38 @@
 				this._renderDayPopover();
 			}
 
-			selectedDay = new Date(args.year, args.month - 1, args.day);
-			setTimeout(function (self, selectedDay) {
-				var selectedDayElement = self._options.$scheduler.igSchedulerCore("getElementForDay", selectedDay);
+			// month switch detection
+			if (args.clickedDate.getMonth() != this.options.selectedDate.getMonth()) {
+				this._options.$dayPopover.igPopover("hide");
+				return;
+			}
+
+			setTimeout(function (self, clickedDate) {
+				var selectedDayElement = self._options.$scheduler.igSchedulerCore("getElementForDay", clickedDate);
 				self._options.$dayPopover.igPopover("show", $(selectedDayElement));
-			}, 300, this, selectedDay);
+			}, 300, this, args.clickedDate);
 		},
 		_onMonthViewSelectedDateChanged: function (event, args) {
 			this._selectDate(args.selectedDate);
 		},
-		_onAppointmentDoubleClicked: function (event, args) {
-			//args.appointment
+		_onAppointmentClicked: function (event, args) {
+			/*
+			var element, fromTo;
+			this._options.preventDayClickedEvent = true;
 
-			//if (this._options.$appointmentPopover === undefined) {
-			//	this._renderAppointmentPopover();
-			//}
+			if (this._options.$appointmentPopover === undefined) {
+				this._renderAppointmentPopover();
+			}
+			
+			this._options.currentAppointment = args.appointment;
+			this._options.$appointmentPopoverSubject.text(args.appointment.subject());
+			fromTo = this._formatDateToAMPM(args.appointment.start()) + " - " +
+				this._formatDateToAMPM(args.appointment.end());
+			this._options.$appointmentPopoverFromTo.text(fromTo);
 
-			//var element = this._options.$scheduler.igSchedulerCore("getElementForDay", this.options.selectedDate);
-			////var element = this._options.$scheduler.igSchedulerCore("getElementAtPoint", event.offsetX, event.offsetY);
-			//this._options.$appointmentPopover.igPopover("show", $(element));
+			element = this._options.$scheduler.igSchedulerCore("getElementForDay", this.options.selectedDate);
+			this._options.$appointmentPopover.igPopover("show", $(element));
+			*/
 		},
 		_onAppointmentSelected: function (event, args) {
 			var newSelectedDay = args.selectedAppointment.start();
@@ -1351,24 +1373,22 @@
 
 			this._options.$appointmentPopoverSubject = $("<div></div>")
 				.addClass(this.css.appointmentPopoverSubject)
-				.text("SUBJECT")
 				.appendTo($appointmentPopoverContent);
 
 			this._options.$appointmentPopoverFromTo = $("<div></div>")
 				.addClass(this.css.appointmentPopoverFromTo)
-				.text("from-to")
 				.appendTo($appointmentPopoverContent);
 
 			this._options.$appointmentPopoverDeleteButton = $("<button></button>")
 				.addClass(this.css.appointmentPopoverDeleteButton)
 				.text("Delete")
-				.on("click", function () { console.log("delete fired"); })
+				.on("click", $.proxy(this._onDeleteAppointmentClicked, this))
 				.appendTo($appointmentPopoverActions);
 
 			this._options.$appointmentPopoverEditButton = $("<button></buton")
 				.addClass(this.css.appointmentPopoverEditButton)
 				.text("Open appointment")
-				.on("click", function () { console.log("edit fired") })
+				.on("click", $.proxy(this._onEditAppointmentClicked, this))
 				.appendTo($appointmentPopoverActions);
 
 			$appointmentPopoverContent.append($appointmentPopoverActions);
@@ -1382,6 +1402,48 @@
 						closeButton: true
 					}
 				});
+		},
+		_renderDeleteAppointmentDialog: function() {
+			var self = this, $dialogContainer = $("<div></div>"),
+				$dialogConfirmation = $("<div></div>")
+					.addClass(this.css.deleteAppointmentDialogConfirmation)
+					.text("Do you want to delete this appointment?")
+					.appendTo($dialogContainer),
+				$dialogActions = $("<div></div>")
+					.addClass(this.css.deleteAppointmentDialogActions);
+			
+			this._options.$deleteAppointmentDialogCancelButton = $("<button></button>")
+				.addClass(this.css.deleteAppointmentDialogCancelButton)
+				.on("click", $.proxy(this._onCancelDeletingAppointmentClicked, this))
+				.text("Cancel")
+				.appendTo($dialogActions);
+
+			this._options.$deleteAppointmentDialogDeleteButton = $("<button></button>")
+				.addClass(this.css.deleteAppointmentDialogDeleteButton)
+				.on("click", $.proxy(this._onConfirmDeletingAppointmentClicked, this))
+				.text("Delete")
+				.appendTo($dialogActions);
+
+			$dialogContainer.append($dialogActions);
+
+			this._options.$deleteAppointmentDialog = $dialogContainer
+				.appendTo(this.element)
+				.dialog({
+					autoOpen: false,
+					title: "Delete Appointment",
+					modal: true,
+					width: "500px",
+					resizable: false
+				});
+		},
+		_onConfirmDeletingAppointmentClicked: function () {
+			this.deleteAppointment(this._options.currentAppointment);
+			this._options.currentAppointment = null;
+			this._options.$deleteAppointmentDialog.dialog("close");
+		},
+		_onCancelDeletingAppointmentClicked: function () {
+			this._options.currentAppointment = null;
+			this._options.$deleteAppointmentDialog.dialog("close");
 		},
 		_onDocumentClicked: function (event) {
 			var dayPopoverContainer = this._options.$dayPopoverContainer,
@@ -1408,6 +1470,19 @@
 					this._options.$dayPopover.igPopover("hide");
 				}
 			}
+		},
+		_onDeleteAppointmentClicked: function (event) {
+			event.preventDefault();
+			
+			if (this._options.$deleteAppointmentDialog === undefined) {
+				this._renderDeleteAppointmentDialog();
+			}
+
+			this._options.$appointmentPopover.igPopover("hide");
+			this._options.$deleteAppointmentDialog.dialog("open");
+		},
+		_onEditAppointmentClicked: function (event) {
+			event.preventDefault();
 		},
 		_onCancelAppointmentClicked: function (event) {
 			event.preventDefault();
@@ -1489,8 +1564,16 @@
 			this._options.$dayPopover.igPopover("hide");
 			this._openAppointmentDialog();
 		},
-		_hideDayPopover: function () {
+		_formatDateToAMPM : function(date) {
+			var time, hours = date.getHours(),
+				minutes = date.getMinutes(),
+				ampm = hours >= 12 ? "PM" : "AM";
 
+			hours = hours % 12;
+			hours = hours ? hours : 12; // the hour '0' should be '12'
+			minutes = minutes < 10 ? "0" + minutes : minutes;
+			var time = hours + ":" + minutes + " " + ampm;
+			return time;
 		},
 		_triggerRendering: function (event) {
 			var args = {
