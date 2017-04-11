@@ -981,6 +981,9 @@
 											this._hds._encodeUrlPath(rowid, opts[ i ].key)
 										);
 										opts[ i ].dataSourceType = "remoteUrl";
+									/* M.H. 11 Apr 2017 Fix for bug 235250: Exception is thrown when trying to expand an empty child when load on demand is enabled (initialDataBindDepth : 0) */
+									} else if ($.type(childds) === "array") {
+										opts[ i ].dataSource = childds;
 									}
 								} else {
 									opts[ i ].dataSource = $.ig.util.appendToQueryString(
