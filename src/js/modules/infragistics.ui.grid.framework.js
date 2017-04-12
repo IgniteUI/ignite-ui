@@ -5543,7 +5543,7 @@
 				div = this._vdisplaycontainer();
 
 				/* S.K. Fix for bug 227477 Second vertical scrollbar appears after scrolling the grid */
-				if (!div.data("igScroll")._bMixedEnvironment && $.ig.util.isTouchDevice) {
+				if (!div.data("igScroll")._bMixedEnvironment && $.ig.util.isTouchDevice()) {
 					div.css("overflow", "hidden");
 				}
 
@@ -5587,7 +5587,7 @@
 				div = this.scrollContainer();
 
 				/* S.K. Fix for bug 227477 Second vertical scrollbar appears after scrolling the grid */
-				if (!div.data("igScroll")._bMixedEnvironment && $.ig.util.isTouchDevice)
+				if (!div.data("igScroll")._bMixedEnvironment && $.ig.util.isTouchDevice())
 				{
 					div.css("overflow", "hidden");
 				}
@@ -5661,7 +5661,7 @@
 				aboveAreaHeight = pagingAreaHeight + groupbyAreaHeight,
 				scrollbarsWrapper = $("#" + this.element[ 0 ].id + "_igscrolls_container", this.container());
 
-			if (div.data("igScroll") === undefined || !$.ig.util.isTouchDevice) {
+			if (div.data("igScroll") === undefined || !$.ig.util.isTouchDevice()) {
 				return;
 			}
 			/* Wrapper that is used to store the igScroll's scrollbars */
@@ -5818,7 +5818,7 @@
 				}
 				div.bind("igscrollrendered", $.proxy(this._igScrollCreated, this));
 				/*  M.H. 20 March 2012 Fix for bug #104415 */
-				if ($.ig.util.isTouchDevice &&
+				if ($.ig.util.isTouchDevice() &&
 					$.ig.util.getScrollWidth() === 0 &&
 					this.element.igScroll !== undefined) {
 					// M.H. 1 Sep 2014 Fix for bug #177790: Column misalignment on touch devices when there is a igGrid.height set
@@ -9452,7 +9452,7 @@
 				this._refreshUI();
 			}
 			/* S.K. Fix for bug 234064: Scrolling to the bottom of a grid and update the datasource to have less records on iPad leaves blank area.*/
-			if ($.ig.util.isTouchDevice) {
+			if ($.ig.util.isTouchDevice()) {
 				this._setIgScrollPositionTop(scrollTop);
 			}
 		},
