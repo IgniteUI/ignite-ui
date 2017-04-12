@@ -721,6 +721,7 @@
 				$appointmentDialogSaveButton: undefined,
 				$appointmentDialogCancelButton: undefined,
 				$appointmentPopover: undefined,
+				$appointmentPopoverContainer: undefined,
 				$appointmentPopoverSubject: undefined,
 				$appointmentPopoverFromTo: undefined,
 				$appointmentPopoverDeleteButton: undefined,
@@ -1089,7 +1090,7 @@
 			setTimeout(function (self, clickedDate) {
 				var selectedDayElement = self._options.$scheduler.igSchedulerCore("getElementForDay", clickedDate);
 				self._options.$dayPopover.igPopover("show", $(selectedDayElement));
-			}, 300, this, args.clickedDate);
+			}, 0, this, args.clickedDate);
 		},
 		_onMonthViewSelectedDateChanged: function (event, args) {
 			this._selectDate(args.selectedDate);
@@ -1112,8 +1113,10 @@
 
 				element = this._options.$scheduler.igSchedulerCore("getElementForActivity", args.appointment,
 					args.viewMode, args.clickedInDate);
-				
-				this._options.$appointmentPopover.igPopover("show", $(element));
+								
+				setTimeout(function (self) {
+					self._options.$appointmentPopover.igPopover("show", $(element));
+				}, 0, this);
 			}
 		},
 		_onAppointmentSelected: function (event, args) {
@@ -1393,7 +1396,6 @@
 				    }
 				});
 
-            // TODO: fix the class
             this._options.$dayPopoverContainer = $dayPopoverContent.closest(".ui-igpopover");
         },
         _renderAppointmentPopover: function (appointment) {
@@ -1434,6 +1436,9 @@
 				    	title: "Edit appointment"
 				    }
 				});
+
+            this._options.$appointmentPopoverContainer =
+				$appointmentPopoverContent.closest(".ui-igpopover");
         },
         _renderDeleteAppointmentDialog: function () {
             var self = this, $dialogContainer = $("<div></div>"),
@@ -1477,31 +1482,25 @@
             this._options.currentAppointment = null;
             this._options.$deleteAppointmentDialog.dialog("close");
         },
-        _onDocumentClicked: function (event) {
-            var dayPopoverContainer = this._options.$dayPopoverContainer,
-				target = event.target, $target, schedulerCore;
-            if (dayPopoverContainer === undefined) {
-                return;
-            }
+        _onDocumentClicked: function (event) {	
+        	var $dayPopoverContainer = this._options.$dayPopoverContainer,
+				$appointmentPopoverContainer = this._options.$appointmentPopoverContainer;
 
-            if (dayPopoverContainer.is(event.target) ||
-				dayPopoverContainer.has(target).length) {
-                return;
-            }
+        	if ($dayPopoverContainer !== undefined &&
+				$dayPopoverContainer.css("display") !== "none") {
+        		if (!$dayPopoverContainer.is(event.target) &&
+					$dayPopoverContainer.has(event.target).length === 0) {
+        			this._options.$dayPopover.igPopover("hide");
+        		}
+        	}
 
-            //TODO: fix point coordinates to be relative
-            target = this._options.$scheduler.igSchedulerCore("getElementAtPoint",
-				event.offsetX, event.offsetY);
-            if (target === null) {
-                this._options.$dayPopover.igPopover("hide");
-            } else {
-                $target = $(target);
-                schedulerCore = this._options.$scheduler.data().igSchedulerCore;
-                if (!$target.hasClass(schedulerCore.css.monthViewDay) &&
-					!$target.hasClass(schedulerCore.css.monthViewDayToday)) {
-                    this._options.$dayPopover.igPopover("hide");
-                }
-            }
+        	if ($appointmentPopoverContainer !== undefined &&
+				$appointmentPopoverContainer.css("display") !== "none") {
+        		if (!$appointmentPopoverContainer.is(event.target) &&
+					$appointmentPopoverContainer.has(event.target).length === 0) {
+        			this._options.$appointmentPopover.igPopover("hide");
+        		}
+        	}
         },
         _onDeleteAppointmentClicked: function (event) {
             event.preventDefault();
