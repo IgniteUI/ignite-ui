@@ -438,9 +438,7 @@
 
             appointmentDialogToTime: "ui-igscheduler-appointment-dialog-to-time",
 
-            appointmentDialogAllDay: "ui-igscheduler-appointment-dialog-all-day",
-
-            appointmentDialogDescription: "ui-igscheduler-appointment-dialog-description",
+			appointmentDialogDescription: "ui-igscheduler-appointment-dialog-description",
 
             appointmentDialogSaveButton: "ui-igscheduler-appointment-dialog-save-button",
 
@@ -716,7 +714,6 @@
 				$appointmentDialogFromTime: undefined,
 				$appointmentDialogToDate: undefined,
 				$appointmentDialogToTime: undefined,
-				$appointmentDialogAllDay: undefined,
 				$appointmentDialogDescription: undefined,
 				$appointmentDialogSaveButton: undefined,
 				$appointmentDialogCancelButton: undefined,
@@ -1096,7 +1093,7 @@
 		},
 		_onAppointmentClicked: function (event, args) {
 			// TODO: replace 2 with the enum
-			if (args.viewMode === 2) {
+			//if (args.viewMode === 0) {
 				var element, fromTo;
 				this._options.preventDayClickedEvent = true;
 
@@ -1114,7 +1111,7 @@
 					args.viewMode, args.clickedInDate);
 				
 				this._options.$appointmentPopover.igPopover("show", $(element));
-			}
+			//}
 		},
 		_onAppointmentSelected: function (event, args) {
 			var newSelectedDay = args.selectedAppointment.start();
@@ -1122,75 +1119,75 @@
 			this._dateRangeButtonText(newSelectedDay);
 			this._options.$calendar.datepicker("setDate", newSelectedDay);
 		},
-		_openAppointmentDialog: function (appointment) {
+		_openAppointmentDialogForCreating: function () {
 			if (this._options.$appointmentDialog === undefined) {
 				this._renderAppointmentDialog();
 			}
 
-            this._clearAppointmentDialogData();
-            this._options.$appointmentDialog.dialog("open");
-        },
-        _clearAppointmentDialogData: function () {
-            this._options.$appointmentDialogSubject.igTextEditor("value", "");
-            this._options.$appointmentDialogLocation.igTextEditor("value", "");
-            this._setAppointmentDialogDefaultDateTime();
-            this._setAppointmentDialogTimePickersDisabled(false);
-            this._options.$appointmentDialogAllDay.igCheckboxEditor(
-				"option", "checked", false);
-            this._options.$appointmentDialogDescription.igTextEditor("value", "");
-        },
-        _setAppointmentDialogDefaultDateTime: function (setTimeOnly) {
-            var selectedDate = this.options.selectedDate,
+			this._clearAppointmentDialogData();
+			this._options.$appointmentDialog.dialog("open");
+		},
+		_openAppointmentDialogForEditing: function () {
+			var appointment, fromDate, toDate;
+			if (this._options.$appointmentDialog === undefined) {
+				this._renderAppointmentDialog();
+			}
+
+			appointment = this._options.currentAppointment;
+			this._clearAppointmentDialogData();
+			this._options.$appointmentDialogSubject.igTextEditor("value", appointment.subject());
+			this._options.$appointmentDialogLocation.igTextEditor("value", appointment.location());
+			fromDate = appointment.start();
+			toDate = appointment.end();
+			this._setAppointmentDialogFromToDates(fromDate, toDate);
+			this._options.$appointmentDialogDescription.igTextEditor("value", appointment.description());
+			this._options.$appointmentDialog.dialog("open");
+		},
+		_clearAppointmentDialogData: function () {
+			this._options.$appointmentDialogSubject.igTextEditor("value", "");
+			this._options.$appointmentDialogLocation.igTextEditor("value", "");
+			this._setAppointmentDialogDefaultDateTime();
+			this._options.$appointmentDialogDescription.igTextEditor("value", "");
+		},
+		_setAppointmentDialogDefaultDateTime: function () {
+			var selectedDate = this.options.selectedDate,
 				selectedDateYear = selectedDate.getFullYear(),
 				selectedDateMonth = selectedDate.getMonth(),
-				firstMonthDay = new Date(selectedDateYear, selectedDateMonth, 1),
-				lastMonthDay = new Date(selectedDateYear, selectedDateMonth + 1, 0),
-				toDate, fromTime,
-				defaultFromTime, defaultToTime;
+				selectedDateDay = selectedDate.getDate(),
+				fromDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay, 
+					this._options.appointmentDialogDefaultFromTimeHours),
+				toDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay,
+					this._options.appointmentDialogDefaultToTimeHours);
+			
+			this._setAppointmentDialogFromToDates(fromDate, toDate);
+		},
+		_setAppointmentDialogFromToDates: function (fromDate, toDate,
+			skipSettingFromDate, skipSettingFromTime, skipSettingToDate, skipSettingToTime) {
+			this._setDateValue(skipSettingFromDate ? null : this._options.$appointmentDialogFromDate,
+				skipSettingFromTime ? null : this._options.$appointmentDialogFromTime, null, toDate, fromDate);
+			this._setDateValue(skipSettingToDate ? null : this._options.$appointmentDialogToDate,
+				skipSettingToTime ? null : this._options.$appointmentDialogToTime, fromDate, null, toDate);
+		},
+		// Firstly we reset the min and max because the new value might be out of this range.
+		_setDateValue: function (picker, editor, minValue, maxValue, value) {
+			if (picker) {
+				picker.igDatePicker("option", "minValue", null);
+				picker.igDatePicker("option", "maxValue", null);
+				picker.igDatePicker("option", "value", value);
+				picker.igDatePicker("option", "minValue", minValue);
+				picker.igDatePicker("option", "maxValue", maxValue);
+			}
 
-            if (!setTimeOnly) {
-                this._setDatePickerValue(this._options.$appointmentDialogFromDate,
-					firstMonthDay, selectedDate, selectedDate);
-            }
-
-            defaultFromTime = new Date(selectedDate.getFullYear(), selectedDate.getMonth(),
-				selectedDate.getDate(), this._options.appointmentDialogDefaultFromTimeHours);
-            defaultToTime = new Date(selectedDate.getFullYear(), selectedDate.getMonth(),
-				selectedDate.getDate(), this._options.appointmentDialogDefaultToTimeHours);
-
-            this._setTimePickerValue(this._options.$appointmentDialogFromTime,
-				null, defaultToTime, defaultFromTime);
-
-            if (!setTimeOnly) {
-                this._setDatePickerValue(this._options.$appointmentDialogToDate,
-					selectedDate, lastMonthDay, selectedDate);
-            }
-
-            this._setTimePickerValue(this._options.$appointmentDialogToTime,
-				defaultFromTime, null, defaultToTime);
-        },
-        _setAppointmentDialogTimePickersDisabled: function (disabled) {
-            this._options.$appointmentDialogFromTime.igDateEditor(
-				"option", "disabled", disabled);
-            this._options.$appointmentDialogToTime.igDateEditor(
-				"option", "disabled", disabled);
-        },
-        _setDatePickerValue: function (picker, minValue, maxValue, value) {
-            picker.igDatePicker("option", "minValue", null);
-            picker.igDatePicker("option", "maxValue", null);
-            picker.igDatePicker("option", "value", value);
-            picker.igDatePicker("option", "minValue", minValue);
-            picker.igDatePicker("option", "maxValue", maxValue);
-        },
-        _setTimePickerValue: function (picker, minValue, maxValue, value) {
-            picker.igDateEditor("option", "minValue", null);
-            picker.igDateEditor("option", "maxValue", null);
-            picker.igDateEditor("option", "value", value);
-            picker.igDateEditor("option", "minValue", minValue);
-            picker.igDateEditor("option", "maxValue", maxValue);
-        },
-        _renderAppointmentDialog: function () {
-            var self = this, $appointmentDialogForm = $("<form></form>")
+			if (editor) {
+				editor.igDateEditor("option", "minValue", null);
+				editor.igDateEditor("option", "maxValue", null);
+				editor.igDateEditor("option", "value", value);
+				editor.igDateEditor("option", "minValue", minValue);
+				editor.igDateEditor("option", "maxValue", maxValue);
+			}
+		},
+		_renderAppointmentDialog: function () {
+			var self = this, $appointmentDialogForm = $("<form></form>")
 					.addClass(this.css.appointmentDialogForm),
             	$subjectLocationContainer = $("<div></div>")
         			.addClass(this.css.sideBySideGroup);
@@ -1198,21 +1195,20 @@
             this._options.$appointmentDialog = $appointmentDialogForm
 				.appendTo(this.element)
 				.dialog({
-				    autoOpen: false,
-				    title: "Create New Appointment",
-				    modal: true,
-				    width: "500px",
-				    resizable: false,
-				    create: function () {
-				        $appointmentDialogForm.append($subjectLocationContainer);
-				        self._renderAppointmentDialogSubject($subjectLocationContainer);
-				        self._renderAppointmentDialogLocation($subjectLocationContainer);
-				        self._renderAppointmentDialogFromDateTime($appointmentDialogForm);
-				        self._renderAppointmentDialogToDateTime($appointmentDialogForm);
-				        self._renderAppointmentDialogAllDay($appointmentDialogForm);
-				        self._renderAppointmentDialogDescription($appointmentDialogForm);
-				        self._renderAppointmentDialogActions($appointmentDialogForm);
-				    }
+					autoOpen: false,
+					title: "Create New Appointment",
+					modal: true,
+					width: "500px",
+					resizable: false,
+					create: function () {
+						$appointmentDialogForm.append($subjectLocationContainer);
+						self._renderAppointmentDialogSubject($subjectLocationContainer);
+						self._renderAppointmentDialogLocation($subjectLocationContainer);
+						self._renderAppointmentDialogFromDateTime($appointmentDialogForm);
+						self._renderAppointmentDialogToDateTime($appointmentDialogForm);
+						self._renderAppointmentDialogDescription($appointmentDialogForm);
+						self._renderAppointmentDialogActions($appointmentDialogForm);
+					}
 				});
         },
         _renderAppointmentDialogSubject: function (container) {
@@ -1265,21 +1261,27 @@
 				.append(this._options.$appointmentDialogFromDate)
 				.append(this._options.$appointmentDialogFromTime));
 
-            fromDateOptions = $.extend({}, {
-                valueChanged: function (evt, ui) {
-                    self._options.$appointmentDialogToDate
-						.igDatePicker("option", "minValue", ui.newValue);
-                }
-            }, this._options.appointmentDialogDatePickersOptions);
+			fromDateOptions = $.extend({}, {
+				valueChanged: function (evt, ui) {
+					var	fromDate = new Date(ui.newValue.getFullYear(), ui.newValue.getMonth(),
+							ui.newValue.getDate(), ui.originalValue.getHours(), ui.originalValue.getMinutes()),
+						toDate = self._options.$appointmentDialogToDate.igDatePicker("value");
+
+					self._setAppointmentDialogFromToDates(fromDate, toDate, true);
+				}
+			}, this._options.appointmentDialogDatePickersOptions);
 
             this._options.$appointmentDialogFromDate.igDatePicker(fromDateOptions);
 
-            fromTimeOptions = $.extend({}, {
-                valueChanged: function (evt, ui) {
-                    self._options.$appointmentDialogToTime
-						.igDateEditor("option", "minValue", ui.newValue);
-                }
-            }, this._options.appointmentDialogTimePickersOptions);
+			fromTimeOptions = $.extend({}, {
+				valueChanged: function (evt, ui) {
+					var fromDate = new Date(ui.originalValue.getFullYear(), ui.originalValue.getMonth(),
+							ui.originalValue.getDate(), ui.newValue.getHours(), ui.newValue.getMinutes()),
+						toDate = self._options.$appointmentDialogToDate.igDatePicker("value");
+
+					self._setAppointmentDialogFromToDates(fromDate, toDate, false, true);
+				}
+			}, this._options.appointmentDialogTimePickersOptions);
 
             this._options.$appointmentDialogFromTime.igDateEditor(fromTimeOptions);
         },
@@ -1301,49 +1303,32 @@
 				.append(this._options.$appointmentDialogToDate)
 				.append(this._options.$appointmentDialogToTime));
 
-            toDateOptions = $.extend({}, {
-                valueChanged: function (evt, ui) {
-                    self._options.$appointmentDialogFromDate
-						.igDatePicker("option", "maxValue", ui.newValue);
-                }
-            }, this._options.appointmentDialogDatePickersOptions);
+			toDateOptions = $.extend({}, {
+				valueChanged: function (evt, ui) {
+					var fromDate = self._options.$appointmentDialogFromDate.igDatePicker("value"),
+						toDate = new Date(ui.newValue.getFullYear(), ui.newValue.getMonth(),
+							ui.newValue.getDate(), ui.originalValue.getHours(), ui.originalValue.getMinutes());
+
+					self._setAppointmentDialogFromToDates(fromDate, toDate, false, false, true);
+				}
+			}, this._options.appointmentDialogDatePickersOptions);
 
             this._options.$appointmentDialogToDate.igDatePicker(toDateOptions);
 
-            toTimeOptions = $.extend({}, {
-                valueChanged: function (evt, ui) {
-                    self._options.$appointmentDialogFromTime
-						.igDateEditor("option", "maxValue", ui.newValue);
-                }
-            }, this._options.appointmentDialogTimePickersOptions);
+			toTimeOptions = $.extend({}, {
+				valueChanged: function (evt, ui) {
+					var fromDate = self._options.$appointmentDialogFromDate.igDatePicker("value"),
+						toDate = new Date(ui.originalValue.getFullYear(), ui.originalValue.getMonth(),
+							ui.originalValue.getDate(), ui.newValue.getHours(), ui.newValue.getMinutes());
 
-            this._options.$appointmentDialogToTime.igDateEditor(toTimeOptions);
-        },
-        _renderAppointmentDialogAllDay: function (container) {
-            var self = this,
-				$allDayContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-				$allDayLabel = $("<label></label>").text("All Day");
+					self._setAppointmentDialogFromToDates(fromDate, toDate, false, false, false, true);
+				}
+			}, this._options.appointmentDialogTimePickersOptions);
 
-            this._options.$appointmentDialogAllDay = $("<input type='checkbox' />")
-				.addClass(this.css.appointmentDialogAllDay);
-
-            container.append($allDayContainer
-				.append($allDayLabel)
-				.append(this._options.$appointmentDialogAllDay));
-
-            this._options.$appointmentDialogAllDay.igCheckboxEditor({
-                valueChanged: function (evt, ui) {
-                    if (ui.newValue) {
-                        self._setAppointmentDialogTimePickersDisabled(true);
-                        self._setAppointmentDialogDefaultDateTime(true);
-                    } else {
-                        self._setAppointmentDialogTimePickersDisabled(false);
-                    }
-                }
-            });
-        },
-        _renderAppointmentDialogDescription: function (container) {
-            var $descriptionContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+			this._options.$appointmentDialogToTime.igDateEditor(toTimeOptions);
+		},
+		_renderAppointmentDialogDescription: function (container) {
+			var $descriptionContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$descirptionLabel = $("<label></label>").text("Description");
 
             this._options.$appointmentDialogDescription = $("<textarea></textarea>")
@@ -1511,19 +1496,21 @@
                 this._renderDeleteAppointmentDialog();
             }
 
-            this._options.$appointmentPopover.igPopover("hide");
-            this._options.$deleteAppointmentDialog.dialog("open");
-        },
-        _onEditAppointmentClicked: function (event) {
-            event.preventDefault();
-        },
-        _onCancelAppointmentClicked: function (event) {
-            event.preventDefault();
-            this._options.$appointmentDialog.dialog("close");
-        },
-        _onCreateAppointmentClicked: function (event) {
-            event.preventDefault();
-            var fromDateValue = this._options.$appointmentDialogFromDate.igDatePicker("value"),
+			this._options.$appointmentPopover.igPopover("hide");
+			this._options.$deleteAppointmentDialog.dialog("open");
+		},
+		_onEditAppointmentClicked: function (event) {
+			event.preventDefault();
+
+			this._options.$appointmentPopover.igPopover("hide");
+			this._openAppointmentDialogForEditing();
+		},
+		_onCancelAppointmentClicked: function (event) {
+			this._options.$appointmentDialog.dialog("close");
+		},
+		_onCreateAppointmentClicked: function (event) {
+			event.preventDefault();
+			var fromDateValue = this._options.$appointmentDialogFromDate.igDatePicker("value"),
 				fromTimeValue = this._options.$appointmentDialogFromTime.igDateEditor("value"),
 				toDateValue = this._options.$appointmentDialogToDate.igDatePicker("value"),
 				toTimeValue = this._options.$appointmentDialogToTime.igDateEditor("value"),
@@ -1603,14 +1590,14 @@
             var dataSource = this.options.dataSource,
                 appointmentItemsSource = dataSource.appointmentItemsSource();
 
-            return appointmentItemsSource.updateRow(appointment.id, updateAppoinment, true);
-        },
-        _onDayPopoverCreateButtonClicked: function () {
-            this._options.$dayPopover.igPopover("hide");
-            this._openAppointmentDialog();
-        },
-        _formatDateToAMPM: function (date) {
-            var time, hours = date.getHours(),
+			return appointmentItemsSource.updateRow(appointment.id, updateAppoinment, true);
+		},
+		_onDayPopoverCreateButtonClicked: function () {
+			this._options.$dayPopover.igPopover("hide");
+			this._openAppointmentDialogForCreating();
+		},
+		_formatDateToAMPM: function (date) {
+			var time, hours = date.getHours(),
 				minutes = date.getMinutes(),
 				ampm = hours >= 12 ? "PM" : "AM";
 
@@ -1851,18 +1838,18 @@
 				attr = element[0].attributes,
 				concatenatedAttr = "", i;
 
-            for (i = 0; i < attr.length; i++) {
-                if (attr[i].name !== "id") {
-                    concatenatedAttr += (attr[i].name + " ");
-                }
-            }
-            element.removeAttr(concatenatedAttr.trim(" "));
-        },
+			for (i = 0; i < attr.length; i++) {
+				if (attr[i].name !== "id") {
+					concatenatedAttr += (attr[i].name + " ");
+				}
+			}
+			element.removeAttr(concatenatedAttr.trim(" "));
+		},
         _destroyAppointmentDialog: function () {
-            // TODO: implement it after igCheckboxEditor is working
-        },
-        destroy: function () {
-            /* Destroys the widget
+        	// TODO: implement it after igCheckboxEditor is working
+		},
+		destroy: function () {
+			/* Destroys the widget
 				```
 					$(".selector").%%WidgetName%%("destroy");
 				```
