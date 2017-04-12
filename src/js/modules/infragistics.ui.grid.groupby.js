@@ -3970,7 +3970,7 @@
 				margin = indent > 0 ? parseInt(this.options.indentation, 10) * indent : 0,
 				tr = "",
 				groupVal = gbRec.groupValue,
-				colIndex, summIndex, summLabel, summValue, colSetting,
+				colIndex, summIndex, summLabel, summValue, colSetting, i,
 				emptyCells, compareFunc, col, cscol, colKey, colHeader;
 
 			tr += "<tr class='" + this.grid.css.recordClass + " " + this.css.summaryRow + "'" +
@@ -4005,10 +4005,9 @@
 						"</span>" +
 					"</td>";
 
-			/* Add empty cells between the icon cell and the summary cells. For example in case of RowSelectors colspan doesn't work with ColumnMoving. */
-			emptyCells = this._colspan - cols.length;
-			if (emptyCells > 0) {
-				/* Empty cell */
+			/* Add empty cells between the icon cell(already data-skip) and the summary cells. For example in case of RowSelectors colspan doesn't work with ColumnMoving. */
+			emptyCells = this.grid.headersTable().find("colgroup").children("[ data-skip ]").length - 1;
+			for (i = 0; i < emptyCells; i++) {
 				tr += "<td class='" + this.css.groupBySummaryEmptyCellColumn + "'" +
 						" gbsummaryemptycell='1'" +
 						" tabindex='" + this.grid.options.tabIndex + "'></td>";
