@@ -1666,10 +1666,10 @@
             };
             this._trigger(this.events.dataBound, event, args);
         },
-        _triggerDaySelected: function (event) {
+        _triggerDaySelected: function () {
             var args = {
-                owner: this,
-                element: event.target,
+            	owner: this,
+            	element: this.element,
                 date: this.options.selectedDate
             };
             this._trigger(this.events.daySelected, event, args);
