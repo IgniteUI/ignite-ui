@@ -547,7 +547,11 @@
 				}
 
 				var noCancel = self._handleEventCallback(self.callbacks.exportEnding,
-                    { grid: self._gridWidget, workbook: self._workbook, worksheet: self._worksheet });
+                    {
+                        grid: self._gridWidget,
+                        workbook: self._workbook,
+                        worksheet: self._worksheet
+                    });
 
 				if (!noCancel) {
 					return;
@@ -1042,7 +1046,8 @@
 		},
 
 		_exportChildGridHeaders: function (dataRow, xlRow, indent, parentDataRowProp) {
-		    var columnLayout, gridColumn, i, y, columnIndex, propObj, prop,
+		    var columnLayout, gridColumn, i, y, columnIndex, propObj, prop, noCancel,
+                args = {},
 				subGridColumnIndex = 0,
 				layoutColumns = [],
 				keysCounter = 0,
@@ -1079,8 +1084,22 @@
 						xlRow.cells(columnIndex).cellFormat().alignment($.ig.excel.HorizontalCellAlignment.left);
 						xlRow.cells(columnIndex).cellFormat().font().bold(1);
 
+						args = {
+						    headerText: gridColumn.headerText,
+						    columnKey: gridColumn.key,
+						    columnIndex: columnIndex,
+						    xlRow: xlRow
+						};
+
+						noCancel = this._handleEventCallback(this.callbacks.headerCellExporting, args);
+
+						if (!noCancel) {
+						    return;
+						}
+
 						// H.A fix bug #222576 - Column key instead of headerText is exported for child band headers.
-						xlRow.setCellValue(columnIndex, gridColumn.headerText);
+						xlRow.setCellValue(columnIndex, args.headerText);
+						this._handleEventCallback(this.callbacks.headerCellExported, args);
 
 					    // H.A. Fix bug #230402 - Child grid headers data is not exported if upper grid headers contain the same data
 						propObj = { key: gridColumn.key, level: indent };
@@ -1129,7 +1148,20 @@
                             alignment($.ig.excel.HorizontalCellAlignment.left);
 						xlRow.cells(subGridColumnIndex - 1).cellFormat().font().bold(1);
 
-						xlRow.setCellValue(subGridColumnIndex - 1, prop);
+						args = {
+						    headerText: prop,
+						    columnIndex: columnIndex,
+						    xlRow: xlRow
+						};
+
+						noCancel = this._handleEventCallback(this.callbacks.headerCellExporting, args);
+
+						if (!noCancel) {
+						    return;
+						}
+
+						xlRow.setCellValue(subGridColumnIndex - 1, args.headerText);
+						this._handleEventCallback(this.callbacks.headerCellExported, args);
 
 					    // H.A. Fix bug #230402 - Child grid headers data is not exported if upper grid headers contain the same data
 						propObj = { key: prop, level: indent };
