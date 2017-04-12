@@ -63,7 +63,7 @@
 		
 		// Bug 227164
 		test("igScroll Bug Test #227164: test if vertical scrollbar is updated when summaries are hidden", function () {
-			$.ig.util.isTouchDevice = true;
+			$.ig.util.isTouchDevice = function () { return true; };
 			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), vScrollbarHeight, $grid;
 			$grid = table.igGrid({
                 autoGenerateColumns: false,
@@ -91,7 +91,7 @@
 			ok($("#grid_summ_scroll_vBar").height() > vScrollbarHeight, "Height of scrollbar after hiding summaries is incorrect");
 			
 			table.remove();
-			$.ig.util.isTouchDevice = false;
+			$.ig.util.isTouchDevice = function () { return false; };
 		});
 		
 		// Bug 229037
@@ -135,7 +135,7 @@
 				
 			
 			//Emulate touch only environment and replace the scrollWidth function to return 0 as when on touch only
-			$.ig.util.isTouchDevice = true;
+			$.ig.util.isTouchDevice = function () { return true; };
 			$.ig.util.isSafari = false;
 			getScrollWidthFunc = $.ig.util.getScrollWidth;
 			$.ig.util.getScrollWidth = function () { return 0; };
@@ -185,7 +185,7 @@
 			ok(newHeight < oldHeight, "scrollbar thumb size is not updated");
 			
 			table.remove();
-			$.ig.util.isTouchDevice = false;
+			$.ig.util.isTouchDevice = function () { return false; };
 			$.ig.util.getScrollWidth = getScrollWidthFunc;
 		});
 		
@@ -201,7 +201,7 @@
 				};
 				
 			//Emulate touch only environment and replace the scrollWidth function to return 0 as when on touch only
-			$.ig.util.isTouchDevice = true;
+			$.ig.util.isTouchDevice = function () { return true; };
 			$.ig.util.isSafari = false;
 			getScrollWidthFunc = $.ig.util.getScrollWidth;
 			$.ig.util.getScrollWidth = function () { return 0; };
@@ -253,7 +253,7 @@
 			ok(newHeight > oldHeight, "scrollbar thumb size is not updated");
 			
 			table.remove();
-			$.ig.util.isTouchDevice = false;
+			$.ig.util.isTouchDevice = function () { return false; };
 			$.ig.util.getScrollWidth = getScrollWidthFunc;
 		});
 
@@ -262,7 +262,7 @@
 		    var $grid, scrollContainer,
 				table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer"));
 
-		    $.ig.util.isTouchDevice = true;
+		    $.ig.util.isTouchDevice = function () { return true; };
 		    $grid = table.igGrid({
 		        dataSource: adventureWorks.slice(0, 50),
 		        height: "500px",
@@ -309,7 +309,7 @@
 		    equal(scrollContainer.igScroll("option", "scrollLeft"), 0, "horizontal scroll position has been reset after unfixing");
 
 		    table.remove();
-		    $.ig.util.isTouchDevice = false;
+		    $.ig.util.isTouchDevice = function () { return false; };
 		});
 		
 		// Bug 229863
@@ -340,7 +340,7 @@
 		
 		// Bug 227168
 		test("igScroll Bug Test #227168: test if when scrolled to the bottom and row is deleted there is no empty space on touch", function () {
-			$.ig.util.isTouchDevice = true;
+			$.ig.util.isTouchDevice = function () { return true; };
 			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), $grid, scrollContainer;
 			$grid = table.igGrid({
 				autoGenerateColumns: false,
@@ -375,12 +375,12 @@
 			//Check maximum available scroll and actual scroll
 			equal(scrollContainer[0].scrollHeight - scrollContainer.height(), scrollContainer.igScroll("option", "scrollTop"), "There are no errors");
 			table.remove();
-			$.ig.util.isTouchDevice = false;
+			$.ig.util.isTouchDevice = function () { return false; };
 		});
 	
 		// Bug 227168
 		test("igScroll Bug Test #227168: test if when scrolled to the bottom and row is deleted there is no empty space on touch through datasource", function () {
-			$.ig.util.isTouchDevice = true;
+			$.ig.util.isTouchDevice = function () { return true; };
 			var table = $("<table></table>").attr("id", "grid_summ2").appendTo($("#gridsContainer")), $grid, scrollContainer;
 			$grid = table.igGrid({
 				autoGenerateColumns: false,
@@ -417,7 +417,7 @@
 			//Check maximum available scroll and actual scroll
 			equal(scrollContainer[0].scrollHeight - scrollContainer.height(), scrollContainer.igScroll("option", "scrollTop"), "There are no errors");
 			table.remove();
-			$.ig.util.isTouchDevice = false;
+			$.ig.util.isTouchDevice = function () { return false; };
 		});
 		
 		// Bug 232916
@@ -466,7 +466,7 @@
 
 		// Bug 234065
 		test("igScroll Bug Test #234065: test if scrolling to the bottom of a grid and update the datasource to have less records on iPad leaves blank area.", function () {
-			$.ig.util.isTouchDevice = true;
+			$.ig.util.isTouchDevice = function () { return true; };
 			var table = $("<table></table>").attr("id", "grid").appendTo($("#gridsContainer")), $grid, scrollContainer;
 			$grid = table.igGrid({
 				autoGenerateColumns: false,
@@ -495,7 +495,7 @@
 			$grid.igGrid("option", "dataSource", newdatasource);
 			equal(scrollContainer.igScroll("option", "scrollTop"), 0, "The scroll position should be at the top after changing the dataSource");
 			table.remove();
-			$.ig.util.isTouchDevice = false;
+			$.ig.util.isTouchDevice = function () { return false; };
 		});
 	</script>
 </head>
