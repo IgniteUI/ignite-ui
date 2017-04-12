@@ -661,7 +661,7 @@
 			} else {
 				ae = this.activeRow();
 			}
-			if (ae && ae.element instanceof jQuery) {
+			if (ae && ae.element instanceof $) {
 				ae.element.focus();
 			} else if (this._storedActiveElement) {
 				if (this.options.mode === "cell") {
@@ -1636,7 +1636,7 @@
 			}
 		},
 		_getNextActiveElement: function (code, wrapAround, override) {
-			var currentActiveElement = override instanceof jQuery ?
+			var currentActiveElement = override instanceof $ ?
 				override : this._selection.elementFromIdentifier(override || this._selection.activeElement),
 				currentRow = currentActiveElement.closest("tr"),
 				currentCellIndex = currentActiveElement.index(),
@@ -2367,7 +2367,7 @@
 				}
 				urow = this.grid.rowById(identifier, false);
 			}
-			return urow instanceof jQuery ? urow.add(frow) : $();
+			return urow instanceof $ ? urow.add(frow) : $();
 		},
 		_getCellByIdentifier: function (identifier) {
 			var cellRow, isFixed, skippedCells, colIndex, i, cols, sci = this.grid._startColIndex || 0;

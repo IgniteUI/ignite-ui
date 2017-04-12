@@ -851,7 +851,7 @@
 						if (this.options.autoGenerateLayouts === true) {
 							opts[ i ]._recurseSchema = true;
 						}
-						noCancelChild = jQuery.event.trigger(
+						noCancelChild = $.event.trigger(
 							this.events.childGridCreating,
 							eArgs,
 							childgrids[ i ][ 0 ]
@@ -1043,7 +1043,7 @@
 								path: keyspath + keyspathvar
 							};
 							/* M.H. 21 Apr 2015 Fix for bug 192978: Event igChildCreating/igChildCreated are not fired when initialDataBindDepth is 0 */
-							noCancelChild = jQuery.event.trigger(
+							noCancelChild = $.event.trigger(
 								this.events.childGridCreating,
 								eArgs, childgrids[ i ][ 0 ]
 								);

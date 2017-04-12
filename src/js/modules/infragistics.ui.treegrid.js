@@ -1387,7 +1387,7 @@
 			*/
 			var $row, state, expand, ds = this.dataSource;
 
-			if (row instanceof jQuery) {
+			if (row instanceof $) {
 				$row = row;
 			} else {
 				$row = this.element.find("tr[data-id=" + row + "]");
@@ -1457,7 +1457,7 @@
 			*/
 			var primaryKeyCol, noCancel = true, func, args, callbackArgs, rowId, $row, me = this,
 				rows, $fRow, $ufRow, isExpanded = expand;
-			if (row instanceof jQuery) {
+			if (row instanceof $) {
 				$row = row;
 				if (!_aNull(this.options.primaryKey)) {
 					primaryKeyCol = this.columnByKey(this.options.primaryKey);

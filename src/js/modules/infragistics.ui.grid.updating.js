@@ -2694,7 +2694,7 @@
 		_mouseDown: function (evt) {
 			var target = $(evt.target).closest("td"),
 				targetContainer = target.closest(".ui-iggrid"),
-				originalTarget = evt.originalEvent.target instanceof jQuery ?
+				originalTarget = evt.originalEvent.target instanceof $ ?
 				evt.originalEvent.target[ 0 ] : evt.originalEvent.target,
 				targetGrid = target.closest(this.grid._isMultiRowGrid() ?
 				".ui-iggrid-table-mrl" : ".ui-iggrid-table"),
@@ -4826,7 +4826,7 @@
 			// executed startEdit by the user
 			var original, record, transactions, i, notNew = false;
 			original = this.grid.dataSource.findRecordByKey(id);
-			record = jQuery.extend(true, {}, original);
+			record = $.extend(true, {}, original);
 			transactions = this.grid.dataSource.pendingTransactions();
 			for (i = transactions.length - 1; i >= 0; i--) {
 				if (transactions[ i ].rowId === id) {
@@ -4836,7 +4836,7 @@
 						/* P.Zh. 23 Feb 2016 Fix for bug #214551: When autoCommit is
 						false and a new child is added, column moving causes data loss */
 						case "insertnode":
-							jQuery.extend(true, record, transactions[ i ].row);
+							$.extend(true, record, transactions[ i ].row);
 							break;
 						case "cell":
 							record[ transactions[ i ].col ] = transactions[ i ].value;
@@ -4869,7 +4869,7 @@
 				}
 				this._defaultValues = defVals;
 			}
-			allValues = jQuery.extend(true, {}, defVals);
+			allValues = $.extend(true, {}, defVals);
 			if ((!columnKey || columnKey === this.grid.options.primaryKey) &&
 				!(defVals.hasOwnProperty(columnKey))) {
 				// we need to generate the PK

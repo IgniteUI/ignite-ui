@@ -3464,7 +3464,7 @@
 				columnObject  - the column object associated with this element ( if the element is tr this will be null)
 		*/
 			var column = null, rowId = null, rowIndex = null, recordIndex = null;
-			if (!(elem instanceof jQuery)) {
+			if (!(elem instanceof $)) {
 				elem = $(elem);
 			}
 			if (elem.is("td")) {
@@ -6561,8 +6561,8 @@
 			paramType="function" optional="true" Specifies a custom function to be called when the column is moved.
 			*/
 			var grid = this, found, nColArray, movingParams, hcPreserve, isFixed,
-				cCols = this._oldCols ? jQuery.extend(true, [], this._oldCols) :
-				jQuery.extend(true, [], this.options.columns);
+				cCols = this._oldCols ? $.extend(true, [], this._oldCols) :
+				$.extend(true, [], this.options.columns);
 			/* Assume optional params */
 			after = after === null || after === undefined ? true : after;
 			inDom = inDom === null || inDom === undefined ? true : inDom;
@@ -6577,7 +6577,7 @@
 			if (this._oldCols) {
 				found = this._performInternalMove(movingParams, this._oldCols);
 				/* and update the column defs while preserving the hidden columns array */
-				hcPreserve = jQuery.extend(true, {}, this._hiddenColumns);
+				hcPreserve = $.extend(true, {}, this._hiddenColumns);
 				this._generateColumnFlatStructure(this._oldCols);
 				this._hiddenColumns = hcPreserve;
 				this._preserveColspans(this._oldCols);
@@ -12892,7 +12892,7 @@
 			*/
 			/* returns column object and visible index for the table cell(TD) which is passed as argument
 			table cell should be TD(jQuery object). If it has attributes data-skip or data-parent returns null */
-			if (!($td instanceof jQuery)) {
+			if (!($td instanceof $)) {
 				$td = $($td);
 			}
 			var $tr = $td.closest("tr"), describedBy = $td.attr("aria-describedBy"),

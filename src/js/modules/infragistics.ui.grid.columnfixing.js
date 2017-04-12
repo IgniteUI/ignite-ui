@@ -1024,7 +1024,7 @@
 			movedCol.width = col.colWidth;
 			movedCol.id = col.id;
 			if (grid._isMultiColumnGrid) {
-				oCols = jQuery.extend(true, [], grid._oldCols);
+				oCols = $.extend(true, [], grid._oldCols);
 				aObj = grid._analyzeColumnMovingObjects(col.id, target, after, isToFix);
 				grid._rearrangeArray(oCols, // modified array
 									aObj.from.dMCHIndex, // start

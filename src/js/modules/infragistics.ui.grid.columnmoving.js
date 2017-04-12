@@ -1893,7 +1893,7 @@
 				});
 		},
 		_getClonedDataSource: function (ds) {
-			return jQuery.extend(true, [], ds, this._cloneMovable(ds));
+			return $.extend(true, [], ds, this._cloneMovable(ds));
 		},
 		_cloneMovable: function (ds) {
 			var self = this, movableClone = [], idx = 0;
@@ -2232,14 +2232,14 @@
 		_moveColumnOverwrite: function (column, target, after, inDom, callback) {
 			var mp, fixing, isgh, i, hcPreserve;
 			this._oldColsSave = this.grid._oldCols ?
-				jQuery.extend(true, [], this.grid._oldCols) : null;
+				$.extend(true, [], this.grid._oldCols) : null;
 			this._colsSave = this.grid.options.columns ?
-				jQuery.extend(true, [], this.grid.options.columns) : null;
+				$.extend(true, [], this.grid.options.columns) : null;
 			mp = this._gridMoveColumn.apply(this.grid, [ column, target, after, inDom, callback ]);
 			if (mp) {
 				this.grid._oldCols = this._oldColsSave;
 				if (this.grid._oldCols) {
-					hcPreserve = jQuery.extend(true, {}, this.grid._hiddenColumns);
+					hcPreserve = $.extend(true, {}, this.grid._hiddenColumns);
 					this.grid._generateColumnFlatStructure(this.grid._oldCols);
 					this.grid._hiddenColumns = hcPreserve;
 				} else {
@@ -2308,7 +2308,7 @@
 			if (this.options.addMovingDropdown === true) {
 				/* check if the moving dialog isn't alreay rendered */
 				if (!this._movingDialog ||
-					(this._movingDialog instanceof jQuery && this._movingDialog.length === 0)) {
+					(this._movingDialog instanceof $ && this._movingDialog.length === 0)) {
 					this._renderMovingDialog();
 				}
 				/* check if the dropdown isn't already rendered */
@@ -2865,7 +2865,7 @@
 			}
 			if (this.options.addMovingDropdown === true) {
 				mdl = this._movingDialog;
-				if (mdl && mdl instanceof jQuery) {
+				if (mdl && mdl instanceof $) {
 					mdl[ this.options.dialogWidget ]("destroy");
 					mdl.remove();
 				}

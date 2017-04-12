@@ -146,7 +146,7 @@
 		_rsExpandCollapseRow: function (row, expand) {
 			if (expand) {
 				this._cIndexes = {};
-				this._path = (row instanceof jQuery ?
+				this._path = (row instanceof $ ?
 					row.find("span.ui-iggrid-rowselector-row-number").html() :
 					/* when the row is the id */
 					this.element
@@ -788,7 +788,7 @@
 				frow = this.grid.rowById(identifier, true);
 			}
 			urow = this.grid.rowById(identifier, false);
-			return urow instanceof jQuery ? urow.add(frow) : $();
+			return urow instanceof $ ? urow.add(frow) : $();
 		},
 		_changeCheckStateForRows: function (dv, toCheck) {
 			var i, res, element, rowId,

@@ -220,7 +220,7 @@
 				} else {
 					if (this.options.modalDialogWidth.indexOf("%") > 0) {
 						var percentW = parseInt(this.options.modalDialogWidth, 10) / 100;
-						if (this.options.containment instanceof jQuery) {
+						if (this.options.containment instanceof $) {
 							mdW = this.options.containment.width() * percentW;
 						}
 						if (typeof (this.options.containment) === "string") {
@@ -236,7 +236,7 @@
 				} else {
 					if (this.options.modalDialogHeight.indexOf("%") > 0) {
 						var percentH = parseInt(this.options.modalDialogHeight, 10) / 100;
-						if (this.options.containment instanceof jQuery) {
+						if (this.options.containment instanceof $) {
 							mdH = this.options.containment.height() * percentH;
 						}
 						if (typeof (this.options.containment) === "string") {
@@ -1062,7 +1062,7 @@
 		destroy: function () {
 			this.editor.element.unbind(".updating");
 			this.editor.destroy();
-			if (this.outerContainer && this.outerContainer instanceof jQuery) {
+			if (this.outerContainer && this.outerContainer instanceof $) {
 				this.outerContainer.remove();
 			}
 		}
