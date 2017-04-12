@@ -420,7 +420,7 @@
 
             appointmentPopoverDeleteButton: "ui-igscheduler-appointment-popover-delete-button",
 
-            appointmentPopoverEditButton: "ui-igscheduler-appointment-popover-edit-button",
+            appointmentPopoverOpenButton: "ui-igscheduler-appointment-popover-open-button",
 
             appointmentDialogForm: "ui-igscheduler-appointment-dialog-form",
 
@@ -438,7 +438,9 @@
 
             appointmentDialogToTime: "ui-igscheduler-appointment-dialog-to-time",
 
-			appointmentDialogDescription: "ui-igscheduler-appointment-dialog-description",
+            appointmentDialogDescription: "ui-igscheduler-appointment-dialog-description",
+
+			appointmentDialogCreateButton: "ui-igscheudler-appointment-dialog-create-button",
 
             appointmentDialogSaveButton: "ui-igscheduler-appointment-dialog-save-button",
 
@@ -715,13 +717,14 @@
 				$appointmentDialogToDate: undefined,
 				$appointmentDialogToTime: undefined,
 				$appointmentDialogDescription: undefined,
+				$appointmentDialogCreateButton: undefined,
 				$appointmentDialogSaveButton: undefined,
 				$appointmentDialogCancelButton: undefined,
 				$appointmentPopover: undefined,
 				$appointmentPopoverSubject: undefined,
 				$appointmentPopoverFromTo: undefined,
 				$appointmentPopoverDeleteButton: undefined,
-				$appointmentPopoverEditButton: undefined,
+				$appointmentPopoverOpenButton: undefined,
 				$dayPopover: undefined,
 				$dayPopoverContainer: undefined,
 				$dayPopoverCreateButton: undefined,
@@ -1092,8 +1095,8 @@
 			this._selectDate(args.selectedDate);
 		},
 		_onAppointmentClicked: function (event, args) {
-			// TODO: replace 2 with the enum
-			//if (args.viewMode === 0) {
+			// TODO: replace 0 with the enum
+			if (args.viewMode === 0) {
 				var element, fromTo;
 				this._options.preventDayClickedEvent = true;
 
@@ -1111,7 +1114,7 @@
 					args.viewMode, args.clickedInDate);
 				
 				this._options.$appointmentPopover.igPopover("show", $(element));
-			//}
+			}
 		},
 		_onAppointmentSelected: function (event, args) {
 			var newSelectedDay = args.selectedAppointment.start();
@@ -1125,6 +1128,8 @@
 			}
 
 			this._clearAppointmentDialogData();
+			this._options.$appointmentDialogSaveButton.hide();
+			this._options.$appointmentDialogCreateButton.show();
 			this._options.$appointmentDialog.dialog("open");
 		},
 		_openAppointmentDialogForEditing: function () {
@@ -1141,6 +1146,8 @@
 			toDate = appointment.end();
 			this._setAppointmentDialogFromToDates(fromDate, toDate);
 			this._options.$appointmentDialogDescription.igTextEditor("value", appointment.description());
+			this._options.$appointmentDialogSaveButton.show();
+			this._options.$appointmentDialogCreateButton.hide();
 			this._options.$appointmentDialog.dialog("open");
 		},
 		_clearAppointmentDialogData: function () {
@@ -1346,9 +1353,14 @@
         _renderAppointmentDialogActions: function (container) {
             var $actionsContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup);
 
+            this._options.$appointmentDialogCreateButton = $("<input type='submit'>")
+				.addClass(this.css.appointmentDialogCreateButton)
+				.on("click", $.proxy(this._onCreateAppointmentClicked, this))
+				.val("Create");
+
             this._options.$appointmentDialogSaveButton = $("<input type='submit' />")
 				.addClass(this.css.appointmentDialogSaveButton)
-				.on("click", $.proxy(this._onCreateAppointmentClicked, this))
+				.on("click", $.proxy(this._onEditAppointmentClicked, this))
 				.val("Save");
 
             this._options.$appointmentDialogCancelButton = $("<button></button")
@@ -1357,6 +1369,7 @@
 				.text("Cancel");
 
             container.append($actionsContainer
+				.append(this._options.$appointmentDialogCreateButton)
 				.append(this._options.$appointmentDialogSaveButton)
 				.append(this._options.$appointmentDialogCancelButton));
         },
@@ -1403,10 +1416,10 @@
 				.on("click", $.proxy(this._onDeleteAppointmentClicked, this))
 				.appendTo($appointmentPopoverActions);
 
-            this._options.$appointmentPopoverEditButton = $("<button></buton")
-				.addClass(this.css.appointmentPopoverEditButton)
+            this._options.$appointmentPopoverOpenButton = $("<button></buton")
+				.addClass(this.css.appointmentPopoverOpenButton)
 				.text("Open appointment")
-				.on("click", $.proxy(this._onEditAppointmentClicked, this))
+				.on("click", $.proxy(this._onOpenAppointmentClicked, this))
 				.appendTo($appointmentPopoverActions);
 
             $appointmentPopoverContent.append($appointmentPopoverActions);
@@ -1417,7 +1430,8 @@
 				    animationDuration: 50,
 				    contentTemplate: $appointmentPopoverContent,
 				    headerTemplate: {
-				        closeButton: true
+				    	closeButton: true,
+				    	title: "Edit appointment"
 				    }
 				});
         },
@@ -1499,38 +1513,51 @@
 			this._options.$appointmentPopover.igPopover("hide");
 			this._options.$deleteAppointmentDialog.dialog("open");
 		},
-		_onEditAppointmentClicked: function (event) {
+        _onOpenAppointmentClicked: function (event) {
 			event.preventDefault();
-
 			this._options.$appointmentPopover.igPopover("hide");
 			this._openAppointmentDialogForEditing();
 		},
-		_onCancelAppointmentClicked: function (event) {
+        _onCancelAppointmentClicked: function (event) {
+        	event.preventDefault();
 			this._options.$appointmentDialog.dialog("close");
 		},
-		_onCreateAppointmentClicked: function (event) {
-			event.preventDefault();
+		_getAppointmentFromDialog: function () {
 			var fromDateValue = this._options.$appointmentDialogFromDate.igDatePicker("value"),
 				fromTimeValue = this._options.$appointmentDialogFromTime.igDateEditor("value"),
 				toDateValue = this._options.$appointmentDialogToDate.igDatePicker("value"),
 				toTimeValue = this._options.$appointmentDialogToTime.igDateEditor("value"),
 				appointment, start, end;
 
-            start = new Date(fromDateValue.getFullYear(), fromDateValue.getMonth(), fromDateValue.getDate(),
+			start = new Date(fromDateValue.getFullYear(), fromDateValue.getMonth(), fromDateValue.getDate(),
 				fromTimeValue.getHours(), fromTimeValue.getMinutes());
-            end = new Date(toDateValue.getFullYear(), toDateValue.getMonth(), toDateValue.getDate(),
+			end = new Date(toDateValue.getFullYear(), toDateValue.getMonth(), toDateValue.getDate(),
 				toTimeValue.getHours(), toTimeValue.getMinutes());
-            appointment = {
-                subject: this._options.$appointmentDialogSubject.igTextEditor("value"),
-                location: this._options.$appointmentDialogLocation.igTextEditor("value"),
-                start: start,
-                end: end,
-                description: this._options.$appointmentDialogDescription.igTextEditor("value")
-            };
+			appointment = {
+				subject: this._options.$appointmentDialogSubject.igTextEditor("value"),
+				location: this._options.$appointmentDialogLocation.igTextEditor("value"),
+				start: start,
+				end: end,
+				description: this._options.$appointmentDialogDescription.igTextEditor("value")
+			};
 
+			return appointment;
+		},
+		_onCreateAppointmentClicked: function (event) {
+			event.preventDefault();
+
+			var appointment = this._getAppointmentFromDialog();
             this.createAppointment(appointment);
             this._options.$appointmentDialog.dialog("close");
-        },
+		},
+		_onEditAppointmentClicked: function (event) {
+			event.preventDefault();
+
+			var appointmentNewData = this._getAppointmentFromDialog();
+			appointmentNewData.id = this._options.currentAppointment.id();
+			this.editAppointment(this._options.currentAppointment, appointmentNewData);
+			this._options.$appointmentDialog.dialog("close");
+		},
         getAppointmentById: function (id) {
             var appointment,
                 dataSource = this.options.dataSource,
