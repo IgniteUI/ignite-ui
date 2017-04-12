@@ -256,6 +256,59 @@
 				equal(summaryRow.find("td[aria-describedby='grid_UnitsInStock']").index(), 2, "UnitsInStock should be at index 2 in the summary row.");
 
 			});
+			
+			test("Group Summaries + Row Selectors + Hiding: Verify that the additional empty cell is rendered correctly when there is a hidden column.", function () {
+				var opts = {
+					features: [
+						{
+							name: "GroupBy",
+							groupSummaries: true,
+							columnSettings: [{
+								columnKey: "UnitsInStock",
+								isGroupBy: true
+							}]
+						},
+						{
+							name: "Selection",
+							mode: "row",
+							multipleSelection: true
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							enableRowNumbering: false
+						},
+						{
+							name: "Hiding",
+							columnSettings: [
+								{
+									columnKey: "ProductID",
+									hidden: true
+								}
+							]
+						}
+					]
+				};
+				//pause testing until grids are initialized
+				createGrid(opts, "grid", 20);
+
+				var summaryRow = $("#grid").find("tbody > tr.ui-iggrid-summaryrow:eq(0)");
+
+				equal(summaryRow.find("td").length, 7, "There should be 7 tds in the summary row - 1 for the summary icon, 1 for the empty row selector cell and 5 for the columns(Product id is hidden).");
+
+				var sumamryIconTd = summaryRow.find("td:eq(0)");
+				ok(sumamryIconTd.hasClass("ui-iggrid-summaryiconcolumn"), "First td should be the one containing the summary icon.");
+
+				var emptyCellTd = summaryRow.find("td:eq(1)");
+
+				ok(emptyCellTd.hasClass("ui-iggrid-summaryemptycellcolumn"), "Second td should be the empty cell rendered dur to the row selectors.");
+
+				//verify new indexes of the summary cells are correct
+
+				equal(summaryRow.find("td[aria-describedby='grid_UnitsInStock']").index(), 2, "UnitsInStock should be at index 2 in the summary row.");
+				equal(summaryRow.find("td[aria-describedby='grid_ProductDescription']").index(), 3, "ProductDescription should be at index 3 in the summary row.");
+
+			});
 		});
 	</script>
 </head>
