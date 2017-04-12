@@ -1150,7 +1150,7 @@
 
 						args = {
 						    headerText: prop,
-						    columnIndex: columnIndex,
+						    columnIndex: subGridColumnIndex - 1,
 						    xlRow: xlRow
 						};
 
