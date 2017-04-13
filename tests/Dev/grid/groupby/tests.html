@@ -3255,6 +3255,8 @@
 			cell = $(summaryRows[1]).find("td[aria-describedBy='grid_Price']");
 			equal(cell.find("p").length, 6, "There should be 6 summaries for Price column.");
 			equal(cell.find("p").last().html(), "Over 100,000$: 197", "Custom summary text and value should be correct.");
+			
+			$.ig.util.defaultSummaryMethods.pop();
 			$grid.remove();
 		});
 
@@ -3351,11 +3353,12 @@
 					ok($(tds[j]).find("p").first().html().indexOf("Total: ") !== -1, "Summary should contain the updated label.");
 				}
 			}
+			$.ig.util.defaultSummaryMethods[0].label = "Count = ";
 			$grid.remove();
 		});
 
 		test("Group Summaries - summaries formatting from locale settings.", function () {
-			var defaults = $.ig.regional.defaults;
+			var defaultDatePattern = $.ig.regional.defaults.datePattern;
 			$.ig.regional.defaults.datePattern = "dd/MM/yyyy";
 
 			var id = "grid";
@@ -3397,7 +3400,7 @@
 			equal(cell.find("p:eq(1)").html(), "Min = 24/01/2015", "Verify format is applied for min value.");
 			equal(cell.find("p:eq(2)").html(), "Max = 22/01/2017", "Verify format is applied for max value.");
 			$grid.remove();
-			$.ig.regional.defaults = defaults;
+			$.ig.regional.defaults.datePattern = defaultDatePattern;
 		});
 
 		test("Group Summaries - ARIA support.", function () {
@@ -3496,6 +3499,69 @@
 					equal(ind, 5, "Moved cell index should changed for summary row.");
 				}
 				$grid.remove();
+			}, 400);
+		});
+		
+		test("Group Summaries And Column moving + dataBind", function () {
+			var id = "grid";
+			var $grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			var cols = [
+					{ headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "15%" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "15%" },
+					{ headerText: "State", key: "State", dataType: "string", width: "15%" },
+					{ headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "10%" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "15%" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "20%" },
+			];
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+				columns: cols,
+				autofitLastColumn: false,
+				autoGenerateColumns: false,
+				dataSource: carSalesDB,
+				autoCommit: true,
+				features: [{
+					name: "GroupBy",
+					initialExpand: true,
+					groupSummaries: true,
+					columnSettings: [{
+						columnKey: 'City',
+						isGroupBy: true
+					}]
+				},
+				{ name: "ColumnMoving" }
+				]
+			});
+			
+			var summaryRowTDs = $grid.find("tbody > tr.ui-iggrid-summaryrow").eq(0).find("td");
+			equal(summaryRowTDs.eq(1).text(), "Count = 3", "GroupSummaries for the SalesEmployee column should be correct");
+			equal(summaryRowTDs.eq(2).text(), "Count = 3", "GroupSummaries for the InvoiceNumber column should be correct");
+			equal(summaryRowTDs.eq(3).text(), "Count = 3", "GroupSummaries for the State column should be correct");
+			equal(summaryRowTDs.eq(4).text(), "Count = 3", "GroupSummaries for the City column should be correct");
+			equal(summaryRowTDs.eq(5).text(), "Count = 3", "GroupSummaries for the ExisitingCustomer column should be correct");
+			equal(summaryRowTDs.eq(6).text(), "Count = 3Min = 15506Max = 130286Sum = 245361Avg = 81787", "GroupSummaries for the Price column should be correct");
+			equal(summaryRowTDs.eq(7).text(), "Count = 3Min = 7/31/2015Max = 5/16/2016", "GroupSummaries for the OrderDate column should be correct");
+			
+			$grid.igGridColumnMoving("moveColumn", "City", "Price", true, true);
+			stop();
+			setTimeout(function () {
+				$grid.igGrid("dataBind");
+				setTimeout(function () {
+					start();
+					//Test summaries after moving and binding
+					summaryRowTDs = $grid.find("tbody > tr.ui-iggrid-summaryrow").eq(0).find("td");
+					equal(summaryRowTDs.eq(1).text(), "Count = 3", "GroupSummaries for the SalesEmployee column should be correct");
+					equal(summaryRowTDs.eq(2).text(), "Count = 3", "GroupSummaries for the InvoiceNumber column should be correct");
+					equal(summaryRowTDs.eq(3).text(), "Count = 3", "GroupSummaries for the State column should be correct");
+					equal(summaryRowTDs.eq(4).text(), "Count = 3", "GroupSummaries for the ExisitingCustomer column should be correct");
+					equal(summaryRowTDs.eq(5).text(), "Count = 3Min = 15506Max = 130286Sum = 245361Avg = 81787", "GroupSummaries for the Price column should be correct");
+					equal(summaryRowTDs.eq(6).text(), "Count = 3", "GroupSummaries for the City column should be correct");
+					equal(summaryRowTDs.eq(7).text(), "Count = 3Min = 7/31/2015Max = 5/16/2016", "GroupSummaries for the OrderDate column should be correct");
+					$grid.remove();
+				}, 500);
 			}, 400);
 		});
 

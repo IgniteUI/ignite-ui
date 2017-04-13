@@ -5683,12 +5683,11 @@
 			});
 
 			/* Generated summaries setting that store all needed data for later use */
-			resSummariesSettings = [];
+			resSummariesSettings = {};
 
 			/* Generate the default summaries take from the groupSummaries setting in the main level */
 			for (i = 0; i < cols.length; i++) {
 				columnDefault = {
-					columnKey: cols[ i ].key,
 					groupSummaries: []
 				};
 
@@ -5706,7 +5705,8 @@
 					columnDefault.groupSummaries.push.apply(columnDefault.groupSummaries, summaries);
 				}
 
-				resSummariesSettings.push(columnDefault);
+				/*  Store the summaries by col key because they might be not in the same order as the columnSettings */
+				resSummariesSettings[ cols[ i ].key ] = columnDefault;
 			}
 
 			/* Take into account the groupSummaries from the columnSettings for each column */
@@ -5729,27 +5729,27 @@
 					/* When in general summaries are disable but we want summary only for that column */
 					bEmptySummaries = false;
 					summaries = this._getDefaultSummaries(cols[ i ].dataType, defaultSummaries);
-					resSummariesSettings[ i ].groupSummaries = summaries;
+					resSummariesSettings[ cols[ i ].key ].groupSummaries = summaries;
 				} else if (columnSetting.groupSummaries === false) {
 					/* Summaries are disabled no matter what */
-					resSummariesSettings[ i ].groupSummaries = [];
+					resSummariesSettings[ cols[ i ].key ].groupSummaries = [];
 				} else if ($.isArray(columnSetting.groupSummaries) && columnSetting.groupSummaries.length > 0) {
 					/* Array with at least one summary */
 					bEmptySummaries = false;
 					summaries = this._getApplicableSummaries(cols[ i ].dataType,
 															columnSetting.groupSummaries,
 															defaultSummaries);
-					resSummariesSettings[ i ].groupSummaries = summaries;
+					resSummariesSettings[ cols[ i ].key ].groupSummaries = summaries;
 				} else if ($.isArray(columnSetting.groupSummaries)) {
 					/* Empty array */
-					resSummariesSettings[ i ].groupSummaries = [];
+					resSummariesSettings[ cols[ i ].key ].groupSummaries = [];
 				}
 			}
 
 			/* Assuming that default column settings are initialized */
-			for (i = 0; i < cols.length; i++) {
+			for (i = 0; i < this.options.columnSettings.length; i++) {
 				this.options.columnSettings[ i ].groupSummaries =
-					resSummariesSettings[ i ].groupSummaries;
+					resSummariesSettings[ this.options.columnSettings[ i ].columnKey ].groupSummaries;
 			}
 			return bEmptySummaries;
 		},
