@@ -24,10 +24,10 @@
 */
 
 (function (factory) {
-    if (typeof define === "function" && define.amd) {
+	if (typeof define === "function" && define.amd) {
 
-        // AMD. Register as an anonymous module.
-        define([
+		// AMD. Register as an anonymous module.
+		define([
 			"jquery",
 			"jquery-ui",
 			"./infragistics.util",
@@ -36,20 +36,20 @@
 			"./infragistics.ui.scroll",
 			"./infragistics.scheduler.core",
 			"./infragistics.ui.scheduler.core"
-        ], factory);
-    } else {
+		], factory);
+	} else {
 
-        // Browser globals
-        factory(jQuery);
-    }
+		// Browser globals
+		factory(jQuery);
+	}
 }
 (function ($) {
-    /*
+	/*
 		igScheduler is a schedule control.
 	*/
-    $.widget("ui.igScheduler", {
-        options: {
-            /* type="array" Lists of all the views, rendered in the Scheduler.
+	$.widget("ui.igScheduler", {
+		options: {
+			/* type="array" Lists of all the views, rendered in the Scheduler.
 				```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -60,8 +60,8 @@
 				var views = $(".selector").%%WidgetName%%("option", "views");
 				```
 			*/
-            views: ["monthView", "agendaView"],
-            /* type="monthView|agendaView" Gets/Sets current view mode in the Scheduler.
+			views: ["monthView", "agendaView"],
+			/* type="monthView|agendaView" Gets/Sets current view mode in the Scheduler.
 				```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -77,8 +77,8 @@
 			monthView type="string" Enables MonthView in the Scheduler.
 			agendaView type="string" Enables AgendaView in the Scheduler.
 			*/
-            viewMode: "monthView",
-            /* type="date" Gets/Sets selected date in the Scheduler.
+			viewMode: "monthView",
+			/* type="date" Gets/Sets selected date in the Scheduler.
 				```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -104,8 +104,8 @@
 				var isEnabled = $(".selector").%%WidgetName%%("option", "enableTodayButton");
 				```
 			*/
-            enableTodayButton: true,
-            /* type="string|number|null" Gets/Sets the width of the control.
+			enableTodayButton: true,
+			/* type="string|number|null" Gets/Sets the width of the control.
 				```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -119,8 +119,8 @@
 				number The widget width can be set as a number in pixels.
 				null type="object" will stretch to fit data, if no other widths are defined.
 			*/
-            width: null,
-            /* type="string|number|null" Gets/Sets the height of the control.
+			width: null,
+			/* type="string|number|null" Gets/Sets the height of the control.
 				```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -134,8 +134,8 @@
 				number The height can be set as a number in pixels.
 				null type="object" will fit the editor inside its parent container, if no other heights are defined.
 			*/
-            height: null,
-            /* type="object" Gets/Sets AgendaView settings.
+			height: null,
+			/* type="object" Gets/Sets AgendaView settings.
 				```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -205,8 +205,8 @@
 				$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 				```
 			*/
-            monthViewSettings: {
-                /* type="bool" Gets/Sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.
+			monthViewSettings: {
+				/* type="bool" Gets/Sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -219,8 +219,8 @@
 					var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isAgendaVisible;
 					```
 				*/
-                isAgendaVisible: false,
-                /* type="string" Gets/Sets the scope of appointments that are displayed in a MonthView's AgendaView.
+				isAgendaVisible: false,
+				/* type="string" Gets/Sets the scope of appointments that are displayed in a MonthView's AgendaView.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -235,8 +235,8 @@
 				allAppointments type="string" Indicates that appointments for all days should be displayed in an AgendaView when it is a secondary view within a MonthView.
 				onlyAppointmentsForSelectedMonthViewDay type="string" Indicates that only appointments for the day that is current selected in the associated MonthView should be displayed in an AgendaView that is associated with a MonthView as a secondary view.
 				*/
-                agendaVisibilityType: "allAppointments",
-                /* type="string" Gets/Sets the orientation, which determines whether the MonthView and AgendaView views are split vertically or horizontally. This option can be used when the AgendaView is displayed in the MonthView.
+				agendaVisibilityType: "allAppointments",
+				/* type="string" Gets/Sets the orientation, which determines whether the MonthView and AgendaView views are split vertically or horizontally. This option can be used when the AgendaView is displayed in the MonthView.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -251,8 +251,8 @@
 				vertical type="string" Identifies a vertical split between the Scheduler's views.
 				horizontal type="string" Identifies a horizontal split between the Scheduler's views.
 				*/
-                viewSplitOrientation: "vertical",
-                /* type="bool" Gets/sets the visibility of the horizontal separators between weeks in the MonthView.
+				viewSplitOrientation: "vertical",
+				/* type="bool" Gets/sets the visibility of the horizontal separators between weeks in the MonthView.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -270,8 +270,8 @@
 					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
-                isHorizontalSeparatorVisibile: true,
-                /* type="bool" Gets/sets the visibility of the vertical separators between days of the week in a MonthView.
+				isHorizontalSeparatorVisibile: true,
+				/* type="bool" Gets/sets the visibility of the vertical separators between days of the week in a MonthView.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -289,8 +289,8 @@
 					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
-                isVerticalSeparatorVisibile: false,
-                /* type="bool" Gets/sets the visibility of the weekday names in MonthView.
+				isVerticalSeparatorVisibile: false,
+				/* type="bool" Gets/sets the visibility of the weekday names in MonthView.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -308,8 +308,8 @@
 					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
-                isWeekdayVisisble: true,
-                /* type="bool" Gets/sets the visibility of the week numbers in a MonthView.
+				isWeekdayVisisble: true,
+				/* type="bool" Gets/sets the visibility of the week numbers in a MonthView.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -327,8 +327,8 @@
 					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
-                isWeekNumberVisible: false,
-                /* type="bool" Gets/sets the visibility of the days from the previous month that occur in the first week of a given month.
+				isWeekNumberVisible: false,
+				/* type="bool" Gets/sets the visibility of the days from the previous month that occur in the first week of a given month.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -346,8 +346,8 @@
 					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
-                isPreviousMonthShown: true,
-                /* type="bool" Gets/sets the visibility of the days from the next month that occur in the last week of a given month.
+				isPreviousMonthShown: true,
+				/* type="bool" Gets/sets the visibility of the days from the next month that occur in the last week of a given month.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -365,98 +365,98 @@
 					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
-                isNextMonthShown: true
-            }
-        },
-        css: {
-            /* Class applied to the main/top element. Default value is 'ui-igscheduler' */
-            scheduler: "ui-igscheduler",
-            /* Class applied to the top element when editor is rendered in container. Default value is 'ui-widget ui-corner-all ui-state-default' */
-            container: "ui-widget ui-corner-all ui-state-default",
-            /* Class applied to the header element, which contains date and view navigations. Default value is 'ui-igscheduler-header' */
-            header: "ui-igscheduler-header",
-            /* Class applied to the body element, which contains the schedule view(s). Default value is 'ui-igscheduler-body' */
-            body: "ui-igscheduler-body",
-            /* Class applied to the today button element. Default value is 'ui-igscheduler-today-button' */
-            todayButton: "ui-igscheduler-today-button",
-            /* Class applied to the today button icon. Default value is 'ui-icon ui-icon-calendar-day' */
-            todayButtonIcon: "ui-icon ui-icon-calendar-day",
-            /* Class applied to the date navigation container element. Default value is 'ui-igscheduler-navigator' */
-            navigator: "ui-igscheduler-navigator",
-            /* Class applied to the date display element, which serves as drop down button in AgendaView mode. Default value is 'ui-igscheduler-navigator-date-range-button' */
-            dateRangeButton: "ui-igscheduler-navigator-date-range-button",
-            /* Class applied to the date display element in MonthView. Default value is 'ui-igscheduler-navigator-disabled-date-range-button' */
-            disabledDateRangeButton: "ui-igscheduler-navigator-disabled-date-range-button",
-            /* Class applied to the date display span element. Default value is 'date-range-button-text' */
-            dateRangeButtonSpan: "date-range-button-text",
-            /* Class applied to the previous button element. Default value is 'ui-igscheduler-navigator-previous-button' */
-            previousButton: "ui-igscheduler-navigator-previous-button",
-            /* Class applied to the next button element. Default value is 'ui-igscheduler-navigator-next-button' */
-            nextButton: "ui-igscheduler-navigator-next-button",
-            /* Class applied to the tabs container. Default value is 'ui-igscheduler-tabs-container' */
-            tabsContainer: "ui-igscheduler-tabs-container",
-            /* Class applied to the individual view mode tabs. Default value is 'ui-igscheduler-tabs' */
-            tabs: "ui-igscheduler-tabs",
-            /* Class applied to the month view tab icon. Default value is 'ui-icon ui-icon-calendar' */
-            monthTabIcon: "ui-icon ui-icon-calendar",
-            /* Class applied to the agenda view tab icon. Default value is 'ui-icon ui-icon-note' */
-            agendaTabIcon: "ui-icon ui-icon-note",
-            /* Class applied to the selected view tab. Default value is 'ui-igscheduler-tabs-selected' */
-            selectedTab: "ui-igscheduler-tabs-selected",
+				isNextMonthShown: true
+			}
+		},
+		css: {
+			/* Class applied to the main/top element. Default value is 'ui-igscheduler' */
+			scheduler: "ui-igscheduler",
+			/* Class applied to the top element when editor is rendered in container. Default value is 'ui-widget ui-corner-all ui-state-default' */
+			container: "ui-widget ui-corner-all ui-state-default",
+			/* Class applied to the header element, which contains date and view navigations. Default value is 'ui-igscheduler-header' */
+			header: "ui-igscheduler-header",
+			/* Class applied to the body element, which contains the schedule view(s). Default value is 'ui-igscheduler-body' */
+			body: "ui-igscheduler-body",
+			/* Class applied to the today button element. Default value is 'ui-igscheduler-today-button' */
+			todayButton: "ui-igscheduler-today-button",
+			/* Class applied to the today button icon. Default value is 'ui-icon ui-icon-calendar-day' */
+			todayButtonIcon: "ui-icon ui-icon-calendar-day",
+			/* Class applied to the date navigation container element. Default value is 'ui-igscheduler-navigator' */
+			navigator: "ui-igscheduler-navigator",
+			/* Class applied to the date display element, which serves as drop down button in AgendaView mode. Default value is 'ui-igscheduler-navigator-date-range-button' */
+			dateRangeButton: "ui-igscheduler-navigator-date-range-button",
+			/* Class applied to the date display element in MonthView. Default value is 'ui-igscheduler-navigator-disabled-date-range-button' */
+			disabledDateRangeButton: "ui-igscheduler-navigator-disabled-date-range-button",
+			/* Class applied to the date display span element. Default value is 'date-range-button-text' */
+			dateRangeButtonSpan: "date-range-button-text",
+			/* Class applied to the previous button element. Default value is 'ui-igscheduler-navigator-previous-button' */
+			previousButton: "ui-igscheduler-navigator-previous-button",
+			/* Class applied to the next button element. Default value is 'ui-igscheduler-navigator-next-button' */
+			nextButton: "ui-igscheduler-navigator-next-button",
+			/* Class applied to the tabs container. Default value is 'ui-igscheduler-tabs-container' */
+			tabsContainer: "ui-igscheduler-tabs-container",
+			/* Class applied to the individual view mode tabs. Default value is 'ui-igscheduler-tabs' */
+			tabs: "ui-igscheduler-tabs",
+			/* Class applied to the month view tab icon. Default value is 'ui-icon ui-icon-calendar' */
+			monthTabIcon: "ui-icon ui-icon-calendar",
+			/* Class applied to the agenda view tab icon. Default value is 'ui-icon ui-icon-note' */
+			agendaTabIcon: "ui-icon ui-icon-note",
+			/* Class applied to the selected view tab. Default value is 'ui-igscheduler-tabs-selected' */
+			selectedTab: "ui-igscheduler-tabs-selected",
 
-            sideBySideGroup: "ui-igscheduler-side-by-side-group",
+			sideBySideGroup: "ui-igscheduler-side-by-side-group",
 
-            dayPopoverContent: "ui-igscheduler-day-popover-content",
+			dayPopoverContent: "ui-igscheduler-day-popover-content",
 
-            dayPopoverCreateButton: "ui-igscheduler-day-popover-create-button",
+			dayPopoverCreateButton: "ui-igscheduler-day-popover-create-button",
 
-            appointmentPopoverContent: "ui-igscheduler-appointment-popover-content",
+			appointmentPopoverContent: "ui-igscheduler-appointment-popover-content",
 
-            appointmentPopoverSubject: "ui-igscheduler-appointment-popover-subject",
+			appointmentPopoverSubject: "ui-igscheduler-appointment-popover-subject",
 
-            appointmentPopoverFromTo: "ui-igscheduler-appointment-popover-from-to",
+			appointmentPopoverFromTo: "ui-igscheduler-appointment-popover-from-to",
 
-            appointmentPopoverActions: "ui-igscheduler-appointment-actions",
+			appointmentPopoverActions: "ui-igscheduler-appointment-actions",
 
-            appointmentPopoverDeleteButton: "ui-igscheduler-appointment-popover-delete-button",
+			appointmentPopoverDeleteButton: "ui-igscheduler-appointment-popover-delete-button",
 
-            appointmentPopoverOpenButton: "ui-igscheduler-appointment-popover-open-button",
+			appointmentPopoverOpenButton: "ui-igscheduler-appointment-popover-open-button",
 
-            appointmentDialogForm: "ui-igscheduler-appointment-dialog-form",
+			appointmentDialogForm: "ui-igscheduler-appointment-dialog-form",
 
-            appointmentDialogFormGroup: "ui-igscheduler-appointment-form-group",
+			appointmentDialogFormGroup: "ui-igscheduler-appointment-form-group",
 
-            appointmentDialogSubject: "ui-igscheduler-appointment-dialog-subject",
+			appointmentDialogSubject: "ui-igscheduler-appointment-dialog-subject",
 
-            appointmentDialogLocation: "ui-igscheduler-appointment-dialog-location",
+			appointmentDialogLocation: "ui-igscheduler-appointment-dialog-location",
 
-            appointmentDialogFromDate: "ui-igscheduler-appointment-dialog-from-date",
+			appointmentDialogFromDate: "ui-igscheduler-appointment-dialog-from-date",
 
-            appointmentDialogFromTime: "ui-igscheduler-appointment-dialog-from-time",
+			appointmentDialogFromTime: "ui-igscheduler-appointment-dialog-from-time",
 
-            appointmentDialogToDate: "ui-igscheduler-appointment-dialog-to-date",
+			appointmentDialogToDate: "ui-igscheduler-appointment-dialog-to-date",
 
-            appointmentDialogToTime: "ui-igscheduler-appointment-dialog-to-time",
+			appointmentDialogToTime: "ui-igscheduler-appointment-dialog-to-time",
 
-            appointmentDialogDescription: "ui-igscheduler-appointment-dialog-description",
+			appointmentDialogDescription: "ui-igscheduler-appointment-dialog-description",
 
 			appointmentDialogCreateButton: "ui-igscheudler-appointment-dialog-create-button",
 
-            appointmentDialogSaveButton: "ui-igscheduler-appointment-dialog-save-button",
+			appointmentDialogSaveButton: "ui-igscheduler-appointment-dialog-save-button",
 
-            appointmentDialogCancelButton: "ui-igscheduler-appointment-dialog-cancel-button",
+			appointmentDialogCancelButton: "ui-igscheduler-appointment-dialog-cancel-button",
 
-            deleteAppointmentDialogConfirmation: "ui-igscheduler-delete-appotinemtn-dialog-confirmation",
+			deleteAppointmentDialogConfirmation: "ui-igscheduler-delete-appotinemtn-dialog-confirmation",
 
-            deleteAppointmentDialogActions: "ui-igscheduler-delete-appointment-dialog-actions",
+			deleteAppointmentDialogActions: "ui-igscheduler-delete-appointment-dialog-actions",
 
-            deleteAppointmentDialogCancelButton: "ui-igscheduler-delete-appointment-dialog-cancel-button",
+			deleteAppointmentDialogCancelButton: "ui-igscheduler-delete-appointment-dialog-cancel-button",
 
-            deleteAppointmentDialogDeleteButton: "ui-igscheduler-delete-appointment-dialog-delete-button"
-        },
-        events: {
-            /* igWidget events go here */
-            /* Fired before agenda view range is changed when using previous and next buttons (fired only in Agenda View)
+			deleteAppointmentDialogDeleteButton: "ui-igscheduler-delete-appointment-dialog-delete-button"
+		},
+		events: {
+			/* igWidget events go here */
+			/* Fired before agenda view range is changed when using previous and next buttons (fired only in Agenda View)
 			```
 				//Bind
 				$(document).delegate(".selector", "igscheduleragendarangechanging", function (evt, ui) {
@@ -481,8 +481,8 @@
 				eventArgument="ui.currentAgendaRangeStartDate" argType="object" Gets a reference to the current AgendaView start date.
 				eventArgument="ui.newAgendaRangeStartDate" argType="object" Gets a reference to the newly AgendaView start date.
 			*/
-            agendaRangeChanging: "agendaRangeChanging",
-            /* Fired after agenda view range is changed when using previous and next buttons (fired only in Agenda View)
+			agendaRangeChanging: "agendaRangeChanging",
+			/* Fired after agenda view range is changed when using previous and next buttons (fired only in Agenda View)
 			```
 				//Bind
 				$(document).delegate(".selector", "igscheduleragendarangechanged", function (evt, ui) {
@@ -504,16 +504,16 @@
 				eventArgument="ui.dateRangeInterval" argType="number" Gets a reference to the days to be shown in AgendaView mode.
 				eventArgument="ui.newAgendaRangeStartDate" argType="object" Gets a reference to the newly AgendaView start date.
 			*/
-            agendaRangeChanged: "agendaRangeChanged",
-            /* Fired before closing dialog window for adding/editing appointment */
-            appointmentClosing: "appointmentClosing",
-            /* Fired after closing dialog window for adding/editing appointment */
-            appointmentClosed: "appointmentClosed",
-            /* Fired before opening dialog window for adding/editing appointment */
-            appointmentOpening: "appointmentOpening",
-            /* Fired after opening dialog window for adding/editing appointment */
-            appointmentOpened: "appointmentOpened",
-            /* cancel="true" Fired before the scheduler is bound to the data source.
+			agendaRangeChanged: "agendaRangeChanged",
+			/* Fired before closing dialog window for adding/editing appointment */
+			appointmentClosing: "appointmentClosing",
+			/* Fired after closing dialog window for adding/editing appointment */
+			appointmentClosed: "appointmentClosed",
+			/* Fired before opening dialog window for adding/editing appointment */
+			appointmentOpening: "appointmentOpening",
+			/* Fired after opening dialog window for adding/editing appointment */
+			appointmentOpened: "appointmentOpened",
+			/* cancel="true" Fired before the scheduler is bound to the data source.
 			```
 				//Bind
 				$(document).delegate(".selector", "igschedulerdatabinding", function (evt, ui) {
@@ -529,8 +529,8 @@
 				eventArgument="evt" argType="event" jQuery event object.
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler performing databinding.
 			*/
-            dataBinding: "dataBinding",
-            /* cancel="false" Fired after the scheduler is bound to a data source.
+			dataBinding: "dataBinding",
+			/* cancel="false" Fired after the scheduler is bound to a data source.
 			```
 				//Bind
 				$(document).delegate(".selector", "igschedulerdatabound", function (evt, ui) {
@@ -549,8 +549,8 @@
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler performing databinding.
 				eventArgument=TODO argType="object" Gets a reference to the data the scheduler has been databound to.
 			*/
-            dataBound: "dataBound",
-            /* cancel="false" Fired when a day is selected from the datepicker calendar.
+			dataBound: "dataBound",
+			/* cancel="false" Fired when a day is selected from the datepicker calendar.
 			```
 				//Bind
 				$(document).delegate(".selector", "igschedulerdayselected", function (evt, ui) {
@@ -569,8 +569,8 @@
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
 				eventArgument="ui.date" argType="object" Gets a reference to currently selected date.
 			*/
-            daySelected: "daySelected",
-            /* Fired before changing the month begins, when using previous and next buttons (fired only in Month View)
+			daySelected: "daySelected",
+			/* Fired before changing the month begins, when using previous and next buttons (fired only in Month View)
 			```
 				//Bind
 				$(document).delegate(".selector", "igschedulermonthchanging", function (evt, ui) {
@@ -592,8 +592,8 @@
 				eventArgument="ui.newSelectedDate" argType="object" Gets a reference to newly selected date.
 				eventArgument="ui.currentSelectedDate" argType="object" Gets a reference to the currently selected date.
 			*/
-            monthChanging: "monthChanging",
-            /* Fired after month is changed when using previous and next buttons (fired only in Month View)
+			monthChanging: "monthChanging",
+			/* Fired after month is changed when using previous and next buttons (fired only in Month View)
 			```
 				//Bind
 				$(document).delegate(".selector", "igschedulermonthchanged", function (evt, ui) {
@@ -612,8 +612,8 @@
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
 				eventArgument="ui.newSelectedDate" argType="object" Gets a reference to newly selected date.
 			*/
-            monthChanged: "monthChanged",
-            /* cancel="false" Fired before rendering of the scheduler begins.
+			monthChanged: "monthChanged",
+			/* cancel="false" Fired before rendering of the scheduler begins.
 			```
 				//Bind
 				$(document).delegate(".selector", "igschedulerrendering", function (evt, ui) {
@@ -632,8 +632,8 @@
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler performing rendering.
 				eventArgument=TODO argType="object" Gets a reference to the data the scheduler is going to render.
 			*/
-            rendering: "rendering",
-            /* cancel="false" Fired after rendering of the scheduler has finished.
+			rendering: "rendering",
+			/* cancel="false" Fired after rendering of the scheduler has finished.
 			```
 				//Bind
 				$(document).delegate(".selector", "igschedulerrendered", function (evt, ui) {
@@ -649,8 +649,8 @@
 				eventArgument="evt" argType="event" jQuery event object.
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler that performed the rendering.
 			*/
-            rendered: "rendered",
-            /* Fired before the view is changed, when using the menu buttons.
+			rendered: "rendered",
+			/* Fired before the view is changed, when using the menu buttons.
 			```
 				//Bind
 				$(document).delegate(".selector", "igschedulerviewchanging", function (evt, ui) {
@@ -672,8 +672,8 @@
 				eventArgument="ui.currentSelectedView" argType="string" Gets a reference to the currently selected view.
 				eventArgument="ui.newSelectedView" argType="string" Gets a reference to the newly selected view.
 			 */
-            viewChanging: "viewChanging",
-            /* Fired after the view is changed, when using the menu buttons.
+			viewChanging: "viewChanging",
+			/* Fired after the view is changed, when using the menu buttons.
 			```
 				//Bind
 				$(document).delegate(".selector", "igschedulerviewchanged", function (evt, ui) {
@@ -767,137 +767,137 @@
 				throw new Error($.ig.SchedulerLocale.locale.nonDivError);
 			}
 
-            this.element
+			this.element
 				.addClass(this.css.scheduler)
 				.addClass(this.css.container);
 
-            if (this.options.width) {
-                this.element.css("width", this.options.width);
-            }
-            if (this.options.height) {
-                this.element.css("height", this.options.height);
-            }
-        },
-        _renderHeader: function () {
-            this._options.$header = $("<div></div>")
+			if (this.options.width) {
+				this.element.css("width", this.options.width);
+			}
+			if (this.options.height) {
+				this.element.css("height", this.options.height);
+			}
+		},
+		_renderHeader: function () {
+			this._options.$header = $("<div></div>")
 				.addClass(this.css.header)
 				.appendTo(this.element);
 
-            this._renderTodayButton();
-            this._renderNavigator();
-            this._renderTabs();
-        },
-        _renderBody: function () {
-            var self = this;
+			this._renderTodayButton();
+			this._renderNavigator();
+			this._renderTabs();
+		},
+		_renderBody: function () {
+			var self = this;
 
-            this._options.$body = $("<div></div>")
+			this._options.$body = $("<div></div>")
 				.addClass(this.css.body)
 				.appendTo(this.element);
 
-            this._setDefaults();
-            this._options.$scheduler = $("<div></div>")
+			this._setDefaults();
+			this._options.$scheduler = $("<div></div>")
 				.appendTo(this._options.$body)
 				.igSchedulerCore(this.options);
-            this._options.$scheduler.one("igschedulercorelayoutupdated", function () {
-                // Use this event as equivalent of render one, and becuase it fires multiple times, use 'one' the detach it after the first call.
-                self._viewMode(self.options.viewMode);
-                self._selectDate(self.options.selectedDate);
-            });
-        },
-        _renderTodayButton: function () {
-            var self = this;
-            if (this.options.enableTodayButton) {
-                this._options.$todayButton = $("<div></div>")
+			this._options.$scheduler.one("igschedulercorelayoutupdated", function () {
+				// Use this event as equivalent of render one, and becuase it fires multiple times, use 'one' the detach it after the first call.
+				self._viewMode(self.options.viewMode);
+				self._selectDate(self.options.selectedDate);
+			});
+		},
+		_renderTodayButton: function () {
+			var self = this;
+			if (this.options.enableTodayButton) {
+				this._options.$todayButton = $("<div></div>")
 					.addClass(this.css.todayButton)
 					.appendTo(this._options.$header);
-                this._options.$todayButton
+				this._options.$todayButton
 					.append($("<span></span>").addClass(this.css.todayButtonIcon));
-                this._options.$todayButton.append("<span>" + $.ig.SchedulerLocale.locale.todayButton + "</span>");
-            }
-        },
-        _renderNavigator: function () {
+				this._options.$todayButton.append("<span>" + $.ig.SchedulerLocale.locale.todayButton + "</span>");
+			}
+		},
+		_renderNavigator: function () {
 
-            this._options.$navigator = $("<div></div>")
+			this._options.$navigator = $("<div></div>")
 				.addClass(this.css.navigator)
 				.appendTo(this._options.$header);
 
-            this._options.$previousButton = $("<div><span></span></div>")
+			this._options.$previousButton = $("<div><span></span></div>")
 				.addClass(this.css.previousButton)
 				.attr("title", $.ig.SchedulerLocale.locale.previous)
 				.appendTo(this._options.$navigator);
 
-            this._options.$dateRangeButton = $("<div></div>")
+			this._options.$dateRangeButton = $("<div></div>")
 				.addClass(this.css.dateRangeButton)
 				.attr("title", $.ig.SchedulerLocale.locale.dateRange)
 				.appendTo(this._options.$navigator);
 
-            this._renderCalendar();
+			this._renderCalendar();
 
-            this._options.$dateRangeButtonTextContainer = $("<span></span>")
+			this._options.$dateRangeButtonTextContainer = $("<span></span>")
 				.addClass(this.css.dateRangeButtonSpan)
 				.appendTo(this._options.$dateRangeButton);
 
-            this._options.$nextButton = $("<div><span></span></div>")
+			this._options.$nextButton = $("<div><span></span></div>")
 				.addClass(this.css.nextButton)
 				.attr("title", $.ig.SchedulerLocale.locale.next)
 				.appendTo(this._options.$navigator);
-        },
-        _renderCalendar: function () {
-            var pickerOptions, viewMode = this.options.viewMode, self = this;
+		},
+		_renderCalendar: function () {
+			var pickerOptions, viewMode = this.options.viewMode, self = this;
 
-            if (viewMode == 'monthView') {
-                pickerOptions = { dateFormat: this._options.monthFormat }
-            } else if (viewMode == 'agendaView') {
-                pickerOptions = { dateFormat: this._options.agendaFormat }
-            }
+			if (viewMode == 'monthView') {
+				pickerOptions = { dateFormat: this._options.monthFormat }
+			} else if (viewMode == 'agendaView') {
+				pickerOptions = { dateFormat: this._options.agendaFormat }
+			}
 
-            pickerOptions = $.extend(true, pickerOptions, {
-                onSelect: function (dateText, inst) {
-                    var date = $(this).datepicker("getDate");
+			pickerOptions = $.extend(true, pickerOptions, {
+				onSelect: function (dateText, inst) {
+					var date = $(this).datepicker("getDate");
 
-                    self._selectDate(date);
-                    self._triggerDaySelected();
-                }
-            });
-            this._options.$calendar = $("<input />")
+					self._selectDate(date);
+					self._triggerDaySelected();
+				}
+			});
+			this._options.$calendar = $("<input />")
 				.appendTo(this._options.$dateRangeButton)
 				.datepicker(pickerOptions);
 
-            //for some reason the method setDate can not be called now, so call it in the previous/next button navigation
-            this._options.$calendar.datepicker("setDate", new Date());
-        },
-        _renderTabs: function () {
-            var self = this;
-            this._options.$tabs = $("<div></div>").addClass(this.css.tabsContainer).appendTo(this._options.$header);
-            $.each(this.options.views, function (index, value) {
-                self._renderTab(value.replace("View", ""));
-            });
-        },
-        _renderTab: function (value) {
-            var self = this;
+			//for some reason the method setDate can not be called now, so call it in the previous/next button navigation
+			this._options.$calendar.datepicker("setDate", new Date());
+		},
+		_renderTabs: function () {
+			var self = this;
+			this._options.$tabs = $("<div></div>").addClass(this.css.tabsContainer).appendTo(this._options.$header);
+			$.each(this.options.views, function (index, value) {
+				self._renderTab(value.replace("View", ""));
+			});
+		},
+		_renderTab: function (value) {
+			var self = this;
 
-            this._options["$" + value + "ViewButton"] =
+			this._options["$" + value + "ViewButton"] =
 				$("<div></div>")
 					.addClass(self.css.tabs)
 					.appendTo(this._options.$tabs)
 					.append($("<span></span>").addClass(self.css[value + "TabIcon"]))
 					.append("<span>" + $.ig.SchedulerLocale.locale[value] + "</span>");
-        },
-        _setDefaults: function () {
-            var selDate = this.options.selectedDate,
+		},
+		_setDefaults: function () {
+			var selDate = this.options.selectedDate,
 				interval = this.options.agendaViewSettings.dateRangeInterval,
 				settings = this.options.monthViewSettings;
 
-            this.options.monthViewSelectedDate = selDate;
+			this.options.monthViewSelectedDate = selDate;
 
-            // Fixed options
-            this.options.width = "100%";
-            this.options.height = "100%";
-            this.options.monthViewScrollMode = "paged";
-            this.options.monthViewNameHeaderVisibility = "collapsed";
+			// Fixed options
+			this.options.width = "100%";
+			this.options.height = "100%";
+			this.options.monthViewScrollMode = "paged";
+			this.options.monthViewNameHeaderVisibility = "collapsed";
 
-            // Agenda View Settings
-            this.options.agendaViewDateRange = new $.ig.scheduler.DateTimeRange(selDate, new $.ig.Date.prototype.addDays(selDate, interval));
+			// Agenda View Settings
+			this.options.agendaViewDateRange = new $.ig.scheduler.DateTimeRange(selDate, new $.ig.Date.prototype.addDays(selDate, interval));
 
 			// Month View Settings
 			this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
@@ -913,21 +913,21 @@
 		_dateRangeButtonText: function (date) {
 			var formatedDate;
 
-            formatedDate = $.datepicker
+			formatedDate = $.datepicker
 				._formatDate(this._options.$calendar.data("datepicker"),
 					date.getDate(), date.getMonth(), date.getFullYear());
-            $(".date-range-button-text").text(formatedDate);
+			$(".date-range-button-text").text(formatedDate);
 
-        },
-        _tabSwitcher: function (mode, event) {
-            var currentSelectedView = this.options.viewMode,
+		},
+		_tabSwitcher: function (mode, event) {
+			var currentSelectedView = this.options.viewMode,
 			noCancel = this._triggerViewChanging(event, mode, currentSelectedView);
 
-            if (noCancel) {
-                switch (mode) {
-                    case "monthView":
-                        this._viewMode("monthView");
-                        break;
+			if (noCancel) {
+				switch (mode) {
+					case "monthView":
+						this._viewMode("monthView");
+						break;
 
 					case "agendaView":
 						this._viewMode("agendaView");
@@ -970,122 +970,124 @@
 				newDate.setMonth(newDate.getMonth() + delta);
 				noCancel = this._triggerMonthChanging(event, newDate);
 
-                if (noCancel) {
-                    this._selectDate(newDate);
-                    this._triggerMonthChanged(event);
-                }
+				if (noCancel) {
+					this._selectDate(newDate);
+					this._triggerMonthChanged(event);
+				}
 
-            } else {
-                agendaRange = this.options.agendaViewSettings.dateRangeInterval;
-                startAgendaRangeDate = this._options.$scheduler.igSchedulerCore("option", "agendaViewDateRange").start();
-                startAgendaRangeDate = new Date(startAgendaRangeDate.getFullYear(), startAgendaRangeDate.getMonth(),
+			} else {
+				agendaRange = this.options.agendaViewSettings.dateRangeInterval;
+				startAgendaRangeDate = this._options.$scheduler.igSchedulerCore("option", "agendaViewDateRange").start();
+				startAgendaRangeDate = new Date(startAgendaRangeDate.getFullYear(), startAgendaRangeDate.getMonth(),
 					startAgendaRangeDate.getDate() + delta * agendaRange);
-                noCancel = this._triggerAgendaRangeChanging(event, startAgendaRangeDate);
+				noCancel = this._triggerAgendaRangeChanging(event, startAgendaRangeDate);
 
-                if (noCancel) {
-                    this._selectDate(startAgendaRangeDate);
-                    this._triggerAgendaRangeChanged(event);
-                }
-            }
+				if (noCancel) {
+					this._selectDate(startAgendaRangeDate);
+					this._triggerAgendaRangeChanged(event);
+				}
+			}
 
-        },
-        _selectDate: function (date) {
-            if (this.options.selectedDate !== date) {
-                this.options.selectedDate = date;
-            }
-            this._dateRangeButtonText(date);
-            if (this._options.$calendar.datepicker("getDate") !== date) {
-                this._options.$calendar.datepicker("setDate", date);
-            }
-            this._setOption("monthViewSelectedDate", date);
-            this._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", date);
-            this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", date);
+		},
+		_selectDate: function (date) {
+			if (this.options.selectedDate !== date) {
+				this.options.selectedDate = date;
+			}
+			this._dateRangeButtonText(date);
+			if (this._options.$calendar.datepicker("getDate") !== date) {
+				this._options.$calendar.datepicker("setDate", date);
+			}
+			this._setOption("monthViewSelectedDate", date);
+			this._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", date);
+			this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", date);
 
-            var newRange = new $.ig.scheduler
+			var newRange = new $.ig.scheduler
 				.DateTimeRange(date, new $.ig.Date.prototype.addDays(date,
 					this.options.agendaViewSettings.dateRangeInterval));
-            this._setOption("agendaViewDateRange", newRange);
-        },
-        _attachEventHandlers: function () {
-            this._attachHeaderEventHandlers();
-            this._attachSchedulerEventHandlers();
-            this._attachDocumentEventHandlers();
-        },
-        _attachHeaderEventHandlers: function () {
-            var self = this;
+			this._setOption("agendaViewDateRange", newRange);
+		},
+		_attachEventHandlers: function () {
+			this._attachHeaderEventHandlers();
+			this._attachSchedulerEventHandlers();
+			this._attachDocumentEventHandlers();
+		},
+		_attachHeaderEventHandlers: function () {
+			var self = this;
 
-            this._options.$todayButton.on("click", function () {
-                self._selectDate(new Date());
-            });
+			this._options.$todayButton.on("click", function () {
+				self._selectDate(new Date());
+			});
 
-            this._options.$previousButton.on("click", function () {
-                var date = self._options.$calendar.datepicker("getDate");
-                self._changeTimePeriod(date, -1);
-            });
+			this._options.$previousButton.on("click", function () {
+				var date = self._options.$calendar.datepicker("getDate");
+				self._changeTimePeriod(date, -1);
+			});
 
-            this._options.$dateRangeButton.on("click", function () {
-                var view = self._options.$scheduler.igSchedulerCore("option", "viewMode");
+			this._options.$dateRangeButton.on("click", function () {
+				var view = self._options.$scheduler.igSchedulerCore("option", "viewMode");
 
-                if (view == "monthView") {
-                    return;
-                }
-                else {
-                    self._options.$calendar.datepicker("show");
-                }
-            });
+				if (view == "monthView") {
+					return;
+				}
+				else {
+					self._options.$calendar.datepicker("show");
+				}
+			});
 
-            this._options.$nextButton.on("click", function () {
-                var date = self._options.$calendar.datepicker("getDate");
-                self._changeTimePeriod(date, 1);
-            });
+			this._options.$nextButton.on("click", function () {
+				var date = self._options.$calendar.datepicker("getDate");
+				self._changeTimePeriod(date, 1);
+			});
 
-            this._options.$monthViewButton.on("click", function () {
-                self._tabSwitcher("monthView", event);
-            });
+			this._options.$monthViewButton.on("click", function () {
+				self._tabSwitcher("monthView", event);
+			});
 
-            this._options.$agendaViewButton.on("click", function () {
-                self._tabSwitcher("agendaView", event);
-            });
-        },
-        _detachHeaderEventHandlers: function () {
-            this._options.$todayButton.off();
-            this._options.$previousButton.off();
-            this._options.$dateRangeButton.off();
-            this._options.$nextButton.off();
-            this._options.$monthViewButton.off();
-            this._options.$agendaViewButton.off();
-        },
-        _attachSchedulerEventHandlers: function () {
-            this._options.$scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
-            this._options.$scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
-            this._options.$scheduler.on("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
-            this._options.$scheduler.on("igschedulercoreappointmentclicked", $.proxy(this._onAppointmentClicked, this));
-        },
-        _detachSchedulerEventHandlers: function () {
-            this._options.$scheduler.off("igschedulercoredayclicked", this._onDayClicked);
-            this._options.$scheduler.off("igschedulercoredaydoubleclicked", this._onDayDoubleClicked);
-        },
-        _attachDocumentEventHandlers: function () {
-            $(document).on("click", $.proxy(this._onDocumentClicked, this));
-        },
-        _detachDocumentEventHandlers: function () {
-            $(document).off("click", $.proxy(this._onDocumentClicked, this));
-        },
-        _onDayClicked: function (event, args) {
-            if (this._options.preventDayClickedEvent) {
-                this._options.preventDayClickedEvent = false;
-                return;
-            }
+			this._options.$agendaViewButton.on("click", function () {
+				self._tabSwitcher("agendaView", event);
+			});
+		},
+		_detachHeaderEventHandlers: function () {
+			this._options.$todayButton.off();
+			this._options.$previousButton.off();
+			this._options.$dateRangeButton.off();
+			this._options.$nextButton.off();
+			this._options.$monthViewButton.off();
+			this._options.$agendaViewButton.off();
+		},
+		_attachSchedulerEventHandlers: function () {
+			this._options.$scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
+			this._options.$scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
+			this._options.$scheduler.on("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
+			this._options.$scheduler.on("igschedulercoreappointmentclicked", $.proxy(this._onAppointmentClicked, this));
+		},
+		_detachSchedulerEventHandlers: function () {
+			this._options.$scheduler.off("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
+			this._options.$scheduler.off("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
+			this._options.$scheduler.off("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
+			this._options.$scheduler.off("igschedulercoreappointmentclicked", $.proxy(this._onAppointmentClicked, this));
+		},
+		_attachDocumentEventHandlers: function () {
+			$(document).on("click", $.proxy(this._onDocumentClicked, this));
+		},
+		_detachDocumentEventHandlers: function () {
+			$(document).off("click", $.proxy(this._onDocumentClicked, this));
+		},
+		_onDayClicked: function (event, args) {
+			if (this._options.preventDayClickedEvent) {
+				this._options.preventDayClickedEvent = false;
+				return;
+			}
 
-            if (this._options.$dayPopover === undefined) {
-                this._renderDayPopover();
-            }
+			if (this._options.$dayPopover === undefined) {
+				this._renderDayPopover();
+			}
 
-            // month switch detection
-            if (args.clickedDate.getMonth() != this.options.selectedDate.getMonth()) {
-                this._options.$dayPopover.igPopover("hide");
-                return;
-            }
+			// month switch detection
+			if (args.clickedDate.getMonth() != this.options.selectedDate.getMonth()) {
+				this._options.$dayPopover.igPopover("hide");
+				return;
+			}
 
 			setTimeout(function (self, clickedDate) {
 				var selectedDayElement = self._options.$scheduler.igSchedulerCore("getElementForDay", clickedDate);
@@ -1113,7 +1115,7 @@
 
 				element = this._options.$scheduler.igSchedulerCore("getElementForActivity", args.appointment,
 					args.viewMode, args.clickedInDate);
-								
+
 				setTimeout(function (self) {
 					self._options.$appointmentPopover.igPopover("show", $(element));
 				}, 0, this);
@@ -1131,6 +1133,7 @@
 			}
 
 			this._clearAppointmentDialogData();
+			this._options.$appointmentDialog.dialog("option", "title", "Create New Appointment");
 			this._options.$appointmentDialogSaveButton.hide();
 			this._options.$appointmentDialogCreateButton.show();
 			this._options.$appointmentDialog.dialog("open");
@@ -1149,6 +1152,7 @@
 			toDate = appointment.end();
 			this._setAppointmentDialogFromToDates(fromDate, toDate);
 			this._options.$appointmentDialogDescription.igTextEditor("value", appointment.description());
+			this._options.$appointmentDialog.dialog("option", "title", "Edit Appointment");
 			this._options.$appointmentDialogSaveButton.show();
 			this._options.$appointmentDialogCreateButton.hide();
 			this._options.$appointmentDialog.dialog("open");
@@ -1164,11 +1168,11 @@
 				selectedDateYear = selectedDate.getFullYear(),
 				selectedDateMonth = selectedDate.getMonth(),
 				selectedDateDay = selectedDate.getDate(),
-				fromDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay, 
+				fromDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay,
 					this._options.appointmentDialogDefaultFromTimeHours),
 				toDate = new Date(selectedDateYear, selectedDateMonth, selectedDateDay,
 					this._options.appointmentDialogDefaultToTimeHours);
-			
+
 			this._setAppointmentDialogFromToDates(fromDate, toDate);
 		},
 		_setAppointmentDialogFromToDates: function (fromDate, toDate,
@@ -1202,11 +1206,10 @@
             	$subjectLocationContainer = $("<div></div>")
         			.addClass(this.css.sideBySideGroup);
 
-            this._options.$appointmentDialog = $appointmentDialogForm
+			this._options.$appointmentDialog = $appointmentDialogForm
 				.appendTo(this.element)
 				.dialog({
 					autoOpen: false,
-					title: "Create New Appointment",
 					modal: true,
 					width: "500px",
 					resizable: false,
@@ -1220,60 +1223,60 @@
 						self._renderAppointmentDialogActions($appointmentDialogForm);
 					}
 				});
-        },
-        _renderAppointmentDialogSubject: function (container) {
-            var $subjectContainer = $("<div></div").addClass(this.css.appointmentDialogFormGroup),
+		},
+		_renderAppointmentDialogSubject: function (container) {
+			var $subjectContainer = $("<div></div").addClass(this.css.appointmentDialogFormGroup),
 				$subjectLabel = $("<label></label>")
 					.text("Subject");
 
-            this._options.$appointmentDialogSubject = $("<input type='text' />")
+			this._options.$appointmentDialogSubject = $("<input type='text' />")
 				.addClass(this.css.appointmentDialogSubject);
 
-            container.append($subjectContainer
+			container.append($subjectContainer
 				.append($subjectLabel)
 				.append(this._options.$appointmentDialogSubject));
 
-            this._options.$appointmentDialogSubject.igTextEditor({
-                placeHolder: "Subject"
-            });
-        },
-        _renderAppointmentDialogLocation: function (container) {
-            var $locationContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+			this._options.$appointmentDialogSubject.igTextEditor({
+				placeHolder: "Subject"
+			});
+		},
+		_renderAppointmentDialogLocation: function (container) {
+			var $locationContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$locationLabel = $("<label></label>")
 					.text("Location");
 
-            this._options.$appointmentDialogLocation = $("<input type='text' />")
+			this._options.$appointmentDialogLocation = $("<input type='text' />")
 				.addClass(this.css.appointmentDialogLocation);
 
-            container.append($locationContainer
+			container.append($locationContainer
 				.append($locationLabel)
 				.append(this._options.$appointmentDialogLocation));
 
-            this._options.$appointmentDialogLocation.igTextEditor({
-                placeHolder: "Location"
-            });
-        },
-        _renderAppointmentDialogFromDateTime: function (container) {
-            var self = this,
+			this._options.$appointmentDialogLocation.igTextEditor({
+				placeHolder: "Location"
+			});
+		},
+		_renderAppointmentDialogFromDateTime: function (container) {
+			var self = this,
 				$fromContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup)
 					.addClass(this.css.sideBySideGroup),
 				$fromLabel = $("<label></label>").text("From"),
 				fromDateOptions, fromTimeOptions;
 
-            this._options.$appointmentDialogFromDate = $("<input type='date' />")
+			this._options.$appointmentDialogFromDate = $("<input type='date' />")
 				.addClass(this.css.appointmentDialogFromDate);
 
-            this._options.$appointmentDialogFromTime = $("<input type='date' />")
+			this._options.$appointmentDialogFromTime = $("<input type='date' />")
 				.addClass(this.css.appointmentDialogFromTime);
 
-            container.append($fromContainer
+			container.append($fromContainer
 				.append($fromLabel)
 				.append(this._options.$appointmentDialogFromDate)
 				.append(this._options.$appointmentDialogFromTime));
 
 			fromDateOptions = $.extend({}, {
 				valueChanged: function (evt, ui) {
-					var	fromDate = new Date(ui.newValue.getFullYear(), ui.newValue.getMonth(),
+					var fromDate = new Date(ui.newValue.getFullYear(), ui.newValue.getMonth(),
 							ui.newValue.getDate(), ui.originalValue.getHours(), ui.originalValue.getMinutes()),
 						toDate = self._options.$appointmentDialogToDate.igDatePicker("value");
 
@@ -1281,7 +1284,7 @@
 				}
 			}, this._options.appointmentDialogDatePickersOptions);
 
-            this._options.$appointmentDialogFromDate.igDatePicker(fromDateOptions);
+			this._options.$appointmentDialogFromDate.igDatePicker(fromDateOptions);
 
 			fromTimeOptions = $.extend({}, {
 				valueChanged: function (evt, ui) {
@@ -1293,22 +1296,22 @@
 				}
 			}, this._options.appointmentDialogTimePickersOptions);
 
-            this._options.$appointmentDialogFromTime.igDateEditor(fromTimeOptions);
-        },
-        _renderAppointmentDialogToDateTime: function (container) {
-            var self = this,
+			this._options.$appointmentDialogFromTime.igDateEditor(fromTimeOptions);
+		},
+		_renderAppointmentDialogToDateTime: function (container) {
+			var self = this,
 				$toContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup)
 					.addClass(this.css.sideBySideGroup),
 				$toLabel = $("<label></label>").text("To"),
 				toDateOptions, toTimeOptions;
 
-            this._options.$appointmentDialogToDate = $("<input type='text' />")
+			this._options.$appointmentDialogToDate = $("<input type='text' />")
 				.addClass(this.css.appointmentDialogToDate);
 
-            this._options.$appointmentDialogToTime = $("<input type='date' />")
+			this._options.$appointmentDialogToTime = $("<input type='date' />")
 				.addClass(this.css.appointmentDialogToTime);
 
-            container.append($toContainer
+			container.append($toContainer
 				.append($toLabel)
 				.append(this._options.$appointmentDialogToDate)
 				.append(this._options.$appointmentDialogToTime));
@@ -1323,7 +1326,7 @@
 				}
 			}, this._options.appointmentDialogDatePickersOptions);
 
-            this._options.$appointmentDialogToDate.igDatePicker(toDateOptions);
+			this._options.$appointmentDialogToDate.igDatePicker(toDateOptions);
 
 			toTimeOptions = $.extend({}, {
 				valueChanged: function (evt, ui) {
@@ -1341,107 +1344,119 @@
 			var $descriptionContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$descirptionLabel = $("<label></label>").text("Description");
 
-            this._options.$appointmentDialogDescription = $("<textarea></textarea>")
+			this._options.$appointmentDialogDescription = $("<textarea></textarea>")
 				.addClass(this.css.appointmentDialogDescription);
 
-            container.append($descriptionContainer
+			container.append($descriptionContainer
 				.append($descirptionLabel)
 				.append(this._options.$appointmentDialogDescription));
 
-            this._options.$appointmentDialogDescription.igTextEditor({
-                textMode: "multiline",
-                height: 100
-            });
-        },
-        _renderAppointmentDialogActions: function (container) {
-            var $actionsContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup);
+			this._options.$appointmentDialogDescription.igTextEditor({
+				textMode: "multiline",
+				height: 100
+			});
+		},
+		_renderAppointmentDialogActions: function (container) {
+			var $actionsContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup);
 
-            this._options.$appointmentDialogCreateButton = $("<input type='submit'>")
+			this._options.$appointmentDialogCreateButton = $("<input type='submit' />")
 				.addClass(this.css.appointmentDialogCreateButton)
-				.on("click", $.proxy(this._onCreateAppointmentClicked, this))
-				.val("Create");
+				.appendTo($actionsContainer)
+				.igButton({
+					labelText: "Create"
+				})
+				.on("igbuttonclick", $.proxy(this._onCreateAppointmentClicked, this));
 
-            this._options.$appointmentDialogSaveButton = $("<input type='submit' />")
+			this._options.$appointmentDialogSaveButton = $("<input type='submit' />")
 				.addClass(this.css.appointmentDialogSaveButton)
-				.on("click", $.proxy(this._onEditAppointmentClicked, this))
-				.val("Save");
+				.appendTo($actionsContainer)
+				.igButton({
+					labelText: "Save"
+				})
+				.on("igbuttonclick", $.proxy(this._onEditAppointmentClicked, this))
 
-            this._options.$appointmentDialogCancelButton = $("<button></button")
+			this._options.$appointmentDialogCancelButton = $("<input type='button' />")
 				.addClass(this.css.appointmentDialogCancelButton)
-				.on("click", $.proxy(this._onCancelAppointmentClicked, this))
-				.text("Cancel");
+				.appendTo($actionsContainer)
+				.igButton({
+					labelText: "Cancel"
+				})
+				.on("igbuttonclick", $.proxy(this._onCancelAppointmentClicked, this));
 
-            container.append($actionsContainer
-				.append(this._options.$appointmentDialogCreateButton)
-				.append(this._options.$appointmentDialogSaveButton)
-				.append(this._options.$appointmentDialogCancelButton));
-        },
-        _renderDayPopover: function () {
-            var $dayPopoverContent = $("<div></div>").addClass(this.css.dayPopoverContent);
+			container.append($actionsContainer);
+		},
+		_renderDayPopover: function () {
+			var $dayPopoverContent = $("<div></div>").addClass(this.css.dayPopoverContent);
 
-            this._options.$dayPopoverCreateButton = $("<button></button>")
+			this._options.$dayPopoverCreateButton = $("<input type='button' />")
 				.addClass(this.css.dayPopoverCreateButton)
-				.text("Create appointment")
-				.on("click", $.proxy(this._onDayPopoverCreateButtonClicked, this))
-				.appendTo($dayPopoverContent);
+				.appendTo($dayPopoverContent)
+				.igButton({
+					labelText: "Create appointment"
+				})
+				.on("igbuttonclick", $.proxy(this._onDayPopoverCreateButtonClicked, this))
 
-            this._options.$dayPopover = $("<div></div>")
+			this._options.$dayPopover = $("<div></div>")
 				.appendTo(this.element)
 				.igPopover({
-				    animationDuration: 50,
-				    contentTemplate: $dayPopoverContent,
-				    headerTemplate: {
-				        closeButton: true,
-				        title: "Create new appointment"
-				    }
+					animationDuration: 50,
+					contentTemplate: $dayPopoverContent,
+					headerTemplate: {
+						closeButton: true,
+						title: "Create new appointment"
+					}
 				});
 
-            this._options.$dayPopoverContainer = $dayPopoverContent.closest(".ui-igpopover");
-        },
-        _renderAppointmentPopover: function (appointment) {
-            var $appointmentPopoverContent = $("<div></div>")
+			this._options.$dayPopoverContainer = $dayPopoverContent.closest(".ui-igpopover");
+		},
+		_renderAppointmentPopover: function (appointment) {
+			var $appointmentPopoverContent = $("<div></div>")
 					.addClass(this.css.appointmentPopoverContent),
 				$appointmentPopoverActions = $("<div></div>")
 					.addClass(this.css.appointmentPopoverDeleteButton);
 
-            this._options.$appointmentPopoverSubject = $("<div></div>")
+			this._options.$appointmentPopoverSubject = $("<div></div>")
 				.addClass(this.css.appointmentPopoverSubject)
 				.appendTo($appointmentPopoverContent);
 
-            this._options.$appointmentPopoverFromTo = $("<div></div>")
+			this._options.$appointmentPopoverFromTo = $("<div></div>")
 				.addClass(this.css.appointmentPopoverFromTo)
 				.appendTo($appointmentPopoverContent);
 
-            this._options.$appointmentPopoverDeleteButton = $("<button></button>")
+			this._options.$appointmentPopoverDeleteButton = $("<input type='button' />")
 				.addClass(this.css.appointmentPopoverDeleteButton)
-				.text("Delete")
-				.on("click", $.proxy(this._onDeleteAppointmentClicked, this))
-				.appendTo($appointmentPopoverActions);
+				.appendTo($appointmentPopoverActions)
+				.igButton({
+					labelText: "Delete"
+				})
+				.on("click", $.proxy(this._onDeleteAppointmentClicked, this));
 
-            this._options.$appointmentPopoverOpenButton = $("<button></buton")
+			this._options.$appointmentPopoverOpenButton = $("<input type='button' />")
 				.addClass(this.css.appointmentPopoverOpenButton)
-				.text("Open appointment")
-				.on("click", $.proxy(this._onOpenAppointmentClicked, this))
-				.appendTo($appointmentPopoverActions);
+				.appendTo($appointmentPopoverActions)
+				.igButton({
+					labelText: "Open appointment"
+				})
+				.on("click", $.proxy(this._onOpenAppointmentClicked, this));
 
-            $appointmentPopoverContent.append($appointmentPopoverActions);
+			$appointmentPopoverContent.append($appointmentPopoverActions);
 
-            this._options.$appointmentPopover = $("<div></div>")
+			this._options.$appointmentPopover = $("<div></div>")
 				.appendTo(this.element)
 				.igPopover({
-				    animationDuration: 50,
-				    contentTemplate: $appointmentPopoverContent,
-				    headerTemplate: {
-				    	closeButton: true,
-				    	title: "Edit appointment"
-				    }
+					animationDuration: 50,
+					contentTemplate: $appointmentPopoverContent,
+					headerTemplate: {
+						closeButton: true,
+						title: "Edit appointment"
+					}
 				});
 
-            this._options.$appointmentPopoverContainer =
+			this._options.$appointmentPopoverContainer =
 				$appointmentPopoverContent.closest(".ui-igpopover");
-        },
-        _renderDeleteAppointmentDialog: function () {
-            var self = this, $dialogContainer = $("<div></div>"),
+		},
+		_renderDeleteAppointmentDialog: function () {
+			var self = this, $dialogContainer = $("<div></div>"),
 				$dialogConfirmation = $("<div></div>")
 					.addClass(this.css.deleteAppointmentDialogConfirmation)
 					.text("Do you want to delete this appointment?")
@@ -1449,76 +1464,80 @@
 				$dialogActions = $("<div></div>")
 					.addClass(this.css.deleteAppointmentDialogActions);
 
-            this._options.$deleteAppointmentDialogCancelButton = $("<button></button>")
+			this._options.$deleteAppointmentDialogCancelButton = $("<input type='button' />")
 				.addClass(this.css.deleteAppointmentDialogCancelButton)
-				.on("click", $.proxy(this._onCancelDeletingAppointmentClicked, this))
-				.text("Cancel")
-				.appendTo($dialogActions);
+				.appendTo($dialogActions)
+				.igButton({
+					labelText: "Cancel"
+				})
+				.on("igbuttonclick", $.proxy(this._onCancelDeletingAppointmentClicked, this));
 
-            this._options.$deleteAppointmentDialogDeleteButton = $("<button></button>")
+			this._options.$deleteAppointmentDialogDeleteButton = $("<input type='button' />")
 				.addClass(this.css.deleteAppointmentDialogDeleteButton)
-				.on("click", $.proxy(this._onConfirmDeletingAppointmentClicked, this))
-				.text("Delete")
-				.appendTo($dialogActions);
+				.appendTo($dialogActions)
+				.igButton({
+					labelText: "Delete"
+				})
+				.on("igbuttonclick", $.proxy(this._onConfirmDeletingAppointmentClicked, this));
 
-            $dialogContainer.append($dialogActions);
+			$dialogContainer.append($dialogActions);
 
-            this._options.$deleteAppointmentDialog = $dialogContainer
+			this._options.$deleteAppointmentDialog = $dialogContainer
 				.appendTo(this.element)
 				.dialog({
-				    autoOpen: false,
-				    title: "Delete Appointment",
-				    modal: true,
-				    width: "500px",
-				    resizable: false
+					autoOpen: false,
+					title: "Delete Appointment",
+					modal: true,
+					width: "500px",
+					resizable: false
 				});
-        },
-        _onConfirmDeletingAppointmentClicked: function () {
-            this.deleteAppointment(this._options.currentAppointment);
-            this._options.currentAppointment = null;
-            this._options.$deleteAppointmentDialog.dialog("close");
-        },
-        _onCancelDeletingAppointmentClicked: function () {
-            this._options.currentAppointment = null;
-            this._options.$deleteAppointmentDialog.dialog("close");
-        },
-        _onDocumentClicked: function (event) {	
-        	var $dayPopoverContainer = this._options.$dayPopoverContainer,
+		},
+		_onConfirmDeletingAppointmentClicked: function () {
+			this.deleteAppointment(this._options.currentAppointment);
+			this._options.currentAppointment = null;
+			this._options.$deleteAppointmentDialog.dialog("close");
+		},
+		_onCancelDeletingAppointmentClicked: function () {
+			this._options.currentAppointment = null;
+			this._options.$deleteAppointmentDialog.dialog("close");
+		},
+		_onDocumentClicked: function (event) {
+			var $dayPopoverContainer = this._options.$dayPopoverContainer,
 				$appointmentPopoverContainer = this._options.$appointmentPopoverContainer;
 
-        	if ($dayPopoverContainer !== undefined &&
+			if ($dayPopoverContainer !== undefined &&
 				$dayPopoverContainer.css("display") !== "none") {
-        		if (!$dayPopoverContainer.is(event.target) &&
+				if (!$dayPopoverContainer.is(event.target) &&
 					$dayPopoverContainer.has(event.target).length === 0) {
-        			this._options.$dayPopover.igPopover("hide");
-        		}
-        	}
+					this._options.$dayPopover.igPopover("hide");
+				}
+			}
 
-        	if ($appointmentPopoverContainer !== undefined &&
+			if ($appointmentPopoverContainer !== undefined &&
 				$appointmentPopoverContainer.css("display") !== "none") {
-        		if (!$appointmentPopoverContainer.is(event.target) &&
+				if (!$appointmentPopoverContainer.is(event.target) &&
 					$appointmentPopoverContainer.has(event.target).length === 0) {
-        			this._options.$appointmentPopover.igPopover("hide");
-        		}
-        	}
-        },
-        _onDeleteAppointmentClicked: function (event) {
-            event.preventDefault();
+					this._options.$appointmentPopover.igPopover("hide");
+				}
+			}
+		},
+		_onDeleteAppointmentClicked: function (event) {
+			event.preventDefault();
 
-            if (this._options.$deleteAppointmentDialog === undefined) {
-                this._renderDeleteAppointmentDialog();
-            }
+			if (this._options.$deleteAppointmentDialog === undefined) {
+				this._renderDeleteAppointmentDialog();
+			}
 
 			this._options.$appointmentPopover.igPopover("hide");
 			this._options.$deleteAppointmentDialog.dialog("open");
 		},
-        _onOpenAppointmentClicked: function (event) {
+		_onOpenAppointmentClicked: function (event) {
 			event.preventDefault();
 			this._options.$appointmentPopover.igPopover("hide");
 			this._openAppointmentDialogForEditing();
 		},
-        _onCancelAppointmentClicked: function (event) {
-        	event.preventDefault();
+		_onCancelAppointmentClicked: function (event) {
+			event.preventDefault();
 			this._options.$appointmentDialog.dialog("close");
 		},
 		_getAppointmentFromDialog: function () {
@@ -1546,8 +1565,8 @@
 			event.preventDefault();
 
 			var appointment = this._getAppointmentFromDialog();
-            this.createAppointment(appointment);
-            this._options.$appointmentDialog.dialog("close");
+			this.createAppointment(appointment);
+			this._options.$appointmentDialog.dialog("close");
 		},
 		_onEditAppointmentClicked: function (event) {
 			event.preventDefault();
@@ -1557,63 +1576,63 @@
 			this.editAppointment(this._options.currentAppointment, appointmentNewData);
 			this._options.$appointmentDialog.dialog("close");
 		},
-        getAppointmentById: function (id) {
-            var appointment,
+		getAppointmentById: function (id) {
+			var appointment,
                 dataSource = this.options.dataSource,
                 appoinments = dataSource.appointmentItemsSource();
 
-            appointment = appoinments.findRecordByKey(id);;
+			appointment = appoinments.findRecordByKey(id);;
 
-            return appointment;
-        },
-        createAppointment: function (appointment) {
-            var dataSource, newAppointment;
+			return appointment;
+		},
+		createAppointment: function (appointment) {
+			var dataSource, newAppointment;
 
-            dataSource = this.options.dataSource;
-            dataSource.createAppointmentDataObjectCallback(function (obj) {
-                var ret = new $.ig.AppointmentDataObject();
-                ret.id(obj.id());
-                ret.start(obj.start());
-                ret.end(obj.end());
-                ret.subject(obj.subject());
-                ret.description(obj.description());
+			dataSource = this.options.dataSource;
+			dataSource.createAppointmentDataObjectCallback(function (obj) {
+				var ret = new $.ig.AppointmentDataObject();
+				ret.id(obj.id());
+				ret.start(obj.start());
+				ret.end(obj.end());
+				ret.subject(obj.subject());
+				ret.description(obj.description());
 
-                return ret;
-            });
+				return ret;
+			});
 
-            newAppointment = dataSource.createAppointment();
+			newAppointment = dataSource.createAppointment();
 
-            if (appointment.id) {
-                
-            }
+			if (appointment.id) {
 
-            newAppointment.start(appointment.start);
-            newAppointment.end(appointment.end);
-            newAppointment.location(appointment.location);
-            newAppointment.subject(appointment.subject);
-            newAppointment.description(appointment.description);
+			}
 
-            var result = dataSource.endEdit(newAppointment, false);
+			newAppointment.start(appointment.start);
+			newAppointment.end(appointment.end);
+			newAppointment.location(appointment.location);
+			newAppointment.subject(appointment.subject);
+			newAppointment.description(appointment.description);
 
-            return result;
-        },
-        deleteAppointment: function (appointment) {
-            if (!appointment) {
-                return;
-            }
+			var result = dataSource.endEdit(newAppointment, false);
 
-            var dataSource, appointmentDataObject, appointmentItemsSource;
-            dataSource = this.options.dataSource;
-            appointmentItemsSource = dataSource.appointmentItemsSource();
+			return result;
+		},
+		deleteAppointment: function (appointment) {
+			if (!appointment) {
+				return;
+			}
 
-            return appointmentItemsSource.deleteRow(appointment.id, true);
-        },
-        editAppointment: function (appointment, updateAppoinment) {
-            if (!appointment) {
-                return;
-            }
+			var dataSource, appointmentDataObject, appointmentItemsSource;
+			dataSource = this.options.dataSource;
+			appointmentItemsSource = dataSource.appointmentItemsSource();
 
-            var dataSource = this.options.dataSource,
+			return appointmentItemsSource.deleteRow(appointment.id, true);
+		},
+		editAppointment: function (appointment, updateAppoinment) {
+			if (!appointment) {
+				return;
+			}
+
+			var dataSource = this.options.dataSource,
                 appointmentItemsSource = dataSource.appointmentItemsSource();
 
 			return appointmentItemsSource.updateRow(appointment.id, updateAppoinment, true);
@@ -1665,63 +1684,63 @@
 			this._trigger(this.events.viewChanged, event, args);
 		},
 
-        _triggerDataBinding: function (event) {
-            var args = {
-                owner: this,
-                element: event.target
-            };
-            return this._trigger(this.events.dataBinding, event, args);
-        },
-        _triggerDataBound: function (event) {
-            var args = {
-                owner: this,
-                element: event.target
-            };
-            this._trigger(this.events.dataBound, event, args);
-        },
-        _triggerDaySelected: function () {
-            var args = {
-            	owner: this,
-            	element: this.element,
-                date: this.options.selectedDate
-            };
-            this._trigger(this.events.daySelected, event, args);
-        },
-        _triggerMonthChanging: function (event, newSelectedDate) {
-            var args = {
-                owner: this,
-                element: event.target,
-                currentSelectedDate: this.options.selectedDate,
-                newSelectedDate: newSelectedDate
-            };
-            return this._trigger(this.events.monthChanging, event, args);
-        },
-        _triggerMonthChanged: function (event) {
-            var args = {
-                owner: this,
-                element: event.target,
-                newSelectedDate: this.options.selectedDate
-            };
-            this._trigger(this.events.monthChanged, event, args);
-        },
-        _triggerAgendaRangeChanging: function (event, newAgendaRangeStartDate) {
-            var args = {
-                owner: this,
-                element: event.target,
-                dateRangeInterval: this.options.agendaViewSettings.dateRangeInterval,
-                currentAgendaRangeStartDate: this.options.selectedDate,
-                newAgendaRangeStartDate: newAgendaRangeStartDate
-            };
-            return this._trigger(this.events.agendaRangeChanging, event, args);
-        },
-        _triggerAgendaRangeChanged: function (event) {
-            var args = {
-                owner: this,
-                element: event.target,
-                dateRangeInterval: this.options.agendaViewSettings.dateRangeInterval,
-                newAgendaRangeStartDate: this.options.selectedDate
-            };
-            this._trigger(this.events.agendaRangeChanged, event, args);
+		_triggerDataBinding: function (event) {
+			var args = {
+				owner: this,
+				element: event.target
+			};
+			return this._trigger(this.events.dataBinding, event, args);
+		},
+		_triggerDataBound: function (event) {
+			var args = {
+				owner: this,
+				element: event.target
+			};
+			this._trigger(this.events.dataBound, event, args);
+		},
+		_triggerDaySelected: function () {
+			var args = {
+				owner: this,
+				element: this.element,
+				date: this.options.selectedDate
+			};
+			this._trigger(this.events.daySelected, event, args);
+		},
+		_triggerMonthChanging: function (event, newSelectedDate) {
+			var args = {
+				owner: this,
+				element: event.target,
+				currentSelectedDate: this.options.selectedDate,
+				newSelectedDate: newSelectedDate
+			};
+			return this._trigger(this.events.monthChanging, event, args);
+		},
+		_triggerMonthChanged: function (event) {
+			var args = {
+				owner: this,
+				element: event.target,
+				newSelectedDate: this.options.selectedDate
+			};
+			this._trigger(this.events.monthChanged, event, args);
+		},
+		_triggerAgendaRangeChanging: function (event, newAgendaRangeStartDate) {
+			var args = {
+				owner: this,
+				element: event.target,
+				dateRangeInterval: this.options.agendaViewSettings.dateRangeInterval,
+				currentAgendaRangeStartDate: this.options.selectedDate,
+				newAgendaRangeStartDate: newAgendaRangeStartDate
+			};
+			return this._trigger(this.events.agendaRangeChanging, event, args);
+		},
+		_triggerAgendaRangeChanged: function (event) {
+			var args = {
+				owner: this,
+				element: event.target,
+				dateRangeInterval: this.options.agendaViewSettings.dateRangeInterval,
+				newAgendaRangeStartDate: this.options.selectedDate
+			};
+			this._trigger(this.events.agendaRangeChanged, event, args);
 
 		},
 		_triggerAppointmentOpening: function (event) {
@@ -1770,7 +1789,7 @@
 					this._options.$scheduler.igSchedulerCore("option", key, value);
 			}
 		},
-		_setAgendaViewSettings: function(settings) {
+		_setAgendaViewSettings: function (settings) {
 			var date = this.options.selectedDate, newValue;
 
 			for (name in settings) {
@@ -1819,48 +1838,48 @@
 		_saveInitialState: function () {
 			var index, element = this.element[0], attr;
 
-            // Save DOM
-            if (this.element.children().length > 0) {
-                this._initialDOMContent = this.element.children().clone(true);
-                this._removeAttributes();
-                this.element.off();
-                this.element.empty();
-            }
+			// Save DOM
+			if (this.element.children().length > 0) {
+				this._initialDOMContent = this.element.children().clone(true);
+				this._removeAttributes();
+				this.element.off();
+				this.element.empty();
+			}
 
-            // Save Attributes
-            this._initialAttributes = [];
-            attr = element.attributes;
-            for (index = 0; index < attr.length; index++) {
-                if (attr[index].name !== "id") {
-                    this._initialAttributes.push({
-                        name: attr[index].name,
-                        attrValue: attr[index].value
-                    });
-                }
-            }
-        },
-        _restoreInitialSate: function () {
-            var index;
+			// Save Attributes
+			this._initialAttributes = [];
+			attr = element.attributes;
+			for (index = 0; index < attr.length; index++) {
+				if (attr[index].name !== "id") {
+					this._initialAttributes.push({
+						name: attr[index].name,
+						attrValue: attr[index].value
+					});
+				}
+			}
+		},
+		_restoreInitialSate: function () {
+			var index;
 
-            // Restore DOM
-            if (this._initialDOMContent) {
-                this._initialDOMContent.appendTo(this.element);
-                delete this._initialDOMContent;
-            }
+			// Restore DOM
+			if (this._initialDOMContent) {
+				this._initialDOMContent.appendTo(this.element);
+				delete this._initialDOMContent;
+			}
 
-            // Restore Attributes
-            if (this._initialAttributes) {
-                for (index = 0; index < this._initialAttributes.length; index++) {
-                    if (this._initialAttributes[index].name !== "id") {
-                        this.element.attr(this._initialAttributes[index].name,
+			// Restore Attributes
+			if (this._initialAttributes) {
+				for (index = 0; index < this._initialAttributes.length; index++) {
+					if (this._initialAttributes[index].name !== "id") {
+						this.element.attr(this._initialAttributes[index].name,
 							this._initialAttributes[index].attrValue);
-                    }
-                }
-                delete this._initialAttributes;
-            }
-        },
-        _removeAttributes: function () {
-            var element = this.element,
+					}
+				}
+				delete this._initialAttributes;
+			}
+		},
+		_removeAttributes: function () {
+			var element = this.element,
 				attr = element[0].attributes,
 				concatenatedAttr = "", i;
 
@@ -1871,8 +1890,48 @@
 			}
 			element.removeAttr(concatenatedAttr.trim(" "));
 		},
-        _destroyAppointmentDialog: function () {
-        	// TODO: implement it after igCheckboxEditor is working
+		_destroyDayPopover: function () {
+			if (this._options.$dayPopover === undefined) {
+				return;
+			}
+
+			this._options.$dayPopoverCreateButton.igButton("destroy");
+			this._options.$dayPopover.igPopover("destroy");
+		},
+		_destroyAppointmentPopover: function () {
+			if (this._options.$appointmentPopover === undefined) {
+				return;
+			}
+
+			this._options.$appointmentPopoverDeleteButton.igButton("destroy");
+			this._options.$appointmentPopoverOpenButton.igButton("destroy");
+			this._options.$appointmentPopover.igPopover("destroy");
+		},
+		_destroyDeleteAppointmentDialog: function () {
+			if (this._options.$deleteAppointmentDialog === undefined) {
+				return;
+			}
+
+			this._options.$deleteAppointmentDialogCancelButton.igButton("destroy");
+			this._options.$deleteAppointmentDialogDeleteButton.igButton("destroy");
+			this._options.$deleteAppointmentDialog.dialog("destroy");
+		},
+		_destroyAppointmentDialog: function () {
+			if (this._options.$appointmentDialog === undefined) {
+				return;
+			}
+
+			this._options.$appointmentDialogSubject.igTextEditor("destroy");
+			this._options.$appointmentDialogLocation.igTextEditor("destroy");
+			this._options.$appointmentDialogFromDate.igDatePicker("destroy");
+			this._options.$appointmentDialogFromTime.igDateEditor("destroy");
+			this._options.$appointmentDialogToDate.igDatePicker("destroy");
+			this._options.$appointmentDialogToTime.igDateEditor("destroy");
+			this._options.$appointmentDialogDescription.igTextEditor("destroy");
+			this._options.$appointmentDialogCreateButton.igButton("destroy");
+			this._options.$appointmentDialogSaveButton.igButton("destroy");
+			this._options.$appointmentDialogCancelButton.igButton("destroy");
+			this._options.$appointmentDialog.dialog("destroy");
 		},
 		destroy: function () {
 			/* Destroys the widget
@@ -1885,6 +1944,9 @@
 			this._detachDocumentEventHandlers();
 			this._removeAttributes();
 			this._options.$calendar.datepicker("destroy");
+			this._destroyDayPopover();
+			this._destroyAppointmentPopover();
+			this._destroyDeleteAppointmentDialog();
 			this._destroyAppointmentDialog();
 			this._options.$scheduler.igSchedulerCore("destroy");
 			this.element.empty();
@@ -1899,42 +1961,42 @@
 			$(".selector").%%WidgetName%%("todayButton");
 			```
 			returnType="$" The visual editor element. */
-            return this._options.$todayButton;
-        },
-        previousButton: function () {
-            /* Gets reference to the previous UI button.
+			return this._options.$todayButton;
+		},
+		previousButton: function () {
+			/* Gets reference to the previous UI button.
 			```
 			$(".selector").%%WidgetName%%("previousButton");
 			```
 			returnType="$" The visual editor element. */
-            return this._options.$previousButton;
-        },
-        dateRangeButton: function () {
-            /* Gets reference to the date range UI button.
+			return this._options.$previousButton;
+		},
+		dateRangeButton: function () {
+			/* Gets reference to the date range UI button.
 			```
 			$(".selector").%%WidgetName%%("dateRangeButton");
 			```
 			returnType="$" The visual editor element. */
-            return this._options.$dateRangeButton;
-        },
-        nextButton: function () {
-            /* Gets reference to the next UI button.
+			return this._options.$dateRangeButton;
+		},
+		nextButton: function () {
+			/* Gets reference to the next UI button.
 			```
 			$(".selector").%%WidgetName%%("nextButton");
 			```
 			returnType="$" The visual editor element. */
-            return this._options.$nextButton;
-        },
-        getCalendar: function () {
-            /* Gets reference to the jQuery calendar UI control.
+			return this._options.$nextButton;
+		},
+		getCalendar: function () {
+			/* Gets reference to the jQuery calendar UI control.
 			```
 			$(".selector").%%WidgetName%%("getCalendar");
 			```
 			returnType="$" The visual editor element. */
-            return this._options.$calendar;
-        }
-    });
+			return this._options.$calendar;
+		}
+	});
 
-    $.extend($.ui.igScheduler, { version: "<build_number>" });
-    return $.ui.igScheduler;// REMOVE_FROM_COMBINED_FILES
+	$.extend($.ui.igScheduler, { version: "<build_number>" });
+	return $.ui.igScheduler;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES
