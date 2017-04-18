@@ -2391,7 +2391,10 @@
 				($et.is("td") || ($et.closest("td").length === 1 &&
 				$et.closest("td").parent().attr("data-container") !== "true"))) {
 				/* M.H. 3 Apr 2014 Fix for bug #165339: type of PrimaryKey is always string in cellClick event */
-				key = grid._fixPKValue(key);
+				/* S.K. 13 Apr 2017 Fix for bug #235659: rowKey is NaN in cellClick and cellRightClick events on group summary row*/
+				if (!row.is("[data-summaryrow]")) {
+					key = grid._fixPKValue(key);
+				}
 				if (grid.hasFixedColumns()) {
 					row = grid._isFixedElement(row) ?
 						row.add(this.rowAt(rowIndex)) : row.add(this.fixedRowAt(rowIndex));
