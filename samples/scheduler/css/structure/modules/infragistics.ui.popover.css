@@ -94,9 +94,6 @@
     cursor: pointer;
 }
 
-.ui-igscheduler-day-popover-create-button:hover {
-    background: #eeeeee;
-}
 
 .ui-igpopover-close-button {
     position: absolute;
