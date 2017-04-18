@@ -61,6 +61,10 @@
     <!-- popover -->
     <script src="js/i18n/infragistics.ui.popover-en.js"></script>
     <script src="js/infragistics.ui.popover.js"></script>
+    
+    <!-- editors -->
+    <script src="js/i18n/infragistics.ui.validator-en.js"></script>
+    <script src="js/infragistics.ui.validator.js"></script>
 
     <!-- editors -->
     <script src="js/i18n/infragistics.ui.editors-en.js"></script>
@@ -89,6 +93,15 @@
            
             var igDataSource = new $.ig.DataSource({
                 primaryKey: "id",
+                rowAdded: function() {
+                    console.log("added");  
+                },
+                rowDeleted: function() {
+                    console.log("deleted");
+                },
+                rowUpdated: function() {
+                    console.log("update");
+                },
                 dataSource: [{
                     "id": "ID_1",
                     "start": new Date("2017-04-08T11:00:00.000Z"),

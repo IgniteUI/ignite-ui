@@ -108,7 +108,7 @@
 		    var min = $.ig.Date.prototype.addMonths(firstOfThisMonth, monthsToSpanInPast * -1);
 		    var max = $.ig.Date.prototype.addMonths(firstOfThisMonth, monthsToSpanInFuture + 1);
 
-            var ds = $.ig.DataSourceFactory.prototype.create1(min, max, appointmentCount, resourceCount);
+		    var ds = $.ig.DataSourceFactory.prototype.create1(min, max, appointmentCount, resourceCount);
 
             $("#scheduler").igScheduler({
                 height: "100%",
