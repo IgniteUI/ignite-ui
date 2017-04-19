@@ -117,9 +117,6 @@
 			expandTooltip: $.ig.Grid.locale.expandTooltip,
 			/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently expanded */
 			collapseTooltip: $.ig.Grid.locale.collapseTooltip,
-			/* type="array" An array of column objects */
-			columns: [
-			],
 			/* type="array" List of columnLayout objects that specify the structure of the child grids. All options that are applicable to a flat grid are also applicable here */
 			columnLayouts: [
 				{
@@ -130,8 +127,1583 @@
 					/* type="string" specifies the foreignKey of the columnLayout. This is also the column key of the parent grid. */
 					foreignKey: null
 				}
-			]
+			],
 			/* all options for the flat grid are also applicable here */
+			/* @Inherited@ type="string|number|null" Defines the grid width in pixels or percents. [Here you can find more info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					width : "800px"
+				});
+
+				// Get
+				var width = $(".selector").%%WidgetName%%("option", "width");
+
+				// Set
+				$(".selector").%%WidgetName%%("option", "width", "850px");
+			```
+				string type="string" The widget width can be set in pixels (px) or percentage (%). Example values: "800px", "800" (defaults to pixels), "100%".
+				number type="number" The widget width can be set in pixels as a number. Example values: 800, 700.
+				null type="object" will stretch to fit the sum of the columns widths.
+			*/
+			width: null,
+			/* @Inherited@ type="string|number|null" This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					height : "850px"
+				});
+
+				// Get
+				var height = $(".selector").%%WidgetName%%("option", "height");
+
+				// Set
+				$(".selector").%%WidgetName%%("option", "height", "800px");
+			```
+				string type="string" The widget height can be set in pixels (px) and percentage (%).
+				number type="number" The widget height can be set as a number
+				null type="object" will stretch vertically to fit data.
+			*/
+			height: null,
+			/* @Inherited@ type="bool" If autoAdjustHeight is set to false, the [height](ui.ighierarchicalgrid#options:height) will be set only on the scrolling container, and all other UI elements such as paging footer / filter row / headers will add on top of that, so the total height of the grid will be more than this value - the height of the scroll container (content area) will not be dynamically calculated. Setting this option to false will usually result in a lot better initial rendering performance for large data sets ( > 1000 rows rendered at once, no [virtualization](ui.ighierarchicalgrid#options:virtualization) enabled), since no reflows will be made by browsers when accessing DOM properties such as offsetHeight.
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					autoAdjustHeight : false
+				});
+
+				// Get
+				var adjustHeight = $(".selector").%%WidgetName%%("option", "autoAdjustHeight");
+			```
+			*/
+			autoAdjustHeight: true,
+			/* @Inherited@ type="string|number" Used for [row virtualization](ui.ighierarchicalgrid#options:rowVirtualization) in [fixed mode](ui.ighierarchicalgrid#options:virtualizationMode). This is the average value in pixels (default) that will be used to calculate how many rows to render as the end user scrolls. Also all rows' height will be automatically set to this value.
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					avgRowHeight : "35px"
+				});
+
+				// Get
+				var height = $(".selector").%%WidgetName%%("option", "avgRowHeight");
+			```
+				string type="string" The avarage row height can be set in pixels ("25px").
+				number type="number" The avarage row height can be set in pixels as a number (25).
+			*/
+			avgRowHeight: 25,
+			/* @Inherited@ type="string|number" Used for [column virtualization](ui.ighierarchicalgrid#options:columnVirtualization) in [fixed mode](ui.ighierarchicalgrid#options:virtualizationMode). This is the average value in pixels for a column width.
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					avgColumnWidth : "100px"
+				});
+
+				// Get
+				var width = $(".selector").%%WidgetName%%("option", "avgColumnWidth");
+			```
+				string type="string" The avarage column width can be set in pixels ("25px").
+				number type="number" The avarage column width can be set in pixels as a number (25).
+			*/
+			avgColumnWidth: null,
+			/* @Inherited@ type="string|number" Default column width that will be set for all columns, that don't have [column width](ui.ighierarchicalgrid#options:columns.width) defined.
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					defaultColumnWidth : 100
+				});
+
+				// Get
+				var width = $(".selector").%%WidgetName%%("option", "defaultColumnWidth");
+			```
+				string type="string" The default column width can be set in pixels ("100px").
+				number type="number" The default column width can be set in pixels as a number (100).
+			*/
+			defaultColumnWidth: null,
+			/* @Inherited@ type="bool" If no [columns](ui.ighierarchicalgrid#options:columns) collection is defined, and autoGenerateColumns is set to true, [columns](ui.ighierarchicalgrid#options:columns) will be inferred from the data source before the [dataRendering](ui.iggrid#events:dataRendering) event is fired. The inferred [columns](ui.ighierarchicalgrid#options:columns) collection will be available to the developer for modification at [dataRendering](ui.iggrid#events:dataRendering). If autoGenerateColumns is not explicitly set and [columns](ui.ighierarchicalgrid#options:columns) has at least one column defined then autoGenerateColumns is automatically set to false.
+				If autoGenerateColumns is true and there are columns defined auto-generated columns will render after the explicitly defined ones.
+				Since auto-generated columns don't have width defined consider setting [defaultColumnWidth](ui.ighierarchicalgrid#options:defaultColumnWidth) as well.
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					autoGenerateColumns : false
+				});
+
+				// Get
+				var autoCols = $(".selector").%%WidgetName%%("option", "autoGenerateColumns");
+			```
+			*/
+			autoGenerateColumns: true,
+			/* @Inherited@ type="bool" Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					virtualization : true
+				});
+
+				// Get
+				var virtualization = $(".selector").%%WidgetName%%("option", "virtualization");
+			```
+			*/
+			virtualization: false,
+			/* @Inherited@ type="fixed|continuous" Determines row virtualization mode.
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					virtualizationMode : "continuous"
+				});
+
+				// Get
+				var virtualizationMode = $(".selector").%%WidgetName%%("option", "virtualizationMode");
+
+				// Set
+				$(".selector").%%WidgetName%%("option", "virtualizationMode", "continuous");
+			```
+				fixed type="string" Renders only the visible rows and/or columns in the grid. On scrolling the same rows and/or columns are updated with new data from the data source. Only fixed virtualization can work with column virtualization at the same time. Fixed virtualization is not supported by some grid features: Resizing, Group By, Responsive.
+				continuous type="string" renders a pre-defined number of rows in the grid. On scrolling the continuous virtualization loads another portion of rows and disposes the current one.
+			*/
+			virtualizationMode: "fixed",
+			/* @Inherited@ type="bool" Enables virtualization for rows only. [Here you can find more info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					rowVirtualization : true
+				});
+
+				// Get
+				var virtualization = $(".selector").%%WidgetName%%("option", "rowVirtualization");
+			```
+			*/
+			rowVirtualization: false,
+			/* @Inherited@ type="bool" Enables virtualization for columns only. Column virtualization can work only in combination with fixed row virtalization. Setting columnVirtualization to true will automatically set [virtualization](ui.ighierarchicalgrid#options:virtualization) to true and [virtualizationMode](ui.ighierarchicalgrid#options:virtualizationMode) to "fixed".
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					columnVirtualization : true
+				});
+
+				// Get
+				var columnVirtualization = $(".selector").%%WidgetName%%("option", "columnVirtualization");
+			```
+			*/
+			columnVirtualization: false,
+			/* @Inherited@ type="number" Number of pixels to scroll the grid by, when virtualization is enabled, and mouse wheel scrolling is performed over the virtual grid area. If "null" the step will be equal to the [avgRowHeight](ui.ighierarchicalgrid#options:avgRowHeight).
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					virtualizationMouseWheelStep : 50
+				});
+
+				// Get
+				var virtualizationStep = $(".selector").%%WidgetName%%("option", "virtualizationMouseWheelStep");
+
+				// Set
+				$(".selector").%%WidgetName%%("option", "virtualizationMouseWheelStep", 50);
+			```
+			*/
+			virtualizationMouseWheelStep: null,
+			/* @Inherited@ type="bool" If this option is set to true, the height of the grid row will be calculated automatically based on the [avgRowHeight](ui.ighierarchicalgrid#options:avgRowHeight) and the visible virtual records. If no [avgRowHeight](ui.ighierarchicalgrid#options:avgRowHeight) is specified, it will be calculated automatically at runtime.
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					adjustVirtualHeights : true
+				});
+
+				// Get
+				var virtualHeights = $(".selector").%%WidgetName%%("option", "adjustVirtualHeights");
+			```
+			*/
+			adjustVirtualHeights: false,
+			/* @Inherited@ type="infragistics|jsRender" The templating engine that will be used to render the grid [column templates](ui.ighierarchicalgrid#options:columns.template). [Here you can find](http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/05/30/using-different-template-engines-with-ignite-ui-controls.aspx) how to use templating engines other than igTemplating and jsRender.
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					templatingEngine : "jsRender"
+				});
+
+				// Get
+				var templatingEngine = $(".selector").%%WidgetName%%("option", "templatingEngine");
+			```
+				infragistics type="string" The grid will use the Infragistics Templating engine to render its [column templates](ui.ighierarchicalgrid#options:columns.template) and specific parts of the UI.
+				jsRender type="string" The grid will use jsRender to render its [column templates](ui.ighierarchicalgrid#options:columns.template) and specific parts of the UI.
+			*/
+			templatingEngine: "infragistics",
+			/* @Inherited@ type="array" An array of column objects. Checkout the [Columns and Layout](http://www.igniteui.com/help/iggrid-columns-and-layout#defining-columns) topic for details on configuring the columns array.
+			```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					autoGenerateColumns: false,
+			columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "StandardCost", key: "StandardCost", dataType: "number" },
+					]
+				});
+
+				// Get
+				var cols = $(".selector").%%WidgetName%%("option", "columns");
+
+				// Set
+				var newColumn = { headerText: "New Column", key: "NewCol" };
+				cols.push(newColumn);
+				$(".selector").%%WidgetName%%("option", "columns", cols);
+			```
+			*/
+			columns: [
+				{
+					/* type="string" Header text for the specified column.
+					```
+						// Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Product Name", key: "Name", dataType: "string" },
+							]
+						});
+
+						// Get
+						var cols = $(".selector").%%WidgetName%%("option", "columns");
+						var productNameHeaderText = cols[0].headerText;
+					```
+					*/
+					headerText: null,
+					/* type="string" The property in the data source to which the column is bound. Also used to identify the column by, and find specific columns with API methods such as [columnByKey](ui.ighierarchicalgrid#methods:columnByKey).
+					```
+						// Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Product Name", key: "Name", dataType: "string" },
+							]
+						});
+
+						// Get
+						var cols = $(".selector").%%WidgetName%%("option", "columns");
+						var productNameKey = cols[0].key;
+					```
+					*/
+					key: null,
+					/* type="string|function" Reference to a function (string or function) which will be used for formatting the cell values. The function should accept a value and return the new formatted value. [Here column formatting is explained in details](http://www.igniteui.com/help/iggrid-columns-and-layout#column-formatting)
+					```
+						// Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "In production", key: "InProduction", formatter: function(val, record) {return (val === 1)? "Yes" : "No";} }
+							]
+						});
+
+						// Get
+						var cols = $(".selector").%%WidgetName%%("option", "columns");
+						var inProductionFormatter = cols[0].formatter;
+					```
+					string type="string" The name of the function which will be used for formatting the cell values.
+					function type="function" Function which will be used for formatting the cell values. The function should accept a value and return the new formatted value.
+					*/
+					formatter: null,
+					/* type="string" Gets/Sets the type of formatting for cells of the column. Default value is null. Checkout [Formatting Dates, Numbers and Strings](http://www.igniteui.com/help/formatting-dates-numbers-and-strings) for details on the valid formatting specifiers.
+					```
+						// Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Product ID", key: "ProductID", dataType: "number", format: "number" },
+								{ headerText: "Production Date", key: "ProductionDate", dataType: "date", format: "ddd, MMM-d-yy HH:mm" },
+							]
+						});
+
+						// Get
+						var cols = $(".selector").%%WidgetName%%("option", "columns");
+						var productIdFormat = cols[0].format;
+					```
+						If dataType is "date", then supported formats are following: "date", "dateLong", "dateTime", "time", "timeLong", "MM/dd/yyyy", "MMM-d, yy, h:mm:ss tt", "dddd d MMM", etc.
+						If dataType is "number", then supported numeric formats are following: "number", "currency", "percent", "int", "double", "0.00", "#.0####", "0", "#.#######", etc.
+						The value of "double" will be similar to "number", but with unlimited maximum number of decimal places.
+						The format patterns and rules for numbers and dates are defined in $.ig.regional.defaults object.
+						If dataType is "string" or not set, then format is rendered as it is with replacement of possible "{0}" flag by value in cell. Example, if format is set to "Name: {0}" and value in cell is "Bob", then value will appear as "Name: Bob"
+						If value is set to "checkbox", then checkboxes are used regardless of renderCheckboxes option of the grid. That has effect only when dataType option of column is set to "bool".
+					*/
+					format: null,
+					/* type="string|number|bool|date|object" Data type of the column cell values: string, number, bool, date, object.
+					```
+						//Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+								{ headerText: "Product Name", key: "Name", dataType: "string" },
+								{ headerText: "Production Date", key: "ProductionDate", dataType: "date" },
+							]
+						});
+
+						//Get
+						var cols = $(".selector").%%WidgetName%%("option", "columns");
+						var productIdDataType = cols[0].dataType;
+					```
+					*/
+					dataType: "string",
+					/* type="string|number" Width of the column in pixels or percentage. Can also be set as '*', in which case the width auto-size based on the content of the column cells (including the header text).
+						If width is not defined and [defaultColumnWidth](ui.ighierarchicalgrid#options:defaultColumnWidth) is set, it is assumed for all columns.
+						```
+							// Initialize
+							$(".selector").%%WidgetName%%({
+								autoGenerateColumns: false,
+								columns: [
+									{ headerText: "Product Name", key: "Name", width: "100px", dataType: "string" },
+								]
+							});
+
+							// Get
+							var cols = $(".selector").%%WidgetName%%("option", "columns");
+							var productNameWidth = cols[0].width;
+						```
+						string type="string" The column width can be set in pixels (px), percentage (%) or as '*' in order to auto-size based on the cells and header content.
+						number type="number" The column width can be set as a number
+					*/
+					width: null,
+					/* type="bool" Initial visibility of the column. A column can be hidden without the Hiding feature being enabled but there will be no UI for unhiding it. Columns can be defined as hidden in the options of the Hiding feature as well and those definitions take precedence.
+					```
+						// Initialize
+						$('.selector').%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Product Name", key: "Name", dataType: "string", hidden: true },
+							]
+						});
+
+						// Get
+						var cols = $('.selector').%%WidgetName%%('option', 'columns');
+						var productNameHidden = cols[0].hidden;
+					```
+					*/
+					hidden: false,
+					/* type="string" Sets a template for an individual column. the contents of the template should be the HTML markup that goes inside the table cell, or the entire table cell markup. [Here's an example of creating a basic column template](http://www.igniteui.com/help/creating-a-basic-column-template-in-the-iggrid)
+					```
+						// Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Product Name", key: "Name", dataType: "string", template: "Product: ${Name}" },
+							]
+						});
+
+						// Get
+						var cols = $(".selector").%%WidgetName%%("option", "columns");
+						var template = cols[0].template;
+					```
+					*/
+					template: null,
+					/* type="bool" Sets whether column data is derived from the datasource. If set to true, then the cells in this column are not bound to the data source. The data in this column is populated using [formula](ui.ighierarchicalgrid#options:columns.formula), or using [unboundValues](ui.ighierarchicalgrid#options:columns.unboundValues), or through the [setUnboundValues](ui.ighierarchicalgrid#methods:setUnboundValues) API method. [Here's an overview of the unbound columns feature](http://www.igniteui.com/help/iggrid-unboundcolumns-overview)
+					```
+						// Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{
+									headerText: "Promotion Expired Date",
+									key: "PromExpDate",
+									dataType: "date",
+									unbound: true,
+									unboundValues: [
+										new Date('4/24/2016'),
+										new Date('8/24/2016'),
+										new Date('6/24/2016'),
+										new Date('10/24/2016'),
+										new Date('11/24/2016')
+									]
+								}
+							]
+						});
+
+						// Get
+						var unboundColumn = $(".selector").%%WidgetName%%('getUnboundColumnByKey', 'PromExpDate');
+						var isUnbound = unboundColumn.unbound;
+					```
+					*/
+					unbound: false,
+					/* type="object" Options used to configure collapsible column [groups](ui.ighierarchicalgrid#options:columns.group).
+					```
+						//Initialize
+						$(".selector").%%WidgetName%%({
+							columns: [
+								{
+									headerText: "Company Information",
+									group: [
+										{
+											headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+											groupOptions: {
+												hidden: "parentcollapsed"
+											}
+										},
+										{
+											headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+											groupOptions: {
+												hidden: "parentcollapsed"
+											}
+										},
+										{ headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+									],
+									groupOptions: {
+										expanded: false,
+										allowGroupCollapsing: true
+									},
+									key: "companyInfo"
+								}
+							],
+							features: [
+								{
+									name: "MultiColumnHeaders"
+								}
+							],
+							width: "500px"
+						});
+
+						//Get
+						var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+						var groupOptions = columns[0].groupOptions;
+					```
+					*/
+					groupOptions: {
+						/* type="bool" Sets whether the group is expanded or collapsed. Applied only if the allowGroupCollapsing is set to true.
+						```
+							//Initialize
+							$(".selector").%%WidgetName%%({
+								columns: [
+									{
+										headerText: "Company Information",
+										group: [
+											{
+												headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+												groupOptions: {
+													hidden: "parentcollapsed"
+												}
+											},
+											{
+												headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+												groupOptions: {
+													hidden: "parentcollapsed"
+												}
+											},
+											{ headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+										],
+										groupOptions: {
+											expanded: false,
+											allowGroupCollapsing: true
+										},
+										key: "companyInfo"
+									}
+								],
+								features: [
+									{
+										name: "MultiColumnHeaders"
+									}
+								],
+								width: "500px"
+							});
+
+							//Get
+							var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+							var groupOptions = columns[0].groupOptions;
+							var expanded = groupOptions.expanded;
+						```
+						*/
+						expanded: true,
+						/* type="bool" Sets whether expansion indicators are visible in the group header.
+						```
+							//Initialize
+							$(".selector").%%WidgetName%%({
+								columns: [
+									{
+										headerText: "Company Information",
+										group: [
+											{
+												headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+												groupOptions: {
+													hidden: "parentcollapsed"
+												}
+											},
+											{
+												headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+												groupOptions: {
+													hidden: "parentcollapsed"
+												}
+											},
+											{ headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+										],
+										groupOptions: {
+											expanded: false,
+											allowGroupCollapsing: true
+										},
+										key: "companyInfo"
+									}
+								],
+								features: [
+									{
+										name: "MultiColumnHeaders"
+									}
+								],
+								width: "500px"
+							});
+
+							//Get
+							var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+							var groupOptions = columns[0].groupOptions;
+							var allowGroupCollapsing = groupOptions.allowGroupCollapsing;
+						```
+						*/
+						allowGroupCollapsing: false,
+						/* type="never|always|parentcollapsed|parentexpanded" Sets when should the group be hidden. Applied only if the allowGroupCollapsing is set to true.
+						```
+							//Initialize
+							$(".selector").%%WidgetName%%({
+								columns: [
+									{
+										headerText: "Company Information",
+										group: [
+											{
+												headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+												groupOptions: {
+													hidden: "parentcollapsed"
+												}
+											},
+											{
+												headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+												groupOptions: {
+													hidden: "parentcollapsed"
+												}
+											},
+											{ headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+										],
+										groupOptions: {
+											expanded: false,
+											allowGroupCollapsing: true
+										},
+										key: "companyInfo"
+									}
+								],
+								features: [
+									{
+										name: "MultiColumnHeaders"
+									}
+								],
+								width: "500px"
+							});
+
+							//Get
+							var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+							var groupOptions = columns[0].group[0].groupOptions;
+							var hidden = groupOptions.hidden;
+						```
+							never type="string" never hide the group
+							always type="string" always hide the group
+							parentcollapsed type="string" hide the group when its parent group is collapsed
+							parentexpanded type="string" hide the group when its parent group is expanded
+						*/
+						hidden: "never"
+					},
+					/* type="array" Array of child column definitions. If the column has the property group than the grid has multi column headers.
+					```
+						// Initialize
+						$(".selector").%%WidgetName%%({
+							columns: [
+								{ headerText: "Product Data", key: "ProductData", group: [
+									{ headerText: "Product Name", key: "Name", dataType: "string" },
+									{ headerText: "Product Number", key: "ProductNumber", dataType: "string" }
+								]}
+							],
+							features:[
+								{
+									name: "MultiColumnHeaders"
+								}
+							],
+							width: "500px"
+						});
+
+						// Get
+						// getMultiColumnHeaders method returns multicolumn headers array. if there aren't multicolumn headers returns undefined.
+						var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+						var group = columns[0].group;
+					```
+					*/
+					group: [],
+					/* type="local|utc" Determines the way in which dates will be displayed in the grid for this column.
+					```
+						// Initialize
+						$(".selector").%%WidgetName%%({
+							columns: [
+								{ headerText: "Departure Date", key: "DepartureDate", dataType: "date", dateDisplayType: "local" },
+								{ headerText: "Arrival Date", key: "ArrivalDate", dataType: "date", dateDisplayType: "utc" }
+							]
+						});
+
+						// Get
+						var cols = $('.selector').%%WidgetName%%('option', 'columns');
+						var departureDateDisplayType = cols[0].dateDisplayType;
+					```
+						local type="string" The dates for this column will be rendered in the client's local timezone.
+						utc type="string" The dates for this column will be rendered in their UTC representation.
+					*/
+					dateDisplayType: "local",
+					/* @Deprecated@ type="number"
+					This option has been deprecated as of the June 2016 service release.
+					Adjust span of multi column header cell. Use option rowSpan. */
+					rowspan: 0,
+					/* type="string|function" A reference to or the name of a JavaScript function, which will calculate the value of the current cell based on other cell values in the same row. Used with [unbound columns](ui.ighierarchicalgrid#options:columns.unbound).
+					```
+						// Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Total", key: "TotalUC", unbound: true,  formula: function (data, grid)
+									{
+										return data["UnitPrice"] * data["UnitsInStock"];
+									}
+								}
+							]
+						});
+
+						// Get
+						var totalUC = $('.selector').%%WidgetName%%('getUnboundColumnByKey', 'TotalUC');
+						var totalFormula = totalUC.formula;
+					```
+					string type="string" The name of the JavaScript function.
+					function type="function" Reference to the JavaScript function.
+					*/
+					formula: null,
+					/* type="array" Array of values which will be populated in the column cells at initialization, if the column is [unbound](ui.ighierarchicalgrid#options:columns.unbound).
+					```
+						// Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{
+									headerText: "Promotion Expired Date",
+									key: "PromotionExpDate",
+									dataType: "date",
+									unbound: true,
+									unboundValues: [
+										new Date('4/24/2016'),
+										new Date('8/24/2016'),
+										new Date('6/24/2016'),
+										new Date('10/24/2016'),
+										new Date('11/24/2016')
+									]
+								}
+							]
+						});
+					```
+					*/
+					unboundValues: null,
+					/* type="string" Space-separated list of CSS classes to be applied on the header cell of this column.
+					```
+						<style>
+							.headerCss {
+								background-color: red;
+							}
+						</style>
+
+						// Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Product Name", key: "Name", dataType: "string", headerCssClass: "headerCss" }
+							]
+						});
+
+						// Get
+						var headerCss = $(".selector").%%WidgetName%%("option", "columns");
+						var headerCssClass = cols[0].headerCssClass;
+					```
+					*/
+					headerCssClass: null,
+					/* type="string" Space-separated list of CSS classes to be applied on the data cells of this column. The class is not applied if the column has a column [template](ui.ighierarchicalgrid#options:columns.template) defined, which contains full <td> definition in the template.
+					```
+						<style>
+							.colStyle {
+								background-color: red;
+							}
+						</style>
+
+						$(".selector").%%WidgetName%%({
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number", columnCssClass: "colStyle" },
+							{ headerText: "Product Name", key: "Name", dataType: "string" },
+							{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string" },
+							{ headerText: "Color", key: "Color", dataType: "string" },
+							{ headerText: "StandardCost", key: "StandardCost", dataType: "number" }
+						]
+						});
+						//Get
+						var colCssClass =  $(".selector").%%WidgetName%%("option", "columns")[0].columnCssClass;
+					```
+					*/
+					columnCssClass: null,
+					/* type="string|function" This option is applicable only for columns with [dataType](ui.ighierarchicalgrid#options:columns.dataType) of object. Reference to a function, or the name of the function, that will be used for complex data extraction from the data records, whose return value will be used for all data operations associated with this column and will be displayed as cell value. [Here you can find more examples of how to setup a column mapper](http://www.igniteui.com/help/iggrid-columns-and-layout#defining-mapper)
+					```
+						//Initialize
+						$(".selector").%%WidgetName%%({
+							columns: [
+								{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+								{ headerText: "Product Name", key: "Name", dataType: "string" },
+								{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+								{
+									headerText: "Category",
+									key: "Category",
+									dataType: "object",
+									mapper: function (record) {
+										return record.Category.Name;
+									}
+								}
+							]
+						});
+
+						//Get
+						var cols = $(".selector").%%WidgetName%%("option", "columns");
+						var categoryMapper = cols[3].mapper;
+					```
+					string type="string" The name of the mapper function.
+					function type="function" Reference to the mapper function.
+					*/
+					mapper: null,
+					/* type="number" Specifies the row index of the cell in a Multi-Row Layout configuration. All columns must have this property set for the multi-row-layout mode to be enabled. [Here you can find more about the Multi-Row Layout feature](http://www.igniteui.com/help/iggrid-multirowlayout)
+					```
+						//Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Product ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+								{ headerText: "Product Name", key: "Name", dataType: "string", rowIndex: 0, columnIndex: 1, colSpan: 3 },
+								{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string", rowIndex: 1, columnIndex: 0 },
+								{ headerText: "Color", key: "Color", dataType: "string", rowIndex: 1, columnIndex: 1 },
+								{ headerText: "StandardCost", key: "StandardCost", dataType: "number", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+							]
+						});
+
+						//Get
+						var rowIndex = $(".selector").%%WidgetName%%("option", "columns")[0].rowIndex;
+					```
+					*/
+					rowIndex: null,
+					/* type="number" Specifies the column index of the cell in a Multi-Row Layout configuration. All columns must have this property set for the multi-row-layout mode to be enabled. [Here you can find more about the Multi-Row Layout feature](http://www.igniteui.com/help/iggrid-multirowlayout)
+					```
+						//Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Product ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+								{ headerText: "Product Name", key: "Name", dataType: "string", rowIndex: 0, columnIndex: 1, colSpan: 3 },
+								{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string", rowIndex: 1, columnIndex: 0 },
+								{ headerText: "Color", key: "Color", dataType: "string", rowIndex: 1, columnIndex: 1 },
+								{ headerText: "StandardCost", key: "StandardCost", dataType: "number", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+							]
+						});
+
+						//Get
+						var colIndex = $(".selector").%%WidgetName%%("option", "columns")[0].columnIndex;
+					```
+					*/
+					columnIndex: null,
+					/* type="number" Specifies the navigation index of the cell for the TAB sequence when the cells are in edit mode in a Multi-Row Layout grid. Has no effect otherwise. [Here you can find more about the Multi-Row Layout feature](http://www.igniteui.com/help/iggrid-multirowlayout)
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+							{ headerText: "Product Name", key: "Name", dataType: "string", rowIndex: 0, columnIndex: 1, colSpan: 3, navigationIndex: 1 },
+							{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string", rowIndex: 1, columnIndex: 0, navigationIndex: 2 },
+							{ headerText: "Color", key: "Color", dataType: "string", rowIndex: 1, columnIndex: 1, navigationIndex: 4 },
+							{ headerText: "StandardCost", key: "StandardCost", dataType: "number", rowIndex: 1, columnIndex: 2, colSpan: 2, navigationIndex: 3 }
+						]
+					});
+					//Get
+					var colIndex = $(".selector").%%WidgetName%%("option", "columns")[1].navigationIndex;
+					```
+					*/
+					navigationIndex: null,
+					/* type="number" Specifies the colSpan of the cell in a Multi-Row Layout configuration. colSpan 0 is not supported and will be changed to 1 by the grid. [Here you can find more about the Multi-Row Layout feature](http://www.igniteui.com/help/iggrid-multirowlayout)
+					```
+						//Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+								{ headerText: "Product Name", key: "Name", dataType: "string", colSpan: 2 },
+								{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string" },
+								{ headerText: "Color", key: "Color", dataType: "string" },
+								{ headerText: "StandardCost", key: "StandardCost", dataType: "number", colSpan: 2 },
+							]
+						});
+
+						//Get
+						var colSpan = $(".selector").%%WidgetName%%("option", "columns")[0].colSpan;
+					```
+					*/
+					colSpan: 1,
+					/* type="number" Specifies the rowSpan of the cell in a Multi-Row Layout configuration. rowSpan 0 is not supported and will be changed to 1 by the grid. [Here you can find more about the Multi-Row Layout feature](http://www.igniteui.com/help/iggrid-multirowlayout). If multi-row-layout is not used but multi-column-header is set then this option is used to adjust span of header cell.
+					```
+						//Initialize
+						$(".selector").%%WidgetName%%({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Product ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, rowSpan: 2 },
+								{ headerText: "Product Name", key: "Name", dataType: "string", rowIndex: 0, columnIndex: 1, colSpan: 3 },
+								{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string", rowIndex: 1, columnIndex: 1 },
+								{ headerText: "Color", key: "Color", dataType: "string", rowIndex: 1, columnIndex: 2 },
+								{ headerText: "StandardCost", key: "StandardCost", dataType: "number", rowIndex: 1, columnIndex: 3 },
+							]
+						});
+
+						//Get
+						var rowSpan = $(".selector").%%WidgetName%%("option", "columns")[0].rowSpan;
+					```
+					*/
+					rowSpan: 1
+				}
+			],
+			/* @Inherited@ type="object" Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					dataSource : ds
+				});
+
+				//Get
+				var ds = $(".selector").%%WidgetName%%("option", "dataSource");
+
+				Note:
+				This code will return the original data source used when initializing the grid.
+				To get the igDataSource instance use the following syntax:
+				var igDs = $(".selector").data("%%WidgetName%%").dataSource;
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "dataSource", ds);
+			```
+			*/
+			dataSource: null,
+			/* @Inherited@ type="string" Specifies a remote URL as a data source, from which data will be retrieved using the [$.ig.DataSource](ig.datasource).
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					dataSourceUrl : urlString
+				});
+
+				//Get
+				var urlString = $(".selector").%%WidgetName%%("option", "dataSourceUrl");
+			```
+			*/
+			dataSourceUrl: null,
+			/* @Inherited@ type="string" Explicitly set data source type (such as "json"). Please refer to the documentation of [$.ig.DataSource type](ig.datasource#options:settings.type).
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					dataSourceType : "xml"
+				});
+
+				//Get
+				var dsType = $(".selector").%%WidgetName%%("option", "dataSourceType");
+			```
+			*/
+			dataSourceType: null,
+			/* @Inherited@ type="string" See [$.ig.DataSource responseDataKey](ig.datasource#options:settings.responseDataKey). This is the property in the responses where data records are held, if the response is wrapped.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					responseDataKey : "records"
+				});
+
+				//Get
+				var responseKey = $(".selector").%%WidgetName%%("option", "responseDataKey");
+			```
+			*/
+			responseDataKey: null,
+			/* @Inherited@ type="string" See [$.ig.DataSource responseTotalRecCountKey](ig.datasource#options:settings.responseTotalRecCountKey). Property in the response specifying the total number of records on the server.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					responseTotalRecCountKey : "totalRecords"
+				});
+
+				//Get
+				var recordsCount = $(".selector").%%WidgetName%%("option", "responseTotalRecCountKey");
+			```
+			*/
+			responseTotalRecCountKey: null,
+			/* @Inherited@ type="string" Specifies the HTTP verb to be used to issue the requests to a remote data source.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					requestType : "POST"
+				});
+
+				//Get
+				var requestType = $(".selector").%%WidgetName%%("option", "requestType");
+			```
+			*/
+			requestType: "GET",
+			/* @Inherited@ type="string" Content type of the response. See http://api.jquery.com/jQuery.ajax/ => contentType
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					responseContentType : "application/json; charset=utf-8"
+				});
+
+				//Get
+				var responseContentType = $(".selector").%%WidgetName%%("option", "responseContentType");
+			```
+			*/
+			responseContentType: "application/json; charset=utf-8",
+			/* @Inherited@ type="bool" Controls the visibility of the grid header.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					showHeader : false
+				});
+
+				//Get
+				var showHeader = $(".selector").%%WidgetName%%("option", "showHeader");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "showHeader", false);
+			```
+			*/
+			showHeader: true,
+			/* @Inherited@ type="bool" Controls the visibility of the grid footer.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					showFooter : false
+				});
+
+				//Get
+				var showFooter = $(".selector").%%WidgetName%%("option", "showFooter");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "showFooter", false);
+			```
+			*/
+			showFooter: true,
+			/* @Inherited@ type="bool" Headers will be fixed if this option is set to true, and only the grid data will be scrollable. If [virtualization](ui.ighierarchicalgrid#options:virtualization) is enabled, fixedHeaders will always act as if it's true, no matter which value is set.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					fixedHeaders : false
+				});
+
+				//Get
+				var fixedHeaders = $(".selector").%%WidgetName%%("option", "fixedHeaders");
+			```
+			*/
+			fixedHeaders: true,
+			/* @Inherited@ type="bool" Footers will be fixed if this option is set to true, and only the grid data will be scrollable. If [virtualization](ui.ighierarchicalgrid#options:virtualization) is enabled, fixedFooters will always act as if it's true, no matter which value is set.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					fixedFooters : false
+				});
+
+				//Get
+				var fixed = $(".selector").%%WidgetName%%("option", "fixedFooters");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "fixedFooters", false);
+			```
+			*/
+			fixedFooters: true,
+			/* @Inherited@ type="string" Caption text that will be shown above the grid header.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					caption : "Sales Data"
+				});
+
+				//Get
+				var caption = $(".selector").%%WidgetName%%("option", "caption");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "caption", "Sales Data");
+			```
+			*/
+			caption: null,
+			/* @Inherited@ type="array" List of grid feature definitions: sorting, paging, etc. Each feature goes with its separate options that are documented for the feature accordingly. [Here you can find detailed documentation for all igGrid features](http://www.igniteui.com/help/iggrid-features-landing-page)
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+			features: [
+				{
+							name: "Paging",
+							type: "local",
+							pageSize: 13
+						},
+						{
+							name: "Sorting",
+							type: "local"
+						},
+						{
+							name: "Selection"
+						},
+						{
+							name: "Filtering",
+							type: "local",
+							filterDropDownItemIcons: false,
+							filterDropDownWidth: 200
+						}
+					]
+				});
+
+				//Get
+				var features = $(".selector").%%WidgetName%%("option", "features");
+			```
+			*/
+			features: [
+				{
+					/* type="string" Name of the feature to be enabled. */
+					name: null
+
+					/* feature options */
+				}
+			],
+			/* @Inherited@ type="number" Initial tabIndex attribute that will be set on all focusable elements.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					tabIndex : 3
+				});
+
+				//Get
+				var tabIndex = $(".selector").%%WidgetName%%("option", "tabIndex");
+			```
+			*/
+			tabIndex: 0,
+			/* @Inherited@ type="bool" If this option is set to false, the data to which the grid is bound will be used "as is" with no additional transformations based on [columns](ui.ighierarchicalgrid#options:columns) defined. Otherwise only the subset of data properties used in the [columns](ui.ighierarchicalgrid#options:columns) defined will be extracted in a new object and used.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					localSchemaTransform : false
+				});
+
+				//Get
+				var schemaTransform = $(".selector").%%WidgetName%%("option", "localSchemaTransform");
+			```
+			*/
+			localSchemaTransform: true,
+			/* @Inherited@ type="string" Key of the column containing unique identifiers for the data records.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					primaryKey : "CustomerID"
+				});
+
+				//Get
+				var key = $(".selector").%%WidgetName%%("option", "primaryKey");
+			```
+			*/
+			primaryKey: null,
+			/* @Inherited@ type="bool" If true, the transaction log will always be sent in the request for remote data, by the data source. Also this means that if there are values in the log, a POST will be performed instead of GET.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					serializeTransactionLog : false
+				});
+
+				//Get
+				var log = $(".selector").%%WidgetName%%("option", "serializeTransactionLog");
+			```
+			*/
+			serializeTransactionLog: true,
+			/* @Inherited@ type="bool" Automatically commits the transactions as rows/cells are being edited to the client data source. A [saveChanges](ui.ighierarchicalgrid#methods:saveChanges) call still needs to be performed in order to commit the transactions to a server-side data source.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					autoCommit : true
+				});
+
+				//Get
+				var commit = $(".selector").%%WidgetName%%("option", "autoCommit");
+			```
+			*/
+			autoCommit: false,
+			/* @Inherited@ type="bool" If set to true, the following behavior will take place:
+				If a new row is added, and then deleted, there will be no transaction added to the log.
+				If a new row is added, edited, then deleted, there will be no transaction added to the log.
+				If several edits are made to a row or an individual cell, this should result in a single transaction.
+				Note: This option takes effect only when [autoCommit](ui.ighierarchicalgrid#options:autoCommit) is set to false.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					aggregateTransactions : true
+				});
+
+				//Get
+				var aggregateTransactions = $(".selector").%%WidgetName%%("option", "aggregateTransactions");
+			```
+			*/
+			aggregateTransactions: false,
+			/* @Inherited@ type="date|number|dateandnumber|true|false" Sets gets ability to automatically format text in cells for numeric and date columns. The format patterns and rules for numbers and dates are defined in $.ig.regional.defaults object. [Here column formatting is explained in details](http://www.igniteui.com/help/iggrid-columns-and-layout#column-formatting)
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					autoFormat : "number"
+				});
+
+				//Get
+				var autoFormat = $(".selector").%%WidgetName%%("option", "autoFormat");
+			```
+				date type="string" formats only Date columns
+				number type="string" formats only number columns
+				dateandnumber type="string" formats both Date and number columns
+				true type="bool" formats Date and number columns
+				false type="bool" auto formatting is disabled
+			*/
+			autoFormat: "date",
+			/* @Inherited@ type="bool" Gets sets ability to render checkboxes and use checkbox editor when dataType of a column is "bool". Checkboxes are not rendered for boolean values in columns with a [column template](ui.ighierarchicalgrid#options:columns.template).
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					renderCheckboxes : true
+				});
+
+				//Get
+				var renderCheckboxes = $(".selector").%%WidgetName%%("option", "renderCheckboxes");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "renderCheckboxes", true);
+			```
+			*/
+			renderCheckboxes: false,
+			/* @Inherited@ type="string" URL to which updating requests will be made.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					updateUrl : "http://mydomain.com/UpdateCustomer"
+				});
+
+				//Get
+				var updateUrl = $(".selector").%%WidgetName%%("option", "updateUrl");
+			```
+			*/
+			updateUrl: null,
+			/* @Inherited@ Settings related to REST compliant update routines.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					restSettings : {
+						create: {
+							url: "/api/customers/",
+							batch: true
+						},
+						update: {
+							url: "/api/customers/",
+							batch: true
+						},
+						remove: {
+							url: "/api/customers/",
+							batch: true
+						}
+					}
+				});
+
+				//Get
+				var restSettings = $(".selector").%%WidgetName%%("option", "restSettings");
+			```
+			*/
+			restSettings: {
+				/* Settings for create requests
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						restSettings : {
+				create: {
+								url: "/api/customers/",
+								batch: true
+							}
+						}
+					});
+
+					//Get
+					var restSettings = $(".selector").%%WidgetName%%("option", "restSettings");
+					var createRestSettings = restSettings.create;
+				```
+				*/
+				create: {
+					/* type="string" Specifies a remote URL to which create requests will be sent. This will be used for both batch and non-batch, however if template is also set, this URL will only be used for batch requests.
+					```
+						//Initialize
+						$(".selector").%%WidgetName%%({
+							restSettings : {
+								update: {
+									url: "/api/customers/",
+									batch: true
+								}
+							}
+						});
+
+						//Get
+						var restSettings = $(".selector").%%WidgetName%%("option", "restSettings");
+						var url = restSettings.update.url;
+					```
+					*/
+						url: null,
+					/* type="string" Specifies a remote URL template. Use ${id} in place of the resource id.
+					```
+						//Initialize
+						$(".selector").%%WidgetName%%({
+							restSettings : {
+								update: {
+									template: "/api/customers/${id}"
+								}
+							}
+						});
+
+						//Get
+						var restSettings = $(".selector").%%WidgetName%%("option", "restSettings");
+						var template = restSettings.update.template;
+					```
+					*/
+						template: null,
+					/* type="bool" Specifies whether create requests will be sent in batches
+					```
+						//Initialize
+						$(".selector").%%WidgetName%%({
+							restSettings : {
+								create: {
+									url: "/api/customers/",
+									batch: true
+								}
+							}
+						});
+
+						//Get
+						var restSettings = $(".selector").%%WidgetName%%("option", "restSettings");
+						var batch = restSettings.create.batch;
+					```
+					*/
+						batch: false
+				},
+				/* Settings for update requests */
+				update: {
+					/* type="string" Specifies a remote URL to which update requests will be sent. This will be used for both batch and non-batch, however if template is also set, this URL will only be used for batch requests. */
+					url: null,
+					/* type="string" Specifies a remote URL template. Use ${id} in place of the resource id. */
+					template: null,
+					/* type="bool" Specifies whether update requests will be sent in batches */
+					batch: false
+				},
+				/* Settings for remove requests */
+				remove: {
+					/* type="string" Specifies a remote URL to which remove requests will be sent. This will be used for both batch and non-batch, however if template is also set, this URL will only be used for batch requests. */
+					url: null,
+					/* type="string" Specifies a remote URL template. Use ${id} in place of the resource id. */
+					template: null,
+					/* type="bool" Specifies whether update requests will be sent in batches */
+					batch: false
+				},
+				/* type="bool" Specifies whether the ids of the removed resources are send through the request URI */
+				encodeRemoveInRequestUri: true,
+				/* type="function" Specifies a custom function to serialize content sent to the server. It should accept a single object or an array of objects and return a string. If not specified, JSON.stringify() will be used.
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						restSettings : {
+							contentSerializer : "customSerializeFunction" ; // the name of the function, it can be also a reference to a function
+						}
+					});
+
+					//Get
+					var restSettings = $(".selector").%%WidgetName%%("option", "restSettings");
+					var contentSerializerSetting = restSettings.contentSerializer;
+				```
+				*/
+				contentSerializer: null,
+				/* type="string" Specifies the content type of the request. See http://api.jquery.com/jQuery.ajax/ => contentType
+				```
+						//Initialize
+						$(".selector").%%WidgetName%%({
+							restSettings : {
+								contentType : "application/json; charset=utf-8";
+							}
+						});
+
+						//Get
+						var restSettings = $(".selector").%%WidgetName%%("option", "restSettings");
+						var contentTypeSetting = restSettings.contentType;
+				```
+				*/
+				contentType: "application/json; charset=utf-8"
+			},
+			/* @Inherited@ type="bool" enables/disables rendering of alternating row styles (odd and even rows receive different styling).
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					alternateRowStyles : true;
+				});
+
+				//Get
+				var rowAltStyles = $(".selector").%%WidgetName%%("option", "alternateRowStyles");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "alternateRowStyles", true);
+			```
+			*/
+			alternateRowStyles: true,
+			/* @Inherited@ type="bool"  If set to true and all columns' widths are specified and their combined width is less than the grid width then the last column width will be automatically adjusted to fill the remaining empty space of the grid.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					autofitLastColumn : true
+				});
+
+				//Get
+				var autoFit = $(".selector").%%WidgetName%%("option", "autofitLastColumn");
+			```
+			*/
+			autofitLastColumn: true,
+			/* @Inherited@ type="bool"  enables/disables rendering of hover styles when the mouse is over a record. This can be useful in templating scenarios, for example, where we don't want to apply hover styling to templated content.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					enableHoverStyles : false
+				});
+
+				//Get
+				var enableHoverStyles = $(".selector").%%WidgetName%%("option", "enableHoverStyles");
+			```
+			*/
+			enableHoverStyles: true,
+			/* @Inherited@ type="bool" nables/Disables serializing client date as UTC ISO 8061 string instead of using the local time and zone values.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					enableUTCDates : true
+				});
+
+				//Get
+				var enableHoverStyles = $(".selector").%%WidgetName%%("option", "enableUTCDates");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "enableUTCDates", true);
+			```
+			*/
+			enableUTCDates: false,
+			/* @Inherited@ type="bool" Merge unbound columns values inside data source when data source is remote. If true then the unbound columns are merged to the data source at runtime on the server. Note that data source is expanded with the new data and this could cause performance issues when the data is huge. If mergeUnboundColumns is false then the unbound data is sent and merged on the client. This option is used by the [igGrid MVC Helper](http://www.igniteui.com/help/iggrid-developing-asp-net-mvc-applications-with-iggrid).
+				Checkout [Populating Unbound Columns Remotely (igGrid)](http://www.igniteui.com/help/iggrid-unboundcolumns-populating-with-data-remotely) topic for more information.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					mergeUnboundColumns : true,
+					dataSource : REMOTE_URL
+				});
+
+				//Get
+				var mergeUC = $(".selector").%%WidgetName%%("option", "mergeUnboundColumns");
+			```
+			*/
+			mergeUnboundColumns: false,
+			/* @Inherited@ type="bool" When dataSource is a remote URL, defines whether to set the type of the remote data source to JSONP.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					jsonpRequest : true
+				});
+
+				//Get
+				var jsonpRequest = $(".selector").%%WidgetName%%("option", "jsonpRequest");
+			```
+			*/
+			jsonpRequest: false,
+			/* @Inherited@ type="bool" Enables/disables grid adjusting its dimensions when its [width](ui.ighierarchicalgrid#options:width) and/or [height](ui.ighierarchicalgrid#options:height) is set in percent (%) and grid parent DOM container is resized.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					enableResizeContainerCheck : false
+				});
+
+				//Get
+				var enableResizeContainerCheck = $(".selector").%%WidgetName%%("option", "enableResizeContainerCheck");
+
+				//Set
+				$(".selector").%%WidgetName%%("option", "enableResizeContainerCheck", false);
+			```
+			*/
+			enableResizeContainerCheck: true,
+			/* @Inherited@ type="none|desktopOnly|always" Configures how the feature chooser icon should display on header cells - e.g. to display as gear icon or not.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					featureChooserIconDisplay : "always"
+				});
+
+				//Get
+				var featureChooserIconDisplay = $(".selector").%%WidgetName%%("option", "featureChooserIconDisplay");
+			```
+				none type="string" Always hide the feature chooser icon; The feature chooser is shown on tapping/clicking the column header.
+				desktopOnly type="string" Always show the icon on desktop but hide when touch device detected.
+				always type="string" Always show it in any environment. Chooser is shown when tapping the gear icon or column header.
+			*/
+			featureChooserIconDisplay: "desktopOnly",
+			/* @Inherited@ Settings related to content scrolling.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					scrollSettings: {
+						scrollTop: 100,
+						smoothing: true,
+						smoothingStep: 2.5
+					}
+				});
+
+				//Get
+				var scrollSettings = $(".selector").%%WidgetName%%("option", "scrollSettings");
+
+				//Set
+				var newSettings = {
+					scrollTop: 100,
+					smoothing: true,
+					smoothingStep: 2.5
+				}
+				$(".selector").%%WidgetName%%("option", "scrollSettings", newSettings);
+			```
+			*/
+			scrollSettings: {
+				/* type="number" Sets gets current vertical position.
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						scrollSettings: {
+							scrollTop: 500
+						}
+					});
+
+					//Get
+					var value = $(".selector").%%WidgetName%%("option", "scrollSettings").scrollTop;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "scrollSettings", { scrollTop: 600 });
+				```
+				*/
+				scrollTop: 0,
+				/* type="number" Sets gets current horizontal position.
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						scrollSettings: {
+							scrollLeft: 200
+						}
+					});
+
+					//Get
+					var value = $(".selector").%%WidgetName%%("option", "scrollSettings").scrollLeft;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "scrollSettings", { scrollLeft: 300 });
+				```
+				*/
+				scrollLeft: 0,
+				/* type="number" Sets gets the step of the default scrolling behavior when using the mouse wheel.
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						scrollSettings: {
+							wheelStep: 100
+						}
+					});
+
+					//Get
+					var value = $(".selector").%%WidgetName%%("option", "scrollSettings").wheelStep;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "scrollSettings", { wheelStep: 50 });
+				```
+				*/
+				wheelStep: 50,
+				/* type="bool" Sets gets if smoother scrolling with small intertia should be used when using the mouse wheel.
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						scrollSettings: {
+							smoothing: true
+						}
+					});
+
+					//Get
+					var value = $(".selector").%%WidgetName%%("option", "scrollSettings").smoothing;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "scrollSettings", { smoothing: true });
+				```
+				*/
+				smoothing: false,
+				/* type="number" Sets or gets the modifier for how many pixels will be scrolled when using the mouse wheel once. This is used only for the [smooth scrolling behavior](ui.ighierarchicalgrid#options:scrollSettings.smoothing).
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						scrollSettings: {
+							smoothingStep: 2.5
+						}
+					});
+
+					//Get
+					var value = $(".selector").%%WidgetName%%("option", "scrollSettings").smoothingStep;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "scrollSettings", { smoothingStep: 2.5 });
+				```
+				*/
+				smoothingStep: 1,
+				/* type="number" Sets or gets the modifier for how long the scroll ‘animation’ lasts when using the mouse wheel once. This is used only for the [smooth scrolling behavior](ui.ighierarchicalgrid#options:scrollSettings.smoothing).
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						scrollSettings: {
+							smoothingDuration: 1.25
+						}
+					});
+
+					//Get
+					var value = $(".selector").%%WidgetName%%("option", "scrollSettings").smoothingDuration;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "scrollSettings", { smoothingDuration: 1.25 });
+				```
+				*/
+				smoothingDuration: 1,
+				/* type="number" Sets gets the modifier for how much the inertia scrolls on touch devices. Note: Value set to 0 would disable touch movements. Value set to -1 would invert them.
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						scrollSettings: {
+							inertiaStep: 2
+						}
+					});
+
+					//Get
+					var value = $(".selector").%%WidgetName%%("option", "scrollSettings").inertiaStep;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "scrollSettings", { inertiaStep: 2 });
+				```
+				*/
+				inertiaStep: 1,
+				/* type="number" Sets gets the modifier for how long the inertia last on touch devices.
+				```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						scrollSettings: {
+							inertiaDuration: 0.75
+						}
+					});
+
+					//Get
+					var value = $(".selector").%%WidgetName%%("option", "scrollSettings").inertiaDuration;
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "scrollSettings", { inertiaDuration: 0.75 });
+				```
+			*/
+				inertiaDuration: 1
+			}
 		},
 		events: {
 			/* cancel="true" Event which is fired when a hierarchical row is about to be expanded
@@ -190,7 +1762,432 @@
 				cancel="false"
 				eventArgument="evt" argType="event" jQuery event object.
 			*/
-			childGridCreated: "igchildgridcreated"
+			childGridCreated: "igchildgridcreated",
+			/* @Inherited@ Event fired when a cell is clicked.
+			```
+				//Delegate
+				$(document).delegate(".selector", "%%WidgetNameLowered%%cellclick", function (evt, ui) {
+					//return cell html element in the DOM
+					ui.cellElement;
+					//return row index
+					ui.rowIndex;
+					//return row key
+					ui.rowKey;
+					//return col index of the DOM element
+					ui.colIndex;
+					//return col key
+					ui.colKey;
+					//return reference to %%WidgetName%%
+					ui.owner;
+				});
+
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					cellClick: function(evt, ui) {...}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.cellElement" argType="dom" Gets a reference to cell DOM element.
+			eventArgument="ui.rowIndex" argType="number" Gets the row index.
+			eventArgument="ui.rowKey" argType="object" Gets the row key.
+			eventArgument="ui.colIndex" argType="number" Gets the column index of the DOM element.
+			eventArgument="ui.colKey" argType="string" Gets the column key.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			cellClick: "cellClick",
+			/* @Inherited@ Event fired when a cell is right clicked.
+			```
+				$(document).delegate(".selector", "%%WidgetNameLowered%%cellrightclick", function (evt, ui) {
+				//return cell html element in the DOM
+				ui.cellElement;
+				//return row index
+				ui.rowIndex;
+				//return row key
+				ui.rowKey;
+				//return col index of the DOM element
+				ui.colIndex;
+				//return col key
+				ui.colKey;
+				//return reference to %%WidgetName%%
+				ui.owner;
+				});
+
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					cellRightClick: function(evt, ui) {...}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.cellElement" argType="dom" Gets a reference to cell DOM element.
+			eventArgument="ui.rowIndex" argType="number" Gets the row index.
+			eventArgument="ui.rowKey" argType="object" Gets the row key.
+			eventArgument="ui.colIndex" argType="number" Gets the column index of the DOM element.
+			eventArgument="ui.colKey" argType="string" Gets the column key.
+			eventArgument="ui.row " argType="dom" Gets a reference to the row DOM element.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			cellRightClick: "cellRightClick",
+			/* @Inherited@ cancel="true" Event fired before data binding takes place.
+			```
+				//Delegate
+				$(document).delegate(".selector", "%%WidgetNameLowered%%databinding", function (evt, ui) {
+					//return reference to %%WidgetName%%
+					ui.owner;
+				});
+
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					dataBinding: function(evt, ui) {...}
+				});
+			```
+			Return false in order to cancel data binding.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.dataSource" argType="object" Gets a reference to the igDataSource object.
+			*/
+			dataBinding: "dataBinding",
+			/* @Inherited@ Event fired after data binding is complete.
+			```
+				//Delegate
+				$(document).delegate(".selector", "%%WidgetNameLowered%%databound", function (evt, ui) {
+					//return reference to %%WidgetName%%
+					ui.owner;
+				});
+
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					dataBound: function(evt, ui) {...}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.dataSource" argType="object" Gets a reference to the igDataSource object.
+			*/
+			dataBound: "dataBound",
+			/* @Inherited@ Event fired before the grid starts rendering (all contents).
+			This event is fired only when the grid is being initialized.
+			It will not be fired if the grid is rebound to its data
+			(for example, when calling the dataBind() API method
+			or when changing the page size (when paging is enabled)).
+
+			Return false in order to cancel grid rendering.
+			```
+				//Delegate
+				$(document).delegate(".selector", "%%WidgetNameLowered%%rendering", function (evt, ui) {
+					//return reference to %%WidgetName%%
+					ui.owner;
+				});
+
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					rendering: function(evt, ui) {...}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			rendering: "rendering",
+			/* @Inherited@ Event fired after the whole grid widget has been rendered (including headers, footers, etc.).
+			This event is fired only when the grid is being initialized.
+			It will not be fired if the grid is rebound to its data
+			(for example, when calling the dataBind() API method
+			or when changing the page size (when paging is enabled)).
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					rendered: function(evt, ui) {
+						//return reference to %%WidgetName%%
+						ui.owner;
+					}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			rendered: "rendered",
+			/* @Inherited@ cancel="true" Event fired before the TBODY holding the data records starts its rendering.
+			Return false in order to cancel data records rendering.
+			```
+				//Delegate
+				$(document).delegate(".selector", "%%WidgetNameLowered%%datarendering", function (evt, ui) {
+					//return reference to %%WidgetName%%
+					ui.owner;
+					//return grid's table body DOM element
+					ui.tbody;
+				});
+
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					dataRendering: function(evt, ui) {...}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			dataRendering: "dataRendering",
+			/* @Inherited@ Event fired after all of the data records in the grid table body have been rendered.
+			```
+				//Delegate
+				$(document).delegate(".selector", "%%WidgetNameLowered%%datarendered", function (evt, ui) {
+					//return reference to %%WidgetName%%
+					ui.owner;
+				});
+
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					dataRendered: function(evt, ui) {...}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			dataRendered: "dataRendered",
+			/* @Inherited@ cancel="true" Event fired before the header starts its rendering.
+			Return false in order to cancel header rendering.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					headerRendering: function(evt, ui) {
+						//return reference to %%WidgetName%%
+						ui.owner;
+					}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			headerRendering: "headerRendering",
+			/* @Inherited@ Event fired after the header has been rendered.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					headerRendered: function(evt, ui) {
+						//return reference to %%WidgetName%%
+						ui.owner;
+						//return headers table DOM element
+						ui.table;
+					}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.table" argType="dom" Gets a reference to headers table DOM element.
+			*/
+			headerRendered: "headerRendered",
+			/* @Inherited@ cancel="true" Event fired before the caption starts its rendering.
+			Return false in order to cancel caption rendering.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					captionRendering: function(evt, ui) {
+						//return reference to %%WidgetName%%
+						ui.owner;
+					}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			captionRendering: "captionRendering",
+			/* @Inherited@ Event fired after the caption has been rendered.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					captionRendered: function(evt, ui) {
+						//return reference to %%WidgetName%%
+						ui.owner;
+						//return caption container DOM element
+						ui.captionContainer;
+					}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.captionContainer" argType="dom" Gets a reference to the caption container.
+			*/
+			captionRendered: "captionRendered",
+			/* @Inherited@ cancel="true" Event fired before the footer starts its rendering.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					footerRendering: function(evt, ui) {
+						//return reference to %%WidgetName%%
+						ui.owner;
+					}
+				});
+			```
+			Return false in order to cancel footer rendering.
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			footerRendering: "footerRendering",
+			/* @Inherited@ Event fired after the footer has been rendered.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					footerRendered: function(evt, ui) {
+						//return reference to %%WidgetName%%
+						ui.owner;
+						//return footer html element in the DOM
+						ui.table;
+					}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.table" argType="dom" Gets a reference to footers table DOM element.
+			*/
+			footerRendered: "footerRendered",
+			/* @Inherited@ Event fired after every TH in the grid header has been rendered.
+			```
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					headerCellRendered: function(evt, ui) {
+						//return reference to %%WidgetName%%
+						ui.owner;
+						//return column key
+						ui.columnKey;
+						//return header cell DOM element
+						ui.th;
+					}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.columnKey" argType="string" Gets the column key.
+			eventArgument="ui.th" argType="dom" Gets a reference to header cell DOM element.
+			*/
+			headerCellRendered: "headerCellRendered",
+			/* @Inherited@ Event fired before actual data rows (TRs) are rendered.
+			Return false in order to cancel rows rendering.
+			```
+				//Delegate
+				$(document).delegate(".selector", "%%WidgetNameLowered%%rowsrendering", function (evt, ui) {
+					//return reference to %%WidgetName%%
+					ui.owner;
+					//return grid's table body
+					ui.tbody;
+				});
+
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					rowsRendering: function(evt, ui) {...}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.tbody" argType="dom" Gets reference to the grid's table body.
+			*/
+			rowsRendering: "rowsRendering",
+			/* @Inherited@ Event fired after data rows are rendered.
+			```
+				//Delegate
+				$(document).delegate(".selector", "%%WidgetNameLowered%%rowsrendered", function (evt, ui) {
+					//return reference to %%WidgetName%%
+					ui.owner;
+					//return grid's table body DOM element
+					ui.tbody;
+				});
+
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					rowsRendered: function(evt, ui) {...}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.tbody" argType="dom" Gets reference to the grid's table body.
+			*/
+			rowsRendered: "rowsRendered",
+			/* @Inherited@ Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
+			```
+				//Delegate
+				$(document).delegate(".selector", "%%WidgetNameLowered%%schemagenerated", function (evt, ui) {
+					//return reference to %%WidgetName%%
+					ui.owner;
+					//return data source schema
+					ui.schema;
+					//return reference to data source
+					ui.dataSource;
+				});
+
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					schemaGenerated: function(evt, ui) {...}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			eventArgument="ui.schema" argType="object" Gets a reference to data source schema.
+			eventArgument="ui.dataSource" argType="object" Gets reference to data source.
+			*/
+			schemaGenerated: "schemaGenerated",
+			/* @Inherited@ Event fired after the columns colection has been modified(e.g. a column is hidden)
+			```
+				//Delegate
+				$(document).delegate(".selector", "%%WidgetNameLowered%%columnscollectionmodified", function (evt, ui) {
+					//return reference to %%WidgetName%%
+					ui.owner;
+				});
+
+				//Initialize
+				$(".selector").%%WidgetName%%({
+					columnsCollectionModified: function(evt, ui) {...}
+				});
+			```
+			eventArgument="evt" argType="event" jQuery event object.
+			eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			columnsCollectionModified: "columnsCollectionModified",
+			/*
+				@Inherited@ event fired if there is an error in the request, when the grid is doing a remote operation,
+				such as data binding, paging, sorting, etc.
+				```
+					//Delegate
+					$(document).delegate(".selector", '%%WidgetNameLowered%%requesterror', function (evt, ui) {
+						//return reference to %%WidgetName%%
+						ui.owner
+						//return error message coming from the server
+						ui.message
+					});
+
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						requestError: function(evt, ui) {...}
+					});
+				```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+				eventArgument="ui.message" argType="string" Gets the processed error message sent by the server
+				eventArgument="ui.response" argType="object" Gets a reference to the whole response object
+			*/
+			requestError: "requestError",
+			/*
+				@Inherited@ fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)
+			```
+				//Delegate before the %%WidgetName%% initialization code
+				$(document).delegate(".selector", "igcontrolcreated", function (evt, ui) {
+					//return reference to %%WidgetName%%
+					ui.owner;
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			created: "igcontrolcreated",
+			/*
+				@Inherited@ fired when the grid is destroyed
+			```
+				//Delegate
+				$(document).delegate(".selector", "igcontroldestroyed", function (evt, ui) {
+					//return reference to %%WidgetName%%
+					ui.owner;
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the grid.
+			*/
+			destroyed: "igcontroldestroyed"
 		},
 		_setOption: function (key, value) {
 			// handle new settings and update options hash
