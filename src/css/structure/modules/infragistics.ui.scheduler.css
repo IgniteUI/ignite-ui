@@ -270,3 +270,11 @@
   .ui-igscheduler-monthview-activity-indicator {
     width: 6px !important;
     height: 6px !important; } }
+input.ui-igscheduler-appointment-popover-delete-button {
+  margin: 10px 0; }
+
+input.ui-igscheduler-appointment-popover-delete-button,
+input.ui-igscheduler-appointment-popover-open-button {
+  display: block;
+  width: 100%;
+  font-size: 14px !important; }

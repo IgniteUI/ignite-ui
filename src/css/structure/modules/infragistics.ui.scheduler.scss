@@ -246,10 +246,9 @@ $schedulerHeaderHeight: 70px;
 
 .ui-igscheduler-monthview-day-today {
   span {
-    font-weight: bold!important;
+    font-weight: bold !important;
   }
 }
-
 
 /* Popup styles */
 .ui-igscheduler-appointment-form-group {
@@ -351,3 +350,13 @@ $schedulerHeaderHeight: 70px;
 
 }
 
+input.ui-igscheduler-appointment-popover-delete-button {
+  margin: 10px 0;
+}
+
+input.ui-igscheduler-appointment-popover-delete-button,
+input.ui-igscheduler-appointment-popover-open-button {
+  display: block;
+  width: 100%;
+  font-size: 14px !important;
+}
