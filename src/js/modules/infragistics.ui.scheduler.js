@@ -119,7 +119,7 @@
 				number The widget width can be set as a number in pixels.
 				null type="object" will stretch to fit data, if no other widths are defined.
 			*/
-            width: null,
+            width: "100%",
             /* type="string|number|null" Gets/Sets the height of the control.
 				```
 				//Initialize
@@ -134,7 +134,7 @@
 				number The height can be set as a number in pixels.
 				null type="object" will fit the editor inside its parent container, if no other heights are defined.
 			*/
-            height: null,
+            height: "100%",
             /* type="object" Gets/Sets AgendaView settings.
 				```
 				//Initialize
@@ -248,10 +248,11 @@
 					//Get
 					var orientation = $(".selector").%%WidgetName%%("option", "monthViewSettings").viewSplitOrientation;
 					```
+				auto type="string" Depending on the screen size, identifies vertical split if scheduler size is larger than 768px, otherwise identifies horizontal one.
 				vertical type="string" Identifies a vertical split between the Scheduler's views.
 				horizontal type="string" Identifies a horizontal split between the Scheduler's views.
 				*/
-                viewSplitOrientation: "vertical",
+                viewSplitOrientation: "auto",
                 /* type="bool" Gets/sets the visibility of the horizontal separators between weeks in the MonthView.
 					```
 					//Initialize
@@ -903,7 +904,7 @@
             // Month View Settings
             this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
             this.options.monthViewAgendaAppointmentScope = settings.agendaVisibilityType;
-            this.options.viewSplitOrientation = settings.viewSplitOrientation;
+            this.options.viewSplitOrientation = this._getSplitOrientation();
             this.options.monthViewHorizontalSeparatorVisibility = settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed";
             this.options.monthViewVerticalSeparatorVisibility = settings.isVerticalSeparatorVisibile ? "visible" : "collapsed";
             this.options.monthViewDayOfWeekHeaderVisibility = settings.isWeekdayVisisble ? "visible" : "collapsed";
@@ -1072,10 +1073,12 @@
             this._options.$scheduler.off("igschedulercoreappointmentclicked", $.proxy(this._onAppointmentClicked, this));
         },
         _attachDocumentEventHandlers: function () {
-            $(document).on("click", $.proxy(this._onDocumentClicked, this));
+        	$(document).on("click", $.proxy(this._onDocumentClicked, this));
+        	$(window).on("resize", $.proxy(this._onWindowResize, this));
         },
         _detachDocumentEventHandlers: function () {
-            $(document).off("click", $.proxy(this._onDocumentClicked, this));
+        	$(document).off("click", $.proxy(this._onDocumentClicked, this));
+        	$(window).off("resize", $.proxy(this._onWindowResize, this));
         },
         _onDayClicked: function (event, args) {
             if (this._options.preventDayClickedEvent) {
@@ -1161,6 +1164,31 @@
             this._options.$appointmentDialogCreateButton.hide();
             this._options.$appointmentDialog.dialog("open");
         },
+        _onWindowResize: function () {
+        	this._setSplitOrientation();
+        },
+        _setSplitOrientation: function() {
+        	var currentOrientation, newOrientation;
+
+        	currentOrientation = this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation"),
+        	newOrientation = this._getSplitOrientation();
+        	if (currentOrientation !== newOrientation) {
+        		this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation", newOrientation);
+        	}
+        },
+        _getSplitOrientation: function () {
+        	var orientation = this.options.monthViewSettings.viewSplitOrientation,
+        		containerWidth = this.element.outerWidth();
+
+        	if (orientation === "auto") {
+        		if (containerWidth < 768) {
+        			orientation = "horizontal";
+        		} else {
+        			orientation = "vertical";
+        		}
+        	}
+        	return orientation;
+		},
         _clearAppointmentDialogData: function () {
             this._options.$appointmentDialogSubject.igTextEditor("value", "");
             this._options.$appointmentDialogLocation.igTextEditor("value", "");
