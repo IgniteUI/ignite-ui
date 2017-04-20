@@ -10,17 +10,34 @@
 (function ($) {
     $.ig = $.ig || {};
 
-    if (!$.ig.Scheduler) {
-	    $.ig.Scheduler = {
+    if (!$.ig.SchedulerLocale) {
+        $.ig.SchedulerLocale = {
 		    locale: {
-		        agendaView: "Agenda",
-                monthView: "Month",
+		        agenda: "Agenda",
+		        month: "Month",
                 next: "Next",
                 previous: "Previous",
                 dateRange: "Date Range",
                 todayButton: "Today",
-                nonDivError: "igScheduler can be instantiated only on HTML DIV element."
+                nonDivError: "igScheduler can be instantiated only on HTML DIV element.",
+                createNewAppointmentDialogTitle: "Create New Appointment",
+                editAppointmentDialogTitle: "Edit Appointment",
+                appointmentDialogLocationLabel: "Location",
+                appointmentDialogFromLabel: "From",
+                appointmentDialogToLabel: "To",
+                appointmentDialogCreateButtonLabel: "Create",
+                appointmentDialogSaveButtonLabel: "Save",
+                appointmentDialogCancelButtonLabel: "Cancel",
+                appointmentDialogCreateAppointmentButtonLabel: "Create appointment",
+                dayPopoverTitle: "Create new appointment",
+                appointmentPopoverTitle: "Edit appointment",
+                appointmentPopoverOpenButtonLabel: "Open appointment",
+                appointmentPopoverDeleteButtonLabel: "Delete",
+                deleteAppointmentDialogTitle: "Delete Appointment",
+                deleteAppointmentDialogConfirmation: "Do you want to delete this appointment?",
+                deleteAppointmentDialogDeleteButtonLabel: "Delete",
+                deleteAppointmentDialogCancelButtonLabel: "Cancel"
 		    }
-	    };
+        };
     }
 })(jQuery);

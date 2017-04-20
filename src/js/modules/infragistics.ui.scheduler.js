@@ -1137,7 +1137,7 @@
             }
 
             this._clearAppointmentDialogData();
-            this._options.$appointmentDialog.dialog("option", "title", "Create New Appointment");
+            this._options.$appointmentDialog.dialog("option", "title", $.ig.SchedulerLocale.locale.createNewAppointmentDialogTitle);
             this._options.$appointmentDialogSaveButton.hide();
             this._options.$appointmentDialogCreateButton.show();
             this._options.$appointmentDialog.dialog("open");
@@ -1156,7 +1156,7 @@
             toDate = appointment.end();
             this._setAppointmentDialogFromToDates(fromDate, toDate);
             this._options.$appointmentDialogDescription.igTextEditor("value", appointment.description());
-            this._options.$appointmentDialog.dialog("option", "title", "Edit Appointment");
+            this._options.$appointmentDialog.dialog("option", "title", $.ig.SchedulerLocale.locale.editAppointmentDialogTitle);
             this._options.$appointmentDialogSaveButton.show();
             this._options.$appointmentDialogCreateButton.hide();
             this._options.$appointmentDialog.dialog("open");
@@ -1250,7 +1250,7 @@
         _renderAppointmentDialogLocation: function (container) {
             var $locationContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$locationLabel = $("<label></label>")
-					.text("Location");
+					.text($.ig.SchedulerLocale.locale.appointmentDialogLocationLabel);
 
             this._options.$appointmentDialogLocation = $("<input type='text' />")
 				.addClass(this.css.appointmentDialogLocation);
@@ -1260,14 +1260,14 @@
 				.append(this._options.$appointmentDialogLocation));
 
             this._options.$appointmentDialogLocation.igTextEditor({
-                placeHolder: "Location"
+                placeHolder: $.ig.SchedulerLocale.locale.appointmentDialogLocationLabel
             });
         },
         _renderAppointmentDialogFromDateTime: function (container) {
             var self = this,
 				$fromContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup)
 					.addClass(this.css.sideBySideGroup),
-				$fromLabel = $("<label></label>").text("From"),
+				$fromLabel = $("<label></label>").text($.ig.SchedulerLocale.locale.appointmentDialogFromLabel),
 				fromDateOptions, fromTimeOptions;
 
             this._options.$appointmentDialogFromDate = $("<input type='date' />")
@@ -1329,7 +1329,7 @@
             var self = this,
 				$toContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup)
 					.addClass(this.css.sideBySideGroup),
-				$toLabel = $("<label></label>").text("To"),
+				$toLabel = $("<label></label>").text($.ig.SchedulerLocale.locale.appointmentDialogToLabel),
 				toDateOptions, toTimeOptions;
 
             this._options.$appointmentDialogToDate = $("<input type='text' />")
@@ -1397,7 +1397,7 @@
 				.addClass(this.css.appointmentDialogCreateButton)
 				.appendTo($actionsContainer)
 				.igButton({
-				    labelText: "Create"
+				    labelText: $.ig.SchedulerLocale.locale.appointmentDialogCreateButtonLabel
 				})
 				.on("igbuttonclick", $.proxy(this._onCreateAppointmentClicked, this));
 
@@ -1405,7 +1405,7 @@
 				.addClass(this.css.appointmentDialogSaveButton)
 				.appendTo($actionsContainer)
 				.igButton({
-				    labelText: "Save"
+				    labelText: $.ig.SchedulerLocale.locale.appointmentDialogSaveButtonLabel
 				})
 				.on("igbuttonclick", $.proxy(this._onEditAppointmentClicked, this))
 
@@ -1413,7 +1413,7 @@
 				.addClass(this.css.appointmentDialogCancelButton)
 				.appendTo($actionsContainer)
 				.igButton({
-				    labelText: "Cancel"
+				    labelText: $.ig.SchedulerLocale.locale.appointmentDialogCancelButtonLabel
 				})
 				.on("igbuttonclick", $.proxy(this._onCancelAppointmentClicked, this));
 
@@ -1426,7 +1426,7 @@
 				.addClass(this.css.dayPopoverCreateButton)
 				.appendTo($dayPopoverContent)
 				.igButton({
-				    labelText: "Create appointment"
+				    labelText: $.ig.SchedulerLocale.locale.appointmentDialogCreateAppointmentButtonLabel
 				})
 				.on("igbuttonclick", $.proxy(this._onDayPopoverCreateButtonClicked, this))
 
@@ -1437,7 +1437,7 @@
 				    contentTemplate: $dayPopoverContent,
 				    headerTemplate: {
 				        closeButton: true,
-				        title: "Create new appointment"
+				        title: $.ig.SchedulerLocale.locale.dayPopoverTitle
 				    }
 				});
 
@@ -1461,7 +1461,7 @@
 				.addClass(this.css.appointmentPopoverDeleteButton)
 				.appendTo($appointmentPopoverActions)
 				.igButton({
-				    labelText: "Delete"
+				    labelText: $.ig.SchedulerLocale.locale.appointmentPopoverDeleteButtonLabel
 				})
 				.on("click", $.proxy(this._onDeleteAppointmentClicked, this));
 
@@ -1469,7 +1469,7 @@
 				.addClass(this.css.appointmentPopoverOpenButton)
 				.appendTo($appointmentPopoverActions)
 				.igButton({
-				    labelText: "Open appointment"
+				    labelText: $.ig.SchedulerLocale.locale.appointmentPopoverOpenButtonLabel
 				})
 				.on("click", $.proxy(this._onOpenAppointmentClicked, this));
 
@@ -1482,7 +1482,7 @@
 				    contentTemplate: $appointmentPopoverContent,
 				    headerTemplate: {
 				        closeButton: true,
-				        title: "Edit appointment"
+				        title: $.ig.SchedulerLocale.locale.appointmentPopoverTitle
 				    }
 				});
 
@@ -1493,7 +1493,7 @@
             var self = this, $dialogContainer = $("<div></div>"),
 				$dialogConfirmation = $("<div></div>")
 					.addClass(this.css.deleteAppointmentDialogConfirmation)
-					.text("Do you want to delete this appointment?")
+					.text($.ig.SchedulerLocale.locale.deleteAppointmentDialogConfirmation)
 					.appendTo($dialogContainer),
 				$dialogActions = $("<div></div>")
 					.addClass(this.css.deleteAppointmentDialogActions);
@@ -1502,7 +1502,7 @@
 				.addClass(this.css.deleteAppointmentDialogCancelButton)
 				.appendTo($dialogActions)
 				.igButton({
-				    labelText: "Cancel"
+				    labelText: $.ig.SchedulerLocale.locale.deleteAppointmentDialogCancelButtonLabel
 				})
 				.on("igbuttonclick", $.proxy(this._onCancelDeletingAppointmentClicked, this));
 
@@ -1510,7 +1510,7 @@
 				.addClass(this.css.deleteAppointmentDialogDeleteButton)
 				.appendTo($dialogActions)
 				.igButton({
-				    labelText: "Delete"
+				    labelText: $.ig.SchedulerLocale.locale.deleteAppointmentDialogDeleteButtonLabel
 				})
 				.on("igbuttonclick", $.proxy(this._onConfirmDeletingAppointmentClicked, this));
 
@@ -1520,7 +1520,7 @@
 				.appendTo(this.element)
 				.dialog({
 				    autoOpen: false,
-				    title: "Delete Appointment",
+				    title: $.ig.SchedulerLocale.locale.deleteAppointmentDialogTitle,
 				    modal: true,
 				    width: "500px",
 				    resizable: false
