@@ -898,8 +898,8 @@
             this.options.monthViewNameHeaderVisibility = "collapsed";
 
             // Agenda View Settings
-            this.options.AgendaViewMinimumDate = selDate;
-            this.options.AgendaViewMaximumDate = new $.ig.Date.prototype.addDays(selDate, interval);
+            this.options.agendaViewMinimumDate = selDate;
+            this.options.agendaViewMaximumDate = new $.ig.Date.prototype.addDays(selDate, interval);
 
             // Month View Settings
             this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
@@ -944,7 +944,7 @@
                     this._options.$scheduler.igSchedulerCore("option", "viewMode", "monthView");
                     this.options.viewMode = "monthView";
                     this._options.$calendar.datepicker("option", "dateFormat", this._options.monthFormat);
-                    var minDate = this._options.$scheduler.igSchedulerCore("option", "AgendaViewMinimumDate");
+                    var minDate = this._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate");
                     this._selectDate(minDate);
                     this._options.$calendar.datepicker("hide");
                     this._options.$dateRangeButton.removeClass(this.css.dateRangeButton);
@@ -979,7 +979,7 @@
 
             } else {
                 agendaRange = this.options.agendaViewSettings.dateRangeInterval;
-                startAgendaRangeDate = this._options.$scheduler.igSchedulerCore("option", "AgendaViewMinimumDate");
+                startAgendaRangeDate = this._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate");
                 startAgendaRangeDate = new Date(startAgendaRangeDate.getFullYear(), startAgendaRangeDate.getMonth(),
 					startAgendaRangeDate.getDate() + delta * agendaRange);
                 noCancel = this._triggerAgendaRangeChanging(event, startAgendaRangeDate);
@@ -1007,8 +1007,8 @@
             this._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", date);
             this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", date);
 
-            this._setOption("AgendaViewMinimumDate", date);
-            this._setOption("AgendaViewMaximumDate", new $.ig.Date.prototype.addDays(date,
+            this._setOption("agendaViewMinimumDate", date);
+            this._setOption("agendaViewMaximumDate", new $.ig.Date.prototype.addDays(date,
 					this.options.agendaViewSettings.dateRangeInterval));
         },
         _attachEventHandlers: function () {
