@@ -2193,14 +2193,17 @@
 			}
 		},
 		_setGroupByAreaVisibility: function (groupByAreaVisibility) {
-			var groupby = this, $footer,
+			var groupby = this, $footer, caption,
 				groupbyarea = $("#" + this.grid.element.attr("id") + "_groupbyarea"),
 				init = this.grid._initialized,
 				$cntnr = this.grid.container();
 			/* M.H. 31 May 2014 Fix for bug #172881: When groupByAreaVisibility ="hidden" the openGroupByDialog API method is not working */
 			groupbyarea.remove();
 			if (groupByAreaVisibility === "top") {
-				groupbyarea = $("<div></div>").prependTo($cntnr);
+				caption = this.grid._caption();
+				groupbyarea = caption.length ?
+								$("<div></div>").insertAfter(caption) :
+								$("<div></div>").prependTo($cntnr);
 			} else if (groupByAreaVisibility === "bottom") {
 				/*Fixes for bugs 223077, 223073*/
 				/* M.H. 5 Aug 2016 Fix for bug 223073: igGroupBy.groupByAreaVisibility = "bottom" is not consistent when set at runtime and Paging is enabled */

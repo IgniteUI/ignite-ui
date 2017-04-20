@@ -1402,14 +1402,18 @@
 			}
 		},
 		_gridRendered: function (gridContainer) {
-			var self = this;
+			var self = this, caption = this.grid._caption();
 			/* L.A. 19 February 2013 - Fixing bug #124252 */
 			/* When the height is fixed and pageSizeDropDownLocation is inpager the footer and the next element in DOM are overlapped */
 			if (this.options.showPageSizeDropDown === true &&
 				this.options.pageSizeDropDownLocation === "above" &&
 				!this._pageSizeDropDownRendered) {
 				/* the second arg means prepend not append if it is true */
-				self._renderPageSizeDropDown(gridContainer, true);
+				if (caption.length) {
+					self._renderPageSizeDropDown(caption, null, true);
+				} else {
+					self._renderPageSizeDropDown(gridContainer, true);
+				}
 			}
 			if (this.grid.options.autoAdjustHeight) {
 				this.grid._initializeHeights();
@@ -1419,7 +1423,7 @@
 			/* M.H. 10 June 2014 Fix for bug #173280: In Metro theme when caption is enabled the headers, caption and add new row do not extend across whole grid in IE 8+. */
 			if (this.grid.options.caption !== null &&
 				!($.ig.util.isIE && $.ig.util.browserVersion >= 8)) {
-				this.grid._caption().removeClass("ui-corner-top");
+				caption.removeClass("ui-corner-top");
 			}
 		},
 		_rowDeleted: function () {
@@ -2073,17 +2077,21 @@
 				});
 			}
 		},
-		_renderPageSizeDropDown: function (parent, prepend) {
+		_renderPageSizeDropDown: function (parent, prepend, insertAfter) {
 			/* render label here */
 			var i, ps, editorId = this.grid.id() + "_editor",
 				cClass, items, self = this, edtrOpts, kbrdNavEvents;
 			cClass = this.options.pageSizeDropDownLocation === "above" ?
 							this.css.pageSizeDropDownContainerAbove :
 							this.css.pageSizeDropDownContainer;
-			if (prepend) {
-				parent = $("<div></div>").prependTo(parent).addClass(cClass);
+			if (insertAfter) {
+				parent = $("<div></div>").insertAfter(parent).addClass(cClass);
 			} else {
-				parent = $("<div></div>").appendTo(parent).addClass(cClass);
+				if (prepend) {
+					parent = $("<div></div>").prependTo(parent).addClass(cClass);
+				} else {
+					parent = $("<div></div>").appendTo(parent).addClass(cClass);
+				}
 			}
 			parent.attr("title", this.options.pageSizeDropDownTooltip);
 			parent = $("<div></div>").appendTo(parent).addClass(this.css.pagingResults);

@@ -27,9 +27,7 @@
 			}
 			defaultOptions = {
 				autoGenerateColumns: false,
-				jQueryTemplating: false,
-				//caption: "<strong>Chalgatube</strong>",
-				caption: "<strong>Test</strong><br />a",
+				caption: "<strong>Products</strong><br />Product details",
 				columns: [
 					{ headerText: "Product ID", key: "ProductID", width: "200px", dataType: "string" },
 					{ headerText: "Units in Stock", key: "UnitsInStock", width: "250px", dataType: "number" },
@@ -38,13 +36,14 @@
 				],
 				dataSource: data,
 				width: 300,
-				height: 400
+				height: 300
 			};
 
 			/* with fixed headers */
 			options = $.extend({}, defaultOptions, {
 				fixedHeaders: true,
-				dataSource: data
+				dataSource: data,
+				width: 300
 			});
 			$("#grid_fixed_headers").igGrid(options);
 			
@@ -55,11 +54,13 @@
 			$("#grid_without_fixed_headers").igGrid(options);
 			/* virtual grid */
 			options = $.extend({}, defaultOptions, {
-				rowVirtualization: true,
-				virtualizationMode: "continuous",
+				//rowVirtualization: true,
+				//virtualizationMode: "continuous",
+				height: 500,
+				width: 500,
 				features: [
 					{
-						//name: "Paging"
+						name: "Paging"
 					},
 					{
 						name: "GroupBy"
@@ -77,7 +78,7 @@
 	<h1>Grid without fixed headers</h1>
 	<table id="grid_without_fixed_headers"></table>
 	<hr />
-	<h1>Virtual grid</h1>
+	<h1>Grid with paging and groupby</h1>
 	<table id="grid_virtual"></table>
 </body>
 </html>
