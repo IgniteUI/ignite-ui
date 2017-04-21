@@ -273,8 +273,22 @@
 input.ui-igscheduler-appointment-popover-delete-button {
   margin: 10px 0; }
 
+.ui-igscheduler-appointment-dialog-cancel-button {
+  margin-left: 10px; }
+
 input.ui-igscheduler-appointment-popover-delete-button,
 input.ui-igscheduler-appointment-popover-open-button {
   display: block;
   width: 100%;
   font-size: 14px !important; }
+
+.ui-igscheduler-delete-appotinemtn-dialog-confirmation,
+.ui-igscheduler-delete-appointment-dialog-actions {
+  text-align: center; }
+
+.ui-igscheduler-delete-appotinemtn-dialog-confirmation {
+  margin: 10px 0 15px 0;
+  color: #ea4d4d; }
+
+.ui-igscheduler-delete-appointment-dialog-actions input {
+  margin-right: 10px; }
