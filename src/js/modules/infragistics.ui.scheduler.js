@@ -533,14 +533,6 @@
 				eventArgument="ui.newAgendaRangeStartDate" argType="object" Gets a reference to the newly AgendaView start date.
 			*/
             agendaRangeChanged: "agendaRangeChanged",
-            /* Fired before closing dialog window for adding/editing appointment */
-            appointmentClosing: "appointmentClosing",
-            /* Fired after closing dialog window for adding/editing appointment */
-            appointmentClosed: "appointmentClosed",
-            /* Fired before opening dialog window for adding/editing appointment */
-            appointmentOpening: "appointmentOpening",
-            /* Fired after opening dialog window for adding/editing appointment */
-            appointmentOpened: "appointmentOpened",
             /* cancel="true" Fired before the scheduler is bound to the data source.
 			```
 				//Bind
@@ -720,7 +712,21 @@
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
 				eventArgument="ui.newSelectedView" argType="string" Gets a reference to the newly selected view.
 			 */
-            viewChanged: "viewChanged"
+            viewChanged: "viewChanged",
+        	/* Fired before opening dialog window for adding/editing appointment */
+            appointmentDialogOpening: "appointmentDialogOpening",
+        	/* Fired after opening dialog window for adding/editing appointment */
+            appointmentDialogOpened: "appointmentDialogOpened",
+        	/* Fired before closing dialog window for adding/editing appointment */
+            appointmentDialogClosing: "appointmentDialogClosing",
+        	/* Fired after closing dialog window for adding/editing appointment */
+            appointmentDialogClosed: "appointmentDialogClosed",
+            appointmentCreating: "appointmentCreating",
+            appointmentCreated: "appointmentCreated",
+            appointmentDeleting: "appointmentDeleting",
+			appointmentDeleted: "appointmentDeleting",
+			appointmentEditing: "appointmentEditing",
+			appointmentEdited: "appointmentEdited"
         },
         _createWidget: function (options) {
             this._options = {
@@ -1162,34 +1168,45 @@
             this._options.$calendar.datepicker("setDate", newSelectedDay);
         },
         _openAppointmentDialogForCreating: function () {
+        	var noCancel = undefined;
+
             if (this._options.$appointmentDialog === undefined) {
                 this._renderAppointmentDialog();
             }
 
-            this._clearAppointmentDialogData();
-            this._options.$appointmentDialog.dialog("option", "title", $.ig.SchedulerLocale.locale.createNewAppointmentDialogTitle);
-            this._options.$appointmentDialogSaveButton.hide();
-            this._options.$appointmentDialogCreateButton.show();
-            this._options.$appointmentDialog.dialog("open");
+            noCancel = this._triggerAppointmentDialogOpening(true);
+            if (noCancel) {
+            	this._options.currentAppointment = undefined;
+            	this._clearAppointmentDialogData();
+            	this._options.$appointmentDialog.dialog("option", "title", $.ig.SchedulerLocale.locale.createNewAppointmentDialogTitle);
+            	this._options.$appointmentDialogSaveButton.hide();
+            	this._options.$appointmentDialogCreateButton.show();
+            	this._options.$appointmentDialog.dialog("open");
+            	this._triggerAppointmentDialogOpened(true);
+            }
         },
         _openAppointmentDialogForEditing: function () {
-            var appointment, fromDate, toDate;
+        	var appointment, fromDate, toDate, noCancel;
             if (this._options.$appointmentDialog === undefined) {
                 this._renderAppointmentDialog();
             }
 
-            appointment = this._options.currentAppointment;
-            this._clearAppointmentDialogData();
-            this._options.$appointmentDialogSubject.igTextEditor("value", appointment.subject());
-            this._options.$appointmentDialogLocation.igTextEditor("value", appointment.location());
-            fromDate = appointment.start();
-            toDate = appointment.end();
-            this._setAppointmentDialogFromToDates(fromDate, toDate);
-            this._options.$appointmentDialogDescription.igTextEditor("value", appointment.description());
-            this._options.$appointmentDialog.dialog("option", "title", $.ig.SchedulerLocale.locale.editAppointmentDialogTitle);
-            this._options.$appointmentDialogSaveButton.show();
-            this._options.$appointmentDialogCreateButton.hide();
-            this._options.$appointmentDialog.dialog("open");
+            noCancel = this._triggerAppointmentDialogOpening(false);
+            if (noCancel) {
+            	appointment = this._options.currentAppointment;
+            	this._clearAppointmentDialogData();
+            	this._options.$appointmentDialogSubject.igTextEditor("value", appointment.subject());
+            	this._options.$appointmentDialogLocation.igTextEditor("value", appointment.location());
+            	fromDate = appointment.start();
+            	toDate = appointment.end();
+            	this._setAppointmentDialogFromToDates(fromDate, toDate);
+            	this._options.$appointmentDialogDescription.igTextEditor("value", appointment.description());
+            	this._options.$appointmentDialog.dialog("option", "title", $.ig.SchedulerLocale.locale.editAppointmentDialogTitle);
+            	this._options.$appointmentDialogSaveButton.show();
+            	this._options.$appointmentDialogCreateButton.hide();
+            	this._options.$appointmentDialog.dialog("open");
+            	this._triggerAppointmentDialogOpened(false);
+            }
         },
         _onWindowResize: function () {
         	this._setSplitOrientation();
@@ -1284,8 +1301,18 @@
 				        self._renderAppointmentDialogActions($appointmentDialogForm);
 				        self._initializeAppointmentDialogFieldsValidator($appointmentDialogForm);
 				    },
-				    close: function(evt) {
-				        $(evt.target).igValidator("hide");
+				    beforeClose: function () {
+				    	var isAppointmentNew = self._options.currentAppointment ? false : true,
+							noCancel = self._triggerAppointmentDialogClosing(isAppointmentNew);
+				    	if (noCancel) {
+				    		self._options.$appointmentDialog.igValidator("hide");
+				    	} else {
+				    		return false;
+				    	}
+				    },
+				    close: function () {
+				    	var isAppointmentNew = self._options.currentAppointment ? false : true;
+				    	self._triggerAppointmentDialogClosed(isAppointmentNew);
 				    }
 				});
         },
@@ -1648,9 +1675,8 @@
             this._openAppointmentDialogForEditing();
         },
         _onCancelAppointmentClicked: function (event) {
-            event.preventDefault();
-            debugger;
-            this._options.$appointmentDialog.dialog("close");
+        	event.preventDefault();
+        	this._options.$appointmentDialog.dialog("close");
         },
         _getAppointmentFromDialog: function () {
             var fromDateValue = this._options.$appointmentDialogFromDate.igDatePicker("value"),
@@ -1851,33 +1877,41 @@
             this._trigger(this.events.agendaRangeChanged, event, args);
 
         },
-        _triggerAppointmentOpening: function (event) {
+        _triggerAppointmentDialogOpening: function (isAppointmentNew) {
             var args = {
                 owner: this,
-                element: event.target
+                element: this._options.$appointmentDialog,
+                isAppointmentNew: isAppointmentNew
             };
-            return this._trigger(this.events.appointmentOpening, event, args)
+
+            return this._trigger(this.events.appointmentDialogOpening, null, args)
         },
-        _triggerAppointmentOpened: function (event) {
+        _triggerAppointmentDialogOpened: function (isAppointmentNew) {
             var args = {
                 owner: this,
-                element: event.target
+                element: this._options.$appointmentDialog,
+                isAppointmentNew: isAppointmentNew
             };
-            this._trigger(this.events.appointmentOpened, event, args);
+
+            this._trigger(this.events.appointmentDialogOpened, null, args);
         },
-        _triggerAppointmentClosing: function (event) {
+        _triggerAppointmentDialogClosing: function (isAppointmentNew) {
             var args = {
                 owner: this,
-                element: event.target
+                element: this._options.$appointmentDialog,
+                isAppointmentNew: isAppointmentNew
             };
-            return this._trigger(this.events.appointmentClosing, event, args);
+
+            return this._trigger(this.events.appointmentDialogClosing, null, args);
         },
-        _triggerAppointmentClosed: function (event) {
+        _triggerAppointmentDialogClosed: function (isAppointmentNew) {
             var args = {
                 owner: this,
-                element: event.target
+                element: this._options.$appointmentDialog,
+                isAppointmentNew: isAppointmentNew
             };
-            this._trigger(this.events.appointmentClosed, event, args);
+
+            this._trigger(this.events.appointmentDialogClosed, null, args);
         },
         _setOption: function (key, value, checkPrev) {
             switch (key) {
@@ -2040,7 +2074,6 @@
             this._options.$appointmentDialogSaveButton.igButton("destroy");
             this._options.$appointmentDialogCancelButton.igButton("destroy");
             this._options.$appointmentDialog.dialog("destroy");
-            debugger;
             this._options.$appointmentDialog.igValidator("destroy");
         },
         destroy: function () {
