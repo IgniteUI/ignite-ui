@@ -917,8 +917,6 @@
 				settings = this.options.monthViewSettings,
 				orientation = this._getSplitOrientation();
 
-            this.options.monthViewSelectedDate = selDate;
-
             // Fixed options
             this.options.width = "100%";
             this.options.height = "100%";
@@ -931,7 +929,7 @@
 
             // Month View Settings
             this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
-            this.options.monthViewAgendaAppointmentScope = settings.agendaVisibilityType;
+            this.options.agendaAppointmentScope = settings.agendaVisibilityType;
             this.options.viewSplitOrientation = orientation;
             this.options.monthViewDayContentDisplayMode = (orientation === "vertical") ? "activitySubject" : "squareIndicator";
             this.options.monthViewHorizontalSeparatorVisibility = settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed";
@@ -986,7 +984,7 @@
                     this._options.$scheduler.igSchedulerCore("option", "viewMode", "agendaView");
                     this.options.viewMode = "agendaView";
                     this._options.$calendar.datepicker("option", "dateFormat", this._options.agendaFormat);
-                    this._selectDate(this._options.$scheduler.igSchedulerCore("option", "monthViewSelectedDate"));
+                    this._selectDate(this._options.$scheduler.igSchedulerCore("option", "selectedDate"));
                     this._options.$dateRangeButton.removeClass(this.css.disabledDateRangeButton);
                     this._options.$dateRangeButton.addClass(this.css.dateRangeButton);
                     this._options.$agendaViewButton.addClass(this.css.selectedTab);
@@ -997,7 +995,7 @@
         _changeTimePeriod: function (date, delta) {
             if (this._options.$scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
                 var newDate, startAgendaRangeDate, agendaRange, noCancel;
-                newDate = new Date(this._options.$scheduler.igSchedulerCore("option", "monthViewSelectedDate"));
+                newDate = new Date(this._options.$scheduler.igSchedulerCore("option", "selectedDate"));
                 newDate.setMonth(newDate.getMonth() + delta);
                 noCancel = this._triggerMonthChanging(event, newDate);
 
@@ -1021,7 +1019,7 @@
 
         },
         _selectDate: function (date) {
-        	var monthDate = this._options.$scheduler.igSchedulerCore("option", "monthViewSelectedDate");
+        	var monthDate = this._options.$scheduler.igSchedulerCore("option", "selectedDate");
 
             if (this.options.selectedDate !== date) {
                 this.options.selectedDate = date;
@@ -1031,7 +1029,7 @@
                 this._options.$calendar.datepicker("setDate", date);
             }
             if (monthDate.getTime() !== date.getTime()) {
-            	this._setOption("monthViewSelectedDate", date);
+            	this._options.$scheduler.igSchedulerCore("option", "selectedDate", date);
             }
             this._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", date);
             this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", date);
@@ -1091,13 +1089,13 @@
         },
         _attachSchedulerEventHandlers: function () {
             this._options.$scheduler.on("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
-            this._options.$scheduler.on("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
+            this._options.$scheduler.on("igschedulercoreselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
             this._options.$scheduler.on("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
             this._options.$scheduler.on("igschedulercoreappointmentclicked", $.proxy(this._onAppointmentClicked, this));
         },
         _detachSchedulerEventHandlers: function () {
             this._options.$scheduler.off("igschedulercoredayclicked", $.proxy(this._onDayClicked, this));
-            this._options.$scheduler.off("igschedulercoremonthviewselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
+            this._options.$scheduler.off("igschedulercoreselecteddatechanged", $.proxy(this._onMonthViewSelectedDateChanged, this));
             this._options.$scheduler.off("igschedulercoreappointmentselected", $.proxy(this._onAppointmentSelected, this));
             this._options.$scheduler.off("igschedulercoreappointmentclicked", $.proxy(this._onAppointmentClicked, this));
         },
