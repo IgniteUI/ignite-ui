@@ -206,7 +206,7 @@
 				```
 			*/
             monthViewSettings: {
-            	/* type="string" Gets/Sets the type of content displayed in a MonthView day.
+                /* type="string" Gets/Sets the type of content displayed in a MonthView day.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -227,8 +227,8 @@
 				squareIndicator type="string" Indicates that a square indicator should be displayed.
 				activitySubject type="string" Indicates that the subject should be displayed.
 				*/
-				appointmentMode: "auto",
-				/* type="bool" Gets/Sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.
+                appointmentMode: "auto",
+                /* type="bool" Gets/Sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -785,6 +785,7 @@
             $.Widget.prototype._createWidget.apply(this, arguments);
         },
         _create: function () {
+            this._setOption("dataSource", this.options.dataSource);
             this._saveInitialState();
             this._render();
         },
@@ -1025,7 +1026,7 @@
 
         },
         _selectDate: function (date) {
-        	var monthDate = this._options.$scheduler.igSchedulerCore("option", "selectedDate");
+            var monthDate = this._options.$scheduler.igSchedulerCore("option", "selectedDate");
 
             if (this.options.selectedDate !== date) {
                 this.options.selectedDate = date;
@@ -1035,7 +1036,7 @@
                 this._options.$calendar.datepicker("setDate", date);
             }
             if (monthDate.getTime() !== date.getTime()) {
-            	this._options.$scheduler.igSchedulerCore("option", "selectedDate", date);
+                this._options.$scheduler.igSchedulerCore("option", "selectedDate", date);
             }
             this._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", date);
             this._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", date);
@@ -1106,12 +1107,12 @@
             this._options.$scheduler.off("igschedulercoreappointmentclicked", $.proxy(this._onAppointmentClicked, this));
         },
         _attachDocumentEventHandlers: function () {
-        	$(document).on("click", $.proxy(this._onDocumentClicked, this));
-        	$(window).on("resize", $.proxy(this._onWindowResize, this));
+            $(document).on("click", $.proxy(this._onDocumentClicked, this));
+            $(window).on("resize", $.proxy(this._onWindowResize, this));
         },
         _detachDocumentEventHandlers: function () {
-        	$(document).off("click", $.proxy(this._onDocumentClicked, this));
-        	$(window).off("resize", $.proxy(this._onWindowResize, this));
+            $(document).off("click", $.proxy(this._onDocumentClicked, this));
+            $(window).off("resize", $.proxy(this._onWindowResize, this));
         },
         _onDayClicked: function (event, args) {
             if (this._options.preventDayClickedEvent) {
@@ -1209,32 +1210,32 @@
             }
         },
         _onWindowResize: function () {
-        	this._setSplitOrientation();
+            this._setSplitOrientation();
         },
-        _setSplitOrientation: function() {
-        	var currentOrientation, newOrientation;
+        _setSplitOrientation: function () {
+            var currentOrientation, newOrientation;
 
-        	currentOrientation = this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation"),
+            currentOrientation = this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation"),
         	newOrientation = this._getSplitOrientation();
-        	if (currentOrientation !== newOrientation) {
-        		this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation", newOrientation);
-        		this._options.$scheduler.igSchedulerCore("option", "monthViewDayContentDisplayMode",
+            if (currentOrientation !== newOrientation) {
+                this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation", newOrientation);
+                this._options.$scheduler.igSchedulerCore("option", "monthViewDayContentDisplayMode",
 					(newOrientation === "vertical") ? "activitySubject" : "squareIndicator");
-        	}
+            }
         },
         _getSplitOrientation: function () {
-        	var orientation = this.options.monthViewSettings.viewSplitOrientation,
+            var orientation = this.options.monthViewSettings.viewSplitOrientation,
         		containerWidth = this.element.outerWidth();
 
-        	if (orientation === "auto") {
-        		if (containerWidth < 768) {
-        			orientation = "horizontal";
-        		} else {
-        			orientation = "vertical";
-        		}
-        	}
-        	return orientation;
-		},
+            if (orientation === "auto") {
+                if (containerWidth < 768) {
+                    orientation = "horizontal";
+                } else {
+                    orientation = "vertical";
+                }
+            }
+            return orientation;
+        },
         _clearAppointmentDialogData: function () {
             this._options.$appointmentDialogSubject.igTextEditor("value", "");
             this._options.$appointmentDialogLocation.igTextEditor("value", "");
@@ -1392,8 +1393,8 @@
             fromTimeOptions = $.extend({}, {
                 valueChanged: function (evt, ui) {
                     var fromDate, toDate;
-                    
-                    if (typeof(ui.originalValue) == "string") {
+
+                    if (typeof (ui.originalValue) == "string") {
                         ui.originalValue = new Date(ui.originalValue);
                     }
 
@@ -1612,9 +1613,22 @@
         },
         _initializeAppointmentDialogFieldsValidator: function (container) {
             container.igValidator({
+                //onblur: false,
+                onchange: true,
+                //messageTarget: "#message",
+                notificationOptions: {
+                    //mode: "popover",
+                    //direction: "bottom",
+
+                },
+                errorShowing: function (evt, ui) {
+                    //return false;
+                },
+                errorMessage: "",
                 fields: [{
                     selector: this._options.$appointmentDialogSubject,
-                    required: true
+                    required: true,
+                    errorMessage: null,
                 }, {
                     selector: this._options.$appointmentDialogFromDate,
                     required: true
@@ -1927,6 +1941,9 @@
                 case "monthViewSettings":
                     this._setMonthViewSettings(value);
                     break;
+                case "dataSource":
+                    this._setDataSource(value);
+                    break;;
                 default:
                     this._options.$scheduler.igSchedulerCore("option", key, value);
             }
@@ -1976,6 +1993,72 @@
                         break;
                 }
             }
+        },
+        _setDataSource: function (igDataSource) {
+            igDataSource.dataBind();
+
+            var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
+
+            scheduleListDataSource.resourceItemsSource([
+                {
+                    id: "grape",
+                    displayName: $.ig.SchedulerLocale.locale.appointmentIndicatorGrapeColor,
+                    colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.grape
+                },
+                {
+                    id: "lime",
+                    displayName: $.ig.SchedulerLocale.locale.appointmentIndicatorLimeColor,
+                    colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.lime
+                },
+                {
+                    id: "fuchsia",
+                    displayName: $.ig.SchedulerLocale.locale.appointmentIndicatorFuchsiaColor,
+                    colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.fuchsia
+                },
+                {
+                    id: "sunflower",
+                    displayName: $.ig.SchedulerLocale.locale.appointmentIndicatorSunflowerColor,
+                    colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.sunflower
+                },
+                {
+                    id: "pumpkin",
+                    displayName: $.ig.SchedulerLocale.locale.appointmentIndicatorPumpkinColor,
+                    colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.pumpkin
+                },
+                {
+                    id: "teal",
+                    displayName: $.ig.SchedulerLocale.locale.appointmentIndicatorTealColor,
+                    colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.teal
+                },
+                {
+                    id: "leafy",
+                    displayName: $.ig.SchedulerLocale.locale.appointmentIndicatorLeafyColor,
+                    colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.leafy
+                },
+                {
+                    id: "indigo",
+                    displayName: $.ig.SchedulerLocale.locale.appointmentIndicatorIndigoColor,
+                    colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.indigo
+                },
+                {
+                    id: "skye",
+                    displayName: $.ig.SchedulerLocale.locale.appointmentIndicatorSkyeColor,
+                    colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.skye
+                },
+                {
+                    id: "strawberry",
+                    displayName: $.ig.SchedulerLocale.locale.appointmentIndicatorStrawberryColor,
+                    colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.strawberry
+                },
+                {
+                    id: "chocolate",
+                    displayName: $.ig.SchedulerLocale.locale.appointmentIndicatorChocolateColor,
+                    colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.chocolate
+                }
+            ]);
+            
+            scheduleListDataSource.appointmentItemsSource(igDataSource);
+            this.options.dataSource = scheduleListDataSource;
         },
         _saveInitialState: function () {
             var index, element = this.element[0], attr;
