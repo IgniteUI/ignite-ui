@@ -259,17 +259,21 @@
     </method>
     <method name="dataAt">
       <description>
-        <en />
-        <ja />
+        <en>
+          Searches the hierarchial data based on the path of ids and layouts. Returns the data for the child from the related layout.
+        </en>
+        <ja>
+          Searches the hierarchial data based on the path of ids and layouts. Returns the data for the child from the related layout.
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
-      <param name="path" type="object" optional="false">
-        <en />
-        <ja />
+      <param name="path" type="string" optional="false">
+        <en>			path - a string that lists the expanded records' keys in the format "pk:value", separted via the specified pathSeparator, for example: "ID:0/ID:1".</en>
+        <ja>			path - a string that lists the expanded records' keys in the format "pk:value", separted via the specified pathSeparator, for example: "ID:0/ID:1".</ja>
       </param>
       <param name="keyspath" type="object" optional="false">
-        <en />
-        <ja />
+        <en>			keyspath - a string that lists the parent layouts hierarchy, for example: "Layout1/Layout2".</en>
+        <ja>			keyspath - a string that lists the parent layouts hierarchy, for example: "Layout1/Layout2".</ja>
       </param>
     </method>
     <method name="deleteRow">

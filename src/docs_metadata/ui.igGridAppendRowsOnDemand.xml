@@ -347,9 +347,86 @@
   <events>
     <event name="rowsRequested" cancel="false">
       <description>
-        <en>Event fired after the requested rows are returned from the remote endpoint, but before grid data rebinds<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridAppendRowsOnDemand.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.chunkIndex to get current chunk index.<![CDATA[<br/>]]>			Use ui.chunkSize to get chunk size.<![CDATA[<br/>]]>			Use ui.rows to get requested rows.</en>
-        <ja>要求された行がリモート エンドポイントから返された後で、グリッドがデータ バインドする前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridAppendRowsOnDemand への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.chunkIndex を使用して、現在の部分のインデックスを取得します。<![CDATA[<br/>]]>			ui.chunkSize を使用して、部分サイズを取得します。<![CDATA[<br/>]]>			ui.rows を使用して、要求された行を取得します。</ja>
+        <en>Event fired after the requested rows are returned from the remote endpoint, but before grid data rebinds.</en>
+        <ja>要求された行がリモート エンドポイントから返された後で、グリッドがデータ バインドする前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to igGridAppendRowsOnDemand.</en>
+                <ja>igGridAppendRowsOnDemand への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to igGrid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="chunkIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the next chunk index.</en>
+                <ja>次の部分のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="chunkSize">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the chunk size.</en>
+                <ja>部分サイズを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rows">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets the requested rows.</en>
+                <ja>要求された行を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridappendrowsondemandrowsrequested", function (evt, ui) {
@@ -383,9 +460,76 @@
     </event>
     <event name="rowsRequesting" cancel="true">
       <description>
-        <en>Event fired before the rows are requested from the remote endpoint.<![CDATA[<br/>]]>			Return false in order to cancel requesting of rows.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridAppendRowsOnDemand.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.chunkIndex to get next chunk index.<![CDATA[<br/>]]>			Use ui.chunkSize to get chunk size.</en>
-        <ja>行がリモート エンドポイントから要求される前に発生するイベント。<![CDATA[<br/>]]>			行の要求をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridAppendRowsOnDemand への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.chunkIndex を使用して、次の部分のインデックスを取得します。<![CDATA[<br/>]]>			ui.chunkSize を使用して、部分サイズを取得します。</ja>
+        <en>Event fired before the rows are requested from the remote endpoint.<![CDATA[<br/>]]>			Return false in order to cancel requesting of rows.</en>
+        <ja>行がリモート エンドポイントから要求される前に発生するイベント。<![CDATA[<br/>]]>			行の要求をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to igGridAppendRowsOnDemand.</en>
+                <ja>igGridAppendRowsOnDemand への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to igGrid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="chunkIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the next chunk index.</en>
+                <ja>次の部分のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="chunkSize">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the chunk size.</en>
+                <ja>部分サイズを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridappendrowsondemandrowsrequesting", function (evt, ui) {

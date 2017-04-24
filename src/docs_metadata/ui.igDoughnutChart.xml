@@ -419,8 +419,8 @@ $(".selector").igDoughnutChart("option", "responseTotalRecCountKey", "total");
       <children>
         <option name="brushes" type="object" defValue="null">
           <description>
-            <en>Gets or sets the Brushes property.<![CDATA[<br/>]]>	The brushes property defines the palette from which automatically assigned slice brushes are selected.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
-            <ja>Brushes プロパティを取得または設定します。<![CDATA[<br/>]]>	ブラシ プロパティは自動的に割り当てられるブラシを選択するパレットを定義します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+            <en>Gets or sets the palette of brushes to use for coloring the slices.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+            <ja>スライスの色設定に使用するブラシのパレットを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
           </description>
           <codeSamples><![CDATA[ 
         // Initialize
@@ -571,7 +571,7 @@ $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", itemsSource:
         </option>
         <option name="labelExtent" type="number" defValue="10">
           <description>
-            <en>Gets or sets the pixel amount, by which the labels are offset from the edge of the slices.</en>
+            <en>Gets or sets the pixel amount by which the labels are offset from the edge of the slices.</en>
             <ja>スライスの端からラベルをオフセットするピクセル量を取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
@@ -965,8 +965,8 @@ var style = {
         </option>
         <option name="outlines" type="object" defValue="null">
           <description>
-            <en>Gets or sets the Outlines property.<![CDATA[<br/>]]>	The Outlines property defines the palette from which automatically assigned slice outlines are selected.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
-            <ja>Outlines プロパティを取得または設定します。<![CDATA[<br/>]]>	Outline プロパティは自動的に割り当てられるスライス アウトラインを選択するパレットを定義します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+            <en>Gets or sets the palette of brushes to use for outlines on the slices.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+            <ja>スライスのアウトラインに使用するブラシのパレットを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
           </description>
           <codeSamples><![CDATA[ 
         // Initialize
@@ -1635,14 +1635,20 @@ var chart = $(".selector").igDoughnutChart("chart");
         <ja>			ポイントの x および y 座標を指定する JavaScript オブジェクト。</ja>
       </returns>
     </method>
-    <method name="getData" inherited="true">
+    <method name="getData">
       <description>
-        <en>Get reference of actual data used by chart.</en>
+        <en>Returns data source of the series.</en>
         <ja>チャートに使用される実際のデータへの参照を取得します。</ja>
       </description>
       <codeSamples><![CDATA[ var data = $(".selector").igDoughnutChart("getData"); ]]></codeSamples>
-      <returns returnType="array">
-        <en>				Returns null or reference to data.</en>
+      <param name="series" type="string" optional="false">
+        <en>				Optional. The series name. If not provided an array of series data sources is returned.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="object">
+        <en>				Data source for the specified series or array of all series sources if the parameter is omitted.</en>
         <ja>				null またはデータへの参照を返します。</ja>
       </returns>
     </method>

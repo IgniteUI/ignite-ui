@@ -88,65 +88,508 @@
   <events>
     <event name="buttonCancelClick" cancel="true">
       <description>
-        <en>Event fired when the button Cancel is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
-        <ja>[キャンセル] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+        <en>Event fired when the button Cancel is clicked.</en>
+        <ja>[キャンセル] ボタンをクリックしたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridModalDialog widget.</en>
+                <ja>igGridModalDialog ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igGridModalDialog element.</en>
+                <ja>igGridModalDialog 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="buttonOKClick" cancel="true">
       <description>
-        <en>Event fired when the button OK/Apply is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
-        <ja>[OK]/[適用] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+        <en>Event fired when the button OK/Apply is clicked.</en>
+        <ja>[OK]/[適用] ボタンをクリックしたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridModalDialog widget.</en>
+                <ja>igGridModalDialog ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igGridModalDialog element.</en>
+                <ja>igGridModalDialog 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogClosed" cancel="false">
       <description>
-        <en>Event fired after the modal dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
-        <ja>モーダル ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+        <en>Event fired after the modal dialog has been closed.</en>
+        <ja>モーダル ダイアログが閉じた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridModalDialog widget.</en>
+                <ja>igGridModalDialog ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igGridModalDialog element.</en>
+                <ja>igGridModalDialog 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogClosing" cancel="true">
       <description>
-        <en>Event fired before the modal dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
-        <ja>モーダル ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+        <en>Event fired before the modal dialog is closed.</en>
+        <ja>モーダル ダイアログが閉じる前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridModalDialog widget.</en>
+                <ja>igGridModalDialog ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igGridModalDialog element.</en>
+                <ja>igGridModalDialog 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendered" cancel="false">
       <description>
-        <en>Event fired after the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
-        <ja>モーダル ダイアログのコンテンツが描画された後に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+        <en>Event fired after the contents of the modal dialog are rendered.</en>
+        <ja>モーダル ダイアログのコンテンツが描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridModalDialog widget.</en>
+                <ja>igGridModalDialog ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igGridModalDialog element.</en>
+                <ja>igGridModalDialog 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendering" cancel="true">
       <description>
-        <en>Event fired before the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
-        <ja>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+        <en>Event fired before the contents of the modal dialog are rendered.</en>
+        <ja>モーダル ダイアログのコンテンツが描画される前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridModalDialog widget.</en>
+                <ja>igGridModalDialog ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igGridModalDialog element.</en>
+                <ja>igGridModalDialog 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogMoving" cancel="true">
       <description>
-        <en>Event fired every time the modal dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.</en>
-        <ja>モーダル ダイアログの位置が変更するたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します<![CDATA[<br/>]]>			モーダル ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>			モーダル ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</ja>
+        <en>Event fired every time the modal dialog changes its position.</en>
+        <ja>モーダル ダイアログの位置が変更するたびに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridModalDialog widget.</en>
+                <ja>igGridModalDialog ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igGridModalDialog element.</en>
+                <ja>igGridModalDialog 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="originalPosition">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the original position of the modal dialog div as { top, left } object, relative to the page.</en>
+                <ja>モーダル ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得します。</ja>
+              </description>
+            </argument>
+            <argument name="position">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current position of the modal dialog div as { top, left } object, relative to the page.</en>
+                <ja>モーダル ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogOpened" cancel="false">
       <description>
-        <en>Event fired after the modal dialog is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.modalDialog to get the reference to the igGridModalDialog element.</en>
-        <ja>モーダル ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			igGridModalDialog 要素への参照を取得するには ui.modalDialog を使用します。</ja>
+        <en>Event fired after the modal dialog is already opened.</en>
+        <ja>モーダル ダイアログがすでに開いた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridModalDialog widget.</en>
+                <ja>igGridModalDialog ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igGridModalDialog element.</en>
+                <ja>igGridModalDialog 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="modalDialogOpening" cancel="true">
       <description>
-        <en>Event fired before the modal dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridModalDialog widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.</en>
-        <ja>モーダル ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridModalDialog ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。</ja>
+        <en>Event fired before the modal dialog is opened.</en>
+        <ja>モーダル ダイアログが開く前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridModalDialog widget.</en>
+                <ja>igGridModalDialog ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGrid widget.</en>
+                <ja>igGridModalDialog 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
   </events>

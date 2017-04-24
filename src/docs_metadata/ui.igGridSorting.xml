@@ -327,14 +327,7 @@
           </choices>
           <description>
             <en>Reference to a function (string or function) used for custom comparison.
-					The function accepts the following arguments:
-					val1 - the first value to compare,
-					val2 - the second value to compare,
-					recordsData (optional) - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare.
-					The function returns the following numeric value:
-					0 - indicating that values are equal,
-					1 - indicating that val1 &amp;gt; val2,
-					-1 - indicating that val1 &amp;lt; val2.</en>
+					The function accepts the following arguments:<![CDATA[<br/>]]>            val1 - the first value to compare,<![CDATA[<br/>]]>            val2 - the second value to compare,<![CDATA[<br/>]]>					            recordsData (optional) - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare.<![CDATA[<br/>]]>            The function returns the following numeric value:<![CDATA[<br/>]]>              0 - indicating that values are equal,<![CDATA[<br/>]]>					              1 - indicating that val1 &amp;gt; val2,<![CDATA[<br/>]]>            -1 - indicating that val1 &amp;lt; val2.</en>
             <ja />
           </description>
           <codeSamples><![CDATA[ 
@@ -1160,9 +1153,87 @@
   <events>
     <event name="columnSorted" cancel="false">
       <description>
-        <en>Event fired after the column has already been sorted and data - re-rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSorting.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to grid.<![CDATA[<br/>]]>			Use ui.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.direction to get sorting direction.<![CDATA[<br/>]]>			Use ui.expressions to get sorted expressions.</en>
-        <ja>列が並べ替えられ、データが再描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSorting への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.direction を使用して、並べ替えの方向を取得します。<![CDATA[<br/>]]>			ui.expressions を使用して並べ替え式を取得します。</ja>
+        <en>Event fired after the column has already been sorted and data - re-rendered.</en>
+        <ja>列が並べ替えられ、データが再描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key.</en>
+                <ja>列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="direction">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the sorting direction.</en>
+                <ja>並べ替えの方向を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="expressions">
+              <eventType>
+                <name>Unknown</name>
+                <link>
+                </link>
+              </eventType>
+              <description>
+                <en>Gets the sorted expressions.</en>
+                <ja>並べ替え式を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridsortingcolumnsorted", function (evt, ui) {
@@ -1190,9 +1261,86 @@
     </event>
     <event name="columnSorting" cancel="true">
       <description>
-        <en>Event fired before sorting is invoked for a certain column.<![CDATA[<br/>]]>			Return false in order to cancel column sorting.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSorting.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to grid.<![CDATA[<br/>]]>			Use ui.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.direction to get sorting direction.<![CDATA[<br/>]]>			Use ui.newExpressions to get sorting expressions.</en>
-        <ja>ある列に対して並べ替えを呼び出す前に発生するイベント。<![CDATA[<br/>]]>			行の並べ替えをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSorting への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.direction を使用して、並べ替えの方向を取得します。<![CDATA[<br/>]]>			ui.newExpressions を使用して並べ替え式を取得します。</ja>
+        <en>Event fired before sorting is invoked for a certain column.<![CDATA[<br/>]]>			Return false in order to cancel column sorting.</en>
+        <ja>ある列に対して並べ替えを呼び出す前に発生するイベント。<![CDATA[<br/>]]>			行の並べ替えをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key.</en>
+                <ja>列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="direction">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the sorting direction.</en>
+                <ja>並べ替えの方向を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="newExpressions">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets sorting expressions.</en>
+                <ja>並べ替え式を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridsortingcolumnsorting", function (evt, ui) {
@@ -1220,9 +1368,86 @@
     </event>
     <event name="modalDialogButtonApplyClick" cancel="true">
       <description>
-        <en>Event fired when button Apply in modal dialog is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnsToSort to get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier.</en>
-        <ja>モーダル ダイアログの [適用] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			並べ替える列の配列を取得するには ui.columnsToSort を使用します。配列はオブジェクトおよび並べ替えの順序を含みます。順序は Asc または Desc です。オブジェクトは columnIdentifier です。</ja>
+        <en>Event fired when button Apply in modal dialog is clicked.</en>
+        <ja>モーダル ダイアログの [適用] ボタンをクリックしたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key.</en>
+                <ja>列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnsToSort">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets the array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier.</en>
+                <ja>並べ替える列の配列を取得します。配列はオブジェクトおよび並べ替えの順序を含みます。順序は Asc または Desc です。オブジェクトは columnIdentifier です。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogbuttonapplyclick", function (evt, ui) {
@@ -1251,9 +1476,66 @@
     </event>
     <event name="modalDialogButtonResetClick" cancel="true">
       <description>
-        <en>Event fired when the button to reset sorting is clicked.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>並べ替えをリセットするボタンをクリックしたときに発生するイベント。 <![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired when the button to reset sorting is clicked.</en>
+        <ja>並べ替えをリセットするボタンをクリックしたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogbuttonresetclick", function (evt, ui) {
@@ -1280,9 +1562,76 @@
     </event>
     <event name="modalDialogButtonUnsortClick" cancel="true">
       <description>
-        <en>Event fired when button to unsort column is clicked in modal dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key.</en>
-        <ja>列の並べ替えをしないボタンをモーダル ダイアログでクリックした場合に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。</ja>
+        <en>Event fired when button to unsort column is clicked in modal dialog.</en>
+        <ja>列の並べ替えをしないボタンをモーダル ダイアログでクリックした場合に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key.</en>
+                <ja>列のキーを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogbuttonunsortclick", function (evt, ui) {
@@ -1312,9 +1661,66 @@
     </event>
     <event name="modalDialogClosed" cancel="false">
       <description>
-        <en>Event fired after the modal dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired after the modal dialog has been closed.</en>
+        <ja>モーダル ダイアログが閉じた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogclosed", function (evt, ui) {
@@ -1341,9 +1747,66 @@
     </event>
     <event name="modalDialogClosing" cancel="true">
       <description>
-        <en>Event fired before the modal dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired before the modal dialog is closed.</en>
+        <ja>モーダル ダイアログが閉じる前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogclosing", function (evt, ui) {
@@ -1370,9 +1833,66 @@
     </event>
     <event name="modalDialogContentsRendered" cancel="false">
       <description>
-        <en>Event fired after the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログのコンテンツが描画された後に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired after the contents of the modal dialog are rendered.</en>
+        <ja>モーダル ダイアログのコンテンツが描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogcontentsrendered", function (evt, ui) {
@@ -1399,9 +1919,66 @@
     </event>
     <event name="modalDialogContentsRendering" cancel="true">
       <description>
-        <en>Event fired before the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired before the contents of the modal dialog are rendered.</en>
+        <ja>モーダル ダイアログのコンテンツが描画される前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogcontentsrendering", function (evt, ui) {
@@ -1428,9 +2005,86 @@
     </event>
     <event name="modalDialogMoving" cancel="true">
       <description>
-        <en>Event fired every time the modal dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.</en>
-        <ja>モーダル ダイアログの位置が変更するたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			モーダル ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>			モーダル ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</ja>
+        <en>Event fired every time the modal dialog changes its position.</en>
+        <ja>モーダル ダイアログの位置が変更するたびに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting widget.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="originalPosition">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the the original position of the modal dialog div as { top, left } object, relative to the page.</en>
+                <ja>モーダル ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得します。</ja>
+              </description>
+            </argument>
+            <argument name="position">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current position of the modal dialog div as { top, left } object, relative to the page.</en>
+                <ja>モーダル ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogmoving", function (evt, ui) {
@@ -1463,9 +2117,66 @@
     </event>
     <event name="modalDialogOpened" cancel="false">
       <description>
-        <en>Event fired after the modal dialog is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired after the modal dialog is already opened.</en>
+        <ja>モーダル ダイアログがすでに開いた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogopened", function (evt, ui) {
@@ -1492,9 +2203,66 @@
     </event>
     <event name="modalDialogOpening" cancel="true">
       <description>
-        <en>Event fired before the modal dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.columnChooserElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired before the modal dialog is opened.</en>
+        <ja>モーダル ダイアログが開く前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogopening", function (evt, ui) {
@@ -1521,9 +2289,76 @@
     </event>
     <event name="modalDialogSortClick" cancel="true">
       <description>
-        <en>Event fired when column(which is not sorted) is clicked to be sorted in modal dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key.</en>
-        <ja>並べ替えられていない列をクリックして、モーダル ダイアログで並べ替える場合に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。</ja>
+        <en>Event fired when column(which is not sorted) is clicked to be sorted in modal dialog.</en>
+        <ja>並べ替えられていない列をクリックして、モーダル ダイアログで並べ替える場合に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key.</en>
+                <ja>列のキーを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogsortclick", function (evt, ui) {
@@ -1553,9 +2388,86 @@
     </event>
     <event name="modalDialogSortingChanged" cancel="true">
       <description>
-        <en>Event fired when sorting of column is changed in modal dialog. Column should be sorted<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key<![CDATA[<br/>]]>			Use ui.isAsc to get whether column should be ascending or not. If true it should be ascending.</en>
-        <ja>列の並べ替えがモーダル ダイアログで変更された場合に発生するイベント。列を並べ替える必要があります。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。<![CDATA[<br/>]]>			列を昇順または降順に並べ替えるかどうかを決定するには ui.isAsc を使用します。True の場合は昇順順序です。</ja>
+        <en>Event fired when sorting of column is changed in modal dialog. Column should be sorted.</en>
+        <ja>列の並べ替えがモーダル ダイアログで変更された場合に発生するイベント。列を並べ替える必要があります。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to GridSorting.</en>
+                <ja>igGridSorting への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key.</en>
+                <ja>列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="isAsc">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets whether column should be ascending or not. If true it should be ascending.</en>
+                <ja>列を昇順または降順に並べ替えるかどうかを決定します。True の場合は昇順順序です。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogsortingchanged", function (evt, ui) {

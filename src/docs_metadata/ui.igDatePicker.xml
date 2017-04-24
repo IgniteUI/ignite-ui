@@ -217,16 +217,10 @@
         </choice>
       </choices>
       <description>
-        <en>Gets/Sets the value type returned by the get of value() method and option. Also affects how the value is stored for form submit.
-					The <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> option can be used to output an UTC ISO string instead.
-					For example 10:00 AM from a client with local offset of 5 hours ahead of GMT will be serialized as:
-					"2016-11-11T10:00:00+05:00".</en>
-        <ja>
-        value() メソッドおよびオプションの取得で返される値の型を取得または設定します。フォームの送信のために値が保存される方法に影響します。
-        <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> オプションを使用すると、その代わりに UTC ISO 文字列を出力します。
-        たとえば、GMT から 5 時間遅れのローカル オフセットを持つクライアントからの「午前10:00」値は以下のようにシリアル化します。
-        "2016-11-11T10:00:00+05:00"。
-      </ja>
+        <en>Gets the value type returned by the get of value() method and option. Also affects how the value is stored for form submit.
+					The <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> option can be used to output an UTC ISO string instead.<![CDATA[<br/>]]>					For example 10:00 AM from a client with local offset of 5 hours ahead of GMT will be serialized as:<![CDATA[<br/>]]>					"2016-11-11T10:00:00+05:00".</en>
+        <ja>value() メソッドおよびオプションの取得で返される値の型を取得します。フォームの送信のために値が保存される方法に影響します。
+        <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> オプションを使用すると、その代わりに UTC ISO 文字列を出力します。<![CDATA[<br/>]]>        たとえば、GMT から 5 時間遅れのローカル オフセットを持つクライアントからの「午前10:00」値は以下のようにシリアル化します。<![CDATA[<br/>]]>        "2016-11-11T10:00:00+05:00"。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -235,8 +229,6 @@
 				});
 				//Get
 				var dataMode = $(".selector").igDatePicker("option", "dataMode");
-				//Set
-				$(".selector").igDatePicker("option", "dataMode", "displayModeText");
 			 ]]></codeSamples>
     </option>
     <option name="dateDisplayFormat" type="string" defValue="null" inherited="true">
@@ -1403,8 +1395,8 @@
     </method>
     <method name="getSelectedText" inherited="true">
       <description>
-        <en>Gets the selected text in the editor.</en>
-        <ja>エディター内の選択されたテキストを取得します。</ja>
+        <en>Gets the selected text from the editor in edit mode. This can be done inside key event handlers, like keydown or keyup. This method can be used only when the editor is focused. If you invoke this method in display mode, when the editor input is blurred, the returned value will be an empty string.</en>
+        <ja>Gets the selected text from the editor in edit mode. This can be done inside key event handlers, like keydown or keyup. This method can be used only when the editor is focused. If you invoke this method in display mode, when the editor input is blurred, the returned value will be an empty string.</ja>
       </description>
       <codeSamples><![CDATA[ 
 			var text =  (".selector").igDatePicker("getSelectedText");

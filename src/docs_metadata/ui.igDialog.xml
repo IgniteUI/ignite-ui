@@ -238,10 +238,8 @@
       <choices>
       </choices>
       <description>
-        <en>Gets/Sets the processing of the double-click on the dialog-header.				If this option is not false and dialog was minimized, then its state will be set to normal.
-				If this option is set to "auto" and showMaximizeButton is enabled or if this option is set to true, then the dialog will be maximized when it was in normal state,
-				and dialog-state will be set to normal if it was maximized.</en>
-        <ja>dialog-header で dblclick の処理を取得または設定します。				オプションが false ではなく、ダイアログが最小化された場合、状態を標準に設定します。				オプションが 'auto' に設定されていて、showMaximizeButton が有効またはオプションを true に設定する場合、ダイアログが標準状態の場合は最大化され、最大状態の場合は標準状態になります。</ja>
+        <en>Gets/Sets the processing of the double-click on the dialog-header.				If this option is not false and dialog was minimized, then its state will be set to normal.<![CDATA[<br/>]]>				If this option is set to "auto" and showMaximizeButton is enabled or if this option is set to true, then the dialog will be maximized when it was in normal state,<![CDATA[<br/>]]>				and dialog-state will be set to normal if it was maximized.</en>
+        <ja>dialog-header で dblclick の処理を取得または設定します。				オプションが false ではなく、ダイアログが最小化された場合、状態を標準に設定します。<![CDATA[<br/>]]>				オプションが 'auto' に設定されていて、showMaximizeButton が有効またはオプションを true に設定する場合、ダイアログが標準状態の場合は最大化され、最大状態の場合は標準状態になります。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -312,9 +310,8 @@
       <choices>
       </choices>
       <description>
-        <en>Gets/Sets the initial height of the dialog in pixels for normal state.				Besides numeric values, following units are supported: "px", "em" and "%".
-				In case of "%", the size of browser window is used and it has effect only on open action.</en>
-        <ja />
+        <en>Gets/Sets the initial height of the dialog in pixels for normal state.				Besides numeric values, following units are supported: "px", "em" and "%".<![CDATA[<br/>]]>				In case of "%", the size of browser window is used and it has effect only on open action.</en>
+        <ja>通常の状態でのダイアログの初期高さ (ピクセル単位) を設定、取得します。<![CDATA[<br/>]]>				数値以外に、次の単位がサポートされています: 「px」、「em」および「%」。<![CDATA[<br/>]]>				「%」の場合、ブラウザのウィンドウ サイズが使用され、これは開くアクションのみに有効です。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -832,9 +829,8 @@
       <choices>
       </choices>
       <description>
-        <en>Gets/Sets the initial width of the dialog in pixels for normal state.				Besides numeric values, following units are supported: "px", "em" and "%".
-				In case of "%", the size of browser window is used and it has effect only on open action.</en>
-        <ja />
+        <en>Gets/Sets the initial width of the dialog in pixels for normal state.				Besides numeric values, following units are supported: "px", "em" and "%".<![CDATA[<br/>]]>				In case of "%", the size of browser window is used and it has effect only on open action.</en>
+        <ja>通常の状態でのダイアログの初期幅 (ピクセル単位) を設定、取得します。<![CDATA[<br/>]]>				数値以外に、次の単位がサポートされています: 「px」、「em」および「%」。<![CDATA[<br/>]]>				「%」の場合、ブラウザのウィンドウ サイズが使用され、これは開くアクションのみに有効です。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize

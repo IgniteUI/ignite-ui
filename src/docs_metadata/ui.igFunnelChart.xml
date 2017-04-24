@@ -216,8 +216,8 @@ $(".selector").igFunnelChart("option", "bottomEdgeWidth", 1);         ]]></codeS
     </option>
     <option name="brushes" type="object" defValue="null">
       <description>
-        <en>Gets or sets the Brushes property.<![CDATA[<br/>]]>	The brushes property defines the palette from which automatically assigned brushes are selected.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
-        <ja>Brushes プロパティを取得または設定します。<![CDATA[<br/>]]>	自動的に割り当てられるブラシを選択するパレットは、ブラシ プロパティで定義します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+        <en>Gets or sets the palette of brushes to use for coloring the slices.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>スライスの色設定に使用するブラシのパレットを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
       </description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -626,8 +626,8 @@ $(".selector").igFunnelChart("option", "outerLabelVisibility", "visible");      
     </option>
     <option name="outlines" type="object" defValue="null">
       <description>
-        <en>Gets or sets the Outlines property.<![CDATA[<br/>]]>	The Outlines property defines the palette from which automatically assigned Outlines are selected.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
-        <ja>Outlines プロパティを取得または設定します。<![CDATA[<br/>]]>	Outlines プロパティは、選択される自動的に割り当てられる Outlines のパレットを定義されます。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
+        <en>Gets or sets the palette of brushes to use for outlines on the slices.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <ja>スライスのアウトラインに使用するブラシのパレットを取得または設定します。<![CDATA[<br/>]]>提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
       </description>
       <codeSamples><![CDATA[ 
 // Initialize

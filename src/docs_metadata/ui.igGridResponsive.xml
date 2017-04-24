@@ -729,9 +729,76 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
   <events>
     <event name="responsiveColumnHidden" cancel="false">
       <description>
-        <en>Event fired after a hiding operation is executed on the collection of columns.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResponsive widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</en>
-        <ja>列のコレクションに対して実行される非表示操作の後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+        <en>Event fired after a hiding operation is executed on the collection of columns.</en>
+        <ja>列のコレクションに対して実行される非表示操作の後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridResponsive widget.</en>
+                <ja>igGridResponsive ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGrid widget.</en>
+                <ja>igGrid ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the hidden column index. Has a value only if the column's key is a number.</en>
+                <ja>非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the hidden column key. Has a value only if the column's key is a string.</en>
+                <ja>非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridresponsiveresponsivecolumnhidden", function (evt, ui) {
@@ -756,9 +823,76 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
     </event>
     <event name="responsiveColumnHiding" cancel="true">
       <description>
-        <en>Event fired before a hiding operation is executed on a collection of columns.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResponsive widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</en>
-        <ja>列のコレクションに対して実行される非表示操作の前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+        <en>Event fired before a hiding operation is executed on a collection of columns.</en>
+        <ja>列のコレクションに対して実行される非表示操作の前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridResponsive widget.</en>
+                <ja>igGridResponsive ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGrid widget.</en>
+                <ja>igGrid ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the hidden column index. Has a value only if the column's key is a number.</en>
+                <ja>非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the hidden column key. Has a value only if the column's key is a string.</en>
+                <ja>非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridresponsiveresponsivecolumnhiding", function (evt, ui) {
@@ -783,9 +917,76 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
     </event>
     <event name="responsiveColumnShowing" cancel="true">
       <description>
-        <en>Event fired before a showing operation is executed on a collection of columns.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResponsive widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the shown column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the shown column key. Has a value only if the column's key is a string.</en>
-        <ja>列のコレクションに対して実行される表示操作の前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+        <en>Event fired before a showing operation is executed on a collection of columns.</en>
+        <ja>列のコレクションに対して実行される表示操作の前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridResponsive widget.</en>
+                <ja>igGridResponsive ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGrid widget.</en>
+                <ja>igGrid ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the shown column index. Has a value only if the column's key is a number.</en>
+                <ja>表示されている列インデックスを取得します。列のキーは数字の場合のみに値があります</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the shown column key. Has a value only if the column's key is a string.</en>
+                <ja>表示されている列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridresponsiveresponsivecolumnshowing", function (evt, ui) {
@@ -810,9 +1011,76 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
     </event>
     <event name="responsiveColumnShown" cancel="false">
       <description>
-        <en>Event fired after a showing operation is executed on the collection of columns.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResponsive widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the shown column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the shown column key. Has a value only if the column's key is a string.</en>
-        <ja>列のコレクションに対して実行される表示操作の後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+        <en>Event fired after a showing operation is executed on the collection of columns.</en>
+        <ja>列のコレクションに対して実行される表示操作の後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridResponsive widget.</en>
+                <ja>igGridResponsive ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGrid widget.</en>
+                <ja>igGrid ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the shown column index. Has a value only if the column's key is a number.</en>
+                <ja>表示されている列インデックスを取得します。列のキーは数字の場合のみに値があります。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the shown column key. Has a value only if the column's key is a string.</en>
+                <ja>表示されている列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridresponsiveresponsivecolumnshown", function (evt, ui) {
@@ -837,9 +1105,76 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
     </event>
     <event name="responsiveModeChanged" cancel="false">
       <description>
-        <en>Event which is fired when the widget detects an environment change.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResponsive widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.previousMode to get the previously assumed mode.<![CDATA[<br/>]]>			Use ui.mode to get the newly assumed mode.</en>
-        <ja>ウィジェットが環境の変化を検出するときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.previousMode を使用して、過去に採用されたモードを取得します。<![CDATA[<br/>]]>			ui.mode を使用して、新しく採用されたモードを取得します。</ja>
+        <en>Event which is fired when the widget detects an environment change.</en>
+        <ja>ウィジェットが環境の変化を検出するときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGridResponsive widget.</en>
+                <ja>igGridResponsive ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the igGrid widget.</en>
+                <ja>igGrid ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="previousMode">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the previously assumed mode.</en>
+                <ja>過去に採用されたモードを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="mode">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the newly assumed mode.</en>
+                <ja>新しく採用されたモードを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridresponsiveresponsivemodechanged", function (evt, ui) {

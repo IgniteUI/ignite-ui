@@ -224,6 +224,15 @@
         ); 
           ]]></codeSamples>
           <children>
+            <option name="formatter" type="object" defValue="">
+              <description>
+                <en>ParamType="function" optional="true" formatter function which accepts three parameters: val - value of the field; record - data source record; field - field definition; and return the formatted string. Formatter function is used when filtering by all fields.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
             <option name="mapper" type="enumeration" defValue="">
               <choices>
               </choices>
@@ -296,11 +305,7 @@
                 </type>
               </choices>
               <description>
-                <en>data type of the field						string
-						number
-						bool
-						date
-						object.</en>
+                <en>data type of the field						string<![CDATA[<br/>]]>						number<![CDATA[<br/>]]>						bool<![CDATA[<br/>]]>						date<![CDATA[<br/>]]>						object.</en>
                 <ja>フィールドのデータ型。string、number、bool、date、または object です。</ja>
               </description>
               <codeSamples><![CDATA[ 
@@ -403,8 +408,8 @@
     </method>
     <method name="fields">
       <description>
-        <en>Type="array" A list of field definitions specifying the schema of the data source.<![CDATA[<br/>]]>			Field objects description: {fieldName, [fieldDataType], [fieldXPath]}.</en>
-        <ja>Type="array" データ ソースのスキーマを指定するフィールド定義のリスト。フィールド オブジェクトの説明: {fieldName, [fieldDataType], [fieldXPath]}。</ja>
+        <en>A list of field definitions specifying the schema of the data source.<![CDATA[<br/>]]>			Field objects description: {fieldName, [fieldDataType], [fieldXPath]}.</en>
+        <ja>データ ソースのスキーマを指定するフィールド定義のリスト。<![CDATA[<br/>]]>			フィールド オブジェクトの説明: {fieldName, [fieldDataType], [fieldXPath]}。</ja>
       </description>
       <codeSamples><![CDATA[ 
       var xmlSchema = new $.ig.DataSchema(

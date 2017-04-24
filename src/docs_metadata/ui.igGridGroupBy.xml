@@ -2,16 +2,19 @@
 <widget name="ui.igGridGroupBy" version="17.1.20171.550">
   <overview>
     <en>
-      <description><![CDATA[
+      <description>
+        <![CDATA[
                 <p>Both the igGrid and igHierarchicalGrid controls feature column grouping in the grid. The grouping feature allows users to group rows of data in the grid by common column values. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
             
         <p>The following code snippet demonstrates how to initialize the igGrid control.</p>
         <a href="http://www.igniteui.com/help/iggrid-groupby-overview" target="_blank">Click here for more information
         on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igGrid control read, 
         <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
-      ]]></description>
+      ]]>
+      </description>
       <screenshot src="images/igGridGroupBy.jpg" />
-      <codeSamples><![CDATA[
+      <codeSamples>
+        <![CDATA[
 <!doctype html>
 <html>
 <head>
@@ -64,7 +67,8 @@
     </table>
 </body>
 </html>
-	  ]]></codeSamples>
+	  ]]>
+      </codeSamples>
       <relatedSamples>
         <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
         <link title="Grouping with summaries (igGrid)" src="http://www.igniteui.com/grid/grouping" />
@@ -77,15 +81,18 @@
       </relatedTopics>
     </en>
     <ja>
-      <description><![CDATA[
+      <description>
+        <![CDATA[
                 <p>igGrid コントロールおよび igHierarchicalGrid コントロールはどちらも、グリッド内の列グループ機能を備えています。グループ機能を使用するとユーザーは、グリッド内のデータの行を共通の列値でグループ化できます。この API のクラス、オプション、イベント、メソッド、およびテーマに関するさらに詳しい情報は上の関連するタブの下で入手可能です。</p>
             
         <p>次のコード スニペットは、igGrid コントロールを初期化する方法を示します。</p>
         この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/iggrid-groupby-overview" target="_blank">ここ</a>をクリックしてください。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
       <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
-      ]]></description>
+      ]]>
+      </description>
       <screenshot src="images/igGridGroupBy.jpg" />
-      <codeSamples><![CDATA[
+      <codeSamples>
+        <![CDATA[
 <!doctype html>
 <html>
 <head>
@@ -138,7 +145,8 @@
     </table>
 </body>
 </html>
-	  ]]></codeSamples>
+	  ]]>
+      </codeSamples>
       <relatedSamples>
         <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
         <link title="集計を使用したグループ化 (igGrid)" src="http://jp.igniteui.com/grid/grouping" />
@@ -168,7 +176,8 @@
         <en>Specifies the collapse indicator tooltip for grouped rows.</en>
         <ja>グループ化された行に、折り畳みインジケーター ツールチップを指定します。</ja>
       </description>
-      <codeSamples><![CDATA[ 
+      <codeSamples>
+        <![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
 					features: [
@@ -184,14 +193,16 @@
 
 				//Set
 				$(".selector").igGridGroupBy("option", "collapseTooltip", "Collapse group");
-			 ]]></codeSamples>
+			 ]]>
+      </codeSamples>
     </option>
     <option name="columnSettings" type="object" elementType="object" defValue="[]">
       <description>
         <en>Configures individual column settings.</en>
         <ja>グリッドが列でグループ化されるかどうか、グループ化を列で許可するかなど、各列の設定を取得または設定します。</ja>
       </description>
-      <codeSamples><![CDATA[ 
+      <codeSamples>
+        <![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
 					features: [
@@ -207,14 +218,16 @@
 
 				//Get
 				var arrayOfColumnSettings = $(".selector").igGridGroupBy("option", "columnSettings");
-			 ]]></codeSamples>
+			 ]]>
+      </codeSamples>
       <children>
         <option name="allowGrouping" type="bool" defValue="true">
           <description>
             <en>Enables/disables grouping a column from the UI. By default all columns can be grouped.</en>
             <ja>グループ化に参加する列を有効/無効にします。デフォルトでは、すべての列をグループ化できます。</ja>
           </description>
-          <codeSamples><![CDATA[ 
+          <codeSamples>
+            <![CDATA[ 
 						//Initialize
 						$(".selector").igGrid({
 							features: [
@@ -230,7 +243,8 @@
 						//Get
 						var groupBySettings = $(".selector").igGridGroupBy("option", "columnSettings");
 						var allowGroupingFirstColumn = groupBySettings[0].allowGrouping;
-					 ]]></codeSamples>
+					 ]]>
+          </codeSamples>
         </option>
         <option name="compareFunc" type="enumeration" defValue="null">
           <choices>
@@ -248,26 +262,12 @@
             </choice>
           </choices>
           <description>
-            <en>Reference/name of a function (string or function) used for custom comparison.
-					The function accepts the following arguments:
-					val1 - the first value to compare
-					val2 - the second value to compare
-					recordsData - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare
-					The function returns the following numeric value:
-					0 - indicating that values are equal
-					1 - indicating that val1 &amp;gt; val2
-					-1 - indicating that val1 &amp;lt; val2.</en>
+            <en>
+              Reference/name of a function (string or function) used for custom comparison.
+              The function accepts the following arguments:<![CDATA[<br/>]]>            val1 - the first value to compare<![CDATA[<br/>]]>              val2 - the second value to compare<![CDATA[<br/>]]>            recordsData - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare<![CDATA[<br/>]]>            The function returns the following numeric value:<![CDATA[<br/>]]>              0 - indicating that values are equal<![CDATA[<br/>]]>            1 - indicating that val1 &amp;gt; val2<![CDATA[<br/>]]>            -1 - indicating that val1 &amp;lt; val2.</en>
             <ja>
             カスタム比較に使用される関数 (文字列または関数) への参照。
-            関数は以下の引数を受け取ります:
-            val1: 比較する最初の値
-            val2: 比較する 2 番目の値
-            recordsData - 3 つのプロパティを持つオブジェクト: fieldName - 並べ替えたフィールドの名前; record1 - 比較する最初のレコード; record2 - 比較する 2 番目のレコード
-            関数は以下の数値を返します:
-            0 - 値が等しい場合
-            1 - val1 &amp;gt; val2 の場合
-            -1 - val1 &amp;lt; val2 の場合
-          </ja>
+            関数は以下の引数を受け取ります:<![CDATA[<br/>]]>            val1: 比較する最初の値<![CDATA[<br/>]]>            val2: 比較する 2 番目の値<![CDATA[<br/>]]>              recordsData - 3 つのプロパティを持つオブジェクト: fieldName - 並べ替えたフィールドの名前; record1 - 比較する最初のレコード; record2 - 比較する 2 番目のレコード<![CDATA[<br/>]]>              関数は以下の数値を返します:<![CDATA[<br/>]]>              0 - 値が等しい場合<![CDATA[<br/>]]>              1 - val1 &amp;gt; val2 の場合<![CDATA[<br/>]]>              -1 - val1 &amp;lt; val2 の場合</ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -369,12 +369,24 @@
 						var labelFormatterFirstColumn = groupBySettings[0].groupLabelFormatter;
 					 ]]></codeSamples>
         </option>
-        <option name="groupSummaries" type="array" elementType="object" defValue="[]">
+        <option name="groupSummaries" type="enumeration" elementType="object" defValue="[]">
           <description>
-            <en />
-            <ja />
+            <en>Enables/disables default summaries per group data island or specifies summaries that are general to all columns.</en>
+            <ja>Enables/disables default summaries per group data island or specifies summaries that are general to all columns.</ja>
           </description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "GroupBy",
+									groupSummaries: true
+								}
+							]
+						});
+					 ]]>
+          </codeSamples>
           <children>
             <option name="format" type="bool" defValue="null">
               <description>
@@ -458,7 +470,7 @@
 														{
 															//	Set a custom function to calculate the difference between
 															//	the minimum and the maximum values in the group
-															summaryFunction: function(data) {
+															summaryFunction: function(data, dataType) {
 																var valuesList = data.array, min = valuesList[0], max = valuesList[0];
 																for(i = 1; i < valuesList.length; i++) {
 																	if(valuesList[i] < min)	min = valuesList[i];
@@ -571,18 +583,9 @@
                 </choice>
               </choices>
               <description>
-                <en>Specifies a custom summary function, which is called for each group, it should return the custom summary result.							It takes as argument object with the following signature: {dataRecords: [], array: [], key: "", allGroupData: []} where,
-							dataRecords - array of grouped (for the <![CDATA[<a href="ig.datasource#methods:dataView" target="_blank">data view</a>]]>) data records,
-							array - array of cell values for the specified column,
-							key - key of the grouped column,
-							allGroupData - array of data records for the group(for the whole data source - not only for the data view).</en>
+                <en>Specifies a custom summary function, which is called for each group, it should return the custom summary result.							It takes as argument object with the following signature: {dataRecords: [], array: [], key: "", allGroupData: []} where,<![CDATA[<br/>]]>							dataRecords - array of grouped (for the <![CDATA[<a href="ig.datasource#methods:dataView" target="_blank">data view</a>]]>) data records,<![CDATA[<br/>]]>							array - array of cell values for the specified column,<![CDATA[<br/>]]>							key - key of the grouped column,<![CDATA[<br/>]]>							allGroupData - array of data records for the group(for the whole data source - not only for the data view).</en>
                 <ja>
-                各グループで呼び出されるカスタム集計関数を指定します。カスタム集計結果を返します。次の定義があるオブジェクトを引数として受けます: {dataRecords: [], array: [], key: "", allGroupData: []}
-                dataRecords - <![CDATA[<a href="ig.datasource#methods:dataView" target="_blank">data view</a>]]> でグループ化されるデータ レコードの配列
-                array - 指定した列のセル値の配列
-                key - グループ化された列のキー
-                allGroupData - グループのデータ レコードの配列 (データ ビューだけでなく、データ ソース全体)。
-              </ja>
+                各グループで呼び出されるカスタム集計関数を指定します。カスタム集計結果を返します。次の定義があるオブジェクトを引数として受けます: {dataRecords: [], array: [], key: "", allGroupData: []}<![CDATA[<br/>]]>                dataRecords - <![CDATA[<a href="ig.datasource#methods:dataView" target="_blank">data view</a>]]> でグループ化されるデータ レコードの配列<![CDATA[<br/>]]>                array - 指定した列のセル値の配列<![CDATA[<br/>]]>                key - グループ化された列のキー<![CDATA[<br/>]]>                allGroupData - グループのデータ レコードの配列 (データ ビューだけでなく、データ ソース全体)。</ja>
               </description>
               <codeSamples><![CDATA[ 
 								//Initialize
@@ -1152,12 +1155,9 @@
     </option>
     <option name="groupSummaries" type="enumeration" elementType="object" defValue="[]">
       <description>
-        <en>Specifies default summaries that will appear when grouping by a column on the bottom of each group as a row.				This option has a lower priority than the groupSummaries defined under columnSettings for each column.
-				All default summaries are defined under $.ig.util.defaultSummaryMethods.</en>
+        <en>Specifies default summaries that will appear when grouping by a column on the bottom of each group as a row.				This option has a lower priority than the groupSummaries defined under columnSettings for each column.<![CDATA[<br/>]]>				All default summaries are defined under $.ig.util.defaultSummaryMethods.</en>
         <ja>
-        列によってグループ化するときに各グループの下部に行として表示されるデフォルト集計を指定します。				このオプションは、各列の columnSettings で定義される groupSummaries より優先度が低くなります。
-        すべてのデフォルト集計が $.ig.util.defaultSummaryMethods で定義されます。
-      </ja>
+        列によってグループ化するときに各グループの下部に行として表示されるデフォルト集計を指定します。				このオプションは、各列の columnSettings で定義される groupSummaries より優先度が低くなります。<![CDATA[<br/>]]>        すべてのデフォルト集計が $.ig.util.defaultSummaryMethods で定義されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1951,9 +1951,106 @@
   <events>
     <event name="groupedColumnsChanged" cancel="false">
       <description>
-        <en>Event which is fired when the groupedColumns collection has changed. This event is fired also when group/ungroup from GroupBy modal dialog but key, layout and grid are not set<![CDATA[<br/>]]>			use args.owner in order to access the GroupBy widget object<![CDATA[<br/>]]>			use args.owner.grid to access the grid widget option<![CDATA[<br/>]]>			use args.groupedColumns to get a reference to the current groupedColumns<![CDATA[<br/>]]>			use args.key to get a reference to the current column"s key that"s being grouped<![CDATA[<br/>]]>			use args.layout to get a reference to the current layout object, if any<![CDATA[<br/>]]>			use args.grid to get a reference to the current child grid element, in case it's an hierarchical grid(not set if called from modal dialog)<![CDATA[<br/>]]>			use args.triggeredBy to get which user interaction triggers the event - possible options are dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup.</en>
-        <ja>groupedColumns コレクションが変更されたときに発生するイベント。GroupBy モーダル ダイアログでキー、レイアウト、およびグリッドが設定されなくて、グループ化またはグループ化の解除操作が発生される場合、このイベントが発生されます。<![CDATA[<br/>]]>            groupby ウィジェット オブジェクトにアクセスするには args.owner を使用します。<![CDATA[<br/>]]>            args.owner.grid を使用して、グリッド ウィジェット オプションにアクセスします。<![CDATA[<br/>]]>            args.groupedColumns を使用して、現在の groupedColumns への参照を取得します。<![CDATA[<br/>]]>            args.key を使用して、グループ化されている現在の列のキーへの参照を取得します。<![CDATA[<br/>]]>            存在する場合、args.layout を使用して、現在のレイアウト オブジェクトへの参照を取得します。<![CDATA[<br/>]]>            階層型グリッドの場合、args.grid を使用して、現在の子グリッド要素への参照を取得します (モーダル ダイアログから呼び出された場合は設定されません)。<![CDATA[<br/>]]>			args.triggeredBy を使用して、イベントを発生したユーザー操作を取得します。オプションは dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup です。</ja>
+        <en>Event which is fired when the groupedColumns collection has changed. This event is fired also when group/ungroup from GroupBy modal dialog but key, layout and grid are not set.</en>
+        <ja>groupedColumns コレクションが変更されたときに発生するイベント。GroupBy モーダル ダイアログでキー、レイアウト、およびグリッドが設定されなくて、グループ化またはグループ化の解除操作が発生される場合、このイベントが発生されます。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>groupby ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="groupedColumns">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the current groupedColumns.</en>
+                <ja>現在の groupedColumns への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="key">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the current column's key that's being grouped(not set if called from modal dialog).</en>
+                <ja>グループ化されている現在の列のキーへの参照を取得します (モーダル ダイアログから呼び出された場合は設定されません)。</ja>
+              </description>
+            </argument>
+            <argument name="layout">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the current layout object, if any(not set if called from modal dialog).</en>
+                <ja>存在する場合、現在のレイアウト オブジェクトへの参照を取得します (モーダル ダイアログから呼び出された場合は設定されません)。</ja>
+              </description>
+            </argument>
+            <argument name="grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the current child grid element, in case it's an hierarchical grid(not set if called from modal dialog).</en>
+                <ja>階層型グリッドの場合、現在の子グリッド要素への参照を取得します (モーダル ダイアログから呼び出された場合は設定されません)。</ja>
+              </description>
+            </argument>
+            <argument name="triggeredBy">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets which user interaction triggers the event - possible options are dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup.</en>
+                <ja>イベントを発生したユーザー操作を取得します。オプションは dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup です。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbygroupedcolumnschanged", function (evt, ui) {
@@ -1990,9 +2087,116 @@
     </event>
     <event name="groupedColumnsChanging" cancel="true">
       <description>
-        <en>Event which is fired when the grouped columns collection is about to change. This event is fired even when button OK is clicked from the modal dialog(after event modalDialogButtonApplyClick is fired)<![CDATA[<br/>]]>			use args.owner in order to access the GroupBy widget object<![CDATA[<br/>]]>			use args.owner.grid to access the grid widget option<![CDATA[<br/>]]>			use args.groupedColumns to get a reference to the current groupedColumns.<![CDATA[<br/>]]>			use args.newGroupedColumns to get an object of the new grouped columns that should be applied.(it is set ONLY if called from modal dialog)<![CDATA[<br/>]]>			use args.key to get a reference to the current column"s key that"s being grouped(not set if called from modal dialog)<![CDATA[<br/>]]>			use args.layout to get a reference to the current layout object, if any(not set if called from modal dialog)<![CDATA[<br/>]]>			use args.grid to get a reference to the current child grid element, in case it's an hierarchical grid(not set if called from modal dialog)<![CDATA[<br/>]]>			use args.triggeredBy to get which user interaction triggers the event - possible options are dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup.</en>
-        <ja>グループ化される列のコレクションが変更される前に発生されるイベント。このイベントは、[OK] ボタンがモーダル ダイアログからクリックしても発生されます (modalDialogButtonApplyClick イベントが発生した後)。<![CDATA[<br/>]]>			groupby ウィジェット オブジェクトにアクセスするには args.owner を使用します。<![CDATA[<br/>]]>			args.owner.grid を使用して、グリッド ウィジェット オプションにアクセスします。<![CDATA[<br/>]]>			args.groupedColumns を使用して、現在の groupedColumns への参照を取得します。<![CDATA[<br/>]]>			args.newGroupedColumns を使用して、適用する新しくグループ化された列のオブジェクトを取得します (モーダル ダイアログから呼び出された場合のみに設定されます)。<![CDATA[<br/>]]>			args.key を使用して、グループ化されている現在の列のキーへの参照を取得します (モーダル ダイアログから呼び出された場合に設定されません)。<![CDATA[<br/>]]>			存在する場合、args.layout を使用して、現在のレイアウト オブジェクトへの参照を取得します (モーダル ダイアログから呼び出された場合に設定されません)。<![CDATA[<br/>]]>			階層型グリッドの場合、args.grid を使用して、現在の子グリッド要素への参照を取得します (モーダル ダイアログから呼び出された場合に設定されません)。<![CDATA[<br/>]]>			args.triggeredBy を使用して、イベントを発生したユーザー操作を取得します。オプションは dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup です。</ja>
+        <en>Event which is fired when the grouped columns collection is about to change. This event is fired even when button OK is clicked from the modal dialog(after event modalDialogButtonApplyClick is fired).</en>
+        <ja>グループ化される列のコレクションが変更される前に発生されるイベント。このイベントは、[OK] ボタンがモーダル ダイアログからクリックしても発生されます (modalDialogButtonApplyClick イベントが発生した後)。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>groupby ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="groupedColumns">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the current groupedColumns.</en>
+                <ja>現在の groupedColumns への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="newGroupedColumns">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the object of the new grouped columns that should be applied.(it is set ONLY if called from modal dialog).</en>
+                <ja>適用する新しくグループ化された列のオブジェクトを取得します (モーダル ダイアログから呼び出された場合のみに設定されます)。</ja>
+              </description>
+            </argument>
+            <argument name="key">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the current column's key that's being grouped(not set if called from modal dialog).</en>
+                <ja>グループ化されている現在の列のキーへの参照を取得します (モーダル ダイアログから呼び出された場合に設定されません)。</ja>
+              </description>
+            </argument>
+            <argument name="layout">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the current layout object, if any(not set if called from modal dialog).</en>
+                <ja>存在する場合、現在のレイアウト オブジェクトへの参照を取得します (モーダル ダイアログから呼び出された場合に設定されません)。</ja>
+              </description>
+            </argument>
+            <argument name="grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the current child grid element, in case it's an hierarchical grid(not set if called from modal dialog).</en>
+                <ja>階層型グリッドの場合、現在の子グリッド要素への参照を取得します (モーダル ダイアログから呼び出された場合に設定されません)。</ja>
+              </description>
+            </argument>
+            <argument name="triggeredBy">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets which user interaction triggers the event - possible options are dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup.</en>
+                <ja>イベントを発生したユーザー操作を取得します。オプションは dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup です。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbygroupedcolumnschanging", function (evt, ui) {
@@ -2029,9 +2233,96 @@
     </event>
     <event name="modalDialogButtonApplyClick" cancel="true">
       <description>
-        <en>Event fired when the button is Apply is clicked.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.groupedColumns to get the array of grouped columns<![CDATA[<br/>]]>			Use ui.groupedColumnLayouts to get array of column layouts<![CDATA[<br/>]]>			Use ui.sortingExpr to get array of sorted columns.</en>
-        <ja>[適用] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>            グループ化される列の配列を取得するには ui.groupedColumns を使用します。<![CDATA[<br/>]]>            列レイアウトの配列を取得するには ui.groupedColumnLayouts を使用します。<![CDATA[<br/>]]>            並べ替えた列の配列を取得するには ui.sortingExpr を使用します。</ja>
+        <en>Event fired when the button is Apply is clicked.</en>
+        <ja>[適用] ボタンをクリックしたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupby ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="groupedColumns">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets the array of grouped columns.</en>
+                <ja>グループ化される列の配列を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="groupedColumnLayouts">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets the array of column layouts.</en>
+                <ja>列レイアウトの配列を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="sortingExpr">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets the array of sorted columns.</en>
+                <ja>並べ替えた列の配列を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogbuttonapplyclick", function (evt, ui) {
@@ -2068,9 +2359,66 @@
     </event>
     <event name="modalDialogButtonResetClick" cancel="true">
       <description>
-        <en>Event fired when reset button is clicked.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>[リセット] ボタンがクリックされたときに発生されるイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired when reset button is clicked.</en>
+        <ja>[リセット] ボタンがクリックされたときに発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupBy ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>igGrid ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogbuttonresetclick", function (evt, ui) {
@@ -2098,9 +2446,66 @@
     </event>
     <event name="modalDialogClosed" cancel="false">
       <description>
-        <en>Event fired after the modal dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupBy widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired after the modal dialog has been closed.</en>
+        <ja>モーダル ダイアログが閉じた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupBy ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogclosed", function (evt, ui) {
@@ -2128,9 +2533,66 @@
     </event>
     <event name="modalDialogClosing" cancel="true">
       <description>
-        <en>Event fired before the modal dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupBy widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired before the modal dialog is closed.</en>
+        <ja>モーダル ダイアログが閉じる前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupBy ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogclosing", function (evt, ui) {
@@ -2158,9 +2620,66 @@
     </event>
     <event name="modalDialogContentsRendered" cancel="false">
       <description>
-        <en>Event fired after the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupBy widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログのコンテンツが描画された後に発生するイベント<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired after the contents of the modal dialog are rendered.</en>
+        <ja>モーダル ダイアログのコンテンツが描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupBy ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogcontentsrendered", function (evt, ui) {
@@ -2188,9 +2707,66 @@
     </event>
     <event name="modalDialogContentsRendering" cancel="true">
       <description>
-        <en>Event fired before the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired before the contents of the modal dialog are rendered.</en>
+        <ja>モーダル ダイアログのコンテンツが描画される前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupby ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogcontentsrendering", function (evt, ui) {
@@ -2218,9 +2794,86 @@
     </event>
     <event name="modalDialogGroupColumn" cancel="false">
       <description>
-        <en>Event fired when column in modal dialog is clicked to be grouped.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.key to get the key of the column to be grouped.<![CDATA[<br/>]]>			Use args.groupedColumns to get a reference to the current groupedColumns<![CDATA[<br/>]]>			Use ui.layout to get the layout of the columns.</en>
-        <ja>モーダル ダイアログ内のグループ化される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            args.groupedColumns を使用して、現在の groupedColumns への参照を取得します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。</ja>
+        <en>Event fired when column in modal dialog is clicked to be grouped.</en>
+        <ja>モーダル ダイアログ内のグループ化される列がクリックされたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupBy ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="key">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>The key of the column to be grouped.</en>
+                <ja>グループ化される列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="groupedColumns">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the current groupedColumns.</en>
+                <ja>現在の groupedColumns への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="layout">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the current layout object, if any.</en>
+                <ja>列のレイアウトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialoggroupcolumn", function (evt, ui) {
@@ -2254,9 +2907,76 @@
     </event>
     <event name="modalDialogGroupingColumn" cancel="true">
       <description>
-        <en>Event fired when column in modal dialog is clicked to be grouped.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.key to get the key of the column to be grouped.<![CDATA[<br/>]]>			Use ui.layout to get the layout of the columns.</en>
-        <ja>モーダル ダイアログ内のグループ化される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。</ja>
+        <en>Event fired when column in modal dialog is clicked to be grouped.</en>
+        <ja>モーダル ダイアログ内のグループ化される列がクリックされたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupby ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="key">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>The key of the column to be grouped.</en>
+                <ja>グループ化される列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="layout">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the current layout object, if any.</en>
+                <ja>列のレイアウトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialoggroupingcolumn", function (evt, ui) {
@@ -2287,9 +3007,86 @@
     </event>
     <event name="modalDialogMoving" cancel="false">
       <description>
-        <en>Event fired every time the GroupBy Dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupBy widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the Column Chooser element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the GroupBy Dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the GroupBy Dialog div as { top, left } object, relative to the page.</en>
-        <ja>グループ化ダイアログの位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            列選択要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>            グループ化ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>            グループ化ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</ja>
+        <en>Event fired every time the GroupBy Dialog changes its position.</en>
+        <ja>グループ化ダイアログの位置が変わるたびに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupBy ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>列選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="originalPosition">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the original position of the GroupBy Dialog div as { top, left } object, relative to the page.</en>
+                <ja>グループ化ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得します。</ja>
+              </description>
+            </argument>
+            <argument name="position">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current position of the GroupBy Dialog div as { top, left } object, relative to the page.</en>
+                <ja>グループ化ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogmoving", function (evt, ui) {
@@ -2323,9 +3120,66 @@
     </event>
     <event name="modalDialogOpened" cancel="false">
       <description>
-        <en>Event fired after the modal dialog is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupBy widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired after the modal dialog is already opened.</en>
+        <ja>モーダル ダイアログがすでに開いた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupBy ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogopened", function (evt, ui) {
@@ -2353,9 +3207,66 @@
     </event>
     <event name="modalDialogOpening" cancel="true">
       <description>
-        <en>Event fired before the modal dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupBy widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupBy ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            モダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired before the modal dialog is opened.</en>
+        <ja>モーダル ダイアログが開く前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupBy ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="modalDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the modal dialog element. This is a jQuery object.</en>
+                <ja>モダル ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogopening", function (evt, ui) {
@@ -2383,9 +3294,86 @@
     </event>
     <event name="modalDialogSortGroupedColumn" cancel="true">
       <description>
-        <en>Event fired when column in modal dialog is sorted.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.key to get the key of the column to be grouped.<![CDATA[<br/>]]>			Use ui.layout to get the layout of the columns<![CDATA[<br/>]]>			Use ui.isAsc to get whether column should be sorted ascending or descending.</en>
-        <ja>モーダル ダイアログ内のグループ化を解除される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。<![CDATA[<br/>]]>            列を昇順または降順に並べ替えるかどうかを決定するには ui.isAsc を使用します。</ja>
+        <en>Event fired when column in modal dialog is sorted.</en>
+        <ja>モーダル ダイアログ内のグループ化を解除される列がクリックされたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupBy ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="key">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the key of the column to be grouped.</en>
+                <ja>グループ化される列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="layout">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Get a reference to the current layout object, if any.</en>
+                <ja>列のレイアウトを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="isAsc">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets whether column should be sorted ascending or descending.</en>
+                <ja>列を昇順または降順に並べ替えるかどうかを決定します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				 //Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogsortgroupedcolumn", function (evt, ui) {
@@ -2422,9 +3410,86 @@
     </event>
     <event name="modalDialogUngroupColumn" cancel="false">
       <description>
-        <en>Event fired when column in modal dialog is clicked to be ungrouped.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use args.groupedColumns to get a reference to the current groupedColumns<![CDATA[<br/>]]>			Use ui.key to get the key of the column to be grouped.<![CDATA[<br/>]]>			Use ui.layout to get the layout of the columns.</en>
-        <ja>モーダル ダイアログ内のグループ化を解除される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            args.groupedColumns を使用して、現在の groupedColumns への参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。</ja>
+        <en>Event fired when column in modal dialog is clicked to be ungrouped.</en>
+        <ja>モーダル ダイアログ内のグループ化を解除される列がクリックされたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupBy ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="groupedColumns">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the current groupedColumns.</en>
+                <ja>現在の groupedColumns への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="key">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the key of the column to be grouped.</en>
+                <ja>グループ化される列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="layout">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Get a reference to the current layout object, if any.</en>
+                <ja>列のレイアウトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogungroupcolumn", function (evt, ui) {
@@ -2458,9 +3523,76 @@
     </event>
     <event name="modalDialogUngroupingColumn" cancel="true">
       <description>
-        <en>Event fired when column in modal dialog is clicked to be ungrouped.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.key to get the key of the column to be grouped.<![CDATA[<br/>]]>			Use ui.layout to get the layout of the columns.</en>
-        <ja>モーダル ダイアログ内のグループ化を解除される列がクリックされたときに発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridGroupby ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            グループ化される列のキーを取得するには ui.key を使用します。<![CDATA[<br/>]]>            列のレイアウトを取得するには ui.layout を使用します。</ja>
+        <en>Event fired when column in modal dialog is clicked to be ungrouped.</en>
+        <ja>モーダル ダイアログ内のグループ化を解除される列がクリックされたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the GroupBy widget object.</en>
+                <ja>igGridGroupBy ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the grid widget option.</en>
+                <ja>グリッド ウィジェット オプションへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="key">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>The key of the column to be grouped.</en>
+                <ja>グループ化される列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="layout">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Get a reference to the current layout object, if any.</en>
+                <ja>列のレイアウトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridgroupbymodaldialogungroupingcolumn", function (evt, ui) {

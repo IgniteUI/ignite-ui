@@ -145,8 +145,8 @@
     </option>
     <option name="bottomMargin" type="number" defValue="0">
       <description>
-        <en>Gets or sets the bottom margin around the chart content in the canvas.</en>
-        <ja>キャンバスでチャート コンテンツの周囲の下マージンを取得または設定します。</ja>
+        <en>Gets or sets the bottom margin around the chart content.</en>
+        <ja>チャート コンテンツの周囲の下マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -258,6 +258,9 @@ var chartType = $(".selector").igCategoryChart("option", "chartType");
 // Set
 $(".selector").igCategoryChart("option", "chartType", "area");
 ]]></codeSamples>
+    </option>
+    <option name="createWrappedTooltip" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="dataSource" type="object" defValue="null" inherited="true">
       <description>
@@ -387,8 +390,8 @@ $(".selector").igCategoryChart("option", "includedProperties", [ "ProductName", 
     </option>
     <option name="isHorizontalZoomEnabled" type="bool" defValue="false">
       <description>
-        <en>Gets or sets whether the chart should perform horizontal zoom when the user initiates a mouse wheel or mouse drag operation.</en>
-        <ja>ユーザーがマウス ホイールまたはマウス ドラッグ操作を開始するときにチャートが水平ズームを実行するかどうかを取得または設定します。</ja>
+        <en>Gets or sets whether the chart can be horizontally zoomed through user interaction.</en>
+        <ja>チャートがユーザー操作により水平方向にズーム可能かどうかを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -423,8 +426,8 @@ $(".selector").igCategoryChart("option", "isTransitionInEnabled", true);
     </option>
     <option name="isVerticalZoomEnabled" type="bool" defValue="false">
       <description>
-        <en>Gets or sets whether the chart should perform vertical zoom when the user initiates a mouse wheel or mouse drag operation.</en>
-        <ja>ユーザーがマウス ホイールまたはマウス ドラッグ操作を開始するときにチャートが垂直ズームを実行するかどうかを取得または設定します。</ja>
+        <en>Gets or sets whether the chart can be vertically zoomed through user interaction.</en>
+        <ja>チャートがユーザー操作により垂直方向にズーム可能かどうかを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -465,8 +468,8 @@ $(".selector").igCategoryChart("option", "itemsSource", data1);
     </option>
     <option name="leftMargin" type="number" defValue="0">
       <description>
-        <en>Gets or sets the left margin of the chart content in the canvas.</en>
-        <ja>キャンバスでチャート コンテンツの左マージンを取得または設定します。</ja>
+        <en>Gets or sets the left margin of the chart content.</en>
+        <ja>チャート コンテンツの左マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -501,7 +504,7 @@ $(".selector").igCategoryChart("option", "legend", { element: 'legend', type: 'l
     </option>
     <option name="markerBrushes" type="object" defValue="null">
       <description>
-        <en>Gets or sets the palette of brushes used for coloring fill of data point markers.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
+        <en>Gets or sets the palette of brushes used as the fill color for data point markers.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</en>
         <ja>データ ポイント マーカーの塗りつぶしの色を設定するために使用されるブラシのパレットを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -533,7 +536,7 @@ $(".selector").igCategoryChart("option", "markerBrushes", [ "#ff0000", "#ffff00"
         </choice>
       </choices>
       <description>
-        <en>Gets or sets behavior for markers in each series which are placed too close together for the current view, resulting in a collision.</en>
+        <en>Gets or sets the behavior for markers in each series which are placed too close together for the current view, resulting in a collision.</en>
         <ja>現在のビューで配置が近すぎるため接触している各シリーズのマーカーの動作を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -569,7 +572,7 @@ $(".selector").igCategoryChart("option", "markerOutlines", [ "#ff0000", "#ffff00
     </option>
     <option name="markerTypes" type="object" defValue="null">
       <description>
-        <en>Gets or sets collection of marker shapes used for representing data points of series in this chart.<![CDATA[<br/>]]>	When MarkerTypes is null or empty, each series' marker type will be set to none or automatic, depending on the series type.</en>
+        <en>Gets or sets the collection of marker shapes used for representing data points of series in this chart.<![CDATA[<br/>]]>	When MarkerTypes is null or empty, each series' marker type will be set to none or automatic, depending on the series type.</en>
         <ja>このチャートでシリーズのデータ ポイントを表すマーカー図形のコレクションを取得または設定します。<![CDATA[<br/>]]>	MarkerTypes が null 値または空の場合、シリーズ型に基づいて各シリーズのマーカー型が none または automatic に設定されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -702,8 +705,8 @@ $(".selector").igDataChart("option", "responseTotalRecCountKey", "RecordCount");
     </option>
     <option name="rightMargin" type="number" defValue="0">
       <description>
-        <en>Gets or sets the right margin of the chart content in the canvas.</en>
-        <ja>キャンバスでチャート コンテンツの右マージンを取得または設定します。</ja>
+        <en>Gets or sets the right margin of the chart content.</en>
+        <ja>チャート コンテンツの右マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -1111,8 +1114,8 @@ $(".selector").igCategoryChart("option", "tooltipTemplate", chartTooltip);
     </option>
     <option name="topMargin" type="number" defValue="0">
       <description>
-        <en>Gets or sets the top margin of the chart content in the canvas.</en>
-        <ja>キャンバスでチャート コンテンツの上マージンを取得または設定します。</ja>
+        <en>Gets or sets the top margin of the chart content.</en>
+        <ja>チャート コンテンツの上マージンを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -1545,7 +1548,7 @@ $(".selector").igCategoryChart("option", "trendLineType", "simpleAverage");
         </choice>
       </choices>
       <description>
-        <en>Gets or sets behavior that determines how unknown values will be plotted on the chart.	Null and Double.NaN are two examples of unknown values.</en>
+        <en>Gets or sets the behavior that determines how unknown values will be plotted on the chart.	Null and Double.NaN are two examples of unknown values.</en>
         <ja>不明な値がチャートにプロットされる方法を決定する動作を取得または設定します。	Null および Double.NaN は不明な値の 2 つの例です。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -1980,7 +1983,7 @@ var stroke = $(".selector").igCategoryChart("option", "xAxisMajorStroke");
 $(".selector").igCategoryChart("option", "xAxisMajorStroke", "blue");
 ]]></codeSamples>
     </option>
-    <option name="xAxisMajorStrokeThickness" type="number" defValue="0">
+    <option name="xAxisMajorStrokeThickness" type="number" defValue="1">
       <description>
         <en>Gets or sets the thickness to apply to major gridlines along the X-axis.</en>
         <ja>X 軸の主グリッド線に適用する太さを取得または設定します。</ja>
@@ -2160,7 +2163,7 @@ var stroke = $(".selector").igCategoryChart("option", "xAxisTickStroke");
 $(".selector").igCategoryChart("option", "xAxisTickStroke", "blue");
 ]]></codeSamples>
     </option>
-    <option name="xAxisTickStrokeThickness" type="number" defValue="0">
+    <option name="xAxisTickStrokeThickness" type="number" defValue="2">
       <description>
         <en>Gets or sets the thickness to apply to tickmarks along the X-axis.</en>
         <ja>X 軸の目盛に適用する太さを取得または設定します。</ja>
@@ -2276,23 +2279,6 @@ var margin = $(".selector").igCategoryChart("option", "xAxisTitleBottomMargin");
 $(".selector").igCategoryChart("option", "xAxisTitleBottomMargin", 10);
 ]]></codeSamples>
     </option>
-    <option name="xAxisTitleExtent" type="number" defValue="0">
-      <description>
-        <en>Gets or sets the extent area dedicated to the a title on the X-axis. If unspecified, this value is auto-calculated.</en>
-        <ja>X 軸のタイトルの範囲領域を取得または設定します。指定されない場合、この値が自動的に計算されます。</ja>
-      </description>
-      <codeSamples><![CDATA[ 
-// Initialize
-$(".selector").igCategoryChart({
-	xAxisTitleExtent: 10
-});
-   
-// Get
-var extent = $(".selector").igCategoryChart("option", "xAxisTitleExtent");
-   
-// Set
-$(".selector").igCategoryChart("option", "xAxisTitleExtent", 10);
-]]></codeSamples>
     </option>
     <option name="xAxisTitleLeftMargin" type="number" defValue="0">
       <description>
@@ -2442,7 +2428,7 @@ $(".selector").igCategoryChart({
     </option>
     <option name="yAxisInterval" type="number" defValue="0">
       <description>
-        <en>Gets or sets the distance between each labels and grid line along the Y-axis.</en>
+        <en>Gets or sets the distance between each label and grid line along the Y-axis.</en>
         <ja>Y 軸に各ラベルおよびグリッド線の間の距離を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -2794,7 +2780,7 @@ var stroke = $(".selector").igCategoryChart("option", "yAxisMajorStroke");
 $(".selector").igCategoryChart("option", "yAxisMajorStroke", "blue");
 ]]></codeSamples>
     </option>
-    <option name="yAxisMajorStrokeThickness" type="number" defValue="0">
+    <option name="yAxisMajorStrokeThickness" type="number" defValue="1">
       <description>
         <en>Gets or sets the thickness to apply to major gridlines along the Y-axis.</en>
         <ja>Y 軸の主グリッド線に適用する太さを取得または設定します。</ja>
@@ -2992,7 +2978,7 @@ var stroke = $(".selector").igCategoryChart("option", "yAxisTickStroke");
 $(".selector").igCategoryChart("option", "yAxisTickStroke", "blue");
 ]]></codeSamples>
     </option>
-    <option name="yAxisTickStrokeThickness" type="number" defValue="0">
+    <option name="yAxisTickStrokeThickness" type="number" defValue="2">
       <description>
         <en>Gets or sets the thickness to apply to tickmarks along the Y-axis.</en>
         <ja>Y 軸の目盛に適用する太さを取得または設定します。</ja>
@@ -3106,24 +3092,6 @@ var margin = $(".selector").igCategoryChart("option", "yAxisTitleBottomMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitleBottomMargin", 10);
-]]></codeSamples>
-    </option>
-    <option name="yAxisTitleExtent" type="number" defValue="0">
-      <description>
-        <en>Gets or sets the extent area dedicated to the a title on the Y-axis. If unspecified, this value is auto-calculated.</en>
-        <ja>Y 軸のタイトルの範囲領域を取得または設定します。指定されない場合、この値が自動的に計算されます。</ja>
-      </description>
-      <codeSamples><![CDATA[ 
-// Initialize
-$(".selector").igCategoryChart({
-	yAxisTitleExtent: 10
-});
-   
-// Get
-var extent = $(".selector").igCategoryChart("option", "yAxisTitleExtent");
-   
-// Set
-$(".selector").igCategoryChart("option", "yAxisTitleExtent", 10);
 ]]></codeSamples>
     </option>
     <option name="yAxisTitleLeftMargin" type="number" defValue="0">

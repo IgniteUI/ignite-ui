@@ -365,7 +365,7 @@
 				ds.dataBind();
 			 ]]></codeSamples>
         </option>
-        <option name="fields" type="array" elementType="object" defValue="[]" inherited="true">
+        <option name="fields" type="array" elementType="object" defValue="[]" inherited="true" deprecated="true">
           <description>
             <en>*** IMPORTANT DEPRECATED ***<![CDATA[<br/>]]>			A list of field definitions specifying the schema of the data source.<![CDATA[<br/>]]>			Field objects description: {name, [type], [xpath]}.</en>
             <ja>*** 重要な注意: オプションは非推奨です ***<![CDATA[<br/>]]>			データ ソースのスキーマを指定するフィールド定義のリスト。 <![CDATA[<br/>]]>			フィールド オブジェクトの説明: {name, [type], [xpath]}。</ja>
@@ -825,6 +825,68 @@
 						}
 					});
 				 ]]></codeSamples>
+            </option>
+            <option name="groupRecordKey" type="string" defValue="__gbRecord">
+              <description>
+                <en>The name of the property that determines whether a record from the group data view is a group record.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+              <codeSamples>
+                <![CDATA[ 
+						ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						groupby: {
+							groupRecordKey: "__gbRecord"
+						}
+					});
+					 ]]>
+              </codeSamples>
+            </option>
+            <option name="groupSummaryRecordKey" type="string" defValue="__gbSummaryRecord">
+              <description>
+                <en>The name of the property that determines whether a record from the group data view is a summary group record.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+              <codeSamples>
+                <![CDATA[ 
+						ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						groupby: {
+							groupRecordKey: "__gbRecord"
+						}
+					});
+					 ]]>
+              </codeSamples>
+            </option>
+            <option name="summaries" type="array" elementType="object" defValue="[]">
+              <description>
+                <en>Array of objects containing the summaries for each field.<![CDATA[<br/>]]>				Each summary object has the following format { field:"fieldName", summaryFunctions: [] }, where the summaryFunctions arrays can contain either a summary name (avg, sum, count etc.) or a custom function for caclulating a custom summary.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+              <codeSamples>
+                <![CDATA[ 
+						ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: data,
+						groupby: {
+							summaries: [
+							{
+								field:"Age",
+								summaryFunctions: ["avg","sum"]
+							},
+							{
+								field: "Name",
+								summaryFunctions: ["count", customFunc]
+							}]
+						}
+					});
+					 ]]>
+              </codeSamples>
             </option>
           </children>
         </option>
@@ -2017,11 +2079,20 @@
 									customEncodeUrlFunc: function(record, expand){
 										var dsUrl = ds.settings.treeDS.dataSourceUrl;
 										var path = ds.getPathBy(record);
-										return dsUrl + "?" + "path=" + path + "&depth= " + record[ds.settings.treeDS.propertyDataLevel];
+										return dsUrl + "?" + "path=" + path + "&depth= " + record[ds.settings.treeDS.dataLevelKey];
 									}
 								}
 							});
 				 ]]></codeSamples>
+            </option>
+            <option name="dataLevelKey" type="string" defValue="__ig_options.dataLevel">
+              <description>
+                <en>The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
             <option name="dataSourceUrl" type="string" defValue="null">
               <description>
@@ -2049,6 +2120,15 @@
             }
         });
               ]]></codeSamples>
+            </option>
+            <option name="expandedKey" type="string" defValue="__ig_options.expanded">
+              <description>
+                <en>The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
             <option name="filtering" type="object" defValue="{}">
               <description>
@@ -2304,10 +2384,10 @@
 							});
 				 ]]></codeSamples>
             </option>
-            <option name="propertyDataLevel" type="string" defValue="__ig_options.dataLevel">
+            <option name="propertyDataLevel" type="string" defValue="null" deprecated="true">
               <description>
-                <en>The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</en>
-                <ja>階層のレベルを指定するプロパティの名前。デフォルト値は __ig_options.dataLevel です。</ja>
+                <en>*** IMPORTANT DEPRECATED *** Use the dataLevelKey option instead.<![CDATA[<br/>]]>				The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</en>
+                <ja>*** IMPORTANT DEPRECATED *** Use the dataLevelKey option instead.<![CDATA[<br/>]]>				階層のレベルを指定するプロパティの名前。デフォルト値は __ig_options.dataLevel です。</ja>
               </description>
               <codeSamples><![CDATA[ 
         var ds = new $.ig.TreeHierarchicalDataSource({
@@ -2318,10 +2398,10 @@
         });
               ]]></codeSamples>
             </option>
-            <option name="propertyExpanded" type="string" defValue="__ig_options.expanded">
+            <option name="propertyExpanded" type="string" defValue="null" deprecated="true">
               <description>
-                <en>The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.</en>
-                <ja>データ項目の展開状態を指定するプロパティの名前。デフォルト値は __ig_options.expanded です。</ja>
+                <en>*** IMPORTANT DEPRECATED *** Use the expandedKey option instead.<![CDATA[<br/>]]>				The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.</en>
+                <ja>*** IMPORTANT DEPRECATED *** Use the expandedKey option instead.<![CDATA[<br/>]]>				データ項目の展開状態を指定するプロパティの名前。デフォルト値は __ig_options.expanded です。</ja>
               </description>
               <codeSamples><![CDATA[ 
         var ds = new $.ig.TreeHierarchicalDataSource({
@@ -3212,6 +3292,50 @@
       </ja>
       </param>
     </method>
+    <method name="filterByText" inherited="true">
+      <description>
+        <en>Filters the data source locally by text. If "fields" parameter is set search is performed only in the listed fields otherwise all fields are searched.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					schema: {
+						fields: [{
+							name: "ID", type: "number"
+						}, {
+							name: "Name", type: "string"
+						}, {
+							name: "Description", type: "string"
+						}, {
+							name: "ReleaseDate", type: "date"
+						}]
+				});
+				ds.dataBind();
+
+				// Search in all fields
+				ds.filterByText("Apples");
+				// Search only in "Name" field
+				ds.filterByText("Apples", [{name: "Name", type: "string"}]);
+			 ]]>
+      </codeSamples>
+      <param name="expression" type="string" optional="false">
+        <en>			a text to search for. Multiple search texts should be separated by space. When multiple search texts are provided all of them should be presented in the search fields (bool logic "and" is applied).</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="fields" type="array" optional="true">
+        <en>			an array of fields that will be searched.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
     <method name="filteredData" inherited="true">
       <description>
         <en>Returns filtered data if local filtering is applied. If filtering is not applied OR type of filtering is remote returns undefined.</en>
@@ -3862,7 +3986,7 @@
 						treeDS: {
 							childDataKey: "Products",
 							initialExpandDepth: 10,
-							propertyDataLevel: "dataLevel"
+							dataLevelKey: "dataLevel"
 						}
 					});
 					ds.dataBind();

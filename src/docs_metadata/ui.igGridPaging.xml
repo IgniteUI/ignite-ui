@@ -979,9 +979,66 @@
   <events>
     <event name="pageIndexChanged" cancel="false">
       <description>
-        <en>Event fired after the page index is changed , but before grid data rebinds<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.pageIndex to get current page index.</en>
-        <ja>ページ インデックスが変更された後、ただしグリッド データの再バインドの前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.pageIndex を使用して、現在のページ インデックスを取得します。</ja>
+        <en>Event fired after the page index is changed , but before grid data rebinds.</en>
+        <ja>ページ インデックスが変更された後、ただしグリッド データの再バインドの前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridPaging.</en>
+                <ja>igGridPaging への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="pageIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the current page index.</en>
+                <ja>現在のページ インデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridpagingpageindexchanged", function (evt, ui) {
@@ -1009,9 +1066,76 @@
     </event>
     <event name="pageIndexChanging" cancel="true">
       <description>
-        <en>Event fired before the page index is changed.<![CDATA[<br/>]]>			Return false in order to cancel page index changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.currentPageIndex to get current page index.<![CDATA[<br/>]]>			Use ui.newPageIndex to get new page index.</en>
-        <ja>ページ インデックスが変更される前に発生するイベント。<![CDATA[<br/>]]>			ページ インデックスの変更をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentPageIndex を使用して、現在のページ インデックスを取得します。<![CDATA[<br/>]]>			ui.newPageIndex を使用して、新しいページ インデックスを取得します。</ja>
+        <en>Event fired before the page index is changed.<![CDATA[<br/>]]>			Return false in order to cancel page index changing.</en>
+        <ja>ページ インデックスが変更される前に発生するイベント。<![CDATA[<br/>]]>			ページ インデックスの変更をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridPaging.</en>
+                <ja>igGridPaging への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="currentPageIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets current page index.</en>
+                <ja>現在のページ インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="newPageIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets new page index.</en>
+                <ja>新しいページ インデックスを取得します。 </ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridpagingpageindexchanging", function (evt, ui) {
@@ -1042,9 +1166,66 @@
     </event>
     <event name="pagerRendered" cancel="false">
       <description>
-        <en>Event fired after the pager footer is rendered<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to grid's data source.</en>
-        <ja>ページャーのフッターが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、グリッドのデータ ソースへの参照を取得します。</ja>
+        <en>Event fired after the pager footer is rendered.</en>
+        <ja>ページャーのフッターが描画された後に発生するイベント。 </ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridPaging.</en>
+                <ja>igGridPaging への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dataSource">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to grid's data source.</en>
+                <ja>グリッドのデータ ソースへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridpagingpagerrendered", function (evt, ui) {
@@ -1072,9 +1253,66 @@
     </event>
     <event name="pagerRendering" cancel="true">
       <description>
-        <en>Event fired before the pager footer is rendered (the whole area below the grid records).<![CDATA[<br/>]]>			Return false in order to cancel pager footer rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to grid's data source.</en>
-        <ja>ページャー フッター (グリッド レコードの下の領域全体) が描画される前に発生するイベント。 <![CDATA[<br/>]]>			ページャーのフッターの描画をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、グリッドのデータ ソースへの参照を取得します。</ja>
+        <en>Event fired before the pager footer is rendered (the whole area below the grid records).<![CDATA[<br/>]]>			Return false in order to cancel pager footer rendering.</en>
+        <ja>ページャー フッター (グリッド レコードの下の領域全体) が描画される前に発生するイベント。 <![CDATA[<br/>]]>			ページャーのフッターの描画をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridPaging.</en>
+                <ja>igGridPaging への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dataSource">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to grid's data source.</en>
+                <ja>グリッドのデータ ソースへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridpagingpagerrendering", function (evt, ui) {
@@ -1102,9 +1340,66 @@
     </event>
     <event name="pageSizeChanged" cancel="false">
       <description>
-        <en>Event fired after the page size is changed from the page size dropdown.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.pageSize to get current page size.</en>
-        <ja>ページ サイズ ドロップダウンからページ サイズが変更された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.pageSize を使用して、現在のページ サイズを取得します。</ja>
+        <en>Event fired after the page size is changed from the page size dropdown.</en>
+        <ja>ページ サイズ ドロップダウンからページ サイズが変更された後に発生するイベント。 </ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridPaging.</en>
+                <ja>igGridPaging への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="currentPageSize">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the current page size.</en>
+                <ja>現在のページ サイズを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridpagingpagesizechanged", function (evt, ui) {
@@ -1132,9 +1427,66 @@
     </event>
     <event name="pageSizeChanging" cancel="true">
       <description>
-        <en>Event fired when the page size is about to be changed from the page size dropdown.<![CDATA[<br/>]]>			Return false in order to cancel page size changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.currentPageSize to get current page size.<![CDATA[<br/>]]>			Use ui.newPageSize to get new page size.</en>
-        <ja>ページ サイズ ドロップダウンからページ サイズが変更されようとしているときに発生するイベント。<![CDATA[<br/>]]>			ページ サイズの変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentPageSize を使用して、現在のページ サイズを取得します。<![CDATA[<br/>]]>			ui.newPageSize を使用して、新しいページ サイズを取得します。</ja>
+        <en>Event fired when the page size is about to be changed from the page size dropdown.<![CDATA[<br/>]]>			Return false in order to cancel page size changing.</en>
+        <ja>ページ サイズ ドロップダウンからページ サイズが変更されようとしているときに発生するイベント。<![CDATA[<br/>]]>			ページ サイズの変更をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridPaging.</en>
+                <ja>igGridPaging への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="currentPageSize">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the current page size.</en>
+                <ja>現在のページ サイズを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridpagingpagesizechanging", function (evt, ui) {

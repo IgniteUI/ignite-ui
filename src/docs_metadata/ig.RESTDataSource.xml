@@ -394,7 +394,7 @@
 				ds.dataBind();
 			 ]]></codeSamples>
         </option>
-        <option name="fields" type="array" elementType="object" defValue="[]" inherited="true">
+        <option name="fields" type="array" elementType="object" defValue="[]" inherited="true" deprecated="true">
           <description>
             <en>*** IMPORTANT DEPRECATED ***<![CDATA[<br/>]]>			A list of field definitions specifying the schema of the data source.<![CDATA[<br/>]]>			Field objects description: {name, [type], [xpath]}.</en>
             <ja>*** 重要な注意: オプションは非推奨です***<![CDATA[<br/>]]>			データ ソースのスキーマを指定するフィールド定義のリスト。 <![CDATA[<br/>]]>			フィールド オブジェクトの説明: {fieldName, [fieldDataType], [fieldXPath]}。</ja>
@@ -845,6 +845,68 @@
 						}
 					});
 				 ]]></codeSamples>
+            </option>
+            <option name="groupRecordKey" type="string" defValue="__gbRecord">
+              <description>
+                <en>The name of the property that determines whether a record from the group data view is a group record.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+              <codeSamples>
+                <![CDATA[ 
+						ds = new $.ig.RESTDataSource({
+						dataSource: products,
+						groupby: {
+							groupRecordKey: "__gbRecord"
+						}
+					});
+					 ]]>
+              </codeSamples>
+            </option>
+            <option name="groupSummaryRecordKey" type="string" defValue="__gbSummaryRecord">
+              <description>
+                <en>The name of the property that determines whether a record from the group data view is a summary group record.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+              <codeSamples>
+                <![CDATA[ 
+						ds = new $.ig.RESTDataSource({
+						dataSource: products,
+						groupby: {
+							groupRecordKey: "__gbRecord"
+						}
+					});
+					 ]]>
+              </codeSamples>
+            </option>
+            <option name="summaries" type="array" elementType="object" defValue="[]">
+              <description>
+                <en>Array of objects containing the summaries for each field.<![CDATA[<br/>]]>				Each summary object has the following format { field:"fieldName", summaryFunctions: [] }, where the summaryFunctions arrays can contain either a summary name (avg, sum, count etc.) or a custom function for caclulating a custom summary.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+              <codeSamples>
+                <![CDATA[ 
+						ds = new $.ig.RESTDataSource({
+						dataSource: data,
+						groupby: {
+							summaries: [
+							{
+								field:"Age",
+								summaryFunctions: ["avg","sum"]
+							},
+							{
+								field: "Name",
+								summaryFunctions: ["count", customFunc]
+							}]
+						}
+					});
+					 ]]>
+              </codeSamples>
             </option>
           </children>
         </option>
@@ -3079,8 +3141,8 @@
     </method>
     <method name="filter" inherited="true">
       <description>
-        <en>Filters the data source locally. Remote filtering can be performed by just calling dataBind() and<![CDATA[<br/>]]>			setting the settings.filtering.expressions. The result (filtered data) can be obtained by calling dataView()<![CDATA[<br/>]]>			example: [{fieldName : "firstName", expr: "abc", cond: "StartsWith"}, {fieldName : "lastName"}]<![CDATA[<br/>]]>			example 2: [{fieldIndex : 1} , {fieldIndex : 2, expr: "a", cond : "contains"}]<![CDATA[<br/>]]>			expr is the filter expression text , such as "abc", or a regular expression such as *test*<![CDATA[<br/>]]>			cond is the filtering condition such as startsWith, endsWith, contains, equals, doesNotEqual, doesNotContain<![CDATA[<br/>]]>			if expr is detected to be a regular expression, the "cond" part is skipped.</en>
-        <ja>データ ソースをローカルでフィルタリングします。リモートのフィルタリングは、dataBind() を呼び出し、settings.filtering.expressions を設定するだけで実行できます。結果 (フィルタリングされたデータ) を取得するには、dataView() を呼び出します。<![CDATA[<br/>]]>例: [{fieldName : "firstName", expr: "abc", cond: "StartsWith"}, {fieldName : "lastName"}]。<![CDATA[<br/>]]>例 2: [{fieldIndex : 1} , {fieldIndex : 2, expr: "a", cond : "contains"}]。<![CDATA[<br/>]]>expr は、"abc" などのフィルター用の式テキストまたは *test* などの正規表現です。<![CDATA[<br/>]]>cond は、startsWith、endsWith、contains、equals、doesNotEqual、doesNotContain などのフィルタリング条件です。<![CDATA[<br/>]]>expr が正規表現であることを検出すると、"cond" の部分は無視されます。</ja>
+        <en>Filters the data source locally. Remote filtering can be performed by just calling dataBind() and<![CDATA[<br/>]]>			setting the settings.filtering.expressions. The result (filtered data) can be obtained by calling dataView()<![CDATA[<br/>]]>			example: [{fieldName : "firstName", expr: "abc", cond: "StartsWith"}, {fieldName : "lastName"}]<![CDATA[<br/>]]>			example 2: [{fieldIndex : 1} , {fieldIndex : 2, expr: "a", cond : "contains"}]<![CDATA[<br/>]]>			example 3: [{filterAllFields: true, expr: "abc", fields: [name: "Description", type: "string"]}]<![CDATA[<br/>]]>			expr is the filter expression text , such as "abc", or a regular expression such as *test*<![CDATA[<br/>]]>			cond is the filtering condition such as startsWith, endsWith, contains, equals, doesNotEqual, doesNotContain<![CDATA[<br/>]]>			if expr is detected to be a regular expression, the "cond" part is skipped.<![CDATA[<br/>]]>			To <![CDATA[<a href="ig.datasource#methods:filterByText" target="_blank">filter by text</a>]]> "fieldExpressions" should have only one object with the following schema:.</en>
+        <ja>データ ソースをローカルでフィルタリングします。リモートのフィルタリングは、dataBind() を呼び出し、settings.filtering.expressions を設定するだけで実行できます。結果 (フィルタリングされたデータ) を取得するには、dataView() を呼び出します。<![CDATA[<br/>]]>例: [{fieldName : "firstName", expr: "abc", cond: "StartsWith"}, {fieldName : "lastName"}]。<![CDATA[<br/>]]>例 2: [{fieldIndex : 1} , {fieldIndex : 2, expr: "a", cond : "contains"}]。<![CDATA[<br/>]]>			例 3: [{filterAllFields: true, expr: "abc", fields: [name: "Description", type: "string"]}]<![CDATA[<br/>]]>expr は、"abc" などのフィルター用の式テキストまたは *test* などの正規表現です。<![CDATA[<br/>]]>cond は、startsWith、endsWith、contains、equals、doesNotEqual、doesNotContain などのフィルタリング条件です。<![CDATA[<br/>]]>expr が正規表現であることを検出すると、"cond" の部分は無視されます。<![CDATA[<br/>]]>			To <![CDATA[<a href="ig.datasource#methods:filterByText" target="_blank">filter by text</a>]]> "fieldExpressions" should have only one object with the following schema:.</ja>
       </description>
       <codeSamples><![CDATA[ 
 				ds = new $.ig.RESTDataSource({
@@ -3108,6 +3170,50 @@
         <en>			a list of field expression definitions (or a string with the conditions separated by AND/OR operator, example: "ID = 1 OR ID = 2"), which when applied will threat the related field as if it's string and can only apply conditions valid for string types.</en>
         <ja>フィールド式定義 (または AND/OR 演算子により分割される条件を持つ文字列 - "ID = 1 OR ID = 2" など) のリスト。適用されると、関連フィールドを文字列として使用し、文字列型に有効な条件のみを適用できます。
       </ja>
+      </param>
+    </method>
+    <method name="filterByText" inherited="true">
+      <description>
+        <en>Filters the data source locally by text. If "fields" parameter is set search is performed only in the listed fields otherwise all fields are searched.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.RESTDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					schema: {
+						fields: [{
+							name: "ID", type: "number"
+						}, {
+							name: "Name", type: "string"
+						}, {
+							name: "Description", type: "string"
+						}, {
+							name: "ReleaseDate", type: "date"
+						}]
+				});
+				ds.dataBind();
+
+				// Search in all fields
+				ds.filterByText("Apples");
+				// Search only in "Name" field
+				ds.filterByText("Apples", [{name: "Name", type: "string"}]);
+			 ]]>
+      </codeSamples>
+      <param name="expression" type="string" optional="false">
+        <en>			a text to search for. Multiple search texts should be separated by space. When multiple search texts are provided all of them should be presented in the search fields (bool logic "and" is applied).</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="fields" type="array" optional="true">
+        <en>			an array of fields that will be searched.</en>
+        <ja>
+          <br />
+        </ja>
       </param>
     </method>
     <method name="filteredData" inherited="true">

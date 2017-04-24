@@ -254,9 +254,106 @@
   <events>
     <event name="cellsMerged" cancel="false">
       <description>
-        <en>Use ui.row to get reference to the row the merged group starts in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the merged group starts in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the merged group starts in.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridCellMerging.<![CDATA[<br/>]]>			Use ui.grid to get reference to the igGrid the igGridCellMerging are initialized for.<![CDATA[<br/>]]>			Use ui.value to get the cells value which is repeated and caused the merged group to be created.<![CDATA[<br/>]]>			Use ui.count to get the total count of cells that were merged.</en>
-        <ja>ui.row を使用して、結合されたグループが開始する行への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、結合されたグループが開始する行のインデックスを取得します。<![CDATA[<br/>]]>			ui.rowKey を使用して、結合されたグループが開始する行のキーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して igGridCellMerging へを取得します。<![CDATA[<br/>]]>			ui.grid を使用して igGridCellMerging が初期化される igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用し、繰り返されるセル値を取得して結合グループを作成します。<![CDATA[<br/>]]>			ui.count を使用して結像されたセルの合計数を取得します。</ja>
+        <en></en>
+        <ja></ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the row the merged group starts in.</en>
+                <ja>結合されたグループが開始する行への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the index of the row the merged group starts in.</en>
+                <ja>結合されたグループが開始する行のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowKey">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the key of the row the merged group starts in.</en>
+                <ja>結合されたグループが開始する行のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to igGridCellMerging.</en>
+                <ja>igGridCellMerging へを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igGrid the igGridCellMerging are initialized for.</en>
+                <ja>igGridCellMerging が初期化される igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the cells value which is repeated and caused the merged group to be created.</en>
+                <ja>繰り返されるセル値を取得して結合グループを作成します。</ja>
+              </description>
+            </argument>
+            <argument name="count">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the total count of cells that were merged.</en>
+                <ja>結像されたセルの合計数を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcellmergingcellsmerged", function (evt, ui) {
@@ -299,9 +396,96 @@
     </event>
     <event name="cellsMerging" cancel="true">
       <description>
-        <en>Event fired before a new merged cells group is created.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the merged group starts in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the merged group starts in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the merged group starts in.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridCellMerging.<![CDATA[<br/>]]>			Use ui.grid to get reference to the igGrid the igGridCellMerging are initialized for.<![CDATA[<br/>]]>			Use ui.value to get the cells value which is repeated and caused the merged group to be created.</en>
-        <ja>新しく結合されたセル グループが作成される前に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.row を使用して、結合されたグループが開始する行への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、結合されたグループが開始する行のインデックスを取得します。<![CDATA[<br/>]]>			ui.rowKey を使用して、結合されたグループが開始する行のキーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して igGridCellMerging へを取得します。<![CDATA[<br/>]]>			ui.grid を使用して igGridCellMerging が初期化される igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用し、繰り返されるセル値を取得して結合グループを作成します。</ja>
+        <en>Event fired before a new merged cells group is created.</en>
+        <ja>新しく結合されたセル グループが作成される前に発生します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the row the merged group starts in.</en>
+                <ja>結合されたグループが開始する行への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the index of the row the merged group starts in.</en>
+                <ja>結合されたグループが開始する行のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowKey">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the key of the row the merged group starts in.</en>
+                <ja>結合されたグループが開始する行のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to igGridCellMerging.</en>
+                <ja>igGridCellMerging へを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igGrid the igGridCellMerging are initialized for.</en>
+                <ja>igGridCellMerging が初期化される igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the cells value which is repeated and caused the merged group to be created.</en>
+                <ja>繰り返されるセル値を取得して結合グループを作成します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcellmergingcellsmerging", function (evt, ui) {

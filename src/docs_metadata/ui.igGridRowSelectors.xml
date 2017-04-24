@@ -418,9 +418,116 @@
   <events>
     <event name="checkBoxStateChanged" cancel="false">
       <description>
-        <en>Event fired after a row selector checkbox had changed state.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the grid the RowSelectors are initialized for.<![CDATA[<br/>]]>			Use ui.state to get the state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</en>
-        <ja>行セレクター チェックボックスの状態が変更した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.row を使用して、クリックされた行セレクターが置かれている行への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、クリックされた行セレクターが置かれている行インデックスを取得します。<![CDATA[<br/>]]>			ui.rowKey を使用して、クリックされた行セレクターが置かれている行キーを取得します。<![CDATA[<br/>]]>			ui.rowSelector を使用して、行セレクターのセルへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igRowSelectors への参照を取得します。<![CDATA[<br/>]]>			ui.grid を使用して igGridRowSelectors が初期化される igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.state を使用して、チェックボックスの状態 (「on」、「off」) を取得します。<![CDATA[<br/>]]>			ui.isHeader を使用して、ヘッダーのチェック ボックスがクリックされているかどうかを確認します。この場合、行に関連する引数は渡されません。</ja>
+        <en>Event fired after a row selector checkbox had changed state.</en>
+        <ja>行セレクター チェックボックスの状態が変更した後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the row the clicked row selector resides in.</en>
+                <ja>クリックされた行セレクターが置かれている行への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the index of the row the clicked row selector resides in.</en>
+                <ja>クリックされた行セレクターが置かれている行インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the key of the row the clicked row selector resides in.</en>
+                <ja>クリックされた行セレクターが置かれている行キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowSelector">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the row selector cell.</en>
+                <ja>行セレクターのセルへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igGridRowSelectors.</en>
+                <ja>igRowSelectors への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid the RowSelectors are initialized for.</en>
+                <ja>igGridRowSelectors が初期化される igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="state">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the state of the checkbox ("on","off").</en>
+                <ja>チェックボックスの状態 (「on」、「off」) を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="isHeader">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Checks if the header check box is the one being clicked. In this case no row related args are passed.</en>
+                <ja>ヘッダーのチェック ボックスがクリックされているかどうかを確認します。この場合、行に関連する引数は渡されません。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridrowselectorscheckboxstatechanged", function (evt, ui) {
@@ -463,9 +570,126 @@
     </event>
     <event name="checkBoxStateChanging" cancel="true">
       <description>
-        <en>Event fired when a row selector checkbox is changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the grid the RowSelectors are initialized for.<![CDATA[<br/>]]>			Use ui.currentState to get the current state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.newState to get the new state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</en>
-        <ja>行セレクターのチェックボックスが変更しているときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.row を使用して、クリックされた行セレクターが置かれている行への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、クリックされた行セレクターが置かれている行インデックスを取得します。<![CDATA[<br/>]]>			ui.rowKey を使用して、クリックされた行セレクターが置かれている行キーを取得します。<![CDATA[<br/>]]>			ui.rowSelector を使用して、行セレクターのセルへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igRowSelectors への参照を取得します。<![CDATA[<br/>]]>			ui.grid を使用して igGridRowSelectors が初期化される igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentState を使用して、チェックボックスの現在の状態 (「on」、「off」) を取得します。<![CDATA[<br/>]]>			ui.newState を使用して、チェックボックスの新しい状態 (「on」、「off」) を取得します。<![CDATA[<br/>]]>			ui.isHeader を使用して、ヘッダーのチェック ボックスがクリックされているかどうかを確認します。この場合、行に関連する引数は渡されません。</ja>
+        <en>Event fired when a row selector checkbox is changing.</en>
+        <ja>行セレクターのチェックボックスが変更しているときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the row the clicked row selector resides in.</en>
+                <ja>クリックされた行セレクターが置かれている行への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the index of the row the clicked row selector resides in.</en>
+                <ja>クリックされた行セレクターが置かれている行インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowKey">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the key of the row the clicked row selector resides in.</en>
+                <ja>クリックされた行セレクターが置かれている行キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowSelector">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the row selector cell.</en>
+                <ja>行セレクターのセルへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igGridRowSelectors.</en>
+                <ja>igRowSelectors への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid the RowSelectors are initialized for.</en>
+                <ja>igGridRowSelectors が初期化される igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="currentState">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the current state of the checkbox ("on","off").</en>
+                <ja>チェックボックスの現在の状態 (「on」、「off」) を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="newState">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the new state of the checkbox ("on","off").</en>
+                <ja>チェックボックスの新しい状態 (「on」、「off」) を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="isHeader">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Checks if the header check box is the one being clicked. In this case no row related args are passed.</en>
+                <ja>ヘッダーのチェック ボックスがクリックされているかどうかを確認します。この場合、行に関連する引数は渡されません。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridrowselectorscheckboxstatechanging", function (evt, ui) {
@@ -511,9 +735,106 @@
     </event>
     <event name="rowSelectorClicked" cancel="false">
       <description>
-        <en>Event fired after a row selector is clicked.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.fixedRow to get reference to the fixed row the clicked row selector resides in(if there are fixed columns).<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to RowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the grid the RowSelectors are initialized for.</en>
-        <ja>行セレクターがクリックされた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.row を使用して、クリックされた行セレクターが置かれている行への参照を取得します。<![CDATA[<br/>]]>			ui.fixedRow を使用して、クリックした行セレクターの固定行 (固定行がある場合) への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、クリックされた行セレクターが置かれている行インデックスを取得します。<![CDATA[<br/>]]>			ui.rowKey を使用して、クリックされた行セレクターが置かれている行キーを取得します。<![CDATA[<br/>]]>			ui.rowSelector を使用して、行セレクターのセルへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igRowSelectors への参照を取得します。<![CDATA[<br/>]]>			ui.grid を使用して igGridRowSelectors が初期化される igGrid への参照を取得します。</ja>
+        <en>Event fired after a row selector is clicked.</en>
+        <ja>行セレクターがクリックされた後に発生するイベント。 </ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the row the clicked row selector resides in.</en>
+                <ja>クリックされた行セレクターが置かれている行への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fixedRow">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the fixed row the clicked row selector resides in(if there are fixed columns).</en>
+                <ja>クリックした行セレクターの固定行 (固定行がある場合) への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the index of the row the clicked row selector resides in.</en>
+                <ja>クリックされた行セレクターが置かれている行インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the key of the row the clicked row selector resides in.</en>
+                <ja>クリックされた行セレクターが置かれている行キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowSelector">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the row selector cell.</en>
+                <ja>行セレクターのセルへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to RowSelectors.</en>
+                <ja>igRowSelectors への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid the RowSelectors are initialized for.</en>
+                <ja>igGridRowSelectors が初期化される igGrid への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridrowselectorsrowselectorclicked", function (evt, ui) {
