@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>igSpreadsheet</title>
+    <!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
+    <script src="http://code.jquery.com/jquery-1.9.1.js"></script>
+    <script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+
+    <!-- util -->
+    <script src="js/modules/infragistics.util.js"></script>
+
+    <!-- ext -->
+    <script src="js/modules/infragistics.ext_core.js"></script>
+    <script src="js/modules/infragistics.ext_text.js"></script>
+    <script src="js/modules/infragistics.ext_collections.js"></script>
+    <script src="js/modules/infragistics.ext_io.js"></script>
+    <script src="js/modules/infragistics.ext_ui.js"></script>
+    <script src="js/modules/infragistics.ext_collectionsextended.js"></script>
+    <script src="js/modules/infragistics.ext_threading.js"></script>
+    <script src="js/modules/infragistics.ext_web.js"></script>
+
+    <!-- xml -->
+    <script src="js/modules/infragistics.xml.js"></script>
+
+    <!-- documents.core -->
+    <script src="js/modules/infragistics.documents.core_core.js"></script>
+	<script src="js/modules/infragistics.documents.core_openxml.js"></script>
+
+    <!-- excel -->
+	<!-- i18n -->	
+    <script src="js/modules/i18n/infragistics.excel_core-es.js"></script>
+	<script src="js/modules/i18n/infragistics.documents.core_core-es.js"></script>
+    <script src="js/modules/i18n/infragistics.spreadsheet-es.js"></script>
+    <script src="js/modules/i18n/infragistics.undo-es.js"></script>
+    <script src="js/modules/i18n/infragistics.util-es.js"></script>
+    <script src="js/modules/infragistics.excel_core.js"></script>
+    <script src="js/modules/infragistics.excel_functions.js"></script>
+    <script src="js/modules/infragistics.excel_serialization_biff8.js"></script>
+	<script src="js/modules/infragistics.excel_serialization_openxml.js"></script>
+
+    <!-- undo -->
+    <script src="js/modules/infragistics.undo.js"></script>
+
+    <!-- dv -->
+    <script src="js/modules/infragistics.dv_core.js"></script>
+    <script src="js/modules/infragistics.dv_jquerydom.js"></script>
+	
+
+
+    <!-- spreadsheet -->
+    <script src="js/modules/infragistics.spreadsheet.js"></script>
+    <script src="js/modules/infragistics.ui.spreadsheet.js"></script>
+	
+	<link rel="stylesheet" href="Styles.css" type="text/css" />
+
+</head>
+<body>
+	<div id="spreadsheet"></div>
+	
+    <script type="text/javascript">
+		
+	   var isInitialized = false;
+	   var workbook = null;
+
+       function setWorkbook() {
+	   
+           if (isInitialized && workbook != null) {
+               $("#spreadsheet").igSpreadsheet("option", "workbook", workbook);			    
+               workbook = null;
+           }
+       }
+
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', '~/TextDemo.xlsx', true);
+      xhr.responseType = 'arraybuffer';
+      
+      xhr.onload = function (e) {
+          // response is unsigned 8 bit integer
+          var responseArray = new Uint8Array(this.response);
+          $.ig.excel.Workbook.load(responseArray, function () {
+              workbook = arguments[0];
+              setWorkbook();
+          }, function () {
+              alert("Unable to download specified file.");
+          })
+      };
+      
+      xhr.send();
+
+       $(function () {
+           $("#spreadsheet").igSpreadsheet({
+               height: "50%",
+               width: "100%",
+				allowAddWorksheet: false,
+				areHeadersVisible: false,
+				zoomLevel: "100"
+           });
+       
+           isInitialized = true;
+       });
+	   
+    </script>
+</body>
+</html>
