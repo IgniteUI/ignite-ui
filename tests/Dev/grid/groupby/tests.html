@@ -58,6 +58,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnmoving.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.cellmerging.js"></script>
 
 	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>-->
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
@@ -3724,6 +3725,59 @@
 			equal(value, dataRecsCount, "Count summary should not be affected by the summary rows.");
 			$grid.remove();
 		});
+		
+		test("Group Summaries + Cell Merging", function () {
+			var id = "grid";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			$grid.igGrid({
+				width: '1200px',
+				height: "700px",
+				primaryKey: "InvoiceNumber",
+				columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "200px" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "200px" },
+                    { headerText: "State", key: "State", dataType: "string", width: "200px" },
+                    { headerText: "City", key: "City", dataType: "string", width: "200px" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "200px" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "200px" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "200px" },
+				],
+				autofitLastColumn: false,
+				autoGenerateColumns: false,
+				dataSource: carSalesDB,
+				autoCommit: true,
+				features: [
+					{
+						name: "GroupBy",
+						initialExpand: true,
+						groupSummaries: true,
+						columnSettings: [
+							{
+								columnKey: "SalesEmployee",
+								isGroupBy: true
+							},
+							{
+								columnKey: "InvoiceNumber",
+								isGroupBy: true
+							}							
+						]
+					},
+					{
+						name: "CellMerging"
+					}
+				]
+			});
+
+			var firstSummaryTDs = $grid.find("tbody > tr.ui-iggrid-summaryrow").eq(0).find("td");
+			var secondSummaryTDs = $grid.find("tbody > tr.ui-iggrid-summaryrow").eq(1).find("td");
+			
+			ok(!firstSummaryTDs.eq(1).is(".ui-iggrid-mergedcell"), "There shold be 2 summary rows.");
+			ok(!firstSummaryTDs.eq(2).is(".ui-iggrid-mergedcell"), "There shold be 2 summary rows.");
+			ok(!secondSummaryTDs.eq(1).is(".ui-iggrid-mergedcell"), "There shold be 2 summary rows.");
+			ok(!secondSummaryTDs.eq(2).is(".ui-iggrid-mergedcell"), "There shold be 2 summary rows.");
+			$grid.remove();
+		});
+		
 		test("Group Summaries + Tooltips", function () {
 			var id = "grid";
 			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);

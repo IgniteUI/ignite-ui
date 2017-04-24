@@ -274,7 +274,9 @@
 				curCell = cells.eq(i);
 				prvCellTxt = this._getComparableCellText(prvCell);
 				curCellTxt = this._getComparableCellText(curCell);
-				if (prvCellTxt === curCellTxt && prvCellTxt !== cval) {
+				if (prvCellTxt === curCellTxt &&
+					prvCellTxt !== cval &&
+					!curCell.attr("gbsummarycell")) {
 					/* a new merged group is being created */
 					if (str === false) {
 						args = this._getEventArgsForCell(prvCell);
