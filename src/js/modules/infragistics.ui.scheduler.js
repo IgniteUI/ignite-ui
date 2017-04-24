@@ -206,7 +206,29 @@
 				```
 			*/
             monthViewSettings: {
-                /* type="bool" Gets/Sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.
+            	/* type="string" Gets/Sets the type of content displayed in a MonthView day.
+					```
+					//Initialize
+					$(".selector").%%WidgetName%%({
+						monthViewSettings: {
+							appointmentMode: "squareIndicator"
+						}
+					});
+
+					//Get
+					var mode = $(".selector").%%WidgetName%%("option", "monthViewSettings").appointmentMode;
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
+					settings.viewSplitOrientation = "squareIndicator";
+					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
+					```
+				auto type="string" Depending on the screen size, indicates square indicator mode for the appointment in the Month View, if scheduler size is larger than 768px, otherwise identifies horizontal one.
+				squareIndicator type="string" Indicates that a square indicator should be displayed.
+				activitySubject type="string" Indicates that the subject should be displayed.
+				*/
+				appointmentMode: "auto",
+				/* type="bool" Gets/Sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.
 					```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -247,6 +269,11 @@
 
 					//Get
 					var orientation = $(".selector").%%WidgetName%%("option", "monthViewSettings").viewSplitOrientation;
+
+					//Set
+					var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
+					settings.viewSplitOrientation = "horizontal";
+					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				auto type="string" Depending on the screen size, identifies vertical split if scheduler size is larger than 768px, otherwise identifies horizontal one.
 				vertical type="string" Identifies a vertical split between the Scheduler's views.
@@ -887,7 +914,8 @@
         _setDefaults: function () {
             var selDate = this.options.selectedDate,
 				interval = this.options.agendaViewSettings.dateRangeInterval,
-				settings = this.options.monthViewSettings;
+				settings = this.options.monthViewSettings,
+				orientation = this._getSplitOrientation();
 
             this.options.monthViewSelectedDate = selDate;
 
@@ -904,7 +932,8 @@
             // Month View Settings
             this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
             this.options.monthViewAgendaAppointmentScope = settings.agendaVisibilityType;
-            this.options.viewSplitOrientation = this._getSplitOrientation();
+            this.options.viewSplitOrientation = orientation;
+            this.options.monthViewDayContentDisplayMode = (orientation === "vertical") ? "activitySubject" : "squareIndicator";
             this.options.monthViewHorizontalSeparatorVisibility = settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed";
             this.options.monthViewVerticalSeparatorVisibility = settings.isVerticalSeparatorVisibile ? "visible" : "collapsed";
             this.options.monthViewDayOfWeekHeaderVisibility = settings.isWeekdayVisisble ? "visible" : "collapsed";
@@ -1174,6 +1203,8 @@
         	newOrientation = this._getSplitOrientation();
         	if (currentOrientation !== newOrientation) {
         		this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation", newOrientation);
+        		this._options.$scheduler.igSchedulerCore("option", "monthViewDayContentDisplayMode",
+					(newOrientation === "vertical") ? "activitySubject" : "squareIndicator");
         	}
         },
         _getSplitOrientation: function () {
