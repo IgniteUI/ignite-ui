@@ -1133,7 +1133,7 @@
             setTimeout(function (self, clickedDate) {
                 var selectedDayElement = self._options.$scheduler.igSchedulerCore("getElementForDay", clickedDate);
                 self._options.$dayPopover.igPopover("show", $(selectedDayElement));
-            }, 10, this, args.clickedDate);
+            }, 100, this, args.clickedDate);
         },
         _onMonthViewSelectedDateChanged: function (event, args) {
             this._selectDate(args.selectedDate);
