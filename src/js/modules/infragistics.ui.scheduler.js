@@ -211,7 +211,7 @@
 					//Initialize
 					$(".selector").%%WidgetName%%({
 						monthViewSettings: {
-							appointmentMode: "squareIndicator"
+							appointmentMode: "indicator"
 						}
 					});
 
@@ -220,12 +220,12 @@
 
 					//Set
 					var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
-					settings.viewSplitOrientation = "squareIndicator";
+					settings.viewSplitOrientation = "indicator";
 					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				auto type="string" Depending on the screen size, indicates square indicator mode for the appointment in the Month View, if scheduler size is larger than 768px, otherwise identifies horizontal one.
-				squareIndicator type="string" Indicates that a square indicator should be displayed.
-				activitySubject type="string" Indicates that the subject should be displayed.
+				indicator type="string" Indicates that a square indicator should be displayed.
+				detailed type="string" Indicates that the subject should be displayed.
 				*/
                 appointmentMode: "auto",
                 /* type="bool" Gets/Sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.
@@ -729,7 +729,9 @@
             appointmentEdited: "appointmentEdited"
         },
         _createWidget: function (options) {
-            this._options = {
+        	this._options = {
+        		tabletBreakpoint: 768,
+        		mobileBreakpoint: 576,
                 $header: undefined,
                 $body: undefined,
                 $scheduler: undefined,
@@ -771,11 +773,15 @@
                 appointmentDialogTimePickersOptions: {
                     buttonType: "spin",
                     dateInputFormat: "hh:mm tt",
-                    dateDisplayFormat: "hh:mm tt",
-                    spinDelta: 15
+                    dateDisplayFormat: "hh:mm tt"
                 },
+				
                 appointmentDialogDefaultFromTimeHours: 9,
                 appointmentDialogDefaultToTimeHours: 18,
+                appointmentDialogWidth: "500px",
+                appointmentDialogMobileWidth: "100%",
+                appointmentDialogPosition: "center",
+                appointmentDialogMobilePosition: "top",
                 preventDayClickedEvent: false,
                 currentAppointment: null,
                 $deleteAppointmentDialog: undefined,
@@ -1217,9 +1223,9 @@
             }
         },
         _onWindowResize: function () {
-            this._setSplitOrientation();
+        	this._setViewMode();
         },
-        _setSplitOrientation: function () {
+        _setViewMode: function () {
             var currentOrientation, newOrientation;
 
             currentOrientation = this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation"),
@@ -1227,7 +1233,11 @@
             if (currentOrientation !== newOrientation) {
                 this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation", newOrientation);
                 this._options.$scheduler.igSchedulerCore("option", "monthViewDayContentDisplayMode",
-					(newOrientation === "vertical") ? "activitySubject" : "squareIndicator");
+					(newOrientation === "vertical") ? "detailed" : "indicator");
+            }
+            if (this._options.$appointmentDialog) {
+            	this._options.$appointmentDialog.dialog("option", "position", this._getDialogPosition());
+				this._options.$appointmentDialog.dialog("option", "width", this._getDialogWidth());
             }
         },
         _getSplitOrientation: function () {
@@ -1235,13 +1245,33 @@
         		containerWidth = this.element.outerWidth();
 
             if (orientation === "auto") {
-                if (containerWidth < 768) {
+                if (containerWidth < this._options.tabletBreakpoint) {
                     orientation = "horizontal";
                 } else {
                     orientation = "vertical";
                 }
             }
             return orientation;
+        },
+        _getDialogPosition: function() {
+        	var containerWidth = this.element.outerWidth(), position;
+        	if (containerWidth < this._options.mobileBreakpoint) {
+        		position = this._options.appointmentDialogMobilePosition;
+        	} else {
+        		position = this._options.appointmentDialogPosition;
+        	}
+
+        	return { my: position, at: position, of: this.element };
+        },
+        _getDialogWidth: function () {
+        	var containerWidth = this.element.outerWidth(), width;
+        	if (containerWidth < this._options.mobileBreakpoint) {
+        		width = this._options.appointmentDialogMobileWidth;
+        	} else {
+        		width = this._options.appointmentDialogWidth;
+        	}
+
+        	return width;
         },
         _clearAppointmentDialogData: function () {
             this._options.$appointmentDialogSubject.igTextEditor("value", "");
@@ -1295,9 +1325,10 @@
             this._options.$appointmentDialog = $appointmentDialogForm
 				.appendTo(this.element)
 				.dialog({
-				    autoOpen: false,
+					autoOpen: false,
 				    modal: true,
-				    width: "500px",
+				    width: this._getDialogWidth(),
+				    position: this._getDialogPosition(),
 				    resizable: false,
 				    create: function () {
 				        $appointmentDialogForm.append($subjectLocationContainer);
@@ -1322,6 +1353,13 @@
 				    close: function () {
 				        var isAppointmentNew = self._options.currentAppointment ? false : true;
 				        self._triggerAppointmentDialogClosed(isAppointmentNew);
+				    },
+				    dragStart: function (event) {
+
+				    	// Prevent dragging of the dialog under mobile devices.
+				    	if (self.element.outerWidth() < self._options.mobileBreakpoint) {
+				    		event.preventDefault();
+				    	}
 				    }
 				});
         },
