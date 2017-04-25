@@ -976,9 +976,9 @@
                     dateInputFormat: "hh:mm tt",
                     dateDisplayFormat: "hh:mm tt"
                 },
-				
                 appointmentDialogDefaultFromTimeHours: 9,
                 appointmentDialogDefaultToTimeHours: 18,
+                appointmentDialogSpinMinutesDelta: 15,
                 appointmentDialogWidth: "500px",
                 appointmentDialogMobileWidth: "100%",
                 appointmentDialogPosition: "center",
@@ -1042,6 +1042,7 @@
 				.appendTo(this._options.$body)
 				.igSchedulerCore(this.options);
             this._options.$scheduler.one("igschedulercorelayoutupdated", function () {
+
                 // Use this event as equivalent of render one, and becuase it fires multiple times, use 'one' the detach it after the first call.
                 self._viewMode(self.options.viewMode);
                 self._selectDate(self.options.selectedDate);
@@ -1434,7 +1435,7 @@
             if (currentOrientation !== newOrientation) {
                 this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation", newOrientation);
                 this._options.$scheduler.igSchedulerCore("option", "monthViewDayContentDisplayMode",
-					(newOrientation === "vertical") ? "detailed" : "indicator");
+					(newOrientation === "vertical") ? "activitySubject" : "squareIndicator");
             }
             if (this._options.$appointmentDialog) {
             	this._options.$appointmentDialog.dialog("option", "position", this._getDialogPosition());
