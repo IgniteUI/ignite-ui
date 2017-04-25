@@ -202,6 +202,9 @@
   font-weight: bold !important; }
 
 /* Popup styles */
+.ui-dialog {
+  box-sizing: border-box; }
+
 .ui-igscheduler-appointment-form-group label {
   display: block;
   margin: 15px 0 5px 0; }
