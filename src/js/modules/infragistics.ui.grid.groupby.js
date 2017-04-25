@@ -202,7 +202,7 @@
 			allRecords type="string" All records are included in page processing - data records and group-by metadata records
 			dataRecordsOnly type="string" Only data records are included in page processing(metadata group-by records are ignored)
 			*/
-			pagingMode: "dataRecordsOnly",
+			pagingMode: "allRecords",
 			/* type="string" Text that will be shown in the GroupBy area when there are no grouped columns
 			```
 				//Initialize

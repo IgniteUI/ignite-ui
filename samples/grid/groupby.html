@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - GroupBy </title>
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.11.1.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.11.1/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+
+	<style type="text/css">
+		body {
+			font-size: 12px;
+		}
+	</style>
+
+	<script type="text/javascript">
+
+		shown = true;
+		// generate some test JSON data
+		var namedData = [];
+		// generate data
+		for (i = 0; i < 20; i++) {
+			namedData.push({
+				"ProductID": i,
+				"UnitsInStock": i + 100000, 
+				"ProductDescription": "Laptop" + i,
+				"UnitPrice": "$ 1000" ,
+				"DateAdded": new Date(), 
+				"Promo": !!(i % 2)
+			});
+		}
+
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igGrid.Filtering.Sorting.GroupBy.Paging',
+			ready: function () {
+				var defOpts = {
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+						{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date" },
+						{ headerText: "Promo", key: "Promo", width: "100px", dataType: "bool" }
+					],
+					tabIndex: 1,
+					//caption: 'Grid 1',
+					features:
+						[
+							{
+								name: "GroupBy"
+							},
+							{
+								name: "Filtering"
+							},
+							
+							{
+								name: "Paging",
+								pageSize: 4
+							}
+						],
+					dataSource: namedData
+				},
+				gridOpts = $.extend(false, {}, defOpts, {
+					height: 200,
+					features:[{name: "GroupBy",
+								pagingMode: "dataRecordsOnly"}]
+				});
+				gridOpts1 = $.extend(false, {}, defOpts),
+				gridOpts2 = $.extend(false, {}, defOpts, {features:
+						[
+							{
+								name: "GroupBy",
+								pagingMode: "dataRecordsOnly"
+							},
+							{
+								name: "Filtering"
+							},
+							
+							{
+								name: "Paging",
+								pageSize: 4
+							}
+						]}),
+				$("#grid").igGrid(gridOpts);
+				$("#grid1").igGrid(gridOpts1);
+				$("#grid2").igGrid(gridOpts2);
+			}
+
+		});
+	</script>
+</head>
+<body>
+	<h1>Grid groupby</h1>
+	<table id="grid"></table>
+	<h1>Grid Groupby + Paging(pagingMode: allRecords) + Filtering</h1>
+	<table id="grid1"></table>
+	<h1>Grid Groupby + Paging(pagingMode: dataRecordsOnly) + Filtering</h1>
+	<table id="grid2"></table>
+</body>
+</html>
+
