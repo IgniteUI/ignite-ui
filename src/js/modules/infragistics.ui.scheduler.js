@@ -713,20 +713,20 @@
 				eventArgument="ui.newSelectedView" argType="string" Gets a reference to the newly selected view.
 			 */
             viewChanged: "viewChanged",
-        	/* Fired before opening dialog window for adding/editing appointment */
+            /* Fired before opening dialog window for adding/editing appointment */
             appointmentDialogOpening: "appointmentDialogOpening",
-        	/* Fired after opening dialog window for adding/editing appointment */
+            /* Fired after opening dialog window for adding/editing appointment */
             appointmentDialogOpened: "appointmentDialogOpened",
-        	/* Fired before closing dialog window for adding/editing appointment */
+            /* Fired before closing dialog window for adding/editing appointment */
             appointmentDialogClosing: "appointmentDialogClosing",
-        	/* Fired after closing dialog window for adding/editing appointment */
+            /* Fired after closing dialog window for adding/editing appointment */
             appointmentDialogClosed: "appointmentDialogClosed",
             appointmentCreating: "appointmentCreating",
             appointmentCreated: "appointmentCreated",
             appointmentDeleting: "appointmentDeleting",
-			appointmentDeleted: "appointmentDeleting",
-			appointmentEditing: "appointmentEditing",
-			appointmentEdited: "appointmentEdited"
+            appointmentDeleted: "appointmentDeleting",
+            appointmentEditing: "appointmentEditing",
+            appointmentEdited: "appointmentEdited"
         },
         _createWidget: function (options) {
             this._options = {
@@ -745,6 +745,7 @@
                 $dateRangeButtonTextContainer: undefined,
                 $appointmentDialog: undefined,
                 $appointmentDialogSubject: undefined,
+                $appointmentDialogColorPickerSplitButton: undefined,
                 $appointmentDialogLocation: undefined,
                 $appointmentDialogFromDate: undefined,
                 $appointmentDialogFromTime: undefined,
@@ -1169,7 +1170,7 @@
             this._options.$calendar.datepicker("setDate", newSelectedDay);
         },
         _openAppointmentDialogForCreating: function () {
-        	var noCancel = undefined;
+            var noCancel = undefined;
 
             if (this._options.$appointmentDialog === undefined) {
                 this._renderAppointmentDialog();
@@ -1177,36 +1178,42 @@
 
             noCancel = this._triggerAppointmentDialogOpening(true);
             if (noCancel) {
-            	this._options.currentAppointment = undefined;
-            	this._clearAppointmentDialogData();
-            	this._options.$appointmentDialog.dialog("option", "title", $.ig.SchedulerLocale.locale.createNewAppointmentDialogTitle);
-            	this._options.$appointmentDialogSaveButton.hide();
-            	this._options.$appointmentDialogCreateButton.show();
-            	this._options.$appointmentDialog.dialog("open");
-            	this._triggerAppointmentDialogOpened(true);
+                this._options.currentAppointment = undefined;
+                this._clearAppointmentDialogData();
+                this._options.$appointmentDialog.dialog("option", "title", $.ig.SchedulerLocale.locale.createNewAppointmentDialogTitle);
+                this._options.$appointmentDialogSaveButton.hide();
+                this._options.$appointmentDialogCreateButton.show();
+                this._options.$appointmentDialog.dialog("open");
+                this._triggerAppointmentDialogOpened(true);
             }
         },
         _openAppointmentDialogForEditing: function () {
-        	var appointment, fromDate, toDate, noCancel;
+            var appointment, fromDate, toDate, noCancel;
             if (this._options.$appointmentDialog === undefined) {
                 this._renderAppointmentDialog();
             }
 
             noCancel = this._triggerAppointmentDialogOpening(false);
             if (noCancel) {
-            	appointment = this._options.currentAppointment;
-            	this._clearAppointmentDialogData();
-            	this._options.$appointmentDialogSubject.igTextEditor("value", appointment.subject());
-            	this._options.$appointmentDialogLocation.igTextEditor("value", appointment.location());
-            	fromDate = appointment.start();
-            	toDate = appointment.end();
-            	this._setAppointmentDialogFromToDates(fromDate, toDate);
-            	this._options.$appointmentDialogDescription.igTextEditor("value", appointment.description());
-            	this._options.$appointmentDialog.dialog("option", "title", $.ig.SchedulerLocale.locale.editAppointmentDialogTitle);
-            	this._options.$appointmentDialogSaveButton.show();
-            	this._options.$appointmentDialogCreateButton.hide();
-            	this._options.$appointmentDialog.dialog("open");
-            	this._triggerAppointmentDialogOpened(false);
+                appointment = this._options.currentAppointment;
+                this._clearAppointmentDialogData();
+                this._options.$appointmentDialogSubject.igTextEditor("value", appointment.subject());
+                this._options.$appointmentDialogLocation.igTextEditor("value", appointment.location());
+
+                if (appointment.resourceId() !== null) {
+                    this._options.$appointmentDialogColorPickerSplitButton.igColorPickerSplitButton("setColor",
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme[appointment.resourceId()]).fill());
+                }
+                
+                fromDate = appointment.start();
+                toDate = appointment.end();
+                this._setAppointmentDialogFromToDates(fromDate, toDate);
+                this._options.$appointmentDialogDescription.igTextEditor("value", appointment.description());
+                this._options.$appointmentDialog.dialog("option", "title", $.ig.SchedulerLocale.locale.editAppointmentDialogTitle);
+                this._options.$appointmentDialogSaveButton.show();
+                this._options.$appointmentDialogCreateButton.hide();
+                this._options.$appointmentDialog.dialog("open");
+                this._triggerAppointmentDialogOpened(false);
             }
         },
         _onWindowResize: function () {
@@ -1303,17 +1310,18 @@
 				        self._initializeAppointmentDialogFieldsValidator($appointmentDialogForm);
 				    },
 				    beforeClose: function () {
-				    	var isAppointmentNew = self._options.currentAppointment ? false : true,
+				        var isAppointmentNew = self._options.currentAppointment ? false : true,
 							noCancel = self._triggerAppointmentDialogClosing(isAppointmentNew);
-				    	if (noCancel) {
-				    		self._options.$appointmentDialog.igValidator("hide");
-				    	} else {
-				    		return false;
-				    	}
+				        if (noCancel) {
+				            self._options.$appointmentDialog.igValidator("hide");
+				            self._options.$appointmentDialogColorPickerSplitButton.igColorPickerSplitButton("setColor", "rgb(116, 118, 130)");
+				        } else {
+				            return false;
+				        }
 				    },
 				    close: function () {
-				    	var isAppointmentNew = self._options.currentAppointment ? false : true;
-				    	self._triggerAppointmentDialogClosed(isAppointmentNew);
+				        var isAppointmentNew = self._options.currentAppointment ? false : true;
+				        self._triggerAppointmentDialogClosed(isAppointmentNew);
 				    }
 				});
         },
@@ -1328,10 +1336,12 @@
             container.append($subjectContainer
 				.append($subjectLabel)
 				.append(this._options.$appointmentDialogSubject));
+
             this._options.$appointmentDialogSubject.igTextEditor({
                 placeHolder: "Subject",
             });
         },
+
         _renderAppointmentDialogLocation: function (container) {
             var $locationContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$locationLabel = $("<label></label>")
@@ -1476,7 +1486,9 @@
             });
         },
         _renderAppointmentDialogActions: function (container) {
-            var $actionsContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup);
+            var colors,
+                $actionsContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+                $colorPickerContainer = $("<div></div").addClass(this.css.appointmentDialogFormGroup);
 
             this._options.$appointmentDialogCreateButton = $("<input type='submit' />")
 				.addClass(this.css.appointmentDialogCreateButton)
@@ -1501,6 +1513,45 @@
 				    labelText: $.ig.SchedulerLocale.locale.appointmentDialogCancelButtonLabel
 				})
 				.on("igbuttonclick", $.proxy(this._onCancelAppointmentClicked, this));
+
+            // Color picker split button initialization
+            colorPickerOptions = {
+                items: [{
+                    name: "textColor",
+                    label: "Appointment Color",
+                }],
+                hasDefaultIcon: false,
+                defaultItemName: "textColor"
+            };
+
+            this._options.$appointmentDialogColorPickerSplitButton = $("<div></div>")
+                .appendTo($actionsContainer)
+                .igColorPickerSplitButton(colorPickerOptions);
+
+            this._options.$appointmentDialogColorPickerSplitButton.igColorPickerSplitButton("setColor", "rgb(116, 118, 130)");
+
+            // Change popover direction
+            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.popover.igPopover("option", "direction", "top");
+
+            // Set colorPicker colors
+            colors = [
+				[$.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.grape).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.lime).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.fuchsia).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.sunflower).fill()],
+				[$.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.pumpkin).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.teal).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.leafy).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.indigo).fill()],
+                [$.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.skye).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.strawberry).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.chocolate).fill(),
+                    "rgb(116, 118, 130)"
+                ]
+            ];
+
+            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.itemsList.igColorPicker("option", "colors", colors);
+            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.itemsList.igColorPicker("option", "standardColors", []);
 
             container.append($actionsContainer);
         },
@@ -1689,29 +1740,50 @@
             this._openAppointmentDialogForEditing();
         },
         _onCancelAppointmentClicked: function (event) {
-        	event.preventDefault();
-        	this._options.$appointmentDialog.dialog("close");
+            event.preventDefault();
+            this._options.$appointmentDialog.dialog("close");
         },
         _getAppointmentFromDialog: function () {
             var fromDateValue = this._options.$appointmentDialogFromDate.igDatePicker("value"),
 				fromTimeValue = this._options.$appointmentDialogFromTime.igDateEditor("value"),
 				toDateValue = this._options.$appointmentDialogToDate.igDatePicker("value"),
 				toTimeValue = this._options.$appointmentDialogToTime.igDateEditor("value"),
-				appointment, start, end;
+				appointment, start, end, rId;
 
             start = new Date(fromDateValue.getFullYear(), fromDateValue.getMonth(), fromDateValue.getDate(),
 				fromTimeValue.getHours(), fromTimeValue.getMinutes());
             end = new Date(toDateValue.getFullYear(), toDateValue.getMonth(), toDateValue.getDate(),
 				toTimeValue.getHours(), toTimeValue.getMinutes());
+
+            rId = this._getResourceIdFromSelectedColor();
+
             appointment = {
                 subject: this._options.$appointmentDialogSubject.igTextEditor("value"),
                 location: this._options.$appointmentDialogLocation.igTextEditor("value"),
                 start: start,
                 end: end,
-                description: this._options.$appointmentDialogDescription.igTextEditor("value")
+                description: this._options.$appointmentDialogDescription.igTextEditor("value"),
+                resourceId: rId
             };
 
             return appointment;
+        },
+        _getResourceIdFromSelectedColor: function () {
+            var colorName = null, containsColorRGB, colorRGBA, selected = this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.itemsList.igColorPicker().data().igColorPicker._colorTable.find("div.selected-color");
+
+            if (selected.length) {
+                colorRGBA = $.ig.util.stringToColor(selected.css("background-color"));
+                containsColorRGB = "rgba(" + colorRGBA.r + "," + colorRGBA.g + "," + colorRGBA.b;
+
+                for (var i = 0; i < this.options.dataSource.resourceItemsSource().length; i++) {
+                    if ($.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler
+                        .ScheduleResourceColorScheme[this.options.dataSource.resourceItemsSource()[i].id]).fill().indexOf(containsColorRGB) >= 0) {
+                        colorName = this.options.dataSource.resourceItemsSource()[i].id;
+                    }
+                }
+            }
+
+            return colorName;
         },
         _onCreateAppointmentClicked: function (event) {
             event.preventDefault();
@@ -1777,6 +1849,7 @@
             appointment.location(updateAppoinment.location);
             appointment.subject(updateAppoinment.subject);
             appointment.description(updateAppoinment.description);
+            appointment.resourceId(updateAppoinment.resourceId);
 
             //var result,
             //    dataSource = this.options.dataSource,
@@ -1791,8 +1864,8 @@
         },
         _formatDateToAMPM: function (date) {
             var time, hours = date.getHours(),
-				minutes = date.getMinutes(),
-				ampm = hours >= 12 ? "PM" : "AM";
+                minutes = date.getMinutes(),
+                ampm = hours >= 12 ? "PM" : "AM";
 
             hours = hours % 12;
             hours = hours ? hours : 12; // the hour '0' should be '12'
@@ -1956,7 +2029,7 @@
                 switch (name) {
                     case "dateRangeInterval":
                         this._options.$scheduler.igSchedulerCore("option", "agendaViewDateRange",
-							new $.ig.scheduler.DateTimeRange(date, new $.ig.Date.prototype.addDays(date, newValue)));
+                            new $.ig.scheduler.DateTimeRange(date, new $.ig.Date.prototype.addDays(date, newValue)));
                         break;
                 }
             }
@@ -1969,27 +2042,27 @@
                 switch (name) {
                     case "isHorizontalSeparatorVisibile":
                         this._options.$scheduler.igSchedulerCore("option", "monthViewHorizontalSeparatorVisibility",
-							newValue ? "visible" : "collapsed");
+                            newValue ? "visible" : "collapsed");
                         break;
                     case "isVerticalSeparatorVisibile":
                         this._options.$scheduler.igSchedulerCore("option", "monthViewVerticalSeparatorVisibility",
-							newValue ? "visible" : "collapsed");
+                            newValue ? "visible" : "collapsed");
                         break;
                     case "isWeekdayVisisble":
                         this._options.$scheduler.igSchedulerCore("option", "monthViewDayOfWeekHeaderVisibility",
-							newValue ? "visible" : "collapsed");
+                            newValue ? "visible" : "collapsed");
                         break;
                     case "isWeekNumberVisible":
                         this._options.$scheduler.igSchedulerCore("option", "monthViewWeekNumberVisibility",
-							newValue ? "visible" : "collapsed");
+                            newValue ? "visible" : "collapsed");
                         break;
                     case "isPreviousMonthShown":
                         this._options.$scheduler.igSchedulerCore("option", "monthViewLeadingDayVisibility",
-							newValue ? "visible" : "collapsed");
+                            newValue ? "visible" : "collapsed");
                         break;
                     case "isNextMonthShown":
                         this._options.$scheduler.igSchedulerCore("option", "monthViewTrailingDayVisibility",
-							newValue ? "visible" : "collapsed");
+                            newValue ? "visible" : "collapsed");
                         break;
                 }
             }
@@ -2056,7 +2129,7 @@
                     colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.chocolate
                 }
             ]);
-            
+
             scheduleListDataSource.appointmentItemsSource(igDataSource);
             this.options.dataSource = scheduleListDataSource;
         },
@@ -2097,7 +2170,7 @@
                 for (index = 0; index < this._initialAttributes.length; index++) {
                     if (this._initialAttributes[index].name !== "id") {
                         this.element.attr(this._initialAttributes[index].name,
-							this._initialAttributes[index].attrValue);
+                            this._initialAttributes[index].attrValue);
                     }
                 }
                 delete this._initialAttributes;
@@ -2105,8 +2178,8 @@
         },
         _removeAttributes: function () {
             var element = this.element,
-				attr = element[0].attributes,
-				concatenatedAttr = "", i;
+                attr = element[0].attributes,
+                concatenatedAttr = "", i;
 
             for (i = 0; i < attr.length; i++) {
                 if (attr[i].name !== "id") {
@@ -2157,14 +2230,15 @@
             this._options.$appointmentDialogSaveButton.igButton("destroy");
             this._options.$appointmentDialogCancelButton.igButton("destroy");
             this._options.$appointmentDialog.dialog("destroy");
+            this._options.$appointmentDialogColorPickerSplitButton.igColorPickerSplitButton("destroy");
             this._options.$appointmentDialog.igValidator("destroy");
         },
         destroy: function () {
             /* Destroys the widget
-				```
-					$(".selector").%%WidgetName%%("destroy");
-				```
-			*/
+                ```
+                    $(".selector").%%WidgetName%%("destroy");
+                ```
+            */
             this._detachHeaderEventHandlers();
             this._detachSchedulerEventHandlers();
             this._detachDocumentEventHandlers();
@@ -2183,42 +2257,42 @@
         },
         todayButton: function () {
             /* Gets reference to the today UI button.
-			```
-			$(".selector").%%WidgetName%%("todayButton");
-			```
-			returnType="$" The visual editor element. */
+            ```
+            $(".selector").%%WidgetName%%("todayButton");
+            ```
+            returnType="$" The visual editor element. */
             return this._options.$todayButton;
         },
         previousButton: function () {
             /* Gets reference to the previous UI button.
-			```
-			$(".selector").%%WidgetName%%("previousButton");
-			```
-			returnType="$" The visual editor element. */
+            ```
+            $(".selector").%%WidgetName%%("previousButton");
+            ```
+            returnType="$" The visual editor element. */
             return this._options.$previousButton;
         },
         dateRangeButton: function () {
             /* Gets reference to the date range UI button.
-			```
-			$(".selector").%%WidgetName%%("dateRangeButton");
-			```
-			returnType="$" The visual editor element. */
+            ```
+            $(".selector").%%WidgetName%%("dateRangeButton");
+            ```
+            returnType="$" The visual editor element. */
             return this._options.$dateRangeButton;
         },
         nextButton: function () {
             /* Gets reference to the next UI button.
-			```
-			$(".selector").%%WidgetName%%("nextButton");
-			```
-			returnType="$" The visual editor element. */
+            ```
+            $(".selector").%%WidgetName%%("nextButton");
+            ```
+            returnType="$" The visual editor element. */
             return this._options.$nextButton;
         },
         getCalendar: function () {
             /* Gets reference to the jQuery calendar UI control.
-			```
-			$(".selector").%%WidgetName%%("getCalendar");
-			```
-			returnType="$" The visual editor element. */
+            ```
+            $(".selector").%%WidgetName%%("getCalendar");
+            ```
+            returnType="$" The visual editor element. */
             return this._options.$calendar;
         }
     });
