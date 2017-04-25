@@ -469,9 +469,126 @@
   <events>
     <event name="activeCellChanged" cancel="false" inherited="true">
       <description>
-        <en>Event fired after a cell becomes active (focus style applied).<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.</en>
-        <ja>セルがアクティブになった後に発生するイベント (フォーカス スタイルが適用されます)。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して列のキーを取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。</ja>
+        <en>Event fired after a cell becomes active (focus style applied).</en>
+        <ja>セルがアクティブになった後に発生するイベント (フォーカス スタイルが適用されます)。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridSelection.</en>
+                <ja>GridSelection への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the cell object.</en>
+                <ja>セル オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to cell DOM element.</en>
+                <ja>セルの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key.</en>
+                <ja>列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.rowId">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the row id if primary key is defined or persistence is enabled.</en>
+                <ja>プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.index">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index.</en>
+                <ja>列のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to row DOM element.</en>
+                <ja>行の DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index.</en>
+                <ja>行のインデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectionactivecellchanged", function (evt, ui) {
@@ -495,9 +612,126 @@
     </event>
     <event name="activeCellChanging" cancel="true" inherited="true">
       <description>
-        <en>Event fired before a cell becomes active (focus style applied) (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel active cell changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.</en>
-        <ja>セルがアクティブになる前に発生するイベント (フォーカス スタイルが適用され、キャンセル可能です)。<![CDATA[<br/>]]>			アクティブなセルの変更をキャンセルするには、false を返します。	<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して列のキーを取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。</ja>
+        <en>Event fired before a cell becomes active (focus style applied) (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel active cell changing.</en>
+        <ja>セルがアクティブになる前に発生するイベント (フォーカス スタイルが適用され、キャンセル可能です)。<![CDATA[<br/>]]>			アクティブなセルの変更をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridSelection.</en>
+                <ja>GridSelection への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the cell object.</en>
+                <ja>セル オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to cell DOM element.</en>
+                <ja>セルの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key.</en>
+                <ja>列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.rowId">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the row id if primary key is defined or persistence is enabled.</en>
+                <ja>プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.index">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index.</en>
+                <ja>列のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to row DOM element.</en>
+                <ja>行の DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index.</en>
+                <ja>行のインデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectionactivecellchanging", function (evt, ui) {
@@ -521,9 +755,96 @@
     </event>
     <event name="activeRowChanged" cancel="false" inherited="true">
       <description>
-        <en>Event fired after a row becomes active (focus style applied).<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to active row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get active row index.<![CDATA[<br/>]]>			Use ui.row.id to get the active row id if primary key is defined or persistence is enabled.</en>
-        <ja>行がアクティブになった後に発生するイベント (フォーカス スタイルが適用されます)。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、アクティブな行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、アクティブな行のインデックスを取得します。<![CDATA[<br/>]]>			ui.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合にアクティブ行 id を取得します。</ja>
+        <en>Event fired after a row becomes active (focus style applied).</en>
+        <ja>行がアクティブになった後に発生するイベント (フォーカス スタイルが適用されます)。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridSelection.</en>
+                <ja>GridSelection への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the row object.</en>
+                <ja>行オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row.element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to active row DOM element.</en>
+                <ja>アクティブな行の DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row.index">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the active row index.</en>
+                <ja>アクティブな行のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row.id">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the active row id if primary key is defined or persistence is enabled.</en>
+                <ja>プライマリ キーが定義されるか、永続化が有効な場合にアクティブ行 id を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectionactiverowchanged", function (evt, ui) {
@@ -547,9 +868,96 @@
     </event>
     <event name="activeRowChanging" cancel="true" inherited="true">
       <description>
-        <en>Event fired before a row becomes active (focus style applied) (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel active row changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to active row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get active row index.<![CDATA[<br/>]]>			Use ui.row.id to get the active row id if primary key is defined or persistence is enabled.</en>
-        <ja>行がアクティブになる前に発生するイベント (フォーカス スタイルが適用され、キャンセル可能です)。<![CDATA[<br/>]]>			アクティブな行の変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、アクティブな行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、アクティブな行のインデックスを取得します。<![CDATA[<br/>]]>			ui.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合にアクティブ行 id を取得します。</ja>
+        <en>Event fired before a row becomes active (focus style applied) (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel active row changing.</en>
+        <ja>行がアクティブになる前に発生するイベント (フォーカス スタイルが適用され、キャンセル可能です)。<![CDATA[<br/>]]>			アクティブな行の変更をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridSelection.</en>
+                <ja>GridSelection への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the row object.</en>
+                <ja>行オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row.element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to active row DOM element.</en>
+                <ja>アクティブな行の DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row.index">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the active row index.</en>
+                <ja>アクティブな行のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row.id">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the active row id if primary key is defined or persistence is enabled.</en>
+                <ja>プライマリ キーが定義されるか、永続化が有効な場合にアクティブ行 id を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectionactiverowchanging", function (evt, ui) {
@@ -573,9 +981,136 @@
     </event>
     <event name="cellSelectionChanged" cancel="true" inherited="true">
       <description>
-        <en>Event fired after cell(s) are selected.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get reference to column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.<![CDATA[<br/>]]>			Use ui.selectedCells to get reference to selected cells object array.</en>
-        <ja>セルが選択された後に発生するイベントです。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して、列キーへの参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.selectedCells を使用して、選択したセルのオブジェクト配列への参照を取得します。</ja>
+        <en>Event fired after cell(s) are selected.</en>
+        <ja>セルが選択された後に発生するイベントです。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridSelection.</en>
+                <ja>GridSelection への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the cell object.</en>
+                <ja>セル オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to cell DOM element.</en>
+                <ja>セルの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets reference to column key.</en>
+                <ja>列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.rowId">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the row id if primary key is defined or persistence is enabled.</en>
+                <ja>プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.index">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets column index.</en>
+                <ja>列のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to row DOM element.</en>
+                <ja>行の DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index.</en>
+                <ja>行のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="selectedCells">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets reference to selected cells object array.</en>
+                <ja>選択したセルのオブジェクト配列への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectioncellselectionchanged", function (evt, ui) {
@@ -601,9 +1136,176 @@
     </event>
     <event name="cellSelectionChanging" cancel="true" inherited="true">
       <description>
-        <en>Event fired before cell(s) are about to be selected (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel cell selection changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get reference to column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.<![CDATA[<br/>]]>			Use ui.selectedCells to get reference to selected cells object array.<![CDATA[<br/>]]>			Use ui.firstColumnIndex to get the column index for the first cell in a range selection.<![CDATA[<br/>]]>			Use ui.firstRowIndex to get the row index for the first cell in a range selection.<![CDATA[<br/>]]>			Use ui.lastColumnIndex to get the column index for the last cell in a range selection.<![CDATA[<br/>]]>			Use ui.lastRowIndex to get the row index for the last cell in a range selection.</en>
-        <ja>セルが選択される前に発生するイベント。キャンセル可能です。<![CDATA[<br/>]]>			セルの選択の変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して、列キーへの参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.selectedCells を使用して、選択したセルのオブジェクト配列への参照を取得します。<![CDATA[<br/>]]>			ui.firstColumnIndex を使用して、範囲選択で最初のセルの列インデックスを取得します。<![CDATA[<br/>]]>			ui.firstRowIndex を使用して、範囲選択で最初のセルの行インデックスを取得します。<![CDATA[<br/>]]>			ui.lastColumnIndex を使用して、範囲選択で最後のセルの列インデックスを取得します。<![CDATA[<br/>]]>			ui.lastRowIndex を使用して、範囲選択で最後のセルの行インデックスを取得します。</ja>
+        <en>Event fired before cell(s) are about to be selected (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel cell selection changing.</en>
+        <ja>セルが選択される前に発生するイベント。キャンセル可能です。<![CDATA[<br/>]]>			セルの選択の変更をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridSelection.</en>
+                <ja>GridSelection への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the cell object.</en>
+                <ja>セル オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to cell DOM element.</en>
+                <ja>セルの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets reference to column key.</en>
+                <ja>列のキーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.rowId">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the row id if primary key is defined or persistence is enabled.</en>
+                <ja>プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.index">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets column index.</en>
+                <ja>列のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to row DOM element.</en>
+                <ja>行の DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="cell.rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index.</en>
+                <ja>行のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="selectedCells">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets reference to selected cells object array.</en>
+                <ja>選択したセルのオブジェクト配列への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="firstColumnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index for the first cell in a range selection.</en>
+                <ja>範囲選択で最初のセルの列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="firstRowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index for the first cell in a range selection.</en>
+                <ja>範囲選択で最初のセルの行インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="lastColumnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index for the last cell in a range selection.</en>
+                <ja>範囲選択で最後のセルの列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="lastRowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index for the last cell in a range selection.</en>
+                <ja>範囲選択で最後のセルの行インデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectioncellselectionchanging", function (evt, ui) {
@@ -629,9 +1331,106 @@
     </event>
     <event name="rowSelectionChanged" cancel="false" inherited="true">
       <description>
-        <en>Event fired after row(s) are selected.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get row index.<![CDATA[<br/>]]>			Use ui.row.id to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.selectedRows to get reference to rows object array.</en>
-        <ja>行が選択された後に発生するイベントです。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.selectedRows を使用して、行のオブジェクト配列への参照を取得します。</ja>
+        <en>Event fired after row(s) are selected.</en>
+        <ja>行が選択された後に発生するイベントです。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridSelection.</en>
+                <ja>GridSelection への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the row object.</en>
+                <ja>行オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row.element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to row DOM element.</en>
+                <ja>行の DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row.index">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index.</en>
+                <ja>行のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row.id">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row id if primary key is defined or persistence is enabled.</en>
+                <ja>プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="selectedRows">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets reference to rows object array.</en>
+                <ja>行のオブジェクト配列への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectionrowselectionchanged", function (evt, ui) {
@@ -663,9 +1462,126 @@
     </event>
     <event name="rowSelectionChanging" cancel="true" inherited="true">
       <description>
-        <en>Event fired before row(s) are about to be selected (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel selection changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get row index.<![CDATA[<br/>]]>			Use ui.row.id to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.selectedRows to get reference to rows object array.<![CDATA[<br/>]]>			Use ui.startIndex to get the start index for a range row selection.<![CDATA[<br/>]]>			Use ui.endIndex to get the end index for a range row selection.</en>
-        <ja>行が選択される前に発生するイベント。キャンセル可能です。<![CDATA[<br/>]]>			選択の変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.selectedRows を使用して、行のオブジェクト配列への参照を取得します。<![CDATA[<br/>]]>			ui.startIndex を使用して、範囲行選択の開始インデックスを取得します。<![CDATA[<br/>]]>			ui.endIndex を使用して、範囲行選択の終了インデックスを取得します。</ja>
+        <en>Event fired before row(s) are about to be selected (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel selection changing.</en>
+        <ja>行が選択される前に発生するイベント。キャンセル可能です。<![CDATA[<br/>]]>			選択の変更をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridSelection.</en>
+                <ja>GridSelection への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the row object.</en>
+                <ja>行オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row.element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to row DOM element.</en>
+                <ja>行の DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row.index">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index.</en>
+                <ja>行のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="row.id">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row id if primary key is defined or persistence is enabled.</en>
+                <ja>プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="selectedRows">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets reference to rows object array.</en>
+                <ja>行のオブジェクト配列への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="startIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the start index for a range row selection.</en>
+                <ja>範囲行選択の開始インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="endIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the end index for a range row selection.</en>
+                <ja>範囲行選択の終了インデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectionrowselectionchanging", function (evt, ui) {

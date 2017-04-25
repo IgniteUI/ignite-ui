@@ -879,9 +879,86 @@
   <events>
     <event name="columnDragCanceled" cancel="false" inherited="true">
       <description>
-        <en>Event which is fired when a drag operation is canceled<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column that was being dragged<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the column that was being dragged<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.header to get a reference to the orginal th that was being dragged<![CDATA[<br/>]]>			use args.helper to get a reference to cloned DOM element that was actually being dragged.</en>
-        <ja>ドラッグ操作がキャンセルされるときに、発生されるイベント。<![CDATA[<br/>]]>ドラッグされた列の列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>ドラッグされた列の列インデックスを取得するには args.columnIndex を使用します。<![CDATA[<br/>]]>ウィジェットへの参照を取得するには args.owner を使用します。<![CDATA[<br/>]]>ドラッグされた元の th への参照を取得するには args.header を使用します。<![CDATA[<br/>]]>実際にドラッグされたクローンされた DOM 要素への参照を取得するには args.helper を使用します。</ja>
+        <en>Event which is fired when a drag operation is canceled.</en>
+        <ja>ドラッグ操作がキャンセルされるときに、発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column that was being dragged.</en>
+                <ja>ドラッグされた列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the column that was being dragged.</en>
+                <ja>ドラッグされた列の列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="header">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the orginal th being dragged.</en>
+                <ja>ドラッグされた元の th への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="helper">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to cloned DOM element that was actually being dragged.</en>
+                <ja>実際にドラッグされたクローンされた DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingcolumndragcanceled", function (evt, args) {
@@ -920,9 +997,86 @@
     </event>
     <event name="columnDragEnd" cancel="false" inherited="true">
       <description>
-        <en>Event which is fired when a drag operation ends on a column header<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column that was being dragged<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the column that was being dragged<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.header to get a reference to the orginal th that was being dragged<![CDATA[<br/>]]>			use args.helper to get a reference to cloned DOM element that was actually being dragged.</en>
-        <ja>ドラッグ操作が列ヘッダーの上に終了するときに発生されるイベント。<![CDATA[<br/>]]>ドラッグされた列の列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>ドラッグされた列の列インデックスを取得するには args.columnIndex を使用します。<![CDATA[<br/>]]>ウィジェットへの参照を取得するには args.owner を使用します。<![CDATA[<br/>]]>ドラッグされた元の th への参照を取得するには args.header を使用します。<![CDATA[<br/>]]>実際にドラッグされたクローンされた DOM 要素への参照を取得するには args.helper を使用します。</ja>
+        <en>Event which is fired when a drag operation ends on a column header.</en>
+        <ja>ドラッグ操作が列ヘッダーの上に終了するときに発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column that was being dragged.</en>
+                <ja>ドラッグされた列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the column that was being dragged.</en>
+                <ja>ドラッグされた列の列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="header">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the orginal th that was being dragged.</en>
+                <ja>ドラッグされた元の th への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="helper">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to cloned DOM element that was actually being dragged.</en>
+                <ja>実際にドラッグされたクローンされた DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingcolumndragend", function (evt, args) {
@@ -961,9 +1115,86 @@
     </event>
     <event name="columnDragStart" cancel="true" inherited="true">
       <description>
-        <en>Event which is fired when a drag operation begins on a column header<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column being dragged<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the column being dragged<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.header to get a reference to the orginal th being dragged<![CDATA[<br/>]]>			use args.helper to get a reference to cloned DOM element that's actually being dragged.</en>
-        <ja>ドラッグ操作が列ヘッダーの上に開始するときに発生されるイベント。<![CDATA[<br/>]]>ドラッグされている列の列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>ドラッグされている列の列インデックスを取得するには args.columnIndex を使用します。<![CDATA[<br/>]]>ウィジェットへの参照を取得するには args.owner を使用します。<![CDATA[<br/>]]>ドラッグされている元の th への参照を取得するには args.header を使用します。<![CDATA[<br/>]]>実際にドラッグされているクローンされた DOM 要素への参照を取得するには args.helper を使用します。</ja>
+        <en>Event which is fired when a drag operation begins on a column header.</en>
+        <ja>ドラッグ操作が列ヘッダーの上に開始するときに発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column being dragged.</en>
+                <ja>ドラッグされている列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the column being dragged.</en>
+                <ja>ドラッグされている列の列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="header">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the orginal th being dragged.</en>
+                <ja>ドラッグされている元の th への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="header">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to cloned DOM element that's actually being dragged.</en>
+                <ja>実際にドラッグされているクローンされた DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingcolumndragstart", function (evt, args) {
@@ -1002,9 +1233,76 @@
     </event>
     <event name="columnMoved" cancel="false" inherited="true">
       <description>
-        <en>Event which is fired when a column moving operation completes<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column that was moved<![CDATA[<br/>]]>			use args.oldIndex to get the previous column index of the column that was moved<![CDATA[<br/>]]>			use args.newIndex to get the new column index of the column that was being moved<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</en>
-        <ja>列移動操作が完了されるときに発生されるイベント。<![CDATA[<br/>]]>移動された列の列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>移動された列の以前の列インデックスを取得するには args.oldIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには args.newIndex を使用します。<![CDATA[<br/>]]>ウィジェットへの参照を取得するには args.owner を使用します。</ja>
+        <en>Event which is fired when a column moving operation completes.</en>
+        <ja>列移動操作が完了されるときに発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column that was moved.</en>
+                <ja>移動された列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="oldIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the previous column index of the column that was moved.</en>
+                <ja>移動された列の以前の列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="newIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the new column index of the column that was being moved.</en>
+                <ja>移動された列の新しい列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingcolumnmoved", function (evt, args) {
@@ -1040,9 +1338,76 @@
     </event>
     <event name="columnMoving" cancel="true" inherited="true">
       <description>
-        <en>Event which is fired when a column moving operation is initiated<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			use args.targetIndex to get the new column index of the column that was being moved<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</en>
-        <ja>列移動操作が開始されるときに発生されるイベント。<![CDATA[<br/>]]>移動された列の列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには args.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには args.targetIndex を使用します。<![CDATA[<br/>]]>ウィジェットへの参照を取得するには args.owner を使用します。</ja>
+        <en>Event which is fired when a column moving operation is initiated.</en>
+        <ja>列移動操作が開始されるときに発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column that was being moved.</en>
+                <ja>移動された列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the column that was being moved.</en>
+                <ja>移動された列の列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="targetIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the new column index of the column that was being moved.</en>
+                <ja>移動された列の新しい列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingcolumnmoving", function (evt, args) {
@@ -1078,9 +1443,81 @@
     </event>
     <event name="movingDialogClosed" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the moving dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</en>
-        <ja>移動ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired after the moving dialog has been closed.</en>
+        <ja>移動ダイアログが閉じた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the ColumnMoving widget.</en>
+                <ja>ColumnMoving ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="movingDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the moving dialog element. This is a jQuery object.</en>
+                <ja>移動ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogclosed", function (evt, ui) {
@@ -1110,9 +1547,81 @@
     </event>
     <event name="movingDialogClosing" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the moving dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</en>
-        <ja>移動ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired before the moving dialog is closed.</en>
+        <ja>移動ダイアログが閉じる前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the ColumnMoving widget.</en>
+                <ja>ColumnMoving ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="movingDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the moving dialog element. This is a jQuery object.</en>
+                <ja>移動ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogclosed", function (evt, ui) {
@@ -1145,6 +1654,78 @@
         <en>Event fired after the contents of the model dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.</en>
         <ja>モーダル ダイアログのコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the ColumnMoving widget.</en>
+                <ja>ColumnMoving ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="movingDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Moving Dialog element. This is a jQuery object.</en>
+                <ja>移動ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogcontentsrendered", function (evt, ui) {
@@ -1174,9 +1755,81 @@
     </event>
     <event name="movingDialogContentsRendering" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the contents of the model dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired before the contents of the model dialog are rendered.</en>
+        <ja>モーダル ダイアログのコンテンツが描画される前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the ColumnMoving widget.</en>
+                <ja>ColumnMoving ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="movingDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Moving Dialog element. This is a jQuery object.</en>
+                <ja>移動ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogcontentsrendering", function (evt, ui) {
@@ -1206,9 +1859,111 @@
     </event>
     <event name="movingDialogDragColumnMoved" cancel="false" inherited="true">
       <description>
-        <en>Event fired when column moving is completed through dragging it in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</en>
-        <ja>移動ダイアログのドラッグによって列移動が完了したときに発生されるイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</ja>
+        <en>Event fired when column moving is completed through dragging it in the moving dialog.</en>
+        <ja>移動ダイアログのドラッグによって列移動が完了したときに発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the ColumnMoving widget.</en>
+                <ja>ColumnMoving ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="movingDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Moving Dialog element. This is a jQuery object.</en>
+                <ja>移動ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column that was being moved.</en>
+                <ja>移動された列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the column that was being moved.</en>
+                <ja>移動された列の列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="targetIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the new column index of the column that was being moved.</en>
+                <ja>移動された列の新しい列インデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogdragcolumnmoved", function (evt, ui) {
@@ -1247,9 +2002,111 @@
     </event>
     <event name="movingDialogDragColumnMoving" cancel="true" inherited="true">
       <description>
-        <en>Event fired when column moving is initiated through dragging it in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</en>
-        <ja>移動ダイアログのドラッグによって列移動が開始したときに発生されるイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</ja>
+        <en>Event fired when column moving is initiated through dragging it in the moving dialog.</en>
+        <ja>移動ダイアログのドラッグによって列移動が開始したときに発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the ColumnMoving widget.</en>
+                <ja>ColumnMoving ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="movingDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Moving Dialog element. This is a jQuery object.</en>
+                <ja>移動ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column that was being moved.</en>
+                <ja>移動された列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the column that was being moved.</en>
+                <ja>移動された列の列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="targetIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the new column index of the column that was being moved.</en>
+                <ja>移動された列の新しい列インデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogdragcolumnmoving", function (evt, ui) {
@@ -1288,9 +2145,101 @@
     </event>
     <event name="movingDialogDragged" cancel="false" inherited="true">
       <description>
-        <en>Event fired every time the moving dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the moving dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the moving dialog div as { top, left } object, relative to the page.</en>
-        <ja>移動ダイアログの位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>移動ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</ja>
+        <en>Event fired every time the moving dialog changes its position.</en>
+        <ja>移動ダイアログの位置が変わるたびに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the ColumnMoving widget.</en>
+                <ja>ColumnMoving ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="movingDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the moving dialog element. This is a jQuery object.</en>
+                <ja>移動ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="originalPosition">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the original position of the moving dialog div as { top, left } object, relative to the page.</en>
+                <ja>移動ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得します。</ja>
+              </description>
+            </argument>
+            <argument name="position">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current position of the moving dialog div as { top, left } object, relative to the page.</en>
+                <ja>移動ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingmovingmovingdialogdragged", function (evt, ui) {
@@ -1326,9 +2275,111 @@
     </event>
     <event name="movingDialogMoveDownButtonPressed" cancel="false" inherited="true">
       <description>
-        <en>Event fired when move down button is pressed in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</en>
-        <ja>移動ダイアログで [下へ移動] ボタンが押したときに発生されるイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</ja>
+        <en>Event fired when move down button is pressed in the moving dialog.</en>
+        <ja>移動ダイアログで [下へ移動] ボタンが押したときに発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the ColumnMoving widget.</en>
+                <ja>ColumnMoving ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="movingDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Moving Dialog element. This is a jQuery object.</en>
+                <ja>移動ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column that was being moved.</en>
+                <ja>移動された列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the column that was being moved.</en>
+                <ja>移動された列の列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="targetIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the new column index of the column that was being moved.</en>
+                <ja>移動された列の新しい列インデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogmovedownbuttonpressed", function (evt, ui) {
@@ -1367,9 +2418,111 @@
     </event>
     <event name="movingDialogMoveUpButtonPressed" cancel="false" inherited="true">
       <description>
-        <en>Event fired when move up button is pressed in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</en>
-        <ja>移動ダイアログで [上へ移動] ボタンが押したときに発生されるイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</ja>
+        <en>Event fired when move up button is pressed in the moving dialog.</en>
+        <ja>移動ダイアログで [上へ移動] ボタンが押したときに発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the ColumnMoving widget.</en>
+                <ja>ColumnMoving ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="movingDialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Moving Dialog element. This is a jQuery object.</en>
+                <ja>移動ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column that was being moved.</en>
+                <ja>移動された列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the column that was being moved.</en>
+                <ja>移動された列の列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="targetIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the new column index of the column that was being moved.</en>
+                <ja>移動された列の新しい列インデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogmoveupbuttonpressed", function (evt, ui) {
@@ -1408,9 +2561,81 @@
     </event>
     <event name="movingDialogOpened" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the column chooser is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</en>
-        <ja>列選択が既に開いた後に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired after the column chooser is already opened.</en>
+        <ja>列選択が既に開いた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the ColumnMoving widget.</en>
+                <ja>ColumnMoving ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="movingDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the moving dialog element. This is a jQuery object.</en>
+                <ja>移動ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogopened", function (evt, ui) {
@@ -1440,9 +2665,81 @@
     </event>
     <event name="movingDialogOpening" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the moving dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</en>
-        <ja>移動ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired before the moving dialog is opened.</en>
+        <ja>移動ダイアログが開く前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="movingDialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the moving dialog element. This is a jQuery object.</en>
+                <ja>移動ダイアログ要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogopening", function (evt, ui) {

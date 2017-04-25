@@ -546,9 +546,106 @@
   <events>
     <event name="tooltipHidden" cancel="false" inherited="true">
       <description>
-        <en>Event fired after a tooltip is hidden<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get the string displayed in the tooltip<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip was displayed for.</en>
-        <ja>ツールチップが非表示になった後に発生するイベント。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。<![CDATA[<br/>]]>			ツールチップに表示される文字列を取得するには args.tooltip を使用します。<![CDATA[<br/>]]>			ツールチップに表示されたセルの値を取得するには args.value を使用します。<![CDATA[<br/>]]>			ツールチップに表示されたセルへの参照を取得するには args.element を使用します。<![CDATA[<br/>]]>			ツールチップに表示されたセルの行インデックスを取得するには args.index を使用します。<![CDATA[<br/>]]>			ツールチップに表示されたセルの列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>			ツールチップに表示されたセルの列インデックスを取得するには args.columnIndex を使用します。</ja>
+        <en>Event fired after a tooltip is hidden.</en>
+        <ja>ツールチップが非表示になった後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="tooltip">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the string displayed in the tooltip.</en>
+                <ja>ツールチップに表示される文字列を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the value of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの値を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="index">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの行インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの列インデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -590,9 +687,106 @@
     </event>
     <event name="tooltipHiding" cancel="true" inherited="true">
       <description>
-        <en>Event fired when the mouse has left an element and the tooltip is about to hide<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get the string displayed in the tooltip<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</en>
-        <ja>マウスが要素から離れ、ツールチップが非表示になるときに発生するイベント。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。<![CDATA[<br/>]]>			ツールチップに表示される文字列を取得するには args.tooltip を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルの値を取得するには args.value を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルへの参照を取得するには args.element を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルの行インデックスを取得するには args.index を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルの列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルの列インデックスを取得するには args.columnIndex を使用します。</ja>
+        <en>Event fired when the mouse has left an element and the tooltip is about to hide.</en>
+        <ja>マウスが要素から離れ、ツールチップが非表示になるときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="tooltip">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the string displayed in the tooltip.</en>
+                <ja>ツールチップに表示される文字列を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the value of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの値を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="index">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの行インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの列インデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -633,9 +827,106 @@
     </event>
     <event name="tooltipShowing" cancel="true" inherited="true">
       <description>
-        <en>Event fired when the mouse has hovered on an element long enough to display a tooltip<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get or set the string to be displayed<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</en>
-        <ja>ツールチップを表示するためにマウスが十分な期間要素上をホバーしたときに発生するイベント。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。<![CDATA[<br/>]]>			表示する文字列を取得または設定するには args.tooltip を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルの値を取得するには args.value を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルへの参照を取得するには args.element を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルの行インデックスを取得するには args.index を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルの列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルの列インデックスを取得するには args.columnIndex を使用します。</ja>
+        <en>Event fired when the mouse has hovered on an element long enough to display a tooltip.</en>
+        <ja>ツールチップを表示するためにマウスが十分な期間要素上をホバーしたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="tooltip">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets or set the string to be displayed.</en>
+                <ja>ツールチップに表示される文字列を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the value of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの値を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="index">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの行インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの列インデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -677,9 +968,106 @@
     </event>
     <event name="tooltipShown" cancel="false" inherited="true">
       <description>
-        <en>Event fired after a tooltip is shown<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get the string displayed in the tooltip<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</en>
-        <ja>ツールチップが表示された後に発生するイベント。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。<![CDATA[<br/>]]>			ツールチップに表示される文字列を取得するには args.tooltip を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルの値を取得するには args.value を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルへの参照を取得するには args.element を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルの行インデックスを取得するには args.index を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルの列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>			ツールチップに表示されるセルの列インデックスを取得するには args.columnIndex を使用します。</ja>
+        <en>Event fired after a tooltip is shown.</en>
+        <ja>ツールチップが表示された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="tooltip">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the string displayed in the tooltip.</en>
+                <ja>ツールチップに表示される文字列を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="value">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the value of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの値を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="index">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの行インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the cell the tooltip is displayed for.</en>
+                <ja>ツールチップに表示されたセルの列インデックスを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -737,7 +1125,7 @@
         <ja>ツールチップ ウィジェットを破棄します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-			$(".selector").igTreeGridSorting("destroy");
+			$(".selector").igTreeGridTooltips("destroy");
 		 ]]></codeSamples>
     </method>
     <method name="id" inherited="true">

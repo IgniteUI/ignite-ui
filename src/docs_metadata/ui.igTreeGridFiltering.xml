@@ -653,7 +653,7 @@
 								name : "Filtering",
 								columnSettings : [{
 									columnKey: "ProductNumber",
-									customConditions: [
+									customConditions: {
 										BE: {
 											labelText: "BE",
 											expressionText: "BE-####",
@@ -666,7 +666,7 @@
 											requireExpr: false,
 											filterFunc: filterProductNumber1
 										}
-									]
+									}
 								}]
 							}
 						]
@@ -2542,9 +2542,86 @@
   <events>
     <event name="dataFiltered" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the filtering has been executed and results are rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.columnKey to get column key.Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.expressions to get filtered expressions.</en>
-        <ja>フィルタリングが実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して列のインデックスを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。<![CDATA[<br/>]]>			ui.expressions を使用してフィルター済みの式を取得します。</ja>
+        <en>Event fired after the filtering has been executed and results are rendered.</en>
+        <ja>フィルタリングが実行され結果が描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index. Applicable only when filtering mode is "simple".</en>
+                <ja>列のインデックスを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key. Applicable only when filtering mode is "simple".</en>
+                <ja>列のキーを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。</ja>
+              </description>
+            </argument>
+            <argument name="expressions">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets the filtered expressions.</en>
+                <ja>フィルター済みの式を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                  $(document).delegate(".selector", "igtreegridfilteringdatafiltered", function (evt, ui) {
@@ -2573,9 +2650,86 @@
     </event>
     <event name="dataFiltering" cancel="true" inherited="true">
       <description>
-        <en>Event fired before a filtering operation is executed (remote request or local).<![CDATA[<br/>]]>			Return false in order to cancel filtering operation.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.columnKey to get column key. Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.newExpressions to get filtering expressions. Filtering expressions could be changed in this event handler and after that data binding is applied. In this way the user could control filtering more easily before applying data-binding.</en>
-        <ja>フィルタリング操作 (リモートまたはローカル要求) が実行される前に発生するイベント。 <![CDATA[<br/>]]>			フィルタリング操作をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して列のインデックスを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。フィルタリング モードが  "simple" の場合のみ適用可能。<![CDATA[<br/>]]>			ui.newExpressions を使用して、フィルタリング式を取得します。このイベント ハンドラーでフィルタリング式を変更し、その後にデータ バインディングを適用します。このように、ユーザーがデータ バインディングの前にフィルターを制御できます。</ja>
+        <en>Event fired before a filtering operation is executed (remote request or local).<![CDATA[<br/>]]>			Return false in order to cancel filtering operation.</en>
+        <ja>フィルタリング操作 (リモートまたはローカル要求) が実行される前に発生するイベント。 <![CDATA[<br/>]]>			フィルタリング操作をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index. Applicable only when filtering mode is "simple".</en>
+                <ja>列のインデックスを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key. Applicable only when filtering mode is "simple".</en>
+                <ja>列のキーを取得します。 フィルタリング モードが  "simple" の場合のみ適用可能。</ja>
+              </description>
+            </argument>
+            <argument name="newExpressions">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets the filtering expressions. Filtering expressions could be changed in this event handler and after that data binding is applied. In this way the user could control filtering more easily before applying data-binding.</en>
+                <ja>フィルタリング式を取得します。このイベント ハンドラーでフィルタリング式を変更し、その後にデータ バインディングを適用します。このように、ユーザーがデータ バインディングの前にフィルターを制御できます。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringdatafiltering", function (evt, ui) {
@@ -2604,9 +2758,66 @@
     </event>
     <event name="dropDownClosed" cancel="false" inherited="true">
       <description>
-        <en>Event fired after a filter column dropdown is completely closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</en>
-        <ja>フィルター列ドロップダウンが完全に閉じた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dropDown を使用して、ドロップダウン DOM 要素への参照を取得します。</ja>
+        <en>Event fired after a filter column dropdown is completely closed.</en>
+        <ja>フィルター列ドロップダウンが完全に閉じた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dropDown">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the dropdown DOM element.</en>
+                <ja>ドロップダウン DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringdropdownclosed", function (evt, ui) {
@@ -2631,9 +2842,66 @@
     </event>
     <event name="dropDownClosing" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the filter dropdown starts closing.<![CDATA[<br/>]]>			Return false in order to cancel dropdown closing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</en>
-        <ja>フィルター ドロップダウンが閉じる前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンのクローズをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dropDown を使用して、ドロップダウン DOM 要素への参照を取得します。</ja>
+        <en>Event fired before the filter dropdown starts closing.<![CDATA[<br/>]]>			Return false in order to cancel dropdown closing.</en>
+        <ja>フィルター ドロップダウンが閉じる前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンのクローズをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dropDown">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the dropdown DOM element.</en>
+                <ja>ドロップダウン DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringdropdownclosing", function (evt, ui) {
@@ -2658,9 +2926,66 @@
     </event>
     <event name="dropDownOpened" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the filter dropdown is opened for a specific column.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</en>
-        <ja>特定の列のフィルター ドロップダウンが開いた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dropDown を使用して、ドロップダウン DOM 要素への参照を取得します。</ja>
+        <en>Event fired after the filter dropdown is opened for a specific column.</en>
+        <ja>特定の列のフィルター ドロップダウンが開いた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dropDown">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the dropdown DOM element.</en>
+                <ja>ドロップダウン DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringdropdownopened", function (evt, ui) {
@@ -2685,9 +3010,66 @@
     </event>
     <event name="dropDownOpening" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the filter dropdown is opened for a specific column.<![CDATA[<br/>]]>			Return false in order to cancel dropdown opening.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</en>
-        <ja>フィルター ドロップダウンが特定の列に開く前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンのオープンをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dropDown を使用して、ドロップダウン DOM 要素への参照を取得します。</ja>
+        <en>Event fired before the filter dropdown is opened for a specific column.<![CDATA[<br/>]]>			Return false in order to cancel dropdown opening.</en>
+        <ja>フィルター ドロップダウンが特定の列に開く前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンのオープンをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dropDown">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to dropdown DOM element.</en>
+                <ja>ドロップダウン DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringdropdownopening", function (evt, ui) {
@@ -2712,9 +3094,56 @@
     </event>
     <event name="filterDialogClosed" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the advanced filter dialog has been closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.</en>
-        <ja>詳細フィルター ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。</ja>
+        <en>Event fired after the advanced filter dialog has been closed.</en>
+        <ja>詳細フィルター ダイアログが閉じた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogclosed", function (evt, ui) {
@@ -2737,9 +3166,56 @@
     </event>
     <event name="filterDialogClosing" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the advanced filter dialog is closed.<![CDATA[<br/>]]>			Return false in order to cancel filtering dialog closing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.</en>
-        <ja>詳細フィルター ダイアログが閉じる前に発生するイベント。 <![CDATA[<br/>]]>			フィルタリング ダイアログのクローズをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。</ja>
+        <en>Event fired before the advanced filter dialog is closed.<![CDATA[<br/>]]>			Return false in order to cancel filtering dialog closing.</en>
+        <ja>詳細フィルター ダイアログが閉じる前に発生するイベント。 <![CDATA[<br/>]]>			フィルタリング ダイアログのクローズをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogclosing", function (evt, ui) {
@@ -2762,9 +3238,66 @@
     </event>
     <event name="filterDialogContentsRendered" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the contents of the advanced filter dialog are rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to filtering dialog DOM element.</en>
-        <ja>詳細フィルター ダイアログのコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialogElement を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</ja>
+        <en>Event fired after the contents of the advanced filter dialog are rendered.</en>
+        <ja>詳細フィルター ダイアログのコンテンツが描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the filtering dialog DOM element.</en>
+                <ja>フィルタリング ダイアログの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogcontentsrendered", function (evt, ui) {
@@ -2789,9 +3322,66 @@
     </event>
     <event name="filterDialogContentsRendering" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the contents of the advanced filter dialog are rendered.<![CDATA[<br/>]]>			Return false in order to cancel filtering dialog rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to filtering dialog DOM element.</en>
-        <ja>詳細フィルター ダイアログのコンテンツが描画される前に発生するイベント。 <![CDATA[<br/>]]>			フィルタリング ダイアログの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialogElement を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</ja>
+        <en>Event fired before the contents of the advanced filter dialog are rendered.<![CDATA[<br/>]]>			Return false in order to cancel filtering dialog rendering.</en>
+        <ja>詳細フィルター ダイアログのコンテンツが描画される前に発生するイベント。 <![CDATA[<br/>]]>			フィルタリング ダイアログの描画をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dialogElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the filtering dialog DOM element.</en>
+                <ja>フィルタリング ダイアログの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogcontentsrendering", function (evt, ui) {
@@ -2816,9 +3406,66 @@
     </event>
     <event name="filterDialogFilterAdded" cancel="false" inherited="true">
       <description>
-        <en>Event fired after a filter row is added to the advanced filter dialog.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.filter to get reference to filters table row DOM element.</en>
-        <ja>フィルター行が詳細フィルター ダイアログに追加された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.filter を使用して、フィルター テーブルの DOM 要素への参照を取得します。</ja>
+        <en>Event fired after a filter row is added to the advanced filter dialog.</en>
+        <ja>フィルター行が詳細フィルター ダイアログに追加された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="filter">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the filters table row DOM element.</en>
+                <ja>フィルター テーブルの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogfilteradded", function (evt, ui) {
@@ -2843,9 +3490,66 @@
     </event>
     <event name="filterDialogFilterAdding" cancel="true" inherited="true">
       <description>
-        <en>Event fired before a filter row is added to the advanced filter dialog.<![CDATA[<br/>]]>			Return false in order to cancel filter adding to the advanced filtering dialog.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.filtersTableBody to get reference to filters table body DOM element.</en>
-        <ja>フィルター行が詳細フィルター ダイアログに追加される前に発生するイベント。<![CDATA[<br/>]]>			フィルターが詳細フィルタリング ダイアログへ追加するのをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.filtersTableBody を使用して、フィルター テーブル本体の DOM 要素への参照を取得します。</ja>
+        <en>Event fired before a filter row is added to the advanced filter dialog.<![CDATA[<br/>]]>			Return false in order to cancel filter adding to the advanced filtering dialog.</en>
+        <ja>フィルター行が詳細フィルター ダイアログに追加される前に発生するイベント。<![CDATA[<br/>]]>			フィルターが詳細フィルタリング ダイアログへ追加するのをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="filtersTableBody">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to filters table body DOM element.</en>
+                <ja>フィルター テーブル本体の DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogfilteradding", function (evt, ui) {
@@ -2870,9 +3574,66 @@
     </event>
     <event name="filterDialogFiltering" cancel="true" inherited="true">
       <description>
-        <en>Event fired when the OK button in the advanced filter dialog is pressed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.</en>
-        <ja>詳細フィルター ダイアログの [OK] ボタンをクリックしたときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialog を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</ja>
+        <en>Event fired when the OK button in the advanced filter dialog is pressed.</en>
+        <ja>詳細フィルター ダイアログの [OK] ボタンをクリックしたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to filtering dialog DOM element.</en>
+                <ja>フィルタリング ダイアログの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogfiltering", function (evt, ui) {
@@ -2897,9 +3658,86 @@
     </event>
     <event name="filterDialogMoving" cancel="true" inherited="true">
       <description>
-        <en>Event fired every time the advanced filter dialog changes its position.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the groupby dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the groupby dialog div as { top, left } object, relative to the page.</en>
-        <ja>詳細フィルター ダイアログの位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialog を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			グループ化ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>			グループ化ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</ja>
+        <en>Event fired every time the advanced filter dialog changes its position.</en>
+        <ja>詳細フィルター ダイアログの位置が変わるたびに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to filtering dialog DOM element.</en>
+                <ja>フィルタリング ダイアログの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="originalPosition">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the original position of the groupby dialog div as { top, left } object, relative to the page.</en>
+                <ja>グループ化ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得します。</ja>
+              </description>
+            </argument>
+            <argument name="position">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current position of the groupby dialog div as { top, left } object, relative to the page.</en>
+                <ja>グループ化ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogmoving", function (evt, ui) {
@@ -2924,9 +3762,66 @@
     </event>
     <event name="filterDialogOpened" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the advanced filter dialog is already opened.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.</en>
-        <ja>詳細フィルター ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialog を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</ja>
+        <en>Event fired after the advanced filter dialog is already opened.</en>
+        <ja>詳細フィルター ダイアログがすでに開いた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the filtering dialog DOM element.</en>
+                <ja>フィルタリング ダイアログの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogopened", function (evt, ui) {
@@ -2951,9 +3846,66 @@
     </event>
     <event name="filterDialogOpening" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the advanced filtering dialog is opened.<![CDATA[<br/>]]>			Return false in order to cancel filter dialog opening.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.</en>
-        <ja>詳細フィルタリング ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			フィルター ダイアログの開くをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridFiltering への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dialog を使用して、フィルタリング ダイアログの DOM 要素への参照を取得します。</ja>
+        <en>Event fired before the advanced filtering dialog is opened.<![CDATA[<br/>]]>			Return false in order to cancel filter dialog opening.</en>
+        <ja>詳細フィルタリング ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			フィルター ダイアログの開くをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to GridFiltering.</en>
+                <ja>GridFiltering への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dialog">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the filtering dialog DOM element.</en>
+                <ja>フィルタリング ダイアログの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogopening", function (evt, ui) {

@@ -326,7 +326,7 @@
 									name: "Summaries",
 									columnSettings: [
 										{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-											[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+											[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0 }]
 											}
 									]
 								}
@@ -339,7 +339,7 @@
 
 						//Set
 						$(".selector").igGridSummaries("option", "columnSettings", [{ columnKey: "ReorderPoint", allowSummaries: true, summaryOperands:
-						[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+						[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0 }]
 						}]);
 					 ]]></codeSamples>
           <children>
@@ -356,7 +356,7 @@
 											name: "Summaries",
 											columnSettings: [
 												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0 }]
 													}
 											]
 										}
@@ -366,7 +366,7 @@
 								//Get
 								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
 								var firstColumn = arrayOfColumnSettings[0].summaryOperands;
-								var decimalDisplay = firstColumn[0].active;
+								var active = firstColumn[0].active;
 								//Set
 
 								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
@@ -375,12 +375,13 @@
 								$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
 							 ]]></codeSamples>
             </option>
-            <option name="decimalDisplay" type="number" defValue="2">
+            <option name="format" type="string" defValue="">
               <description>
-                <en>Specifies the number of digits after the decimal point for result of the current summary operand. This property will be ignored when isGridFormatter is true.</en>
-                <ja>現在の集計オペランドの結果に対して小数点以降の桁数を指定します。isGridFormatter が true のとき、このプロパティは無視されます。</ja>
+                <en>Specifies a format that will be applied to the current summary operant.<![CDATA[<br/>]]>							When this option is not set, the <![CDATA[<a href="ui.iggrid#options:columns.format" target="_blank">format</a>]]> of the column it is in will taken into account.<![CDATA[<br/>]]>							When this option and the column <![CDATA[<a href="ui.iggrid#options:columns.format" target="_blank">format</a>]]> is not set, the regional settings will be taken depending on the <![CDATA[<a href="ui.iggrid#options:autoFormat" target="_blank">autoFormat</a>]]> option.<![CDATA[<br/>]]>							If the column type is not specified in the <![CDATA[<a href="ui.iggrid#options:autoFormat" target="_blank">autoFormat</a>]]> option and no format is set for both column and summary operand, no formatting is applied.</en>
+                <ja>Specifies a format that will be applied to the current summary operant.<![CDATA[<br/>]]>							When this option is not set, the <![CDATA[<a href="ui.iggrid#options:columns.format" target="_blank">format</a>]]> of the column it is in will taken into account.<![CDATA[<br/>]]>							When this option and the column <![CDATA[<a href="ui.iggrid#options:columns.format" target="_blank">format</a>]]> is not set, the regional settings will be taken depending on the <![CDATA[<a href="ui.iggrid#options:autoFormat" target="_blank">autoFormat</a>]]> option.<![CDATA[<br/>]]>							If the column type is not specified in the <![CDATA[<a href="ui.iggrid#options:autoFormat" target="_blank">autoFormat</a>]]> option and no format is set for both column and summary operand, no formatting is applied.</ja>
               </description>
-              <codeSamples><![CDATA[ 
+              <codeSamples>
+                  <![CDATA[ 
 								//Initialize
 								$(".selector").igGrid({
 									features: [
@@ -388,7 +389,7 @@
 											name: "Summaries",
 											columnSettings: [
 												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0 }]
 													}
 											]
 										}
@@ -398,45 +399,12 @@
 								//Get
 								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
 								var firstColumn = arrayOfColumnSettings[0].summaryOperands;
-								var decimalDisplay = firstColumn[0].decimalDisplay;
+								var format = firstColumn[0].format;
 								//Set
 
 								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
 								//Set new value
-								arrayOfColumnSettings[0].summaryOperands[0].decimalDisplay = 4;
-								$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
-							 ]]></codeSamples>
-            </option>
-            <option name="isGridFormatter" type="bool" defValue="">
-              <description>
-                <en>Specifies whether to be used grid formatter for result for the current summary operand.</en>
-                <ja>現在の集計オペランドの結果に対してグリッド フォーマッターを使用するかどうかを指定します。</ja>
-              </description>
-              <codeSamples><![CDATA[ 
-								//Initialize
-								$(".selector").igGrid({
-									features: [
-										{
-											name: "Summaries",
-											columnSettings: [
-												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2,
-													isGridFormatter: true }]
-													}
-											]
-										}
-									]
-								});
-
-								//Get
-								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-								var firstColumn = arrayOfColumnSettings[0].summaryOperands;
-								var isGridFormatter = firstColumn[0].isGridFormatter;
-
-								//Set
-								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-								//Set new value
-								arrayOfColumnSettings[0].summaryOperands[0].isGridFormatter = true;
+								arrayOfColumnSettings[0].summaryOperands[0].format = "number";
 								$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
 							 ]]></codeSamples>
             </option>
@@ -453,8 +421,7 @@
 											name: "Summaries",
 											columnSettings: [
 												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2,
-													order: 6 }]
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, order: 6 }]
 													}
 											]
 										}
@@ -486,7 +453,7 @@
 											name: "Summaries",
 											columnSettings: [
 												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0
 													}]
 													}
 											]
@@ -697,10 +664,8 @@
       </choices>
       <description>
         <en>Specifies how compact the summaries are rendered.
-			When true indicates that the summaries may be rendered compactly, even mixing different summaries on the same line.
-			False ensures that each summary type is occupying a separate line.
-			Auto will use True if the maximum number of visible summaries is one or less and False otherwise.</en>
-        <ja>集計を描画する際のサイズを指定します。true の場合、集計のコンパクトな表示が可能になり、異なる集計を同じ行に混在表示させることもできます。 			false の場合、集計はタイプごとに行を変えて表示されます。Auto に設定すると、表示可能な集計の最大数が 1 以下の場合 True を使用します。そうでない場合、False を使用します。</ja>
+			When true indicates that the summaries may be rendered compactly, even mixing different summaries on the same line.<![CDATA[<br/>]]>			False ensures that each summary type is occupying a separate line.<![CDATA[<br/>]]>			Auto will use True if the maximum number of visible summaries is one or less and False otherwise.</en>
+        <ja>集計を描画する際のサイズを指定します。true の場合、集計のコンパクトな表示が可能になり、異なる集計を同じ行に混在表示させることもできます。<![CDATA[<br/>]]> 			false の場合、集計はタイプごとに行を変えて表示されます。<![CDATA[<br/>]]>Auto に設定すると、表示可能な集計の最大数が 1 以下の場合 True を使用します。そうでない場合、False を使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -716,29 +681,6 @@
 				var compactRenderingMode = $(".selector").igGridSummaries("option", "compactRenderingMode");
 				//Set
 				$(".selector").igGridSummaries("option", "compactRenderingMode", "auto");
-			 ]]></codeSamples>
-    </option>
-    <option name="defaultDecimalDisplay" type="number" defValue="2">
-      <description>
-        <en>The number of digits after the decimal point. If gridFormatter is True then this option is ignored.</en>
-        <ja>小数点の後の桁数。gridFormatter が True の場合、このオプションは無視されます。</ja>
-      </description>
-      <codeSamples><![CDATA[ 
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "Summaries",
-							defaultDecimalDisplay: 3
-						}
-					]
-				});
-
-				//Get
-				var defaultDecimalDisplay = $(".selector").igGridSummaries("option", "defaultDecimalDisplay");
-
-				//Set
-				$(".selector").igGridSummaries("option", "defaultDecimalDisplay", 3);
 			 ]]></codeSamples>
     </option>
     <option name="dialogButtonCancelText" type="string" defValue="">
@@ -928,29 +870,6 @@
         <ja>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
-    </option>
-    <option name="isGridFormatter" type="bool" defValue="true">
-      <description>
-        <en>If this property is enabled and in summaryOperand isGridFormatter  is undefined then use grid formatting for cells.</en>
-        <ja>このプロパティが有効であり、summaryOperand isGridFormatter が未定義の場合、セルのグリッドの書式設定を使用します。</ja>
-      </description>
-      <codeSamples><![CDATA[ 
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "Summaries",
-							isGridFormatter: false
-						}
-					]
-				});
-
-				//Get
-				var isGridFormatter = $(".selector").igGridSummaries("option", "isGridFormatter");
-
-				//Set
-				$(".selector").igGridSummaries("option", "isGridFormatter", false);
-			 ]]></codeSamples>
     </option>
     <option name="renderSummaryCellFunc" type="enumeration" defValue="null">
       <choices>
@@ -1203,9 +1122,56 @@
   <events>
     <event name="dropDownCancelClicked" cancel="false">
       <description>
-        <en>Event is fired when Cancel button is clicked in drop down.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key for which Cancel button is clicked.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</en>
-        <ja>ドロップダウンで [キャンセル] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、[キャンセル] ボタンがクリックされた列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Event is fired when Cancel button is clicked in drop down.</en>
+        <ja>ドロップダウンで [キャンセル] ボタンがクリックされたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key for which Cancel button is clicked.</en>
+                <ja>[キャンセル] ボタンがクリックされた列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igGridSummaries widget object.</en>
+                <ja>igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdowncancelclicked", function (evt, ui) {
@@ -1233,9 +1199,56 @@
     </event>
     <event name="dropDownClosed" cancel="false">
       <description>
-        <en>Event fired after the dropdown for a summary column is closed<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where drop down is closing.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</en>
-        <ja>集計列のドロップダウンを閉じた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを閉じる列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Event fired after the dropdown for a summary column is closed.</en>
+        <ja>集計列のドロップダウンを閉じた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column where drop down is closing.</en>
+                <ja>ドロップダウンを閉じる列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igGridSummaries widget object.</en>
+                <ja>igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownclosed", function (evt, ui) {
@@ -1263,9 +1276,56 @@
     </event>
     <event name="dropDownClosing" cancel="true">
       <description>
-        <en>Event fired before the dropdown for a summary column starts closing<![CDATA[<br/>]]>			Return false in order to cancel closing the drop down.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where drop down is closing.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</en>
-        <ja>集計列のドロップダウンが閉じ始める前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンを閉じるのをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを閉じる列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Event fired before the dropdown for a summary column starts closing<![CDATA[<br/>]]>			Return false in order to cancel closing the drop down.</en>
+        <ja>集計列のドロップダウンが閉じ始める前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンを閉じるのをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column where drop down is closing.</en>
+                <ja>ドロップダウンを閉じる列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igGridSummaries widget object.</en>
+                <ja>igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownclosing", function (evt, ui) {
@@ -1293,9 +1353,66 @@
     </event>
     <event name="dropDownOKClicked" cancel="false">
       <description>
-        <en>Event is fired when OK button is clicked in drop down<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key for which OK button is clicked.<![CDATA[<br/>]]>			Use ui.eventData to get data about which summary methods are(not) selected. Format of event data is {type: "min", active: false};<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</en>
-        <ja>ドロップダウンで [OK] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、[OK] ボタンがクリックされた列キーを取得します。<![CDATA[<br/>]]>			ui.eventData を使用して、どの集計メソッドが選択されているか (いないか) のデータを取得します。イベント データの書式は {type = "min"; active: false}; です。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Event is fired when OK button is clicked in drop down.</en>
+        <ja>ドロップダウンで [OK] ボタンがクリックされたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key for which OK button is clicked.</en>
+                <ja>[OK] ボタンがクリックされた列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="eventData">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets data for summary methods. Format of event data is {type: "min", active: false};.</en>
+                <ja>どの集計メソッドが選択されているか (いないか) のデータを取得します。イベント データの書式は {type = "min"; active: false}; です。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igGridSummaries widget object.</en>
+                <ja>igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownokclicked", function (evt, ui) {
@@ -1326,9 +1443,56 @@
     </event>
     <event name="dropDownOpened" cancel="false">
       <description>
-        <en>Event fired after the summaries dropdown is opened for a specific column<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where drop down is shown.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</en>
-        <ja>特定の列の集計ドロップダウンが開いた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを表示する列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Event fired after the summaries dropdown is opened for a specific column.</en>
+        <ja>特定の列の集計ドロップダウンが開いた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column where drop down is shown.</en>
+                <ja>ドロップダウンを表示する列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igGridSummaries widget object.</en>
+                <ja>igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownopened", function (evt, ui) {
@@ -1356,9 +1520,56 @@
     </event>
     <event name="dropDownOpening" cancel="true">
       <description>
-        <en>Event fired before drop down is opened for a specific column summary<![CDATA[<br/>]]>			Return false in order to cancel opening the drop down.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where drop down is opening.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</en>
-        <ja>特定の列の集計に対してドロップダウンが開く前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンを開くのをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを閉じる列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Event fired before drop down is opened for a specific column summary<![CDATA[<br/>]]>			Return false in order to cancel opening the drop down.</en>
+        <ja>特定の列の集計に対してドロップダウンが開く前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンを開くのをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets column key of the column where drop down is opening.</en>
+                <ja>ドロップダウンを閉じる列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igGridSummaries widget object.</en>
+                <ja>igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariesdropdownopening", function (evt, ui) {
@@ -1386,9 +1597,56 @@
     </event>
     <event name="summariesCalculated" cancel="false">
       <description>
-        <en>Event fired after summaries calculation are completely made<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.data to get data for calculated summaries<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</en>
-        <ja>集計の計算が完了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.data を使用して、計算された集計値のデータを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Event fired after summaries calculation are completely made.</en>
+        <ja>集計の計算が完了した後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="data">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets the data for calculated summaries.</en>
+                <ja>計算された集計値のデータを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igGridSummaries widget object.</en>
+                <ja>igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariescalculated", function (evt, ui) {
@@ -1416,9 +1674,46 @@
     </event>
     <event name="summariesCalculating" cancel="true">
       <description>
-        <en>Event fired before summaries calculations are made<![CDATA[<br/>]]>			Return false in order to cancel calculation of summaries.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</en>
-        <ja>集計の計算が行われる前に発生するイベント。<![CDATA[<br/>]]>			集計の計算をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Event fired before summaries calculations are made<![CDATA[<br/>]]>			Return false in order to cancel calculation of summaries.</en>
+        <ja>集計の計算が行われる前に発生するイベント。<![CDATA[<br/>]]>			集計の計算をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igGridSummaries widget object.</en>
+                <ja>igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariescalculating", function (evt, ui) {
@@ -1443,9 +1738,76 @@
     </event>
     <event name="summariesMethodSelectionChanged" cancel="false">
       <description>
-        <en>Event fired when user selects/deselects summary method from checkbox<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where it is changed selection of summary method<![CDATA[<br/>]]>			Use ui.isSelected to get whether method is selected or not<![CDATA[<br/>]]>			Use ui.methodName to get summary method name<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</en>
-        <ja>ユーザーがチェックボックスから集計メソッドを選択/選択解除するときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.columnKey を使用して、集計メソッドの選択を変更した列の列キーを取得します。<![CDATA[<br/>]]>			ui.isSelected を使用して、メソッドを選択したかどうかを取得します。<![CDATA[<br/>]]>			ui.methodName を使用して、集計メソッドの名前を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Event fired when user selects/deselects summary method from checkbox.</en>
+        <ja>ユーザーがチェックボックスから集計メソッドを選択/選択解除するときに発生するイベント。 </ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key of the column where it is changed selection of summary method.</en>
+                <ja>集計メソッドの選択を変更した列の列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="isSelected">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets whether method is selected or not.</en>
+                <ja>メソッドを選択したかどうかを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="methodName">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the summary method name.</en>
+                <ja>集計メソッドの名前を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igGridSummaries widget object.</en>
+                <ja>igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariesmethodselectionchanged", function (evt, ui) {
@@ -1479,9 +1841,56 @@
     </event>
     <event name="summariesToggled" cancel="false">
       <description>
-        <en>Event is fired after summary rows are toggled<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.isToShow to get whether summaries are shown or not.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</en>
-        <ja>集計行が切り替えられた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.isToShow を使用して、集計を表示したかどうかを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Event is fired after summary rows are toggled.</en>
+        <ja>集計行が切り替えられた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="isToShow">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets whether summaries are shown or not.</en>
+                <ja>集計を表示したかどうかを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igGridSummaries widget object.</en>
+                <ja>igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariestoggled", function (evt, ui) {
@@ -1509,9 +1918,56 @@
     </event>
     <event name="summariesToggling" cancel="true">
       <description>
-        <en>Event is fired bofore summary rows start toggling<![CDATA[<br/>]]>			Return false in order to cancel showing/hiding of summaries.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.isToShow to get whether summaries are shown or not.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</en>
-        <ja>集計行の切り替えが開始する前に発生するイベント。 <![CDATA[<br/>]]>			集計の表示/非表示をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.isToShow を使用して、集計を表示したかどうかを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Event is fired bofore summary rows start toggling<![CDATA[<br/>]]>			Return false in order to cancel showing/hiding of summaries.</en>
+        <ja>集計行の切り替えが開始する前に発生するイベント。 <![CDATA[<br/>]]>			集計の表示/非表示をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="isToShow">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets whether summaries are shown or not.</en>
+                <ja>集計を表示したかどうかを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igGridSummaries widget object.</en>
+                <ja>igGridSummaries ウィジェット オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridsummariessummariestoggling", function (evt, ui) {
@@ -1644,7 +2100,7 @@
         <ja>集計は、指定した列キー、columnMethods および dataType のデータ全体を計算します (データソースがリモートであり、dataType が日付のときに使用される)。</ja>
       </description>
       <codeSamples><![CDATA[ 
-				$("#grid1").igGridSummaries("calculateSummaryColumn", "ProductID", [{type: "min", active: true, rowDisplayLabel: "Min", decimalDisplay: 2, isGridFormatter: true}], [{"ProductID": 1}, {"ProductID": 2}], "number");
+				$("#grid1").igGridSummaries("calculateSummaryColumn", "ProductID", [{type: "min", active: true, rowDisplayLabel: "Min", format: "number"}], [{"ProductID": 1}, {"ProductID": 2}], "number");
 			 ]]></codeSamples>
       <param name="ck" type="string" optional="false">
         <en>			ColumnKey.</en>

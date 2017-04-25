@@ -710,9 +710,86 @@
   <events>
     <event name="columnChooserButtonApplyClick" cancel="false" inherited="true">
       <description>
-        <en>Event fired when button Apply in column chooser is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnsToShow to get array of columns identifiers which should be shown<![CDATA[<br/>]]>			Use ui.columnsToHide to get array of columns identifiers which should be hidden.</en>
-        <ja>列選択の [適用] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnsToShow を使用して表示する列識別子の配列を取得します。<![CDATA[<br/>]]>			ui.columnsToHide を使用して非表示にする列識別子の配列を取得します。</ja>
+        <en>Event fired when button Apply in column chooser is clicked.</en>
+        <ja>列選択の [適用] ボタンがクリックされたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnChooserElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Column Chooser element. This is a jQuery object.</en>
+                <ja>列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="columnsToShow">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets the array of columns identifiers which should be shown.</en>
+                <ja>表示する列識別子の配列を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnsToHide">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets the array of columns identifiers which should be hidden.</en>
+                <ja>非表示にする列識別子の配列を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[
       //Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnchooserbuttonapplyclick", function (evt, ui) { 
@@ -748,9 +825,66 @@
     </event>
     <event name="columnChooserButtonResetClick" cancel="false" inherited="true">
       <description>
-        <en>Event fired when button Reset in column chooser is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
-        <ja>列セレクターの Reset ボタンをクリックすると、イベントが開始します<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired when button Reset in column chooser is clicked.</en>
+        <ja>列セレクターの Reset ボタンをクリックすると、イベントが開始します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnChooserElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Column Chooser element. This is a jQuery object.</en>
+                <ja>列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchooserbuttonresetclick", function (evt, ui) {
@@ -780,9 +914,66 @@
     </event>
     <event name="columnChooserClosed" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the column chooser has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
-        <ja>列選択が閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired after the column chooser has been closed.</en>
+        <ja>列選択が閉じた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnChooserElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Column Chooser element. This is a jQuery object.</en>
+                <ja>列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchooserclosed", function (evt, ui) {
@@ -812,6 +1003,63 @@
         <en>Event fired before the column chooser is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
         <ja>列選択が閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnChooserElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Column Chooser element. This is a jQuery object.</en>
+                <ja>列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchooserclosing", function (evt, ui) {
@@ -838,9 +1086,66 @@
     </event>
     <event name="columnChooserContentsRendered" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the contents of the column chooser are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
-        <ja>列選択のコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired after the contents of the column chooser are rendered.</en>
+        <ja>列選択のコンテンツが描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnChooserElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Column Chooser element. This is a jQuery object.</en>
+                <ja>列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchoosercontentsrendered", function (evt, ui) {
@@ -868,9 +1173,66 @@
     </event>
     <event name="columnChooserContentsRendering" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the contents of the column chooser are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
-        <ja>列選択のコンテンツが描画される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired before the contents of the column chooser are rendered.</en>
+        <ja>列選択のコンテンツが描画される前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnChooserElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Column Chooser element. This is a jQuery object.</en>
+                <ja>列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchoosercontentsrendering", function (evt, ui) {
@@ -898,9 +1260,86 @@
     </event>
     <event name="columnChooserMoving" cancel="true" inherited="true">
       <description>
-        <en>Event fired every time the column chooser changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the column chooser div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the column chooser div as { top, left } object, relative to the page.</en>
-        <ja>列選択の位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.originalPosition を使用して、ページを基準とした列の選択 DIV の元の位置を { top, left } として取得します。<![CDATA[<br/>]]>			ui.position を使用して、ページを基準とした列の選択 DIV の現在の位置を { top, left } として取得します。</ja>
+        <en>Event fired every time the column chooser changes its position.</en>
+        <ja>列選択の位置が変わるたびに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnChooserElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Column Chooser element. This is a jQuery object.</en>
+                <ja>列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+            <argument name="originalPosition">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the original position of the column chooser div as { top, left } object, relative to the page.</en>
+                <ja>ページを基準とした列の選択 DIV の元の位置を { top, left } として取得します。</ja>
+              </description>
+            </argument>
+            <argument name="position">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current position of the column chooser div as { top, left } object, relative to the page.</en>
+                <ja>ページを基準とした列の選択 DIV の現在の位置を { top, left } として取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchoosermoving", function (evt, ui) {
@@ -934,9 +1373,66 @@
     </event>
     <event name="columnChooserOpened" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the column chooser is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
-        <ja>列選択が既に開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired after the column chooser is already opened.</en>
+        <ja>列選択が既に開いた後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnChooserElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Column Chooser element. This is a jQuery object.</en>
+                <ja>列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchooseropened", function (evt, ui) {
@@ -963,9 +1459,66 @@
     </event>
     <event name="columnChooserOpening" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the column chooser is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
-        <ja>列選択が開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired before the column chooser is opened.</en>
+        <ja>列選択が開く前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnChooserElement">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the Column Chooser element. This is a jQuery object.</en>
+                <ja>列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchooseropening", function (evt, ui) {
@@ -993,9 +1546,76 @@
     </event>
     <event name="columnHidden" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the hiding has been executed and results are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</en>
-        <ja>非表示が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+        <en>Event fired after the hiding has been executed and results are rendered.</en>
+        <ja>非表示が実行され結果が描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the hidden column index. Has a value only if the column's key is a number.</en>
+                <ja>非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the hidden column key. Has a value only if the column's key is a string.</en>
+                <ja>非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnhidden", function (evt, ui) {
@@ -1026,9 +1646,76 @@
     </event>
     <event name="columnHiding" cancel="true" inherited="true">
       <description>
-        <en>Event fired before a hiding operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</en>
-        <ja>非表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+        <en>Event fired before a hiding operation is executed.</en>
+        <ja>非表示操作が実行される前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the hidden column index. Has a value only if the column's key is a number.</en>
+                <ja>非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the hidden column key. Has a value only if the column's key is a string.</en>
+                <ja>非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnhiding", function (evt, ui) {
@@ -1059,9 +1746,66 @@
     </event>
     <event name="columnHidingRefused" cancel="false" inherited="true">
       <description>
-        <en>Event fired when trying to hide all columns in fixed or unfixed area.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.</en>
-        <ja>固定または固定解除領域ですべての列を非表示するときに発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnKeys を使用して、列キーの配列を取得します。列のキーは文字列の場合のみに値があります。</ja>
+        <en>Event fired when trying to hide all columns in fixed or unfixed area.</en>
+        <ja>固定または固定解除領域ですべての列を非表示するときに発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKeys">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Array of column keys. Has a value only if the column's key is a string.</en>
+                <ja>列キーの配列を取得します。列のキーは文字列の場合のみに値があります。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnhidingrefused", function (evt, ui) {
@@ -1092,9 +1836,76 @@
     </event>
     <event name="columnShowing" cancel="true" inherited="true">
       <description>
-        <en>Event fired before a showing operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the shown column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the shown column key.</en>
-        <ja>表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。</ja>
+        <en>Event fired before a showing operation is executed.</en>
+        <ja>表示操作が実行される前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the shown column index.</en>
+                <ja>表示されている列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the shown column key.</en>
+                <ja>表示されている列キーを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnshowing", function (evt, ui) {
@@ -1125,9 +1936,66 @@
     </event>
     <event name="columnShowingRefused" cancel="false" inherited="true">
       <description>
-        <en>Event fired when trying to show column(s) in fixed area and total width of fixed are will be larger than whole grid width.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.</en>
-        <ja>固定領域に列を表示し、固定領域の幅はグリッドの幅より大きい場合に発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnKeys を使用して、列キーの配列を取得します。列のキーは文字列の場合のみに値があります。</ja>
+        <en>Event fired when trying to show column(s) in fixed area and total width of fixed are will be larger than whole grid width.</en>
+        <ja>固定領域に列を表示し、固定領域の幅はグリッドの幅より大きい場合に発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKeys">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Array of column keys. Has a value only if the column's key is a string.</en>
+                <ja>列キーの配列を取得します。列のキーは文字列の場合のみに値があります。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnshowingrefused", function (evt, ui) {
@@ -1158,9 +2026,76 @@
     </event>
     <event name="columnShown" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the showing has been executed and results are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the shown column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the shown column key.</en>
-        <ja>表示が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。</ja>
+        <en>Event fired after the showing has been executed and results are rendered.</en>
+        <ja>表示が実行され結果が描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the shown column index.</en>
+                <ja>表示されている列インデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the shown column key.</en>
+                <ja>表示されている列キーを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnshown", function (evt, ui) {
@@ -1191,9 +2126,66 @@
     </event>
     <event name="multiColumnHiding" cancel="true" inherited="true">
       <description>
-        <en>Event fired before a hiding operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnKeys to get array of the hidden column keys. In case when click on Reset button in column chooser then this is an array of column keys.</en>
-        <ja>非表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			非表示される列キーの配列を取得するには ui.columnKeys を使用します。列選択で [リセット] ボタンをクリックする場合、これは列キーの配列です。</ja>
+        <en>Event fired before a hiding operation is executed.</en>
+        <ja>非表示操作が実行される前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the GridHiding widget.</en>
+                <ja>GridHiding ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKeys">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Gets the array of the hidden column keys. Only when you click on Reset button in column chooser there is an array of column keys.</en>
+                <ja>非表示される列キーの配列を取得します。列選択で [リセット] ボタンをクリックする場合、これは列キーの配列です。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingmulticolumnhiding", function (evt, ui) {

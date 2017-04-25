@@ -660,9 +660,58 @@
   <events>
     <event name="rendered" cancel="false">
       <description>
-        <en>Event which is raised after the scroller has been rendered fully<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.</en>
-        <ja>スクローラーがすべて描画された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。</ja>
+        <en>Event which is raised after the scroller has been rendered fully.</en>
+        <ja>スクローラーがすべて描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+          <arguments>
+            <argument name="originalEvent">
+              <eventType>
+                <name>Event</name>
+                <link>http://api.jquery.com/Types/#Event</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to event of the browser (with validation for not null of evt).</en>
+                <ja>(evt の null を検証を持つ) ブラウザーのイベントへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Event</name>
+                <link>http://api.jquery.com/Types/#Event</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igScroll.</en>
+                <ja>igScroll への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollrendered", function (evt, args) {
@@ -714,9 +763,88 @@
     </event>
     <event name="scrolled" cancel="false">
       <description>
-        <en>Event which is raised after scrolling has stopped.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.smallIncrement to obtain if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.<![CDATA[<br/>]]>				Use args.bigIncrement to obtain if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.<![CDATA[<br/>]]>				Use args.horizontal to obtain which axis is being used to scroll - horizontal(true) or vertical(false).</en>
-        <ja>スクロールが停止した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.smallIncrement を使用してコンテンツが矢印でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上矢印/左、1 - 下矢印/右。<![CDATA[<br/>]]>				args.bigIncrement を使用してコンテンツがスクロールバー トラック領域でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上スクロール/左、1 - 下スクロール/右。<![CDATA[<br/>]]>				args.horizontal を使用してスクロールに使用されている軸を取得します。horizontal(true) または vertical(false)。</ja>
+        <en>Event which is raised after scrolling has stopped.</en>
+        <ja>スクロールが停止した後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+          <arguments>
+            <argument name="originalEvent">
+              <eventType>
+                <name>Event</name>
+                <link>http://api.jquery.com/Types/#Event</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to event of the browser (with validation for not null of evt).</en>
+                <ja>(evt の null を検証を持つ) ブラウザーのイベントへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igScroll.</en>
+                <ja>igScroll への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="smallIncrement">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.</en>
+                <ja>コンテンツが矢印でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上矢印/左、1 - 下矢印/右。</ja>
+              </description>
+            </argument>
+            <argument name="bigIncrement">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.</en>
+                <ja>コンテンツがスクロールバー トラック領域でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上スクロール/左、1 - 下スクロール/右。</ja>
+              </description>
+            </argument>
+            <argument name="horizontal">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets which axis is being used to scroll - horizontal(true) or vertical(false).</en>
+                <ja>スクロールに使用されている軸を取得します。horizontal(true) または vertical(false)。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollscrolled", function (evt, args) {
@@ -738,9 +866,108 @@
     </event>
     <event name="scrolling" cancel="true">
       <description>
-        <en>Event which is raised before scrolling or before each step when having inertia.<![CDATA[<br/>]]>				Return false in order to cancel action.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.smallIncrement to obtain if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.<![CDATA[<br/>]]>				Use args.bigIncrement to obtain if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.<![CDATA[<br/>]]>				Use args.horizontal to obtain which axis is being used to scroll - horizontal(true) or vertical(false).<![CDATA[<br/>]]>				Use args.stepX to obtain how much the content will be scrolled horizontally<![CDATA[<br/>]]>				Use args.stepY to obtain how much the content will be scrolled vertically.</en>
-        <ja>スクロール慣性がある場合にスクロールの前または各ステップの前に発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.smallIncrement を使用してコンテンツが矢印でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上矢印/左、1 - 下矢印/右。<![CDATA[<br/>]]>				args.bigIncrement を使用してコンテンツがスクロールバー トラック領域でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上スクロール/左、1 - 下スクロール/右。<![CDATA[<br/>]]>				args.horizontal を使用してスクロールに使用されている軸を取得します。horizontal(true) または vertical(false)。<![CDATA[<br/>]]>				args.stepX を使用してコンテンツが水平にスクロールされる量を取得します。<![CDATA[<br/>]]>				args.stepY を使用してコンテンツが垂直にスクロールされる量を取得します。</ja>
+        <en>Event which is raised before scrolling or before each step when having inertia.<![CDATA[<br/>]]>				Return false in order to cancel action.</en>
+        <ja>スクロール慣性がある場合にスクロールの前または各ステップの前に発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+          <arguments>
+            <argument name="originalEvent">
+              <eventType>
+                <name>Event</name>
+                <link>http://api.jquery.com/Types/#Event</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to event of the browser (with validation for not null of evt).</en>
+                <ja>(evt の null を検証を持つ) ブラウザーのイベントへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igScroll.</en>
+                <ja>igScroll への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="smallIncrement">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.</en>
+                <ja>コンテンツが矢印でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上矢印/左、1 - 下矢印/右。</ja>
+              </description>
+            </argument>
+            <argument name="bigIncrement">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.</en>
+                <ja>コンテンツがスクロールバー トラック領域でスクロールされるかどうかを取得します。0 - 使用なし、-1 - 上スクロール/左、1 - 下スクロール/右。</ja>
+              </description>
+            </argument>
+            <argument name="horizontal">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets which axis is being used to scroll - horizontal(true) or vertical(false).</en>
+                <ja>スクロールに使用されている軸を取得します。horizontal(true) または vertical(false)。</ja>
+              </description>
+            </argument>
+            <argument name="stepX">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets how much the content will be scrolled horizontally.</en>
+                <ja>コンテンツが水平にスクロールされる量を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="stepY">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets how much the content will be scrolled vertically.</en>
+                <ja>コンテンツが垂直にスクロールされる量を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollscrolling", function (evt, args) {
@@ -766,9 +993,68 @@
     </event>
     <event name="thumbDragEnd" cancel="false">
       <description>
-        <en>Event which is raised on mouse up from the scrollbar's thumb drag.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).</en>
-        <ja>スクロールバーのつまみドラッグからマウスアップを発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.horizontal を使用して使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。</ja>
+        <en>Event which is raised on mouse up from the scrollbar's thumb drag.</en>
+        <ja>スクロールバーのつまみドラッグからマウスアップを発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+          <arguments>
+            <argument name="originalEvent">
+              <eventType>
+                <name>Event</name>
+                <link>http://api.jquery.com/Types/#Event</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to event of the browser (with validation for not null of evt).</en>
+                <ja>(evt の null を検証を持つ) ブラウザーのイベントへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igScroll.</en>
+                <ja>igScroll への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="horizontal">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets which scrollbar thumb is being used - horizontal(true) or vertical(false).</en>
+                <ja>使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollthumbdragend", function (evt, args) {
@@ -786,9 +1072,88 @@
     </event>
     <event name="thumbDragMove" cancel="true">
       <description>
-        <en>Event which is raised when the thumb drag is being moved.<![CDATA[<br/>]]>				Return false in order to cancel action.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).<![CDATA[<br/>]]>				Use args.stepX to obtain how much the content will be scrolled horizontally<![CDATA[<br/>]]>				Use args.stepY to obtain how much the content will be scrolled vertically.</en>
-        <ja>つまみドラッグが移動しているときに発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.horizontal を使用して使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。<![CDATA[<br/>]]>				args.stepX を使用してコンテンツが水平にスクロールされる量を取得します。<![CDATA[<br/>]]>				args.stepY を使用してコンテンツが垂直にスクロールされる量を取得します。</ja>
+        <en>Event which is raised when the thumb drag is being moved.<![CDATA[<br/>]]>				Return false in order to cancel action.</en>
+        <ja>つまみドラッグが移動しているときに発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+          <arguments>
+            <argument name="originalEvent">
+              <eventType>
+                <name>Event</name>
+                <link>http://api.jquery.com/Types/#Event</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to event of the browser (with validation for not null of evt).</en>
+                <ja>(evt の null を検証を持つ) ブラウザーのイベントへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igScroll.</en>
+                <ja>igScroll への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="horizontal">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets which scrollbar thumb is being used - horizontal(true) or vertical(false).</en>
+                <ja>使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。</ja>
+              </description>
+            </argument>
+            <argument name="stepX">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets how much the content will be scrolled horizontally.</en>
+                <ja>コンテンツが水平にスクロールされる量を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="stepY">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets how much the content will be scrolled vertically.</en>
+                <ja>コンテンツが垂直にスクロールされる量を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollthumbdragmove", function (evt, args) {
@@ -810,9 +1175,68 @@
     </event>
     <event name="thumbDragStart" cancel="false">
       <description>
-        <en>Event which is raised when there is mouse click on the scrollbar's thumb drag.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).</en>
-        <ja>スクロールバーのつまみドラッグからマウス クリックを発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および args を取ります。<![CDATA[<br/>]]>				evt.originalEvent (evt の null を検証) を使用してブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				args.owner を使用して igScroll への参照を取得します。<![CDATA[<br/>]]>				args.horizontal を使用して使用されるスクロールつまみを取得します。horizontal(true) または vertical(false)。</ja>
+        <en>Event which is raised when there is mouse click on the scrollbar's thumb drag.</en>
+        <ja>スクロールバーのつまみドラッグからマウス クリックを発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+          <arguments>
+            <argument name="originalEvent">
+              <eventType>
+                <name>Event</name>
+                <link>http://api.jquery.com/Types/#Event</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to event of the browser (with validation for not null of evt).</en>
+                <ja>(evt の null を検証を持つ) ブラウザーのイベントへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igScroll.</en>
+                <ja>igScroll への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="horizontal">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets which axis is being used to scroll - horizontal(true) or vertical(false).</en>
+                <ja>スクロールに使用されている軸を取得します。horizontal(true) または vertical(false)。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollthumbdragstart", function (evt, args) {

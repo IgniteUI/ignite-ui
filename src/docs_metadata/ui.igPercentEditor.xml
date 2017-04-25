@@ -146,7 +146,8 @@
         <en>Gets visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.				Note! This option can not be set runtime.</en>
         <ja>スピン、クリア、およびドロップダウン ボタンの表示状態を取得します。このオプションは、初期化時にのみ設定できます。「dropdown,spin」または「spin,clear」などの組み合わせもサポートされています。</ja>
       </description>
-      <codeSamples><![CDATA[ 
+      <codeSamples>
+        <![CDATA[ 
 					//Initialize
 					$(".selector").igPercentEditor({
 						buttonType : "dropdown"
@@ -157,7 +158,8 @@
 					$(".selector").igPercentEditor({
 						buttonType : "dropdown,clear"
 					});
-				 ]]></codeSamples>
+				 ]]>
+      </codeSamples>
     </option>
     <option name="dataMode" type="enumeration" defValue="float">
       <choices>
@@ -223,14 +225,8 @@
         </choice>
       </choices>
       <description>
-        <en>Defines the range that editor's value can accept.			This is achieved by setting the <![CDATA[<a href="ui.igPercentEditor#options:minValue" target="_blank">minValue</a>]]> and <![CDATA[<a href="ui.igPercentEditor#options:maxValue" target="_blank">maxValue</a>]]> editor's options, accordingly to the lowest and highest accepted values for the defined numeric mode.
-			The range for the specific type follows the numeric type standards, e.g. in .NET Framework  <![CDATA[<a href="https://msdn.microsoft.com/en-us/library/9ahet949.aspx" target="_blank">floating-point</a>]]> types and <![CDATA[<a href="https://msdn.microsoft.com/en-us/library/exx3b86w.aspx" target="_blank">integral types</a>]]>.
-			In addition, the maximum value that can be set to <![CDATA[<a href="ui.igPercentEditor#options:minDecimals" target="_blank">minDecimals</a>]]> and <![CDATA[<a href="ui.igPercentEditor#options:maxDecimals" target="_blank">maxDecimals</a>]]> options can be 15, when editor is in 'double' mode and 7, when in 'float' mode.</en>
-        <ja>
-        エディターの値の有効な範囲を定義します。定義された数値モードの承諾された最小値および最大値に基づいてエディターの <![CDATA[<a href="ui.igPercentEditor#options:minValue" target="_blank">minValue</a>]]> および <![CDATA[<a href="ui.igPercentEditor#options:maxValue" target="_blank">maxValue</a>]]> オプションを設定すると定義できます。
-        .NET Framework の <![CDATA[<a href="https://msdn.microsoft.com/ja-jp/library/9ahet949.aspx" target="_blank">floating-point</a>]]> 型および<![CDATA[<a href="https://msdn.microsoft.com/ja-jp/library/exx3b86w.aspx" target="_blank">整数型</a>]]>などで特定の型の範囲は数値型規格に基づいて設定されます。
-        また、<![CDATA[<a href="ui.igPercentEditor#options:minDecimals" target="_blank">minDecimals</a>]]> および <![CDATA[<a href="ui.igPercentEditor#options:maxDecimals" target="_blank">maxDecimals</a>]]> オプションに設定可能な最大値は、エディターが 'double' モードの場合に 15 で、'float' モードの場合に 7 です。
-      </ja>
+        <en>Defines the range that editor's value can accept.			This is achieved by setting the <![CDATA[<a href="ui.igPercentEditor#options:minValue" target="_blank">minValue</a>]]> and <![CDATA[<a href="ui.igPercentEditor#options:maxValue" target="_blank">maxValue</a>]]> editor's options, accordingly to the lowest and highest accepted values for the defined numeric mode.<![CDATA[<br/>]]>			The range for the specific type follows the numeric type standards, e.g. in .NET Framework  <![CDATA[<a href="https://msdn.microsoft.com/en-us/library/9ahet949.aspx" target="_blank">floating-point</a>]]> types and <![CDATA[<a href="https://msdn.microsoft.com/en-us/library/exx3b86w.aspx" target="_blank">integral types</a>]]>.<![CDATA[<br/>]]>			In addition, the maximum value that can be set to <![CDATA[<a href="ui.igPercentEditor#options:minDecimals" target="_blank">minDecimals</a>]]> and <![CDATA[<a href="ui.igPercentEditor#options:maxDecimals" target="_blank">maxDecimals</a>]]> options can be 15, when editor is in 'double' mode and 7, when in 'float' mode.</en>
+        <ja>エディターの値の有効な範囲を定義します。定義された数値モードの承諾された最小値および最大値に基づいてエディターの <![CDATA[<a href="ui.igPercentEditor#options:minValue" target="_blank">minValue</a>]]> および <![CDATA[<a href="ui.igPercentEditor#options:maxValue" target="_blank">maxValue</a>]]> オプションを設定すると定義できます。<![CDATA[<br/>]]>        .NET Framework の <![CDATA[<a href="https://msdn.microsoft.com/ja-jp/library/9ahet949.aspx" target="_blank">floating-point</a>]]> 型および<![CDATA[<a href="https://msdn.microsoft.com/ja-jp/library/exx3b86w.aspx" target="_blank">整数型</a>]]>などで特定の型の範囲は数値型規格に基づいて設定されます。<![CDATA[<br/>]]>        また、<![CDATA[<a href="ui.igPercentEditor#options:minDecimals" target="_blank">minDecimals</a>]]> および <![CDATA[<a href="ui.igPercentEditor#options:maxDecimals" target="_blank">maxDecimals</a>]]> オプションに設定可能な最大値は、エディターが 'double' モードの場合に 15 で、'float' モードの場合に 7 です。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -239,8 +235,6 @@
 				});
 				//Get
 				var dataMode = $(".selector").igPercentEditor("option", "dataMode");
-				//Set
-				$(".selector").igPercentEditor("option", "dataMode", "double");
 				 ]]></codeSamples>
     </option>
     <option name="decimalSeparator" type="string" defValue="null" inherited="true">
@@ -381,8 +375,8 @@
     </option>
     <option name="groups" type="array" defValue="null" inherited="true">
       <description>
-        <en>(array of number objects) Gets/Sets the number of digits in the integer part of a number, which are divided into groups.<![CDATA[<br/>]]>				The "groupSeparator" is inserted between groups.<![CDATA[<br/>]]>				If the sum of all values in array is smaller than the length of integer part, then the last item in array is used for all following groups.<![CDATA[<br/>]]>				Count of groups starts from the decimal point (from right to left).<![CDATA[<br/>]]>				That option has effect only in display mode(no focus).<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.<![CDATA[<br/>]]>				Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.</en>
-        <ja>(数値オブジェクトの配列) グループに分けられる数の整数部分の桁数を取得します。<![CDATA[<br/>]]>				グループ間には "groupSeparator" が挿入されます。<![CDATA[<br/>]]>				配列内のすべての値の和が整数部分の長さよりも小さい場合、配列の最後の項目を以降のすべてのグループに使用します。<![CDATA[<br/>]]>				グループのカウントは、小数点から (右から左へ) 始まります。<![CDATA[<br/>]]>				このオプションは、表示モード (フォーカスなし) の場合のみ効果があります。<![CDATA[<br/>]]>				注: このオプションは可能な地域の設定よりも優先されます。 <![CDATA[<br/>]]>				注: デフォルト値が null であっても、- 国際化ファイルがあり、そのプロパティのデフォルト値が設定されるばあい、値は暗示的に設定されます。</ja>
+        <en>(array of number objects) Gets/Sets the number of digits in the integer part of a number, which are divided into groups.<![CDATA[<br/>]]>				The "groupSeparator" is inserted between groups.<![CDATA[<br/>]]>				If the sum of all values in array is smaller than the length of integer part, then the last item in array is used for all following groups.<![CDATA[<br/>]]>				Count of groups starts from the decimal point (from right to left).<![CDATA[<br/>]]>				That option has effect only in display mode(no focus).<![CDATA[<br/>]]>				Note: The numbers in the array must be positive integers.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.<![CDATA[<br/>]]>				Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.</en>
+        <ja>(数値オブジェクトの配列) グループに分けられる数の整数部分の桁数を取得します。<![CDATA[<br/>]]>				グループ間には "groupSeparator" が挿入されます。<![CDATA[<br/>]]>				配列内のすべての値の和が整数部分の長さよりも小さい場合、配列の最後の項目を以降のすべてのグループに使用します。<![CDATA[<br/>]]>				グループのカウントは、小数点から (右から左へ) 始まります。<![CDATA[<br/>]]>				このオプションは、表示モード (フォーカスなし) の場合のみ効果があります。<![CDATA[<br/>]]>				Note: The numbers in the array must be positive integers.<![CDATA[<br/>]]>				注: このオプションは可能な地域の設定よりも優先されます。 <![CDATA[<br/>]]>				注: デフォルト値が null であっても、- 国際化ファイルがあり、そのプロパティのデフォルト値が設定されるばあい、値は暗示的に設定されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -868,13 +862,8 @@
         </choice>
       </choices>
       <description>
-        <en>				Gets/Sets support for scientific format in edit mode.
-				If that option is set, then numeric value appears as a string with possible E-power flag. In edit mode the "E" or "e" character can be entered as well.
-				Notes: The "+" character is not supported in edit mode.</en>
-        <ja>
-        編集モードでの E のべき乗形式のサポートを取得または設定します。このオプションを設定する場合、数値は、可能な E のべきフラグを持つ文字列として表示されます。編集モードでは、文字 "E" または "e" も入力できます。
-        注: "+" 文字は、編集モードではサポートされません。
-      </ja>
+        <en>				Gets/Sets support for scientific format in edit mode.<![CDATA[<br/>]]>				If that option is set, then numeric value appears as a string with possible E-power flag. In edit mode the "E" or "e" character can be entered as well.<![CDATA[<br/>]]>				Notes: The "+" character is not supported in edit mode.</en>
+        <ja>          編集モードでの E のべき乗形式のサポートを取得または設定します。<![CDATA[<br/>]]>このオプションを設定する場合、数値は、可能な E のべきフラグを持つ文字列として表示されます。編集モードでは、文字 "E" または "e" も入力できます。<![CDATA[<br/>]]>        注: "+" 文字は、編集モードではサポートされません。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize

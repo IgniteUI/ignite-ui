@@ -968,9 +968,46 @@
   <events>
     <event name="cancelAllClicked" cancel="false">
       <description>
-        <en>Defines the name of the cancel all button event click. Fired when cancel all button in summary is clicked. Fired only in multiple upload mode.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner in order to access the igUpload widget object.</en>
-        <ja>すべてをキャンセル ボタン クリック イベントの名前を定義します。サマリーですべてをキャンセルするボタンがクリックされたときに発生します。複数アップロード モードでのみ発生します。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Defines the name of the cancel all button event click. Fired when cancel all button in summary is clicked. Fired only in multiple upload mode.</en>
+        <ja>すべてをキャンセル ボタン クリック イベントの名前を定義します。サマリーですべてをキャンセルするボタンがクリックされたときに発生します。複数アップロード モードでのみ発生します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igUpload widget object.</en>
+                <ja>igUpload ウィジェット オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iguploadcancelallclicked", function (evt, ui) {
@@ -989,9 +1026,66 @@
     </event>
     <event name="fileExtensionsValidating" cancel="true">
       <description>
-        <en>It is fired when validating file extensions<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.fileName to get the full file name<![CDATA[<br/>]]>			Use ui.fileExtension to get file extension<![CDATA[<br/>]]>			Use ui.owner in order to access the igUpload widget object.</en>
-        <ja>ファイル拡張子を検証するときに発生されます。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.fileName を使用して、ファイル名の全体を取得します。<![CDATA[<br/>]]>			ui.fileExtension を使用して、ファイル拡張子を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</ja>
+        <en>It is fired when validating file extensions.</en>
+        <ja>ファイル拡張子を検証するときに発生されます。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="fileName">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the full file name.</en>
+                <ja>ファイル名の全体を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fileExtension">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the file extension.</en>
+                <ja>ファイル拡張子を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the the igUpload widget object.</en>
+                <ja>igUpload ウィジェット オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iguploadfileextensionsvalidating", function (evt, ui) {
@@ -1013,9 +1107,66 @@
     </event>
     <event name="fileSelected" cancel="false">
       <description>
-        <en>Defines the name of the file upload selected event. Fired when file is selected from browse dialog.<![CDATA[<br/>]]>			Return false in order to cancel uploading file.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.fileId to get unique identifier of the file<![CDATA[<br/>]]>			Use ui.filePath to get the name of the uploaded file<![CDATA[<br/>]]>			Use ui.owner in order to access the igUpload widget object.</en>
-        <ja>ファイル アップロード選択イベントの名前を定義します。ブラウザのダイアログからファイルを選択したときに発生します。 <![CDATA[<br/>]]>			ファイルのアップロードをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			アップロードされたファイルの名前を取得するには ui.filePath を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Defines the name of the file upload selected event. Fired when file is selected from browse dialog.<![CDATA[<br/>]]>			Return false in order to cancel uploading file.</en>
+        <ja>ファイル アップロード選択イベントの名前を定義します。ブラウザのダイアログからファイルを選択したときに発生します。 <![CDATA[<br/>]]>			ファイルのアップロードをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="fileId">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the unique identifier of the file.</en>
+                <ja>ファイルの一意識別子を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="filePath">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the name of the uploaded file.</en>
+                <ja>アップロードされたファイルの名前を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igUpload widget object.</en>
+                <ja>igUpload ウィジェット オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iguploadfileselected", function (evt, ui) {
@@ -1037,9 +1188,46 @@
     </event>
     <event name="fileSelecting" cancel="true">
       <description>
-        <en>Defines the name of the file upload selecting event. Fired when browse button is pressed.<![CDATA[<br/>]]>			Return false in order to cancel selecting file.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner in order to access the igUpload widget object.</en>
-        <ja>ファイル アップロード選択中イベントの名前を定義します。参照ボタンが押されたときに発生します。 <![CDATA[<br/>]]>			ファイルの選択をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Defines the name of the file upload selecting event. Fired when browse button is pressed.<![CDATA[<br/>]]>			Return false in order to cancel selecting file.</en>
+        <ja>ファイル アップロード選択中イベントの名前を定義します。参照ボタンが押されたときに発生します。 <![CDATA[<br/>]]>			ファイルの選択をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igUpload widget object.</en>
+                <ja>igUpload ウィジェット オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iguploadfileselecting", function (evt, ui) {
@@ -1058,9 +1246,96 @@
     </event>
     <event name="fileUploadAborted" cancel="false">
       <description>
-        <en>Defines the name of the file upload cancel event. Fired when the server responses that the file is canceled.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.fileId to get unique identifier of the file<![CDATA[<br/>]]>			Use ui.filePath to get the name of the uploaded file<![CDATA[<br/>]]>			Use ui.totalSize to get the file size of the uploaded file<![CDATA[<br/>]]>			Use ui.uploadedBytes to get uploaded bytes<![CDATA[<br/>]]>			Use ui.fileStatus to get current file status<![CDATA[<br/>]]>			Use ui.owner in order to access the igUpload widget object.</en>
-        <ja>ファイル アップロード キャンセル イベントの名前を定義します。ファイルがキャンセルされたというサーバー応答があったときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			アップロードされたファイルの名前を取得するには ui.filePath を使用します。<![CDATA[<br/>]]>			アップロードされたファイルのファイル サイズを取得するには ui.totalSize を使用します。<![CDATA[<br/>]]>			アップロードされたバイトを取得するには ui.uploadedBytes を使用します。<![CDATA[<br/>]]>			現在のファイル状態を取得するには ui.fileStatus を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Defines the name of the file upload cancel event. Fired when the server responses that the file is canceled.</en>
+        <ja>ファイル アップロード キャンセル イベントの名前を定義します。ファイルがキャンセルされたというサーバー応答があったときに発生します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="fileId">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the unique identifier of the file.</en>
+                <ja>ファイルの一意識別子を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="filePath">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the name of the uploaded file.</en>
+                <ja>アップロードされたファイルの名前を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="totalSize">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the file size of the uploaded file.</en>
+                <ja>アップロードされたファイルのファイル サイズを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="uploadedBytes">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the uploaded bytes.</en>
+                <ja>アップロードされたバイトを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fileStatus">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the current file status.</en>
+                <ja>現在のファイル状態を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igUpload widget object.</en>
+                <ja>igUpload ウィジェット オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iguploadfileuploadaborted", function (evt, ui) {
@@ -1091,9 +1366,86 @@
     </event>
     <event name="fileUploaded" cancel="false">
       <description>
-        <en>Defines the name of the uploaded event. Fired when the file is uploaded<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.fileId to get unique identifier of the file<![CDATA[<br/>]]>			Use ui.filePath to get the name of the uploaded file<![CDATA[<br/>]]>			Use ui.totalSize to get the file size of the uploaded file<![CDATA[<br/>]]>			Use ui.fileInfo to get reference to the fileInfo object - containing information for  fileName, fileSize, serverMessage(if returned from server side), etc.<![CDATA[<br/>]]>			Use ui.owner in order to access the igUpload widget object.</en>
-        <ja>アップロード イベントの名前を定義します。ファイルをアップロードするときに発生します。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			アップロードされたファイルの名前を取得するには ui.filePath を使用します。<![CDATA[<br/>]]>			アップロードされたファイルのファイル サイズを取得するには ui.totalSize を使用します。<![CDATA[<br/>]]>			ui.fileInfo を使用して、fileName、fileSize、(サーバー側からかえされた場合) serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Defines the name of the uploaded event. Fired when the file is uploaded.</en>
+        <ja>アップロード イベントの名前を定義します。ファイルをアップロードするときに発生します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="fileId">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the unique identifier of the file.</en>
+                <ja>ファイルの一意識別子を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="filePath">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the name of the uploaded file.</en>
+                <ja>アップロードされたファイルの名前を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="totalSize">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the file size of the uploaded file.</en>
+                <ja>アップロードされたファイルのファイル サイズを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fileInfo">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the fileInfo object - containing information for  fileName, fileSize, serverMessage(if returned from server side), etc.</en>
+                <ja>fileName、fileSize、(サーバー側からかえされた場合) serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igUpload widget object.</en>
+                <ja>igUpload ウィジェット オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iguploadfileuploaded", function (evt, ui) {
@@ -1121,9 +1473,106 @@
     </event>
     <event name="fileUploading" cancel="true">
       <description>
-        <en>Defines the name of the file uploading event. Fired every time when fileuploader get status for the upload.<![CDATA[<br/>]]>			Return false in order to cancel uploading file.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.fileId to get unique identifier of the file<![CDATA[<br/>]]>			Use ui.filePath to get the name of the uploaded file<![CDATA[<br/>]]>			Use ui.totalSize to get the file size of the uploaded file<![CDATA[<br/>]]>			Use ui.uploadedBytes to get uploaded bytes<![CDATA[<br/>]]>			Use ui.fileStatus to get current file status<![CDATA[<br/>]]>			Use ui.fileInfo to get reference to the fileInfo object - containing information for  fileName, fileSize, serverMessage(if returned from server side), etc.<![CDATA[<br/>]]>			Use ui.owner in order to access the igUpload widget object.</en>
-        <ja>ファイル アップロード中イベントの名前を定義します。ファイル アップローダーがアップロードの状態を取得するたびに発生します。 <![CDATA[<br/>]]>			ファイルのアップロードをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			アップロードされたファイルの名前を取得するには ui.filePath を使用します。<![CDATA[<br/>]]>			アップロードされたファイルのファイル サイズを取得するには ui.totalSize を使用します。<![CDATA[<br/>]]>			アップロードされたバイトを取得するには ui.uploadedBytes を使用します。<![CDATA[<br/>]]>			現在のファイル状態を取得するには ui.fileStatus を使用します。<![CDATA[<br/>]]>			ui.fileInfo を使用して、fileName、fileSize、(サーバー側からかえされた場合) serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Defines the name of the file uploading event. Fired every time when fileuploader get status for the upload.<![CDATA[<br/>]]>			Return false in order to cancel uploading file.</en>
+        <ja>ファイル アップロード中イベントの名前を定義します。ファイル アップローダーがアップロードの状態を取得するたびに発生します。 <![CDATA[<br/>]]>			ファイルのアップロードをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="fileId">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the unique identifier of the file.</en>
+                <ja>ファイルの一意識別子を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="filePath">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the name of the uploaded file.</en>
+                <ja>アップロードされたファイルの名前を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="totalSize">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the file size of the uploaded file.</en>
+                <ja>アップロードされたファイルのファイル サイズを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="uploadedBytes">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the uploaded bytes.</en>
+                <ja>アップロードされたバイトを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fileStatus">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the current file status.</en>
+                <ja>現在のファイル状態を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fileInfo">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the fileInfo object - containing information for  fileName, fileSize, serverMessage(if returned from server side), etc.</en>
+                <ja>fileName、fileSize、(サーバー側からかえされた場合) serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igUpload widget object.</en>
+                <ja>igUpload ウィジェット オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iguploadfileuploading", function (evt, ui) {
@@ -1157,9 +1606,96 @@
     </event>
     <event name="onError" cancel="false">
       <description>
-        <en>Defines the name of the file upload error event. Fired when error is occurred.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.errorCode to get current errorCode<![CDATA[<br/>]]>			Use ui.fileId to get identifier of the file for which the event is fired(after that it can be used API function getFileInfo). NOTE: It is possible to be null in some cases: try to drop multiple files when mode is single , check maximum allowed uploading files fails or check for count of maximum allowed simultaneous files upload fails.<![CDATA[<br/>]]>			Use ui.errorMessage to get detailed error description<![CDATA[<br/>]]>			Use ui.errorType to get error type - it could be clientside or serverside<![CDATA[<br/>]]>			Use ui.serverMessage to get specific server message returned by server - if errorType is serverside<![CDATA[<br/>]]>			Use ui.owner in order to access the igUpload widget object.</en>
-        <ja>ファイル アップロード エラー イベントの名前を定義します。エラーが発生したときに発生します。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			現在の errorCode を取得するには ui.errorCode を使用します。<![CDATA[<br/>]]>イベントが発生されるファイルの識別子を取得するために ui.fileId を使用します (その後 API 関数 getFileInfo で使用できます)。注: null になる場合もあります。モードが single のときに複数ファイルをドロップしてください。アップロード ファイル失敗の最大許容数またはファイル同時アップロード失敗の最大許容数を確認してください。<![CDATA[<br/>]]>			詳細なエラー説明を取得するには ui.errorMessage を使用します。<![CDATA[<br/>]]>			clientside または serverside のエラー タイプを取得するには ui.errorType を使用します。<![CDATA[<br/>]]>			errorType が serverside の場合、サーバーから返された特定のサーバー メッセージを取得するには ui.serverMessage を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</ja>
+        <en>Defines the name of the file upload error event. Fired when error is occurred.</en>
+        <ja>ファイル アップロード エラー イベントの名前を定義します。エラーが発生したときに発生します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="errorCode">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the current errorCode.</en>
+                <ja>現在の errorCode を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fileId">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the identifier of the file for which the event is fired(after that it can be used API function getFileInfo). NOTE: It is possible to be null in some cases: try to drop multiple files when mode is single , check maximum allowed uploading files fails or check for count of maximum allowed simultaneous files upload fails.</en>
+                <ja>イベントが発生されるファイルの識別子を取得します (その後 API 関数 getFileInfo で使用できます)。注: null になる場合もあります。モードが single のときに複数ファイルをドロップしてください。アップロード ファイル失敗の最大許容数またはファイル同時アップロード失敗の最大許容数を確認してください。</ja>
+              </description>
+            </argument>
+            <argument name="errorMessage">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the detailed error description.</en>
+                <ja>詳細なエラー説明を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="errorType">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the error type - it could be clientside or serverside.</en>
+                <ja>clientside または serverside のエラー タイプを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="serverMessage">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the specific server message returned by server - if errorType is serverside.</en>
+                <ja>errorType が serverside の場合、サーバーから返された特定のサーバー メッセージを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igUpload widget object.</en>
+                <ja>igUpload ウィジェット オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iguploadonerror", function (evt, ui) {
@@ -1187,9 +1723,86 @@
     </event>
     <event name="onFormDataSubmit" cancel="false">
       <description>
-        <en>It is fired before submitting to the server the uploading file(and its additional data if any). It could be used to append additional data fields to the FormData object(if the browser supports HTML5 file API - like newest Chrome, Firefox, IE11+). If the browser does not support HTML5 file API(IE10 and older) it could be added these data fields(as hidden input fields) to the form. Use the public API function addDataFields.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.fileId to get unique identifier of the file<![CDATA[<br/>]]>			Use ui.fileInfo to get reference to the fileInfo object - containing information for the fileName, fileSize, serverMessage, etc.<![CDATA[<br/>]]>			Use ui.xhr to get reference to the original XMLHttpRequest object(if the browser supports HTML 5 file API - if not it is undefined)<![CDATA[<br/>]]>			Use ui.formData to get reference to FormData object(if the browser supports HTML5 file API) OR reference to jQuery representation of &amp;lt;form&amp;gt;<![CDATA[<br/>]]>			Use ui.owner in order to access the igUpload widget object.</en>
-        <ja>ファイル (またそれに関する追加のデータ) をサーバーにアップロードする前に発生されます。FormData オブジェクトに追加データ フィールドを追加するために使用できます。その場合ブラウザーが HTML5 ファイル API (最新の Chrome、Firefox、IE11+ など) をサポートする必要があります。ブラウザーが HTML5 ファイル API をサポートしない場合 (IE10 以下のバージョン)、このデータ フィールド (非表示の入力フィールドとして) がフォームに追加できます。公開関数の addDataFields を使用します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			ui.fileInfo を使用して、fileName、fileSize、serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.xhr を使用して、ブラウザーが HTML 5 ファイル API をサポートする場合、元の XMLHttpRequest オブジェクトへの参照を取得します。サポートしない場合、未定義です。<![CDATA[<br/>]]>			ui.formData を使用して、ブラウザーが HTML 5 ファイル API をサポートする場合、FormData オブジェクトへの参照、または &amp;lt;form&amp;gt; の jQuery 表現への参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</ja>
+        <en>It is fired before submitting to the server the uploading file(and its additional data if any). It could be used to append additional data fields to the FormData object(if the browser supports HTML5 file API - like newest Chrome, Firefox, IE11+). If the browser does not support HTML5 file API(IE10 and older) it could be added these data fields(as hidden input fields) to the form. Use the public API function addDataFields.</en>
+        <ja>ファイル (またそれに関する追加のデータ) をサーバーにアップロードする前に発生されます。FormData オブジェクトに追加データ フィールドを追加するために使用できます。その場合ブラウザーが HTML5 ファイル API (最新の Chrome、Firefox、IE11+ など) をサポートする必要があります。ブラウザーが HTML5 ファイル API をサポートしない場合 (IE10 以下のバージョン)、このデータ フィールド (非表示の入力フィールドとして) がフォームに追加できます。公開関数の addDataFields を使用します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="fileId">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the unique identifier of the file.</en>
+                <ja>ファイルの一意識別子を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fileInfo">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the fileInfo object - containing information for  fileName, fileSize, serverMessage(if returned from the server-side), etc.</en>
+                <ja>fileName、fileSize、serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="xhr">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the original XMLHttpRequest object(if the browser supports HTML 5 file API - if not it is undefined).</en>
+                <ja>ブラウザーが HTML 5 ファイル API をサポートする場合、元の XMLHttpRequest オブジェクトへの参照を取得します。サポートしない場合、未定義です。</ja>
+              </description>
+            </argument>
+            <argument name="formData">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to FormData object(if the browser supports HTML5 file API) OR reference to jQuery representation of &amp;lt;form&amp;gt;.</en>
+                <ja>ブラウザーが HTML 5 ファイル API をサポートする場合、FormData オブジェクトへの参照、または &amp;lt;form&amp;gt; の jQuery 表現への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igUpload widget object.</en>
+                <ja>igUpload ウィジェット オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iguploadonformdatasubmit", function (evt, ui) {
@@ -1220,9 +1833,76 @@
     </event>
     <event name="onXHRLoad" cancel="false">
       <description>
-        <en>It is fired when event onload(of XmlHttpRequest) is fired. This event will be fired only if the browser supports HTML5 file API<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.fileId to get unique identifier of the file<![CDATA[<br/>]]>			Use ui.xhr to get reference to the original XMLHttpRequest object<![CDATA[<br/>]]>			Use ui.fileInfo to get reference to the fileInfo object - containing information for  fileName, fileSize, serverMessage(if returned from the server-side), etc.<![CDATA[<br/>]]>			Use ui.owner in order to access the igUpload widget object.</en>
-        <ja>XmlHttpRequest の onload イベントが発生されたときに発生されます。ブラウザーが HTML5 ファイル API をサポートする場合のみ、イベントが発生されます。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ファイルの一意識別子を取得するには ui.fileId を使用します。<![CDATA[<br/>]]>			ui.xhr を使用して、元の XMLHttpRequest オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.fileInfo を使用して、fileName、fileSize、(サーバー側からかえされた場合) serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igUpload ウィジェット オブジェクトにアクセスします。</ja>
+        <en>It is fired when event onload(of XmlHttpRequest) is fired. This event will be fired only if the browser supports HTML5 file API.</en>
+        <ja>XmlHttpRequest の onload イベントが発生されたときに発生されます。ブラウザーが HTML5 ファイル API をサポートする場合のみ、イベントが発生されます。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="fileId">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the unique identifier of the file.</en>
+                <ja>ファイルの一意識別子を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="xhr">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the original XMLHttpRequest object.</en>
+                <ja>元の XMLHttpRequest オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="fileInfo">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the fileInfo object - containing information for  fileName, fileSize, serverMessage(if returned from the server-side), etc.</en>
+                <ja>fileName、fileSize、(サーバー側からかえされた場合) serverMessage などの情報を含む fileInfo オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the igUpload widget object.</en>
+                <ja>igUpload ウィジェット オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iguploadoonxhrload", function (evt, ui) {

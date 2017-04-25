@@ -561,7 +561,7 @@
                             </option>
                             <option name="displayFolder" type="string" defValue="null">
                               <description>
-                                <en>The path to be used when displaying the hierarchy in the user interface. <![CDATA[<br/>]]>                                    Nested folders are indicated by a backslash (\). <![CDATA[<br/>]]>                                    The folder hierarchy will appear under parent dimension node.</en>
+                                <en>The path to be used when displaying the hierarchy in the user interface.<![CDATA[<br/>]]>                                    Nested folders are indicated by a backslash (\).<![CDATA[<br/>]]>                                    The folder hierarchy will appear under parent dimension node.</en>
                                 <ja>ユーザーインターフェイスで階層を表示する際に使用されるパス。 <![CDATA[<br/>]]>                                    入れ子になったフォルダーはバックスラッシュ (\) で示されます。 <![CDATA[<br/>]]>                                    フォルダー階層は親ディメンション ノードの下に表示されます。</ja>
                               </description>
                               <codeSamples><![CDATA[  ]]></codeSamples>
@@ -687,7 +687,7 @@
             </option>
             <option name="responseDataKey" type="string" defValue="null">
               <description>
-                <en>See $.ig.DataSource. <![CDATA[<br/>]]>                    string Specifies the name of the property in which data records are held if the response is wrapped. <![CDATA[<br/>]]>                    null Option is ignored.</en>
+                <en>See $.ig.DataSource.<![CDATA[<br/>]]>                    string Specifies the name of the property in which data records are held if the response is wrapped.<![CDATA[<br/>]]>                    null Option is ignored.</en>
                 <ja>$.ig.DataSource を参照してください。 <![CDATA[<br/>]]>                    応答がラップされる場合には、この文字列で指定したプロパティにデータ レコードが保持されることになります。 <![CDATA[<br/>]]>                    null 値の Option は無視されます。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
@@ -1442,9 +1442,7 @@
         </choice>
       </choices>
       <description>
-        <en>A value indicating whether the layout that row headers should be arranged.            standard Each hierarchy in the rows is displayed in a separate column. The child members of a member in the rows are displayed on its right.
-            superCompact Each hierarchy in the rows is displayed in a separate column. The child members of a member in the rows are displayed on above or below it (Depending on the isParentInFrontForRows setting).
-            tree All hierarchies in the rows are displayed in a tree-like structure in a single column (The column's width is dependent on the defaultRowHEaderWidth, which can be set to "null" to enable the built-in auto-sizing functionality).</en>
+        <en>A value indicating whether the layout that row headers should be arranged.            standard Each hierarchy in the rows is displayed in a separate column. The child members of a member in the rows are displayed on its right.<![CDATA[<br/>]]>            superCompact Each hierarchy in the rows is displayed in a separate column. The child members of a member in the rows are displayed on above or below it (Depending on the isParentInFrontForRows setting).<![CDATA[<br/>]]>            tree All hierarchies in the rows are displayed in a tree-like structure in a single column (The column's width is dependent on the defaultRowHEaderWidth, which can be set to "null" to enable the built-in auto-sizing functionality).</en>
         <ja>レイアウトで行ヘッダーを配置する方法を示す値。standard  行の各階層は個別の列で表示されます。行のメンバーの子メンバーは、その右に表示されます。            superCompact 行の各 superCompact 階層は個別の列で表示されます。行のメンバーの子メンバーはその上または下に表示されます (isParentInFrontForRows 設定に基づきます)。            tree 行のすべての階層は単一列にツリー スタイルの構造で表示されます。列幅は defaultRowHeaderWidth に基づき、null に設定してビルトイン自動サイズ調整機能を有効にできます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>

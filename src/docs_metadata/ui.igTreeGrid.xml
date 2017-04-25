@@ -606,6 +606,46 @@
 						var productIdDataType = cols[0].dataType;
 					 ]]></codeSamples>
         </option>
+        <option name="dateDisplayType" type="enumeration" defValue="local">
+          <choices>
+            <choice name="local" type="string">
+              <description>
+                <en>The dates for this column will be rendered in the client's local timezone.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </choice>
+            <choice name="utc" type="string">
+              <description>
+                <en>The dates for this column will be rendered in their UTC representation.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </choice>
+          </choices>
+          <description>
+            <en>Determines the way in which dates will be displayed in the grid for this column.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <codeSamples>
+            <![CDATA[ 
+						// Initialize
+						$(".selector").igTreeGrid({
+							columns: [
+								{ headerText: "Departure Date", key: "DepartureDate", dataType: "date", dateDisplayType: "local" },
+								{ headerText: "Arrival Date", key: "ArrivalDate", dataType: "date", dateDisplayType: "utc" }
+							]
+						});
+						// Get
+						var cols = $('.selector').igTreeGrid('option', 'columns');
+						var departureDateDisplayType = cols[0].dateDisplayType;
+					 ]]>
+          </codeSamples>
+        </option>
         <option name="format" type="string" defValue="null">
           <description>
             <en>Gets/Sets the type of formatting for cells of the column. Default value is null. Checkout <![CDATA[<a href="http://www.igniteui.com/help/formatting-dates-numbers-and-strings" target="_blank">Formatting Dates, Numbers and Strings</a>]]> for details on the valid formatting specifiers.<![CDATA[<br/>]]><![CDATA[<br/>]]>						If dataType is "date", then supported formats are following: "date", "dateLong", "dateTime", "time", "timeLong", "MM/dd/yyyy", "MMM-d, yy, h:mm:ss tt", "dddd d MMM", etc.<![CDATA[<br/>]]>						If dataType is "number", then supported numeric formats are following: "number", "currency", "percent", "int", "double", "0.00", "#.0####", "0", "#.#######", etc.<![CDATA[<br/>]]>						The value of "double" will be similar to "number", but with unlimited maximum number of decimal places.<![CDATA[<br/>]]>						The format patterns and rules for numbers and dates are defined in $.ig.regional.defaults object.<![CDATA[<br/>]]>						If dataType is "string" or not set, then format is rendered as it is with replacement of possible "{0}" flag by value in cell. Example, if format is set to "Name: {0}" and value in cell is "Bob", then value will appear as "Name: Bob"<![CDATA[<br/>]]>						If value is set to "checkbox", then checkboxes are used regardless of renderCheckboxes option of the grid. That has effect only when dataType option of column is set to "bool".</en>
@@ -1489,10 +1529,11 @@
     </option>
     <option name="enableUTCDates" type="bool" defValue="false" inherited="true">
       <description>
-        <en>Enables formatting of the dates as UTC dates. Note that this may be desirable when the dates are coming from a backend, encoded as UTC. Otherwise, if dates are created on the client (in the browser), most probably keeping enableUTCDates to false is the desired behavior.</en>
-        <ja>UTC として日付の書式を有効にします。注: UTC としてエンコードし、日付がバックエンドから場合に望ましい場合があります。日付がクライアント ( ブラウザー) で作成される場合、enableUTCDates を false に設定することが望ましいです。</ja>
+        <en>Enables/Disables serializing client date as UTC ISO 8061 string instead of using the local time and zone values.</en>
+        <ja>Enables/Disables serializing client date as UTC ISO 8061 string instead of using the local time and zone values.</ja>
       </description>
-      <codeSamples><![CDATA[ 
+      <codeSamples>
+          <![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
 					enableUTCDates : true
@@ -1500,6 +1541,9 @@
 
 				//Get
 				var enableHoverStyles = $(".selector").igTreeGrid("option", "enableUTCDates");
+        
+        //Set
+				$(".selector").igTreeGrid("option", "enableUTCDates", true);
 			 ]]></codeSamples>
     </option>
     <option name="expandTooltipText" type="string" defValue="">
@@ -1895,13 +1939,6 @@
 				var requestType = $(".selector").igTreeGrid("option", "requestType");
 			 ]]></codeSamples>
     </option>
-    <option name="requiresDataBinding" type="bool" defValue="true" inherited="true">
-      <description>
-        <en>*** IMPORTANT *** This is an internal option and should not be used.</en>
-        <ja>これは内部オプションですので使用しないでください。</ja>
-      </description>
-      <codeSamples><![CDATA[ ]]></codeSamples>
-    </option>
     <option name="responseContentType" type="string" defValue="application/json; charset=utf-8" inherited="true">
       <description>
         <en>Content type of the response. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</en>
@@ -1963,7 +2000,7 @@
 						update: {
 							url: "/api/customers/",
 							batch: true
-						}
+						},
 						remove: {
 							url: "/api/customers/",
 							batch: true
@@ -2715,11 +2752,218 @@
     </option>
   </options>
   <events>
+    <event name="captionRendered" cancel="false" inherited="true">
+      <description>
+        <en>Event fired after the caption has been rendered.</en>
+        <ja>Event fired after the caption has been rendered.</ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="captionContainer">
+              <eventType>
+                <name>domElement</name>
+                <link>http://www.w3schools.com/jsref/dom_obj_all.asp</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the caption container.</en>
+                <ja>Gets a reference to the caption container.</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					captionRendered: function(evt, ui) {
+						//return reference to igTreeGrid
+						ui.owner;
+						//return caption container DOM element
+						ui.captionContainer;
+					}
+				});
+			 ]]>
+      </codeSamples>
+    </event>
+    <event name="captionRendering" cancel="true" inherited="true">
+      <description>
+        <en>Event fired before the caption starts its rendering.<![CDATA[<br/>]]>			Return false in order to cancel caption rendering.</en>
+        <ja>Event fired before the caption starts its rendering.<![CDATA[<br/>]]>			Return false in order to cancel caption rendering.</ja>
+      </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					captionRendering: function(evt, ui) {
+						//return reference to igTreeGrid
+						ui.owner;
+					}
+				});
+			 ]]>
+      </codeSamples>
+    </event>
     <event name="cellClick" cancel="false" inherited="true">
       <description>
-        <en>Event fired when a cell is clicked.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.cellElement to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.rowIndex to get row index.<![CDATA[<br/>]]>			Use ui.rowKey to get the row key.<![CDATA[<br/>]]>			Use ui.colIndex to get column index of the DOM element.<![CDATA[<br/>]]>			Use ui.colKey to get the column key.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</en>
-        <ja>セルをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.cellElement を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>            ui.rowKey を使用して、行キーを取得します。<![CDATA[<br/>]]>			ui.colIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>           ui.colKey を使用して列キーを取得します。<![CDATA[<br/>]]>			ui.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</ja>
+        <en>Event fired when a cell is clicked.</en>
+        <ja>セルをクリックしたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="cellElement">
+              <eventType>
+                <name>domElement</name>
+                <link>http://www.w3schools.com/jsref/dom_obj_all.asp</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to cell DOM element.</en>
+                <ja>セルの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index.</en>
+                <ja>行のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowKey">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the row key.</en>
+                <ja>行キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="colIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the DOM element.</en>
+                <ja>DOM 要素の列のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="colKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key.</en>
+                <ja>列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridcellclick", function (evt, ui) {
@@ -2745,9 +2989,96 @@
     </event>
     <event name="cellRightClick" cancel="false" inherited="true">
       <description>
-        <en>Event fired when a cell is right clicked.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.cellElement to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.rowIndex to get row index.<![CDATA[<br/>]]>			Use ui.rowKey to get the row key.<![CDATA[<br/>]]>			Use ui.colIndex to get column index of the DOM element.<![CDATA[<br/>]]>			Use ui.colKey to get the column key.<![CDATA[<br/>]]>			Use ui.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</en>
-        <ja>セルを右クリックしたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.cellElement を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>            ui.rowKey を使用して、行キーを取得します。<![CDATA[<br/>]]>			ui.colIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>            ui.colKey を使用して列キーを取得します。<![CDATA[<br/>]]>			ui.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</ja>
+        <en>Event fired when a cell is right clicked.</en>
+        <ja>セルを右クリックしたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="cellElement">
+              <eventType>
+                <name>domElement</name>
+                <link>http://www.w3schools.com/jsref/dom_obj_all.asp</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to cell DOM element.</en>
+                <ja>セルの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the row index.</en>
+                <ja>行のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="rowKey">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the row key.</en>
+                <ja>行キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="colIndex">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the column index of the DOM element.</en>
+                <ja>DOM 要素の列のインデックスを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="colKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key.</en>
+                <ja>列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igtreegridcellrightclick", function (evt, ui) {
 				//return cell html element in the DOM
@@ -2772,9 +3103,46 @@
     </event>
     <event name="columnsCollectionModified" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the columns colection has been modified(e.g. a column is hidden)<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</en>
-        <ja>列コレクションを修正した後に発生するイベント (たとえば、列を非表示にする) 。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</ja>
+        <en>Event fired after the columns colection has been modified(e.g. a column is hidden).</en>
+        <ja>列コレクションを修正した後に発生するイベント (たとえば、列を非表示にする) 。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridcolumnscollectionmodified", function (evt, ui) {
@@ -2790,9 +3158,46 @@
     </event>
     <event name="created" cancel="false" inherited="true">
       <description>
-        <en>Fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)<![CDATA[<br/>]]><![CDATA[<br/>]]>				use ui.owner to get a reference to the grid.</en>
-        <ja>グリッドが作成して最初の構造が描画されるときに発生されます。データ ソースがリモートの場合、データがない可能性があります。 <![CDATA[<br/>]]>				ui.owner を使用してグリッドへの参照を取得します。</ja>
+        <en>Fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote).</en>
+        <ja>グリッドが作成して最初の構造が描画されるときに発生されます。データ ソースがリモートの場合、データがない可能性があります。 </ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate before the igTreeGrid initialization code
 				$(document).delegate(".selector", "igcontrolcreated", function (evt, ui) {
@@ -2803,9 +3208,56 @@
     </event>
     <event name="dataBinding" cancel="true" inherited="true">
       <description>
-        <en>Event fired before data binding takes place.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Return false in order to cancel data binding.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to the igDataSource object.</en>
-        <ja>データ バインドの実行前に発生するイベント。<![CDATA[<br/>]]>			データ バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</ja>
+        <en>Event fired before data binding takes place.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Return false in order to cancel data binding.</en>
+        <ja>データ バインドの実行前に発生するイベント。<![CDATA[<br/>]]>			データ バインディングをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dataSource">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igDataSource object.</en>
+                <ja>igDataSource オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegriddatabinding", function (evt, ui) {
@@ -2821,9 +3273,56 @@
     </event>
     <event name="dataBound" cancel="false" inherited="true">
       <description>
-        <en>Event fired after data binding is complete.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to the igDataSource object.</en>
-        <ja>データ バインドが完了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</ja>
+        <en>Event fired after data binding is complete.</en>
+        <ja>データ バインドが完了した後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dataSource">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igDataSource object.</en>
+                <ja>igDataSource オブジェクトへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegriddatabound", function (evt, ui) {
@@ -2839,9 +3338,46 @@
     </event>
     <event name="dataRendered" cancel="false" inherited="true">
       <description>
-        <en>Event fired after all of the data records in the grid table body have been rendered.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</en>
-        <ja>グリッド テーブル本体内のすべてのデータ レコードが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</ja>
+        <en>Event fired after all of the data records in the grid table body have been rendered.</en>
+        <ja>グリッド テーブル本体内のすべてのデータ レコードが描画された後に発生するイベント。 </ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegriddatarendered", function (evt, ui) {
@@ -2857,9 +3393,46 @@
     </event>
     <event name="dataRendering" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the TBODY holding the data records starts its rendering.<![CDATA[<br/>]]>			Return false in order to cancel data records rendering.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</en>
-        <ja>データ レコードを保持する TBODY が描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			データ レコードの再バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</ja>
+        <en>Event fired before the TBODY holding the data records starts its rendering.<![CDATA[<br/>]]>			Return false in order to cancel data records rendering.</en>
+        <ja>データ レコードを保持する TBODY が描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			データ レコードの再バインディングをキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegriddatarendering", function (evt, ui) {
@@ -2877,9 +3450,46 @@
     </event>
     <event name="destroyed" cancel="false" inherited="true">
       <description>
-        <en>Fired when the grid is destroyed<![CDATA[<br/>]]><![CDATA[<br/>]]>				use ui.owner to get a reference to the grid.</en>
-        <ja>グリッドが破棄されたときに発生します。<![CDATA[<br/>]]>				ui.owner を使用してグリッドへの参照を取得します。</ja>
+        <en>Fired when the grid is destroyed.</en>
+        <ja>グリッドが破棄されたときに発生します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igcontroldestroyed", function (evt, ui) {
@@ -2890,9 +3500,56 @@
     </event>
     <event name="footerRendered" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the footer has been rendered.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.table to get reference to footers table DOM element.</en>
-        <ja>フッターが描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.table を使用して、フッター テーブルの DOM 要素への参照を取得します。</ja>
+        <en>Event fired after the footer has been rendered.</en>
+        <ja>フッターが描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="table">
+              <eventType>
+                <name>domElement</name>
+                <link>http://www.w3schools.com/jsref/dom_obj_all.asp</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to footers table DOM element.</en>
+                <ja>フッター テーブルの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -2907,9 +3564,46 @@
     </event>
     <event name="footerRendering" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the footer starts its rendering.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Return false in order to cancel footer rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</en>
-        <ja>フッターが描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			フッターの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</ja>
+        <en>Event fired before the footer starts its rendering.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Return false in order to cancel footer rendering.</en>
+        <ja>フッターが描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			フッターの描画をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -2922,9 +3616,66 @@
     </event>
     <event name="headerCellRendered" cancel="false" inherited="true">
       <description>
-        <en>Event fired after every TH in the grid header has been rendered.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.th to get reference to header cell DOM element.</en>
-        <ja>グリッド ヘッダー内のすべての TH が描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.th を使用して、ヘッダー セルの DOM 要素への参照を取得します。</ja>
+        <en>Event fired after every TH in the grid header has been rendered.</en>
+        <ja>グリッド ヘッダー内のすべての TH が描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="columnKey">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the column key.</en>
+                <ja>列キーを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="th">
+              <eventType>
+                <name>domElement</name>
+                <link>http://www.w3schools.com/jsref/dom_obj_all.asp</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to header cell DOM element.</en>
+                <ja>ヘッダー セルの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -2941,9 +3692,56 @@
     </event>
     <event name="headerRendered" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the header has been rendered.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.table to get reference to headers table DOM element.</en>
-        <ja>ヘッダーが描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.table を使用して、ヘッダー テーブルの DOM 要素への参照を取得します。</ja>
+        <en>Event fired after the header has been rendered.</en>
+        <ja>ヘッダーが描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="table">
+              <eventType>
+                <name>domElement</name>
+                <link>http://www.w3schools.com/jsref/dom_obj_all.asp</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to headers table DOM element.</en>
+                <ja>ヘッダー テーブルの DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -2958,9 +3756,46 @@
     </event>
     <event name="headerRendering" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the header starts its rendering.<![CDATA[<br/>]]>			Return false in order to cancel header rendering.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</en>
-        <ja>ヘッダーの描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			ヘッダーの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</ja>
+        <en>Event fired before the header starts its rendering.<![CDATA[<br/>]]>			Return false in order to cancel header rendering.</en>
+        <ja>ヘッダーの描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			ヘッダーの描画をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -2973,9 +3808,46 @@
     </event>
     <event name="rendered" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the whole grid widget has been rendered (including headers, footers, etc.).<![CDATA[<br/>]]>			This event is fired only when the grid is being initialized.<![CDATA[<br/>]]>			It will not be fired if the grid is rebound to its data<![CDATA[<br/>]]>			(for example, when calling the dataBind() API method<![CDATA[<br/>]]>			or when changing the page size (when paging is enabled)).<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</en>
-        <ja>グリッド ウィジェット全体 (ヘッダー、フッターなどを含む) が描画された後に発生するイベント。<![CDATA[<br/>]]>			このイベントは、グリッドが初期化しているときのみに発生します。 <![CDATA[<br/>]]>			グリッドがデータに再バインドされる場合に発生しません。 <![CDATA[<br/>]]>			(たとえば、dataBind() API メソッドを呼び出すか、 <![CDATA[<br/>]]>			ページ サイズを変更する (ページングが有効) などの場合 。)<![CDATA[<br/>]]><![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</ja>
+        <en>Event fired after the whole grid widget has been rendered (including headers, footers, etc.).<![CDATA[<br/>]]>			This event is fired only when the grid is being initialized.<![CDATA[<br/>]]>			It will not be fired if the grid is rebound to its data<![CDATA[<br/>]]>			(for example, when calling the dataBind() API method<![CDATA[<br/>]]>			or when changing the page size (when paging is enabled)).</en>
+        <ja>グリッド ウィジェット全体 (ヘッダー、フッターなどを含む) が描画された後に発生するイベント。<![CDATA[<br/>]]>			このイベントは、グリッドが初期化しているときのみに発生します。 <![CDATA[<br/>]]>			グリッドがデータに再バインドされる場合に発生しません。 <![CDATA[<br/>]]>			(たとえば、dataBind() API メソッドを呼び出すか、 <![CDATA[<br/>]]>			ページ サイズを変更する (ページングが有効) などの場合 。)</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igTreeGrid({
@@ -2988,9 +3860,46 @@
     </event>
     <event name="rendering" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the grid starts rendering (all contents).<![CDATA[<br/>]]>			This event is fired only when the grid is being initialized.<![CDATA[<br/>]]>			It will not be fired if the grid is rebound to its data<![CDATA[<br/>]]>			(for example, when calling the dataBind() API method<![CDATA[<br/>]]>			or when changing the page size (when paging is enabled)).<![CDATA[<br/>]]>			Return false in order to cancel grid rendering.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</en>
-        <ja>グリッドが (すべてのコンテンツの) 描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			このイベントは、グリッドが初期化しているときのみに発生します。 <![CDATA[<br/>]]>			グリッドがデータに再バインドされる場合に発生しません。 <![CDATA[<br/>]]>			(たとえば、dataBind() API メソッドを呼び出すか、 <![CDATA[<br/>]]>			ページ サイズを変更する (ページングが有効) などの場合 。)<![CDATA[<br/>]]><![CDATA[<br/>]]>			グリッドの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</ja>
+        <en>Event fired before the grid starts rendering (all contents).<![CDATA[<br/>]]>			This event is fired only when the grid is being initialized.<![CDATA[<br/>]]>			It will not be fired if the grid is rebound to its data<![CDATA[<br/>]]>			(for example, when calling the dataBind() API method<![CDATA[<br/>]]>			or when changing the page size (when paging is enabled)).<![CDATA[<br/>]]>			Return false in order to cancel grid rendering.</en>
+        <ja>グリッドが (すべてのコンテンツの) 描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			このイベントは、グリッドが初期化しているときのみに発生します。 <![CDATA[<br/>]]>			グリッドがデータに再バインドされる場合に発生しません。 <![CDATA[<br/>]]>			(たとえば、dataBind() API メソッドを呼び出すか、 <![CDATA[<br/>]]>			ページ サイズを変更する (ページングが有効) などの場合 。)<![CDATA[<br/>]]><![CDATA[<br/>]]>			グリッドの描画をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridrendering", function (evt, ui) {
@@ -3006,9 +3915,66 @@
     </event>
     <event name="requestError" cancel="false" inherited="true">
       <description>
-        <en>Event fired if there is an error in the request, when the grid is doing a remote operation,<![CDATA[<br/>]]>				such as data binding, paging, sorting, etc.<![CDATA[<br/>]]><![CDATA[<br/>]]>				use ui.owner to get a reference to the grid<![CDATA[<br/>]]>				use ui.message to get the processed error message sent by the server<![CDATA[<br/>]]>				use ui.response to get reference to the whole response object.</en>
-        <ja>グリッドがリモート操作 (データのバインディング、ページング、並べ替えなど) をしている時に、<![CDATA[<br/>]]>				リクエストにエラーがある場合に発生するイベント。 <![CDATA[<br/>]]>				ui.owner を使用してグリッドへの参照を取得します。<![CDATA[<br/>]]>				ui.message を使用して、サーバーによって送信された処理済みのエラー メッセージを取得します。<![CDATA[<br/>]]>				ui.response を使用して、応答オブジェクトの全体への参照を取得します。</ja>
+        <en>Event fired if there is an error in the request, when the grid is doing a remote operation,<![CDATA[<br/>]]>				such as data binding, paging, sorting, etc.</en>
+        <ja>グリッドがリモート操作 (データのバインディング、ページング、並べ替えなど) をしている時に、<![CDATA[<br/>]]>				リクエストにエラーがある場合に発生するイベント。 </ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the processed error message sent by the server.</en>
+                <ja>サーバーによって送信された処理済みのエラー メッセージを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="response">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the whole response object.</en>
+                <ja>応答オブジェクトの全体への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 					//Delegate
 					$(document).delegate(".selector", 'igtreegridrequesterror', function (evt, ui) {
@@ -3026,9 +3992,86 @@
     </event>
     <event name="rowCollapsed" cancel="false">
       <description>
-        <en>Fired after a row is collapsed<![CDATA[<br/>]]>				use args.owner to access the instance of the igTreeGrid<![CDATA[<br/>]]>				use args.row to access the row element (as a wrapped jQuery object) that is about to be expanded<![CDATA[<br/>]]>				use args.fixedRow to access the row element (as a jQuery wrapped object) in a fixed column that is about to expanded. If there are no fixed columns then this property returns undefined.<![CDATA[<br/>]]>				use args.dataLevel to access the level in the hierarchy associated with the row<![CDATA[<br/>]]>				use args.dataRecord to access the source data record.</en>
-        <ja>行が縮小された後に発生します。<![CDATA[<br/>]]>				args.owner を使用して、igTreeGrid のインスタンスにアクセスします。<![CDATA[<br/>]]>				args.row を使用して、展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。<![CDATA[<br/>]]>				args.fixedRow を使用して、固定列で展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。固定列がない場合は、このプロパティは undefined を返します。<![CDATA[<br/>]]>				args.dataLevel を使用して、行と関連付けられている階層のレベルにアクセスします。<![CDATA[<br/>]]>				args.dataRecord を使用してソースのデータ レコードにアクセスします。</ja>
+        <en>Fired after a row is collapsed.</en>
+        <ja>行が縮小された後に発生します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the instance of the igTreeGrid.</en>
+                <ja>igTreeGrid のインスタンスにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the row element (as a wrapped jQuery object) that is about to be expanded.</en>
+                <ja>展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="fixedRow">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the row element (as a jQuery wrapped object) in a fixed column that is about to be expanded. If there are no fixed columns then this property returns undefined.</en>
+                <ja>固定列で展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。固定列がない場合は、このプロパティは undefined を返します。</ja>
+              </description>
+            </argument>
+            <argument name="dataLevel">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the level in the hierarchy associated with the row.</en>
+                <ja>行と関連付けられている階層のレベルにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="dataRecord">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the source data record.</en>
+                <ja>ソースのデータ レコードにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridrowcollapsed", function (evt, ui) {
@@ -3052,9 +4095,76 @@
     </event>
     <event name="rowCollapsing" cancel="true">
       <description>
-        <en>Fired when a row is about to be collapsed.<![CDATA[<br/>]]>				use args.owner to access the instance of the igTreeGrid<![CDATA[<br/>]]>				use args.row to access the row element (as a wrapped jQuery object) that is about to be expanded<![CDATA[<br/>]]>				use args.fixedRow to access the row element (as a jQuery wrapped object) in a fixed column that is about to expanded. If there are no fixed columns then this property returns undefined.<![CDATA[<br/>]]>				use args.dataLevel to access the level in the hierarchy associated with the row.</en>
-        <ja>行が縮小される前に発生されます。<![CDATA[<br/>]]>				args.owner を使用して、igTreeGrid のインスタンスにアクセスします。<![CDATA[<br/>]]>				args.row を使用して、展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。<![CDATA[<br/>]]>				args.fixedRow を使用して、固定列で展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。固定列がない場合は、このプロパティは undefined を返します。<![CDATA[<br/>]]>				args.dataLevel を使用して、行と関連付けられている階層のレベルにアクセスします。</ja>
+        <en>Fired when a row is about to be collapsed.</en>
+        <ja>行が縮小される前に発生されます。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the instance of the igTreeGrid.</en>
+                <ja>igTreeGrid のインスタンスにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the row element (as a wrapped jQuery object) that is about to be expanded.</en>
+                <ja>展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="fixedRow">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the row element (as a jQuery wrapped object) in a fixed column that is about to be expanded. If there are no fixed columns then this property returns undefined.</en>
+                <ja>固定列で展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。固定列がない場合は、このプロパティは undefined を返します。</ja>
+              </description>
+            </argument>
+            <argument name="dataLevel">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the level in the hierarchy associated with the row.</en>
+                <ja>行と関連付けられている階層のレベルにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridrowcollapsing", function (evt, ui) {
@@ -3076,9 +4186,86 @@
     </event>
     <event name="rowExpanded" cancel="false">
       <description>
-        <en>Fired when a row is expanded.<![CDATA[<br/>]]>				use args.owner to access the instance of the igTreeGrid<![CDATA[<br/>]]>				use args.row to access the row element (as a wrapped jQuery object) that is about to be expanded<![CDATA[<br/>]]>				use args.fixedRow to access the row element (as a jQuery wrapped object) in a fixed column that is about to expanded. If there are no fixed columns then this property returns undefined.<![CDATA[<br/>]]>				use args.dataLevel to access the level in the hierarchy associated with the row<![CDATA[<br/>]]>				use args.dataRecord to access the source data record.</en>
-        <ja>行が展開されたときに発生されます。<![CDATA[<br/>]]>				args.owner を使用して、igTreeGrid のインスタンスにアクセスします。<![CDATA[<br/>]]>				args.row を使用して、展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。<![CDATA[<br/>]]>				args.fixedRow を使用して、固定列で展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。固定列がない場合は、このプロパティは undefined を返します。<![CDATA[<br/>]]>				args.dataLevel を使用して、行と関連付けられている階層のレベルにアクセスします。<![CDATA[<br/>]]>				args.dataRecord を使用してソースのデータ レコードにアクセスします。</ja>
+        <en>Fired when a row is expanded.</en>
+        <ja>行が展開されたときに発生されます。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the instance of the igTreeGrid.</en>
+                <ja>igTreeGrid のインスタンスにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the row element (as a wrapped jQuery object) that is about to be expanded.</en>
+                <ja>展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="fixedRow">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the row element (as a jQuery wrapped object) in a fixed column that is about to be expanded. If there are no fixed columns then this property returns undefined.</en>
+                <ja>固定列で展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。固定列がない場合は、このプロパティは undefined を返します。</ja>
+              </description>
+            </argument>
+            <argument name="dataLevel">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the level in the hierarchy associated with the row.</en>
+                <ja>行と関連付けられている階層のレベルにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="dataRecord">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the source data record.</en>
+                <ja>ソースのデータ レコードにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridrowexpanded", function (evt, ui) {
@@ -3100,9 +4287,76 @@
     </event>
     <event name="rowExpanding" cancel="true">
       <description>
-        <en>Fired when a row is about to be expanded.<![CDATA[<br/>]]>				use args.owner to access the instance of the igTreeGrid<![CDATA[<br/>]]>				use args.row to access the row element (as a wrapped jQuery object) that is about to be expanded<![CDATA[<br/>]]>				use args.fixedRow to access the row element (as a jQuery wrapped object) in a fixed column that is about to expanded. If there are no fixed columns then this property returns undefined.<![CDATA[<br/>]]>				use args.dataLevel to access the level in the hierarchy associated with the row.</en>
-        <ja>行が展開される直前に発生します。<![CDATA[<br/>]]>				args.owner を使用して、igTreeGrid のインスタンスにアクセスします。<![CDATA[<br/>]]>				args.row を使用して、展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。<![CDATA[<br/>]]>				args.fixedRow を使用して、固定列で展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。固定列がない場合は、このプロパティは undefined を返します。<![CDATA[<br/>]]>				args.dataLevel を使用して、行と関連付けられている階層のレベルにアクセスします。</ja>
+        <en>Fired when a row is about to be expanded.</en>
+        <ja>行が展開される直前に発生します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the instance of the igTreeGrid.</en>
+                <ja>igTreeGrid のインスタンスにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="row">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the row element (as a wrapped jQuery object) that is about to be expanded.</en>
+                <ja>展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="fixedRow">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the row element (as a jQuery wrapped object) in a fixed column that is about to be expanded. If there are no fixed columns then this property returns undefined.</en>
+                <ja>固定列で展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。固定列がない場合は、このプロパティは undefined を返します。</ja>
+              </description>
+            </argument>
+            <argument name="dataLevel">
+              <eventType>
+                <name>Number</name>
+                <link>http://api.jquery.com/Types/#Number</link>
+              </eventType>
+              <description>
+                <en>Gets the level in the hierarchy associated with the row.</en>
+                <ja>行と関連付けられている階層のレベルにアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridrowexpanding", function (evt, ui) {
@@ -3124,9 +4378,56 @@
     </event>
     <event name="rowsRendered" cancel="false" inherited="true">
       <description>
-        <en>Event fired after data rows are rendered.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.tbody to get reference to grid's table body.</en>
-        <ja>データ行が描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.tbody を使用して、グリッドのテーブル本体への参照を取得します。</ja>
+        <en>Event fired after data rows are rendered.</en>
+        <ja>データ行が描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="tbody">
+              <eventType>
+                <name>domElement</name>
+                <link>http://www.w3schools.com/jsref/dom_obj_all.asp</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid's table body.</en>
+                <ja>グリッドのテーブル本体への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridrowsrendered", function (evt, ui) {
@@ -3144,9 +4445,56 @@
     </event>
     <event name="rowsRendering" cancel="true" inherited="true">
       <description>
-        <en>Event fired before actual data rows (TRs) are rendered.<![CDATA[<br/>]]>			Return false in order to cancel rows rendering.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.tbody to get reference to grid's table body.</en>
-        <ja>実際のデータ行 (TRs) が描画される前に発生するイベント。<![CDATA[<br/>]]>			行の描画をキャンセルするには、false を返します。	<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.tbody を使用して、グリッドのテーブル本体への参照を取得します。</ja>
+        <en>Event fired before actual data rows (TRs) are rendered.<![CDATA[<br/>]]>			Return false in order to cancel rows rendering.</en>
+        <ja>実際のデータ行 (TRs) が描画される前に発生するイベント。<![CDATA[<br/>]]>			行の描画をキャンセルするには、false を返します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="tbody">
+              <eventType>
+                <name>domElement</name>
+                <link>http://www.w3schools.com/jsref/dom_obj_all.asp</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the grid's table body.</en>
+                <ja>グリッドのテーブル本体への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridrowsrendering", function (evt, ui) {
@@ -3164,9 +4512,66 @@
     </event>
     <event name="schemaGenerated" cancel="false" inherited="true">
       <description>
-        <en>Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.schema to get reference to data source schema.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to data source.</en>
-        <ja>修正する必要がある場合に、$.ig.DataSource スキーマが生成された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.schema を使用して、データ ソース スキーマへの参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、データ ソースへの参照を取得します。</ja>
+        <en>Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.</en>
+        <ja>修正する必要がある場合に、$.ig.DataSource スキーマが生成された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the grid.</en>
+                <ja>グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="schema">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to data source schema.</en>
+                <ja>データ ソース スキーマへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="dataSource">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to data source.</en>
+                <ja>データ ソースへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridschemagenerated", function (evt, ui) {
@@ -3238,17 +4643,9 @@
       <en>Class applied to the expansion indicator column's TH element if renderExpansionIndicatorColumn is set to true.</en>
       <ja>renderExpansionIndicatorColumn が true に設定される場合、展開インジケーター列の TH 要素に適用されるクラス。</ja>
     </class>
-    <class name="gridCaptionTableClass" value="ui-iggrid-captiontable">
-      <en>When no headers are shown or fixed headers is false, the caption (if any) needs to be rendered in a separate table.</en>
-      <ja>ヘッダーが表示されていないか、固定ヘッダーが False の場合、キャプション (もしあれば) を別のテーブルに描画する必要があります。</ja>
-    </class>
     <class name="gridClasses" value="ui-iggrid">
       <en>Class applied to the top container element.</en>
       <ja>最上位のコンテナー要素に適用されるクラス。</ja>
-    </class>
-    <class name="gridFooterCaptionClass" value="ui-iggrid-footercaption">
-      <en>Classes applied to the grid footer caption contents.</en>
-      <ja>グリッド フッター キャプション コンテンツに適用されるクラス。</ja>
     </class>
     <class name="gridFooterClass" value="">
       <en>When fixed headers is enabled, this class is applied to the table that holds the footer elements.</en>
@@ -3919,11 +5316,11 @@
 				var boundColumnValues = $('.selector').igTreeGrid('getUnboundValues', 'BoundColumnKey');
 			 ]]></codeSamples>
       <param name="key" type="string" optional="false">
-        <en>				column key.</en>
+        <en>			column key.</en>
         <ja>			列キー。</ja>
       </param>
       <returns returnType="object">
-        <en>				unbound values.</en>
+        <en>			unbound values.</en>
         <ja>			非バインド値。</ja>
       </returns>
     </method>

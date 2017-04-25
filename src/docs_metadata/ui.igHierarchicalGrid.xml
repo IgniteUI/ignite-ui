@@ -562,6 +562,18 @@
         <en>Event fired after a child grid is created.</en>
         <ja>子グリッドが作成された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
           //Bind after initialization
           $(document).delegate(".selector", "igchildgridcreated", function (evt, ui) {
@@ -593,6 +605,18 @@
         <en>Event fired before a child grid is going to be created, allows the developer to override the child grid creation.</en>
         <ja>子グリッドを作成する前に発生するイベント。開発者が子グリッドの作成をオーバーライドできます。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[
          //Bind after initialization
          $(document).delegate(".selector", "igchildgridcreating", function (evt, ui) {
@@ -626,9 +650,66 @@
     </event>
     <event name="childGridRendered" cancel="false">
       <description>
-        <en>Event fired when child grid is rendered<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that's about to be populated<![CDATA[<br/>]]>				use args.childgrid to get reference to the child grid.</en>
-        <ja>子グリッドが描画されたときに発生するイベント。<![CDATA[<br/>]]>				args.owner を使用して、階層型グリッド オブジェクトにアクセスします。<![CDATA[<br/>]]>				args.parentrow を使用して、生成されようとしている行の行要素にアクセスします。<![CDATA[<br/>]]>				args.childgrid を使用して、子グリッドへの参照を取得します。</ja>
+        <en>Event fired when child grid is rendered.</en>
+        <ja>子グリッドが描画されたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the hierarchical grid object.</en>
+                <ja>階層型グリッド オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="parentrow">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets access the row element for the row that's about to be populated.</en>
+                <ja>生成されようとしている行の行要素にアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="childgrid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the child grid.</en>
+                <ja>子グリッドへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
       $(document).delegate(".selector", "igchildgridrendered", function (evt, ui) {
             //return the triggered event
@@ -647,9 +728,66 @@
     </event>
     <event name="childrenPopulated" cancel="false">
       <description>
-        <en>Event which is fired when children have been populated (Load on demand)<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that was populated<![CDATA[<br/>]]>				use args.id to get the data ID of the row.</en>
-        <ja>子が生成されたときに発生するイベント (要求に応じて読み込み)。 <![CDATA[<br/>]]>				args.owner を使用して、階層型グリッド オブジェクトにアクセスします。<![CDATA[<br/>]]>				args.parentrow を使用して、生成された行の行要素にアクセスします。<![CDATA[<br/>]]>				args.id を使用して、行のデータ ID を取得します。</ja>
+        <en>Event which is fired when children have been populated (Load on demand).</en>
+        <ja>子が生成されたときに発生するイベント (要求に応じて読み込み)。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the hierarchical grid object.</en>
+                <ja>階層型グリッド オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="parentrow">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets access the row element for the row that was populated.</en>
+                <ja>生成された行の行要素にアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="id">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the data ID of the row.</en>
+                <ja>行のデータ ID を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[   
         //Bind after initialization
 	$(document).delegate(".selector","ighierarchicalgridchildrenpopulated", function (evt, ui) {
@@ -686,9 +824,66 @@
     </event>
     <event name="childrenPopulating" cancel="true">
       <description>
-        <en>Event which is fired when children are about to be populated (Load on demand)<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that's about to be populated<![CDATA[<br/>]]>				use args.id to get the data ID of the row.</en>
-        <ja>子が生成されようとしているときに発生するイベント (要求に応じて読み込み)。<![CDATA[<br/>]]>				args.owner を使用して、階層型グリッド オブジェクトにアクセスします。<![CDATA[<br/>]]>				args.parentrow を使用して、生成されようとしている行の行要素にアクセスします。<![CDATA[<br/>]]>				args.id を使用して、行のデータ ID を取得します。</ja>
+        <en>Event which is fired when children are about to be populated (Load on demand).</en>
+        <ja>子が生成されようとしているときに発生するイベント (要求に応じて読み込み)。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the hierarchical grid object.</en>
+                <ja>階層型グリッド オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="parentrow">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets access the row element for the row that's about to be populated.</en>
+                <ja>生成されようとしている行の行要素にアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="id">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the data ID of the row.</en>
+                <ja>行のデータ ID を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[
         //Bind after initialization
 		$(document).delegate(".selector", "ighierarchicalgridchildrenpopulating", function (evt, ui) {
@@ -725,9 +920,56 @@
     </event>
     <event name="rowCollapsed" cancel="false">
       <description>
-        <en>Event which is fired when a hierarchical row has been collapsed<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that was collapsd.</en>
-        <ja>階層型の行が折り畳まれたときに発生するイベント。 <![CDATA[<br/>]]>				args.owner を使用して、階層型グリッド オブジェクトにアクセスします。<![CDATA[<br/>]]>				args.parentrow を使用して、折り畳まれた行の行要素にアクセスします。</ja>
+        <en>Event which is fired when a hierarchical row has been collapsed.</en>
+        <ja>階層型の行が折り畳まれたときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the hierarchical grid object.</en>
+                <ja>階層型グリッド オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="parentrow">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets access the row element for the row that was collapsed.</en>
+                <ja>折り畳まれた行の行要素にアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[                 
         //Bind after initialization
 		$(document).delegate(".selector", "ighierarchicalgridrowcollapsed", function (evt, ui) {
@@ -761,9 +1003,56 @@
     </event>
     <event name="rowCollapsing" cancel="true">
       <description>
-        <en>Event which is fired when a hierarchical row is about to be collapsed<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that's about to be collapsed.</en>
-        <ja>階層型の行が折り畳まれようとしているときに発生するイベント。 <![CDATA[<br/>]]>				args.owner を使用して、階層型グリッド オブジェクトにアクセスします。<![CDATA[<br/>]]>				args.parentrow を使用して、折り畳まれようとしている行の行要素にアクセスします。</ja>
+        <en>Event which is fired when a hierarchical row is about to be collapsed.</en>
+        <ja>階層型の行が折り畳まれようとしているときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the hierarchical grid object.</en>
+                <ja>階層型グリッド オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="parentrow">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets access the row element for the row that's about to be collapsed.</en>
+                <ja>折り畳まれようとしている行の行要素にアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[         
         //Bind after initialization
 		$(document).delegate(".selector", "ighierarchicalgridrowcollapsing", function (evt, ui) {
@@ -797,9 +1086,56 @@
     </event>
     <event name="rowExpanded" cancel="false">
       <description>
-        <en>Event which is fired after a hierarchical row has been expanded<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that was expanded.</en>
-        <ja>階層型の行が展開された後に発生するイベント。 <![CDATA[<br/>]]>				args.owner を使用して、階層型グリッド オブジェクトにアクセスします。<![CDATA[<br/>]]>				args.parentrow を使用して、展開された行の行要素にアクセスします。</ja>
+        <en>Event which is fired after a hierarchical row has been expanded.</en>
+        <ja>階層型の行が展開された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the hierarchical grid object.</en>
+                <ja>階層型グリッド オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="parentrow">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets access the row element for the row that was expanded.</en>
+                <ja>展開された行の行要素にアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
         //Bind after initialization
 		$(document).delegate(".selector", "ighierarchicalgridrowexpanded", function (evt, ui) {
@@ -833,9 +1169,56 @@
     </event>
     <event name="rowExpanding" cancel="true">
       <description>
-        <en>Event which is fired when a hierarchical row is about to be expanded<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that's about to be expanded.</en>
-        <ja>階層型の行が展開されようとしているときに発生するイベント。<![CDATA[<br/>]]>				args.owner を使用して、階層型グリッド オブジェクトにアクセスします。<![CDATA[<br/>]]>				args.parentrow を使用して、展開されようとしている行の行要素にアクセスします。</ja>
+        <en>Event which is fired when a hierarchical row is about to be expanded.</en>
+        <ja>階層型の行が展開されようとしているときに発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets access the hierarchical grid object.</en>
+                <ja>階層型グリッド オブジェクトにアクセスします。</ja>
+              </description>
+            </argument>
+            <argument name="parentrow">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets access the row element for the row that's about to be expanded.</en>
+                <ja>展開されようとしている行の行要素にアクセスします。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[        
         //Bind after initialization
 		$(document).delegate(".selector", "ighierarchicalgridrowexpanding", function (evt, ui) {

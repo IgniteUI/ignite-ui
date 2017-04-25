@@ -850,9 +850,76 @@
   <events>
     <event name="hidden" cancel="false" inherited="true">
       <description>
-        <en>Event fired after popover is hidden.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get the element the popover is hidden for.<![CDATA[<br/>]]>			Use ui.content to get the content displayed in the popover as a string.<![CDATA[<br/>]]>			Use ui.popover to get the popover element hidden.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igPopover widget.</en>
-        <ja>ポップオーバーが非表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで非表示される要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列としてポップオーバーで表示されるコンテンツを取得します。<![CDATA[<br/>]]>			ui.popover を使用すると、非表示されたポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</ja>
+        <en>Event fired after popover is hidden.</en>
+        <ja>ポップオーバーが非表示された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the element the popover is hidden for.</en>
+                <ja>ポップオーバーで非表示される要素を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="content">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the content displayed in the popover as a string.</en>
+                <ja>文字列としてポップオーバーで表示されるコンテンツを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="popover">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the popover element hidden.</en>
+                <ja>非表示されたポップオーバー要素を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igPopover widget.</en>
+                <ja>igPopover ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
       ///EVENTS
       //Bind after initialization    
@@ -883,9 +950,76 @@
     </event>
     <event name="hiding" cancel="true" inherited="true">
       <description>
-        <en>Event fired before popover is hidden.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get the element the popover will hide for.<![CDATA[<br/>]]>			Use ui.content to get the current content displayed in the popover as a string.<![CDATA[<br/>]]>			Use ui.popover to get the popover element hiding.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igPopover widget.</en>
-        <ja>ポップオーバーが非表示する前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで非表示する要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列としてポップオーバーで表示されているコンテンツを取得します。<![CDATA[<br/>]]>			ui.popover を使用すると、非表示されているポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</ja>
+        <en>Event fired before popover is hidden.</en>
+        <ja>ポップオーバーが非表示する前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the element the popover will hide for.</en>
+                <ja>ポップオーバーで非表示する要素を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="content">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the current content displayed in the popover as a string.</en>
+                <ja>文字列としてポップオーバーで表示されているコンテンツを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="popover">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the popover element hiding.</en>
+                <ja>非表示されているポップオーバー要素を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets reference to the igPopover widget.</en>
+                <ja>igPopover ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
       //Bind after initialization    
       $(document).delegate(".selector", "ignotifierhiding", function (evt, ui) {
@@ -915,9 +1049,76 @@
     </event>
     <event name="showing" cancel="true" inherited="true">
       <description>
-        <en>Event fired before popover is shown.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get the element the popover will show for.<![CDATA[<br/>]]>			Use ui.content to get or set the content to be shown as a string.<![CDATA[<br/>]]>			Use ui.popover to get the popover element showing.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igPopover widget.</en>
-        <ja>ポップオーバーが表示する前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで表示する要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列として表示されるコンテンツを取得または設定します。<![CDATA[<br/>]]>			ui.popover を使用すると、表示されているポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</ja>
+        <en>Event fired before popover is shown.</en>
+        <ja>ポップオーバーが表示する前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the element the popover will show for.</en>
+                <ja>ポップオーバーで表示する要素を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="content">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets or set the content to be shown as a string.</en>
+                <ja>文字列としてポップオーバーで表示されるコンテンツを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="popover">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the popover element showing.</en>
+                <ja>表示されているポップオーバー要素を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igPopover widget.</en>
+                <ja>igPopover ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
         //Bind after initialization    
         $(document).delegate(".selector", "ignotifiershowing", function (evt, ui) {
@@ -947,9 +1148,76 @@
     </event>
     <event name="shown" cancel="false" inherited="true">
       <description>
-        <en>Event fired after popover is shown.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get the element the popover showed for.<![CDATA[<br/>]]>			Use ui.content to get the content that was shown as a string.<![CDATA[<br/>]]>			Use ui.popover to get the popover element shown.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igPopover widget.</en>
-        <ja>ポップオーバーが表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで表示した要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列として表示されたコンテンツを取得します。<![CDATA[<br/>]]>			ui.popover を使用すると、表示されたポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</ja>
+        <en>Event fired after popover is shown.</en>
+        <ja>ポップオーバーが表示された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the element the popover showed for.</en>
+                <ja>ポップオーバーで表示した要素を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="content">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the content that was shown as a string.</en>
+                <ja>文字列として表示されたコンテンツを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="popover">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets the popover element showing.</en>
+                <ja>表示されたポップオーバー要素を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the igPopover widget.</en>
+                <ja>igPopover ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
         //Bind after initialization    
         $(document).delegate(".selector", "ignotifiershown", function (evt, ui) {

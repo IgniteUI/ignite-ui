@@ -411,6 +411,18 @@
         <en>Event fired after the resizing has been executed and results are rendered<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.originalWidth to get the original column width.<![CDATA[<br/>]]>			Use ui.newWidth to get the final column width after resizing.</en>
         <ja>サイズ変更が実行され結果が描画された後に発生するイベント。 <![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridResizing ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用してサイズ変更されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用してサイズ変更されている列キーを取得します。<![CDATA[<br/>]]>			ui.originalWidth を使用して元の列幅を取得します。<![CDATA[<br/>]]>			ui.newWidth を使用して、サイズ変更後の最終的な列幅を取得します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridresizingcolumnresized", function (evt, ui) {
@@ -450,6 +462,18 @@
         <en>Event fired before a resizing operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.desiredWidth to get the desired width(before min/max coercion) for the resized column.</en>
         <ja>サイズ変更操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridResizing ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用してサイズ変更されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用してサイズ変更されている列キーを取得します。<![CDATA[<br/>]]>			ui.desiredWidth を使用して、サイズ変更された列の必要な幅 (最小/最大を強制する前の) を取得します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridresizingcolumnresizing", function (evt, ui) {
@@ -486,6 +510,18 @@
         <en>Event fired(only when columnFixing is enabled) when trying to resize column in fixed area so total width of unfixed area to be less than minimalVisibleAreaWidth(option defined in columnFixing)<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.desiredWidth to get the desired width(before min/max coercion) for the resized column.</en>
         <ja>columnFixing が有効な場合、固定されていない領域の幅が minimalVisibleAreaWidth (columnFixing で定義されるオプション) より小さくなるために固定領域で列をサイズ変更するときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridResizing ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用してサイズ変更されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用してサイズ変更されている列キーを取得します。<![CDATA[<br/>]]>			ui.desiredWidth を使用して、サイズ変更された列の必要な幅 (最小/最大を強制する前の) を取得します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridresizingcolumnresizingrefused", function (evt, ui) {

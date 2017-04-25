@@ -598,9 +598,66 @@
   <events>
     <event name="columnFixed" cancel="false" inherited="true">
       <description>
-        <en>Event which is fired when column fixing operation is finished<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</en>
-        <ja>列固定操作の終了時に発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。</ja>
+        <en>Event which is fired when column fixing operation is finished.</en>
+        <ja>列固定操作の終了時に発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnIdentifier">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the columnKey or the columnIndex.</en>
+                <ja>columnKey または columnIndex を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="isGroupHeader">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets whether header cell has children(use this argument ONLY when multi-column-headers are enabled).</en>
+                <ja>ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnfixingcolumnfixed", function (evt, args) {
@@ -625,9 +682,66 @@
     </event>
     <event name="columnFixing" cancel="true" inherited="true">
       <description>
-        <en>Event which is fired when column fixing operation is initiated<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</en>
-        <ja>列固定操作の開始時に発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。</ja>
+        <en>Event which is fired when column fixing operation is initiated.</en>
+        <ja>列固定操作の開始時に発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnIdentifier">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the columnKey or the columnIndex.</en>
+                <ja>columnKey または columnIndex を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="isGroupHeader">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets whether the header cell has children(use this argument ONLY when multi-column-headers are enabled).</en>
+                <ja>ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnfixingcolumnfixing", function (evt, args) {
@@ -652,9 +766,76 @@
     </event>
     <event name="columnFixingRefused" cancel="false" inherited="true">
       <description>
-        <en>Event which is fired when column fixing operation has failed - e.g. sum of the width of the fixed columns container and width of the column to be fixed exceeds the grid width<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.errorMessage to get error message describing the reason fixing has failed<![CDATA[<br/>]]>			use args.owner to get a reference to the grid widget.</en>
-        <ja>列で固定操作が失敗した場合に発生されるイベント。つまり、固定列コンテナーと固定列の幅の合計はグリッド幅を超過します。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			args.errorMessage を使用して、固定の失敗の理由を説明するエラー メッセージを取得します。<![CDATA[<br/>]]>			グリッド ウィジェットへの参照を取得するには args.owner を使用します。</ja>
+        <en>Event which is fired when column fixing operation has failed - e.g. sum of the width of the fixed columns container and width of the column to be fixed exceeds the grid width.</en>
+        <ja>列で固定操作が失敗した場合に発生されるイベント。つまり、固定列コンテナーと固定列の幅の合計はグリッド幅を超過します。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnIdentifier">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the columnKey or the columnIndex.</en>
+                <ja>columnKey または columnIndex を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="isGroupHeader">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets whether header cell has children(use this argument ONLY when multi-column-headers are enabled).</en>
+                <ja>ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。</ja>
+              </description>
+            </argument>
+            <argument name="errorMessage">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the error message describing the reason fixing has failed.</en>
+                <ja>固定の失敗の理由を説明するエラー メッセージを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnfixingcolumnfixingrefused", function (evt, args) {
@@ -681,9 +862,66 @@
     </event>
     <event name="columnUnfixed" cancel="false" inherited="true">
       <description>
-        <en>Event which is fired when column unfixing operation is done<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</en>
-        <ja>列固定解除操作の終了時に発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。</ja>
+        <en>Event which is fired when column unfixing operation is done.</en>
+        <ja>列固定解除操作の終了時に発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnIdentifier">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the columnKey or the columnIndex.</en>
+                <ja>columnKey または columnIndex を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="isGroupHeader">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets whether header cell has children(use this argument ONLY when multi-column-headers are enabled).</en>
+                <ja>ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnfixingcolumnunfixed", function (evt, args) {
@@ -708,9 +946,66 @@
     </event>
     <event name="columnUnfixing" cancel="true" inherited="true">
       <description>
-        <en>Event which is fired when column unfixing operation is initiated<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</en>
-        <ja>列固定解除操作の終了時に発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。</ja>
+        <en>Event which is fired when column unfixing operation is initiated.</en>
+        <ja>列固定解除操作の終了時に発生されるイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnIdentifier">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the columnKey or the columnIndex.</en>
+                <ja>columnKey または columnIndex を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="isGroupHeader">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets whether header cell has children(use this argument ONLY when multi-column-headers are enabled).</en>
+                <ja>ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnfixingcolumnunfixing", function (evt, args) {
@@ -735,9 +1030,76 @@
     </event>
     <event name="columnUnfixingRefused" cancel="false" inherited="true">
       <description>
-        <en>Event which is fired when column unfixing operation has failed - e.g.: there is only one fixed visible column(and tries to unfix it) and at least one fixed hidden column<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.errorMessage to get error message describing the reason unfixing has failed<![CDATA[<br/>]]>			use args.owner to get a reference to the grid widget.</en>
-        <ja>列の固定解除操作の失敗で発生されるイベント。つまり、固定解除するための単一の固定される表示可能な列があり、固定される非表示列が 1 つ以上あります。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			args.errorMessage を使用して、固定解除の失敗の理由を説明するエラー メッセージを取得します。<![CDATA[<br/>]]>			グリッド ウィジェットへの参照を取得するには args.owner を使用します。</ja>
+        <en>Event which is fired when column unfixing operation has failed - e.g.: there is only one fixed visible column(and tries to unfix it) and at least one fixed hidden column.</en>
+        <ja>列の固定解除操作の失敗で発生されるイベント。つまり、固定解除するための単一の固定される表示可能な列があり、固定される非表示列が 1 つ以上あります。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="args">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="columnIdentifier">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the columnKey or the columnIndex.</en>
+                <ja>columnKey または columnIndex を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="isGroupHeader">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Gets whether header cell has children(use this argument ONLY when multi-column-headers are enabled).</en>
+                <ja>ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。</ja>
+              </description>
+            </argument>
+            <argument name="errorMessage">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the error message describing the reason fixing has failed.</en>
+                <ja>固定解除の失敗の理由を説明するエラー メッセージを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the widget.</en>
+                <ja>ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridcolumnfixingcolumnunfixingrefused", function (evt, args) {

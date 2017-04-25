@@ -1559,6 +1559,21 @@ $(".selector").igPieChart({
 var visualData = $(".selector").igPieChart("exportVisualData");
  ]]></codeSamples>
     </method>
+    <method name="getData">
+      <description>
+        <en>Returns data that the pie chart is bound to.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">
+        <en>			data source for the pie chart.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
     <method name="id">
       <description>
         <en>Returns the ID of parent element holding the chart.</en>

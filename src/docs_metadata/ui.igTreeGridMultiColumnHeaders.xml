@@ -229,9 +229,76 @@
   <events>
     <event name="groupCollapsed" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the group collapsing has been executed and results are rendered.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is collapsed.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being collapsed (th).</en>
-        <ja>グループの縮小が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、縮小されたグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、縮小されている列の jQuery オブジェクト (th) への参照を取得します。</ja>
+        <en>Event fired after the group collapsing has been executed and results are rendered.</en>
+        <ja>グループの縮小が実行され結果が描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the GridMultiColumnHeaders widget.</en>
+                <ja>GridMultiColumnHeaders ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="column">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the column object for the current group that is collapsed.</en>
+                <ja>縮小されたグループの column オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Get a reference to the jQuery object for the column being collapsed (th).</en>
+                <ja>縮小されている列の jQuery オブジェクト (th) への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridmulticolumnheadersgroupcollapsed", function (evt, ui) {
@@ -261,9 +328,76 @@
     </event>
     <event name="groupCollapsing" cancel="true" inherited="true">
       <description>
-        <en>Event fired before a group collapsing operation is executed.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is collapsing.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being collapsing (th).</en>
-        <ja>グループの縮小操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、縮小されているグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、縮小されている列の jQuery オブジェクト (th) への参照を取得します。</ja>
+        <en>Event fired before a group collapsing operation is executed.</en>
+        <ja>グループの縮小操作が実行される前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the GridMultiColumnHeaders widget.</en>
+                <ja>GridMultiColumnHeaders ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="column">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the column object for the current group that is collapsing.</en>
+                <ja>縮小されているグループの column オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Get a reference to the jQuery object for the column being collapsing (th).</en>
+                <ja>縮小されている列の jQuery オブジェクト (th) への参照を取得します。	</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridmulticolumnheadersgroupcollapsing", function (evt, ui) {
@@ -293,9 +427,76 @@
     </event>
     <event name="groupExpanded" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the group expanding has been executed and results are rendered.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is expanded.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being expanded (th).</en>
-        <ja>グループの展開が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>            ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>            igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>            ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、展開されたグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、展開されている列の jQuery オブジェクト (th) への参照を取得します。</ja>
+        <en>Event fired after the group expanding has been executed and results are rendered.</en>
+        <ja>グループの展開が実行され結果が描画された後に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the GridMultiColumnHeaders widget.</en>
+                <ja>GridMultiColumnHeaders ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.column">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the column object for the current group that is expanded.</en>
+                <ja>展開されたグループの column オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the jQuery object for the column being expanded (th).</en>
+                <ja>展開されている列の jQuery オブジェクト (th) への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridmulticolumnheadersgroupexpanded", function (evt, ui) {
@@ -325,9 +526,76 @@
     </event>
     <event name="groupExpanding" cancel="true" inherited="true">
       <description>
-        <en>Event fired before a group expanding operation is executed.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is expanding.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being expanded (th).</en>
-        <ja>グループの展開操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			igGridMultiColumnHeaders ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>            ui.column を使用して、展開されているグループの column オブジェクトを取得します。<![CDATA[<br/>]]>            ui.element を使用して、展開されている列の jQuery オブジェクト (th) への参照を取得します。</ja>
+        <en>Event fired before a group expanding operation is executed.</en>
+        <ja>グループの展開操作が実行される前に発生するイベント。</ja>
       </description>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the GridMultiColumnHeaders widget.</en>
+                <ja>GridMultiColumnHeaders ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="owner.grid">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the reference to the grid widget.</en>
+                <ja>グリッド ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="column">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the column object for the current group that is expanding.</en>
+                <ja>展開されているグループの column オブジェクトを取得します。</ja>
+              </description>
+            </argument>
+            <argument name="element">
+              <eventType>
+                <name>jQuery</name>
+                <link>http://api.jquery.com/Types/#jQuery</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the jQuery object for the column being expanded (th).</en>
+                <ja>展開されている列の jQuery オブジェクト (th) への参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridmulticolumnheadersgroupexpanded", function (evt, ui) {
@@ -398,7 +666,7 @@
         <ja>複数列ウィジェットを破棄します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-			$(".selector").igTreeGridHiding("destroy");
+			$(".selector").igTreeGridMultiColumnHeaders("destroy");
 		 ]]></codeSamples>
     </method>
     <method name="expandGroup" inherited="true">

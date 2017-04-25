@@ -1047,19 +1047,9 @@
       </choices>
       <description>
         <en>Defines the layout type
-                grid Column type can be set with grid layout
-                border Column type can be set with border layout
-                flow Column type can be set with flow layout
-                column Column type can be set with column layout
-                vertical Column type can be set with vertical layout.</en>
+                grid Column type can be set with grid layout<![CDATA[<br/>]]>                border Column type can be set with border layout<![CDATA[<br/>]]>                flow Column type can be set with flow layout<![CDATA[<br/>]]>                column Column type can be set with column layout<![CDATA[<br/>]]>                vertical Column type can be set with vertical layout.</en>
         <ja>
-        レイアウト タイプを定義します。<![CDATA[<br/>]]>
-        grid - 列タイプはグリッド レイアウトで設定できます。<![CDATA[<br/>]]>
-        border - 列タイプは境界線レイアウトで設定できます。<![CDATA[<br/>]]>
-        flow - 列タイプはフロー レイアウトで設定できます。<![CDATA[<br/>]]>
-        column - 列タイプは列レイアウトで設定できます。<![CDATA[<br/>]]>
-        vertical - 列タイプは垂直レイアウトで設定できます。
-      </ja>
+        レイアウト タイプを定義します。<![CDATA[<br/>]]>        grid - 列タイプはグリッド レイアウトで設定できます。<![CDATA[<br/>]]>        border - 列タイプは境界線レイアウトで設定できます。<![CDATA[<br/>]]>        flow - 列タイプはフロー レイアウトで設定できます。<![CDATA[<br/>]]>        column - 列タイプは列レイアウトで設定できます。<![CDATA[<br/>]]>        vertical - 列タイプは垂直レイアウトで設定できます。</ja>
       </description>
       <codeSamples><![CDATA[ 
                     // Initialize
