@@ -1412,7 +1412,7 @@
                     this._options.$appointmentDialogColorPickerSplitButton.igColorPickerSplitButton("setColor",
                     $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme[appointment.resourceId()]).fill());
                 }
-                
+
                 fromDate = appointment.start();
                 toDate = appointment.end();
                 this._setAppointmentDialogFromToDates(fromDate, toDate);
@@ -1522,7 +1522,7 @@
             var self = this, $appointmentDialogForm = $("<form></form>")
 					.addClass(this.css.appointmentDialogForm),
             	$subjectLocationContainer = $("<div></div>")
-        			.addClass(this.css.sideBySideGroup);
+                    .addClass(this.css.sideBySideGroup);
 
             this._options.$appointmentDialog = $appointmentDialogForm
 				.appendTo(this.element)
@@ -1600,9 +1600,10 @@
         },
         _renderAppointmentDialogFromDateTime: function (container) {
             var self = this,
-				$fromContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup)
-					.addClass(this.css.sideBySideGroup),
+				$fromContainer = $("<div></div>").addClass(this.css.sideBySideGroup),
 				$fromLabel = $("<label></label>").text($.ig.SchedulerLocale.locale.appointmentDialogFromLabel),
+                $fromLabelAndDateContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+                $timeContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				fromDateOptions, fromTimeOptions;
 
             this._options.$appointmentDialogFromDate = $("<input type='date' />")
@@ -1611,10 +1612,13 @@
             this._options.$appointmentDialogFromTime = $("<input type='date' />")
 				.addClass(this.css.appointmentDialogFromTime);
 
+            $fromLabelAndDateContainer.append($fromLabel)
+                .append(this._options.$appointmentDialogFromDate);
+            $timeContainer.append(this._options.$appointmentDialogFromTime);
+
             container.append($fromContainer
-				.append($fromLabel)
-				.append(this._options.$appointmentDialogFromDate)
-				.append(this._options.$appointmentDialogFromTime));
+				.append($fromLabelAndDateContainer)
+				.append($timeContainer));
 
             fromDateOptions = $.extend({}, {
                 valueChanged: function (evt, ui) {
@@ -1662,9 +1666,10 @@
         },
         _renderAppointmentDialogToDateTime: function (container) {
             var self = this,
-				$toContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup)
-					.addClass(this.css.sideBySideGroup),
+				$toContainer = $("<div></div>").addClass(this.css.sideBySideGroup),
 				$toLabel = $("<label></label>").text($.ig.SchedulerLocale.locale.appointmentDialogToLabel),
+                $toLabelAndDateContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+                $timeContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				toDateOptions, toTimeOptions;
 
             this._options.$appointmentDialogToDate = $("<input type='text' />")
@@ -1673,10 +1678,13 @@
             this._options.$appointmentDialogToTime = $("<input type='date' />")
 				.addClass(this.css.appointmentDialogToTime);
 
+            $toLabelAndDateContainer.append($toLabel)
+                .append(this._options.$appointmentDialogToDate);
+            $timeContainer.append(this._options.$appointmentDialogToTime);
+
             container.append($toContainer
-				.append($toLabel)
-				.append(this._options.$appointmentDialogToDate)
-				.append(this._options.$appointmentDialogToTime));
+                 .append($toLabelAndDateContainer)
+                 .append($timeContainer));
 
             toDateOptions = $.extend({}, {
                 valueChanged: function (evt, ui) {
@@ -1904,22 +1912,10 @@
         },
         _initializeAppointmentDialogFieldsValidator: function (container) {
             container.igValidator({
-                //onblur: false,
-                onchange: true,
-                //messageTarget: "#message",
-                notificationOptions: {
-                    //mode: "popover",
-                    //direction: "bottom",
-
-                },
-                errorShowing: function (evt, ui) {
-                    //return false;
-                },
-                errorMessage: "",
+                onblur: false,
                 fields: [{
                     selector: this._options.$appointmentDialogSubject,
                     required: true,
-                    errorMessage: null,
                 }, {
                     selector: this._options.$appointmentDialogFromDate,
                     required: true
@@ -2050,6 +2046,10 @@
         _onEditAppointmentClicked: function (event) {
         	var noCancel = undefined;
             event.preventDefault();
+
+            if (!this._options.$appointmentDialog.igValidator("validate")) {
+                return;
+            }
 
             var appointmentNewData = this._getAppointmentFromDialog();
             appointmentNewData.id = this._options.currentAppointment.id();
