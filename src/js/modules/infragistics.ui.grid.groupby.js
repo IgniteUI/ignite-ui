@@ -4034,7 +4034,7 @@
 				tr = "",
 				groupVal = gbRec.groupValue,
 				colIndex, summIndex, summLabel, summValue, colSetting, i,
-				emptyCells, compareFunc, col, cscol, colKey, colHeader;
+				emptyCells, compareFunc, col, cscol, colKey, colHeader, summaryIconTitle;
 
 			tr += "<tr class='" + this.grid.css.recordClass + " " + this.css.summaryRow + "'" +
 					" role='row'" +
@@ -4055,12 +4055,13 @@
 				groupVal = new Date(parseInt(groupVal, 10));
 			}
 			groupVal = this.grid._renderCell(groupVal, cscol);
+			summaryIconTitle = $.ig.GridGroupBy.locale.summaryIconTitle + " " + colHeader + ": " + groupVal;
 
 			/* Add icon cell */
 			tr += "<td class='" + this.css.groupBySummaryIconColumn + "'" +
 					" gbsummaryiconcell='1" + "'" +
 					" tabindex='" + this.grid.options.tabIndex + "'" +
-					" title='" + $.ig.GridGroupBy.locale.summaryIconTitle + " " + colHeader + ": " + groupVal + "'" +
+					" title='" + summaryIconTitle + "'" +
 					" data-skip='true'" +
 					">" +
 						"<span class='ui-iggrid-summaryiconcontainer-group-by'>" +
