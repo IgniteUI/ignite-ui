@@ -86,7 +86,9 @@
         <widget name="igTreeGridColumnMoving" api="ui.igTreeGridColumnMoving.xml" />
         <widget name="igTreeGridResizing" api="ui.igTreeGridResizing.xml" />
         <widget name="igScroll" api="ui.igScroll.xml" />
-    </widgets>
+				<widget name="igSpreadsheet" api="ui.igSpreadsheet.xml" />
+
+		</widgets>
     <classes>
         <class name="loader" api="loader.xml" />
         <class name="loaderClass" api="loaderClass.xml" />

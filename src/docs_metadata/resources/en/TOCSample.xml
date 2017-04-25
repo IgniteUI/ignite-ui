@@ -154,6 +154,7 @@
         <HelpTOCNode Title="ui.igValidator" Url="ui.igValidator.html"></HelpTOCNode>
         <HelpTOCNode Title="ui.igVideoPlayer" Url="ui.igVideoPlayer.html"></HelpTOCNode>
         <HelpTOCNode Title="ui.igScroll" Url="ui.igScroll.html"></HelpTOCNode>
+				<HelpTOCNode Title="ui.igSpreadsheet" Url="ui.igSpreadsheet.html"></HelpTOCNode>
     </HelpTOCNode>
     <HelpTOCNode Title="igExcel"  Url="ig.excel.Workbook.html">
         <HelpTOCNode Title="ig.excel.AnyValueDataValidationRule" Url="ig.excel.AnyValueDataValidationRule.html" />
