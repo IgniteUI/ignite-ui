@@ -158,7 +158,8 @@
 			    modalDialogButtonApplyText: 'Übernehmen',
 			    modalDialogButtonCancelText: 'Abbrechen',
 			    fixedVirualizationNotSupported: 'Die GroupBy-Funktion funktioniert nicht bei der fixierten Virtualisierung.',
-			    summaryRowTitle: 'Gruppierungszusammenfassungszeile'
+			    summaryRowTitle: 'Gruppierungszusammenfassungszeile',
+			    summaryIconTitle: "Summary for"
 		    }
 	    });
 

@@ -158,7 +158,8 @@ if (!$.ig.Grid) {
 			modalDialogButtonApplyText: 'Aplicar',
 			modalDialogButtonCancelText: 'Cancelar',
 			fixedVirualizationNotSupported: 'La función GroupBy no funciona si la virtualización está ajustada.',
-			summaryRowTitle: 'Fila de resumen de agrupamiento'
+			summaryRowTitle: 'Fila de resumen de agrupamiento',
+			summaryIconTitle: "Summary for"
 		}
 	});
 

@@ -158,7 +158,8 @@ if (!$.ig.Grid) {
 			modalDialogButtonApplyText: 'Apply',
 			modalDialogButtonCancelText: 'Cancel',
 			fixedVirualizationNotSupported: "Group By requires another virtualization setting. The virtualizationMode should be set to 'continuous'.",
-			summaryRowTitle: 'Grouping summary row'
+			summaryRowTitle: 'Grouping summary row',
+			summaryIconTitle: "Summary for"
 		}
 	});
 

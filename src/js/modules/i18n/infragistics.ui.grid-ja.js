@@ -158,7 +158,8 @@
 			    modalDialogButtonApplyText: '適用',
 			    modalDialogButtonCancelText: 'キャンセル',
 			    fixedVirualizationNotSupported: 'GroupBy に他の仮想化設定を使用してください。virtualizationMode は "continuous" に設定してください。',
-			    summaryRowTitle: 'グループ化された集計行'
+			    summaryRowTitle: 'グループ化された集計行',
+			    summaryIconTitle: "Summary for"
 		    }
 	    });
 

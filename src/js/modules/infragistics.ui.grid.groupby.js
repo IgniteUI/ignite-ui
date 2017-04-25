@@ -853,7 +853,7 @@
 							customSummary: null
 						}
 					],
-					/* type="bool|array" Enables/disables default summaries per group data island or specifies summaries that are general to all columns.
+					/* type="bool|array" Enables/disables default summaries per group data island or specifies summaries that are applied to specific column no matter the group.
 					```
 						//Initialize
 						$(".selector").igGrid({
@@ -865,8 +865,8 @@
 							]
 						});
 					```
-					bool type="bool" Enables/disable summaries per group data island. If enabled the default summaries per column will be applied.
-					array type="array" Specifies certain summaries for all columns. See $.ig.util.defaultSummaryMethods for applicable columns per summary.	If custom summary is defined it will be applied to all columns no matter what.
+					bool type="bool" Enables/disable summaries per group data island. If enabled the default summaries for the specific column will be applied.
+					array type="array" Specifies certain summaries for a specific column.
 					*/
 					groupSummaries: [
 						{
@@ -909,8 +909,8 @@
 									]
 								});
 							```
-							string type="string" the name of the summary that will be used.
-							function type="function" function that will be used as a summary.
+							string type="string" the name of the summary that will be used. All summaries are defined in $.ig.util.defaultSummaryMethods.
+							function type="function" custom function that will be used as a summary.
 							*/
 							summaryFunction: null,
 							/* type="string" Label for the summary result.
@@ -1486,13 +1486,10 @@
 					features: [
 						{
 							name : "GroupBy",
-							groupByDialogContainment : "window"
+							groupSummaries : true
 						}
 					]
 				});
-
-				//Get
-				var groupByDialogContainment = $(".selector").igGridGroupBy("option", "groupByDialogContainment");
 			```
 			true type="bool" The default summary methods for each column will be applied, unless specifically set under columnSettings for a column.
 			false type="bool" Default value. No summaries are applied to any of the columns, unless specifically set under columnSettings for a column.
@@ -1500,7 +1497,7 @@
 			*/
 			groupSummaries: [
 				{
-					/* type="string" Specifies the summary name that will be applied to the appropriate column.
+					/* type="string|function" Specifies the summary name that will be applied to the appropriate column.
 					```
 						//Initialize
 						$(".selector").igGrid({
@@ -1522,6 +1519,7 @@
 					max type="string" Calculate the minimum value for column in the group. Corresponding function: $.ig.util.summaries.max
 					sum type="string" Calculate the sum of the elements for column in the group. Corresponding function: $.ig.util.summaries.sum
 					avg type="string" Calculate the avarage value for column in the group. Corresponding function: $.ig.util.summaries.avg
+					function type="function" Custom summary function that will be appliled to all columns.
 					*/
 					summaryFunction: "",
 					/* type="string" Label for the summary result.
@@ -1572,7 +1570,22 @@
 					*/
 					format: null
 				}
-			]
+			],
+			/* type="top|bottom|both" Specifies the groupSummaries postion inside each group.
+			```
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						groupSummariesPosition: top
+					}]
+				});
+			```
+			top type="string" One summary row will be displayed at the top for each group
+			bottom type="string"  One summary row will be displayed at the bottom for each group
+			both type="string" Two summary rows will be be display for each group. One on the top and one on the bottom.
+			*/
+			groupSummariesPosition: "bottom"
 		},
 		events: {
 			/* cancel="true" Event which is fired when the grouped columns collection is about to change. This event is fired even when button OK is clicked from the modal dialog(after event modalDialogButtonApplyClick is fired)
@@ -4029,7 +4042,7 @@
 					" aria-label='summaryrow" + "'" +
 					" data-summaryrow='true' " +
 					" data-glevel='" + (gbRec.level - 1) + "'" +
-					" data-id='" + gbRec.id + "_summary" + "'" +
+					" data-id='" + gbRec.id + "_" + gbRec.position + "Summary" + "'" +
 					" data-row-idx='" + rowInd + "'" +
 					" tabindex='" + grid.options.tabIndex + "'" +
 					">";
@@ -4047,8 +4060,9 @@
 			tr += "<td class='" + this.css.groupBySummaryIconColumn + "'" +
 					" gbsummaryiconcell='1" + "'" +
 					" tabindex='" + this.grid.options.tabIndex + "'" +
-					" title='Summary for " + colHeader + ": " + groupVal + " " +
-					"'>" +
+					" title='" + $.ig.GridGroupBy.locale.summaryIconTitle + " " + colHeader + ": " + groupVal + "'" +
+					" data-skip='true'" +
+					">" +
 						"<span class='ui-iggrid-summaryiconcontainer-group-by'>" +
 							"<span class='" + this.css.groupBySummaryIcon + "' style='margin-left:" + margin + "px;'>" +
 							"</span>" +
@@ -5834,6 +5848,7 @@
 			}
 
 			this.grid.dataSource.settings.groupby.summaries = summariesRes;
+			this.grid.dataSource.settings.groupby.summariesPosition = this.options.groupSummariesPosition;
 		},
 		_injectGrid: function (gridInstance) {
 			var i, gc, gcsort, s, root = null, orderedGrouped = null, layoutGrouped = null;
