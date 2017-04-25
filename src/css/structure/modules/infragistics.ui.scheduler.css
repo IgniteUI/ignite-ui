@@ -206,21 +206,26 @@
   display: block;
   margin: 15px 0 5px 0; }
 .ui-igscheduler-appointment-form-group .ui-igedit-container {
-  width: 100%;
-  margin-bottom: 10px; }
+  width: 100%; }
+
+.ui-igscheduler-appointment-dialog-form > .ui-igscheduler-appointment-form-group:last-of-type {
+  margin: 15px 0 10px 0; }
 
 .ui-igscheduler-side-by-side-group .ui-igscheduler-appointment-form-group {
   width: 49%;
-  margin: 0 1%;
+  margin: 0 0 15px 2%;
   float: left; }
   .ui-igscheduler-side-by-side-group .ui-igscheduler-appointment-form-group:first-of-type {
     margin-left: 0; }
   .ui-igscheduler-side-by-side-group .ui-igscheduler-appointment-form-group:last-of-type {
     margin-right: 0; }
 
+.ui-widget.ui-ignotify.ui-ignotify-inline {
+  margin-bottom: -20px; }
+
 .ui-igscheduler-appointment-form-group.ui-igscheduler-side-by-side-group .ui-igedit-container {
   width: 49%;
-  margin: 0 1%;
+  margin: 0 0 25px 2%;
   float: left; }
   .ui-igscheduler-appointment-form-group.ui-igscheduler-side-by-side-group .ui-igedit-container:first-of-type {
     margin-left: 0; }
@@ -271,6 +276,15 @@
     width: 6px !important;
     height: 6px !important; } }
 @media (max-width: 575px) {
+  .ui-igscheduler-side-by-side-group .ui-igscheduler-appointment-form-group {
+    width: 100%;
+    margin: 0;
+    float: none; }
+
+  .ui-igscheduler-appointment-form-group.ui-igscheduler-side-by-side-group .ui-igedit-container {
+    width: 100%;
+    margin: 0 0 10px 0; }
+
   .ui-igscheduler-tabs,
   .ui-igscheduler-today-button {
     min-width: 0; }
