@@ -233,6 +233,47 @@
                 },
                 viewChanging: function () {
                     //return false;
+                },
+                appointmentDialogOpening: function (evt, ui) {
+                    //console.log("appointment dialog opening, is appointment new :" + ui.isAppointmentNew);
+                    //return false;
+                },
+                appointmentDialogOpened: function (evt, ui) {
+                    //console.log("appointment dialog opened, is appointment new :" + ui.isAppointmentNew);
+                },
+                appointmentDialogClosing: function (evt, ui) {
+                    //console.log("appointment dialog closing, is appointment new :" + ui.isAppointmentNew);
+                    //return false;
+                },
+                appointmentDialogClosed: function (evt, ui) {
+                    //console.log("appointment dialog closed, is appointment new :" + ui.isAppointmentNew);
+                },
+                appointmentCreating: function (evt, ui) {
+                    //console.log("appointment creating");
+                    //console.log(ui.appointment);
+                    //return false;
+                },
+                appointmentCreated: function (evt, ui) {
+                    //console.log("appointment created");
+                    //console.log(ui.appointment);
+                },
+                appointmentDeleting: function (evt, ui) {
+                    //console.log("appointment deleting");
+                    //console.log(ui.appointment);
+                    //return false;
+                },
+                appointmentDeleted: function (evt, ui) {
+                    //console.log("appointment deleted");
+                    //console.log(ui.appointmentId);
+                },
+                appointmentEditing: function (evt, ui) {
+                    //console.log("appointment editing");
+                    //console.log(ui.appointment);
+                    //console.log(ui.newAppointment);
+                },
+                appointmentEdited: function (evt, ui) {
+                    //console.log("appointment edited");
+                    //console.log(ui.appointment);
                 }
             });
 

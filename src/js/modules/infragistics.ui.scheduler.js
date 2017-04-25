@@ -431,55 +431,55 @@
             agendaTabIcon: "ui-icon ui-icon-note",
             /* Class applied to the selected view tab. Default value is 'ui-igscheduler-tabs-selected' */
             selectedTab: "ui-igscheduler-tabs-selected",
-
+        	/* Class applied to side by side group of input fields in the appointment dialog. Default value is 'ui-igscheduler-side-by-side-group'. */
             sideBySideGroup: "ui-igscheduler-side-by-side-group",
-
+        	/* Class applied to the day popover content. Default value is 'ui-igscheduler-day-popover-content'. */
             dayPopoverContent: "ui-igscheduler-day-popover-content",
-
+        	/* Class applied to the day popover create button. Default value is 'ui-igscheduler-day-popover-create-button'. */
             dayPopoverCreateButton: "ui-igscheduler-day-popover-create-button",
-
+        	/* Class applied to the appointment popover content. Default value is 'ui-igscheduler-appointment-popover-content'. */
             appointmentPopoverContent: "ui-igscheduler-appointment-popover-content",
-
+        	/* Class applied to the appointment popover subject. Default value is 'ui-igscheduler-appointment-popover-subject'. */
             appointmentPopoverSubject: "ui-igscheduler-appointment-popover-subject",
-
+        	/* Class applied to the appointment popover start and end time. Default value is 'ui-igscheduler-appointment-popover-from-to'. */
             appointmentPopoverFromTo: "ui-igscheduler-appointment-popover-from-to",
-
+        	/* Class applied to the appointment popover actions - open and delete. Default value is 'ui-igscheduler-appointment-actions'. */
             appointmentPopoverActions: "ui-igscheduler-appointment-actions",
-
+        	/* Class applied to the appointment popover delete button. Default value is 'ui-igscheduler-appointment-popover-delete-button'. */
             appointmentPopoverDeleteButton: "ui-igscheduler-appointment-popover-delete-button",
-
+        	/* Class applied to the appointment popover open button. Default value is 'ui-igscheduler-appointment-popover-open-button'. */
             appointmentPopoverOpenButton: "ui-igscheduler-appointment-popover-open-button",
-
+        	/* Class applied to the appointment dialog form. Default value is 'ui-igscheduler-appointment-dialog-form'. */
             appointmentDialogForm: "ui-igscheduler-appointment-dialog-form",
-
+        	/* Class applied to an appointment dialog form group. Default value is 'ui-igscheduler-appointment-form-group'.*/
             appointmentDialogFormGroup: "ui-igscheduler-appointment-form-group",
-
+        	/* Class applied to the appointment dialog subject editor. Default value is 'ui-igscheduler-appointment-dialog-subject'. */
             appointmentDialogSubject: "ui-igscheduler-appointment-dialog-subject",
-
+        	/* Class applied to the appointment dialog location editor. Default value is 'ui-igscheduler-appointment-dialog-location'. */
             appointmentDialogLocation: "ui-igscheduler-appointment-dialog-location",
-
+        	/* Class applied to the appointment dialog from datepicker. Default value is 'ui-igscheduler-appointment-dialog-from-date'. */
             appointmentDialogFromDate: "ui-igscheduler-appointment-dialog-from-date",
-
+        	/* Class applied to the appointment dialog from timepicker. Default value is 'ui-igscheduler-appointment-dialog-from-time'. */
             appointmentDialogFromTime: "ui-igscheduler-appointment-dialog-from-time",
-
+        	/* Class applied to the appointment dialog to datepicker. Default value is 'ui-igscheduler-appointment-dialog-to-date'. */
             appointmentDialogToDate: "ui-igscheduler-appointment-dialog-to-date",
-
+        	/* Class applied to the appointment dialog to timepicker. Default value is 'ui-igscheduler-appointment-dialog-to-time'. */
             appointmentDialogToTime: "ui-igscheduler-appointment-dialog-to-time",
-
+        	/* Class applied to the appointment dialog description editor. Default value is 'ui-igscheduler-appointment-dialog-description'. */
             appointmentDialogDescription: "ui-igscheduler-appointment-dialog-description",
-
+        	/* Class applied to the appointment dialog create button. Default value is 'ui-igscheudler-appointment-dialog-create-button'. */
             appointmentDialogCreateButton: "ui-igscheudler-appointment-dialog-create-button",
-
+        	/* Class applied to the appointment dialog save button. Default value is 'ui-igscheduler-appointment-dialog-save-button'. */
             appointmentDialogSaveButton: "ui-igscheduler-appointment-dialog-save-button",
-
+        	/* Class applied to the appointment dialog cancel button. Default value is 'ui-igscheduler-appointment-dialog-cancel-button'. */
             appointmentDialogCancelButton: "ui-igscheduler-appointment-dialog-cancel-button",
-
-            deleteAppointmentDialogConfirmation: "ui-igscheduler-delete-appotinemtn-dialog-confirmation",
-
+        	/* Class applied to the delete appointment confirmation dialog. Default value is 'ui-igscheduler-delete-appointment-dialog-confirmation'. */
+            deleteAppointmentDialogConfirmation: "ui-igscheduler-delete-appointment-dialog-confirmation",
+        	/* Class applied to the delete appointment dialog actions. Default value is 'ui-igscheduler-delete-appointment-dialog-actions'. */
             deleteAppointmentDialogActions: "ui-igscheduler-delete-appointment-dialog-actions",
-
+        	/* Class applied to the delete appointment dialog cancel button. Default value is 'ui-igscheduler-delete-appointment-dialog-cancel-button'. */
             deleteAppointmentDialogCancelButton: "ui-igscheduler-delete-appointment-dialog-cancel-button",
-
+        	/* Class applied to the delete appointment dialog delete button. Default value is 'ui-igscheduler-delete-appointment-dialog-delete-button'. */
             deleteAppointmentDialogDeleteButton: "ui-igscheduler-delete-appointment-dialog-delete-button"
         },
         events: {
@@ -713,20 +713,221 @@
 				eventArgument="ui.newSelectedView" argType="string" Gets a reference to the newly selected view.
 			 */
             viewChanged: "viewChanged",
-            /* Fired before opening dialog window for adding/editing appointment */
+        	/* cancel="true" Fired before opening the dialog for creating/editing appointment.
+			```
+				// Bind
+				$(document).delegate(".selector", "igschedulerappointmentdialogopening", function (evt, ui) {
+					// returns a reference to the scheduler
+					ui.owner;
+					// returns a reference to the appointment dialog
+					ui.element;
+					// returns whether we are creating or updating an appointment
+					ui.isAppointmentNew;
+				});
+
+				// Initialize
+				$(".selector").igScheduler({
+					appointmentDialogOpening: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.element" argType="object" Gets a reference to the appointment dialog.
+				eventArgument="ui.isAppointmentNew" argType="bool" Gets whether we are creating or updating an appointment.
+        	 */
             appointmentDialogOpening: "appointmentDialogOpening",
-            /* Fired after opening dialog window for adding/editing appointment */
+        	/* cancel="false" Fired after opening the dialog for creating/editing appointment.
+        	```
+				// Bind
+				$(document).delegate(".selector", "igschedulerappointmentdialogopened", function (evt, ui) {
+					// returns a reference to the scheduler
+					ui.owner;
+					// returns a reference to the appointment dialog
+					ui.element;
+					// returns whether we are creating or updating an appointment
+					ui.isAppointmentNew;
+				});
+
+				// Initialize
+				$(".selector").igScheduler({
+					appointmentDialogOpened: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.element" argType="object" Gets a reference to the appointment dialog.
+				eventArgument="ui.isAppointmentNew" argType="bool" Gets whether we are creating or updating an appointment.
+        	 */
             appointmentDialogOpened: "appointmentDialogOpened",
-            /* Fired before closing dialog window for adding/editing appointment */
+        	/* cancel="true" Fired before closing the dialog for adding/editing appointment.
+        	```
+				// Bind
+				$(document).delegate(".selector", "igschedulerappointmentdialogclosing", function (evt, ui) {
+					// returns a reference to the scheduler
+					ui.owner;
+					// returns a reference to the appointment dialog
+					ui.element;
+					// returns whether we are creating or updating an appointment
+					ui.isAppointmentNew;
+				});
+
+				// Initialize
+				$(".selector").igScheduler({
+					appointmentDialogClosing: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.element" argType="object" Gets a reference to the appointment dialog.
+				eventArgument="ui.isAppointmentNew" argType="bool" Gets whether we are creating or updating an appointment.
+        	 */
             appointmentDialogClosing: "appointmentDialogClosing",
-            /* Fired after closing dialog window for adding/editing appointment */
+        	/* cancel="false" Fired after closing the dialog window for adding/editing appointment.
+        	```
+				// Bind
+				$(document).delegate(".selector", "igschedulerappointmentdialogclosed", function (evt, ui) {
+					// returns a reference to the scheduler
+					ui.owner;
+					// returns a reference to the appointment dialog
+					ui.element;
+					// returns whether we are creating or updating an appointment
+					ui.isAppointmentNew;
+				});
+
+				// Initialize
+				$(".selector").igScheduler({
+					appointmentDialogClosed: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.element" argType="object" Gets a reference to the appointment dialog.
+				eventArgument="ui.isAppointmentNew" argType="bool" Gets whether we are creating or updating an appointment.
+        	 */
             appointmentDialogClosed: "appointmentDialogClosed",
+        	/* cancel="true" Fired before an appointment is created.
+        	```
+				// Bind
+				$(document).delegate(".selector", "igschedulerappointmentcreating", function (evt, ui) {
+					// returns a reference to the scheduler
+					ui.owner;
+					// returns a reference to the appointment which is going to be created
+					ui.appointment;
+				});
+
+				// Initialize
+				$(".selector").igScheduler({
+					appointmentCreating: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.appointmet" argType="object" Gets a reference to the appointment which is going to be created.
+        	 */
             appointmentCreating: "appointmentCreating",
+        	/* cancel="false" Fired after an appointment is created.
+        	```
+				// Bind
+				$(document).delegate(".selector", "igschedulerappointmentcreated", function (evt, ui) {
+					// returns a reference to the scheduler
+					ui.owner;
+					// returns a reference to the created appointment
+					ui.appointment;
+				});
+
+				// Initialize
+				$(".selector").igScheduler({
+					appointmentCreated: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.appointmet" argType="object" Gets a reference to the created appointment.
+        	 */
             appointmentCreated: "appointmentCreated",
+        	/* cancel="true" Fired before an appointment is deleted.
+        	```
+				// Bind
+				$(document).delegate(".selector", "igschedulerappointmentdeleting", function (evt, ui) {
+					// returns a reference to the scheduler
+					ui.owner;
+					// returns a reference to the appointment which is going to be deleted
+					ui.appointment;
+				});
+
+				// Initialize
+				$(".selector").igScheduler({
+					appointmentDeleting: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.appointment" argType="object" Gets a reference to the appointment which is going to be deleted.
+        	 */
             appointmentDeleting: "appointmentDeleting",
-            appointmentDeleted: "appointmentDeleting",
+        	/* cancel="false" Fired after an appointment is deleted.
+        	```
+				// Bind
+				$(document).delegate(".selector", "igschedulerappointmentdeleted", function (evt, ui) {
+					// returns a reference to the scheduler
+					ui.owner;
+					// returns the id of the deleted appointment
+					ui.appointmentId;
+				});
+
+				// Initialize
+				$(".selector").igScheduler({
+					appointmentDeleted: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.appointmentId" argType="int" Gets the id of the deleted appointment.
+        	 */
+            appointmentDeleted: "appointmentDeleted",
+        	/* cancel="true" Fired before an appointment is edited.
+        	```
+				// Bind
+				$(document).delegate(".selector", "igschedulerappointmentediting", function (evt, ui) {
+					// returns a reference to the scheduler
+					ui.owner;
+					// returns a reference to the original appointment
+					ui.appointment;
+					// returns a reference to the appointment with the edited values
+					ui.newAppointment;
+				});
+
+				// Initialize
+				$(".selector").igScheduler({
+					appointmentEditing: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.appointment" argType="object" Gets a reference to the original appointment.
+				eventArgument="ui.newAppointment" argType="object" Gets a reference to the appointment with the edited values.
+        	 */
             appointmentEditing: "appointmentEditing",
-            appointmentEdited: "appointmentEdited"
+        	/* cancel="false" Fired after an appointment is edited.
+        	```
+				// Bind
+				$(document).delegate(".selector", "igschedulerappointmentedited", function (evt, ui) {
+					// returns a reference to the scheduler
+					ui.owner;
+					// returns a reference to the edited appointment
+					ui.appointment;
+				});
+
+				// Initialize
+				$(".selector").igScheduler({
+					appointmentEdited: function(evt, ui) {...}
+				});
+			```
+				eventArgument="evt" argType="event" jQuery event object.
+				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler.
+				eventArgument="ui.appointment" argType="object" Gets a reference to the edited appointment.
+        	 */
+			appointmentEdited: "appointmentEdited"
         },
         _createWidget: function (options) {
         	this._options = {
@@ -1734,9 +1935,15 @@
             })
         },
         _onConfirmDeletingAppointmentClicked: function () {
-            this.deleteAppointment(this._options.currentAppointment);
-            this._options.currentAppointment = null;
-            this._options.$deleteAppointmentDialog.dialog("close");
+        	var appointmentId = this._options.currentAppointment.id(),
+				noCancel = this._triggerAppointmentDeleting(this._options.currentAppointment.dataObject());
+
+        	if (noCancel) {
+        		var result = this.deleteAppointment(this._options.currentAppointment);
+        		this._triggerAppointmentDeleted(appointmentId);
+        		this._options.currentAppointment = null;
+        		this._options.$deleteAppointmentDialog.dialog("close");
+			}
         },
         _onCancelDeletingAppointmentClicked: function () {
             this._options.currentAppointment = null;
@@ -1824,23 +2031,36 @@
             return colorName;
         },
         _onCreateAppointmentClicked: function (event) {
+        	var noCancel = undefined, appointment, result;
             event.preventDefault();
 
             if (!this._options.$appointmentDialog.igValidator("validate")) {
                 return;
             }
 
-            var appointment = this._getAppointmentFromDialog();
-            this.createAppointment(appointment);
-            this._options.$appointmentDialog.dialog("close");
+            appointment = this._getAppointmentFromDialog();
+            noCancel = this._triggerAppointmentCreating(appointment);
+            if (noCancel) {
+            	result = this.createAppointment(appointment);
+            	this._triggerAppointmentCreated(result);
+            	this._options.$appointmentDialog.dialog("close");
+            }
         },
         _onEditAppointmentClicked: function (event) {
+        	var noCancel = undefined;
             event.preventDefault();
 
             var appointmentNewData = this._getAppointmentFromDialog();
             appointmentNewData.id = this._options.currentAppointment.id();
-            this.editAppointment(this._options.currentAppointment, appointmentNewData);
-            this._options.$appointmentDialog.dialog("close");
+
+            noCancel = this._triggerAppointmentEditing(this._options.currentAppointment.dataObject(),
+				appointmentNewData);
+            if (noCancel) {
+            	this.editAppointment(this._options.currentAppointment, appointmentNewData);
+            	this._triggerAppointmentEdited(this._options.currentAppointment.dataObject());
+            	this._options.currentAppointment = null;
+            	this._options.$appointmentDialog.dialog("close");
+            }
         },
         getAppointmentById: function (id) {
             var appointment,
@@ -2037,6 +2257,55 @@
             };
 
             this._trigger(this.events.appointmentDialogClosed, null, args);
+        },
+        _triggerAppointmentCreating: function (appointment) {
+        	var args = {
+        		owner: this,
+				appointment: appointment
+        	};
+
+        	return this._trigger(this.events.appointmentCreating, null, args);
+        },
+        _triggerAppointmentCreated: function (appointment) {
+        	var args = {
+        		owner: this,
+				appointment: appointment
+        	};
+
+        	this._trigger(this.events.appointmentCreated, null, args);
+        },
+        _triggerAppointmentEditing: function (appointment, newAppointment) {
+        	var args = {
+        		owner: this,
+        		appointment: appointment,
+				newAppointment: newAppointment
+        	};
+
+        	return this._trigger(this.events.appointmentEditing, null, args);
+        },
+        _triggerAppointmentEdited: function (appointment) {
+        	var args = {
+        		owner: this,
+				appointment: appointment
+        	};
+
+        	this._trigger(this.events.appointmentEdited, null, args);
+        },
+        _triggerAppointmentDeleting: function (appointment) {
+        	var args = {
+        		owner: this,
+        		appointment: appointment
+        	};
+
+        	return this._trigger(this.events.appointmentDeleting, null, args);
+        },
+        _triggerAppointmentDeleted: function (appointmentId) {
+        	var args = {
+        		owner: this,
+				appointmentId: appointmentId
+        	};
+
+        	this._trigger(this.events.appointmentDeleted, null, args);
         },
         _setOption: function (key, value, checkPrev) {
             switch (key) {
