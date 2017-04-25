@@ -1470,7 +1470,8 @@
 			/* get datasource local records count */
 			var ds = this.grid.dataSource;
 			if (ds._filter) {
-				if (ds.isGroupByApplied()) {
+				if (ds.isGroupByApplied() &&
+					ds.settings.groupby.pagingMode === "allRecords") {
 					return ds.totalLocalRecordsCount();
 				}
 				return ds._filteredData.length;

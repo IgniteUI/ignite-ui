@@ -184,6 +184,25 @@
 			```
 			*/
 			initialExpand: true,
+			/* type="allRecords|dataRecordsOnly" Specifies when paging is applied and there is at least one grouped column which records should be included in page processing.
+			```
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "GroupBy",
+							pagingMode: "dataRecordsOnly"
+						}
+					]
+				});
+
+				//	Get
+				var opValue = $(".selector").igGridGroupBy("option", "pagingMode");
+			```
+			allRecords type="string" All records are included in page processing - data records and group-by metadata records
+			dataRecordsOnly type="string" Only data records are included in page processing(metadata group-by records are ignored)
+			*/
+			pagingMode: "dataRecordsOnly",
 			/* type="string" Text that will be shown in the GroupBy area when there are no grouped columns
 			```
 				//Initialize
@@ -3767,12 +3786,40 @@
 				}
 			}
 		},
+		_getCountFromMetadata: function (contents, gcval, idval) {
+			var n, mdata = this.grid.dataSource.metadata(this.options.resultResponseKey),
+				k, nVal, mul = 1, t;
+			if (mdata && mdata[ gcval ]) {
+				k = mdata[ gcval ];
+				for (n in k) {
+					if (k.hasOwnProperty(n)) {
+						/* we need to convert the metadata value based on the column"s type
+							bool and number are the ones that are tricky. */
+						t = this.grid.columnByKey(gcval).dataType;
+						nVal = n;
+						if ($.type(n) === "string") {
+							if (t === "bool") {
+								nVal = n.toLowerCase() === "true" ? true : false;
+							} else if (t === "number") {
+								nVal = mul * n;
+							}
+						}
+						if ((idval !== null && idval !== undefined && !idval.length && (idval === nVal * mul)) ||
+							nVal === idval) {
+							contents = contents.replace(new RegExp("__sum__", "g"), k[ n ]);
+						}
+					}
+				}
+			}
+			return contents;
+		},
 		_calcRealSummary: function (contents, gcval, idval, subdata, allGroupData) {
 			var n, k, i, cs, j, mdata = this.grid.dataSource.metadata(this.options.resultResponseKey),
 				o, str = contents, val, found = false, mul = 1, t, kVal;
 			n = this.grid.dataSource.data();
 			/* scenario 1. check if summaries aren"t coming from the server*/
 			if (mdata) {
+				str = this._getCountFromMetadata(str, gcval, idval);
 				cs = this.options.columnSettings;
 				for (i = 0; i < cs.length; i++) {
 					for (j = 0; j < cs[ i ].summaries.length; j++) {
@@ -3962,8 +4009,8 @@
 				" data-row-idx='" + rowInd + "'" +
 							" tabindex='" + this.grid.options.tabIndex +
 				"' >" + expcell + textcell + "</tr>";
-			tr = tr.replace(new RegExp("__sum__", "g"), gbRec.recs.length);
 			tr = this._calcRealSummary(tr, gbRec.fieldName, gbRec.val, gbRec.recs, gbRec.recs);
+			tr = tr.replace(new RegExp("__sum__", "g"), gbRec.recs.length);
 			return tr;
 		},
 		_renderSummaryRecord: function (gbRec, rowInd) {
@@ -5869,6 +5916,7 @@
 			this.grid.dataSource.settings.sorting.type = this.options.type || "remote";
 			this.grid.dataSource.settings.encodeExtraParams = $.proxy(this._encodeSummaryParams, this);
 			this.grid.dataSource.settings.groupby.defaultCollapseState = !this.options.initialExpand;
+			this.grid.dataSource.settings.groupby.pagingMode = this.options.pagingMode;
 			if (!this.grid._initialized) {
 				this._addInitCallbacks();
 				this._initDefaultSettings();
