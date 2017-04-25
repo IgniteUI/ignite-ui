@@ -257,7 +257,7 @@
         <option name="columnIndex" type="number" defValue="null">
           <description>
             <en>Identifies the grid column by index. Either key or index must be set in every column setting.</en>
-            <ja />
+            <ja>列インデックス。すべての列設定にキーまたはインデックスのどちらかを設定する必要があります。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -285,7 +285,7 @@
         <option name="columnKey" type="string" defValue="null">
           <description>
             <en>Identifies the grid column by key. Either key or index must be set in every column setting.</en>
-            <ja />
+            <ja>列キー。すべての列設定にキーまたはインデックスのどちらかを設定する必要があります。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -315,20 +315,21 @@
             <choice name="string" type="string">
               <description>
                 <en>The name of the function as a string located in the global window object.</en>
-                <ja />
+                <ja>グローバル ウィンドウ オブジェクトにある文字列としての関数名。</ja>
               </description>
             </choice>
             <choice name="function" type="function">
               <description>
                 <en>Function which will be used for custom comparison.</en>
-                <ja />
+                <ja>カスタム比較で使用される関数。</ja>
               </description>
             </choice>
           </choices>
           <description>
             <en>Reference to a function (string or function) used for custom comparison.
 					The function accepts the following arguments:<![CDATA[<br/>]]>            val1 - the first value to compare,<![CDATA[<br/>]]>            val2 - the second value to compare,<![CDATA[<br/>]]>					            recordsData (optional) - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare.<![CDATA[<br/>]]>            The function returns the following numeric value:<![CDATA[<br/>]]>              0 - indicating that values are equal,<![CDATA[<br/>]]>					              1 - indicating that val1 &amp;gt; val2,<![CDATA[<br/>]]>            -1 - indicating that val1 &amp;lt; val2.</en>
-            <ja />
+            <ja>カスタム比較に使用される関数 (文字列または関数) への参照。
+              関数は以下の引数を受け取ります:<![CDATA[<br/>]]>              val1: 比較する最初の値<![CDATA[<br/>]]>              val2: 比較する 2 番目の値<![CDATA[<br/>]]>              recordsData (オプション) - 3 つのプロパティを持つオブジェクト: fieldName - 並べ替えたフィールドの名前; record1 - 比較する最初のレコード; record2 - 比較する 2 番目のレコード<![CDATA[<br/>]]>              関数は以下の数値を返します:<![CDATA[<br/>]]>              0 - 値が等しい場合<![CDATA[<br/>]]>              1 - val1 &amp;gt; val2 の場合<![CDATA[<br/>]]>              -1 - val1 &amp;lt; val2 の場合</ja>
           </description>
           <codeSamples><![CDATA[ 
 						var myCompareFunc = function (fields, schema, reverse, convertf) {
@@ -365,19 +366,19 @@
             <choice name="asc" type="string">
               <description>
                 <en>The initial sort of the column data will be in ascending order.</en>
-                <ja />
+                <ja>列データの初期の並べ替えは昇順です。</ja>
               </description>
             </choice>
             <choice name="desc" type="string">
               <description>
                 <en>The initial sort of the column data will be in descending order.</en>
-                <ja />
+                <ja>列データの初期の並べ替えは降順です。</ja>
               </description>
             </choice>
           </choices>
           <description>
             <en>The current (or default) sort direction. If this setting is specified, the column will be rendered sorted according to this option.</en>
-            <ja />
+            <ja>現在の (またはデフォルトの) 並べ替え方向。この設定が指定されていない場合、このオプションに基づいて列が描画および並べ替えされます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -403,19 +404,19 @@
             <choice name="asc" type="string">
               <description>
                 <en>The first sort of the column data will be in ascending order.</en>
-                <ja />
+                <ja>列データの最初の並べ替えは昇順です。</ja>
               </description>
             </choice>
             <choice name="desc" type="string">
               <description>
                 <en>The first sort of the column data will be in descending order.</en>
-                <ja />
+                <ja>列データの最初の並べ替えは降順です。</ja>
               </description>
             </choice>
           </choices>
           <description>
             <en>This will be the first sort direction when the column hasn't been sorted before.</en>
-            <ja />
+            <ja>それまでその列で並べ替えをしていない場合、これは最初の並べ替え方向になります。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					// Initialize
@@ -561,13 +562,13 @@
         <choice name="ascending" type="string">
           <description>
             <en>The first sort of the column data will be in ascending order.</en>
-            <ja />
+            <ja>列データの最初の並べ替えは昇順です。</ja>
           </description>
         </choice>
         <choice name="descending" type="string">
           <description>
             <en>The first sort of the column data will be in descending order.</en>
-            <ja />
+            <ja>列データの最初の並べ替えは降順です。</ja>
           </description>
         </choice>
       </choices>
@@ -916,8 +917,7 @@
         <choice name="single" type="string">
           <description>
             <en>Only a single column can be sorted. Previously sorted columns will not preserve their sorting upon sorting a new column.</en>
-            <ja>
-            単一の列のみを並べ替えます。新しい列を並べ替えると、以前に並べ替えた列の並べ替えが保持されていません。
+            <ja>単一の列のみを並べ替えます。新しい列を並べ替えると、以前に並べ替えた列の並べ替えが保持されていません。
           </ja>
           </description>
         </choice>
@@ -1092,17 +1092,13 @@
         <choice name="remote" type="string">
           <description>
             <en>Sorting is performed remotely as a server-side operation.</en>
-            <ja>
-            並べ替えはサーバー側操作としてリモートで実行されます。
-          </ja>
+            <ja>並べ替えはサーバー側操作としてリモートで実行されます。</ja>
           </description>
         </choice>
         <choice name="local" type="string">
           <description>
             <en>Sorting is performed locally by the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> component.</en>
-            <ja>
-            並べ替えは <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> コンポーネントによってローカルで実行されます。
-          </ja>
+            <ja>並べ替えは <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> コンポーネントによってローカルで実行されます。</ja>
           </description>
         </choice>
       </choices>
@@ -2643,9 +2639,7 @@
     <method name="destroy">
       <description>
         <en>Destroys the sorting feature. Unbinds events, removes added sorting elements, etc.</en>
-        <ja>
-        イベントのバインディングを解除し、追加された並べ替え要素を削除するなど。
-      </ja>
+        <ja>イベントのバインディングを解除し、追加された並べ替え要素を削除するなど。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igGridSorting("destroy");
@@ -2711,9 +2705,7 @@
     <method name="unsortColumn">
       <description>
         <en>Removes sorting for the grid column with the specified columnKey/columnIndex and updates the UI.</en>
-        <ja>
-        指定した columnKey/columnIndex を持つグリッド列で並べ替えを解除し、UI を更新します。
-      </ja>
+        <ja>指定した columnKey/columnIndex を持つグリッド列で並べ替えを解除し、UI を更新します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igGridSorting("unsortColumn", "ProductName");
