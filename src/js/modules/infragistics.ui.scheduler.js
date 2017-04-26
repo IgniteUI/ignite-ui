@@ -1426,9 +1426,9 @@
             }
         },
         _onWindowResize: function () {
-        	this._setViewMode();
+        	this._setResponsibleUI();
         },
-        _setViewMode: function () {
+        _setResponsibleUI: function () {
             var currentOrientation, newOrientation;
 
             currentOrientation = this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation"),
