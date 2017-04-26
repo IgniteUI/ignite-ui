@@ -50,17 +50,17 @@
 
     $.ig = $.ig || {};
 
-	$.ig.GridExcelExporter = $.ig.GridExcelExporter || Class.extend({		
+	$.ig.GridExcelExporter = $.ig.GridExcelExporter || Class.extend({
 	    /* Callback for the exporter events */
 	    callbacks: {
-	        /* type="function" Set a callback that is fired after the cell is exported.           
+	        /* type="function" Set a callback that is fired after the cell is exported.
 			Function takes arguments sender and args.
 			Use args.columnKey to get the igGrid column key of the cell.
 			Use args.columnIndex to get the igGrid column index of the cell.
 			Use args.cellValue to get the igGrid cell value.
 			Use args.rowId to get key or index of row.
 			Use args.xlRow to get reference to the worksheet row.
-			Use args.grid to get reference to the igGrid widget.        
+			Use args.grid to get reference to the igGrid widget.
              ```
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
@@ -74,13 +74,13 @@
                 //returns the row's key or index
                 args.rowId
                 //returns reference to the current xlRow
-                args.xlRow 
+                args.xlRow
               }
             });
             ```
 			*/
 	        cellExported: null,
-	        /* type="function" cancel="true" Set a callback that is fired before the cell exporting.            
+	        /* type="function" cancel="true" Set a callback that is fired before the cell exporting.
 			Function takes arguments sender and args.
 			Use args.columnKey to get the igGrid column key of the cell.
 			Use args.columnIndex to get the igGrid column index of the cell.
@@ -101,7 +101,7 @@
                 //returns the row's key or index
                 args.rowId
                 //returns reference to the current xlRow
-                args.xlRow 
+                args.xlRow
             }
             });
             ```
@@ -120,7 +120,7 @@
             ```
 			*/
 	        error: null,
-	        /* type="function" cancel="true" Set a callback that is fired when export is ending, but the document is not saved.            
+	        /* type="function" cancel="true" Set a callback that is fired when export is ending, but the document is not saved.
 			Function takes arguments sender and args.
 			Use args.grid to get reference to the igGrid widget.
 			Use args.workbook to get reference to the excel workbook.
@@ -142,7 +142,7 @@
             ```
 			*/
 	        exportEnding: null,
-	        /* type="function" cancel="true" Set a callback that is fired when the exporting has started.            
+	        /* type="function" cancel="true" Set a callback that is fired when the exporting has started.
 			Function takes arguments sender and args.
 			Use args.grid to get reference to igGrid widget.
             ```
@@ -158,7 +158,7 @@
             ```
 			*/
 	        exportStarting: null,
-	        /* type="function" Set a callback that is fired after the header cell is exported.            
+	        /* type="function" Set a callback that is fired after the header cell is exported.
 			Function takes arguments sender and args.
 			Use args.headerText to get the igGrid column key of the header cell.
 			Use args.columnKey to get the igGrid column key of the header cell.
@@ -178,7 +178,7 @@
             ```
 			*/
 	        headerCellExported: null,
-	        /* type="function" cancel="true" Set a callback that is fired before the header cell exporting.            
+	        /* type="function" cancel="true" Set a callback that is fired before the header cell exporting.
 			Function takes arguments sender and args.
 			Use args.headerText to get or set the igGrid column key of the header cell.
 			Use args.columnKey to get the igGrid column key of the header cell.
@@ -198,7 +198,7 @@
             ```
 			*/
 	        headerCellExporting: null,
-	        /* type="function" cancel="true" Set a callback that is fired after the row is exported.            
+	        /* type="function" cancel="true" Set a callback that is fired after the row is exported.
 			Function takes arguments sender and args.
 			Use args.rowId to get key or index of row.
 			Use args.element to get row TR element.
@@ -212,18 +212,17 @@
                     //returns igGrid row key or id.
                     args.rowId;
                     //returns the row <tr> element.
-                    args.element; 
+                    args.element;
                     //returns reference to the worksheet row.
                     args.xlRow;
-                    //retruns reference to the 
-                    Use args.grid to get reference to the grid widget.
+                    //returns reference to the grid widget.
                     args.grid
                 }
             });
             ```
 			*/
 	        rowExported: null,
-	        /* type="function" cancel="true" Set a callback that is fired before the row exporting.            
+	        /* type="function" cancel="true" Set a callback that is fired before the row exporting.
 			Function takes arguments sender and args.
 			Use args.rowId to get key or index of row.
 			Use args.element to get row TR element.
@@ -237,7 +236,7 @@
                 //returns igGrid row key or id.
                 args.rowId;
                 //returns the row <tr> element.
-                args.element; 
+                args.element;
                 //returns reference to the worksheet row.
                 args.xlRow;
                 // returns reference to the grid widget.
@@ -262,7 +261,7 @@
             ```
 			*/
 	        success: null,
-	        /* type="function" Set a callback that is fired after the summary is exported.            
+	        /* type="function" Set a callback that is fired after the summary is exported.
 			Function takes arguments sender and args.
 			Use args.headerText to get the igGrid column header text.
 			Use args.columnKey to get the igGrid column key.
@@ -290,7 +289,7 @@
             ```
 			*/
 	        summaryExported: null,
-	        /* type="function" cancel="true" Set a callback that is fired before the summary exporting.            
+	        /* type="function" cancel="true" Set a callback that is fired before the summary exporting.
 			Function takes arguments sender and args.
 			Use args.headerText to get the igGrid column header text.
 			Use args.columnKey to get the igGrid column key.
@@ -344,7 +343,7 @@
 				expandedRows type="string" Only data under expanded rows will be exported.
 			*/
 	        dataExportMode: "allRows",
-	        /* type="string" Specifies the name of the excel file that will be generated. 
+	        /* type="string" Specifies the name of the excel file that will be generated.
                 ```
                 //Set
                 $.ig.GridExcelExporter.exportGrid($(".selector"), {
@@ -465,7 +464,7 @@
                 ```
             */
 			skipFilteringOn: [],
-	        /* type="string" Specifies the excel table style region.                
+	        /* type="string" Specifies the excel table style region.
 				You can set the following table style
 				TableStyleMedium[1-28]
 				TableStyleLight[1-21]
@@ -480,7 +479,7 @@
                 ```
 			 */
 			tableStyle: "TableStyleMedium1",
-	        /* type="string" Specifies the name of workbook where the igGrid will be exported. 
+	        /* type="string" Specifies the name of workbook where the igGrid will be exported.
                 ```
                 //Set
                 $.ig.GridExcelExporter.exportGrid($(".selector"), {
@@ -489,8 +488,8 @@
                 });
                 ```
             */
-			worksheetName: "Sheet1"			
-		},		
+			worksheetName: "Sheet1"
+		},
 		init: function () {
 			this.settings = $.extend({}, this.settings);
 			this.callbacks = $.extend({}, this.callbacks);
@@ -820,7 +819,8 @@
 
 				args = {
 				    rowId: rowId,
-				    element: this._gridType !== "igTreeGrid" ? this._gridWidget.igGrid("rowById", rowId) : this._gridWidget.igTreeGrid("rowById", rowId),
+				    element: this._gridType !== "igTreeGrid" ?
+                        this._gridWidget.igGrid("rowById", rowId) : this._gridWidget.igTreeGrid("rowById", rowId),
 					xlRow: xlRow,
 					grid: this._gridWidget
 				};
@@ -978,10 +978,12 @@
 						}
 
 						if (responseDataKey !== undefined) {
-						    dataRowObj = childGrid.length > 0 ? childGrid.data().igGrid.options.dataSource[ responseDataKey ] : dataRowObj = dataRow[ prop ][ responseDataKey ];
+						    dataRowObj = childGrid.length > 0 ?
+                                childGrid.data().igGrid.options.dataSource[ responseDataKey ] : dataRowObj = dataRow[ prop ][ responseDataKey ];
 						} else {
 						    // see hierworking.html !!! when three level data is here
-						    dataRowObj = childGrid.length > 0 ? childGrid.data().igGrid.options.dataSource : dataRowObj = dataRow[ prop ];
+						    dataRowObj = childGrid.length > 0 ?
+                                childGrid.data().igGrid.options.dataSource : dataRowObj = dataRow[ prop ];
 						}
 
 						if (dataRowObj !== undefined) {
@@ -989,7 +991,8 @@
 
 								xlRow = this._worksheet.rows(this._xlRowIndex);
 								xlRow.outlineLevel(indent);
-								rowId = childGrid.length > 0 ? dataRowObj[ i ][ childGrid.data().igGrid.options.primaryKey ] || dataRowObj[ i ][ "ig_pk" ] : i;
+								rowId = childGrid.length > 0 ?
+                                    dataRowObj[ i ][ childGrid.data().igGrid.options.primaryKey ] || dataRowObj[ i ][ "ig_pk" ] : i;
 								eventArgs = {
 								    rowId: rowId,
 								    element: childGrid.length > 0 ? childGrid.igGrid("rowById", rowId) : null,
