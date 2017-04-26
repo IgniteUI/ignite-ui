@@ -256,20 +256,23 @@ $schedulerHeaderHeight: 70px;
 }
 
 .ui-igscheduler-appointment-form-group {
+  .ui-igedit-container {
+    width: 100%;
+  }
+}
+
+.ui-igscheduler-appointment-form-group,
+.ui-igscheduler-side-by-side-group {
   label {
     display: block;
     margin: 15px 0 5px 0;
   }
-  .ui-igedit-container {
-    width: 100%;
-  }
-
 }
 
 .ui-igscheduler-appointment-dialog-form {
   > .ui-igscheduler-appointment-form-group {
     &:last-of-type {
-      margin: 15px 0 10px 0 ;
+      margin: 15px 0 10px 0;
     }
   }
 }
@@ -372,18 +375,21 @@ $schedulerHeaderHeight: 70px;
 
 // Extra small devices (portrait phones, less than 576px)
 @media (max-width: 575px) {
+
   .ui-igscheduler-side-by-side-group {
+    &:first-of-type {
     .ui-igscheduler-appointment-form-group {
-      width: 100%;
-      margin: 0;
-      float: none;
+        width: 100%;
+        margin: 0;
+        float: none;
+      }
     }
   }
 
   .ui-igscheduler-appointment-form-group.ui-igscheduler-side-by-side-group {
     .ui-igedit-container {
       width: 100%;
-      margin: 0 0 10px 0;
+      margin: 0 0 20px 0;
     }
   }
 
