@@ -48,7 +48,9 @@
 		        appointmentIndicatorSkyeColor: "スカイ",
 		        appointmentIndicatorStrawberryColor: "ストロベリー",
 		        appointmentIndicatorChocolateColor: "チョコレート",
-		        appointmentIndicatorStoneColor: "ストーン"
+		        appointmentIndicatorStoneColor: "ストーン",
+		        appointmentDialogColorLabel: "Color",
+		        invalidIntervalErrorMessage: "The 'To' date you occurs entered before the 'From' date."
 		    }
         };
     }

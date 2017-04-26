@@ -37,7 +37,6 @@
                 deleteAppointmentDialogTitle: "Delete Appointment",
                 deleteAppointmentDialogConfirmation: "Do you want to delete this appointment?",
                 deleteAppointmentDialogDeleteButtonLabel: "Delete",
-                deleteAppointmentDialogCancelButtonLabel: "Cancel",
 		        deleteAppointmentDialogCancelButtonLabel: "Cancel",
                 appointmentIndicatorGrapeColor: "Grape",
                 appointmentIndicatorLimeColor: "Lime",
@@ -49,7 +48,9 @@
                 appointmentIndicatorSkyeColor: "Skye",
                 appointmentIndicatorStrawberryColor: "Strawberry",
                 appointmentIndicatorChocolateColor: "Chocolate",
-                appointmentIndicatorStoneColor: "Stone"
+                appointmentIndicatorStoneColor: "Stone",
+                appointmentDialogColorLabel: "Color",
+                invalidIntervalErrorMessage: "The 'To' date you occurs entered before the 'From' date."
 		    }
 	    };
     }

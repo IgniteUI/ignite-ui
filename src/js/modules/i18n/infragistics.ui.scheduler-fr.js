@@ -12,10 +12,10 @@
 
     if (!$.ig.SchedulerLocale) {
         $.ig.SchedulerLocale = {
-        	locale: {
-        		tag: "fr-FR", // DO NOT TRANSLATE
-		        agenda: "Agenda",
-		        month: "Month",
+            locale: {
+                tag: "fr-FR", // DO NOT TRANSLATE
+                agenda: "Agenda",
+                month: "Month",
                 next: "Next",
                 previous: "Previous",
                 dateRange: "Date Range",
@@ -48,8 +48,10 @@
                 appointmentIndicatorSkyeColor: "Skye",
                 appointmentIndicatorStrawberryColor: "Strawberry",
                 appointmentIndicatorChocolateColor: "Chocolate",
-                appointmentIndicatorStoneColor: "Stone"
-		    }
+                appointmentIndicatorStoneColor: "Stone",
+                appointmentDialogColorLabel: "Color",
+                invalidIntervalErrorMessage: "The 'To' date you occurs entered before the 'From' date."
+            }
         };
     }
 })(jQuery);
