@@ -1145,7 +1145,7 @@
 
             // Month View Settings
             this.options.monthViewAgendaVisibility = settings.isAgendaVisible ? "visible" : "collapsed";
-            this.options.agendaAppointmentScope = settings.agendaVisibilityType;
+            this.options.agendaViewAppointmentScope = settings.agendaVisibilityType;
             this.options.viewSplitOrientation = orientation;
             this.options.monthViewDayContentDisplayMode = (orientation === "vertical") ? "activitySubject" : "squareIndicator";
             this.options.monthViewHorizontalSeparatorVisibility = settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed";
