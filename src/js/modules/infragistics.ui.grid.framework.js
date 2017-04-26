@@ -11981,42 +11981,9 @@
 				}
 			}
 		},
-		/* cross-browser calculation to check for the scrollbar width. we need
-		this when creating the virtualization-enabled grid's layout */
 		_scrollbarWidth: function () {
-			// M.H. 1 Sep 2014 Fix for bug #177790: Column misalignment on touch devices when there is a igGrid.height set
-			if (this._scrollbarWidthResolved === null ||
-					this._scrollbarWidthResolved === undefined) {
-				var $parent, $div = $("<div id=\"" + this.id() + "_tmp\"></div>")
-					.css({ width: 50, height: 50, position: "absolute", top: -500, left: -500 })
-					.prependTo("body")
-					.append("<div></div>").find("div").css({ height: 100 }),
-					w1, w2;
-				/* L.A. 14 January 2013 - Fixing bug #130587. Horizontal scrollbar is
-				missing when document mode is set to IE7 and a different browser mode is used. */
-				if (document.documentMode === 7 || $.ig.util.isIE7) {
-					w1 = $div.innerWidth();
-					$div.parent().css("overflow-y", "scroll");
-					w2 = $div.innerWidth();
-					this._scrollbarWidthResolved = w1 - w2;
-				} else {
-					$parent = $div.parent();
-					$parent.css({ overflow: "auto" });
-					$div.css({ width: "100%" });
-					/* M.H. 12 June 2014 Fix for bug #173336: Horizontal scrollbar does not appear
-					when row virtualization is enabled when bootstrap(it is possible to happen such
-					issue with other CSS framework) is applied then $parent is not with 50px width
-					that's why I got the current width of the div */
-					this._scrollbarWidthResolved = $parent.width() - $div.width();
-				}
-				$("#" + this.id() + "_tmp").remove();
-				/* M.H. 2 Oct 2013 Fix for bug #153790: The grid is misaligned
-				on touch devices when there is a vertical scrollbar */
-				/*if (!this._scrollbarWidthResolved) {
-				// fallback
-					this._scrollbarWidthResolved = 17; // default
-				} */
-			}
+			this._scrollbarWidthResolved = _aNull(this._scrollbarWidthResolved) ?
+							$.ig.util.getScrollWidth() : this._scrollbarWidthResolved;
 			return this._scrollbarWidthResolved;
 		},
 		_fireInternalEvent: function (name, args) {
