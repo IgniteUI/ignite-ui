@@ -499,7 +499,9 @@
         	/* Class applied to the delete appointment dialog cancel button. Default value is 'ui-igscheduler-delete-appointment-dialog-cancel-button'. */
             deleteAppointmentDialogCancelButton: "ui-igscheduler-delete-appointment-dialog-cancel-button",
         	/* Class applied to the delete appointment dialog delete button. Default value is 'ui-igscheduler-delete-appointment-dialog-delete-button'. */
-            deleteAppointmentDialogDeleteButton: "ui-igscheduler-delete-appointment-dialog-delete-button"
+            deleteAppointmentDialogDeleteButton: "ui-igscheduler-delete-appointment-dialog-delete-button",
+            /* Class applied to the colorPickerSplitButton element. */
+            colorPickerParent: "ui-igscheduler-popover",
         },
         events: {
             /* igWidget events go here */
@@ -1784,7 +1786,7 @@
             colorPickerOptions = {
                 items: [{
                     name: "textColor",
-                    label: "Appointment Color",
+                    label: $.ig.SchedulerLocale.locale.appointmentDialogColorAppointmentColor
                 }],
                 hasDefaultIcon: false,
                 defaultItemName: "textColor",
@@ -1800,6 +1802,7 @@
 
             // Change popover direction
             this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.popover.igPopover("option", "direction", "right");
+            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.itemsList.parent().parent().addClass(this.css.colorPickerParent);
 
             // Set colorPicker colors
             colors = [
