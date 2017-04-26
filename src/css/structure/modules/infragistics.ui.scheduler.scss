@@ -305,8 +305,11 @@ $schedulerHeaderHeight: 70px;
 }
 
 .ui-widget.ui-ignotify.ui-ignotify-inline {
-  margin-bottom: -20x;
+  margin-bottom: -20px;
   min-height: 20px;
+  .ui-ignotify-icon-container {
+    display: none;
+  }
 }
 
 .ui-igscheduler-appointment-form-group.ui-igscheduler-side-by-side-group {

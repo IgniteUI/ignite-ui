@@ -236,8 +236,10 @@
   margin-top: 0; }
 
 .ui-widget.ui-ignotify.ui-ignotify-inline {
-  margin-bottom: -20x;
+  margin-bottom: -20px;
   min-height: 20px; }
+  .ui-widget.ui-ignotify.ui-ignotify-inline .ui-ignotify-icon-container {
+    display: none; }
 
 .ui-igscheduler-appointment-form-group.ui-igscheduler-side-by-side-group .ui-igedit-container {
   width: 49%;
