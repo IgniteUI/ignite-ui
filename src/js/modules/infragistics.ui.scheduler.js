@@ -1378,8 +1378,7 @@
         		return;
         	}
 
-            // TODO: replace 0 with the enum
-            if (args.viewMode === 0) {
+        	if (args.viewMode === $.ig.scheduler.SchedulerViewMode.monthView) {
                 var element, fromTo;
                 this._options.preventDayClickedEvent = true;
 
