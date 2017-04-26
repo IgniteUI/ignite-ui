@@ -1538,6 +1538,7 @@
 				        self._renderAppointmentDialogLocation($subjectLocationContainer);
 				        self._renderAppointmentDialogFromDateTime($appointmentDialogForm);
 				        self._renderAppointmentDialogToDateTime($appointmentDialogForm);
+				        self._renderAppointmentDialogOwner($appointmentDialogForm);
 				        self._renderAppointmentDialogDescription($appointmentDialogForm);
 				        self._renderAppointmentDialogActions($appointmentDialogForm);
 				        self._initializeAppointmentDialogFieldsValidator($appointmentDialogForm);
@@ -1581,7 +1582,6 @@
                 placeHolder: "Subject",
             });
         },
-
         _renderAppointmentDialogLocation: function (container) {
             var $locationContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$locationLabel = $("<label></label>")
@@ -1717,6 +1717,50 @@
 
             this._options.$appointmentDialogToTime.igDateEditor(toTimeOptions);
         },
+        _renderAppointmentDialogOwner: function (container) {
+            var $ownerContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+				$ownerLabel = $("<label></label>").text("Owner");
+
+            // Color picker split button initialization
+            colorPickerOptions = {
+                items: [{
+                    name: "textColor",
+                    label: "Appointment Color",
+                }],
+                hasDefaultIcon: false,
+                defaultItemName: "textColor"
+            };
+
+            this._options.$appointmentDialogColorPickerSplitButton = $("<div></div>")
+                .igColorPickerSplitButton(colorPickerOptions);
+
+            container.append($ownerContainer.append($ownerLabel).append(this._options.$appointmentDialogColorPickerSplitButton));
+
+            this._options.$appointmentDialogColorPickerSplitButton.igColorPickerSplitButton("setColor", "rgb(116, 118, 130)");
+
+            // Change popover direction
+            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.popover.igPopover("option", "direction", "top");
+
+            // Set colorPicker colors
+            colors = [
+				[$.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.grape).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.lime).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.fuchsia).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.sunflower).fill()],
+				[$.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.pumpkin).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.teal).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.leafy).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.indigo).fill()],
+                [$.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.skye).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.strawberry).fill(),
+                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.chocolate).fill(),
+                    "rgb(116, 118, 130)"
+                ]
+            ];
+
+            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.itemsList.igColorPicker("option", "colors", colors);
+            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.itemsList.igColorPicker("option", "standardColors", []);
+        },
         _renderAppointmentDialogDescription: function (container) {
             var $descriptionContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$descirptionLabel = $("<label></label>").text("Description");
@@ -1761,45 +1805,6 @@
 				    labelText: $.ig.SchedulerLocale.locale.appointmentDialogCancelButtonLabel
 				})
 				.on("igbuttonclick", $.proxy(this._onCancelAppointmentClicked, this));
-
-            // Color picker split button initialization
-            colorPickerOptions = {
-                items: [{
-                    name: "textColor",
-                    label: "Appointment Color",
-                }],
-                hasDefaultIcon: false,
-                defaultItemName: "textColor"
-            };
-
-            this._options.$appointmentDialogColorPickerSplitButton = $("<div></div>")
-                .appendTo($actionsContainer)
-                .igColorPickerSplitButton(colorPickerOptions);
-
-            this._options.$appointmentDialogColorPickerSplitButton.igColorPickerSplitButton("setColor", "rgb(116, 118, 130)");
-
-            // Change popover direction
-            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.popover.igPopover("option", "direction", "top");
-
-            // Set colorPicker colors
-            colors = [
-				[$.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.grape).fill(),
-                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.lime).fill(),
-                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.fuchsia).fill(),
-                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.sunflower).fill()],
-				[$.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.pumpkin).fill(),
-                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.teal).fill(),
-                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.leafy).fill(),
-                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.indigo).fill()],
-                [$.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.skye).fill(),
-                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.strawberry).fill(),
-                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme.chocolate).fill(),
-                    "rgb(116, 118, 130)"
-                ]
-            ];
-
-            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.itemsList.igColorPicker("option", "colors", colors);
-            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.itemsList.igColorPicker("option", "standardColors", []);
 
             container.append($actionsContainer);
         },
