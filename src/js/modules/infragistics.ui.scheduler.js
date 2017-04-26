@@ -1469,6 +1469,10 @@
             	this._options.$appointmentDialog.dialog("option", "position", this._getDialogPosition());
 				this._options.$appointmentDialog.dialog("option", "width", this._getDialogWidth());
             }
+            if (this._options.$deleteAppointmentDialog) {
+            	this._options.$deleteAppointmentDialog.dialog("option", "position", this._getDialogPosition());
+            	this._options.$deleteAppointmentDialog.dialog("option", "width", this._getDialogWidth());
+            }
         },
         _getSplitOrientation: function () {
             var orientation = this.options.monthViewSettings.viewSplitOrientation,
@@ -1494,14 +1498,9 @@
         	return { my: position, at: position, of: this.element };
         },
         _getDialogWidth: function () {
-        	var containerWidth = this.element.outerWidth(), width;
-        	if (containerWidth < this._options.mobileBreakpoint) {
-        		width = this._options.appointmentDialogMobileWidth;
-        	} else {
-        		width = this._options.appointmentDialogWidth;
-        	}
-
-        	return width;
+        	return (this.element.outerWidth() < this._options.mobileBreakpoint)
+				? this._options.appointmentDialogMobileWidth
+				: this._options.appointmentDialogWidth;
         },
         _clearAppointmentDialogData: function () {
             this._options.$appointmentDialogSubject.igTextEditor("value", "");
@@ -1968,7 +1967,8 @@
 				    autoOpen: false,
 				    title: $.ig.SchedulerLocale.locale.deleteAppointmentDialogTitle,
 				    modal: true,
-				    width: "500px",
+				    width: this._getDialogWidth(),
+				    position: this._getDialogPosition(),
 				    resizable: false
 				});
         },
