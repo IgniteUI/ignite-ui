@@ -1212,6 +1212,10 @@
 				/* M.H. 13 Dec 2013 Fix for bug #159796: Fixing the first column causes misalignment between rows in fixed/unfixed area(in the new theme) */
 				this.checkAndSyncHeights();
 			}
+			if (fDir === "right") {
+				/* remove cell padding of all columns in UNfixed container*/
+				this._removeCellPaddingForAllColumns(false);
+			}
 			if (grid._gridHasWidthInPercent()) {
 				this._setMinWidthForGridContainer();
 			}
@@ -3250,10 +3254,15 @@
 		},
 		_summariesHeightsAdjusting: function () {
 			/* internal event triggered by summaries */
-			if (!this.grid._initialized) {
+			var $fTbl, $ufTbl, grid = this.grid;
+			if (!grid._initialized) {
+				/* When summaries are enabled they don't get padding-right applied to footers cells so the summary text can be cut off.*/
+				/* M.H. 26 Apr 2017 Fix for bug 229818: Fixed column is trimmed when fixing direction is right */
+				if (grid.options.showFooter && !grid.options.fixedFooters) {
+					grid._updateVerticalScrollbarCellPadding();
+				}
 				return;
 			}
-			var $fTbl, $ufTbl, grid = this.grid;
 			if (!this._containers || !this._containers.footer) {
 				this._populateContainers();
 			}
@@ -3505,6 +3514,16 @@
 					}
 				}
 			},
+			_removeCellPaddingForAllColumns: function (rmvInFixedCntnr) {
+				/*remove padding from TDs,THs from header/body/footer tables in fixed OR unfixed container*/
+				var grid = this.grid;
+				grid._removeHeaderCellPadding(!rmvInFixedCntnr ? grid.fixedHeadersTable() : grid.headersTable(),
+												true);
+				grid._removeCellPadding(!rmvInFixedCntnr ? grid.fixedBodyContainer() : grid.element,
+												"tbody", "td", true);
+				grid._removeCellPadding(!rmvInFixedCntnr ? grid.fixedFootersTable() : grid.footersTable(),
+												"tfoot", "td", true);
+			},
 			_updateVScrollbarCellPaddingHelper: function (paddingIncrement, skipHeaderFooters) {
 				if (!this.grid.hasFixedColumns()) {
 					this._gridUpdatePaddingHandler(paddingIncrement, skipHeaderFooters);
@@ -3518,12 +3537,7 @@
 				if (!skipHeaderFooters) {
 					// remove for the fixed containers
 					if (grid._initialized) {
-						grid._removeHeaderCellPadding(!fDirRight ? grid.fixedHeadersTable() : grid.headersTable(),
-														true);
-						grid._removeCellPadding(!fDirRight ? grid.fixedBodyContainer() : grid.element,
-														"tbody", "td", true);
-						grid._removeCellPadding(!fDirRight ? grid.fixedFootersTable() : grid.footersTable(),
-														"tfoot", "td", true);
+						this._removeCellPaddingForAllColumns(fDirRight);
 					}
 					/* M.H. 15 Mar 2017 Fix for bug 231651: There is a gap between fixed and unfixed areas when fixing direction is right and autofitLastColumn is true. */
 					if (fDirRight) {
