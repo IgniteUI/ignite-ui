@@ -12,7 +12,8 @@
 
     if (!$.ig.SchedulerLocale) {
         $.ig.SchedulerLocale = {
-		    locale: {
+        	locale: {
+        		tag: "ja-JP", // DO NOT TRANSLATE
 		        agenda: "予定一覧",
 		        month: "月",
 		        next: "次へ",

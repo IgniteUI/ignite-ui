@@ -12,7 +12,8 @@
 
     if (!$.ig.SchedulerLocale) {
         $.ig.SchedulerLocale = {
-            locale: {
+        	locale: {
+        		tag: "ru-RU", // DO NOT TRANSLATE
                 agenda: "Agenda",
                 month: "Month",
                 next: "Next",

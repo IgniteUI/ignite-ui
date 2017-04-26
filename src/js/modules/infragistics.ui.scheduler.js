@@ -1138,6 +1138,7 @@
             this.options.height = "100%";
             this.options.monthViewScrollMode = "paged";
             this.options.monthViewNameHeaderVisibility = "collapsed";
+            this.options.cultureName = $.ig.SchedulerLocale.locale.tag;
 
             // Agenda View Settings
             this.options.agendaViewMinimumDate = selDate;
