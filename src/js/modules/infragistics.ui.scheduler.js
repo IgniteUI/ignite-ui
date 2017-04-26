@@ -1719,7 +1719,7 @@
         },
         _renderAppointmentDialogOwner: function (container) {
             var $ownerContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-				$ownerLabel = $("<label></label>").text("Owner");
+				$ownerLabel = $("<label></label>").text($.ig.SchedulerLocale.locale.appointmentDialogColorLabel);
 
             // Color picker split button initialization
             colorPickerOptions = {
@@ -1739,7 +1739,7 @@
             this._options.$appointmentDialogColorPickerSplitButton.igColorPickerSplitButton("setColor", "rgb(116, 118, 130)");
 
             // Change popover direction
-            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.popover.igPopover("option", "direction", "top");
+            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.popover.igPopover("option", "direction", "right");
 
             // Set colorPicker colors
             colors = [

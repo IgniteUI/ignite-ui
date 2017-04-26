@@ -47,7 +47,8 @@
 		        appointmentIndicatorSkyeColor: "Skye",
 		        appointmentIndicatorStrawberryColor: "Strawberry",
 		        appointmentIndicatorChocolateColor: "Chocolate",
-		        appointmentIndicatorStoneColor: "Stone"
+		        appointmentIndicatorStoneColor: "Stone",
+		        appointmentDialogColorLabel: "Color"
 		    }
 	    };
     }
