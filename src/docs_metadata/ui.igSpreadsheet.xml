@@ -357,45 +357,31 @@
   <classes>
     <class name="activateNextHiddenTabButton" value="ui-igspreadsheet-activatenexthiddentab">
       <en>Get the class applied to the tab item area button that is used to activate the next out of view tab.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>次のビューから出るタブをアクティブ化するために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</ja>
     </class>
     <class name="activatePreviousHiddenTabButton" value="ui-igspreadsheet-activateprevioushiddentab">
       <en>Get the class applied to the tab item area button that is used to activate the previous out of view tab.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>以前のビューから出るタブをアクティブ化するために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</ja>
     </class>
     <class name="addNewWorksheetButton" value="ui-igspreadsheet-addnewworksheet">
       <en>Get the class applied to the tab item area button that is used to create a new worksheet.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>新しいワークシートを作成するために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</ja>
     </class>
     <class name="automaticGridline" value="ui-igspreadsheet-automaticgridline">
       <en>Get the class whose style information is used to render the lines between rows and columns when a custom color has not been specified.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>カスタム色が指定されていない場合、行および列の間の線を描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="cellSelection" value="ui-igspreadsheet-cellselection">
       <en>Get the class whose style information is used to render the selection rect.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>選択長方形を描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="cellSelectionHandle" value="ui-igspreadsheet-cellselectionhandle">
       <en>Get the class whose style information is used to render the grip handle on the selection rect.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>選択長方形のグリップ ハンドルを描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="columnHeader" value="ui-igspreadsheet-columnheader">
       <en>Get the class whose style information is used to render the column headers.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>列ヘッダーを描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="columnHeaderArea" value="ui-igspreadsheet-columnheaderarea">
       <en>Get the class applied to the element where the column headers are rendered.</en>
@@ -403,21 +389,15 @@
     </class>
     <class name="columnHeaderHover" value="ui-igspreadsheet-columnheader-hover">
       <en>Get the class whose style information is used to render the column headers when the mouse is over a header.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>マウスがヘッダーの上にある場合に列ヘッダーを描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="columnHeaderSelected" value="ui-igspreadsheet-columnheader-selected">
       <en>Get the class whose style information is used to render the column headers when the column is selected.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>列が選択されている場合に列ヘッダーを描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="columnHeaderSelectedCells" value="ui-igspreadsheet-columnheader-selectedcells">
       <en>Get the class whose style information is used to render the column headers when some cells within the column are selected.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>列で複数のセルが選択されている場合に列ヘッダーを描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="columnSplitter" value="ui-igspreadsheet-columnsplitter">
       <en>Get the class applied to the vertical splitter bar that is shown when the worksheet is split horizontally.</en>
@@ -429,9 +409,7 @@
     </class>
     <class name="headerResizeLine" value="ui-igspreadsheet-header-resizeline">
       <en>Get the class whose style information is used to render the preview line displayed while a header is being resized.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>ヘッダーがサイズ変更されている場合に表示されるプレビュー線を描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="inputMessage" value="ui-igspreadsheet-inputmessage">
       <en>Get the class applied to the element that represents the input message from the data validation of the current active cell.</en>
@@ -447,15 +425,11 @@
     </class>
     <class name="invalidData" value="ui-igspreadsheet-invaliddata">
       <en>Get the class whose style information is used to render the invalid data adorner.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>無効なデータ ガイドを描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="rowHeader" value="ui-igspreadsheet-rowheader">
       <en>Get the class whose style information is used to render the row headers.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>行ヘッダーを描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="rowHeaderArea" value="ui-igspreadsheet-rowheaderarea">
       <en>Get the class applied to the element where the row headers are rendered.</en>
@@ -463,21 +437,15 @@
     </class>
     <class name="rowHeaderHover" value="ui-igspreadsheet-rowheader-hover">
       <en>Get the class whose style information is used to render the row headers when the mouse is over a header.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>マウスがヘッダーの上にある場合に行ヘッダーを描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="rowHeaderSelected" value="ui-igspreadsheet-rowheader-selected">
       <en>Get the class whose style information is used to render the row headers when the row is selected.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>行が選択されている場合に行ヘッダーを描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="rowHeaderSelectedCells" value="ui-igspreadsheet-rowheader-selectedcells">
       <en>Get the class whose style information is used to render the row headers when some cells within the row are selected.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>行で複数のセルが選択されている場合に行ヘッダーを描画するために使用されるスタイル情報のクラスを取得します。</ja>
     </class>
     <class name="rowSplitter" value="ui-igspreadsheet-rowsplitter">
       <en>Get the class applied to the horizontal splitter bar that is shown when the worksheet is split vertically.</en>
@@ -489,99 +457,67 @@
     </class>
     <class name="scrollBarArrowDown" value="ui-igspreadsheet-scrollbar-button-down">
       <en>Get the class applied to the down scrollbar arrow.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>下スクロールバーの矢印に適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollBarArrowLeft" value="ui-igspreadsheet-scrollbar-button-left">
       <en>Get the class applied to the left scrollbar arrow.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>左スクロールバーの矢印に適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollBarArrowRight" value="ui-igspreadsheet-scrollbar-button-right">
       <en>Get the class applied to the right scrollbar arrow.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>右スクロールバーの矢印に適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollBarArrowUp" value="ui-igspreadsheet-scrollbar-button-up">
       <en>Get the class applied to the up scrollbar arrow.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>上スクロールバーの矢印に適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollBarHorizontal" value="ui-igspreadsheet-scrollbar-horizontal">
       <en>Get the class applied to the horizontal scrollbar.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>水平スクロールバーに適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollBarThumbHorizontal" value="ui-igspreadsheet-scrollbar-thumb-horizontal">
       <en>Get the class applied to the thumb on the vertical scrollbar.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>垂直スクロールバーのつまみに適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollBarThumbVertical" value="ui-igspreadsheet-scrollbar-thumb-vertical">
       <en>Get the class applied to the thumb on the horizontal scrollbar.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>水平スクロールバーのつまみに適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollBarTrackDown" value="ui-igspreadsheet-scrollbar-track-down">
       <en>Get the class applied to the track between the up button and the scrollbar thumb.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>上ボタンおよびスクロールバーつまみの間にあるトラックに適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollBarTrackLeft" value="ui-igspreadsheet-scrollbar-track-left">
       <en>Get the class applied to the track between the left button and the scrollbar thumb.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>左ボタンおよびスクロールバーつまみの間にあるトラックに適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollBarTrackRight" value="ui-igspreadsheet-scrollbar-track-right">
       <en>Get the class applied to the track between the right button and the scrollbar thumb.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>右ボタンおよびスクロールバーつまみの間にあるトラックに適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollBarTrackUp" value="ui-igspreadsheet-scrollbar-track-up">
       <en>Get the class applied to the track between the up button and the scrollbar thumb.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>上ボタンおよびスクロールバーつまみの間にあるトラックに適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollBarVertical" value="ui-igspreadsheet-scrollbar-vertical">
       <en>Get the class applied to the vertical scrollbar.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>垂直スクロールバーに適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollFirstTabButton" value="ui-igspreadsheet-scrollfirsttab">
       <en>Get the class applied to the tab item area button that is used to scroll to the first tab.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>最初のタブにスクロールするために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollLastTabButton" value="ui-igspreadsheet-scrolllasttab">
       <en>Get the class applied to the tab item area button that is used to scroll to the last tab.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>最後のタブにスクロールするために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollNextTabButton" value="ui-igspreadsheet-scrollnexttab">
       <en>Get the class applied to the tab item area button that is used to scroll to the next tab.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>次のタブにスクロールするために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</ja>
     </class>
     <class name="scrollPreviousTabButton" value="ui-igspreadsheet-scrollprevioustab">
       <en>Get the class applied to the tab item area button that is used to scroll to the previous tab.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>以前のタブにスクロールするために使用されるタブ項目領域ボタンに適用されるクラスを取得します。</ja>
     </class>
     <class name="selectAll" value="ui-igspreadsheet-selectall">
       <en>Get the class applied to the select all button at the intersection between the row and column header areas.</en>
@@ -609,9 +545,7 @@
     </class>
     <class name="tabDropIndicator" value="ui-igspreadsheet-tabdropindicator">
       <en>Get the class applied to the element displayed during the dragging of a tab to indicate the new position.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>新しい位置を示すためにタブのドラッグで表示される要素に適用されるクラスを取得します。</ja>
     </class>
     <class name="tabItem" value="ui-igspreadsheet-tabitem">
       <en>Get the class applied to the element that represents the tab for a worksheet.</en>
@@ -619,9 +553,7 @@
     </class>
     <class name="tabItemActive" value="ui-igspreadsheet-tabitem-active">
       <en>Get the class applied to the element that represents the active tab for a worksheet.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>ワークシートのアクティブなタブを表す要素に適用されるクラスを取得します。</ja>
     </class>
     <class name="tabItemArea" value="ui-igspreadsheet-tabitemarea">
       <en>Get the class applied to the element where the tab buttons and items are rendered.</en>
@@ -629,33 +561,23 @@
     </class>
     <class name="tabItemContent" value="ui-igspreadsheet-tabitemcontent">
       <en>Get the class applied to the element that contains the content for the tab for a worksheet.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>ワークシートのタブのコンテンツを含む要素に適用されるクラスを取得します。</ja>
     </class>
     <class name="tabItemDark" value="ui-igspreadsheet-tabitem-dark">
       <en>Get the class applied to the element that contains the content for the tab for a worksheet when the assigned color is calculated to be a dark color.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>割り当てられた色がダーク色として計算される場合にワークシートのタブのコンテンツを含む要素に適用されるクラスを取得します。</ja>
     </class>
     <class name="tabItemLight" value="ui-igspreadsheet-tabitem-light">
       <en>Get the class applied to the element that contains the content for the tab for a worksheet when the assigned color is calculated to be a light color.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>割り当てられた色がライト色として計算される場合にワークシートのタブのコンテンツを含む要素に適用されるクラスを取得します。</ja>
     </class>
     <class name="tabItemProtected" value="ui-igspreadsheet-tabitem-protected">
       <en>Get the class added to element that represents the tab for a protected worksheet.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>保護されるワークシートのタブを表す要素に追加されるクラスを取得します。</ja>
     </class>
     <class name="tabItemSelected" value="ui-igspreadsheet-tabitem-selected">
       <en>Get the class applied to the element that represents a worksheet tab when it is selected but is not active.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>選択されているがアクティブではないワークシート タブを表す要素に適用されるクラスを取得します。</ja>
     </class>
     <class name="tooltip" value="ui-igspreadsheet-tooltip ui-widget-content ui-corner-all">
       <en>Get the class applied to the spreadsheet's tooltip.</en>
@@ -663,7 +585,7 @@
     </class>
     <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">
       <en>Get the class applied to main element, shown when the spreadsheet is opened in a non HTML5 compatible browser.</en>
-      <ja />
+      <ja>スプレッドシートを HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラスを取得します。</ja>
     </class>
   </classes>
   <methods>

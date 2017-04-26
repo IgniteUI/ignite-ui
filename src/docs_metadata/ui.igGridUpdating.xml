@@ -1812,7 +1812,7 @@
     <event name="dataDirty" cancel="true">
       <description>
         <en>Event fired before the dataDirtyException is thrown. This can be controlled by the <![CDATA[<a href="ui.iggridupdating#options:enableDataDirtyException" target="_blank">enableDataDirtyException</a>]]> property. Any pending changes may be committed in the handler of this event in order to prevent dataDirtyException from being thrown.<![CDATA[<br/>]]>			Return false in order to prevent the exception.</en>
-        <ja>Event fired before the dataDirtyException is thrown. This can be controlled by the <![CDATA[<a href="ui.iggridupdating#options:enableDataDirtyException" target="_blank">enableDataDirtyException</a>]]> property. Any pending changes may be committed in the handler of this event in order to prevent dataDirtyException from being thrown.<![CDATA[<br/>]]>			Return false in order to prevent the exception.</ja>
+        <ja>dataDirtyException がスローされる前に発生するイベント。<![CDATA[<a href="ui.iggridupdating#options:enableDataDirtyException" target="_blank">enableDataDirtyException</a>]]> プロパティを使用して制御することができます。dataDirtyException をスローしないように、このイベントのハンドラーで保留中の変更をコミットできます。<![CDATA[<br/>]]>			例外を防ぐには false を返します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -1886,7 +1886,7 @@
     <event name="editCellEnded" cancel="false">
       <description>
         <en>Event fired after cell editing ends (including when row editing closes editing for a cell).</en>
-        <ja>Event fired after cell editing ends (including when row editing closes editing for a cell).</ja>
+        <ja>セルの編集が終了した後に発生されるイベント。セルの編集が行編集により終了した場合も含みます。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -1999,7 +1999,7 @@
               </eventType>
               <description>
                 <en>Check if the value is changed which will cause update in the data source. Can be manually set to false to prevent this update.</en>
-                <ja>Check if the value is changed which will cause update in the data source. Can be manually set to false to prevent this update.</ja>
+                <ja>データ ソースで更新を実行する値が変更されたかどうかを確認します。この更新を回避するには、手動的に false に設定できます。</ja>
               </description>
             </argument>
             <argument name="rowAdding">
@@ -2009,7 +2009,7 @@
               </eventType>
               <description>
                 <en>Check if the edit mode is for adding a new row.</en>
-                <ja>Check if the edit mode is for adding a new row.</ja>
+                <ja>編集モードが新しい行の追加かどうかを確認します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2060,7 +2060,7 @@
     <event name="editCellEnding" cancel="true">
       <description>
         <en>Event fired before cell editing ends (including when row editing closes editing for a cell).<![CDATA[<br/>]]>			Return false in order to prevent the grid from exiting edit mode (only functions if <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> is 'cell').</en>
-        <ja>Event fired before cell editing ends (including when row editing closes editing for a cell).<![CDATA[<br/>]]>			Return false in order to prevent the grid from exiting edit mode (only functions if <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> is 'cell').</ja>
+        <ja>セルの編集が終了する前に発生されるイベント。セルの編集が行編集により終了した場合も含みます。<![CDATA[<br/>]]>			<![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> が 'cell' の場合、グリッドで編集モードの終了を許可しないには、false を返します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -2183,7 +2183,7 @@
               </eventType>
               <description>
                 <en>Check if the edit mode is for adding a new row.</en>
-                <ja>Check if the edit mode is for adding a new row.</ja>
+                <ja>編集モードが新しい行の追加かどうかを確認します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2237,7 +2237,7 @@
     <event name="editCellStarted" cancel="false">
       <description>
         <en>Event fired after cell editing begins (including when row editing opens editing for a cell).</en>
-        <ja>Event fired after cell editing begins (including when row editing opens editing for a cell).</ja>
+        <ja>セルの編集が開始した後に発生されるイベント。セルの編集が行編集により開始した場合も含みます。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -2340,7 +2340,7 @@
               </eventType>
               <description>
                 <en>Checks if the edit mode is for adding a new row.</en>
-                <ja>Checks if the edit mode is for adding a new row.</ja>
+                <ja>編集モードが新しい行の追加かどうかを確認します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2387,7 +2387,7 @@
     <event name="editCellStarting" cancel="true">
       <description>
         <en>Event fired before cell editing begins (including when row editing opens editing for a cell).<![CDATA[<br/>]]>			Return false in order to cancel editing.</en>
-        <ja>Event fired before cell editing begins (including when row editing opens editing for a cell).<![CDATA[<br/>]]>			Return false in order to cancel editing.</ja>
+        <ja>セルの編集が開始する前に発生されるイベント。セルの編集が行編集により開始した場合も含みます。<![CDATA[<br/>]]>			編集をキャンセルするには、false を返します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -2490,7 +2490,7 @@
               </eventType>
               <description>
                 <en>Checks if the edit mode is for adding a new row.</en>
-                <ja>Checks if the edit mode is for adding a new row.</ja>
+                <ja>編集モードが新しい行の追加かどうかを確認します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2611,7 +2611,7 @@
               </eventType>
               <description>
                 <en>Check if the edit mode is for adding a new row.</en>
-                <ja>Check if the edit mode is for adding a new row.</ja>
+                <ja>編集モードが新しい行の追加かどうかを確認します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2729,7 +2729,7 @@
               </eventType>
               <description>
                 <en>Checks if the edit mode is for adding a new row.</en>
-                <ja>Checks if the edit mode is for adding a new row.</ja>
+                <ja>編集モードが新しい行の追加かどうかを確認します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2837,7 +2837,7 @@
               </eventType>
               <description>
                 <en>Checks if the edit mode is for adding a new row.</en>
-                <ja>Checks if the edit mode is for adding a new row.</ja>
+                <ja>編集モードが新しい行の追加かどうかを確認します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2873,7 +2873,7 @@
     <event name="editRowStarting" cancel="true">
       <description>
         <en>Event fired before row editing begins.<![CDATA[<br/>]]>			Return false in order to cancel editing.</en>
-        <ja>行の編集を開始する前に発生するイベント。<![CDATA[<br/>]]>			Return false in order to cancel editing.</ja>
+        <ja>行の編集を開始する前に発生するイベント。<![CDATA[<br/>]]>			編集をキャンセルするには、false を返します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -2936,7 +2936,7 @@
               </eventType>
               <description>
                 <en>Checks if the edit mode is for adding a new row.</en>
-                <ja>Checks if the edit mode is for adding a new row.</ja>
+                <ja>編集モードが新しい行の追加かどうかを確認します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2972,7 +2972,7 @@
     <event name="generatePrimaryKeyValue" cancel="false">
       <description>
         <en>Event fired before editing starts for adding a new row, when Updating generates an automatic primary key for it.</en>
-        <ja>Event fired before editing starts for adding a new row, when Updating generates an automatic primary key for it.</ja>
+        <ja>更新機能が新しい行に自動プライマリ キーを生成する際に新しい行の追加で編集が開始する前に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -3025,7 +3025,7 @@
               </eventType>
               <description>
                 <en>Gets the auto-generated primary key (the number of records in the data source + 1) or set a custom unique primary key for the new row.</en>
-                <ja>Gets the auto-generated primary key (the number of records in the data source + 1) or set a custom unique primary key for the new row.</ja>
+                <ja>自動生成されたプライマリ キー (データソースのレコード数 + 1) を取得するか、新しい行でカスタム一意のプライマリ キーを設定します。</ja>
               </description>
             </argument>
           </arguments>

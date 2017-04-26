@@ -1562,16 +1562,12 @@ var visualData = $(".selector").igPieChart("exportVisualData");
     <method name="getData">
       <description>
         <en>Returns data that the pie chart is bound to.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>円チャートにバインドされるデータを返します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <returns returnType="object">
         <en>			data source for the pie chart.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>円チャートのデータ ソース。</ja>
       </returns>
     </method>
     <method name="id">

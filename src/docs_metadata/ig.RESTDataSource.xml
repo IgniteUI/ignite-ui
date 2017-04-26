@@ -849,9 +849,7 @@
             <option name="groupRecordKey" type="string" defValue="__gbRecord">
               <description>
                 <en>The name of the property that determines whether a record from the group data view is a group record.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グループ データ ビューからのレコードがグループ レコードかどうかを決定するプロパティの名前。</ja>
               </description>
               <codeSamples>
                 <![CDATA[ 
@@ -867,9 +865,7 @@
             <option name="groupSummaryRecordKey" type="string" defValue="__gbSummaryRecord">
               <description>
                 <en>The name of the property that determines whether a record from the group data view is a summary group record.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グループ データ ビューからのレコードが集計グループ レコードかどうかを決定するプロパティの名前。</ja>
               </description>
               <codeSamples>
                 <![CDATA[ 
@@ -885,9 +881,7 @@
             <option name="summaries" type="array" elementType="object" defValue="[]">
               <description>
                 <en>Array of objects containing the summaries for each field.<![CDATA[<br/>]]>				Each summary object has the following format { field:"fieldName", summaryFunctions: [] }, where the summaryFunctions arrays can contain either a summary name (avg, sum, count etc.) or a custom function for caclulating a custom summary.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>各フィールドの集計を含むオブジェクトの配列。<![CDATA[<br/>]]>				各集計オブジェクトに次の形式があります。{ field:"fieldName", summaryFunctions: [] }。summaryFunctions 配列が集計名 (avg、sum、count など) を含む、またはカスタム集計を計算するためのカスタム関数を含みます。</ja>
               </description>
               <codeSamples>
                 <![CDATA[ 
@@ -3142,7 +3136,7 @@
     <method name="filter" inherited="true">
       <description>
         <en>Filters the data source locally. Remote filtering can be performed by just calling dataBind() and<![CDATA[<br/>]]>			setting the settings.filtering.expressions. The result (filtered data) can be obtained by calling dataView()<![CDATA[<br/>]]>			example: [{fieldName : "firstName", expr: "abc", cond: "StartsWith"}, {fieldName : "lastName"}]<![CDATA[<br/>]]>			example 2: [{fieldIndex : 1} , {fieldIndex : 2, expr: "a", cond : "contains"}]<![CDATA[<br/>]]>			example 3: [{filterAllFields: true, expr: "abc", fields: [name: "Description", type: "string"]}]<![CDATA[<br/>]]>			expr is the filter expression text , such as "abc", or a regular expression such as *test*<![CDATA[<br/>]]>			cond is the filtering condition such as startsWith, endsWith, contains, equals, doesNotEqual, doesNotContain<![CDATA[<br/>]]>			if expr is detected to be a regular expression, the "cond" part is skipped.<![CDATA[<br/>]]>			To <![CDATA[<a href="ig.datasource#methods:filterByText" target="_blank">filter by text</a>]]> "fieldExpressions" should have only one object with the following schema:.</en>
-        <ja>データ ソースをローカルでフィルタリングします。リモートのフィルタリングは、dataBind() を呼び出し、settings.filtering.expressions を設定するだけで実行できます。結果 (フィルタリングされたデータ) を取得するには、dataView() を呼び出します。<![CDATA[<br/>]]>例: [{fieldName : "firstName", expr: "abc", cond: "StartsWith"}, {fieldName : "lastName"}]。<![CDATA[<br/>]]>例 2: [{fieldIndex : 1} , {fieldIndex : 2, expr: "a", cond : "contains"}]。<![CDATA[<br/>]]>			例 3: [{filterAllFields: true, expr: "abc", fields: [name: "Description", type: "string"]}]<![CDATA[<br/>]]>expr は、"abc" などのフィルター用の式テキストまたは *test* などの正規表現です。<![CDATA[<br/>]]>cond は、startsWith、endsWith、contains、equals、doesNotEqual、doesNotContain などのフィルタリング条件です。<![CDATA[<br/>]]>expr が正規表現であることを検出すると、"cond" の部分は無視されます。<![CDATA[<br/>]]>			To <![CDATA[<a href="ig.datasource#methods:filterByText" target="_blank">filter by text</a>]]> "fieldExpressions" should have only one object with the following schema:.</ja>
+        <ja>データ ソースをローカルでフィルタリングします。リモートのフィルタリングは、dataBind() を呼び出し、settings.filtering.expressions を設定するだけで実行できます。結果 (フィルタリングされたデータ) を取得するには、dataView() を呼び出します。<![CDATA[<br/>]]>例: [{fieldName : "firstName", expr: "abc", cond: "StartsWith"}, {fieldName : "lastName"}]。<![CDATA[<br/>]]>例 2: [{fieldIndex : 1} , {fieldIndex : 2, expr: "a", cond : "contains"}]。<![CDATA[<br/>]]>			例 3: [{filterAllFields: true, expr: "abc", fields: [name: "Description", type: "string"]}]<![CDATA[<br/>]]>expr は、"abc" などのフィルター用の式テキストまたは *test* などの正規表現です。<![CDATA[<br/>]]>cond は、startsWith、endsWith、contains、equals、doesNotEqual、doesNotContain などのフィルタリング条件です。<![CDATA[<br/>]]>expr が正規表現であることを検出すると、"cond" の部分は無視されます。<![CDATA[<br/>]]>			<![CDATA[<a href="ig.datasource#methods:filterByText" target="_blank">テキストによってフィルターする</a>]]>には、"fieldExpressions" に以下のスキーマを持つ単一のオブジェクトが必要です。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				ds = new $.ig.RESTDataSource({
@@ -3175,9 +3169,7 @@
     <method name="filterByText" inherited="true">
       <description>
         <en>Filters the data source locally by text. If "fields" parameter is set search is performed only in the listed fields otherwise all fields are searched.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>データ ソースをテキストによってローカルでフィルタリングします。"fields" パラメーターが設定される場合、検索がリストされているフィールドのみで実行されます。それ以外の場合、すべてのフィールドが検索されます。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -3205,15 +3197,11 @@
       </codeSamples>
       <param name="expression" type="string" optional="false">
         <en>			a text to search for. Multiple search texts should be separated by space. When multiple search texts are provided all of them should be presented in the search fields (bool logic "and" is applied).</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>検索するテキスト。複数の検索テキストはスペースで区切ります。複数の検索テキストが提供されている場合、検索フィールドですべてのテキストが必要です (ブール AND ロジックを適用)。</ja>
       </param>
       <param name="fields" type="array" optional="true">
         <en>			an array of fields that will be searched.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>検索するフィールドの配列。</ja>
       </param>
     </method>
     <method name="filteredData" inherited="true">

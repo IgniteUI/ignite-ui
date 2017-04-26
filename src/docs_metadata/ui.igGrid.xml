@@ -530,25 +530,19 @@
             <choice name="local" type="string">
               <description>
                 <en>The dates for this column will be rendered in the client's local timezone.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>この列の日付がクライアントのローカル タイムゾーンで描画されます。</ja>
               </description>
             </choice>
             <choice name="utc" type="string">
               <description>
                 <en>The dates for this column will be rendered in their UTC representation.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>この列の日付が UTC 表記で描画されます。</ja>
               </description>
             </choice>
           </choices>
           <description>
             <en>Determines the way in which dates will be displayed in the grid for this column.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>グリッドのこの列で日付が表示される方法を決定します。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -2392,9 +2386,7 @@
     <event name="captionRendered" cancel="false">
       <description>
         <en>Event fired after the caption has been rendered.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>キャプションが描画された後に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -2404,9 +2396,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -2429,9 +2419,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="captionContainer">
@@ -2441,9 +2429,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the caption container.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>キャプション コンテナーへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2466,9 +2452,7 @@
     <event name="captionRendering" cancel="true">
       <description>
         <en>Event fired before the caption starts its rendering.<![CDATA[<br/>]]>			Return false in order to cancel caption rendering.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>キャプションが描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			キャプションの描画をキャンセルするには、false を返します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -2478,9 +2462,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -2503,9 +2485,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>

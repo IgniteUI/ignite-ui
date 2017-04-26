@@ -1638,18 +1638,16 @@ var chart = $(".selector").igDoughnutChart("chart");
     <method name="getData">
       <description>
         <en>Returns data source of the series.</en>
-        <ja>チャートに使用される実際のデータへの参照を取得します。</ja>
+        <ja>シリーズのデータ ソースを返します。</ja>
       </description>
       <codeSamples><![CDATA[ var data = $(".selector").igDoughnutChart("getData"); ]]></codeSamples>
       <param name="series" type="string" optional="false">
         <en>				Optional. The series name. If not provided an array of series data sources is returned.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>オプション。シリーズ名。提供されていない場合、シリーズのデータ ソースの配列が返されます。</ja>
       </param>
       <returns returnType="object">
         <en>				Data source for the specified series or array of all series sources if the parameter is omitted.</en>
-        <ja>				null またはデータへの参照を返します。</ja>
+        <ja>				指定したシリーズのデータ ソース、またはパラメーターが提供されていない場合にすべてのシリーズ ソースの配列。</ja>
       </returns>
     </method>
     <method name="getDataItem" inherited="true">

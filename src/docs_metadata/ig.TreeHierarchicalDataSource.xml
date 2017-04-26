@@ -829,9 +829,7 @@
             <option name="groupRecordKey" type="string" defValue="__gbRecord">
               <description>
                 <en>The name of the property that determines whether a record from the group data view is a group record.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グループ データ ビューからのレコードがグループ レコードかどうかを決定するプロパティの名前。</ja>
               </description>
               <codeSamples>
                 <![CDATA[ 
@@ -847,9 +845,7 @@
             <option name="groupSummaryRecordKey" type="string" defValue="__gbSummaryRecord">
               <description>
                 <en>The name of the property that determines whether a record from the group data view is a summary group record.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グループ データ ビューからのレコードが集計グループ レコードかどうかを決定するプロパティの名前。</ja>
               </description>
               <codeSamples>
                 <![CDATA[ 
@@ -865,9 +861,7 @@
             <option name="summaries" type="array" elementType="object" defValue="[]">
               <description>
                 <en>Array of objects containing the summaries for each field.<![CDATA[<br/>]]>				Each summary object has the following format { field:"fieldName", summaryFunctions: [] }, where the summaryFunctions arrays can contain either a summary name (avg, sum, count etc.) or a custom function for caclulating a custom summary.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>各フィールドの集計を含むオブジェクトの配列。<![CDATA[<br/>]]>				各集計オブジェクトに次の形式があります。{ field:"fieldName", summaryFunctions: [] }。summaryFunctions 配列が集計名 (avg、sum、count など) を含む、またはカスタム集計を計算するためのカスタム関数を含みます。</ja>
               </description>
               <codeSamples>
                 <![CDATA[ 
@@ -2088,9 +2082,7 @@
             <option name="dataLevelKey" type="string" defValue="__ig_options.dataLevel">
               <description>
                 <en>The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>階層のレベルを指定するプロパティの名前。デフォルト値は __ig_options.dataLevel です。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
@@ -2124,9 +2116,7 @@
             <option name="expandedKey" type="string" defValue="__ig_options.expanded">
               <description>
                 <en>The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>データ項目の展開状態を指定するプロパティの名前。デフォルト値は __ig_options.expanded です。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
@@ -2387,7 +2377,7 @@
             <option name="propertyDataLevel" type="string" defValue="null" deprecated="true">
               <description>
                 <en>*** IMPORTANT DEPRECATED *** Use the dataLevelKey option instead.<![CDATA[<br/>]]>				The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</en>
-                <ja>*** IMPORTANT DEPRECATED *** Use the dataLevelKey option instead.<![CDATA[<br/>]]>				階層のレベルを指定するプロパティの名前。デフォルト値は __ig_options.dataLevel です。</ja>
+                <ja>*** 重要: 非推奨オプション *** dataLevelKey オプションを代わりに使用してください。<![CDATA[<br/>]]>				階層のレベルを指定するプロパティの名前。デフォルト値は __ig_options.dataLevel です。</ja>
               </description>
               <codeSamples><![CDATA[ 
         var ds = new $.ig.TreeHierarchicalDataSource({
@@ -2401,7 +2391,7 @@
             <option name="propertyExpanded" type="string" defValue="null" deprecated="true">
               <description>
                 <en>*** IMPORTANT DEPRECATED *** Use the expandedKey option instead.<![CDATA[<br/>]]>				The name of the property that keeps track of the expansion state of a data item. Defaults to __ig_options.expanded.</en>
-                <ja>*** IMPORTANT DEPRECATED *** Use the expandedKey option instead.<![CDATA[<br/>]]>				データ項目の展開状態を指定するプロパティの名前。デフォルト値は __ig_options.expanded です。</ja>
+                <ja>*** 重要: 非推奨オプション *** expandedKey オプションを代わりに使用してください。<![CDATA[<br/>]]>				データ項目の展開状態を指定するプロパティの名前。デフォルト値は __ig_options.expanded です。</ja>
               </description>
               <codeSamples><![CDATA[ 
         var ds = new $.ig.TreeHierarchicalDataSource({
@@ -3295,9 +3285,7 @@
     <method name="filterByText" inherited="true">
       <description>
         <en>Filters the data source locally by text. If "fields" parameter is set search is performed only in the listed fields otherwise all fields are searched.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>データ ソースをテキストによってローカルでフィルタリングします。"fields" パラメーターが設定される場合、検索がリストされているフィールドのみで実行されます。それ以外の場合、すべてのフィールドが検索されます。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -3325,15 +3313,11 @@
       </codeSamples>
       <param name="expression" type="string" optional="false">
         <en>			a text to search for. Multiple search texts should be separated by space. When multiple search texts are provided all of them should be presented in the search fields (bool logic "and" is applied).</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>検索するテキスト。複数の検索テキストはスペースで区切ります。複数の検索テキストが提供されている場合、検索フィールドですべてのテキストが必要です (ブール AND ロジックを適用)。</ja>
       </param>
       <param name="fields" type="array" optional="true">
         <en>			an array of fields that will be searched.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>検索するフィールドの配列。</ja>
       </param>
     </method>
     <method name="filteredData" inherited="true">

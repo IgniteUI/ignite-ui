@@ -372,7 +372,7 @@
         <option name="groupSummaries" type="enumeration" elementType="object" defValue="[]">
           <description>
             <en>Enables/disables default summaries per group data island or specifies summaries that are general to all columns.</en>
-            <ja>Enables/disables default summaries per group data island or specifies summaries that are general to all columns.</ja>
+            <ja>グループのデータ アイランドごとにデフォルト集計を有効/無効にするか、すべての列に適用する集計を指定します。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 

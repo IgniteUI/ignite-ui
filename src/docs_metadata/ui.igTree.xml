@@ -3294,7 +3294,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the tree that performed the rendering.</en>
-                <ja>Gets a reference to the tree that performed the rendering.</ja>
+                <ja>描画を実行したツリーへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>

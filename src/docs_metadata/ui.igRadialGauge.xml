@@ -735,7 +735,7 @@
     <option name="needleBaseFeatureExtent" type="number" defValue="0">
       <description>
         <en>Gets or sets the extent of the feature which is closest to the base (e.g. a bulb) with a value from -1 to 1. Note: Only some needle shapes respect this property, namely: NeedleWithBulb, RectangleWithBulb, TrapezoidWithBulb, and TriangleWithBulb.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal radius of the gauge.</en>
-        <ja>0 から 1 の値でベース (bulb など) に最も近い機能の範囲を取得または設定します。注: このプロパティでは、一部の針の形のみ優先されます。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</ja>
+        <ja>0 から 1 の値でベース (bulb など) に最も近い機能の範囲を取得または設定します。注: このプロパティでは、一部の針の形 (NeedleWithBulb、RectangleWithBulb、TrapezoidWithBulb、および TriangleWithBulb) のみ優先されます。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</ja>
       </description>
       <codeSamples><![CDATA[ //Initialize
         $(".selector").igRadialGauge({
@@ -751,7 +751,7 @@
     <option name="needleBaseFeatureWidthRatio" type="number" defValue="0">
       <description>
         <en>Gets or sets the width of the needle at its feature which is closest to the base (e.g. a bulb) with a value from 0 to 1. Note: Only some needle shapes respect this property, namely: NeedleWithBulb, RectangleWithBulb, TrapezoidWithBulb, and TriangleWithBulb.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal radius of the gauge.</en>
-        <ja>0 から 1 の値でベース (bulb など) に最も近い機能で針の幅を取得または設定します。注: このプロパティでは、一部の針の形のみ優先されます。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</ja>
+        <ja>0 から 1 の値でベース (bulb など) に最も近い機能で針の幅を取得または設定します。注: このプロパティでは、一部の針の形 (NeedleWithBulb、RectangleWithBulb、TrapezoidWithBulb、および TriangleWithBulb) のみ優先されます。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</ja>
       </description>
       <codeSamples><![CDATA[ //Initialize
         $(".selector").igRadialGauge({

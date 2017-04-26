@@ -227,9 +227,7 @@
             <option name="formatter" type="object" defValue="">
               <description>
                 <en>ParamType="function" optional="true" formatter function which accepts three parameters: val - value of the field; record - data source record; field - field definition; and return the formatted string. Formatter function is used when filtering by all fields.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>ParamType="function" optional="true" 3 つのパラメーターを受け付ける formatter 関数: val - フィールドの値; record - データ ソース レコード; field - フィールド定義; 書式設定された文字列を返します。formatter 関数は、すべてのフィールドでフィルターするときに使用されます。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>

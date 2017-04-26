@@ -990,9 +990,7 @@ $(".selector").igSparkline("option", "normalRangeVisibility", "visible");       
     <option name="pixelScalingRatio" type="number" defValue="0">
       <description>
         <en>Gets or sets the scaling value used to affect the pixel density of the control.<![CDATA[<br/>]]>	A higher scaling ratio will produce crisper visuals at the expense of memory.  Lower values will cause the control<![CDATA[<br/>]]>	to appear blurry.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>コントロールのピクセル密度に影響するために使用されるスケール値を取得または設定します。<![CDATA[<br/>]]>	より高いスケール比率はビジュアルを向上しますが、メモリの使用を増加します。より低い値はコントロールがぼやけます。</ja>
       </description>
       <codeSamples><![CDATA[ 
 // Initialize
