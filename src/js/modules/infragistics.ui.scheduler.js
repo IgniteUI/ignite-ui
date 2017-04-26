@@ -459,10 +459,14 @@
             appointmentDialogLocation: "ui-igscheduler-appointment-dialog-location",
         	/* Class applied to the appointment dialog from datepicker. Default value is 'ui-igscheduler-appointment-dialog-from-date'. */
             appointmentDialogFromDate: "ui-igscheduler-appointment-dialog-from-date",
+        	/* Class applied to the appointment dialog from datetime label. Default value is 'ui-igscheduler-appointment-dialog-from-date-time-label'.  */
+            appointmentDialogFromDateTimeLabel: "ui-igscheduler-appointment-dialog-from-date-time-label",
         	/* Class applied to the appointment dialog from timepicker. Default value is 'ui-igscheduler-appointment-dialog-from-time'. */
             appointmentDialogFromTime: "ui-igscheduler-appointment-dialog-from-time",
-        	/* Class applied to the appointment dialog to datepicker. Default value is 'ui-igscheduler-appointment-dialog-to-date'. */
+        	/* Class applied to the appointment dialog to datepicker. Default value is 'ui-igscheduler-appointment-dialog-to-date'. */			
             appointmentDialogToDate: "ui-igscheduler-appointment-dialog-to-date",
+        	/* Class applied to the appointment dialog to datetime label. Default value is 'ui-igscheduler-appointment-dialog-to-date-time-label'. */
+            appointmentDialogToDateTimeLabel: "ui-igscheduler-appointment-dialog-to-date-time-label",
         	/* Class applied to the appointment dialog to timepicker. Default value is 'ui-igscheduler-appointment-dialog-to-time'. */
             appointmentDialogToTime: "ui-igscheduler-appointment-dialog-to-time",
         	/* Class applied to the appointment dialog description editor. Default value is 'ui-igscheduler-appointment-dialog-description'. */
@@ -1559,7 +1563,6 @@
 				        self._triggerAppointmentDialogClosed(isAppointmentNew);
 				    },
 				    dragStart: function (event) {
-
 				    	// Prevent dragging of the dialog under mobile devices.
 				    	if (self.element.outerWidth() < self._options.mobileBreakpoint) {
 				    		event.preventDefault();
@@ -1602,9 +1605,10 @@
         _renderAppointmentDialogFromDateTime: function (container) {
             var self = this,
 				$fromContainer = $("<div></div>").addClass(this.css.sideBySideGroup),
-				$fromLabel = $("<label></label>").text($.ig.SchedulerLocale.locale.appointmentDialogFromLabel),
-                $fromLabelAndDateContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-                $timeContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+				$fromLabel = $("<label></label>").addClass(this.css.appointmentDialogFromDateTimeLabel)
+					.text($.ig.SchedulerLocale.locale.appointmentDialogFromLabel),
+                $fromDateContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+                $fromTimeContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				fromDateOptions, fromTimeOptions;
 
             this._options.$appointmentDialogFromDate = $("<input type='date' />")
@@ -1613,13 +1617,13 @@
             this._options.$appointmentDialogFromTime = $("<input type='date' />")
 				.addClass(this.css.appointmentDialogFromTime);
 
-            $fromLabelAndDateContainer.append($fromLabel)
-                .append(this._options.$appointmentDialogFromDate);
-            $timeContainer.append(this._options.$appointmentDialogFromTime);
+        	$fromDateContainer.append(this._options.$appointmentDialogFromDate);
+        	$fromTimeContainer.append(this._options.$appointmentDialogFromTime);
 
-            container.append($fromContainer
-				.append($fromLabelAndDateContainer)
-				.append($timeContainer));
+        	container.append($fromLabel)
+				.append($fromContainer
+					.append($fromDateContainer)
+					.append($fromTimeContainer));
 
             fromDateOptions = $.extend({}, {
                 valueChanged: function (evt, ui) {
@@ -1671,9 +1675,10 @@
         _renderAppointmentDialogToDateTime: function (container) {
             var self = this,
 				$toContainer = $("<div></div>").addClass(this.css.sideBySideGroup),
-				$toLabel = $("<label></label>").text($.ig.SchedulerLocale.locale.appointmentDialogToLabel),
-                $toLabelAndDateContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-                $timeContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+				$toLabel = $("<label></label>").addClass(this.css.appointmentDialogToDateTimeLabel)
+					.text($.ig.SchedulerLocale.locale.appointmentDialogToLabel),
+                $toDateContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+                $toTimeContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				toDateOptions, toTimeOptions;
 
             this._options.$appointmentDialogToDate = $("<input type='text' />")
@@ -1682,13 +1687,13 @@
             this._options.$appointmentDialogToTime = $("<input type='date' />")
 				.addClass(this.css.appointmentDialogToTime);
 
-            $toLabelAndDateContainer.append($toLabel)
-                .append(this._options.$appointmentDialogToDate);
-            $timeContainer.append(this._options.$appointmentDialogToTime);
+            $toDateContainer.append(this._options.$appointmentDialogToDate);
+            $toTimeContainer.append(this._options.$appointmentDialogToTime);
 
-            container.append($toContainer
-                 .append($toLabelAndDateContainer)
-                 .append($timeContainer));
+            container.append($toLabel)
+				.append($toContainer
+					.append($toDateContainer)
+					.append($toTimeContainer));
 
             toDateOptions = $.extend({}, {
                 valueChanged: function (evt, ui) {
