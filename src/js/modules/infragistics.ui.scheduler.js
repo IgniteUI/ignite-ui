@@ -987,13 +987,13 @@
                 $dayPopoverContainer: undefined,
                 $dayPopoverCreateButton: undefined,
                 appointmentDialogDatePickersOptions: {
-                    dateInputFormat: "dd/MM/yyyy",
-                    dateDisplayFormat: "dd/MM/yyyy"
+                    dateInputFormat: "date",
+                    dateDisplayFormat: "date"
                 },
                 appointmentDialogTimePickersOptions: {
                     buttonType: "spin",
-                    dateInputFormat: "hh:mm tt",
-                    dateDisplayFormat: "hh:mm tt"
+                    dateInputFormat: "time",
+                    dateDisplayFormat: "time"
                 },
                 appointmentDialogDefaultFromTimeHours: 9,
                 appointmentDialogDefaultToTimeHours: 18,
