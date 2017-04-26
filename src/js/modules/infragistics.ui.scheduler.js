@@ -1417,6 +1417,7 @@
                 this._options.currentAppointment = undefined;
                 this._clearAppointmentDialogData();
                 this._options.$appointmentDialog.dialog("option", "title", $.ig.SchedulerLocale.locale.createNewAppointmentDialogTitle);
+                this._updateAppointmentDialogTitleColor("");
                 this._options.$appointmentDialogSaveButton.hide();
                 this._options.$appointmentDialogCreateButton.show();
                 this._options.$appointmentDialog.dialog("open");
@@ -1424,7 +1425,7 @@
             }
         },
         _openAppointmentDialogForEditing: function () {
-            var appointment, fromDate, toDate, noCancel;
+            var appointment, fromDate, toDate, noCancel, resourceColor = null;
             if (this._options.$appointmentDialog === undefined) {
                 this._renderAppointmentDialog();
             }
@@ -1437,8 +1438,9 @@
                 this._options.$appointmentDialogLocation.igTextEditor("value", appointment.location());
 
                 if (appointment.resourceId() !== null) {
-                    this._options.$appointmentDialogColorPickerSplitButton.igColorPickerSplitButton("setColor",
-                    $.ig.ColorSchemeManager.prototype.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme[appointment.resourceId()]).fill());
+                	resourceColor = $.ig.ColorSchemeManager.prototype
+						.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme[appointment.resourceId()]).fill();
+                	this._options.$appointmentDialogColorPickerSplitButton.igColorPickerSplitButton("setColor", resourceColor);
                 }
 
                 fromDate = appointment.start();
@@ -1446,6 +1448,7 @@
                 this._setAppointmentDialogFromToDates(fromDate, toDate);
                 this._options.$appointmentDialogDescription.igTextEditor("value", appointment.description());
                 this._options.$appointmentDialog.dialog("option", "title", $.ig.SchedulerLocale.locale.editAppointmentDialogTitle);
+                this._updateAppointmentDialogTitleColor(resourceColor);
                 this._options.$appointmentDialogSaveButton.show();
                 this._options.$appointmentDialogCreateButton.hide();
                 this._options.$appointmentDialog.dialog("open");
@@ -1784,7 +1787,8 @@
                     label: "Appointment Color",
                 }],
                 hasDefaultIcon: false,
-                defaultItemName: "textColor"
+                defaultItemName: "textColor",
+                colorSelected: $.proxy(this._onAppointmentDialogColorSelected, this)
             };
 
             this._options.$appointmentDialogColorPickerSplitButton = $("<div></div>")
@@ -2008,6 +2012,25 @@
             this._options.currentAppointment = null;
             this._options.$deleteAppointmentDialog.dialog("close");
         },
+        _onAppointmentDialogColorSelected: function (event, ui) {
+        	this._updateAppointmentDialogTitleColor(ui.value);
+        },
+        _updateDeleteAppointmenDialogTitleColor: function (color) {
+        	this._updateDialogTitleColor(this._options.$deleteAppointmentDialog, color);
+        },
+        _updateAppointmentDialogTitleColor: function (color) {
+        	this._updateDialogTitleColor(this._options.$appointmentDialog, color);
+        },
+        _updateDialogTitleColor: function (dialogElement, color) {
+        	var titlebar = dialogElement.dialog("widget")
+				.find(".ui-dialog-titlebar");
+
+        	if (color) {
+        		titlebar.css("background-color", color);
+        	} else {
+        		titlebar.css("background-color", "");
+        	}
+        },
         _onDocumentClicked: function (event) {
             var $dayPopoverContainer = this._options.$dayPopoverContainer,
 				$appointmentPopoverContainer = this._options.$appointmentPopoverContainer;
@@ -2029,6 +2052,7 @@
             }
         },
         _onDeleteAppointmentClicked: function (event) {
+        	var resourceColor = null;
             event.preventDefault();
 
             if (this._options.$deleteAppointmentDialog === undefined) {
@@ -2036,6 +2060,13 @@
             }
 
             this._options.$appointmentPopover.igPopover("hide");
+            if (this._options.currentAppointment.resourceId() !== null) {
+            	resourceColor = $.ig.ColorSchemeManager.prototype
+					.getBackgroundBrush($.ig.scheduler.ScheduleResourceColorScheme[
+						this._options.currentAppointment.resourceId()]).fill();
+            }
+
+            this._updateDeleteAppointmenDialogTitleColor(resourceColor);
             this._options.$deleteAppointmentDialog.dialog("open");
         },
         _onOpenAppointmentClicked: function (event) {
