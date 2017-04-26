@@ -216,14 +216,14 @@
             var bindings = $(".selector").igListView("option", "bindings");
       ]]></codeSamples>
       <children>
-        <option name="countKey" type="string" defValue="count">
+        <option name="countKey" type="string" defValue="Count">
           <description>
             <en>Specifies the name of the data source property the value of which would be used as a count of the node.</en>
             <ja>その値がノードのカウントとして使用される、data source プロパティの名前を指定します。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="countXPath" type="string" defValue="@count">
+        <option name="countXPath" type="string" defValue="@Count">
           <description>
             <en>Specifies the XPath to the node count. Used in client-only binding directly to XML.</en>
             <ja>ノード カウントへの XPath を指定します。クライアントのみのXML への直接バインディングで使用されます。</ja>
@@ -232,82 +232,82 @@
         </option>
         <option name="customBindings" type="array" elementType="object" defValue="[]">
           <description>
-            <en>A list of objects of custom bindings.  This will bring in extra data to be used in item or details templates.<![CDATA[<br/>]]>					Each item should be an object with key/value pairs of 'fieldName', 'dataType', and 'format'.</en>
-            <ja>カスタム バインディングのオブジェクト リスト。これによって追加データが item または details テンプレートで使用されることになります。<![CDATA[<br/>]]>					各項目は、fieldName、dataType、および 'format' のキー/値のペアを含むオブジェクトになります。</ja>
+            <en>A list of objects of custom bindings.  This will bring in extra data to be used in item or details templates.<![CDATA[<br/>]]>					Each item should be an object with key/value pairs of "fieldName", "dataType", and "format".</en>
+            <ja>カスタム バインディングのオブジェクト リスト。これによって追加データが item または details テンプレートで使用されることになります。<![CDATA[<br/>]]>					各項目は、"fieldName"、"dataType"、および "format" のキー/値のペアを含むオブジェクトになります。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="descriptionKey" type="string" defValue="description">
+        <option name="descriptionKey" type="string" defValue="Description">
           <description>
             <en>Specifies the name of the data source property the value of which would be used as a count of the node.</en>
             <ja>その値がノードのカウントとして使用される、data source プロパティの名前を指定します。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="descriptionXPath" type="string" defValue="@description">
+        <option name="descriptionXPath" type="string" defValue="@Description">
           <description>
             <en>Specifies the XPath to the list item description Used in client-only binding directly to XML.</en>
             <ja>クライアントのみの XML への直接バインディングで使用されるリスト項目記述への XPath を指定します。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="detailsTitleKey" type="string" defValue="title">
+        <option name="detailsTitleKey" type="string" defValue="Title">
           <description>
             <en>Specifies the name of the data source property the value of which would be the Title of a sub page for a node.</en>
             <ja>その値がノードのサブ ページのタイトルになる、data source プロパティの名前を指定します。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="detailsTitleXPath" type="string" defValue="@title">
+        <option name="detailsTitleXPath" type="string" defValue="@Title">
           <description>
             <en>Specifies the XPath to the title attribute/node. Used in client-only binding directly to XML.</en>
             <ja>タイトル属性／ノードへの XPath を指定します。クライアントのみのXML への直接バインディングで使用されます。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="headerKey" type="string" defValue="header">
+        <option name="headerKey" type="string" defValue="Header">
           <description>
             <en>Specifies the name of the data source property the value of which would be used as a count of the node.</en>
             <ja>その値がノードのカウントとして使用される、data source プロパティの名前を指定します。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="headerXPath" type="string" defValue="@header">
+        <option name="headerXPath" type="string" defValue="@Header">
           <description>
             <en>Specifies the XPath to the list item header. Used in client-only binding directly to XML.</en>
             <ja>リスト項目ヘッダーへの XPath を指定します。クライアントのみのXML への直接バインディングで使用されます。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="imageUrlKey" type="string" defValue="imageurl">
+        <option name="imageUrlKey" type="string" defValue="ImageUrl">
           <description>
-            <en>Specifies the name of the data source property the value of which would be used as a URL <![CDATA[<br/>]]>								for the node image.</en>
+            <en>Specifies the name of the data source property the value of which would be used as a URL<![CDATA[<br/>]]>								for the node image.</en>
             <ja>データ ソース プロパティの名前を指定します。 <![CDATA[<br/>]]>								このプロパティの値が当該のノードの画像 URL として使用されることになります。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="imageUrlXPath" type="string" defValue="@imageurl">
+        <option name="imageUrlXPath" type="string" defValue="@ImageUrl">
           <description>
             <en>Specifies the XPath to the image URL attribute/node. Used in client-only binding directly to XML.</en>
             <ja>画像 URL 属性/ノードへの XPath を指定します。クライアントのみのXML への直接バインディングで使用されます。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="isDividerKey" type="string" defValue="isdivider">
+        <option name="isDividerKey" type="string" defValue="IsDivider">
           <description>
             <en>Specifies the name of the data source property which will be used to determine if an item represents a read-only list divider.</en>
             <ja>項目が読み取り専用のリスト ディバイダーを表すかどうかを決定するために使用される data source プロパティの名前を指定します。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="navigateUrlKey" type="string" defValue="navigateurl">
+        <option name="navigateUrlKey" type="string" defValue="NavigateUrl">
           <description>
-            <en>Specifies the name of the data source property the value of which would be used as an href <![CDATA[<br/>]]>								attribute for the node anchor.</en>
+            <en>Specifies the name of the data source property the value of which would be used as an href<![CDATA[<br/>]]>								attribute for the node anchor.</en>
             <ja>データ ソース プロパティの名前を指定します。 <![CDATA[<br/>]]>								このプロパティの値がノード アンカーの href 属性として使用されることになります。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="navigateUrlXPath" type="string" defValue="@navigateurl">
+        <option name="navigateUrlXPath" type="string" defValue="@NavigateUrl">
           <description>
             <en>Specifies the XPath to the navigate URL attribute/node. Used in client-only binding directly to XML.</en>
             <ja>ナビゲート URL 属性/ノードへの XPath を指定します。クライアントのみのXML への直接バインディングで使用されます。</ja>
@@ -321,14 +321,14 @@
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="textKey" type="string" defValue="text">
+        <option name="textKey" type="string" defValue="Text">
           <description>
             <en>Specifies the name of the data source property the value of which would be the node text.</en>
             <ja>その値がノード テキストになる、data source プロパティの名前を指定します。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
-        <option name="textXPath" type="string" defValue="@text">
+        <option name="textXPath" type="string" defValue="@Text">
           <description>
             <en>Specifies the XPath to the text attribute/node. Used in client-only binding directly to XML.</en>
             <ja>テキスト属性/ノードへの XPath を指定します。クライアントのみのXML への直接バインディングで使用されます。</ja>
@@ -537,8 +537,8 @@
     </option>
     <option name="itemTheme" type="string" defValue="null">
       <description>
-        <en>The swatch applied to list items.  If null, it is determined from the parent(s) or defaults to 'c'.</en>
-        <ja>リスト項目に適用される見本。null の場合、親から決定されるか、'c' はデフォルト値です。</ja>
+        <en>The swatch applied to list items.  If null, it is determined from the parent(s) or defaults to "c".</en>
+        <ja>リスト項目に適用される見本。null の場合、親から決定されるか、"c" はデフォルト値です。</ja>
       </description>
       <codeSamples><![CDATA[ 
             //Initialize
@@ -664,8 +664,8 @@
     </option>
     <option name="searchTrayExpandLabel" type="string" defValue="null">
       <description>
-        <en>The text displayed in the search tray footer when it is collapsed and all the states are default.  <![CDATA[<br/>]]>				If null, uses $.ig.mobileListView.locale.searchTrayExpandLabel.</en>
-        <ja>縮小されてすべての状態がデフォルトの時に検索トレイのフッターに表示されるテキスト。  <![CDATA[<br/>]]>				null の場合、$.ig.mobileListView.locale.searchTrayExpandLabel を使用します。</ja>
+        <en>The text displayed in the search tray footer when it is collapsed and all the states are default.<![CDATA[<br/>]]>				If null, uses $.ig.mobileListView.locale.searchTrayExpandLabel.</en>
+        <ja>縮小されてすべての状態がデフォルトの時に検索トレイのフッターに表示されるテキスト。<![CDATA[<br/>]]>				null の場合、$.ig.mobileListView.locale.searchTrayExpandLabel を使用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
             //Initialize
@@ -969,7 +969,7 @@
     </event>
     <event name="requestError" cancel="false">
       <description>
-        <en>Event fired if there is an error in the request, when the list is doing a remote operation,<![CDATA[<br/>]]>				such as data binding, load on demand, sorting, etc. <![CDATA[<br/>]]>				use ui.owner to get a reference to the igList<![CDATA[<br/>]]>				use ui.message to get the error message coming from the server.</en>
+        <en>Event fired if there is an error in the request, when the list is doing a remote operation,<![CDATA[<br/>]]>				such as data binding, load on demand, sorting, etc.<![CDATA[<br/>]]>				use ui.owner to get a reference to the igList<![CDATA[<br/>]]>				use ui.message to get the error message coming from the server.</en>
         <ja>リストがリモート操作 (データのバインディング、ロードオンデマンド、並べ替えなど) をしている時に、<![CDATA[<br/>]]>				リクエストにエラーがある場合に発生するイベント。 <![CDATA[<br/>]]>				ui.owner を使用して igList への参照を取得します。<![CDATA[<br/>]]>				ui.message を使用して、サーバーからのエラー メッセージを取得します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -1011,7 +1011,7 @@
     </event>
     <event name="subPageCreated" cancel="false">
       <description>
-        <en>Event fired after page when child list and/or details is created.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList that made a sub page.<![CDATA[<br/>]]>			Use ui.subPage to get refrerence to the new 'Page' object that will be navigated to.</en>
+        <en>Event fired after page when child list and/or details is created.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList that made a sub page.<![CDATA[<br/>]]>			Use ui.subPage to get refrerence to the new "Page" object that will be navigated to.</en>
         <ja>イベントは、子リストおよび/または詳細が作成されるときにページの後で発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、サブ ページを作成した igList への参照を取得します。<![CDATA[<br/>]]>			ui.subPage を使用して、ナビゲーションされる新しい Page オブジェクトへの参照を取得します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -1176,8 +1176,8 @@
       var container = $(".selector").igListView("container");
       ]]></codeSamples>
       <returns returnType="domelement">
-        <en>				.</en>
-        <ja>				.</ja>
+        <en>.</en>
+        <ja></ja>
       </returns>
     </method>
     <method name="dataBind">

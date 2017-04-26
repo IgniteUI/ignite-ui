@@ -218,7 +218,7 @@
         </option>
       </children>
     </option>
-    <option name="defaultChildrenDataProperty" type="string" defValue="children">
+    <option name="defaultChildrenDataProperty" type="string" defValue="Children">
       <description>
         <en>Specifies the default property in the response where children will be located.</en>
         <ja>子供が位置する応答内にデフォルトのプロパティを指定します。</ja>
@@ -248,7 +248,7 @@
             var bindDepth = $(".selector").igListView("option", "initialDataBindDepth");
       ]]></codeSamples>
     </option>
-    <option name="initSelector" type="string" defValue=":jqmdata(role=iglistview)">
+    <option name="initSelector" type="string" defValue=":jqmData(role=iglistview)">
       <description>
         <en>The selector to use by default to find html elements that should be transformed into this widget.</en>
         <ja>このウィジェットに変換される html 要素を見つけるためにデフォルトで使用されるセレクターです。</ja>
@@ -297,7 +297,7 @@
   <events>
     <event name="childrenPopulated" cancel="false">
       <description>
-        <en>Event which is fired when children have been populated (Load on demand) <![CDATA[<br/>]]>				use args.owner to access the hierarchical list object<![CDATA[<br/>]]>				use args.parentitem to access the li element for the item that was populated<![CDATA[<br/>]]>				use args.id to get the data ID of the list item.</en>
+        <en>Event which is fired when children have been populated (Load on demand)<![CDATA[<br/>]]>				use args.owner to access the hierarchical list object<![CDATA[<br/>]]>				use args.parentitem to access the li element for the item that was populated<![CDATA[<br/>]]>				use args.id to get the data ID of the list item.</en>
         <ja>子が生成されたときに発生するイベント (要求に応じて読み込み)。 <![CDATA[<br/>]]>				args.owner を使用して、階層型リスト オブジェクトにアクセスします。<![CDATA[<br/>]]>				args.parentItem を使用して、生成された項目の li 要素にアクセスします。<![CDATA[<br/>]]>				args.id を使用して、リスト項目のデータ ID を取得します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -343,8 +343,8 @@
   <methods>
     <method name="dataBind">
       <description>
-        <en>Data binds the hierarchical list. No child lists will be created or rendered by default, unless there is initialExpandDepth &gt;= 0 set.</en>
-        <ja>階層型リストをデータ バインドします。initialExpandDepth &gt;= 0 が設定されていない場合は、デフォルトでは子リストは作成または描画されません。</ja>
+        <en>Data binds the hierarchical list. No child lists will be created or rendered by default, unless there is initialExpandDepth &amp;gt;= 0 set.</en>
+        <ja>階層型リストをデータ バインドします。initialExpandDepth &amp;gt;= 0 が設定されていない場合は、デフォルトでは子リストは作成または描画されません。</ja>
       </description>
       <codeSamples><![CDATA[ 
         $(".selector").igListView("dataBind");

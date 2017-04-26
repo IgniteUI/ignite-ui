@@ -156,7 +156,7 @@
       <choices>
         <choice name="true" type="bool">
           <description>
-            <en>Enables filtering case sensitivity .</en>
+            <en>Enables filtering case sensitivity.</en>
             <ja>フィルタリングの大文字と小文字の区別を有効にします。</ja>
           </description>
         </choice>
@@ -438,7 +438,7 @@
             var filteredFields = $(".selector").igListViewFiltering("option", "filteredFields");
           ]]></codeSamples>
         </option>
-        <option name="logic" type="enumeration" defValue="and">
+        <option name="logic" type="enumeration" defValue="AND">
           <choices>
             <choice name="AND" type="string">
               <description>
@@ -454,7 +454,7 @@
             </choice>
           </choices>
           <description>
-            <en>Whether to use boolean AND or OR if there are multiple fields to filter by .</en>
+            <en>Whether to use boolean AND or OR if there are multiple fields to filter by.</en>
             <ja>フィルターする複数のフィールドがある場合、ブール AND または OR を使用するかどうか。</ja>
           </description>
           <codeSamples><![CDATA[ 
@@ -820,7 +820,7 @@
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
-            <option name="logic" type="enumeration" defValue="and">
+            <option name="logic" type="enumeration" defValue="AND">
               <choices>
                 <choice name="AND" type="string">
                   <description>
@@ -836,7 +836,7 @@
                 </choice>
               </choices>
               <description>
-                <en>Whether to use boolean AND or OR if there are multiple fields to filter by .</en>
+                <en>Whether to use boolean AND or OR if there are multiple fields to filter by.</en>
                 <ja>フィルターする複数のフィールドがある場合、ブール AND または OR を使用するかどうか。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
@@ -1730,11 +1730,11 @@
         $(".selector").igListViewFiltering("filter", [{fieldName:"CategoryName", searchValue: "Seafood", condition: "equals"}], "Filtering for category 'Seafood'");
       ]]></codeSamples>
       <param name="fieldExpressions" type="array" optional="false">
-        <en>			An array of field expression definitions where each object is key/value pairs expecting keys 'fieldName', 'searchValue', 'condition', and 'logic' (optional).</en>
-        <ja>			フィールド式定義の配列。各オブジェクトはキー/値ペアで、キーは 'fieldName'、'searchValue'、'condition'、および 'logic' (オプション) です。</ja>
+        <en>			An array of field expression definitions where each object is key/value pairs expecting keys "fieldName", "searchValue", "condition", and "logic" (optional).</en>
+        <ja>			フィールド式定義の配列。各オブジェクトはキー/値ペアで、キーは "fieldName"、"searchValue"、"condition"、および "logic" (オプション) です。</ja>
       </param>
       <param name="trayText" type="string" optional="false">
-        <en>The text to put in the search tray footer (if it exists).</en>
+        <en>			The text to put in the search tray footer (if it exists).</en>
         <ja>検索トレーのフッターに表示するテキスト。</ja>
       </param>
     </method>

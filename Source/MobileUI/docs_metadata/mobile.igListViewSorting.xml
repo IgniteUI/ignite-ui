@@ -1276,7 +1276,7 @@
         <ja>			方向が定義されていない場合、並べ替えた各フィールドで昇順または降順を使用するかどうか。</ja>
       </param>
       <param name="trayText" type="string" optional="false">
-        <en>The text to put in the search tray footer (if it exists) .</en>
+        <en>The text to put in the search tray footer (if it exists).</en>
         <ja>検索トレーのフッターに表示するテキスト。</ja>
       </param>
       <param name="groupComparerFunction" type="function" optional="false">

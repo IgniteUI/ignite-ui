@@ -139,8 +139,8 @@
         </option>
         <option name="locale" type="string" defValue="null">
           <description>
-            <en>Two letter code for current locale. Defaults to 'en'.</en>
-            <ja>現在のロケールの 2 つのレター コード。デフォルトは 'en' です。</ja>
+            <en>Two letter code for current locale. Defaults to "en".</en>
+            <ja>現在のロケールの 2 つのレター コード。デフォルトは "en" です。</ja>
           </description>
           <codeSamples><![CDATA[ 
             // Initialize
@@ -187,8 +187,8 @@
         </option>
         <option name="regional" type="string" defValue="null">
           <description>
-            <en>Regional code. Can be two or five characters long ('en', 'en-GB'). Defaults to 'en'.</en>
-            <ja>領域コード。2 文字長または 5 文字長にすることができます ('en'、'en-GB')。デフォルトは 'en' です。</ja>
+            <en>Regional code. Can be two or five characters long ("en", "en-GB"). Defaults to "en".</en>
+            <ja>領域コード。2 文字長または 5 文字長にすることができます ("en"、"en-GB")。デフォルトは "en" です。</ja>
           </description>
           <codeSamples><![CDATA[ 
             // Initialize
@@ -199,8 +199,8 @@
         </option>
         <option name="resources" type="string" defValue="null">
           <description>
-            <en>Comma separated list of resources to load. Ex: 'igTree,igVideoPlayer,igGrid.Paging'.<![CDATA[<br/>]]>		Modular widgets, such as igGrid, allow linking features with a '.' (dot). To load all modules of a widget use '*'. Ex: 'igGrid.*'.</en>
-            <ja>読み込むリソースのコンマで区切られたリスト。例: 'igTree,igVideoPlayer,igGrid.Paging'。<![CDATA[<br/>]]>		igGrid などのモジュラー ウィジェットは、'.'(ドット) で機能をリンクできます。ウィジェットのすべてのモジュールを読み込む場合、'*' 。例: igGrid.*。</ja>
+            <en>Comma separated list of resources to load. Ex: "igTree,igVideoPlayer,igGrid.Paging".<![CDATA[<br/>]]>		Modular widgets, such as igGrid, allow linking features with a "." (dot). To load all modules of a widget use "*". Ex: "igGrid.*".</en>
+            <ja>読み込むリソースのコンマで区切られたリスト。例: "igTree,igVideoPlayer,igGrid.Paging"。<![CDATA[<br/>]]>		igGrid などのモジュラー ウィジェットは、"."(ドット) で機能をリンクできます。ウィジェットのすべてのモジュールを読み込む場合、"*" 。例: "igGrid.*"。</ja>
           </description>
           <codeSamples><![CDATA[ 
             // Initialize
@@ -254,8 +254,8 @@
             );
       ]]></codeSamples>
       <param name="resources" type="string" optional="false">
-        <en>		Comma Comma separated list of resources to load. Ex: 'igTree,igVideoPlayer,igGrid.Paging'. Modular widgets, such as igGrid, allow linking features with a '.' (dot).</en>
-        <ja>		読み込むリソースのコンマで区切られたリスト。例: 'igTree,igVideoPlayer,igGrid.Paging'。igGrid などのモジュラー ウィジェットは、'.'(ドット) で機能をリンクできます。</ja>
+        <en>		Comma Comma separated list of resources to load. Ex: "igTree,igVideoPlayer,igGrid.Paging". Modular widgets, such as igGrid, allow linking features with a "." (dot).</en>
+        <ja>		読み込むリソースのコンマで区切られたリスト。例: "igTree,igVideoPlayer,igGrid.Paging"。igGrid などのモジュラー ウィジェットは、"."(ドット) で機能をリンクできます。</ja>
       </param>
       <param name="callback" type="function" optional="true">
         <en>		Call back function to be called when all resources are loaded and ready to be used.</en>

@@ -284,36 +284,36 @@
   </events>
   <classes>
     <class name="hovered" value="ui-igrating-hovered">
-      <en>Classes applied to the container of hover votes. Default value is 'ui-igrating-hovered'.</en>
-      <ja>ホバー状態の投票のコンテナーに適用されるクラス。デフォルト値は 'ui-igrating-hovered' です。</ja>
+      <en>Classes applied to the container of hover votes. Default value is "ui-igrating-hovered".</en>
+      <ja>ホバー状態の投票のコンテナーに適用されるクラス。デフォルト値は "ui-igrating-hovered" です。</ja>
     </class>
     <class name="normal" value="ui-igrating ui-state-default ui-widget-content">
-      <en>Classes applied to the DIV container element. Default value is 'ui-igrating ui-state-default ui-widget-content'.</en>
-      <ja>DIV コンテナー要素に適用されるクラス。デフォルト値は 'ui-igrating ui-state-default ui-widget-content' です。</ja>
+      <en>Classes applied to the DIV container element. Default value is "ui-igrating ui-state-default ui-widget-content".</en>
+      <ja>DIV コンテナー要素に適用されるクラス。デフォルト値は "ui-igrating ui-state-default ui-widget-content" です。</ja>
     </class>
     <class name="selected" value="ui-igrating-selected ui-state-highlight">
-      <en>Classes applied to the container of selected votes. Default value is 'ui-igrating-selected ui-state-highlight'.</en>
-      <ja>選択された状態の投票のコンテナーに適用されるクラス。デフォルト値は 'ui-igrating-selected ui-state-highlight' です。</ja>
+      <en>Classes applied to the container of selected votes. Default value is "ui-igrating-selected ui-state-highlight".</en>
+      <ja>選択された状態の投票のコンテナーに適用されるクラス。デフォルト値は "ui-igrating-selected ui-state-highlight" です。</ja>
     </class>
     <class name="vote" value="ui-igrating-vote ui-icon ui-icon-star">
-      <en>Classes applied to the SPAN element of a vote. Default value is 'ui-igrating-vote ui-icon ui-icon-star'.</en>
-      <ja>投票の SPAN 要素に適用されるクラス。デフォルト値は 'ui-igrating-vote ui-icon ui-icon-star' です。</ja>
+      <en>Classes applied to the SPAN element of a vote. Default value is "ui-igrating-vote ui-icon ui-icon-star".</en>
+      <ja>投票の SPAN 要素に適用されるクラス。デフォルト値は "ui-igrating-vote ui-icon ui-icon-star" です。</ja>
     </class>
     <class name="voteHover" value="ui-igrating-votehover">
-      <en>Class applied to the SPAN element of a vote in hovered state. Default value is 'ui-igrating-votehover'.</en>
-      <ja>ホバー状態の投票の SPAN 要素に適用されるクラス。デフォルト値は 'ui-igrating-votehover' です。</ja>
+      <en>Class applied to the SPAN element of a vote in hovered state. Default value is "ui-igrating-votehover".</en>
+      <ja>ホバー状態の投票の SPAN 要素に適用されるクラス。デフォルト値は "ui-igrating-votehover" です。</ja>
     </class>
     <class name="voteReadOnly" value="ui-igrating-votereadonly">
-      <en>Classes applied to the SPAN element of a vote in readOnly state. Default value is 'ui-igrating-votereadonly'.</en>
-      <ja>readOnly 状態の投票の SPAN 要素に適用されるクラス。デフォルト値は 'ui-igrating-votereadonly' です。</ja>
+      <en>Classes applied to the SPAN element of a vote in readOnly state. Default value is "ui-igrating-votereadonly".</en>
+      <ja>readOnly 状態の投票の SPAN 要素に適用されるクラス。デフォルト値は "ui-igrating-votereadonly" です。</ja>
     </class>
     <class name="voteReadOnlySelected" value="ui-igrating-votereadonlyselected">
-      <en>Classes applied to the SPAN element of a vote in selected state when igRating is readOnly. Default value is 'ui-igrating-votereadonlyselected'.</en>
-      <ja>igRating が readOnly のときに選択状態の投票の SPAN 要素に適用されるクラス。デフォルト値は 'ui-igrating-votereadonlyselected' です。</ja>
+      <en>Classes applied to the SPAN element of a vote in selected state when igRating is readOnly. Default value is "ui-igrating-votereadonlyselected".</en>
+      <ja>igRating が readOnly のときに選択状態の投票の SPAN 要素に適用されるクラス。デフォルト値は "ui-igrating-votereadonlyselected" です。</ja>
     </class>
     <class name="voteSelected" value="ui-igrating-voteselected">
-      <en>Class applied to the SPAN element of a vote in selected state. Default value is 'ui-igrating-voteselected'.</en>
-      <ja>選択状態の投票の SPAN 要素に適用されるクラス。デフォルト値は 'ui-igrating-voteselected' です。</ja>
+      <en>Class applied to the SPAN element of a vote in selected state. Default value is "ui-igrating-voteselected".</en>
+      <ja>選択状態の投票の SPAN 要素に適用されるクラス。デフォルト値は "ui-igrating-voteselected" です。</ja>
     </class>
   </classes>
   <methods>
@@ -330,14 +330,18 @@
     </method>
     <method name="value">
       <description>
-        <en>Gets sets (selected) value.<![CDATA[<br/>]]>returnType="number|object" If parameter is not 'number', then current value rendered with selected css is returned. Otherwise, reference to igRating is returned.</en>
-        <ja>(選択された) 値を取得または設定します。<![CDATA[<br/>]]>returnType="number|object"。パラメーターが "number" でない場合、選択状態の CSS で描画される現在の値が返されます。それ以外の場合は、igRating への参照が返されます。</ja>
+        <en>Gets sets (selected) value.</en>
+        <ja>(選択された) 値を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ $(".selector").igRating("value"); ]]></codeSamples>
       <param name="val" type="number" optional="false">
         <en>			New value which is rendered with selected css.</en>
         <ja>			選択状態の CSS で描画される新しい値。</ja>
       </param>
+      <returns returnType="enumeration">
+        <en>Can return 'number|object'. 			If parameter is not "number", then current value rendered with selected css is returned. Otherwise, reference to igRating is returned.</en>
+        <ja>'number|object' を返します。 			パラメーターが "number" でない場合、選択状態の CSS で描画される現在の値が返されます。それ以外の場合は、igRating への参照が返されます。</ja>
+      </returns>
     </method>
   </methods>
 </widget>
