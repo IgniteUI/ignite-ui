@@ -1801,7 +1801,12 @@
 
             // Change popover direction
             this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.popover.igPopover("option", "direction", "right");
+
             this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.itemsList.parent().parent().addClass(this.css.colorPickerParent);
+            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.defaultButton.parent().on("mousedown",
+                $.proxy(this._onShowColorPickerClicked, this));
+
+            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.expandButton.hide();
 
             // Set colorPicker colors
             colors = [
@@ -1998,6 +2003,9 @@
                     required: true
                 }]
             })
+        },
+        _onShowColorPickerClicked: function () {
+            this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton.expand()
         },
         _onConfirmDeletingAppointmentClicked: function () {
         	var appointmentId = this._options.currentAppointment.id(),
