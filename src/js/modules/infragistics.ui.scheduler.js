@@ -1659,10 +1659,13 @@
                     }
 
                     self._setAppointmentDialogFromToDates(fromDate, toDate, false, true);
+                },
+                rendered: function (evt, ui) {
+                	self._overwriteSpinHandlers(ui.owner);
                 }
             }, this._options.appointmentDialogTimePickersOptions);
 
-            this._options.$appointmentDialogFromTime.igDateEditor(fromTimeOptions);
+        	this._options.$appointmentDialogFromTime.igDateEditor(fromTimeOptions);
         },
         _renderAppointmentDialogToDateTime: function (container) {
             var self = this,
@@ -1712,10 +1715,35 @@
                     }
 
                     self._setAppointmentDialogFromToDates(fromDate, toDate, false, false, false, true);
+                },
+                rendered: function (evt, ui) {
+                	self._overwriteSpinHandlers(ui.owner);
                 }
             }, this._options.appointmentDialogTimePickersOptions);
 
             this._options.$appointmentDialogToTime.igDateEditor(toTimeOptions);
+        },
+        _overwriteSpinHandlers: function (editor) {
+        	// This is an workaround for a missing functionality in the editor.
+        	// When the editor has it, these two functions can be removed.
+
+        	var self = this,
+				spinMinutesDelta = this._options.appointmentDialogSpinMinutesDelta,
+        		oldSpinEditMode, oldSpinDisplayMode;
+
+        	oldSpinEditMode = editor._spinEditMode;
+        	editor._spinEditMode = function (delta, userInteraction) {
+        		oldSpinEditMode.apply(editor, [
+					delta * self._getDelta(editor, spinMinutesDelta, delta),
+					userInteraction]);
+        	}
+        	oldSpinDisplayMode = editor._spinDisplayMode;
+        	editor._spinDisplayMode = function (delta, userInteraction) {
+        		oldSpinDisplayMode.apply(editor, [delta * spinMinutesDelta, userInteraction]);
+        	}
+        },
+        _getDelta: function (editor, delta, sign) {
+        	return (editor._getTimePosition().name === "minutes") ? delta : 1;
         },
         _renderAppointmentDialogOwner: function (container) {
             var $ownerContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
