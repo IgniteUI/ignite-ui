@@ -2514,7 +2514,7 @@
 				$grid.igGridGroupBy("groupByColumn", "State");
 				summaryRow = $("#grid tr[aria-label='summaryrow']").eq(0);
 
-				equal(summaryRow.find("td:first").attr("title"), "Summary for State: Alabama ", "The summary icon cell has proper title");
+				equal(summaryRow.find("td:first").attr("title"), "Summary for State: Alabama", "The summary icon cell has proper title");
 				equal(summaryRow.find("td[aria-describedby='grid_SalesEmployee']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
 				equal(summaryRow.find("td[aria-describedby='grid_State']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
 				equal(summaryRow.find("td[aria-describedby='grid_City']").text(), "Count = 25", "Default summaries for a string column are correctly applied");
@@ -2715,7 +2715,7 @@
 			$grid.igGridGroupBy("groupByColumn", "State");
 			summaryRow = $("#grid tr[aria-label='summaryrow']").eq(0);
 
-			equal(summaryRow.find("td:first").attr("title"), "Summary for State: Alabama ", "The summary icon cell has proper title");
+			equal(summaryRow.find("td:first").attr("title"), "Summary for State: Alabama", "The summary icon cell has proper title");
 			equal(summaryRow.find("td[aria-describedby='grid_SalesEmployee']").text(), "Count = 25", "Setting only name for a summary correctly display the default summary corresponding to that name");
 			equal(summaryRow.find("td[aria-describedby='grid_State']").text(), "Main level", "Setting summary function in the groupSummaries option on the main level correctly applies to the columns");
 			equal(summaryRow.find("td[aria-describedby='grid_City']").text(), "Main level", "Setting summary function in the groupSummaries option on the main level correctly applies to the columns");
@@ -2785,7 +2785,7 @@
 			$grid.igGridGroupBy("groupByColumn", "State");
 			summaryRow = $("#grid tr[aria-label='summaryrow']").eq(0);
 
-			equal(summaryRow.find("td:first").attr("title"), "Summary for State: Alabama ", "The summary icon cell has proper title");
+			equal(summaryRow.find("td:first").attr("title"), "Summary for State: Alabama", "The summary icon cell has proper title");
 			equal(summaryRow.find("td[aria-describedby='grid_SalesEmployee']").text(), "Count = 25", "Setting only name for a summary correctly display the default summary corresponding to that name");
 			equal(summaryRow.find("td[aria-describedby='grid_State']").text(), "Main level", "Setting summary function in the groupSummaries option on the main level correctly applies to the columns");
 			equal(summaryRow.find("td[aria-describedby='grid_City']").text(), "Main level", "Setting summary function in the groupSummaries option on the main level correctly applies to the columns");
@@ -2864,7 +2864,7 @@
 			$grid.igGridGroupBy("expand", "State:742743177:City:-1237578038");
 			summaryRow = $("#grid tr[aria-label='summaryrow']").eq(0);
 
-			equal(summaryRow.find("td:first").attr("title"), "Summary for City: Tuscaloosa ", "The summary icon cell has proper title");
+			equal(summaryRow.find("td:first").attr("title"), "Summary for City: Tuscaloosa", "The summary icon cell has proper title");
 			equal(summaryRow.find("td[aria-describedby='grid_SalesEmployee']").text(), "Count = 4", "Setting only name for a summary correctly display the default summary corresponding to that name");
 			equal(summaryRow.find("td[aria-describedby='grid_State']").text(), "Main level", "Setting summary function in the groupSummaries option on the main level correctly applies to the columns");
 			equal(summaryRow.find("td[aria-describedby='grid_City']").text(), "Main level", "Setting summary function in the groupSummaries option on the main level correctly applies to the columns");
@@ -2927,7 +2927,7 @@
 			var groupData = $grid.data("igGrid").dataSource.groupByData();
 			for (var i = 0; i < groupRows.length; i++) {
 				var grRow = groupRows[i];
-				var summaryRow = $grid.find("tr[data-id = '" + $(grRow).attr("data-id") + "_summary']").last();
+				var summaryRow = $grid.find("tr[data-id = '" + $(grRow).attr("data-id") + "_bottomSummary']").last();
 				equal(summaryRow.length, 1, "The group with id: " + $(grRow).attr("data-id") + " should have a summary row.");
 
 				var columnKey = $(grRow).attr("aria-describedby").split(id + "_")[1];
@@ -2948,14 +2948,14 @@
 
 
 			var grRowID = groupRows.first().attr("data-id");
-			var summaryRow = $grid.find("tr[data-id = '" + grRowID + "_summary']");
+			var summaryRow = $grid.find("tr[data-id = '" + grRowID + "_bottomSummary']");
 			equal(summaryRow.length, 1, "Summary row should be visible before related group is collapsed.");
 			//collapse first row
 
 			$grid.igGridGroupBy("collapse", grRowID);
 
 			//verify related summary row is not visible
-			summaryRow = $grid.find("tr[data-id = '" + grRowID + "_summary']");
+			summaryRow = $grid.find("tr[data-id = '" + grRowID + "_bottomSummary']");
 			equal(summaryRow.length, 0, "Summary row should not be visible.");
 			$grid.remove();
 		});
@@ -4519,7 +4519,7 @@
 			
 			equal(uiArgs.cellElement, summaryCell[0], "Tooltips should not show for summary row cells.");
 			equal(uiArgs.rowIndex, 491, "Tooltips should not show for summary row cells.");
-			equal(uiArgs.rowKey, "ExisitingCustomer:78_summary", "Tooltips should not show for summary row cells.");
+			equal(uiArgs.rowKey, "ExisitingCustomer:78_bottomSummary", "Tooltips should not show for summary row cells.");
 			equal(uiArgs.colIndex, 1, "Tooltips should not show for summary row cells.");
 			equal(uiArgs.colKey, "SalesEmployee", "Tooltips should not show for summary row cells.");
 			$grid.remove();
