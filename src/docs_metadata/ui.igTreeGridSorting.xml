@@ -432,17 +432,13 @@
             <choice name="asc" type="string">
               <description>
                 <en>The initial sort of the column data will be in ascending order.</en>
-                <ja>
-                列データの初期の並べ替えは昇順です。
-              </ja>
+                <ja>列データの初期の並べ替えは昇順です。</ja>
               </description>
             </choice>
             <choice name="desc" type="string">
               <description>
                 <en>The initial sort of the column data will be in descending order.</en>
-                <ja>
-                列データの初期の並べ替えは降順です。
-              </ja>
+                <ja>列データの初期の並べ替えは降順です。</ja>
               </description>
             </choice>
           </choices>
@@ -474,17 +470,13 @@
             <choice name="asc" type="string">
               <description>
                 <en>The first sort of the column data will be in ascending order.</en>
-                <ja>
-                列データの最初の並べ替えは昇順です。
-              </ja>
+                <ja>列データの最初の並べ替えは昇順です。</ja>
               </description>
             </choice>
             <choice name="desc" type="string">
               <description>
                 <en>The first sort of the column data will be in descending order.</en>
-                <ja>
-                列データの最初の並べ替えは降順です。
-              </ja>
+                <ja>列データの最初の並べ替えは降順です。</ja>
               </description>
             </choice>
           </choices>
@@ -636,17 +628,13 @@
         <choice name="ascending" type="string">
           <description>
             <en>The first sort of the column data will be in ascending order.</en>
-            <ja>
-            列データの最初の並べ替えは昇順です。
-          </ja>
+            <ja>列データの最初の並べ替えは昇順です。</ja>
           </description>
         </choice>
         <choice name="descending" type="string">
           <description>
             <en>The first sort of the column data will be in descending order.</en>
-            <ja>
-            列データの最初の並べ替えは降順です。
-          </ja>
+            <ja>列データの最初の並べ替えは降順です。</ja>
           </description>
         </choice>
       </choices>
@@ -1015,9 +1003,7 @@
         <choice name="single" type="string">
           <description>
             <en>Only a single column can be sorted. Previously sorted columns will not preserve their sorting upon sorting a new column.</en>
-            <ja>
-            単一の列のみを並べ替えます。新しい列を並べ替えると、以前に並べ替えた列の並べ替えが保持されていません。
-          </ja>
+            <ja>単一の列のみを並べ替えます。新しい列を並べ替えると、以前に並べ替えた列の並べ替えが保持されていません。</ja>
           </description>
         </choice>
         <choice name="multi" type="string">
@@ -1210,17 +1196,13 @@
         <choice name="remote" type="string">
           <description>
             <en>Sorting is performed remotely as a server-side operation.</en>
-            <ja>
-            並べ替えはサーバー側操作としてリモートで実行されます。
-          </ja>
+            <ja>並べ替えはサーバー側操作としてリモートで実行されます。</ja>
           </description>
         </choice>
         <choice name="local" type="string">
           <description>
             <en>Sorting is performed locally by the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> component.</en>
-            <ja>
-            並べ替えは <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> コンポーネントによってローカルで実行されます。
-          </ja>
+            <ja>並べ替えは <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> コンポーネントによってローカルで実行されます。</ja>
           </description>
         </choice>
       </choices>

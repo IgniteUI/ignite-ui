@@ -439,7 +439,7 @@
         <option name="filtering" type="object" defValue="{}">
           <description>
             <en>Settings related to built-in filtering functionality.</en>
-            <ja />
+            <ja>組み込みのフィルタリング機能に関連する設定。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				jsonDs = new $.ig.RemoteDataSource( {
@@ -455,7 +455,7 @@
             <option name="applyToAllData" type="bool" defValue="true">
               <description>
                 <en>If the type of paging/sorting/filtering is local and applyToAllData is true, filtering will be performed on the whole data source that's present locally, otherwise only on the current dataView. if type is remote, this setting doesn't have any effect.</en>
-                <ja />
+                <ja>ページング、並べ替え、またはフィルタリングのタイプがローカルの場合、applyToAllData が True であると、ローカルに存在するデータ ソース全体に対してフィルタリングが実行されます。そうでない場合は、現在の dataView に対してのみ実行されます。タイプがリモートの場合、この設定は効果がありません。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					jsonDs = new $.ig.RemoteDataSource( {
@@ -471,7 +471,7 @@
             <option name="caseSensitive" type="bool" defValue="false">
               <description>
                 <en>Enables or disables case sensitive filtering on the data. Works only for local filtering.</en>
-                <ja />
+                <ja>データの大文字と小文字を区別するフィルタリングを有効または無効にします。ローカルのフィルタリングでのみ使用できます。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					jsonDs = new $.ig.RemoteDataSource( {
@@ -487,7 +487,7 @@
             <option name="customConditions" type="object" defValue="null">
               <description>
                 <en>An object containing custom defined filtering conditions as objects.</en>
-                <ja />
+                <ja>定義されるカスタム フィルター条件をオブジェクトとして含むオブジェクト。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					jsonDs = new $.ig.DataSource( {
@@ -523,7 +523,7 @@
             <option name="customFunc" type="object" defValue="null">
               <description>
                 <en>Can point to either a string or a function object. The parameters that are passed are 1) the data array to be filtered, 2) the filtering expression definitions. Should return an array of the filtered data.</en>
-                <ja />
+                <ja>文字列または関数オブジェクトを指すことができます。渡されるパラメーターは、1) フィルタリングされるデータ配列、2) フィルタリングの式定義です。フィルターされたデータの配列を返します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var ds;
@@ -584,7 +584,7 @@
             <option name="defaultFields" type="array" elementType="object" defValue="[]">
               <description>
                 <en>Data will be initially filtered accordingly, directly after dataBind().</en>
-                <ja />
+                <ja>データは dataBind() のすぐ後で予めフィルターされます。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					$(window).load(function () {
@@ -620,7 +620,7 @@
             <option name="expressions" type="array" elementType="object" defValue="[]">
               <description>
                 <en>A list of expression objects, containing the following key-value pairs: fieldName, expression (search string), condition , and logic (AND/OR).</en>
-                <ja />
+                <ja>式オブジェクトのリスト。以下のキーと値のペアが含まれます: fieldName、式 (検索文字列)、条件、ロジック (AND/OR)。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
@@ -654,7 +654,7 @@
             <option name="exprString" type="string" defValue="">
               <description>
                 <en>An "SQL-like' encoded expressions string. Takes precedence over "expressions". Example: col2 &amp;gt; 100; col2 LIKE %test%.</en>
-                <ja />
+                <ja>SQL のようなエンコードされた式文字列。「expressions」より優先があります。例: col2 &amp;gt; 100; col2 LIKE %test%。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var render = function (success, error) {
@@ -698,7 +698,7 @@
             <option name="filterExprUrlKey" type="string" defValue="null">
               <description>
                 <en>Url key that will be encoded in the request if remote filtering is performed. Default value of null implies OData-style URL encoding. Please see <![CDATA[<a href="http://www.odata.org/developers/protocols/uri-conventions" target="_blank">http://www.odata.org/developers/protocols/uri-conventions</a>]]> for details.</en>
-                <ja />
+                <ja>リモート フィルタリングが実行される場合に、要求の中でエンコードされる URL キー。デフォルト null は OData スタイルの URL エンコードを意味します。詳細は <![CDATA[<a href="http://www.odata.org/developers/protocols/uri-conventions" target="_blank">http://www.odata.org/developers/protocols/uri-conventions</a>]]> を参照してください。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var render = function (success, error) {
@@ -747,7 +747,7 @@
             <option name="filterLogicUrlKey" type="string" defValue="filterLogic">
               <description>
                 <en>Url key that will be encoded in the request, specifying if the filtering logic will be AND or OR.</en>
-                <ja />
+                <ja>フィルタリング ロジックが AND か OR かどうかを示す、要求の中でエンコードされる URL キー。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var render = function (success, error) {
@@ -799,13 +799,13 @@
                 <choice name="remote" type="string">
                   <description>
                     <en>Parameters will be encoded and it's up to the backend to interpred them from the response.</en>
-                    <ja />
+                    <ja>パラメーターはエンコードされ、バックエンド次第で応答から解釈されます。</ja>
                   </description>
                 </choice>
                 <choice name="local" type="string">
                   <description>
                     <en>The data will be filtered automatically client-side.</en>
-                    <ja />
+                    <ja>データは自動的にクライアント側でフィルターされます。</ja>
                   </description>
                 </choice>
               </choices>
@@ -830,7 +830,7 @@
         <option name="groupby" type="object" defValue="{}">
           <description>
             <en>Settings related to built-in group by functionality.</en>
-            <ja />
+            <ja>組み込みのグループ化機能に関連する設定。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				ds = new $.ig.RemoteDataSource({
@@ -846,7 +846,7 @@
             <option name="defaultCollapseState" type="bool" defValue="false">
               <description>
                 <en>Default collapse state.</en>
-                <ja />
+                <ja>デフォルトの縮小状態。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					ds = new $.ig.RemoteDataSource({
@@ -924,7 +924,7 @@
         <option name="id" type="string" defValue="ds">
           <description>
             <en>Setting this is only necessary when the data source is set to a table in string format. we need to create an invisible dummy data container in the body and append the table data to it.</en>
-            <ja />
+            <ja>これを設定する必要があるのは、データ ソースが文字列形式でテーブルに設定される場合だけです。非表示のダミー データ コンテナーを本文中に作成し、テーブル データをそれに追加する必要があります。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				var ds = $.ig.DataSource({
@@ -935,7 +935,7 @@
         <option name="localSchemaTransform" type="bool" defValue="true">
           <description>
             <en>If set to false will disable transformations on schema, even if it is defined locally in the javascript code.</en>
-            <ja />
+            <ja>False に設定すると、JavaScript コード内でローカルに定義されている場合でもスキーマの変換が無効になります。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
@@ -957,7 +957,7 @@
         <option name="outputResultsName" type="string" defValue="null">
           <description>
             <en>This is the property in the dataView where actual resulting records will be put. (So the dataView will not be array but an object if this is defined), after the potential data source transformation.</en>
-            <ja />
+            <ja>これは、実際の結果レコードが配置される dataView 内のプロパティです。(つまり、これが定義される場合、dataView は配列ではなくオブジェクトです)、潜在的なデータ ソース変換の後。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				var render = function (success, error) {
@@ -996,7 +996,7 @@
         <option name="paging" type="object" defValue="{}">
           <description>
             <en>Settings related to built-in paging functionality.</en>
-            <ja />
+            <ja>組み込みのページング機能に関連する設定。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {
@@ -1018,7 +1018,7 @@
             <option name="appendPage" type="bool" defValue="false">
               <description>
                 <en>Whether when a new page of data is requested we should append the new data to the existing data.</en>
-                <ja />
+                <ja>データの新しいページが要求される場合、新しいデータを依存のデータに追加するかどうかを決定します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var ds = new $.ig.RemoteDataSource({
@@ -1033,7 +1033,7 @@
             <option name="enabled" type="bool" defValue="false">
               <description>
                 <en>Paging is not enabled by default.</en>
-                <ja />
+                <ja>ページングはデフォルトで有効ではありません。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					ds = new $.ig.RemoteDataSource({
@@ -1051,7 +1051,7 @@
             <option name="pageIndex" type="number" defValue="0">
               <description>
                 <en>Current page index.</en>
-                <ja />
+                <ja>現在のページのインデックスです。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					ds = new $.ig.RemoteDataSource({
@@ -1073,7 +1073,7 @@
             <option name="pageIndexUrlKey" type="string" defValue="null">
               <description>
                 <en>Denotes the name of the encoded URL parameter that will state what is the currently requested page index.</en>
-                <ja />
+                <ja>現在要求されているページ インデックスを説明するエンコードされた URL パラメーターの名前を示します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var ds = new $.ig.RemoteDataSource({
@@ -1093,7 +1093,7 @@
             <option name="pageSize" type="number" defValue="5">
               <description>
                 <en>Number of records on each page.</en>
-                <ja />
+                <ja>各ページのレコード数。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					ds = new $.ig.RemoteDataSource({
@@ -1111,7 +1111,7 @@
             <option name="pageSizeUrlKey" type="string" defValue="null">
               <description>
                 <en>Denotes the name of the encoded URL parameter that will state what is the currently requested page size.</en>
-                <ja />
+                <ja>現在要求されているページ サイズを説明するエンコードされた URL パラメーターの名前を示します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var ds = new $.ig.RemoteDataSource({
@@ -1132,19 +1132,19 @@
                 <choice name="local" type="string">
                   <description>
                     <en>Data is paged client-side.</en>
-                    <ja />
+                    <ja>データはクライアント側でページングされます。</ja>
                   </description>
                 </choice>
                 <choice name="remote" type="string">
                   <description>
                     <en>A remote request is done and URL params encoded.</en>
-                    <ja />
+                    <ja>リモート要求が完了し、URL パラメーターがエンコードされました。</ja>
                   </description>
                 </choice>
               </choices>
               <description>
                 <en>Type for the paging operation.</en>
-                <ja />
+                <ja>ページング操作のタイプ。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					jsonDs = new $.ig.RemoteDataSource( {
@@ -1162,7 +1162,7 @@
         <option name="primaryKey" type="string" defValue="null">
           <description>
             <en>The unique field identifier.</en>
-            <ja />
+            <ja>一意のフィールド識別子。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {
@@ -1180,7 +1180,7 @@
         <option name="requestType" type="string" defValue="GET">
           <description>
             <en>Specifies the HTTP verb to be used to issue the request.</en>
-            <ja />
+            <ja>要求を送信する HTTP 動詞を指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {
@@ -1198,7 +1198,7 @@
         <option name="responseContentType" type="string" defValue="null">
           <description>
             <en>Content type of the response. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</en>
-            <ja />
+            <ja>応答のコンテンツ タイプ。<![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType を参照してください。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				var ds = new $.ig.RemoteDataSource({
@@ -1212,7 +1212,7 @@
         <option name="responseDataKey" type="string" defValue="null">
           <description>
             <en>Property in the response which specifies where the data records array will be held (if the response is wrapped).</en>
-            <ja />
+            <ja>データ レコード配列を保持する場所を指定する応答内のプロパティ (応答がラップされる場合)。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
@@ -1264,7 +1264,7 @@
           </choices>
           <description>
             <en>Response type when a URL is set as the data source. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; dataType.</en>
-            <ja />
+            <ja>URL がデータ ソースとして設定された場合の応答タイプ。<![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; dataType を参照してください。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				var render = function (success, error) {
@@ -1291,7 +1291,7 @@
         <option name="responseTotalRecCountKey" type="string" defValue="null">
           <description>
             <en>Property in the response which specifies the total number of records in the backend (this is needed for paging).</en>
-            <ja />
+            <ja>バックエンド内のレコードの総数を指定する応答内のプロパティ (ページングに必要です)。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				var ds = new $.ig.RemoteDataSource({
@@ -1305,7 +1305,7 @@
         <option name="rowAdded" type="function" defValue="null">
           <description>
             <en>A function to call when row is added.<![CDATA[<br/>]]>			Function takes first argument item and second argument dataSource.<![CDATA[<br/>]]>			Use item.row to obtain reference to the added row.<![CDATA[<br/>]]>			Use item.rowId to get the row ID.<![CDATA[<br/>]]>			Use dataSource to obtain reference to $.ig.DataSource.</en>
-            <ja />
+            <ja>行が追加されたときに呼び出される関数。<![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.row を使用して、追加された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				$.ig.DataSource({
@@ -1316,7 +1316,7 @@
         <option name="rowDeleted" type="function" defValue="null">
           <description>
             <en>A function to call when row is deleted.<![CDATA[<br/>]]>			Use item.row to obtain reference to the deleted row.<![CDATA[<br/>]]>			Use item.rowId to get the row ID.<![CDATA[<br/>]]>			Use item.rowIndex to get the row index.<![CDATA[<br/>]]>			Use dataSource to obtain reference to $.ig.DataSource.</en>
-            <ja />
+            <ja>行が削除されたときに呼び出される関数。<![CDATA[<br/>]]>			item.row を使用して、削除された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			item.rowIndex を使用して、行インデックスを取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				$.ig.DataSource({
@@ -1327,7 +1327,7 @@
         <option name="rowInserted" type="function" defValue="null">
           <description>
             <en>A function to call when row is inserted.<![CDATA[<br/>]]>			Function takes first argument item and second argument dataSource.<![CDATA[<br/>]]>			Use item.row to obtain reference to the inserted row.<![CDATA[<br/>]]>			Use item.rowId to get the row ID.<![CDATA[<br/>]]>			Use item.rowIndex to get the row index.<![CDATA[<br/>]]>			Use dataSource to obtain reference to $.ig.DataSource.</en>
-            <ja />
+            <ja>行が挿入されたときに呼び出される関数。<![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.row を使用して、挿入された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			item.rowIndex を使用して、行インデックスを取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				$.ig.DataSource({
@@ -1338,7 +1338,7 @@
         <option name="rowUpdated" type="function" defValue="null">
           <description>
             <en>A function to call when row is updated (edited).<![CDATA[<br/>]]>			Function takes first argument item and second argument dataSource.<![CDATA[<br/>]]>			Use item.rowIndex to get the row index.<![CDATA[<br/>]]>			Use item.newRow to obtain reference to the updated row.<![CDATA[<br/>]]>			Use item.oldRow to obtain reference to the row that was updated.<![CDATA[<br/>]]>			Use dataSource to obtain reference to $.ig.DataSource.</en>
-            <ja />
+            <ja>行が更新 (編集) されたときに呼び出される関数。 <![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.rowIndex を使用して、行インデックスを取得します。<![CDATA[<br/>]]>			item.newRow を使用して、更新された行への参照を取得します。<![CDATA[<br/>]]>			item.oldRow を使用して、更新された行への参照を取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				$.ig.DataSource({
@@ -1349,7 +1349,7 @@
         <option name="schema" type="object" defValue="null">
           <description>
             <en>A schema object that defines which fields from the data to bind to.</en>
-            <ja />
+            <ja>データのどのフィールドにバインドするかを定義するスキーマ オブジェクト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				var jsonSchema = new $.ig.DataSchema("json", {fields:[
@@ -1371,7 +1371,7 @@
         <option name="serializeTransactionLog" type="bool" defValue="true">
           <description>
             <en>If true, will serialize the transaction log of updated values - if any - whenever commit is performed via a remote request.</en>
-            <ja />
+            <ja>True の場合、リモート要求によってコミットが実行されると、更新された値のトランザクション ログ (もしあれば) を必ずシリアル化します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				$.ig.DataSource({
@@ -1382,7 +1382,7 @@
         <option name="sorting" type="object" defValue="{}">
           <description>
             <en>Settings related to built-in sorting functionality.</en>
-            <ja />
+            <ja>組み込みの並べ替え機能に関連する設定。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {
@@ -1402,7 +1402,7 @@
             <option name="applyToAllData" type="bool" defValue="true">
               <description>
                 <en>If the sorting type is local and applyToAllData is true, sorting will be performed on the whole data source that's present locally, otherwise only on the current dataView. If sorting type is remote, this setting doesn't have any effect.</en>
-                <ja />
+                <ja>並べ替えタイプがローカルの場合、applyToAllData が True であると、並べ替えは、ローカルに存在するデータ ソース全体に対して実行されます。そうでない場合は、現在の dataView に対して実行されます。並べ替えのタイプがリモートの場合、この設定は効果がありません。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					jsonDs = new $.ig.RemoteDataSource({
@@ -1417,7 +1417,7 @@
             <option name="caseSensitive" type="bool" defValue="false">
               <description>
                 <en>Specifies if sorting will be case sensitive or not. Works only for local sorting.</en>
-                <ja />
+                <ja>並べ替えが大文字と小文字を区別するかどうかを指定します。ローカルの並べ替えでのみ操作します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					$(window).load(function () {
@@ -1437,7 +1437,7 @@
             <option name="compareFunc" type="object" defValue="null">
               <description>
                 <en>Custom comparison sorting function. Accepts the following arguments: fields, schema, booleand value whether sorting is ascending , convert function(please check option for customConvertFunc) and returns a value 0 indicating that values are equal, 1 indicating that val1 &amp;gt; val2 and -1 indicating that val1 &amp;lt; val2.</en>
-                <ja />
+                <ja>カスタムの比較並べ替え関数。次の引数を受けとります: フィールド、スキーマ、並べ替えが昇順かどうかを示すブール値、変換関数 (customConvertFunc オプションを確認する必要があります)。値が等しい場合、値 0 を返します。val1 &gt; val2 の場合、値 0 を返します。val1 &lt; val2 の場合、値 -1 を返します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var render = function (success, error) {
@@ -1497,7 +1497,7 @@
             <option name="customConvertFunc" type="object" defValue="null">
               <description>
                 <en>Custom data value conversion function(called from sorting function). Accepts a value of the data cell and column key and should return the converted value.</en>
-                <ja />
+                <ja>カスタム データ値の変換関数 (並べ替え関数から呼び出されます)。データ セルの値および列キーを受け取り、変換された値を返します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var render = function (success, error) {
@@ -1565,7 +1565,7 @@
             <option name="customFunc" type="object" defValue="null">
               <description>
                 <en>Custom sorting function that can point to either a string or a function object. When the function is called, the following arguments are passed: data array, fields (array of field definitions) , direction ("asc" or "desc"). The function should return a sorted data array.</en>
-                <ja />
+                <ja>文字列または関数オブジェクトを指すことができるカスタムの並べ替え関数。関数が呼び出されると、次の引数が渡されます: データ配列、フィールド (フィールド定義の配列)、方向 ("asc" または "desc")。関数は並べ替えられたデータ配列を返す必要があります。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var render = function (success, error) {
@@ -1644,7 +1644,7 @@
               </choices>
               <description>
                 <en>Sorting direction.</en>
-                <ja />
+                <ja>並べ替えの方向。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					jsonDs = new $.ig.RemoteDataSource({
@@ -1659,7 +1659,7 @@
             <option name="defaultFields" type="array" elementType="object" defValue="[]">
               <description>
                 <en>When defaultDirection is different than "none", and defaultFields is specified, data will be initially sorted accordingly, directly after dataBind().</en>
-                <ja />
+                <ja>defaultDirection が "none" でなく、defaultFields が指定されている場合、dataBind() のすぐ後に、データは最初に適宜並べ替えられます。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -1690,7 +1690,7 @@
             <option name="expressions" type="array" elementType="object" defValue="[]">
               <description>
                 <en>A list of sorting expressions , consisting of the following keys (and their respective values): fieldName, direction and compareFunc (optional).</en>
-                <ja />
+                <ja>並べ替えの式のリスト。次のキー (およびそれぞれの値) で構成されます: fieldName、direction、および compareFunc (オプション)。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					ds = new $.ig.RemoteDataSource({
@@ -1715,7 +1715,7 @@
             <option name="exprString" type="string" defValue="">
               <description>
                 <en>Takes precedence over experssions, an "SQL-like" encoded expressions string  : see sort(). Example col2 &amp;gt; 100 ORDER BY asc.</en>
-                <ja />
+                <ja>式よりも優先される「SQL ライクな」エンコードされた式の文字列です。sort() を参照してください。例: col2 &amp;gt; 100 ORDER BY asc。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					function sortRemote() {
@@ -1730,7 +1730,7 @@
             <option name="sortUrlAscValueKey" type="string" defValue="null">
               <description>
                 <en>URL param value for ascending type of sorting. Default is null and uses OData conventions.</en>
-                <ja />
+                <ja>昇順の並べ替えの URL パラメーター値。デフォルトは null で、OData 規則を使用します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -1759,7 +1759,7 @@
             <option name="sortUrlDescValueKey" type="string" defValue="null">
               <description>
                 <en>URL param value for descending type of sorting. Default is null and uses OData conventions.</en>
-                <ja />
+                <ja>降順の並べ替えの URL パラメーター値。デフォルトは null で、OData 規則を使用します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -1786,7 +1786,7 @@
             <option name="sortUrlKey" type="string" defValue="null">
               <description>
                 <en>URL param name which specifies how sorting expressions will be encoded in the URL. Default is null and uses OData conventions.</en>
-                <ja />
+                <ja>並べ替えの式を URL 内でエンコードする方法を指定する URL パラメーター名。デフォルトは null で、OData 規則を使用します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -1827,7 +1827,7 @@
               </choices>
               <description>
                 <en>Specifies whether sorting will be applied locally or remotely (via a remote request).</en>
-                <ja />
+                <ja>並べ替えをローカルで適用するかリモートで (リモート要求によって) 適用するかを指定します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					$(window).load(function () {
@@ -1848,7 +1848,7 @@
         <option name="summaries" type="object" defValue="{}">
           <description>
             <en>Settings related to built-in summaries functionality.</en>
-            <ja />
+            <ja>組み込みの集計機能に関連する設定。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -1886,7 +1886,7 @@
             <option name="columnSettings" type="array" elementType="object" defValue="[]">
               <description>
                 <en>A list of column settings that specifies custom summaries options per column basis.</en>
-                <ja />
+                <ja>カスタム集計オプションを列ごとに指定する列設定のリスト。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -1923,7 +1923,7 @@
             <option name="summariesResponseKey" type="string" defValue="summaries">
               <description>
                 <en>Key for retrieving data from the summaries response - used only when summaries are remote.</en>
-                <ja />
+                <ja>集計の応答からデータを取得するキー。集計がリモートの場合のみに使用されます。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -1971,7 +1971,7 @@
               </choices>
               <description>
                 <en>Determines when the summary values are calculated.</en>
-                <ja />
+                <ja>いつ集計値を計算するかを決定します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -1999,7 +1999,7 @@
             <option name="summaryExprUrlKey" type="string" defValue="summaries">
               <description>
                 <en>Url key for retrieving data from response - used only when summaries are remote.</en>
-                <ja />
+                <ja>応答からデータを取得する URL キー。集計がリモートの場合のみに使用されます。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -2029,19 +2029,19 @@
                 <choice name="remote" type="string">
                   <description>
                     <en>A remote request is done and URL params encoded.</en>
-                    <ja />
+                    <ja>リモート要求が完了し、URL パラメーターがエンコードされました。</ja>
                   </description>
                 </choice>
                 <choice name="local" type="string">
                   <description>
                     <en>Data is paged client-side.</en>
-                    <ja />
+                    <ja>データはクライアント側でページングされます。</ja>
                   </description>
                 </choice>
               </choices>
               <description>
                 <en>Specifies whether summaries will be applied locally or remotely (via a remote request).</en>
-                <ja />
+                <ja>集計をローカルまたはリモートで (リモート要求によって) 適用するかを指定します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -2073,73 +2073,73 @@
             <choice name="json" type="string">
               <description>
                 <en>Specifies that the data source is an already evaluated JSON (JavaScript object/array) or a string that can be evaluated to JSON.</en>
-                <ja />
+                <ja>データソースが、既に評価済みの JSON (JavaScript オブジェクト/配列) であるか、または JSON に対して評価できる文字列であるかを指定します。</ja>
               </description>
             </choice>
             <choice name="xml" type="string">
               <description>
                 <en>Specifies that the data source is a XML Document object or a string that can be evaluated to XML.</en>
-                <ja />
+                <ja>データソースが、XML Document オブジェクト、または XML に対して評価できる文字列であるかを指定します。</ja>
               </description>
             </choice>
             <choice name="unknown" type="string">
               <description>
                 <en>Specifies that the data source is of unknown type. In that case it will be analyzed and automatically detected if possible.</en>
-                <ja />
+                <ja>データ ソースが不明なタイプであることを指定します。その場合、それは分析され、可能な場合は自動的に検出されます。</ja>
               </description>
             </choice>
             <choice name="array" type="string">
               <description>
                 <en>Specifies that the data source is a simple array of objects.</en>
-                <ja />
+                <ja>データ ソースがオブジェクトのシンプルな配列であることを指定します。</ja>
               </description>
             </choice>
             <choice name="function" type="string">
               <description>
                 <en>Specifies that the data source points to a function. During data binding the function will be called and the result will be assumed to be an array of objects.</en>
-                <ja />
+                <ja>データ ソースが関数を指していることを指定します。データ バインド中、関数が呼び出され、結果はオブジェクトの配列であると見なされます。</ja>
               </description>
             </choice>
             <choice name="htmlTableString" type="string">
               <description>
                 <en>Specifies that the data source points to a string that represents a HTML table.</en>
-                <ja />
+                <ja>データ ソースが HTML テーブルを表す文字列を指していることを指定します。</ja>
               </description>
             </choice>
             <choice name="htmlTableId" type="string">
               <description>
                 <en>Specifies that the data source points to an ID of a HTML Table element that's loaded on the page.</en>
-                <ja />
+                <ja>データ ソースが、ページに読み込まれた HTML Table 要素の ID を指していることを指定します。</ja>
               </description>
             </choice>
             <choice name="htmlTableDom" type="string">
               <description>
                 <en>The data source points to a DOM object that is of TABLE type.</en>
-                <ja />
+                <ja>データ ソースは TABLE タイプの DOM オブジェクトを指しています。</ja>
               </description>
             </choice>
             <choice name="invalid" type="string">
               <description>
                 <en>Set whenever data source is analyzed (in case its type is unknown) and the type cannot be detected.</en>
-                <ja />
+                <ja>データ ソースが分析され (タイプが不明な場合)、タイプを検出できない場合は常に設定します。</ja>
               </description>
             </choice>
             <choice name="remoteUrl" type="string">
               <description>
                 <en>Specifies that the data source points to a remote URL, from which data will be retrieved using an AJAX call ($.ajax).</en>
-                <ja />
+                <ja>データ ソースが、そこから AJAX コール ($.ajax) を使ってデータが検索される、リモート URL を指していることを指定します。</ja>
               </description>
             </choice>
             <choice name="htmlListDom" type="string">
               <description>
                 <en>The data source points to a DOM object that is of UL/OL type.</en>
-                <ja />
+                <ja>データ ソースは UL/OL タイプの DOM オブジェクトを指しています。</ja>
               </description>
             </choice>
             <choice name="htmlSelectDom" type="string">
               <description>
                 <en>The data source points to a DOM object that is of SELECT type.</en>
-                <ja />
+                <ja>データ ソースは SELECT タイプの DOM オブジェクトを指しています。</ja>
               </description>
             </choice>
             <choice name="empty" type="string">
@@ -2151,7 +2151,7 @@
           </choices>
           <description>
             <en>Type of the data source.</en>
-            <ja />
+            <ja>データ ソースのタイプ。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {
@@ -2171,7 +2171,7 @@
         <option name="updateUrl" type="string" defValue="null">
           <description>
             <en>Specifies an update remote URL, to which an AJAX request will be made as soon as saveChages() is called.</en>
-            <ja />
+            <ja>更新するリモート URL を指定します。saveChages() が呼び出されると、これに対してすぐにAJAX リクエストが実行されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
@@ -2198,7 +2198,7 @@
         <option name="urlParamsEncoded" type="object" defValue="null">
           <description>
             <en>Event that is fired after URL parameters are encoded (When a remote request is done). Can point to a function name or the function object itself.</en>
-            <ja />
+            <ja>URL パラメーターがエンコードされた後に発生するイベント (リモート要求が実行されたとき)。関数名または関数オブジェクト自体を指すことができます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				var render = function (success, error) {
@@ -2242,7 +2242,7 @@
         <option name="urlParamsEncoding" type="object" defValue="null">
           <description>
             <en>Event that is fired before URL parameters are encoded. Can point to a function name or the function object itself.</en>
-            <ja />
+            <ja>URL パラメーターがエンコードされる前に発生するイベント。関数名または関数オブジェクト自体を指すことができます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				var render = function (success, error) {
@@ -2367,7 +2367,7 @@
       </param>
       <returns returnType="object">
         <en>			. The transaction object that was created.</en>
-        <ja>			.作成されたトランザクション オブジェクト。</ja>
+        <ja>			作成されたトランザクション オブジェクト。</ja>
       </returns>
     </method>
     <method name="allTransactions" inherited="true">
@@ -2463,7 +2463,7 @@
 			 ]]></codeSamples>
       <returns returnType="string">
         <en>.</en>
-        <ja>			.</ja>
+        <ja></ja>
       </returns>
     </method>
     <method name="clearLocalFilter" inherited="true">
@@ -2735,7 +2735,7 @@
       </param>
       <returns returnType="object">
         <en>			. The transaction object that was created.</en>
-        <ja>			.作成されたトランザクション オブジェクト。</ja>
+        <ja>			作成されたトランザクション オブジェクト。</ja>
       </returns>
     </method>
     <method name="fields" inherited="true">
@@ -3221,7 +3221,7 @@
       </param>
       <returns returnType="object">
         <en>			. The transaction object that was created.</en>
-        <ja>			.作成されたトランザクション オブジェクト。</ja>
+        <ja>			作成されたトランザクション オブジェクト。</ja>
       </returns>
     </method>
     <method name="isGroupByApplied" inherited="true">
@@ -3894,7 +3894,7 @@
       </param>
       <returns returnType="object">
         <en>			. The transaction object that was created.</en>
-        <ja>			.作成されたトランザクション オブジェクト。</ja>
+        <ja>			作成されたトランザクション オブジェクト。</ja>
       </returns>
     </method>
     <method name="sort" inherited="true">
@@ -4350,7 +4350,7 @@
       </param>
       <returns returnType="object">
         <en>			. The transaction object that was created.</en>
-        <ja>			.作成されたトランザクション オブジェクト。</ja>
+        <ja>			作成されたトランザクション オブジェクト。</ja>
       </returns>
     </method>
     <method name="visibleGroupByData" inherited="true">
