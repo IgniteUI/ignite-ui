@@ -1237,6 +1237,9 @@
 			// M.H. Test bug 231299: minimalVisibleAreaWidth option in iggrid column fixing throwing error
 			test("minimalVisibleAreaWidth option in iggrid column fixing throwing error", 1, function () {
 				var grid = $("#grid1");
+				if (grid.data("igGridColumnFixing")) {
+					grid.igGrid("destroy")
+				}
 				grid.igGrid({
 					columns: [
 						{ headerText: "Customer ID", key: "ID", dataType: "string", "width": 246 },
@@ -1269,6 +1272,64 @@
 				ok($("#grid1_fixedBodyContainer").length && grid.data("igGrid").hasFixedColumns(), "Test whether fixing is allowed");
 			});
 
+			test("Fix column with caption enabled", function () {
+				var captionHtml = "<div class='caption'>Products</div>", $grid = $("#grid1");
+				if ($grid.data("igGridColumnFixing")) {
+					$grid.igGrid("destroy")
+				}
+				$grid.igGrid({
+					columns: [
+						{ headerText: "Customer ID", key: "ID", dataType: "string", "width": 246 },
+						{ headerText: "Company Name", key: "CompanyName", dataType: "string", "width": 114 }
+					],
+					autoGenerateColumns: false,
+					dataSource: [{ ID: "ALFKI", CompanyName: "Alfreds Futterkiste" }],
+					width: "360px",
+					height: "400px",
+					features: [
+						{
+							name: "ColumnFixing",
+							fixingDirection: "left"
+						}
+					]
+				});
+				equal($("#grid1_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid1_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid1_caption").outerWidth(), 360, "The grid does not have the same width.");
+				equal($("#grid1_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal($("#grid1_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+				ok($(".caption").length === 1, "There are more than one caption rendered")
+			});
+
+			test("Fix column with caption enabled", function () {
+				var captionHtml = "<div class='caption'>Products</div>", $grid = $("#grid1");
+				if ($grid.data("igGridColumnFixing")) {
+					$grid.igGrid("destroy")
+				}
+				$grid.igGrid({
+					fixedHeaders: false,
+					columns: [
+						{ headerText: "Customer ID", key: "ID", dataType: "string", "width": 246 },
+						{ headerText: "Company Name", key: "CompanyName", dataType: "string", "width": 114 }
+					],
+					autoGenerateColumns: false,
+					dataSource: [{ ID: "ALFKI", CompanyName: "Alfreds Futterkiste" }],
+					width: "360px",
+					height: "400px",
+					features: [
+						{
+							name: "ColumnFixing",
+							fixingDirection: "left"
+						}
+					]
+				});
+				equal($("#grid1_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid1_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid1_caption").outerWidth(), 360, "The grid does not have the same width.");
+				equal($("#grid1_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal($("#grid1_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+				ok($(".caption").length === 1, "There are more than one caption rendered")
+			});
 		});
 	</script>
 </head>

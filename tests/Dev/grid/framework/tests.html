@@ -150,8 +150,8 @@
 		function headerRenderedFiredFn() { headerRenderedFired = true; }
 		function headerCellRenderedFiredFn() { headerCellRenderedFired = true; }
 		function dataBoundFiredFn() { dataBoundFired = true; }
-		function createGrid(opts) {
-			var gridId = 'grid', $grid, defOpts, i, ds = [];
+		function createGrid(opts, dialog) {
+			var gridId = 'grid', $grid, defOpts, i, ds = [], $dialog;
 			// generate datasource
 			for (i = 0; i < 100; i++) {
 				ds.push(
@@ -165,8 +165,17 @@
 					}
 				);
 			}
+			$('#dialog').remove()
 			$('#' + gridId).remove();
-			$grid = $('<table id="' + gridId + '"></table>').appendTo($('#testbed'));
+			if (!dialog) {
+				$grid = $('<table id="' + gridId + '"></table>').appendTo($('#testbed'));
+			} else {
+				$dialog = $('<div id="dialog"> </div>').appendTo($('#testbed'));
+				$grid = $('<table id="' + gridId + '"></table>').appendTo($dialog);
+				$dialog.dialog({
+					width: 700
+				});
+			}
 			defOpts = {
 				dataSource: ds,
 				primaryKey: "ProductID",
@@ -257,12 +266,283 @@
 					captionRenderedEventArgs.captionContainer.attr("id") === "grid_caption",
 					"Events captionRendering and captionRendered should be called and test event arguments of captionRendered event");
 			});
-			test("Virtual grid", function () {
+			test("Grid with fixedHeaders: true and bigger width, height: null", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					width: "500px",
+					height: null,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 500, "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+			test("Grid with fixedHeaders: true and no width, smaller height", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					width: null,
+					height: "400px",
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+			// grid has height but does not have scrollbar
+			test("Grid with fixedHeaders: true and no width, bigger height", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					width: null,
+					height: "3400px",
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 450, "The grid does not have the same width.");
+				equal($("#grid_container").outerHeight(), 3400, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+			test("Grid with fixedHeaders: true and smaller width, no height", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					width: "400px",
+					height: null,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+			test("Grid with fixedHeaders: true and smaller width, smaller height", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					width: "400px",
+					height: "400px",
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
+				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+			test("Grid with fixedHeaders: false and width: null, height: null", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: false,
+					caption: captionHtml,
+					width: null,
+					height: null,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 450, "The caption and the grid do not have the same width.");
+			});
+			test("Grid with fixedHeaders: false and bigger width, height: null", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: false,
+					caption: captionHtml,
+					width: "500px",
+					height: null,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 500, "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+			test("Grid with fixedHeaders: false and no width, smaller height", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: false,
+					caption: captionHtml,
+					width: null,
+					height: "400px",
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+			// grid has height but does not have scrollbar
+			test("Grid with fixedHeaders: false and no width, bigger height", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: false,
+					caption: captionHtml,
+					width: null,
+					height: "3400px",
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 450, "The grid does not have the same width.");
+				equal($("#grid_container").outerHeight(), 3400, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+			test("Grid with fixedHeaders: false and smaller width, no height", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: false,
+					caption: captionHtml,
+					width: "400px",
+					height: null,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+			test("Grid with fixedHeaders: false and smaller width, smaller height", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: false,
+					caption: captionHtml,
+					width: "400px",
+					height: "400px",
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
+				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+
+			test("Caption with fixed virtualization", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					virtualization: true,
+					virtualizationMode: "fixed",
+					width: 300,
+					height: 300,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 300, "The grid does not have the same width.");
+				equal($("#grid_container").outerHeight(), 300, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+
+			test("Caption with fixed row virtualization", function () {
 				var captionHtml = "<div>Products</div>";
 				createGrid({
 					fixedHeaders: true,
 					caption: captionHtml,
 					rowVirtualization: true,
+					virtualizationMode: "fixed",
+					width: 300,
+					height: 300,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 300, "The grid does not have the same width.");
+				equal($("#grid_container").outerHeight(), 300, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+
+			test("Caption with fixed column virtualization", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					columnVirtualization: true,
+					virtualizationMode: "fixed",
+					width: 300,
+					height: 300,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 300, "The grid does not have the same width.");
+				equal($("#grid_container").outerHeight(), 300, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+
+			test("Caption with continuous virtualization", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					columnVirtualization: true,
 					virtualizationMode: "continuous",
 					width: 300,
 					height: 300,
@@ -273,7 +553,128 @@
 					]
 				});
 				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 300, "The grid does not have the same width.");
+				equal($("#grid_container").outerHeight(), 300, "The grid does not have the correct height.");
 				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+
+			test("Grid with fixedHeaders: true and width in percents", function () {
+				var captionHtml = "<div>Products</div>", $dialog;
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					width: "100%",
+					height: "400px",
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				}, true);
+				$dialog = $("#dialog");
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+				$("#dialog").dialog("option", "width", 400);
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				ok($("#grid_caption").outerWidth() <= 400, "The grid does not have the same width.");
+				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+
+			test("Grid with showHeader: false and caption", function () {
+				var captionHtml = "<div>Products</div>";
+				createGrid({
+					showHeader: false,
+					caption: captionHtml,
+					width: "400px",
+					height: "400px",
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
+				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+
+			test("Destroy grid with caption", function () {
+				var captionHtml = "<div id='captionContent'>Products</div>";
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				ok($("#grid_caption").length === 0, "The caption was not destroyed.");
+				ok($("#captionContent").length === 0, "The caption was not destroyed.");
+			});
+
+			test("Change grid's width with caption enabled", function () {
+				var captionHtml = "<div>Products</div>", $grid;
+				$grid = createGrid({
+					showHeader: false,
+					caption: captionHtml,
+					width: "400px",
+					height: "400px",
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
+				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+				$grid.igGrid("option", "width", "500px");
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+				equal($("#grid_caption").outerWidth(), 500, "The grid does not have the same width.");
+				equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+				equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			});
+
+			test("Cancel caption rendering event", function () {
+				var captionHtml = "<div>Products</div>",
+					captionRenderingCalled = false,
+					captionRenderedCalled = false,
+					captionRenderedEventArg;
+				createGrid({
+					fixedHeaders: true,
+					caption: captionHtml,
+					width: null,
+					height: null,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					],
+					captionRendering: function (evt, args) {
+						captionRenderingCalled = true;
+						evt.preventDefault();
+					},
+					captionRendered: function (e, args) {
+						captionRenderedCalled = true;
+						captionRenderedEventArgs = args;
+					}
+				});
+				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+				ok($("#grid_caption").length === 0, "Caption should not be rendered");
+				ok(captionRenderingCalled &&
+					!captionRenderedCalled,
+					"Events captionRendering should be called but captionRendered shouldn't be.");
 			});
 			module("Dynamically set width of the grid(implement task 219527 - test basic grid scenarios without any features)", {
 				setup: function () {

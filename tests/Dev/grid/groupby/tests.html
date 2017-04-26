@@ -4525,6 +4525,44 @@
 			$grid.remove();
 		});
 
+		module("Test GroupBy with caption", {
+			teardown: function () {
+				//$("#grid").igGrid("destroy").remove();
+				$('#grid_container').remove();
+			}
+		});
+
+		test("Group by column with caption enabled", function () {
+			var id = "grid", uiArgs, captionHtml = "<div>Products</div>";
+			$grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+			$grid.igGrid({
+				caption: captionHtml,
+				height: "700px",
+				primaryKey: "Price", //becuase it is of type number
+				columns: [
+                    { headerText: "Client Name", key: "SalesEmployee", dataType: "string", width: "200px" },
+					{ headerText: "Invoice Number", key: "InvoiceNumber", dataType: "string", width: "200px" },
+                    { headerText: "State", key: "State", dataType: "string", width: "200px" },
+                    { headerText: "City", key: "City", dataType: "string", width: "200px" },
+					{ headerText: "Existing", key: "ExisitingCustomer", dataType: "string", width: "200px" },
+					{ headerText: "Price", key: "Price", dataType: "number", width: "200px" },
+					{ headerText: "Order Date", key: "OrderDate", dataType: "date", width: "200px" },
+				],
+				autofitLastColumn: false,
+				autoGenerateColumns: false,
+				dataSource: carSalesDB,
+				autoCommit: true,
+				features: [{
+					name: "GroupBy"
+				}]
+			});
+			$("#grid").igGridGroupBy("groupByColumn", "InvoiceNumber");
+			equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+			equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+			equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
+			$grid.remove();
+		});
+
 		function createGridWithoutWidth(opts) {
 			var gridId = 'grid', $grid, defOpts, namedData = [], i;
 			// generate DataSource
