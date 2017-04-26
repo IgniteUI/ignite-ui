@@ -76,14 +76,6 @@
         <en />
         <ja />
       </param>
-      <param name="pk" type="object" optional="false">
-        <en />
-        <ja />
-      </param>
-      <param name="key" type="object" optional="false">
-        <en />
-        <ja />
-      </param>
     </method>
     <method name="toNumber">
       <description>
