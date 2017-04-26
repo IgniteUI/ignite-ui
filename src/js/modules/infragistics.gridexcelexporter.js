@@ -529,9 +529,9 @@
 				self._createExcelWorkbookWithWorksheet();
 
 				if (self._columnsToExport.length > 0) {
-					self._getGridStyles();
+				    self._getGridStyles();
+				    self._setDataToExport();
 					self._exportHeaders();
-					self._setDataToExport();
 					self._createExcelTableRegion();
 					self._exportDataSegment();
 
@@ -562,43 +562,18 @@
 		},
 
 		_setGridReferences: function (grid) {
-
 			if (grid.data().igHierarchicalGrid !== undefined) {
-				this._gridType = "igHierarchicalGrid";
-				this._grid = grid.data()[ this._gridType ];
-
-				// D.G. 13 October 2015 fix 207480
-                // H.A. 03 December 2015 fix 210482
-                // Z.K. May 4th, 2016 Fixing Bug #214917 - When responseDataKey for both parent and child definitions is set to empty string "" _dataToExport is undefined
-				if (this._grid.options.responseDataKey !== null &&
-                    this._grid.options.responseDataKey !== undefined &&
-                    this._grid.options.responseDataKey !== "") {
-				    this._gridData = this._grid.options.dataSource[ this._grid.options.responseDataKey ];
-				} else {
-				    this._gridData = this._grid.options.dataSource;
-				}
-
-                // H.A. 03 December 2015 fix 210482
-                // Z.K. May 4th, 2016 Fixing Bug #214917 - When responseDataKey for both parent and child definitions is set to empty string "" _dataToExport is undefined
-				if (this._grid.options.columnLayouts[ 0 ].responseDataKey !== null &&
-                    this._grid.options.columnLayouts[ 0 ].responseDataKey !== undefined &&
-                    this._grid.options.columnLayouts[ 0 ].responseDataKey !== "") {
-				    this._gridData =
-                    this._grid.options.
-                        dataSource[ this._grid.options.columnLayouts[ 0 ].responseDataKey ];
-				}
+			    this._gridType = "igHierarchicalGrid";
+			    this._dataSource = grid.data().igGrid.options.dataSource;
 			} else {
-
-				if (grid.data().igTreeGrid !== undefined) {
-					this._gridType = "igTreeGrid";
-				} else {
-					this._gridType = "igGrid";
-				}
-
-				this._grid = grid.data()[ this._gridType ];
-				this._gridData = this._grid.dataSource.data();
+			    if (grid.data().igTreeGrid !== undefined) {
+			        this._gridType = "igTreeGrid";
+			    } else {
+			        this._gridType = "igGrid";
+			    }
+			    this._dataSource = grid.data().igGrid.dataSource;
 			}
-			this._dataRows = grid.children("tbody").children("tr[role='row']");
+			this._grid = grid.data()[ this._gridType ];
 			this._gridWidget = grid;
 			this._allColumnLayouts = [];
 		},
@@ -756,18 +731,18 @@
 		_setDataToExport: function () {
 		    var paging = this.settings.gridFeatureOptions.paging,
 				filtering = this.settings.gridFeatureOptions.filtering;
-		    this._dataToExport = [];
+		    this.dataToExport = [];
 
 		    if (paging === "currentPage" && this._getFeature("Paging")) {
 
 		        // H.A. 24 November 2015 fix 210114
-		        this._dataToExport = this._gridWidget.data("igGrid").dataSource.dataView();
+		        this.dataToExport = this._dataSource.dataView();
 		    } else if (filtering !== "filteredRowsOnly") {
-		        this._dataToExport = this._gridData;
+		        this.dataToExport = this._dataSource.data();
 		    } else {
-		        this._dataToExport = this._gridWidget.data("igGrid").dataSource._filteredData;
-		        if (this._dataToExport === undefined) {
-		            this._dataToExport = this._gridData;
+		        this.dataToExport = this._dataSource.filteredData();
+		        if (this.dataToExport === undefined) {
+		            this.dataToExport = this._dataSource.data();
 		        }
 		    }
 		},
@@ -777,7 +752,7 @@
 			var i, regionRowsLength,
 				counter = 0;
 
-			regionRowsLength = this._dataToExport.length;
+			regionRowsLength = this.dataToExport.length;
 
 			for (i = 0; i < this._columnsToExport.length; i++) {
 				if (this._columnsToExport[ i ].hidden) {
@@ -831,20 +806,21 @@
 		},
 
 		_exportDataSegment: function () {
-		    var xlRow, dataRow, rowIndex, noCancel,
+		    var xlRow, dataRow, rowIndex, noCancel, rowId,
                 wasRowExportingCancelled = false,
 				args = {};
 		    this._exportedProps = [];
 			this._subGridHeaderRowsIndices = [];
 			this._colsIndices = [];
 
-			for (rowIndex = 0; rowIndex < this._dataToExport.length; rowIndex++) {
+			for (rowIndex = 0; rowIndex < this.dataToExport.length; rowIndex++) {
 				xlRow = this._worksheet.rows(this._xlRowIndex);
-				dataRow = this._dataToExport[ rowIndex ];
+				dataRow = this.dataToExport[ rowIndex ];
+				rowId = dataRow[ this._gridWidget.data().igGrid.options.primaryKey ];
 
 				args = {
-					element: this._dataRows[ rowIndex ],
-					rowId: this._getGridRowId(dataRow, rowIndex),
+				    rowId: rowId,
+				    element: this._gridType !== "igTreeGrid" ? this._gridWidget.igGrid("rowById", rowId) : this._gridWidget.igTreeGrid("rowById", rowId),
 					xlRow: xlRow,
 					grid: this._gridWidget
 				};
@@ -855,7 +831,7 @@
 					continue;
 				}
 
-				this._exportDataSegmentRow(xlRow, dataRow, rowIndex);
+				this._exportDataSegmentRow(xlRow, dataRow, rowIndex, rowId);
 
 				this._handleEventCallback(this.callbacks.rowExported, args);
 				this._xlRowIndex++;
@@ -877,7 +853,7 @@
 			}
 		},
 
-		_exportDataSegmentRow: function (xlRow, dataRow, rowIndex, indent, dataRowProp) {
+		_exportDataSegmentRow: function (xlRow, dataRow, rowIndex, rowId, indent, dataRowProp) {
 			var gridColumn, columnLayout, dataCell, columnIndex, subgridColumnsNumber, y, prop,
 				layoutColumns = [];
 
@@ -909,7 +885,7 @@
 						}
 
 						dataCell = dataRow[ gridColumn.key ];
-						this._exportCell(xlRow, gridColumn, columnIndex, dataCell, rowIndex, indent);
+						this._exportCell(xlRow, gridColumn, columnIndex, dataCell, rowId, indent);
 					}
 				} else {
 					subgridColumnsNumber = 0;
@@ -923,7 +899,7 @@
                                 this._colsIndices.push(subgridColumnsNumber - 1);
                             }
 							dataCell = dataRow[ prop ];
-							this._exportCell(xlRow, gridColumn, subgridColumnsNumber - 1, dataCell, rowIndex, indent);
+							this._exportCell(xlRow, gridColumn, subgridColumnsNumber - 1, dataCell, rowId, indent);
 						}
 					}
 				}
@@ -955,12 +931,10 @@
                         typeof dataCell === "object" &&
                         !(dataCell instanceof Date)) {
                         // H.A. 09 May 2016 Fix #219038 - trying to export igHierarchicalGrid with unbound column results in an error
-					    dataCell = this._gridWidget.data("igGrid").getCellText(
-                            this._getGridRowId(dataRow, rowIndex),
-                            gridColumn.key);
+					    dataCell = this._gridWidget.data("igGrid").getCellText(rowId, gridColumn.key);
 					}
 
-					this._exportCell(xlRow, gridColumn, columnIndex, dataCell, rowIndex, indent);
+					this._exportCell(xlRow, gridColumn, columnIndex, dataCell, rowId, indent);
 				}
 			}
 
@@ -968,24 +942,23 @@
 
 		_goThroughChildren: function (dataRow, xlRow, rowIndex, indent,
             args, parentDataRowProp, childRowIndex) {
-		    var responseDataKey, dataRowObj, shouldContinue, prop, i, y;
+		    var responseDataKey, dataRowObj, shouldContinue, prop, eventArgs, childGrid, noCancel,
+                rowId, i, y;
 
 			//export child grid headers
-			if (this._dataToExport.indexOf(dataRow) === -1 && this._gridType === "igHierarchicalGrid") {
+			if (this.dataToExport.indexOf(dataRow) === -1 && this._gridType === "igHierarchicalGrid") {
 			    this._exportChildGridHeaders(dataRow, xlRow, indent, parentDataRowProp);
 			}
 
 			shouldContinue = true;
-
-			// H.A. 24 November 2015 fix 210140
+			childGrid = $(args.element).next("[data-container='true']").find("table[data-childgrid='true']");
 			if (args.element === undefined && this.settings.dataExportMode === "expandedRows") {
 				shouldContinue = false;
 			} else {
 				if (this._gridType === "igHierarchicalGrid" &&
                     childRowIndex !== undefined &&
                     this.settings.dataExportMode !== "allRows") {
-					if (!this._grid.expanded($(args.element).siblings("[data-container='true']").find("tr").
-                        siblings("[role='row']")[ childRowIndex ]) &&
+				    if (args.element !== null && !this._grid.expanded(args.element) &&
                         this.settings.dataExportMode === "expandedRows") {
 						shouldContinue = false;
 					}
@@ -1005,9 +978,10 @@
 						}
 
 						if (responseDataKey !== undefined) {
-							dataRowObj = dataRow[ prop ][ responseDataKey ];
+						    dataRowObj = childGrid.length > 0 ? childGrid.data().igGrid.options.dataSource[ responseDataKey ] : dataRowObj = dataRow[ prop ][ responseDataKey ];
 						} else {
-							dataRowObj = dataRow[ prop ];
+						    // see hierworking.html !!! when three level data is here
+						    dataRowObj = childGrid.length > 0 ? childGrid.data().igGrid.options.dataSource : dataRowObj = dataRow[ prop ];
 						}
 
 						if (dataRowObj !== undefined) {
@@ -1015,21 +989,32 @@
 
 								xlRow = this._worksheet.rows(this._xlRowIndex);
 								xlRow.outlineLevel(indent);
+								rowId = childGrid.length > 0 ? dataRowObj[ i ][ childGrid.data().igGrid.options.primaryKey ] || dataRowObj[ i ][ "ig_pk" ] : i;
+								eventArgs = {
+								    rowId: rowId,
+								    element: childGrid.length > 0 ? childGrid.igGrid("rowById", rowId) : null,
+								    xlRow: xlRow,
+								    grid: this._gridWidget
+								};
+								noCancel = this._handleEventCallback(this.callbacks.rowExporting, eventArgs);
 
-								this._exportDataSegmentRow(xlRow, dataRowObj[ i ], rowIndex, indent, prop);
-								this._handleEventCallback(this.callbacks.rowExported, args);
+								if (!noCancel) {
+								    continue;
+								}
+
+								this._exportDataSegmentRow(xlRow, dataRowObj[ i ], rowIndex, rowId, indent, prop);
+								this._handleEventCallback(this.callbacks.rowExported, eventArgs);
 
 								this._xlRowIndex++;
 
 								xlRow = this._worksheet.rows(this._xlRowIndex);
 
-								this._goThroughChildren(dataRowObj[ i ], xlRow, rowIndex, indent + 1, args, prop, i);
+								this._goThroughChildren(dataRowObj[ i ], xlRow, rowIndex, indent + 1, eventArgs, prop, i);
 
 								this._recalculateTableEnd();
 								this._shouldResizeTableRegion = true;
 							}
 						}
-
 					}
 				}
 			}
@@ -1212,7 +1197,7 @@
 			}
 		},
 
-		_exportCell: function (xlRow, gridColumn, columnIndex, cellValue, rowIndex, indent) {
+		_exportCell: function (xlRow, gridColumn, columnIndex, cellValue, rowId, indent) {
 			var noCancel,
 				args = {};
 
@@ -1221,17 +1206,17 @@
 				args = {
 					columnKey: gridColumn.key,
 					columnIndex: columnIndex,
+                    rowId: rowId,
 					xlRow: xlRow,
 					cellValue: cellValue,
 					grid: this._gridWidget
 				};
 
-				if (rowIndex !== undefined) {
-					args.rowId = this._getGridRowId(this._dataToExport[ rowIndex ], rowIndex);
-				}
 			} else {
 				args = {
-					cellValue: cellValue,
+				    cellValue: cellValue,
+				    columnIndex: columnIndex,
+                    rowId: rowId,
 					xlRow: xlRow,
 					grid: this._gridWidget
 				};
@@ -1252,18 +1237,6 @@
 			}
 
 			this._handleEventCallback(this.callbacks.cellExported, args);
-		},
-
-		_getGridRowId: function (dataRow, rowIndex) {
-			var rowId;
-
-			if (this._grid.options.primaryKey !== null) {
-				rowId = dataRow[ this._grid.options.primaryKey ];
-			} else {
-				rowId = rowIndex;
-			}
-
-			return rowId;
 		},
 
 		_recalculateTableEnd: function (cols) {
