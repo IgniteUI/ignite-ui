@@ -393,8 +393,23 @@
 					$(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
 					```
 				*/
-                isNextMonthShown: true
-            }
+                isNextMonthShown: true				
+            },
+        	/* type="bool" Gets/Sets whether the appointment dialog and the related day and appointment popups should be shown.
+				```
+				// Initialize
+				$(".selector").%%WidgetName%%({
+					appointmentDialogSuppress : true
+				});
+
+				// Get
+				var appointmentDialogSuppress = $(".selector").%%WidgetName%%("option", "appointmentDialogSuppress");
+
+				// Set
+				$(".selector").%%WidgetName%%("option", "appointmentDialogSuppress", true);
+				```
+			*/
+            appointmentDialogSuppress: false
         },
         css: {
             /* Class applied to the main/top element. Default value is 'ui-igscheduler' */
@@ -1329,6 +1344,10 @@
             $(window).off("resize", $.proxy(this._onWindowResize, this));
         },
         _onDayClicked: function (event, args) {
+        	if (this.options.appointmentDialogSuppress) {
+        		return;
+        	}
+
             if (this._options.preventDayClickedEvent) {
                 this._options.preventDayClickedEvent = false;
                 return;
@@ -1353,6 +1372,10 @@
             this._selectDate(args.selectedDate);
         },
         _onAppointmentClicked: function (event, args) {
+        	if (this.options.appointmentDialogSuppress) {
+        		return;
+        	}
+
             // TODO: replace 0 with the enum
             if (args.viewMode === 0) {
                 var element, fromTo;
