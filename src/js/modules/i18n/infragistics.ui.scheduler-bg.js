@@ -50,7 +50,7 @@
                 appointmentIndicatorChocolateColor: "Chocolate",
                 appointmentIndicatorStoneColor: "Stone",
                 appointmentDialogColorLabel: "Color",
-                invalidIntervalErrorMessage: "The 'To' date you occurs entered before the 'From' date."
+                invalidIntervalErrorMessage: "The end date you entered occurs before the start date."
         	}
 	    };
     }
