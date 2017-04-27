@@ -47,7 +47,7 @@
 			/* type="number" specifies from which data bound level to be applied sorting - 0 is the first level
 			```
 				//Initialize
-				$(".selector").%%%ParentWidgetName%%({
+				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
 							name : "Sorting",
