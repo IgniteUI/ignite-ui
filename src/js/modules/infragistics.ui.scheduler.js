@@ -1108,7 +1108,7 @@
 				.appendTo(this._options.$navigator);
         },
         _renderCalendar: function () {
-            var pickerOptions, viewMode = this.options.viewMode, self = this;
+            var pickerOptions, viewMode = this.options.viewMode, self = this, dpLocale;
 
             if (viewMode == 'monthView') {
                 pickerOptions = { dateFormat: this._options.monthFormat }
@@ -1124,6 +1124,8 @@
                     self._triggerDaySelected();
                 }
             });
+            dpLocale = $.ig.SchedulerLocale.locale.tag.substring(0, 2);
+            $.datepicker.setDefaults($.datepicker.regional[dpLocale]);
             this._options.$calendar = $("<input />")
 				.appendTo(this._options.$dateRangeButton)
 				.datepicker(pickerOptions);
