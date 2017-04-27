@@ -970,6 +970,12 @@
             dropDownElement = $("<div class='" + this.css.metadataItemDropDown + "'></div>");
             dropDownElement.data("efh", "1");
             dropDownElement
+				/* M.H. 27 Apr 2017 Fix for bug 235921: Filter popup is displayed in the wrong place if the control is inside splitter panel and width is 100%. */
+				.css({
+					"position": "absolute",
+					"top": 0,
+					"left": 0
+				})
                 .appendTo(dropDownParent)
                 .bind(this._getEvent("mousedown"), function (event1) {
                     /*  Prevent the drop down from closing.*/
@@ -1084,14 +1090,14 @@
                 dropDownElement.remove();
                 return;
             }
-            dropDownElement
-                .css("position", "absolute")
-                .position({
-                    of: targetElement,
-                    my: "left top",
-                    at: "left bottom"
-                });
-            items
+			dropDownElement
+				.css("position", "absolute")
+				.position({
+					of: targetElement,
+					my: "left top",
+					at: "left bottom"
+				});
+			items
                 .bind(this._getEvent("mouseover"), function () {
 					$(this).addClass("ui-state-hover");
 				})
@@ -1118,7 +1124,12 @@
                 dropDownElement = $("<div class='" + this.css.filterDropDown + "'></div>");
                 dropDownElement.data("efh", "1");
                 dropDownElement
-                    .css("position", "absolute")
+					/* M.H. 27 Apr 2017 Fix for bug 235921: Filter popup is displayed in the wrong place if the control is inside splitter panel and width is 100%. */
+					.css({
+						"position": "absolute",
+						"top": 0,
+						"left": 0
+					})
                     .attr("data-hierarchy", hierarchyName)
                     .appendTo(dropDownParent)
                     .position({
