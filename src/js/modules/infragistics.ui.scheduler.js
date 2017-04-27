@@ -1431,7 +1431,7 @@
 			this._options.$calendar.datepicker("setDate", newSelectedDay);
 		},
 		_openAppointmentDialogForCreating: function () {
-			var noCancel = undefined;
+			var noCancel;
 
 			if (this._options.$appointmentDialog === undefined) {
 				this._renderAppointmentDialog();
@@ -1673,13 +1673,13 @@
 					.append($fromTimeContainer));
 
 			fromDateOptions = $.extend({}, {
-				valueChanged: function (evt, ui) {
+				valueChanged: function () {
 					self._triggerValidationForToDate();
 				}
 			}, this._options.appointmentDialogDatePickersOptions);
 
 			fromTimeOptions = $.extend({}, {
-				valueChanged: function (evt, ui) {
+				valueChanged: function () {
 					self._triggerValidationForToDate();
 				},
 				rendered: function (evt, ui) {
@@ -1691,7 +1691,7 @@
 			this._options.$appointmentDialogFromTime.igDateEditor(fromTimeOptions);
 		},
 		_triggerValidationForToDate: function () {
-			this._options.$appointmentDialog.igValidator("validate", 3)
+			this._options.$appointmentDialog.igValidator("validate", 3);
 		},
 		_renderAppointmentDialogToDateTime: function (container) {
 			var self = this,
@@ -1700,7 +1700,7 @@
 					.text($.ig.SchedulerLocale.locale.appointmentDialogToLabel),
 				$toDateContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$toTimeContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-				toDateOptions, toTimeOptions;
+				toTimeOptions;
 
 			this._options.$appointmentDialogToDate = $("<input type='text' />")
 				.addClass(this.css.appointmentDialogToDate);
@@ -1717,7 +1717,7 @@
 					.append($toTimeContainer));
 
 			toTimeOptions = $.extend({}, {
-				valueChanged: function (evt, ui) {
+				valueChanged: function () {
 					self._triggerValidationForToDate();
 				},
 				rendered: function (evt, ui) {
@@ -1752,7 +1752,9 @@
 		},
 		_renderAppointmentDialogOwner: function (container) {
 			var $ownerContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-				$ownerLabel = $("<label></label>").text($.ig.SchedulerLocale.locale.appointmentDialogColorLabel);
+				$ownerLabel = $("<label></label>").text(
+					$.ig.SchedulerLocale.locale.appointmentDialogColorLabel),
+				colors, colorPickerOptions;
 
 			// Color picker split button initialization
 			colorPickerOptions = {
@@ -1818,9 +1820,7 @@
 			});
 		},
 		_renderAppointmentDialogActions: function (container) {
-			var colors,
-				$actionsContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-				$colorPickerContainer = $("<div></div").addClass(this.css.appointmentDialogFormGroup);
+			var $actionsContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup);
 
 			this._options.$appointmentDialogCreateButton = $("<input type='submit' />")
 				.addClass(this.css.appointmentDialogCreateButton)
@@ -1836,7 +1836,7 @@
 				.igButton({
 					labelText: $.ig.SchedulerLocale.locale.appointmentDialogSaveButtonLabel
 				})
-				.on("igbuttonclick", $.proxy(this._onEditAppointmentClicked, this))
+				.on("igbuttonclick", $.proxy(this._onEditAppointmentClicked, this));
 
 			this._options.$appointmentDialogCancelButton = $("<input type='button' />")
 				.addClass(this.css.appointmentDialogCancelButton)
@@ -1857,7 +1857,7 @@
 				.igButton({
 					labelText: $.ig.SchedulerLocale.locale.appointmentDialogCreateAppointmentButtonLabel
 				})
-				.on("igbuttonclick", $.proxy(this._onDayPopoverCreateButtonClicked, this))
+				.on("igbuttonclick", $.proxy(this._onDayPopoverCreateButtonClicked, this));
 
 			this._options.$dayPopover = $("<div></div>")
 				.appendTo(this.element)
@@ -1872,7 +1872,7 @@
 
 			this._options.$dayPopoverContainer = $dayPopoverContent.closest(".ui-igpopover");
 		},
-		_renderAppointmentPopover: function (appointment) {
+		_renderAppointmentPopover: function () {
 			var $appointmentPopoverContent = $("<div></div>")
 					.addClass(this.css.appointmentPopoverContent),
 				$appointmentPopoverActions = $("<div></div>")
@@ -1919,14 +1919,14 @@
 				$appointmentPopoverContent.closest(".ui-igpopover");
 		},
 		_renderDeleteAppointmentDialog: function () {
-			var self = this, $dialogContainer = $("<div></div>"),
+			var $dialogContainer = $("<div></div>"),
 				$dialogConfirmation = $("<div></div>")
 					.addClass(this.css.deleteAppointmentDialogConfirmation)
-					.text($.ig.SchedulerLocale.locale.deleteAppointmentDialogConfirmation)
-					.appendTo($dialogContainer),
+					.text($.ig.SchedulerLocale.locale.deleteAppointmentDialogConfirmation),
 				$dialogActions = $("<div></div>")
 					.addClass(this.css.deleteAppointmentDialogActions);
-
+			
+			$dialogConfirmation.appendTo($dialogContainer);
 			this._options.$deleteAppointmentDialogCancelButton = $("<input type='button' />")
 				.addClass(this.css.deleteAppointmentDialogCancelButton)
 				.appendTo($dialogActions)
@@ -1993,7 +1993,7 @@
 					selector: this._options.$appointmentDialogToTime,
 					required: true
 				}]
-			})
+			});
 		},
 		_isTimeSpanValid: function (toValue) {
 			var from = this._getFromValue(),
@@ -2001,8 +2001,8 @@
 				isFromBeforeTo = true;
 			
 			// If from or to is null the dates are considered to be valid
-			if (from != null && to != null) {
-				isFromBeforeTo = to.getTime() > from.getTime()
+			if (from !== null && to !== null) {
+				isFromBeforeTo = to.getTime() > from.getTime();
 			}
 
 			return isFromBeforeTo;
@@ -2025,14 +2025,14 @@
 			return dateTime;
 		},
 		_onShowColorPickerClicked: function () {
-			this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton.expand()
+			this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton.expand();
 		},
 		_onConfirmDeletingAppointmentClicked: function () {
 			var appointmentId = this._options.currentAppointment.id(),
 				noCancel = this._triggerAppointmentDeleting(this._options.currentAppointment.dataObject());
 
 			if (noCancel) {
-				var result = this.deleteAppointment(this._options.currentAppointment);
+				this.deleteAppointment(this._options.currentAppointment);
 				this._triggerAppointmentDeleted(appointmentId);
 				this._options.currentAppointment = null;
 				this._options.$deleteAppointmentDialog.dialog("close");
@@ -2151,7 +2151,7 @@
 			return colorName;
 		},
 		_onCreateAppointmentClicked: function (event) {
-			var noCancel = undefined, appointment, result;
+			var noCancel, appointment, result;
 			event.preventDefault();
 
 			if (!this._options.$appointmentDialog.igValidator("validate")) {
@@ -2167,7 +2167,7 @@
 			}
 		},
 		_onEditAppointmentClicked: function (event) {
-			var noCancel = undefined;
+			var noCancel;
 			event.preventDefault();
 
 			if (!this._options.$appointmentDialog.igValidator("validate")) {
@@ -2191,14 +2191,12 @@
 				dataSource = this.options.dataSource,
 				appoinments = dataSource.appointmentItemsSource();
 
-			appointment = appoinments.findRecordByKey(id);;
+			appointment = appoinments.findRecordByKey(id);
 
 			return appointment;
 		},
 		createAppointment: function (appointment) {
-			var dataSource,
-				newAppointment,
-				igDataSource,
+			var dataSource, igDataSource,
 				id = $.ig.util.createGuid();
 
 			dataSource = this.options.dataSource;
@@ -2207,16 +2205,14 @@
 			return igDataSource.addRow(id, appointment, true);
 		},
 		deleteAppointment: function (appointment) {
+			var dataSource = this.options.dataSource, result;
+
 			if (!appointment) {
 				return;
 			}
 
-			var dataSource = this.options.dataSource,
-				igDataSource,
-				result;
-
 			//dataSource.appointmentItemsSource().deleteRow(appointment.id(), true);
-			restult = dataSource.deleteAppointment(appointment);
+			result = dataSource.deleteAppointment(appointment);
 
 			return result;
 		},
@@ -2252,7 +2248,7 @@
 			hours = hours % 12;
 			hours = hours ? hours : 12; // the hour '0' should be '12'
 			minutes = minutes < 10 ? "0" + minutes : minutes;
-			var time = hours + ":" + minutes + " " + ampm;
+			time = hours + ":" + minutes + " " + ampm;
 			return time;
 		},
 		_triggerRendering: function () {
