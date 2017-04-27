@@ -2279,7 +2279,6 @@ var margin = $(".selector").igCategoryChart("option", "xAxisTitleBottomMargin");
 $(".selector").igCategoryChart("option", "xAxisTitleBottomMargin", 10);
 ]]></codeSamples>
     </option>
-    </option>
     <option name="xAxisTitleLeftMargin" type="number" defValue="0">
       <description>
         <en>Gets or sets the left margin of a title on the X-axis.</en>
