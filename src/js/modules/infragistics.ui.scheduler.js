@@ -1486,20 +1486,27 @@
 		_setResponsibleUI: function () {
 			var currentOrientation, newOrientation;
 
-			currentOrientation = this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation"),
+			currentOrientation =
+				this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation");
 			newOrientation = this._getSplitOrientation();
 			if (currentOrientation !== newOrientation) {
-				this._options.$scheduler.igSchedulerCore("option", "viewSplitOrientation", newOrientation);
-				this._options.$scheduler.igSchedulerCore("option", "monthViewDayContentDisplayMode",
+				this._options.$scheduler.igSchedulerCore("option",
+					"viewSplitOrientation", newOrientation);
+				this._options.$scheduler.igSchedulerCore("option",
+					"monthViewDayContentDisplayMode",
 					(newOrientation === "vertical") ? "activitySubject" : "squareIndicator");
 			}
 			if (this._options.$appointmentDialog) {
-				this._options.$appointmentDialog.dialog("option", "position", this._getDialogPosition());
-				this._options.$appointmentDialog.dialog("option", "width", this._getDialogWidth());
+				this._options.$appointmentDialog.dialog("option",
+					"position", this._getDialogPosition());
+				this._options.$appointmentDialog.dialog("option",
+					"width", this._getDialogWidth());
 			}
 			if (this._options.$deleteAppointmentDialog) {
-				this._options.$deleteAppointmentDialog.dialog("option", "position", this._getDialogPosition());
-				this._options.$deleteAppointmentDialog.dialog("option", "width", this._getDialogWidth());
+				this._options.$deleteAppointmentDialog.dialog("option",
+					"position", this._getDialogPosition());
+				this._options.$deleteAppointmentDialog.dialog("option",
+					"width", this._getDialogWidth());
 			}
 		},
 		_getSplitOrientation: function () {
@@ -1526,9 +1533,9 @@
 			return { my: position, at: position, of: this.element };
 		},
 		_getDialogWidth: function () {
-			return (this.element.outerWidth() < this._options.mobileBreakpoint)
-				? this._options.appointmentDialogMobileWidth
-				: this._options.appointmentDialogWidth;
+			return (this.element.outerWidth() < this._options.mobileBreakpoint) ?
+				this._options.appointmentDialogMobileWidth :
+				this._options.appointmentDialogWidth;
 		},
 		_clearAppointmentDialogData: function () {
 			this._options.$appointmentDialogSubject.igTextEditor("value", "");
@@ -1552,6 +1559,7 @@
 			this._setDateValue(this._options.$appointmentDialogFromDate, this._options.$appointmentDialogFromTime, fromDate);
 			this._setDateValue(this._options.$appointmentDialogToDate, this._options.$appointmentDialogToTime, toDate);
 		},
+
 		// Firstly we reset the min and max because the new value might be out of this range.
 		_setDateValue: function (picker, editor, value) {
 			if (picker) {
@@ -1622,7 +1630,7 @@
 				.append(this._options.$appointmentDialogSubject));
 
 			this._options.$appointmentDialogSubject.igTextEditor({
-				placeHolder: "Subject",
+				placeHolder: "Subject"
 			});
 		},
 		_renderAppointmentDialogLocation: function (container) {
@@ -1667,7 +1675,7 @@
 			fromDateOptions = $.extend({}, {
 				valueChanged: function (evt, ui) {
 					self._triggerValidationForToDate();
-				},
+				}
 			}, this._options.appointmentDialogDatePickersOptions);
 
 			fromTimeOptions = $.extend({}, {
@@ -1733,13 +1741,13 @@
 				oldSpinEditMode.apply(editor, [
 					delta * self._getDelta(editor, spinMinutesDelta, delta),
 					userInteraction ]);
-			}
+			};
 			oldSpinDisplayMode = editor._spinDisplayMode;
 			editor._spinDisplayMode = function (delta, userInteraction) {
 				oldSpinDisplayMode.apply(editor, [ delta * spinMinutesDelta, userInteraction ]);
-			}
+			};
 		},
-		_getDelta: function (editor, delta, sign) {
+		_getDelta: function (editor, delta) {
 			return (editor._getTimePosition().name === "minutes") ? delta : 1;
 		},
 		_renderAppointmentDialogOwner: function (container) {
@@ -2423,7 +2431,7 @@
 
 			this._trigger(this.events.appointmentDeleted, null, args);
 		},
-		_setOption: function (key, value, checkPrev) {
+		_setOption: function (key, value) {
 			switch (key) {
 				case "viewMode":
 					this._viewMode(value);
@@ -2439,13 +2447,13 @@
 					break;
 				case "dataSource":
 					this._setDataSource(value);
-					break;;
+					break;
 				default:
 					this._options.$scheduler.igSchedulerCore("option", key, value);
 			}
 		},
 		_setAgendaViewSettings: function (settings) {
-			var date = this.options.selectedDate, newValue;
+			var date = this.options.selectedDate, newValue, name;
 
 			for (name in settings) {
 				newValue = settings[ name ];
@@ -2461,7 +2469,7 @@
 			}
 		},
 		_setMonthViewSettings: function (settings) {
-			var date = this.options.selectedDate, newValue;
+			var newValue, name;
 
 			for (name in settings) {
 				newValue = settings[ name ];
