@@ -367,3 +367,16 @@ input.ui-igscheduler-appointment-popover-open-button {
 
 .ui-igscheduler-delete-appointment-dialog-actions input {
   margin-right: 10px; }
+
+.ui-igscheduler-popover .ui-igColorPicker {
+  width: auto; }
+.ui-igscheduler-popover.ui-igpopover {
+  width: auto;
+  min-width: 0; }
+.ui-igscheduler-popover .ui-widget-content {
+  height: 70px;
+  width: auto;
+  min-height: 0; }
+.ui-igscheduler-popover .igColorPicker-color {
+  cursor: pointer;
+  color: #fff; }

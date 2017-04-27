@@ -500,3 +500,22 @@ input.ui-igscheduler-appointment-popover-open-button {
     margin-right: 10px;
   }
 }
+
+.ui-igscheduler-popover {
+  .ui-igColorPicker {
+    width: auto;
+  }
+  &.ui-igpopover {
+    width: auto;
+    min-width: 0;
+  }
+  .ui-widget-content {
+    height: 70px ;
+    width: auto;
+    min-height: 0;
+  }
+  .igColorPicker-color {
+    cursor: pointer;
+    color: #fff;
+  }
+}
