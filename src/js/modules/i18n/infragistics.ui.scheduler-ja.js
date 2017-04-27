@@ -21,7 +21,7 @@
 		        dateRange: "日付範囲",
 		        todayButton: "今日",
 		        nonDivError: "igScheduler は HTML DIV 要素でのみインスタンスを作成できます。",
-		        createNewAppointmentDialogTitle: "新しい予定を作成します。",
+		        createNewAppointmentDialogTitle: "新しい予定の作成",
 		        editAppointmentDialogTitle: "予定の編集",
 		        appointmentDialogLocationLabel: "場所",
 		        appointmentDialogFromLabel: "開始: ",
@@ -49,8 +49,8 @@
 		        appointmentIndicatorStrawberryColor: "ストロベリー",
 		        appointmentIndicatorChocolateColor: "チョコレート",
 		        appointmentIndicatorStoneColor: "ストーン",
-		        appointmentDialogColorLabel: "Color",
-		        invalidIntervalErrorMessage: "The end date you entered occurs before the start date."
+		        appointmentDialogColorLabel: "色",
+		        invalidIntervalErrorMessage: "終了日付が開始日付より前です。"
         	}
         };
     }
