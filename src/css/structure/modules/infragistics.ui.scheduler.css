@@ -210,6 +210,12 @@
   margin-bottom: 10px; }
   .ui-igscheduler-appointment-form-group .ui-igedit-container {
     width: 100%; }
+  .ui-igscheduler-appointment-form-group .ui-igtoolbarbutton.ui-button {
+    padding: 0;
+    width: 30px;
+    height: 30px; }
+  .ui-igscheduler-appointment-form-group .ui-splitbutton.ui-state-default {
+    border: none; }
 
 .ui-igscheduler-appointment-form-group label,
 .ui-igscheduler-side-by-side-group label {
@@ -307,17 +313,27 @@ input.ui-igscheduler-appointment-popover-open-button {
 .ui-igscheduler-popover .ui-igColorPicker {
   width: auto; }
 .ui-igscheduler-popover.ui-igpopover {
-  width: auto;
-  min-width: 0; }
+  width: auto !important;
+  min-width: 0 !important; }
 .ui-igscheduler-popover .ui-widget-content {
-  height: 70px;
-  width: auto;
+  height: 50px !important;
+  width: auto !important;
   min-height: 0; }
 .ui-igscheduler-popover .igColorPicker-color {
-  cursor: pointer;
-  color: #fff; }
+  cursor: pointer; }
+
+.touch .ui-igscheduler-popover .ui-widget-content {
+  height: 100px !important; }
 
 @media (max-width: 575px) {
+  .touch .ui-igscheduler-popover.ui-igpopover {
+    width: 188px !important;
+    min-width: 0 !important; }
+  .touch .ui-igscheduler-popover .ui-widget-content {
+    height: 200px !important;
+    width: auto !important;
+    min-height: 0; }
+
   .ui-igscheduler-header {
     height: 50px; }
 

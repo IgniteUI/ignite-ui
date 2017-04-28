@@ -261,6 +261,14 @@ $schedulerHeaderHeight: 70px;
   .ui-igedit-container {
     width: 100%;
   }
+  .ui-igtoolbarbutton.ui-button {
+    padding: 0;
+    width: 30px;
+    height: 30px;
+  }
+  .ui-splitbutton.ui-state-default {
+    border: none;
+  }
 }
 
 .ui-igscheduler-appointment-form-group,
@@ -399,26 +407,47 @@ input.ui-igscheduler-appointment-popover-open-button {
 }
 
 .ui-igscheduler-popover {
+
   .ui-igColorPicker {
     width: auto;
   }
   &.ui-igpopover {
-    width: auto;
-    min-width: 0;
+    width: auto !important;
+    min-width: 0 !important;
   }
   .ui-widget-content {
-    height: 70px;
-    width: auto;
+    height: 50px !important;
+    width: auto !important;
     min-height: 0;
   }
   .igColorPicker-color {
     cursor: pointer;
-    color: #fff;
+  }
+}
+
+.touch {
+  .ui-igscheduler-popover {
+    .ui-widget-content {
+      height: 100px !important;
+    }
   }
 }
 
 // Extra small devices (portrait phones, less than 576px)
 @media (max-width: 575px) {
+  .touch {
+    .ui-igscheduler-popover {
+      &.ui-igpopover {
+        width: 188px !important;
+        min-width: 0 !important;
+      }
+      .ui-widget-content {
+        height: 200px !important;
+        width: auto !important;
+        min-height: 0;
+      }
+    }
+  }
 
   .ui-igscheduler-header {
     height: 50px;
@@ -486,6 +515,7 @@ input.ui-igscheduler-appointment-popover-open-button {
   }
 
 }
+
 // Small devices (landscape phones, less than 768px)
 @media (max-width: 767px) {
   .ui-igscheduler-core .ui-igscheduler-agenda-appt-start-time,
