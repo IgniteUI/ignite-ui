@@ -254,8 +254,8 @@
   width: 100%;
   box-sizing: border-box; }
   .ui-igscheduler-appointment-form-group .ui-button-text {
-    width: 17px;
-    height: 17px; }
+    width: 100%;
+    height: 100%; }
 
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-end-time,
 .ui-igscheduler-core .ui-igscheduler-agenda-appt-start-time {
@@ -281,25 +281,42 @@
   margin: 15px 0;
   text-align: center; }
 
-@media (max-width: 767px) {
-  .ui-igscheduler-core .ui-igscheduler-agenda-appt-start-time span,
-  .ui-igscheduler-core .ui-igscheduler-agenda-appt-end-time span,
-  .ui-igscheduler-core .ui-igscheduler-agenda-appt-subject span {
-    font-size: 12px; }
+input.ui-igscheduler-appointment-popover-delete-button {
+  margin: 10px 0; }
 
-  .ui-igscheduler-monthview-day,
-  .ui-igscheduler-core .ui-igscheduler-monthview-day-leading,
-  .ui-igscheduler-core .ui-igscheduler-monthview-day-trailing,
-  .ui-igscheduler-core .ui-igscheduler-monthview-day-selected,
-  .ui-igscheduler-monthview-day-today {
-    font-size: 12px; }
+.ui-igscheduler-appointment-dialog-cancel-button {
+  margin-left: 10px; }
 
-  .ui-igscheduler-header {
-    height: auto; }
+input.ui-igscheduler-appointment-popover-delete-button,
+input.ui-igscheduler-appointment-popover-open-button {
+  display: block;
+  width: 100%;
+  font-size: 14px !important; }
 
-  .ui-igscheduler-monthview-activity-indicator {
-    width: 6px !important;
-    height: 6px !important; } }
+.ui-igscheduler-delete-appotinemtn-dialog-confirmation,
+.ui-igscheduler-delete-appointment-dialog-actions {
+  text-align: center; }
+
+.ui-igscheduler-delete-appotinemtn-dialog-confirmation {
+  margin: 10px 0 15px 0;
+  color: #ea4d4d; }
+
+.ui-igscheduler-delete-appointment-dialog-actions input {
+  margin-right: 10px; }
+
+.ui-igscheduler-popover .ui-igColorPicker {
+  width: auto; }
+.ui-igscheduler-popover.ui-igpopover {
+  width: auto;
+  min-width: 0; }
+.ui-igscheduler-popover .ui-widget-content {
+  height: 70px;
+  width: auto;
+  min-height: 0; }
+.ui-igscheduler-popover .igColorPicker-color {
+  cursor: pointer;
+  color: #fff; }
+
 @media (max-width: 575px) {
   .ui-igscheduler-header {
     height: 50px; }
@@ -345,38 +362,22 @@
   .ui-igscheduler-core .ui-igscheduler-monthview-week-header {
     font-size: .5em;
     padding: 0 2px; } }
-input.ui-igscheduler-appointment-popover-delete-button {
-  margin: 10px 0; }
+@media (max-width: 767px) {
+  .ui-igscheduler-core .ui-igscheduler-agenda-appt-start-time span,
+  .ui-igscheduler-core .ui-igscheduler-agenda-appt-end-time span,
+  .ui-igscheduler-core .ui-igscheduler-agenda-appt-subject span {
+    font-size: 12px; }
 
-.ui-igscheduler-appointment-dialog-cancel-button {
-  margin-left: 10px; }
+  .ui-igscheduler-monthview-day,
+  .ui-igscheduler-core .ui-igscheduler-monthview-day-leading,
+  .ui-igscheduler-core .ui-igscheduler-monthview-day-trailing,
+  .ui-igscheduler-core .ui-igscheduler-monthview-day-selected,
+  .ui-igscheduler-monthview-day-today {
+    font-size: 12px; }
 
-input.ui-igscheduler-appointment-popover-delete-button,
-input.ui-igscheduler-appointment-popover-open-button {
-  display: block;
-  width: 100%;
-  font-size: 14px !important; }
+  .ui-igscheduler-header {
+    height: auto; }
 
-.ui-igscheduler-delete-appotinemtn-dialog-confirmation,
-.ui-igscheduler-delete-appointment-dialog-actions {
-  text-align: center; }
-
-.ui-igscheduler-delete-appotinemtn-dialog-confirmation {
-  margin: 10px 0 15px 0;
-  color: #ea4d4d; }
-
-.ui-igscheduler-delete-appointment-dialog-actions input {
-  margin-right: 10px; }
-
-.ui-igscheduler-popover .ui-igColorPicker {
-  width: auto; }
-.ui-igscheduler-popover.ui-igpopover {
-  width: auto;
-  min-width: 0; }
-.ui-igscheduler-popover .ui-widget-content {
-  height: 70px;
-  width: auto;
-  min-height: 0; }
-.ui-igscheduler-popover .igColorPicker-color {
-  cursor: pointer;
-  color: #fff; }
+  .ui-igscheduler-monthview-activity-indicator {
+    width: 6px !important;
+    height: 6px !important; } }
