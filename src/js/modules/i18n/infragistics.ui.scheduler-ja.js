@@ -32,7 +32,7 @@
 		        appointmentDialogSaveButtonLabel: "保存",
 		        appointmentDialogCancelButtonLabel: "キャンセル",
 		        appointmentDialogCreateAppointmentButtonLabel: "予定の作成",
-		        dayPopoverTitle: "新しい予定の作成",
+		        dayPopoverTitle: "新しい予定",
 		        appointmentPopoverTitle: "予定の編集",
 		        appointmentPopoverOpenButtonLabel: "予定を開く",
 		        appointmentPopoverDeleteButtonLabel: "削除",
