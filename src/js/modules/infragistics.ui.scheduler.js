@@ -1,4 +1,4 @@
-/*!@license
+﻿/*!@license
 * Infragistics.Web.ClientUI Scheduler <build_number>
 *
 * Copyright (c) 2011-<year> Infragistics Inc.
@@ -964,8 +964,11 @@
                 $nextButton: undefined,
                 $calendar: undefined,
                 $tabs: undefined,
-                monthFormat: "MM yy",
-                agendaFormat: "dd MM yy",
+                locale: $.ig.SchedulerLocale.locale.tag,
+                monthFormat: $.ig.SchedulerLocale.locale.tag === "ja-JP" ? "yy年M月" : "MM yy",
+                agendaFormat: $.ig.SchedulerLocale.locale.tag === "ja-JP" ? "yy年M月d日" : "dd MM yy",
+                timeFormat: ($.ig.regional[$.ig.SchedulerLocale.locale.tag] ||
+					$.ig.regional[$.ig.SchedulerLocale.locale.tag.substring(0, 2)]).timePattern,
                 $dateRangeButtonTextContainer: undefined,
                 $appointmentDialog: undefined,
                 $appointmentDialogSubject: undefined,
@@ -1106,27 +1109,21 @@
 				.addClass(this.css.nextButton)
 				.attr("title", $.ig.SchedulerLocale.locale.next)
 				.appendTo(this._options.$navigator);
-        },
-        _renderCalendar: function () {
-            var pickerOptions, viewMode = this.options.viewMode, self = this, dpLocale;
+		},
+		_renderCalendar: function () {
+			var pickerOptions, self = this;
 
-            if (viewMode === "monthView") {
-                pickerOptions = { dateFormat: this._options.monthFormat };
-            } else if (viewMode === "agendaView") {
-                pickerOptions = { dateFormat: this._options.agendaFormat };
-            }
+			pickerOptions = {
+				onSelect: function () {
+					var date = $(this).datepicker("getDate");
 
-            pickerOptions = $.extend(true, pickerOptions, {
-                onSelect: function () {
-                    var date = $(this).datepicker("getDate");
+					self._selectDate(date);
+					self._triggerDaySelected();
+				}
+			};
 
-                    self._selectDate(date);
-                    self._triggerDaySelected();
-                }
-            });
-            dpLocale = $.ig.SchedulerLocale.locale.tag.substring(0, 2);
-            $.datepicker.setDefaults($.datepicker.regional[ dpLocale ]);
-            this._options.$calendar = $("<input />")
+			$.datepicker.setDefaults($.datepicker.regional[ this._options.dateShortLocale ]);
+			this._options.$calendar = $("<input />")
 				.appendTo(this._options.$dateRangeButton)
 				.datepicker(pickerOptions);
 
@@ -1158,12 +1155,12 @@
 				settings = this.options.monthViewSettings,
 				orientation = this._getSplitOrientation();
 
-            // Fixed options
-            this.options.width = "100%";
-            this.options.height = "100%";
-            this.options.monthViewScrollMode = "paged";
-            this.options.monthViewNameHeaderVisibility = "collapsed";
-            this.options.cultureName = $.ig.SchedulerLocale.locale.tag;
+			// Fixed options
+			this.options.width = "100%";
+			this.options.height = "100%";
+			this.options.monthViewScrollMode = "paged";
+			this.options.monthViewNameHeaderVisibility = "collapsed";
+			this.options.cultureName = this._options.locale;
 
             // Agenda View Settings
             this.options.agendaViewMinimumDate = selDate;
@@ -1190,14 +1187,17 @@
 				settings.isPreviousMonthShown ? "visible" : "collapsed";
             this.options.monthViewTrailingDayVisibility =
 				settings.isNextMonthShown ? "visible" : "collapsed";
-        },
-        _dateRangeButtonText: function (date) {
-            var formatedDate;
+		},
+		_dateRangeButtonText: function (date) {
+			var viewMode = this.options.viewMode, pattern;
 
-            formatedDate = $.datepicker
-				._formatDate(this._options.$calendar.data("datepicker"),
-					date.getDate(), date.getMonth(), date.getFullYear());
-            $(".date-range-button-text").text(formatedDate);
+			if (viewMode === "monthView") {
+				pattern = this._options.monthFormat ;
+			} else if (viewMode === "agendaView") {
+				pattern = this._options.agendaFormat;
+			}
+
+			$(".date-range-button-text").text($.datepicker.formatDate(pattern, date));
 
         },
         _tabSwitcher: function (mode, event) {
@@ -1414,7 +1414,7 @@
                 this._options.currentAppointment = args.appointment;
                 this._options.$appointmentPopoverSubject.text(args.appointment.subject());
                 fromTo = this._formatDateToAMPM(args.appointment.start()) + " - " +
-					this._formatDateToAMPM(args.appointment.end());
+				   this._formatDateToAMPM(args.appointment.end());
                 this._options.$appointmentPopoverFromTo.text(fromTo);
 
                 element = this._options.$scheduler.igSchedulerCore("getElementForActivity", args.appointment,
@@ -2349,12 +2349,15 @@
         _formatDateToAMPM: function (date) {
             var time, hours = date.getHours(),
 				minutes = date.getMinutes(),
-				ampm = hours >= 12 ? "PM" : "AM";
+				ampm = "";
 
-            hours = hours % 12;
-            hours = hours ? hours : 12; // the hour '0' should be '12'
+            if (this._options.timeFormat.indexOf("tt") >= 0) {
+            	hours = hours % 12;
+            	hours = hours ? hours : 12; // the hour '0' should be '12'
+            	ampm = hours >= 12 ? " PM" : " AM";
+            }
             minutes = minutes < 10 ? "0" + minutes : minutes;
-            time = hours + ":" + minutes + " " + ampm;
+            time = hours + ":" + minutes + ampm;
             return time;
         },
         _triggerRendering: function () {
