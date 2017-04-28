@@ -2391,18 +2391,15 @@
             };
             this._trigger(this.events.viewChanged, event, args);
         },
-
         _triggerDataBinding: function () {
             var args = {
-                owner: this,
-                element: event.target
+                owner: this
             };
             return this._trigger(this.events.dataBinding, null, args);
         },
         _triggerDataBound: function () {
             var args = {
-                owner: this,
-                element: event.target
+                owner: this
             };
             this._trigger(this.events.dataBound, null, args);
         },
