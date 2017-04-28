@@ -1814,13 +1814,13 @@
 				brush(scheme.grape).fill(),
 				brush(scheme.lime).fill(),
 				brush(scheme.fuchsia).fill(),
-				brush(scheme.sunflower).fill()
+				brush(scheme.sunflower).fill(),
+                brush(scheme.pumpkin).fill(),
+				brush(scheme.teal).fill()
 			], [
-				brush(scheme.pumpkin).fill(),
-				brush(scheme.teal).fill(),
+				
 				brush(scheme.leafy).fill(),
-				brush(scheme.indigo).fill()
-			], [
+				brush(scheme.indigo).fill(),
 				brush(scheme.skye).fill(),
 				brush(scheme.strawberry).fill(),
 				brush(scheme.chocolate).fill(),
