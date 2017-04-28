@@ -1631,7 +1631,7 @@
         _renderAppointmentDialogSubject: function (container) {
             var $subjectContainer = $("<div></div").addClass(this.css.appointmentDialogFormGroup),
 				$subjectLabel = $("<label></label>")
-					.text("Subject");
+					.text($.ig.SchedulerLocale.locale.appointmentDialogSubjectLabel);
 
             this._options.$appointmentDialogSubject = $("<input type='text' />")
 				.addClass(this.css.appointmentDialogSubject);
@@ -1640,12 +1640,12 @@
 				.append($subjectLabel)
 				.append(this._options.$appointmentDialogSubject));
 
-            this._options.$appointmentDialogSubject.igTextEditor({
-                placeHolder: "Subject"
-            });
-        },
-        _renderAppointmentDialogLocation: function (container) {
-            var $locationContainer = $("<div></div>")
+			this._options.$appointmentDialogSubject.igTextEditor({
+				placeHolder: $.ig.SchedulerLocale.locale.appointmentDialogSubjectLabel
+			});
+		},
+		_renderAppointmentDialogLocation: function (container) {
+			var $locationContainer = $("<div></div>")
 					.addClass(this.css.appointmentDialogFormGroup),
 				$locationLabel = $("<label></label>")
 					.text($.ig.SchedulerLocale.locale.appointmentDialogLocationLabel);
@@ -1831,10 +1831,10 @@
 				.igColorPickerSplitButton._options.itemsList.igColorPicker("option", "colors", colors);
             this._options.$appointmentDialogColorPickerSplitButton.data()
 				.igColorPickerSplitButton._options.itemsList.igColorPicker("option", "standardColors", []);
-        },
-        _renderAppointmentDialogDescription: function (container) {
-            var $descriptionContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-				$descirptionLabel = $("<label></label>").text("Description");
+		},
+		_renderAppointmentDialogDescription: function (container) {
+			var $descriptionContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+				$descirptionLabel = $("<label></label>").text($.ig.SchedulerLocale.locale.appointmentDialogDescriptionLabel);
 
             this._options.$appointmentDialogDescription = $("<textarea></textarea>")
 				.addClass(this.css.appointmentDialogDescription);
