@@ -1802,7 +1802,7 @@
 				.itemsList.parent().parent().addClass(this.css.colorPickerParent);
 			this._options.$appointmentDialogColorPickerSplitButton.data()
 				.igColorPickerSplitButton._options.defaultButton.parent().on("mousedown",
-				$.proxy(this._onShowColorPickerClicked, this));
+				$.proxy(this._toggleColorPickerPopoverState, this));
 
 			this._options.$appointmentDialogColorPickerSplitButton.data()
 				.igColorPickerSplitButton._options.expandButton.hide();
@@ -2056,9 +2056,9 @@
 
 			return dateTime;
 		},
-		_onShowColorPickerClicked: function () {
-			this._options.$appointmentDialogColorPickerSplitButton.data()
-				.igColorPickerSplitButton.expand();
+		_toggleColorPickerPopoverState: function (e) {
+		    this._options.$appointmentDialogColorPickerSplitButton.data()
+		            .igColorPickerSplitButton.toggle();
 		},
 		_onConfirmDeletingAppointmentClicked: function () {
 			var appointmentId = this._options.currentAppointment.id(),
@@ -2077,7 +2077,7 @@
 			this._options.$deleteAppointmentDialog.dialog("close");
 		},
 		_onAppointmentDialogColorSelected: function (event, ui) {
-			this._updateAppointmentDialogTitleColor(ui.value);
+		    this._updateAppointmentDialogTitleColor(ui.value);
 		},
 		_updateDeleteAppointmenDialogTitleColor: function (color) {
 			this._updateDialogTitleColor(this._options.$deleteAppointmentDialog, color);
@@ -2097,7 +2097,8 @@
 		},
 		_onDocumentClicked: function (event) {
 			var $dayPopoverContainer = this._options.$dayPopoverContainer,
-				$appointmentPopoverContainer = this._options.$appointmentPopoverContainer;
+				$appointmentPopoverContainer = this._options.$appointmentPopoverContainer,
+			    $appointmentDialogColorPickerSplitButton = this._options.$appointmentDialogColorPickerSplitButton;
 
 			if ($dayPopoverContainer !== undefined &&
 				$dayPopoverContainer.css("display") !== "none") {
@@ -2113,6 +2114,16 @@
 					$appointmentPopoverContainer.has(event.target).length === 0) {
 					this._options.$appointmentPopover.igPopover("hide");
 				}
+			}
+
+			if ($appointmentDialogColorPickerSplitButton !== undefined &&
+				$appointmentDialogColorPickerSplitButton.css("display") !== "none") {
+			    if (!$appointmentDialogColorPickerSplitButton.is(event.target) &&
+					$appointmentDialogColorPickerSplitButton.has(event.target).length === 0 &&
+                    this._options.$appointmentDialogColorPickerSplitButton.data().igColorPickerSplitButton._options.itemsList.parent().parent().is(":visible")) {
+			        this._options.$appointmentDialogColorPickerSplitButton.data()
+		            .igColorPickerSplitButton.collapse();
+			    }
 			}
 		},
 		_onDeleteAppointmentClicked: function (event) {
