@@ -15,7 +15,7 @@
         	locale: {
         		tag: "ja-JP", // DO NOT TRANSLATE
 		        agenda: "予定一覧",
-		        month: "月",
+		        month: "月表示",
 		        next: "次へ",
 		        previous: "前へ",
 		        dateRange: "日付範囲",
