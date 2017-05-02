@@ -1343,8 +1343,6 @@
         _attachSchedulerEventHandlers: function () {
             this._options.$scheduler.on("igschedulercoredayclicked",
 				$.proxy(this._onDayClicked, this));
-            this._options.$scheduler.on("igschedulercoreselecteddatechanged",
-				$.proxy(this._onMonthViewSelectedDateChanged, this));
             this._options.$scheduler.on("igschedulercoreappointmentselected",
 				$.proxy(this._onAppointmentSelected, this));
             this._options.$scheduler.on("igschedulercoreappointmentclicked",
@@ -1353,8 +1351,6 @@
         _detachSchedulerEventHandlers: function () {
             this._options.$scheduler.off("igschedulercoredayclicked",
 				$.proxy(this._onDayClicked, this));
-            this._options.$scheduler.off("igschedulercoreselecteddatechanged",
-				$.proxy(this._onMonthViewSelectedDateChanged, this));
             this._options.$scheduler.off("igschedulercoreappointmentselected",
 				$.proxy(this._onAppointmentSelected, this));
             this._options.$scheduler.off("igschedulercoreappointmentclicked",
@@ -1369,6 +1365,8 @@
             $(window).off("resize", $.proxy(this._onWindowResize, this));
         },
         _onDayClicked: function (event, args) {
+        	this._selectDate(args.clickedDate);
+
             if (this.options.appointmentDialogSuppress) {
                 return;
             }
@@ -1393,9 +1391,6 @@
 					self._options.$scheduler.igSchedulerCore("getElementForDay", clickedDate);
                 self._options.$dayPopover.igPopover("show", $(selectedDayElement));
             }, 100, this, args.clickedDate);
-        },
-        _onMonthViewSelectedDateChanged: function (event, args) {
-            this._selectDate(args.selectedDate);
         },
         _onAppointmentClicked: function (event, args) {
             if (this.options.appointmentDialogSuppress) {
