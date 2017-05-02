@@ -965,10 +965,9 @@
                 $calendar: undefined,
                 $tabs: undefined,
                 locale: $.ig.SchedulerLocale.locale.tag,
-                monthFormat: $.ig.SchedulerLocale.locale.tag === "ja-JP" ? "yy年M月" : "MM yy",
-                agendaFormat: $.ig.SchedulerLocale.locale.tag === "ja-JP" ? "yy年M月d日" : "dd MM yy",
-                timeFormat: ($.ig.regional[$.ig.SchedulerLocale.locale.tag] ||
-					$.ig.regional[$.ig.SchedulerLocale.locale.tag.substring(0, 2)]).timePattern,
+                monthFormat: $.ig.regional.defaults.dateTitleMonthPattern,
+                agendaFormat: $.ig.regional.defaults.dateTitleFullPattern,
+                timeFormat: $.ig.regional.defaults.timePattern,
                 $dateRangeButtonTextContainer: undefined,
                 $appointmentDialog: undefined,
                 $appointmentDialogSubject: undefined,
