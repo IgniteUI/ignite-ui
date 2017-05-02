@@ -1411,6 +1411,10 @@
                     this._renderAppointmentPopover();
                 }
 
+                if (this._options.$appointmentPopoverContainer.css("display") !== "none") {
+                	this._options.$appointmentPopover.igPopover("hide");
+                }
+
                 this._options.currentAppointment = args.appointment;
                 this._options.$appointmentPopoverSubject.text(args.appointment.subject());
                 fromTo = this._formatDateToAMPM(args.appointment.start()) + " - " +
@@ -1569,8 +1573,6 @@
             this._setDateValue(this._options.$appointmentDialogToDate,
 				this._options.$appointmentDialogToTime, toDate);
         },
-
-        // Firstly we reset the min and max because the new value might be out of this range.
         _setDateValue: function (picker, editor, value) {
             if (picker) {
                 picker.igDatePicker("option", "value", value);
