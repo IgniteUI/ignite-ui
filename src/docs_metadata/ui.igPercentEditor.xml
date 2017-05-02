@@ -1801,7 +1801,7 @@
     <method name="insert">
       <description>
         <en>Paste text at location of the caret or over the current selection. Best used during editing, as the method will instead set the text as value (modified by the <![CDATA[<a href="ui.igpercenteditor#options:displayFactor" target="_blank">displayFactor</a>]]>) if the editor is not focused.<![CDATA[<br/>]]>				Note: the method raises the <![CDATA[<a href="ui.igpercenteditor#events:textChanged" target="_blank">textChanged</a>]]> event.</en>
-        <ja>カレットの位置、または現在選択を上書きしてテキストを挿入します。エディターがフォーカスを持つ場合、このメソッドは現在選択を上書きしてテキストを挿入します。エディターがフォーカスを持たない場合、このメソッドはエディターの値をテキストに設定します。注: メソッドは "valueChanged" イベントを発生させます。</ja>
+        <ja>カレットの位置、または現在選択を上書きしてテキストを挿入します。エディターがフォーカスを持つ場合、このメソッドは現在選択を上書きしてテキストを挿入します。エディターがフォーカスを持たない場合、このメソッドはエディターの値をテキストに設定します。注: メソッドは <![CDATA[<a href="ui.igpercenteditor#events:textChanged" target="_blank">textChanged</a>]]> イベントを発生させます。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$('.selector').igPercentEditor({

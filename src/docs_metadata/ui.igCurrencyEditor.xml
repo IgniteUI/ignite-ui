@@ -1802,7 +1802,7 @@
     <method name="insert" inherited="true">
       <description>
         <en>Inserts the text at the location of the caret or over the current selection. If the editor is focused the method will insert the text over the current selection. If the editor is not focused the method will set the text as value of the editor.<![CDATA[<br/>]]>				Note: The method raises <![CDATA[<a href="ui.igtexteditor#events:textChanged" target="_blank">textChanged</a>]]> event.</en>
-        <ja>カレットの位置、または現在選択を上書きしてテキストを挿入します。エディターがフォーカスを持つ場合、このメソッドは現在選択を上書きしてテキストを挿入します。エディターがフォーカスを持たない場合、このメソッドはエディターの値をテキストに設定します。注: メソッドは "valueChanged" イベントを発生させます。</ja>
+        <ja>カレットの位置、または現在選択を上書きしてテキストを挿入します。エディターがフォーカスを持つ場合、このメソッドは現在選択を上書きしてテキストを挿入します。エディターがフォーカスを持たない場合、このメソッドはエディターの値をテキストに設定します。注: メソッドは <![CDATA[<a href="ui.igtexteditor#events:textChanged" target="_blank">textChanged</a>]]> イベントを発生させます。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$('.selector').igCurrencyEditor({
