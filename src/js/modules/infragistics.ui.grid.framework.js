@@ -12100,7 +12100,7 @@
 		_calcOffsetForCol: function (record, col) {
 			// translates grid offset in milliseconds to corresponding minute offset
 			var offset = this._getOffsetForCol(record, col);
-			if (offset && offset > 0 || col.dateDisplayType === "utc") {
+			if (offset !== null || col.dateDisplayType === "utc") {
 				return 0;
 			} else {
 				return null;

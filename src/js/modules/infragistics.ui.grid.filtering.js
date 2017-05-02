@@ -2008,6 +2008,7 @@
 			this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			this.grid.element.unbind("iggridresizingcolumnresized", this._columnResizedHandler);
 			this.grid.element.unbind("iggridheaderextracellsmodified", this._headerInitHandler);
+			this.grid.element.unbind("iggriddatabound", this._dataBoundHandler);
 			this.grid.element.unbind("iggrid_columnsmoved", this._columnsAlteredHandler);
 			this.grid.element.unbind("iggriduidirty", this._onUIDirtyHandler);
 			delete this._headerCellRenderedHandler;
@@ -2619,6 +2620,21 @@
 		_headerCellRendered: function () {
 			if (this._isInitFC !== true) {
 				this._initFC();
+			}
+		},
+		_dataBound: function () {
+			// go through date editors and change offsets based on bound values
+			var i, editor;
+			for (i = 0; i < this._editors.length || 0; i++) {
+				editor = this._editors[ i ];
+				if (editor.widgetName &&
+					(editor.widgetName === "igDateEditor" || editor.widgetName === "igDatePicker")) {
+					editor._setOption("displayTimeOffset",
+						this.grid._calcOffsetForCol(
+							null,
+							this.grid.getColumnByTD(editor.element.closest("td")).column)
+						);
+				}
 			}
 		},
 		/* M.H. 4 Oct 2013 Fix for bug #151434: When filtering is advanced and advancedModeEditorsVisible = true the button for advanced filtering dialog is missing from the feature chooser. */
@@ -5569,6 +5585,11 @@
 			}
 			this._headerInitHandler = $.proxy(this._headerInit, this);
 			this.grid.element.bind("iggridheaderextracellsmodified", this._headerInitHandler);
+			if (this._dataBoundHandler !== null && this._dataBoundHandler !== undefined) {
+				this.grid.element.unbind("iggriddatabound", this._dataBoundHandler);
+			}
+			this._dataBoundHandler = $.proxy(this._dataBound, this);
+			this.grid.element.bind("iggriddatabound", this._dataBoundHandler);
 			if (this.grid.element.igGridFeatureChooser !== undefined) {
 				this.grid.element.igGridFeatureChooser();
 			} else {
