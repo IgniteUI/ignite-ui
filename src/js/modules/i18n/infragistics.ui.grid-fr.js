@@ -159,7 +159,7 @@ if (!$.ig.Grid) {
 			modalDialogButtonCancelText: 'Annuler',
 			fixedVirualizationNotSupported: 'La fonction GroupBy ne fonctionne pas avec la virtualisation verrouillée.',
 			summaryRowTitle: 'Groupement de la ligne résumé',
-			summaryIconTitle: "Summary for"
+			summaryIconTitle: "Summary for {0}: {1}"
 		}
 	});
 

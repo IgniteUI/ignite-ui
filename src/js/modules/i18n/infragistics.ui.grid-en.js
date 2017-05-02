@@ -159,7 +159,7 @@ if (!$.ig.Grid) {
 			modalDialogButtonCancelText: 'Cancel',
 			fixedVirualizationNotSupported: "Group By requires another virtualization setting. The virtualizationMode should be set to 'continuous'.",
 			summaryRowTitle: 'Grouping summary row',
-			summaryIconTitle: "Summary for"
+			summaryIconTitle: "Summary for {0}: {1}"
 		}
 	});
 

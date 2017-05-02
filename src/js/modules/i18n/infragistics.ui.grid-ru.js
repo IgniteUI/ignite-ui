@@ -159,7 +159,7 @@ if (!$.ig.Grid) {
 			modalDialogButtonCancelText: 'Отмена',
 			fixedVirualizationNotSupported: 'Функция GroupBy не работает с фиксированной виртуализацией.',
 			summaryRowTitle: 'Группирование строки итогов',
-			summaryIconTitle: "Summary for"
+			summaryIconTitle: "Summary for {0}: {1}"
 		}
 	});
 

@@ -159,7 +159,7 @@ if (!$.ig.Grid) {
             modalDialogButtonCancelText: 'Отказ',
             fixedVirualizationNotSupported: 'GroupBy изисква още една виртуализационна настройка. virtualizationMode трябва да бъде зададен като "continuous".',
             summaryRowTitle: 'Групиране на сумарния ред',
-            summaryIconTitle: "Summary for"
+            summaryIconTitle: "Summary for {0}: {1}"
         }
     });
 

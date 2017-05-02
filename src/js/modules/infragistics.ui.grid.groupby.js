@@ -4055,7 +4055,9 @@
 				groupVal = new Date(parseInt(groupVal, 10));
 			}
 			groupVal = this.grid._renderCell(groupVal, cscol);
-			summaryIconTitle = $.ig.GridGroupBy.locale.summaryIconTitle + " " + colHeader + ": " + groupVal;
+			summaryIconTitle = $.ig.GridGroupBy.locale.summaryIconTitle
+								.replace("{0}", colHeader)
+								.replace("{1}", groupVal);
 
 			/* Add icon cell */
 			tr += "<td class='" + this.css.groupBySummaryIconColumn + "'" +
