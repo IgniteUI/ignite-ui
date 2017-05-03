@@ -384,7 +384,11 @@
 						grid.options.autoCommit = true;
 						updating.deleteRow(key);
 						grid.options.autoCommit = autoCommit;
-					} else if (c.status === "added") {
+					}
+				}
+				for (i = 0; i < changes.length; i++) {
+					c = changes[ i ];
+					if (c.status === "added") {
 						key = c.value[ grid.options.primaryKey ];
 						key = ko.isObservable(key) ? key() : key;
 						grid.dataSource._koUpdate = true;
