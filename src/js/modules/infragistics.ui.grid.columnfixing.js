@@ -1212,7 +1212,7 @@
 				/* M.H. 13 Dec 2013 Fix for bug #159796: Fixing the first column causes misalignment between rows in fixed/unfixed area(in the new theme) */
 				this.checkAndSyncHeights();
 			}
-			if (fDir === "right") {
+			if (fDirRight) {
 				/* remove cell padding of all columns in UNfixed container*/
 				this._removeCellPaddingForAllColumns(false);
 			}
