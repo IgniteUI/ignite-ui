@@ -1,0 +1,934 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igSchedulerCore" version="17.1.20171.808">
+  <overview>
+    <en>
+      <description>
+      </description>
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+  </overview>
+  <dependencies>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.util.jquery.js</dependency>
+    <dependency>infragistics.ui.scroll.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsextended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.scheduler.core.js</dependency>
+  </dependencies>
+  <options>
+    <option name="agendaViewAppointmentEndTimeBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment end time in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentEndTimeFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentEndTimeSelectedBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a selected ig.scheduler.Appointment's end time in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentEndTimeSelectedTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a selected ig.scheduler.Appointment's end time in the AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentEndTimeTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment end time in the AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentLocationBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment location in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentLocationFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentLocationSelectedBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a selected ig.scheduler.Appointment's location in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentLocationSelectedTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a selected ig.scheduler.Appointment's location in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentLocationTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment location in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentMargin" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the margin to use for rendering an ig.scheduler.Appointment an an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentSeparatorLineBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the separator line between ig.scheduler.Appointments in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentStartTimeBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment start time in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentStartTimeFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentStartTimeSelectedBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a selected ig.scheduler.Appointment's start time in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentStartTimeSelectedTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a selected ig.scheduler.Appointment's start time in the AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentStartTimeTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment start time in the AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentSubjectBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment subject in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentSubjectFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentSubjectSelectedBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a selected ig.scheduler.Appointment's subject in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentSubjectSelectedTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a selected ig.scheduler.Appointment's subject in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentSubjectTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment subject in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewDayHeaderBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a day header in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewDayHeaderFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewDayHeaderMargin" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the margin to use for rendering the text for the day header of a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewDayHeaderSeparatorLineBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the separator line between a day header and the day's ig.scheduler.Appointments in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewDayHeaderTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a day header in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewInterDaySpacing" type="number" defValue="10">
+      <description>
+        <en>Returns/sets the spacing between months in a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewMaximumDate" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the maximum date for which appointments should be displayed in an AgendaView.  When this property is set, its value will be constrained to the minimumDate and maximumDate dates.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewMessageFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewMessageTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for the 'No Events' message in an AgendaView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewMinimumDate" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the minimum date for which appointments should be displayed in an AgendaView.  When this property is set, its value will be constrained to the minimumDate and minimumDate dates.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the ig.scheduler.ScheduleDataSource to use for obtaining the activity data to display in the control.<![CDATA[<br/>]]>	NOTE:  The Appointments property and the dataSource property cannot be used at the same time.<![CDATA[<br/>]]>	For example, if the dataSource property has been set to a ig.scheduler.ScheduleDataSource instance, then any attempt<![CDATA[<br/>]]>	to add an ig.scheduler.Appointment to the AppointmentCollection exposed by the Appointments property<![CDATA[<br/>]]>	is not allowed and will generate an exception.  Similarly, if ig.scheduler.Appointments have been added to the AppointmentCollection <![CDATA[<br/>]]>	exposed by the Appointments property, then any attempt to set the dataSource property to an<![CDATA[<br/>]]>	instance of a ig.scheduler.ScheduleDataSource is not allowed and will generate an exception.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The widget height can be set in pixels (px) and percentage (%).</en>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The widget height can be set as a number.</en>
+          </description>
+        </type>
+      </choices>
+      <description>
+        <en>The height of the scheduler. It can be set as a number in pixels, string (px) or percentage (%).</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="height" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="maximumDate" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the earliest DateTime that can possibly be displayed in the control.  Defaults to a date that is 5 years later than the current date.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="minimumDate" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the latest DateTime that can possibly be displayed in the control.  Defaults to a date that is 5 years prior to the current date.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewAgendaAppointmentScope" type="string" defValue="onlyAppointmentsForSelectedMonthViewDay">
+      <description>
+        <en>Returns/sets the scope of appointments that are displayed in a MonthView's AgendaView.<![CDATA[<br/>]]>	allAppointments  Indicates that appointments for all days should be displayed in an AgendaView when it is a secondary view within a MonthView.<![CDATA[<br/>]]>	onlyAppointmentsForSelectedMonthViewDay  Indicates that only appointments for the day that is current selected in the associated MonthView should be displayed in an AgendaView that is associated with a MonthView as a secondary view.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewAgendaVisibility" type="enumeration" defValue="visible">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>.</en>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>
+            </en>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewAppointmentFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewDayActivityIndicatorBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the ActivityIndicator of a day in a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewDayBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a day in a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewDayContentDisplayMode" type="string" defValue="squareIndicator">
+      <description>
+        <en>Returns/sets the type of content displayed in a MonthView day.<![CDATA[<br/>]]>	squareIndicator  Indicates that a square indicator (tinted using a color derived from the baseColor defined on the ig.scheduler.ScheduleResource associated with the ig.scheduler.ActivityBase being represented) should be displayed.<![CDATA[<br/>]]>	activitySubject  Indicates that the subject (tinted using a color derived from the baseColor defined on the ig.scheduler.ScheduleResource associated with the ig.scheduler.ActivityBase being represented) should be displayed.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewDayFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewDayOfWeekHeaderBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the background of a MonthView day of week header.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewDayOfWeekHeaderFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewDayOfWeekHeaderMargin" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the margin to use for rendering the text for the month day of week header of a MonthView.<![CDATA[<br/>]]>	NOTE: Only the Top and Bottom margin values are applied - the Left and Right values are ignored.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewDayOfWeekHeaderTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for rendering the text for a MonthView day of week header.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewDayOfWeekHeaderVisibility" type="enumeration" defValue="visible">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>.</en>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>
+            </en>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the MonthView day of week headers.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewDayTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a day in the MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewHorizontalSeparatorVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>.</en>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>
+            </en>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the horizontal separators between weeks in the MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewInterMonthSpacing" type="number" defValue="10">
+      <description>
+        <en>Returns/sets the spacing between months in a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewLeadingDayBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a leading day in a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewLeadingDayFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewLeadingDayTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a leading day in the MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewLeadingDayVisibility" type="enumeration" defValue="visible">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>.</en>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>
+            </en>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the leading days in a MonthView (i.e. days from the prior month that occur in the first week of a given month).</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewNameHeaderBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the background of the month name header in a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewNameHeaderFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewNameHeaderMargin" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the margin to use for rendering the text for the month name header of a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewNameHeaderTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for rendering the text for the month name header of a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewNameHeaderVisibility" type="enumeration" defValue="visible">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>.</en>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>
+            </en>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the month name header of a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewScrollDirection" type="string" defValue="horizontal">
+      <description>
+        <en>Returns/sets the ig.scheduler.SchedulerViewScrollDirection which determines the direction in which the MonthView scrolls.<![CDATA[<br/>]]>	vertical  Identifies a Scheduler's view that scrolls vertically.<![CDATA[<br/>]]>	horizontal  Identifies a Scheduler's view that scrolls horizontally.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewSelectedDate" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the date that is currently selected in the MonthView.  Returns null if no date is currently selected.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewSelectedDayBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the background of a selected day in a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewSelectedDayTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for rendering the text of a selected day in a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewSeparatorLineBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for rendering the separator lines of a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewTodayHighlightBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the highlight circle for the day in the MonthView that represents today.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewTodayTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for the day in the MonthView that represents today.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewTrailingDayBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the Background of a trailing day in a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewTrailingDayFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewTrailingDayTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use when rendering the text for a trailing day in the MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewTrailingDayVisibility" type="enumeration" defValue="visible">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>.</en>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>
+            </en>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the trailing days in a MonthView (i.e. days from the following month that occur in the last week of a given month).</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewVerticalSeparatorVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>.</en>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>
+            </en>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the vertical separators between days of the week in a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewWeekNumberBackgroundBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for filling the background of a week number in a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewWeekNumberFontInfo" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewWeekNumberTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for rendering the text of a week number in the MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewWeekNumberVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>
+            <en>.</en>
+          </description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+            <en>
+            </en>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Returns/sets the visibility of the week numbers in a MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="selectedAppointment" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the ig.scheduler.Appointment that is currently selected in the .  Returns null if no ig.scheduler.Appointment is currently selected.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="viewMode" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the ig.scheduler.SchedulerViewMode which determines which view is currently displayed in the component.<![CDATA[<br/>]]>	monthView  Identifies a Scheduler view mode that shows activity for all days in one or more months.<![CDATA[<br/>]]>	agendaView  Identifies a Scheduler view mode that shows activity for one or more days in a list type view.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="viewSplitOrientation" type="string" defValue="horizontal">
+      <description>
+        <en>Returns/sets the ig.scheduler.SchedulerViewSplitOrientation which determines whether the primary and secondary views are split vertically or horizontally.<![CDATA[<br/>]]>	vertical  Identifies a vertical split between the Scheduler's views.<![CDATA[<br/>]]>	horizontal  Identifies a horizontal split between the Scheduler's views.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>
+            <en>The widget width can be set in pixels (px) and percentage (%).</en>
+          </description>
+        </type>
+        <type name="number">
+          <description>
+            <en>The widget width can be set as a number.</en>
+          </description>
+        </type>
+      </choices>
+      <description>
+        <en>The width of the scheduler. It can be set as a number in pixels, string (px) or percentage (%).</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="width" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="appointmentClicked" cancel="false">
+      <description>
+        <en>Occurs when an ig.scheduler.Appointment is clicked in the Scheduler.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="appointmentDoubleClicked" cancel="false">
+      <description>
+        <en>Occurs when a Appointment is double clicked.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="appointmentSelected" cancel="false">
+      <description>
+        <en>Occurs when an ig.scheduler.Appointment is selected in the Scheduler.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="dayClicked" cancel="false">
+      <description>
+        <en>Occurs when a day is clicked.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="dayDoubleClicked" cancel="false">
+      <description>
+        <en>Occurs when a day is double clicked.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="dayOfWeekHeaderClicked" cancel="false">
+      <description>
+        <en>Occurs when a day of week header is clicked.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="layoutUpdated" cancel="false">
+      <description>
+        <en>Occurs when a layout pass for a specific ViewMode has completed.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="monthHeaderClicked" cancel="false">
+      <description>
+        <en>Occurs when a month header is clicked.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="monthViewSelectedDateChanged" cancel="false">
+      <description>
+        <en>Occurs when a new date is selected in the MonthView.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="weekNumberClicked" cancel="false">
+      <description>
+        <en>Occurs when a week number is clicked.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="agendaApptArea" value="ui-igscheduler-agenda-appt-area">
+      <en>
+      </en>
+    </class>
+    <class name="agendaApptColorBar" value="ui-igscheduler-agenda-appt-color-bar">
+      <en>
+      </en>
+    </class>
+    <class name="agendaApptEndTime" value="ui-igscheduler-agenda-appt-end-time">
+      <en>
+      </en>
+    </class>
+    <class name="agendaApptEndTimeSelected" value="ui-igscheduler-agenda-appt-end-time-selected">
+      <en>
+      </en>
+    </class>
+    <class name="agendaApptHorizontalSeparator" value="ui-igscheduler-agenda-appt-horizontal-separator">
+      <en>
+      </en>
+    </class>
+    <class name="agendaApptLocation" value="ui-igscheduler-agenda-appt-location">
+      <en>
+      </en>
+    </class>
+    <class name="agendaApptLocationSelected" value="ui-igscheduler-agenda-appt-location-selected">
+      <en>
+      </en>
+    </class>
+    <class name="agendaApptSelected" value="ui-igscheduler-agenda-appt-selected">
+      <en>
+      </en>
+    </class>
+    <class name="agendaApptStartTime" value="ui-igscheduler-agenda-appt-start-time">
+      <en>
+      </en>
+    </class>
+    <class name="agendaApptStartTimeSelected" value="ui-igscheduler-agenda-appt-start-time-selected">
+      <en>
+      </en>
+    </class>
+    <class name="agendaApptSubject" value="ui-igscheduler-agenda-appt-subject">
+      <en>
+      </en>
+    </class>
+    <class name="agendaApptSubjectSelected" value="ui-igscheduler-agenda-appt-subject-selected">
+      <en>
+      </en>
+    </class>
+    <class name="agendaView" value="ui-igscheduler-agendaview">
+      <en>
+      </en>
+    </class>
+    <class name="agendaViewDayHeader" value="ui-igscheduler-agendaview-day-header">
+      <en>
+      </en>
+    </class>
+    <class name="agendaViewMessage" value="ui-igscheduler-agendaview-message">
+      <en>
+      </en>
+    </class>
+    <class name="dayView" value="ui-igscheduler-dayview">
+      <en>
+      </en>
+    </class>
+    <class name="monthView" value="ui-igscheduler-monthview">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewActivityIndicator" value="ui-igscheduler-monthview-activity-indicator">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewDay" value="ui-igscheduler-monthview-day">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewDayAppointment" value="ui-igscheduler-monthview-day-appointment">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewDayHorizontalSeparator" value="ui-igscheduler-monthview-day-horizontal-separator">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewDayLeading" value="ui-igscheduler-monthview-day-leading">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewDayOfWeekHeader" value="ui-igscheduler-monthview-day-of-week-header">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewDaySelected" value="ui-igscheduler-monthview-day-selected">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewDayToday" value="ui-igscheduler-monthview-day-today">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewDayTodayIndicator" value="ui-igscheduler-monthview-day-today-indicator">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewDayTrailing" value="ui-igscheduler-monthview-day-trailing">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewDayVerticalSeparator" value="ui-igscheduler-monthview-day-vertical-separator">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewMonthHeader" value="ui-igscheduler-monthview-month-header">
+      <en>
+      </en>
+    </class>
+    <class name="monthViewWeekHeader" value="ui-igscheduler-monthview-week-header">
+      <en>
+      </en>
+    </class>
+    <class name="scheduler" value="ui-igscheduler-core">
+      <en>Get the class applied to main element: ui-igscheduler-core.</en>
+    </class>
+    <class name="tooltip" value="ui-igscheduler-tooltip ui-corner-all">
+      <en>Class applied to the tooltip element: ui-igscheduler-tooltip ui-corner-all.</en>
+    </class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">
+      <en>Get the class applied to main element, shown when the schedulerCore is opened in a non HTML5 compatible browser.</en>
+    </class>
+    <class name="weekView" value="ui-igscheduler-weekview">
+      <en>
+      </en>
+    </class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>
+        <en>Destroys the widget.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="ensureDayVisibleInAgendaView">
+      <description>
+        <en>Ensures that the date is visible in the AgendaView, and if not scrolls<![CDATA[<br/>]]>		        the date into view.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="date" type="object" optional="false">
+        <en>
+        </en>
+      </param>
+      <param name="animate" type="object" optional="false">
+        <en>
+        </en>
+      </param>
+      <param name="scrollDayToTop" type="object" optional="false">
+        <en>
+        </en>
+      </param>
+    </method>
+    <method name="ensureDayVisibleInMonthView">
+      <description>
+        <en>Ensures that the date is visible in the MonthView, and if not scrolls<![CDATA[<br/>]]>		        the date into view.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="date" type="object" optional="false">
+        <en>
+        </en>
+      </param>
+      <param name="animate" type="object" optional="false">
+        <en>
+        </en>
+      </param>
+    </method>
+    <method name="ensureMonthVisibleInMonthView">
+      <description>
+        <en>Ensures that the month containing the specified date is visible in the MonthView, and if not scrolls<![CDATA[<br/>]]>		        the month into view.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="date" type="object" optional="false">
+        <en>
+        </en>
+      </param>
+      <param name="animate" type="object" optional="false">
+        <en>
+        </en>
+      </param>
+    </method>
+    <method name="flush">
+      <description>
+        <en>Forces any pending deferred work to render on the schedulerCore before continuing.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getElementAtPoint">
+      <description>
+        <en>Returns the topmost hit-testable element for the specified coordinate.<![CDATA[<br/>]]>			    returnType=element.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="x" type="number" optional="false">
+        <en>The x coordinate of the point.</en>
+      </param>
+      <param name="y" type="number" optional="false">
+        <en>The y coordinate of the point.</en>
+      </param>
+    </method>
+    <method name="getElementForActivity">
+      <description>
+        <en>Returns the element for the activity on specified day<![CDATA[<br/>]]>			    returnType=element.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="activity" type="object" optional="false">
+        <en>The activity in question.</en>
+      </param>
+      <param name="viewMode" type="object" optional="false">
+        <en>The schedulerViewMode enumeration value.</en>
+      </param>
+      <param name="date" type="date" optional="false">
+        <en>The specified day.</en>
+      </param>
+    </method>
+    <method name="getElementForDay">
+      <description>
+        <en>Returns the element for the specified day<![CDATA[<br/>]]>			    returnType=element.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="date" type="date" optional="false">
+        <en>The specified day.</en>
+      </param>
+    </method>
+    <method name="hitTest">
+      <description>
+        <en>Returns the topmost object of a hit test for the specified coordinate.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="x" type="number" optional="false">
+        <en>The x coordinate of the point.</en>
+      </param>
+      <param name="y" type="number" optional="false">
+        <en>The y coordinate of the point.</en>
+      </param>
+    </method>
+    <method name="styleUpdated">
+      <description>
+        <en>Notify the schedulerCore that style information used for rendering the menu may have been updated.</en>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</widget>
