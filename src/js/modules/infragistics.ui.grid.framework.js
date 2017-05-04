@@ -4546,7 +4546,7 @@
 				paramType="object" The data row JavaScript object.
 				paramType="string" optional="true" Identifier/key of row. If missing, then number of rows in grid is used.
 			*/
-			var tbody = this.element.children("tbody"), index, self = this,
+			var tbody = this.element.children("tbody"), index, row, self = this,
 				virt = this.options.virtualization === true ||
 				this.options.rowVirtualization === true,
 				fv = this.options.virtualizationMode === "fixed";
@@ -4567,11 +4567,14 @@
 				rendering of regular and templated records. */
 				MSApp.execUnsafeLocalFunction(function () {
 					if (self._isMultiRowGrid()) {
-						tbody.append(self._renderRecordFromLayout(rec, Math.floor(index / self._rlp.length)));
+						row = self._renderRecordFromLayout(rec, Math.floor(index / self._rlp.length));
 					} else {
-					tbody.append(self._renderRecord(rec, index));
+						row = self._renderRecord(rec, index);
 					}
+					tbody.append(row);
+					self._fireInternalEvent("_rowAdded", row);
 				});
+
 			}
 		},
 		_findTableRowByKey: function (key) {
