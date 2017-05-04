@@ -3060,6 +3060,16 @@
                 <ja>列キーを取得します。</ja>
               </description>
             </argument>
+            <argument name="row">
+              <eventType>
+                <name>domElement</name>
+                <link>http://www.w3schools.com/jsref/dom_obj_all.asp</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the row DOM element.</en>
+                <ja>行 DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
             <argument name="owner">
               <eventType>
                 <name>Object</name>

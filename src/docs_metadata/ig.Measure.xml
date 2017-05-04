@@ -155,7 +155,7 @@
     </method>
     <method name="measureDisplayFolder">
       <description>
-        <en>Returns the measure display folder path to be used when displaying the measure in the user interface. <![CDATA[<br/>]]>            Folder names will be separated by a semicolon (;). Nested folders are indicated by a backslash (\).</en>
+        <en>Returns the measure display folder path to be used when displaying the measure in the user interface.<![CDATA[<br/>]]>            Folder names will be separated by a semicolon (;). Nested folders are indicated by a backslash (\).</en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>

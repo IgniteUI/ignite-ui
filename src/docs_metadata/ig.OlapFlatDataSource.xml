@@ -311,7 +311,7 @@
                         </option>
                         <option name="displayFolder" type="string" defValue="null">
                           <description>
-                            <en>The path to be used when displaying the hierarchy in the user interface. <![CDATA[<br/>]]>                                Nested folders are indicated by a backslash (\). <![CDATA[<br/>]]>                                The folder hierarchy will appear under parent dimension node.</en>
+                            <en>The path to be used when displaying the hierarchy in the user interface.<![CDATA[<br/>]]>                                Nested folders are indicated by a backslash (\).<![CDATA[<br/>]]>                                The folder hierarchy will appear under parent dimension node.</en>
                             <ja>ユーザーインターフェイスで階層を表示する際に使用されるパス。 <![CDATA[<br/>]]>                                入れ子になったフォルダーはバックスラッシュ (\) で示されます。 <![CDATA[<br/>]]>                                フォルダー階層は親ディメンション ノードの下に表示されます。</ja>
                           </description>
                           <codeSamples><![CDATA[  ]]></codeSamples>
@@ -484,7 +484,7 @@
     </method>
     <method name="addFilterMember">
       <description>
-        <en>Adds a member to list of filter members that will be present in result. <![CDATA[<br/>]]>            If a member of given hierarchy is added to this filter list then only those members which are present in this filter list will be present for that hierarchy in the result.</en>
+        <en>Adds a member to list of filter members that will be present in result.<![CDATA[<br/>]]>            If a member of given hierarchy is added to this filter list then only those members which are present in this filter list will be present for that hierarchy in the result.</en>
         <ja>結果のフィルター メンバーのリストにメンバーを追加します。<![CDATA[<br/>]]>特定の階層のメンバーがこのフィルター リストに追加される場合、このフィルター リストにあるメンバーのみは結果の階層にあります。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -767,7 +767,7 @@
     </method>
     <method name="initialize">
       <description>
-        <en>Initializes the data source and returns a promise that will be resolved once the data source is initialized. <![CDATA[<br/>]]>            The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data. <![CDATA[<br/>]]>            The data source is not functional until it has been initialized and all other methods other than initialize() will throw an error if isInitialized() returns false.</en>
+        <en>Initializes the data source and returns a promise that will be resolved once the data source is initialized.<![CDATA[<br/>]]>            The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data.<![CDATA[<br/>]]>            The data source is not functional until it has been initialized and all other methods other than initialize() will throw an error if isInitialized() returns false.</en>
         <ja>データ ソースをを初期化し、データ ソースが初期化されると解決される約束を返します。<![CDATA[<br/>]]>期待される結果は、設定で指定された catalog/cube/measureGroup のメタデータ ツリーです。設定が有効なキューブ初期化データを提供しない場合、 null。<![CDATA[<br/>]]>データ ソースが初期化されるまで有効になりません。isInitialized が false を返した場合、initialize() 以外すべてのメソッドはエラーを発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>

@@ -3315,7 +3315,7 @@
     </event>
     <event name="rendering" cancel="false">
       <description>
-        <en>Fired before rendering of the tree begins.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree performing rendering.<![CDATA[<br/>]]>				Use ui.dataView to get a reference to the data the tree is going to render.</en>
+        <en>Fired before rendering of the tree begins.</en>
         <ja>ツリーのレンダリングが開始する前に発生します。</ja>
       </description>
       <arguments>

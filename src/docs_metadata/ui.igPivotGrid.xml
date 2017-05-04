@@ -1013,7 +1013,7 @@
           <choices>
           </choices>
           <description>
-            <en>Specifies the containment for the drag helper. The area inside of which the                 helper is contained would be scrollable while dragging.</en>
+            <en>Specifies the containment for the drag helper. The area inside of which the                helper is contained would be scrollable while dragging.</en>
             <ja>ドラッグ ヘルパーのコンテナーを指定します。ドラッグ操作でスクロール可能なヘルパーに含まれる領域。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>

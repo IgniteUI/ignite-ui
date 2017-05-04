@@ -259,12 +259,8 @@
     </method>
     <method name="dataAt">
       <description>
-        <en>
-          Searches the hierarchial data based on the path of ids and layouts. Returns the data for the child from the related layout.
-        </en>
-        <ja>
-          階層データを ID パスおよびレイアウトに基づいて検索します。関連するレイアウトから子のデータを返します。
-        </ja>
+        <en>Searches the hierarchial data based on the path of ids and layouts. Returns the data for the child from the related layout.</en>
+        <ja>階層データを ID パスおよびレイアウトに基づいて検索します。関連するレイアウトから子のデータを返します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="path" type="string" optional="false">

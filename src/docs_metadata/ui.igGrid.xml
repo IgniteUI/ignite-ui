@@ -2697,6 +2697,16 @@
                 <ja>列キーを取得します。</ja>
               </description>
             </argument>
+            <argument name="row">
+              <eventType>
+                <name>domElement</name>
+                <link>http://www.w3schools.com/jsref/dom_obj_all.asp</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the row DOM element.</en>
+                <ja>行 DOM 要素への参照を取得します。</ja>
+              </description>
+            </argument>
             <argument name="owner">
               <eventType>
                 <name>Object</name>
@@ -2904,8 +2914,8 @@
     </event>
     <event name="dataBound" cancel="false">
       <description>
-        <en>Event fired after data binding is complete.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to the igDataSource object.</en>
-        <ja>データ バインドが完了した後に発生するイベント。関数は引数 evt および ui を受け取ります。ui.owner を使用してグリッドへの参照を取得します。ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</ja>
+        <en>Event fired after data binding is complete.</en>
+        <ja>データ バインドが完了した後に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">

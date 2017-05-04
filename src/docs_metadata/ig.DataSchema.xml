@@ -422,6 +422,10 @@
 					    
 		var fields = xmlSchema.fields();
      ]]></codeSamples>
+      <returns returnType="array">
+        <en>.</en>
+        <ja></ja>
+      </returns>
     </method>
     <method name="isEmpty">
       <description>

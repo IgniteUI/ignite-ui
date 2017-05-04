@@ -170,7 +170,7 @@
     </method>
     <method name="hierarchyDisplayFolder">
       <description>
-        <en>Returns the hierarchy display folder path to be used when displaying the hierarchy in the user interface. <![CDATA[<br/>]]>            Folder names will be separated by a semicolon (;). Nested folders are indicated by a backslash (\).</en>
+        <en>Returns the hierarchy display folder path to be used when displaying the hierarchy in the user interface.<![CDATA[<br/>]]>            Folder names will be separated by a semicolon (;). Nested folders are indicated by a backslash (\).</en>
         <ja>ユーザー インターフェイスで階層を表示するときに使用されるフォルダー パスを表示する階層を返します。<![CDATA[<br/>]]>セミコロン (;) で区切られるフォルダー名。入れ子になったフォルダーはバックスラッシュ (\) で示されます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>

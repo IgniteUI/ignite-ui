@@ -307,7 +307,7 @@ $.ig.OlapXmlaDataSource({
     </method>
     <method name="addFilterMember">
       <description>
-        <en>Adds a member to list of filter members that will be present in result. <![CDATA[<br/>]]>            If a member of given hierarchy is added to this filter list then only those members which are present in this filter list will be present for that hierarchy in the result.</en>
+        <en>Adds a member to list of filter members that will be present in result.<![CDATA[<br/>]]>            If a member of given hierarchy is added to this filter list then only those members which are present in this filter list will be present for that hierarchy in the result.</en>
         <ja>結果のフィルター メンバーのリストにメンバーを追加します。<![CDATA[<br/>]]>特定の階層のメンバーがこのフィルター リストに追加される場合、このフィルター リストにあるメンバーのみは結果の階層にあります。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -612,7 +612,7 @@ $.ig.OlapXmlaDataSource({
     </method>
     <method name="initialize">
       <description>
-        <en>Initializes the data source and returns a promise that will be resolved once the data source is initialized. <![CDATA[<br/>]]>            The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data. <![CDATA[<br/>]]>            The data source is not functional until it has been initialized and all other methods other than initialize() will throw an error if isInitialized() returns false.</en>
+        <en>Initializes the data source and returns a promise that will be resolved once the data source is initialized.<![CDATA[<br/>]]>            The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data.<![CDATA[<br/>]]>            The data source is not functional until it has been initialized and all other methods other than initialize() will throw an error if isInitialized() returns false.</en>
         <ja>データ ソースをを初期化し、データ ソースが初期化されると解決される約束を返します。<![CDATA[<br/>]]>期待される結果は、設定で指定された catalog/cube/measureGroup のメタデータ ツリーです。設定が有効なキューブ初期化データを提供しない場合、 null。<![CDATA[<br/>]]>データ ソースが初期化されるまで有効になりません。isInitialized が false を返した場合、initialize() 以外すべてのメソッドはエラーを発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -810,7 +810,7 @@ $.ig.OlapXmlaDataSource({
     </method>
     <method name="setMeasureGroup">
       <description>
-        <en>Sets the current measure group for the data source and updates the measureGroup() and metadataTree() properties.<![CDATA[<br/>]]>            Even though the catalogs/cubes/measureGroups items are cascading(e.g. in order to load the cubes a catalog has to be set) in order to construct the metadata tree a measure group is not required as it just filters the resulting metadata. <![CDATA[<br/>]]>            Once setCube(cubeName) is called the metadata tree would be loaded and the measureGroup() property would be filled with the default '(All)' measure group which indicates that no measure group is selected.</en>
+        <en>Sets the current measure group for the data source and updates the measureGroup() and metadataTree() properties.<![CDATA[<br/>]]>            Even though the catalogs/cubes/measureGroups items are cascading(e.g. in order to load the cubes a catalog has to be set) in order to construct the metadata tree a measure group is not required as it just filters the resulting metadata.<![CDATA[<br/>]]>            Once setCube(cubeName) is called the metadata tree would be loaded and the measureGroup() property would be filled with the default '(All)' measure group which indicates that no measure group is selected.</en>
         <ja>データ ソースの現在のメジャー グループを設定し、measureGroup() および metadataTree() プロパティを更新します。<![CDATA[<br/>]]>catalogs/cubes/measureGroups 項目はカスケード (キューブを読み込むためにカタログを設定する必要がある) されますが、メタデータ ツリーを構築するために、結果のメタデータをフィルターするメジャー グループの必要がありません。<![CDATA[<br/>]]>setCube(cubeName) を呼び出した後、メタデータ ツリーを読み込んで、measureGroup() プロパティがデフォルトの「(すべて)」メジャー グループに設定されます。選択されているメジャー グループがないことを示します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>

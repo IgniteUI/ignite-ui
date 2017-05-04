@@ -389,7 +389,7 @@
 											name: "Summaries",
 											columnSettings: [
 												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0 }]
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, format: "number" }]
 													}
 											]
 										}

@@ -1072,8 +1072,8 @@
     </event>
     <event name="thumbDragMove" cancel="true">
       <description>
-        <en>Event which is raised when the thumb drag is being moved.<![CDATA[<br/>]]>				Return false in order to cancel action.</en>
-        <ja>つまみドラッグが移動しているときに発生するイベント。<![CDATA[<br/>]]>				アクションをキャンセルするには、false を返します。</ja>
+        <en>Event which is raised when the thumb drag is being moved.</en>
+        <ja>つまみドラッグが移動しているときに発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">

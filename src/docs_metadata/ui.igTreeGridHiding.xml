@@ -1000,8 +1000,8 @@
     </event>
     <event name="columnChooserClosing" cancel="true" inherited="true">
       <description>
-        <en>Event fired before the column chooser is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</en>
-        <ja>列選択が閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired before the column chooser is closed.</en>
+        <ja>列選択が閉じる前に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">

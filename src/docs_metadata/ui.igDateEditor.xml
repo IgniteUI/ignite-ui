@@ -199,8 +199,9 @@
         </choice>
       </choices>
       <description>
-        <en>Gets the value type returned by the get of value() method and option. Also affects how the value is stored for form submit.
-					The <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> option can be used to output an UTC ISO string instead.<![CDATA[<br/>]]>        For example 10:00 AM from a client with local offset of 5 hours ahead of GMT will be serialized as:<![CDATA[<br/>]]>        "2016-11-11T10:00:00+05:00".</en>
+        <en>
+          Gets the value type returned by the get of value() method and option. Also affects how the value is stored for form submit.
+          The <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> option can be used to output an UTC ISO string instead.<![CDATA[<br/>]]>					For example 10:00 AM from a client with local offset of 5 hours ahead of GMT will be serialized as:<![CDATA[<br/>]]>					"2016-11-11T10:00:00+05:00".</en>
         <ja>value() メソッドおよびオプションの取得で返される値の型を取得します。フォームの送信のために値が保存される方法に影響します。
         <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> オプションを使用すると、その代わりに UTC ISO 文字列を出力します。<![CDATA[<br/>]]>        たとえば、GMT から 5 時間遅れのローカル オフセットを持つクライアントからの「午前10:00」値は以下のようにシリアル化します。<![CDATA[<br/>]]>        "2016-11-11T10:00:00+05:00"。</ja>
       </description>

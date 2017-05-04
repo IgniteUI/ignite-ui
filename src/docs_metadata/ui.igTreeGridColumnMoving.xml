@@ -1651,8 +1651,8 @@
     </event>
     <event name="movingDialogContentsRendered" cancel="false" inherited="true">
       <description>
-        <en>Event fired after the contents of the model dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.</en>
-        <ja>モーダル ダイアログのコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>ハンドラー関数は引数 evt および ui を受け取ります。<![CDATA[<br/>]]>igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。</ja>
+        <en>Event fired after the contents of the model dialog are rendered.</en>
+        <ja>モーダル ダイアログのコンテンツが描画された後に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">

@@ -116,7 +116,7 @@
         </choice>
       </choices>
       <description>
-        <en>Returns or sets an enumeration indicating the direction of the cell adjacent to the activeCell that should be activated when the enter key is pressed.	This property is only used if the isEnterKeyNavigationEnabled is set to true. Also, the reverse direction is <![CDATA[<br/>]]> navigated when Shift + Enter are pressed.</en>
+        <en>Returns or sets an enumeration indicating the direction of the cell adjacent to the activeCell that should be activated when the enter key is pressed.	This property is only used if the isEnterKeyNavigationEnabled is set to true. Also, the reverse direction is <![CDATA[<br/>]]>	navigated when Shift + Enter are pressed.</en>
         <ja>Enter キーを押すときにアクティブ化される activeCell に隣接するセルの方向示す列挙体を返すか、設定します。	このプロパティは、isEnterKeyNavigationEnabled が True に設定されている場合にのみ使用できます。また、Shift + Enter を押すと反対の方向へ移動します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -694,7 +694,7 @@
     </method>
     <method name="styleUpdated">
       <description>
-        <en>Notify the radial menu that style information used for rendering the spreadsheet may have been updated.</en>
+        <en>Notify the spreadsheet that style information used for rendering the spreadsheet may have been updated.</en>
         <ja>メニューの描画で使用されるスタイル設定情報が更新された可能性があることをスプレッドシートに通知します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>

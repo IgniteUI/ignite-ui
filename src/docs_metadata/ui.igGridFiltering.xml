@@ -2954,7 +2954,7 @@
     </event>
     <event name="filterDialogClosed" cancel="false">
       <description>
-        <en>Event fired after the advanced filter dialog has been closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.</en>
+        <en>Event fired after the advanced filter dialog has been closed.</en>
         <ja>詳細フィルター ダイアログが閉じた後に発生するイベント。</ja>
       </description>
       <arguments>

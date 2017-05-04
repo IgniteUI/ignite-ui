@@ -186,14 +186,14 @@
             </option>
             <option name="isParentInFrontForColumns" type="bool" defValue="false">
               <description>
-                <en>Optional="false" a value indicating whether parent for columns is in front of its children.<![CDATA[<br/>]]>                If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified. <![CDATA[<br/>]]>                Child members immediately follow their parent members.<![CDATA[<br/>]]>                If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.</en>
+                <en>Optional="false" a value indicating whether parent for columns is in front of its children.<![CDATA[<br/>]]>                If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified.<![CDATA[<br/>]]>                Child members immediately follow their parent members.<![CDATA[<br/>]]>                If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.</en>
                 <ja>Optional="false" 列の親が子の前にあるかどうかを示す値。<![CDATA[<br/>]]>                True に設定される場合、クエリ セットはレベル中のメンバーをそのナチュラル オーダーに並べ替えます。ナチュラル オーダーは、他の並べ替え条件が指定されていない場合の、階層に沿ったメンバーのデフォルトの並べ替えです。 <![CDATA[<br/>]]>                子メンバーは、その親メンバーのすぐ後に続きます。<![CDATA[<br/>]]>                False に設定される場合、クエリ セットはレベル中のメンバーをそのポストナチュラル オーダーを使用して並べ替えます。言い換えれば、子メンバーはその親の前に並べ替えられます。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
             <option name="isParentInFrontForRows" type="bool" defValue="true">
               <description>
-                <en>Optional="false" a value indicating whether parent for rows is in front of its children.<![CDATA[<br/>]]>                If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified. <![CDATA[<br/>]]>                Child members immediately follow their parent members.<![CDATA[<br/>]]>                If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.</en>
+                <en>Optional="false" a value indicating whether parent for rows is in front of its children.<![CDATA[<br/>]]>                If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified.<![CDATA[<br/>]]>                Child members immediately follow their parent members.<![CDATA[<br/>]]>                If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.</en>
                 <ja>Optional="false" 行の親が子の前にあるかどうかを示す値。<![CDATA[<br/>]]>                True に設定される場合、クエリ セットはレベル中のメンバーをそのナチュラル オーダーに並べ替えます。ナチュラル オーダーは、他の並べ替え条件が指定されていない場合の、階層に沿ったメンバーのデフォルトの並べ替えです。 <![CDATA[<br/>]]>                子メンバーは、その親メンバーのすぐ後に続きます。<![CDATA[<br/>]]>                False に設定される場合、クエリ セットはレベル中のメンバーをそのポストナチュラル オーダーを使用して並べ替えます。言い換えれば、子メンバーはその親の前に並べ替えられます。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
@@ -228,7 +228,7 @@
     </method>
     <method name="appliedSortDirectionsMap">
       <description>
-        <en>Returns a javascript object, which maps the applied level sort directions to the axis name, hierarchy index in the axis and the level depth. <![CDATA[<br/>]]>            It is used internally to determine, which $.ig.OlapTableViewHeaderCell needs to display a sorting indicator in the user interface.</en>
+        <en>Returns a javascript object, which maps the applied level sort directions to the axis name, hierarchy index in the axis and the level depth.<![CDATA[<br/>]]>            It is used internally to determine, which $.ig.OlapTableViewHeaderCell needs to display a sorting indicator in the user interface.</en>
         <ja>適用されたレベルの並べ替え方向を軸名、軸の階層インデックス、およびレベルの深さにマップする javascript オブジェクトを返します。<![CDATA[<br/>]]>ユーザー インターフェイスに並べ替えインジケーターを表示する $.ig.OlapTableViewHeaderCell を決定するために内部に使用されます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -265,14 +265,14 @@
     </method>
     <method name="initialize">
       <description>
-        <en>Initializes the table view object as its rowHeaders, columnHeaders and resultCells are created for the result object the table view is related to. <![CDATA[<br/>]]>            Applies the items from the columnSortDirections and levelDortDirections to produce the sorted result.</en>
+        <en>Initializes the table view object as its rowHeaders, columnHeaders and resultCells are created for the result object the table view is related to.<![CDATA[<br/>]]>            Applies the items from the columnSortDirections and levelDortDirections to produce the sorted result.</en>
         <ja>その rowHeaders、columnHeaders、および resultCells がテーブル ビューに関連する結果オブジェクトのために作成されるときに、テーブル ビュー オブジェクトを初期化します。<![CDATA[<br/>]]>columnSortDirections および levelSortDirections の項目を適用して、並べ替えた結果を作成します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="levelSortDirections">
       <description>
-        <en>Gets or sets the level sort direction items, which will be applied when the $.ig.OlapTableView is <![CDATA[<br/>]]>            - levelUniqueName (string): the name of the level to be sorted.<![CDATA[<br/>]]>            - sortDirection (string: ascending|descending): indicates the sort direction for the level. The allowed values are 'ascending' (default) and 'descending'.<![CDATA[<br/>]]>            - sortBehavior (string:alphabetical|system): indicates the type of sorting to be applied. The allowed values are 'alphabetical' (default) and 'system'.</en>
+        <en>Gets or sets the level sort direction items, which will be applied when the $.ig.OlapTableView is<![CDATA[<br/>]]>            - levelUniqueName (string): the name of the level to be sorted.<![CDATA[<br/>]]>            - sortDirection (string: ascending|descending): indicates the sort direction for the level. The allowed values are 'ascending' (default) and 'descending'.<![CDATA[<br/>]]>            - sortBehavior (string:alphabetical|system): indicates the type of sorting to be applied. The allowed values are 'alphabetical' (default) and 'system'.</en>
         <ja>$.ig.OlapTableView が初期化されたときに適用されるレベルの並べ替え方向項目を取得または設定します。<![CDATA[<br/>]]>- levelUniqueName (string): 並べ替えるレベルの名前。<![CDATA[<br/>]]>- sortDirection (string: ascending|descending): レベルの並べ替え方向を示します。有効な値は 'ascending' (デフォルト値) および 'descending' です。<![CDATA[<br/>]]>- sortBehavior (string: alphabetical|system): 適用される並べ替えのタイプを示します。有効な値は 'alphabetical' (デフォルト値) および 'system' です。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>

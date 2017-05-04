@@ -262,11 +262,9 @@
             </choice>
           </choices>
           <description>
-            <en>
-              Reference/name of a function (string or function) used for custom comparison.
+            <en>Reference/name of a function (string or function) used for custom comparison.
               The function accepts the following arguments:<![CDATA[<br/>]]>            val1 - the first value to compare<![CDATA[<br/>]]>              val2 - the second value to compare<![CDATA[<br/>]]>            recordsData - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare<![CDATA[<br/>]]>            The function returns the following numeric value:<![CDATA[<br/>]]>              0 - indicating that values are equal<![CDATA[<br/>]]>            1 - indicating that val1 &amp;gt; val2<![CDATA[<br/>]]>            -1 - indicating that val1 &amp;lt; val2.</en>
-            <ja>
-            カスタム比較に使用される関数 (文字列または関数) への参照。
+            <ja>カスタム比較に使用される関数 (文字列または関数) への参照。
             関数は以下の引数を受け取ります:<![CDATA[<br/>]]>            val1: 比較する最初の値<![CDATA[<br/>]]>            val2: 比較する 2 番目の値<![CDATA[<br/>]]>              recordsData - 3 つのプロパティを持つオブジェクト: fieldName - 並べ替えたフィールドの名前; record1 - 比較する最初のレコード; record2 - 比較する 2 番目のレコード<![CDATA[<br/>]]>              関数は以下の数値を返します:<![CDATA[<br/>]]>              0 - 値が等しい場合<![CDATA[<br/>]]>              1 - val1 &amp;gt; val2 の場合<![CDATA[<br/>]]>              -1 - val1 &amp;lt; val2 の場合</ja>
           </description>
           <codeSamples><![CDATA[ 
