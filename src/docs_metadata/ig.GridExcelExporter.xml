@@ -778,7 +778,8 @@
   <methods>
     <method name="ig.GridExcelExporter" isConstructor="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>

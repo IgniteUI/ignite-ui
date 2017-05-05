@@ -34,196 +34,232 @@
   <methods>
     <method name="attachErrorEvents" inherited="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="errorShowing" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="errorShown" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="errorHidden" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
     <method name="createEditor">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="callbacks" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="key" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="editorOptions" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="tabIndex" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="format" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="element" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
     <method name="destroy">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="getEditor" inherited="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="getValue">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="isValid" inherited="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="keyDown" inherited="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="evt" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="ui" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
     <method name="refreshValue">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="removeFromParent">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="requestValidate" inherited="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="evt" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
     <method name="setFocus" inherited="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="setSize">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="width" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="height" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
     <method name="setValue">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="val" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
     <method name="textChanged" inherited="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="evt" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="ui" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
     <method name="validate" inherited="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="validator" inherited="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="valueChanged">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="evt" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="ui" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>

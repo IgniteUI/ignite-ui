@@ -273,31 +273,36 @@
               <choices>
                 <type name="string">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </type>
                 <type name="number">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </type>
                 <type name="bool">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </type>
                 <type name="date">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </type>
                 <type name="object">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </type>
@@ -381,7 +386,8 @@
   <methods>
     <method name="ig.DataSchema" isConstructor="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 
@@ -396,11 +402,13 @@
             ); 
             ]]></codeSamples>
       <param name="type" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="options" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -424,7 +432,9 @@
      ]]></codeSamples>
       <returns returnType="array">
         <en>.</en>
-        <ja></ja>
+        <ja>
+          <br />
+        </ja>
       </returns>
     </method>
     <method name="isEmpty">

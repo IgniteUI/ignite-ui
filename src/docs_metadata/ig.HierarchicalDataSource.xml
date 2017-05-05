@@ -34,7 +34,8 @@
   <options>
     <option name="settings" type="object" defValue="{}">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -50,7 +51,8 @@
         </option>
         <option name="data" type="array" elementType="object" defValue="[]">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
@@ -69,7 +71,8 @@
         </option>
         <option name="filtering" type="object" defValue="{}">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
@@ -88,7 +91,8 @@
         </option>
         <option name="paging" type="object" defValue="{}">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
@@ -111,7 +115,8 @@
         </option>
         <option name="sorting" type="object" defValue="{}">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
@@ -135,48 +140,57 @@
   <methods>
     <method name="ig.HierarchicalDataSource" isConstructor="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="options" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
     <method name="dataAt">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="path" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="keyspath" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
     <method name="dataBind">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="callback" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="callee" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
     <method name="root">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
