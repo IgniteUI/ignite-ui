@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Infragistics Scheduler QUnit tests</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.scheduler.css" rel="stylesheet" />
+
+    <link type="text/css" href="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+    <script type="text/javascript" src="http://ajax.aspnetcdn.com/ajax/modernizr/modernizr-2.8.3.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+    <!-- util -->
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
+    <link type="text/css" href="https://rawgit.com/IgniteUI/ignite-ui/master/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
+
+    <!-- ext -->
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ext_core.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ext_text.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ext_collections.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ext_io.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ext_ui.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ext_collectionsExtended.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ext_threading.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ext_web.js"></script>
+
+    <!-- xml -->
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.xml.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.dv_core.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.dv_jquerydom.js"></script>
+    
+    <!-- $.ig.DataSource -->
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.datasource.js"></script>
+
+    <!-- Test data -->
+    <script src="scheduler.js.sample.testdata.js"></script>
+
+    <!-- scheduler, popover, editors, notifier -->
+    <script src="../../../Source/ClientUI/js/modules/infragistics.scheduler.core.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-en.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+
+    <!--The control source is instrumented and used by the Istnabul to generated code coverage.
+    To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+    <!--<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>-->
+    <!--<script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.loader.js"></script>-->
+
+    <style  type="text/css">
+        html, body
+        {
+            margin: 0;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+	<div style="float:right;width:400px;overflow:auto">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div id="testBedContainer" style="float:left;overflow:auto;padding:20px;position:absolute;width:1000px; height:100%">
+		<div id="scheduler"></div>
+	</div>
+	<script type="text/javascript">
+		//  Total number of appointments that will be generated
+		var appointmentCount = 100;
+
+		//  Total number of resources
+		var resourceCount = 100;
+
+		//  Number of months prior to the current one to span for appointments
+		var monthsToSpanInPast = 1;
+
+		//  Number of months following the current one to span for appointments
+		var monthsToSpanInFuture = 1;
+
+		$(function () {
+
+			function loadTestbeds() {
+				//  Generate test data
+				var today = $.ig.Date.prototype.today();
+				var firstOfThisMonth = $.ig.Date.prototype.fromValues(today.getFullYear(), $.ig.Date.prototype.getMonth(today), 1, 0, 0, 0, 0);
+				var min = $.ig.Date.prototype.addMonths(firstOfThisMonth, monthsToSpanInPast * -1);
+				var max = $.ig.Date.prototype.addMonths(firstOfThisMonth, monthsToSpanInFuture + 1);
+
+			//	var ds = $.ig.DataSourceFactory.prototype.create1(min, max, appointmentCount, resourceCount);
+
+				ds2 = new $.ig.DataSource({
+				    primaryKey: "id",
+				    rowAdded: function () {
+				        console.log("added");
+				    },
+				    rowDeleted: function () {
+				        console.log("deleted");
+				    },
+				    rowUpdated: function () {
+				        console.log("update");
+				    },
+				    dataSource: [{
+				        "resourceId": "grape",
+				        "id": "ID_1",
+				        "start": new Date("2017-04-08T11:00:00.000Z"),
+				        "end": new Date("2017-04-08T12:00:00.000Z"),
+				        "subject": "tusktorgjs",
+				        "location": null,
+				        "description": "tvwgonioibinroxormobyngccpcxbriueybijbbwnvjgfusawqorsnlutmlfrvroihdlxrpmfwxskgtkjxmklkxlrxoebptouuub"
+				    }, {
+				        "resourceId": "lime",
+				        "id": "ID_5",
+				        "start": new Date("2017-04-24T12:45:00.000Z"),
+				        "end": new Date("2017-04-24T14:45:00.000Z"),
+				        "subject": "bsjdpaxsbq",
+				        "location": null,
+				        "description": "bbdpwlceigmxaebveufvonhmsdfmltnrsfhxjkqkpxudqnwbibexfvtdqkytmautrveiqqiunhvjrsggxqfmaomfvbnsbwqgapgy"
+				    }, {
+				        "resourceId": "fuchsia",
+				        "id": "ID_8",
+				        "start": new Date("2017-04-30T11:00:00.000Z"),
+				        "end": new Date("2017-04-30T12:00:00.000Z"),
+				        "subject": "fuchsia",
+				        "location": null,
+				        "description": "coxhtrvlutcsxneqrdvsrkiinwinfbkmjeaxwbldxbpmhfoauxscdufuirhtlwsowgtkicmuvhdwyvgutuafuxbotimkgcwpfjlo"
+				    }, {
+				        "resourceId": "sunflower",
+				        "id": "ID_15",
+				        "start": new Date("2017-04-10T05:45:00.000Z"),
+				        "end": new Date("2017-04-10T06:15:00.000Z"),
+				        "subject": "ogljkqnlcd",
+				        "location": null,
+				        "description": "hjmgkjqhjlimtenhprufcshoycroiapifekbotokxjbrjmwbxbvqmrvqcimmsnrrsdweqadnqodnpcckpxbdonliodkjpdyxsxot"
+				    }, {
+				        "resourceId": "pumpkin",
+				        "id": "ID_16",
+				        "start": new Date("2017-04-03T12:45:00.000Z"),
+				        "end": new Date("2017-04-03T13:45:00.000Z"),
+				        "subject": "csgdsswfwi",
+				        "location": null,
+				        "description": "fcdrpuyesebxpssugpkmdhgqcindaqliqjablmbbgjnisilvgtvnwwpuvslsddgvjavrdqwirlpulhgejudpwbbllkpwwnxhygwi"
+				    }, {
+				        "resourceId": "teal",
+				        "id": "ID_17",
+				        "start": new Date("2017-04-14T07:45:00.000Z"),
+				        "end": new Date("2017-04-15T07:45:00.000Z"),
+				        "subject": "fxlrjbherw",
+				        "location": null,
+				        "description": "lmugicngukpsjiwrwvhggotguhovnhesqqgirpvojxgehpxgoxdrctjhgdmviituxfxwwkglbwkmpclfatvrpxdxmxadfxcyujif"
+				    }, {
+				        "resourceId": "leafy",
+				        "id": "ID_19",
+				        "start": new Date("2017-04-09T11:45:00.000Z"),
+				        "end": new Date("2017-04-10T11:45:00.000Z"),
+				        "subject": "lxnukfkwjf",
+				        "location": null,
+				        "description": "mqtcwdiluhnhvbsydtfmkpdbhvtiohvqsyrargrfahjdodhdwmoeilarcxhmyjqqbmddtijenygbffpcuuquqilfnkkvwwupucmm"
+				    }, {
+				        "resourceId": "indigo",
+				        "id": "ID_21",
+				        "start": new Date("2017-04-25T13:15:00.000Z"),
+				        "end": new Date("2017-04-27T13:15:00.000Z"),
+				        "subject": "fxyceiwyuf",
+				        "location": null,
+				        "description": "imdkkqfuyrgftxnvofntjvxlrnlywijkggxovqjtnbyqxuavwaqimdytbmbkrsncwyxwuwwrgugjwjmmtxtgyhlysjqfcfncvqce"
+				    }, {
+				        "resourceId": "skye",
+				        "id": "ID_27",
+				        "start": new Date("2017-04-19T09:45:00.000Z"),
+				        "end": new Date("2017-04-19T09:55:00.000Z"),
+				        "subject": "nqknxsbihk",
+				        "location": null,
+				        "description": "qokcmrrdhnmbfijsocwiafpwertkuhsoostqxpwipygardbwwlapfuwcxkummuwgfetxkhsrsgnbkrahxgpyfiwssdlxnncjjowg"
+				    }, {
+				        "resourceId": "strawberry",
+				        "id": "ID_29",
+				        "start": new Date("2017-04-04T08:00:00.000Z"),
+				        "end": new Date("2017-04-04T08:30:00.000Z"),
+				        "subject": "hqvplmdnmw",
+				        "location": null,
+				        "description": "todgwydkejcekwnsuotkhnmsivwtxsotbsduaeicorobgexjlhehcohvaisvmnpsmixvuippqjfudbjrdneyvfjomusykfsfvsct"
+				    }, {
+				        "resourceId": "chocolate",
+				        "id": "ID_33",
+				        "start": new Date("2017-04-02T06:45:00.000Z"),
+				        "end": new Date("2017-04-03T06:45:00.000Z"),
+				        "subject": "njljlwwvcc",
+				        "location": null,
+				        "description": "tjyytrfvojdebpiflpgyqvevwebmvduocxwtfhbogduhpmeflgpyuhshylfgxjyfdtvwdmpdgvqkqyiqppvhadeokgjxnmunwlrs"
+				    }, {
+				        "resourceId": "resource-12",
+				        "id": "ID_36",
+				        "start": new Date("2017-04-26T13:45:00.000Z"),
+				        "end": new Date("2017-04-26T21:45:00.000Z"),
+				        "subject": "gdvqgwlgmf",
+				        "location": null,
+				        "description": "xtpvkqmlqsgjlrhlgmmoujmbonnxwduvmjxltempeianwoqpsmbspegsyyubcelprepeqskxwirqnttpjltpxrummbuonrnrfmew"
+				    }]
+				});
+
+				$("#scheduler").igScheduler({
+					height: "500px",
+					width: "700px",
+					views: ["month", "agenda"],
+					viewMode: "monthView",
+					dataSource: ds2,
+				//	selectedDate: new Date(2017, 3, 20),
+					agendaViewSettings: {
+						// dateRangeInterval: 3
+					},
+					monthViewSettings: {
+						isAgendaVisible: true, //monthViewAgendaVisibility: "collapsed",
+						//agendaVisibilityType: "allAppointments", //monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
+						//viewSplitOrientation: "vertical", //viewSplitOrientation: "horizontal",
+						//isHorizontalSeparatorVisibile: false, //monthViewHorizontalSeparatorVisibility: "collapsed",
+						isVerticalSeparatorVisibile: true, //monthViewVerticalSeparatorVisibility: "collapsed",
+						//isWeekdayVisisble: false, //monthViewDayOfWeekHeaderVisibility: "collapsed",
+						isWeekNumberVisible: true, //monthViewWeekNumberVisibility: "collapsed",
+						showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
+						showNextMonthDays: true //monthViewTrai
+					},
+					viewChanging: function () {
+						//return false;
+					}
+				});
+			}
+
+			initialized = false;
+			module("Scheduler", {
+				setup: function () {
+					//pause testing until editors are initialized
+					if (!initialized) {
+						stop();
+						loadTestbeds();
+						setTimeout(function () { start(); }, 100);
+						initialized = true;
+					}
+				},
+				teardown: function () { }
+			});
+
+			var testId = 'Init';
+			test(testId, 1, function () {
+				var $schedulcheMalkoSladkoUhh = $("#scheduler");
+				ok($schedulcheMalkoSladkoUhh.data("igScheduler") !== undefined, "Scheduler is not initialized");
+			});
+
+			var testId = 'Setters';
+			test(testId, 5, function () {
+				var $schedulcheMalkoSladkoUhh = $("#scheduler");
+
+				$schedulcheMalkoSladkoUhh.igScheduler("option", "selectedDate", new Date(2017, 4, 25));
+				date = $schedulcheMalkoSladkoUhh.igScheduler("option", "selectedDate");
+				equal(date.getFullYear(), 2017, "Year is not updated");
+				equal(date.getMonth(), 4, "Month is not updated");
+				equal(date.getDate(), 25, "Date is not updated");
+
+				agendaSettings = $schedulcheMalkoSladkoUhh.igScheduler("option", "agendaViewSettings");
+				agendaSettings.dateRangeInterval = 1;
+				$schedulcheMalkoSladkoUhh.igScheduler("option", "agendaViewSettings", agendaSettings);
+				equal($schedulcheMalkoSladkoUhh.igScheduler("option", "agendaViewSettings").dateRangeInterval, 1, "Option not updated");
+
+				monthSettings = $schedulcheMalkoSladkoUhh.igScheduler("option", "monthViewSettings");
+				monthSettings.isHorizontalSeparatorVisibile = false;
+				monthSettings.isVerticalSeparatorVisibile = false;
+				//monthSettings.isWeekdayVisisble = false;
+				//monthSettings.isWeekNumberVisible = false;
+				monthSettings.isPreviousMonthShown = false;
+				monthSettings.isNextMonthShown = false;
+				$schedulcheMalkoSladkoUhh.igScheduler("option", "monthViewSettings", monthSettings);
+				monthSettings = $schedulcheMalkoSladkoUhh.igScheduler("option", "monthViewSettings");
+				ok(!(monthSettings.isHorizontalSeparatorVisibile || monthSettings.isVerticalSeparatorVisibile || monthSettings.isPreviousMonthShown || monthSettings.isNextMonthShown), "Options not updated");
+			});
+
+			var testId = "Destroy";
+			test(testId, 1, function () {
+				var $schedulcheMalkoSladkoUhh = $("#scheduler");
+				$schedulcheMalkoSladkoUhh.igScheduler("destroy");
+
+				equal($schedulcheMalkoSladkoUhh.html(), "", "Scheduler is not destroyed");
+			});
+		});
+
+	</script>
+</body>
+</html>
