@@ -242,6 +242,7 @@
         <option name="isVerticalSeparatorVisibile" type="bool" defValue="false">
           <description>
             <en>Gets/sets the visibility of the vertical separators between days of the week in a MonthView.</en>
+            <ja>Gets/sets the visibility of the vertical separators between days of the week in a MonthView.</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -263,6 +264,7 @@
         <option name="isWeekdayVisisble" type="bool" defValue="true">
           <description>
             <en>Gets/sets the visibility of the weekday names in MonthView.</en>
+            <ja>Gets/sets the visibility of the weekday names in MonthView.</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -284,6 +286,7 @@
         <option name="isWeekNumberVisible" type="bool" defValue="false">
           <description>
             <en>Gets/sets the visibility of the week numbers in a MonthView.</en>
+            <ja>Gets/sets the visibility of the week numbers in a MonthView.</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -305,6 +308,7 @@
         <option name="viewSplitOrientation" type="string" defValue="vertical">
           <description>
             <en>Gets/Sets the orientation, which determines whether the MonthView and AgendaView views are split vertically or horizontally. This option can be used when the AgendaView is displayed in the MonthView.<![CDATA[<br/>]]><![CDATA[<br/>]]>				vertical  Identifies a vertical split between the Scheduler's views.<![CDATA[<br/>]]>				horizontal  Identifies a horizontal split between the Scheduler's views.</en>
+            <ja>Gets/Sets the orientation, which determines whether the MonthView and AgendaView views are split vertically or horizontally. This option can be used when the AgendaView is displayed in the MonthView.<![CDATA[<br/>]]><![CDATA[<br/>]]>				vertical  Identifies a vertical split between the Scheduler's views.<![CDATA[<br/>]]>				horizontal  Identifies a horizontal split between the Scheduler's views.</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -323,6 +327,7 @@
     <option name="selectedDate" type="bool" defValue="true">
       <description>
         <en>Enables/Disables today button.</en>
+        <ja>Enables/Disables today button.</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -339,16 +344,19 @@
         <choice name="monthView" type="string">
           <description>
             <en>Enables MonthView in the Scheduler.</en>
+            <ja>Enables MonthView in the Scheduler.</ja>
           </description>
         </choice>
         <choice name="agendaView" type="string">
           <description>
             <en>Enables AgendaView in the Scheduler.</en>
+            <ja>Enables AgendaView in the Scheduler.</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Gets/Sets current view mode in the Scheduler.</en>
+        <ja>Gets/Sets current view mode in the Scheduler.</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -364,6 +372,7 @@
     <option name="views" type="array" elementType="string" defValue="[]">
       <description>
         <en>Lists of all the views, rendered in the Scheduler.</en>
+        <ja>Lists of all the views, rendered in the Scheduler.</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -380,21 +389,25 @@
         <type name="string">
           <description>
             <en>The widget width can be set in pixels (px) and percentage (%).</en>
+            <ja>The widget width can be set in pixels (px) and percentage (%).</ja>
           </description>
         </type>
         <type name="number">
           <description>
             <en>The widget width can be set as a number in pixels.</en>
+            <ja>The widget width can be set as a number in pixels.</ja>
           </description>
         </type>
         <choice name="null" type="object">
           <description>
             <en>will stretch to fit data, if no other widths are defined.</en>
+            <ja>will stretch to fit data, if no other widths are defined.</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Gets/Sets the width of the control.</en>
+        <ja>Gets/Sets the width of the control.</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -410,6 +423,7 @@
     <event name="agendaRangeChanged" cancel="false">
       <description>
         <en>Fired after agenda view range is changed when using previous and next buttons (fired only in Agenda View).</en>
+        <ja>Fired after agenda view range is changed when using previous and next buttons (fired only in Agenda View).</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -419,6 +433,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
+            <ja>JQuery event object.</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -438,6 +453,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
+                <ja>Gets a reference to the scheduler.</ja>
               </description>
             </argument>
             <argument name="dateRangeInterval">
@@ -447,6 +463,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the days to be shown in AgendaView mode.</en>
+                <ja>Gets a reference to the days to be shown in AgendaView mode.</ja>
               </description>
             </argument>
             <argument name="newAgendaRangeStartDate">
@@ -456,6 +473,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the newly AgendaView start date.</en>
+                <ja>Gets a reference to the newly AgendaView start date.</ja>
               </description>
             </argument>
           </arguments>
@@ -481,6 +499,7 @@
     <event name="agendaRangeChanging" cancel="true">
       <description>
         <en>Fired before agenda view range is changed when using previous and next buttons (fired only in Agenda View).</en>
+        <ja>Fired before agenda view range is changed when using previous and next buttons (fired only in Agenda View).</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -490,6 +509,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
+            <ja>JQuery event object.</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -509,6 +529,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
+                <ja>Gets a reference to the scheduler.</ja>
               </description>
             </argument>
             <argument name="dateRangeInterval">
@@ -518,6 +539,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the days to be shown in AgendaView mode.</en>
+                <ja>Gets a reference to the days to be shown in AgendaView mode.</ja>
               </description>
             </argument>
             <argument name="currentAgendaRangeStartDate">
@@ -527,6 +549,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the current AgendaView start date.</en>
+                <ja>Gets a reference to the current AgendaView start date.</ja>
               </description>
             </argument>
             <argument name="newAgendaRangeStartDate">
@@ -536,6 +559,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the newly AgendaView start date.</en>
+                <ja>Gets a reference to the newly AgendaView start date.</ja>
               </description>
             </argument>
           </arguments>
@@ -563,30 +587,35 @@
     <event name="appointmentClosed" cancel="false">
       <description>
         <en>Fired after closing dialog window for adding/editing appointment.</en>
+        <ja>Fired after closing dialog window for adding/editing appointment.</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="appointmentClosing" cancel="true">
       <description>
         <en>Fired before closing dialog window for adding/editing appointment.</en>
+        <ja>Fired before closing dialog window for adding/editing appointment.</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="appointmentOpened" cancel="false">
       <description>
         <en>Fired after opening dialog window for adding/editing appointment.</en>
+        <ja>Fired after opening dialog window for adding/editing appointment.</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="appointmentOpening" cancel="true">
       <description>
         <en>Fired before opening dialog window for adding/editing appointment.</en>
+        <ja>Fired before opening dialog window for adding/editing appointment.</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="dataBinding" cancel="true">
       <description>
         <en>Fired before the scheduler is bound to the data source.</en>
+        <ja>Fired before the scheduler is bound to the data source.</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -596,6 +625,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
+            <ja>JQuery event object.</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -615,6 +645,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler performing databinding.</en>
+                <ja>Gets a reference to the scheduler performing databinding.</ja>
               </description>
             </argument>
           </arguments>
@@ -636,6 +667,7 @@
     <event name="dataBound" cancel="false">
       <description>
         <en>Fired after the scheduler is bound to a data source.<![CDATA[<br/>]]><![CDATA[<br/>]]>				eventArgument=TODO argType="object" Gets a reference to the data the scheduler has been databound to.</en>
+        <ja>Fired after the scheduler is bound to a data source.<![CDATA[<br/>]]><![CDATA[<br/>]]>				eventArgument=TODO argType="object" Gets a reference to the data the scheduler has been databound to.</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -645,6 +677,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
+            <ja>JQuery event object.</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -664,6 +697,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler performing databinding.</en>
+                <ja>Gets a reference to the scheduler performing databinding.</ja>
               </description>
             </argument>
           </arguments>
@@ -687,6 +721,7 @@
     <event name="daySelected" cancel="false">
       <description>
         <en>Fired when a day is selected from the datepicker calendar.</en>
+        <ja>Fired when a day is selected from the datepicker calendar.</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -696,6 +731,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
+            <ja>JQuery event object.</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -715,6 +751,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
+                <ja>Gets a reference to the scheduler.</ja>
               </description>
             </argument>
             <argument name="date">
@@ -724,6 +761,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to currently selected date.</en>
+                <ja>Gets a reference to currently selected date.</ja>
               </description>
             </argument>
           </arguments>
@@ -747,6 +785,7 @@
     <event name="monthChanged" cancel="false">
       <description>
         <en>Fired after month is changed when using previous and next buttons (fired only in Month View).</en>
+        <ja>Fired after month is changed when using previous and next buttons (fired only in Month View).</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -756,6 +795,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
+            <ja>JQuery event object.</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -775,6 +815,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
+                <ja>Gets a reference to the scheduler.</ja>
               </description>
             </argument>
             <argument name="newSelectedDate">
@@ -784,6 +825,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to newly selected date.</en>
+                <ja>Gets a reference to newly selected date.</ja>
               </description>
             </argument>
           </arguments>
@@ -807,6 +849,7 @@
     <event name="monthChanging" cancel="true">
       <description>
         <en>Fired before changing the month begins, when using previous and next buttons (fired only in Month View).</en>
+        <ja>Fired before changing the month begins, when using previous and next buttons (fired only in Month View).</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -816,6 +859,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
+            <ja>JQuery event object.</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -835,6 +879,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
+                <ja>Gets a reference to the scheduler.</ja>
               </description>
             </argument>
             <argument name="newSelectedDate">
@@ -844,6 +889,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to newly selected date.</en>
+                <ja>Gets a reference to newly selected date.</ja>
               </description>
             </argument>
             <argument name="currentSelectedDate">
@@ -853,6 +899,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the currently selected date.</en>
+                <ja>Gets a reference to the currently selected date.</ja>
               </description>
             </argument>
           </arguments>
@@ -878,6 +925,7 @@
     <event name="rendered" cancel="false">
       <description>
         <en>Fired after rendering of the scheduler has finished.</en>
+        <ja>Fired after rendering of the scheduler has finished.</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -887,6 +935,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
+            <ja>JQuery event object.</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -906,6 +955,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler that performed the rendering.</en>
+                <ja>Gets a reference to the scheduler that performed the rendering.</ja>
               </description>
             </argument>
           </arguments>
@@ -927,6 +977,7 @@
     <event name="rendering" cancel="false">
       <description>
         <en>Fired before rendering of the scheduler begins.<![CDATA[<br/>]]><![CDATA[<br/>]]>				eventArgument=TODO argType="object" Gets a reference to the data the scheduler is going to render.</en>
+        <ja>Fired before rendering of the scheduler begins.<![CDATA[<br/>]]><![CDATA[<br/>]]>				eventArgument=TODO argType="object" Gets a reference to the data the scheduler is going to render.</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -936,6 +987,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
+            <ja>JQuery event object.</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -955,6 +1007,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler performing rendering.</en>
+                <ja>Gets a reference to the scheduler performing rendering.</ja>
               </description>
             </argument>
           </arguments>
@@ -978,6 +1031,7 @@
     <event name="viewChanged" cancel="false">
       <description>
         <en>Fired after the view is changed, when using the menu buttons.</en>
+        <ja>Fired after the view is changed, when using the menu buttons.</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -987,6 +1041,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
+            <ja>JQuery event object.</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -1006,6 +1061,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
+                <ja>Gets a reference to the scheduler.</ja>
               </description>
             </argument>
             <argument name="newSelectedView">
@@ -1015,6 +1071,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the newly selected view.</en>
+                <ja>Gets a reference to the newly selected view.</ja>
               </description>
             </argument>
           </arguments>
@@ -1038,6 +1095,7 @@
     <event name="viewChanging" cancel="true">
       <description>
         <en>Fired before the view is changed, when using the menu buttons.</en>
+        <ja>Fired before the view is changed, when using the menu buttons.</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -1047,6 +1105,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
+            <ja>JQuery event object.</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -1066,6 +1125,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
+                <ja>Gets a reference to the scheduler.</ja>
               </description>
             </argument>
             <argument name="currentSelectedView">
@@ -1075,6 +1135,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the currently selected view.</en>
+                <ja>Gets a reference to the currently selected view.</ja>
               </description>
             </argument>
             <argument name="newSelectedView">
@@ -1084,6 +1145,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the newly selected view.</en>
+                <ja>Gets a reference to the newly selected view.</ja>
               </description>
             </argument>
           </arguments>
@@ -1110,6 +1172,7 @@
   <classes>
     <class name="agendaTabIcon" value="ui-icon ui-icon-note">
       <en>Class applied to the agenda view tab icon. Default value is 'ui-icon ui-icon-note'.</en>
+      <ja>Class applied to the agenda view tab icon. Default value is 'ui-icon ui-icon-note'.</ja>
     </class>
     <class name="appointmentDialogCancelButton" value="ui-igscheduler-appointment-dialog-cancel-button">
       <en>
@@ -1185,15 +1248,19 @@
     </class>
     <class name="body" value="ui-igscheduler-body">
       <en>Class applied to the body element, which contains the schedule view(s). Default value is 'ui-igscheduler-body'.</en>
+      <ja>Class applied to the body element, which contains the schedule view(s). Default value is 'ui-igscheduler-body'.</ja>
     </class>
     <class name="container" value="ui-widget ui-corner-all ui-state-default">
       <en>Class applied to the top element when editor is rendered in container. Default value is 'ui-widget ui-corner-all ui-state-default'.</en>
+      <ja>Class applied to the top element when editor is rendered in container. Default value is 'ui-widget ui-corner-all ui-state-default'.</ja>
     </class>
     <class name="dateRangeButton" value="ui-igscheduler-navigator-date-range-button">
       <en>Class applied to the date display element, which serves as drop down button in AgendaView mode. Default value is 'ui-igscheduler-navigator-date-range-button'.</en>
+      <ja>Class applied to the date display element, which serves as drop down button in AgendaView mode. Default value is 'ui-igscheduler-navigator-date-range-button'.</ja>
     </class>
     <class name="dateRangeButtonSpan" value="date-range-button-text">
       <en>Class applied to the date display span element. Default value is 'date-range-button-text'.</en>
+      <ja>Class applied to the date display span element. Default value is 'date-range-button-text'.</ja>
     </class>
     <class name="dayPopoverContent" value="ui-igscheduler-day-popover-content">
       <en>
@@ -1221,27 +1288,35 @@
     </class>
     <class name="disabledDateRangeButton" value="ui-igscheduler-navigator-disabled-date-range-button">
       <en>Class applied to the date display element in MonthView. Default value is 'ui-igscheduler-navigator-disabled-date-range-button'.</en>
+      <ja>Class applied to the date display element in MonthView. Default value is 'ui-igscheduler-navigator-disabled-date-range-button'.</ja>
     </class>
     <class name="header" value="ui-igscheduler-header">
       <en>Class applied to the header element, which contains date and view navigations. Default value is 'ui-igscheduler-header'.</en>
+      <ja>Class applied to the header element, which contains date and view navigations. Default value is 'ui-igscheduler-header'.</ja>
     </class>
     <class name="monthTabIcon" value="ui-icon ui-icon-calendar">
       <en>Class applied to the month view tab icon. Default value is 'ui-icon ui-icon-calendar'.</en>
+      <ja>Class applied to the month view tab icon. Default value is 'ui-icon ui-icon-calendar'.</ja>
     </class>
     <class name="navigator" value="ui-igscheduler-navigator">
       <en>Class applied to the date navigation container element. Default value is 'ui-igscheduler-navigator'.</en>
+      <ja>Class applied to the date navigation container element. Default value is 'ui-igscheduler-navigator'.</ja>
     </class>
     <class name="nextButton" value="ui-igscheduler-navigator-next-button">
       <en>Class applied to the next button element. Default value is 'ui-igscheduler-navigator-next-button'.</en>
+      <ja>Class applied to the next button element. Default value is 'ui-igscheduler-navigator-next-button'.</ja>
     </class>
     <class name="previousButton" value="ui-igscheduler-navigator-previous-button">
       <en>Class applied to the previous button element. Default value is 'ui-igscheduler-navigator-previous-button'.</en>
+      <ja>Class applied to the previous button element. Default value is 'ui-igscheduler-navigator-previous-button'.</ja>
     </class>
     <class name="scheduler" value="ui-igscheduler">
       <en>Class applied to the main/top element. Default value is 'ui-igscheduler'.</en>
+      <ja>Class applied to the main/top element. Default value is 'ui-igscheduler'.</ja>
     </class>
     <class name="selectedTab" value="ui-igscheduler-tabs-selected">
       <en>Class applied to the selected view tab. Default value is 'ui-igscheduler-tabs-selected'.</en>
+      <ja>Class applied to the selected view tab. Default value is 'ui-igscheduler-tabs-selected'.</ja>
     </class>
     <class name="sideBySideGroup" value="ui-igscheduler-side-by-side-group">
       <en>
@@ -1249,15 +1324,19 @@
     </class>
     <class name="tabs" value="ui-igscheduler-tabs">
       <en>Class applied to the individual view mode tabs. Default value is 'ui-igscheduler-tabs'.</en>
+      <ja>Class applied to the individual view mode tabs. Default value is 'ui-igscheduler-tabs'.</ja>
     </class>
     <class name="tabsContainer" value="ui-igscheduler-tabs-container">
       <en>Class applied to the tabs container. Default value is 'ui-igscheduler-tabs-container'.</en>
+      <ja>Class applied to the tabs container. Default value is 'ui-igscheduler-tabs-container'.</ja>
     </class>
     <class name="todayButton" value="ui-igscheduler-today-button">
       <en>Class applied to the today button element. Default value is 'ui-igscheduler-today-button'.</en>
+      <ja>Class applied to the today button element. Default value is 'ui-igscheduler-today-button'.</ja>
     </class>
     <class name="todayButtonIcon" value="ui-icon ui-icon-calendar-day">
       <en>Class applied to the today button icon. Default value is 'ui-icon ui-icon-calendar-day'.</en>
+      <ja>Class applied to the today button icon. Default value is 'ui-icon ui-icon-calendar-day'.</ja>
     </class>
   </classes>
   <methods>
@@ -1275,12 +1354,14 @@
     <method name="dateRangeButton">
       <description>
         <en>Gets reference to the date range UI button.</en>
+        <ja>Gets reference to the date range UI button.</ja>
       </description>
       <codeSamples><![CDATA[ 
 			$(".selector").igScheduler("dateRangeButton");
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>			The visual editor element.</en>
+        <ja>			The visual editor element.</ja>
       </returns>
     </method>
     <method name="deleteAppointment">
@@ -1297,6 +1378,7 @@
     <method name="destroy">
       <description>
         <en>Destroys the widget.</en>
+        <ja>Destroys the widget.</ja>
       </description>
       <codeSamples><![CDATA[ 
 					$(".selector").igScheduler("destroy");
@@ -1331,45 +1413,53 @@
     <method name="getCalendar">
       <description>
         <en>Gets reference to the jQuery calendar UI control.</en>
+        <ja>Gets reference to the jQuery calendar UI control.</ja>
       </description>
       <codeSamples><![CDATA[ 
 			$(".selector").igScheduler("getCalendar");
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>			The visual editor element.</en>
+        <ja>			The visual editor element.</ja>
       </returns>
     </method>
     <method name="nextButton">
       <description>
         <en>Gets reference to the next UI button.</en>
+        <ja>Gets reference to the next UI button.</ja>
       </description>
       <codeSamples><![CDATA[ 
 			$(".selector").igScheduler("nextButton");
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>			The visual editor element.</en>
+        <ja>			The visual editor element.</ja>
       </returns>
     </method>
     <method name="previousButton">
       <description>
         <en>Gets reference to the previous UI button.</en>
+        <ja>Gets reference to the previous UI button.</ja>
       </description>
       <codeSamples><![CDATA[ 
 			$(".selector").igScheduler("previousButton");
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>			The visual editor element.</en>
+        <ja>			The visual editor element.</ja>
       </returns>
     </method>
     <method name="todayButton">
       <description>
         <en>Gets reference to the today UI button.</en>
+        <ja>Gets reference to the today UI button.</ja>
       </description>
       <codeSamples><![CDATA[ 
 			$(".selector").igScheduler("todayButton");
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>			The visual editor element.</en>
+        <ja>			The visual editor element.</ja>
       </returns>
     </method>
   </methods>
