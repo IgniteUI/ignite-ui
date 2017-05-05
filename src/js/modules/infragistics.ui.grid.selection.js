@@ -574,12 +574,25 @@
 			$.Widget.prototype.destroy.call(this);
 			return this;
 		},
-		_setOption: function (key) {
-			// handle new settings and update options hash
+		_setOption: function (key, value) {
+			var rs;
+			/* handle new settings and update options hash */
 			$.Widget.prototype._setOption.apply(this, arguments);
 			/* throw an error for the options that cannot be changed after the widget has been created */
 			if (key === "mode") {
 				throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+			}
+			if (key === "multipleSelection") {
+				this._selection.settings.multipleSelection = value;
+				rs = this.grid.element.data("igGridRowSelectors");
+				if (rs) {
+					if (value) {
+						rs._renderHeaderRowSelectors(this.grid);
+						rs._registerHeaderCheckBoxEvents();
+					} else {
+						rs._headerCheckbox().remove();
+					}
+				}
 			}
 		},
 		/* grid event handlers */

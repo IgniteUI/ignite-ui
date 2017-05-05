@@ -2236,12 +2236,66 @@
 				});
 
 				$("#grid_229391_container").find("a[data-rs-select-all]").mouseup();
-				
+
 				stop();
 				setTimeout(function () {
 					start();
 					ok(eventTriggered, "Event should have been triggered.");
 				}, 200);
+			});
+
+			//bug 234084
+			test("Test if multiple selection can be toggled through the options.", 13, function () {
+				var grid = $("<table></table>").attr("id", "grid_ms_s").appendTo($("#gridsContainer")),
+					row1, row2, hchb;
+				grid.igGrid({
+					columns: [
+						{ headerText: "Key", key: "Key", dataType: "string", width: "35%" },
+						{ headerText: "Value", key: "Value", dataType: "string", width: "60%" }
+					],
+					width: "500px",
+					height: "300px",
+					dataSource: [{ Key: 1, Value: "Name 1" }, { Key: 2, Value: "Name 2" }],
+					autoGenerateColumns: false,
+					primaryKey: "Key",
+					features: [{ name: "Selection", mode: "row", multipleSelection: true }, { name: "RowSelectors", enableCheckBoxes: true }]
+				});
+				row1 = grid.igGrid("rowById", 1);
+				row2 = grid.igGrid("rowById", 2);
+				// check multi selection on
+				clickElement(row1, false, false);
+				clickElement(row2, true, false);
+				ok(selectionState(row1) === true, "Row1 is selected.");
+				ok(selectionState(row2) === true, "Row2 is selected.");
+				hchb = grid.igGrid("headersTable").find("thead>tr>th:first").children();
+				ok(hchb.length === 1, "The header checkbox should be rendered.");
+				// click the checkbox to ensure it works
+				hchb.children().first().click();
+				ok(selectionState(row1) === false, "Row1 is not selected because hchb works.");
+				ok(selectionState(row2) === false, "Row2 is not selected because hchb works.");
+				// disable ms
+				grid.igGridSelection("option", "multipleSelection", false);
+				// check multi selection off
+				clickElement(row1, false, false);
+				clickElement(row2, true, false);
+				ok(selectionState(row1) === false, "Row1 should not be selected.");
+				ok(selectionState(row2) === true, "Row2 is selected.");
+				hchb = grid.igGrid("headersTable").find("thead>tr>th:first").children();
+				ok(hchb.length === 0, "The header checkbox should not be rendered.");
+				// enable ms
+				grid.igGridSelection("option", "multipleSelection", true);
+				// check multi selection on
+				clickElement(row1, false, false);
+				clickElement(row2, true, false);
+				ok(selectionState(row1) === true, "Row1 is selected.");
+				ok(selectionState(row2) === true, "Row2 is selected.");
+				hchb = grid.igGrid("headersTable").find("thead>tr>th:first").children();
+				ok(hchb.length === 1, "The header checkbox should be rendered.");
+				// click the checkbox to ensure it works
+				hchb.children().first().click();
+				ok(selectionState(row1) === false, "Row1 is not selected because hchb works.");
+				ok(selectionState(row2) === false, "Row2 is not selected because hchb works.");
+				grid.igGrid("destroy").remove();
 			});
 
 			function clickElement(element, ctrl, shift) {
@@ -2366,6 +2420,10 @@
 			function rowSelectionChanged(evt, ui) {
 				$("#elI").text(ui.row.index);
 				$("#elN").text(ui.selectedRows.length);
+			}
+
+			function checkMultiSelectionEnabled(grid) {
+				// needs at least two rows
 			}
 		});
 	</script>

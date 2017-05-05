@@ -521,19 +521,20 @@
 					}
 				} else {
 					for (i = 0; i < rows.length; i++) {
+						header = rows.eq(i).find("th[data-role='rs']");
 						/* the row selector cell is already present */
-						if (rows.eq(i).find("th[data-role='rs']").length > 0) {
-							continue;
+						if (!rows.eq(i).find("th[data-role='rs']").length) {
+							/* adding the header cell */
+							/* S.S. April 9, 2012 Bug #103459 IE7 doesn't render empty cells, we need to add dummy data. */
+							header = $("<th>" + ($.ig.util.isIE7 ? "&nbsp;" : "") + "</th>")
+								.addClass(this.css.headerRowSelector)
+								.addClass(i === 0 ? this.grid.css.headerClass : "")
+								.attr("data-role", "rs")
+								.attr("data-skip", "true")
+								.insertBefore(rows.eq(i).children().eq(this._index));
 						}
-						/* adding the header cell */
-						/* S.S. April 9, 2012 Bug #103459 IE7 doesn't render empty cells, we need to add dummy data. */
-						header = $("<th>" + ($.ig.util.isIE7 ? "&nbsp;" : "") + "</th>")
-							.addClass(this.css.headerRowSelector)
-							.addClass(i === 0 ? this.grid.css.headerClass : "")
-							.attr("data-role", "rs")
-							.attr("data-skip", "true")
-							.insertBefore(rows.eq(i).children().eq(this._index));
-						if (this._shouldRenderHeaderCheckBoxes() && i === 0) {
+						if (this._shouldRenderHeaderCheckBoxes() && i === 0 &&
+							!header.children().length) {
 							$(this._getCheckBox(true)).appendTo(header);
 						}
 					}
@@ -770,6 +771,19 @@
 					"mouseover": this._checkboxMouseOverHandler,
 					"mouseout": this._checkboxMouseOutHandler
 				});
+			this._registerHeaderCheckBoxEvents();
+		},
+		_unregisterCheckBoxEvents: function () {
+			this._allCheckboxes()
+				.unbind({
+					"click": this._checkboxClickHandler,
+					"keydown": this._checkboxClickHandler,
+					"mouseover": this._checkboxMouseOverHandler,
+					"mouseout": this._checkboxMouseOutHandler
+				});
+			this._unregisterHeaderCheckBoxEvents();
+		},
+		_registerHeaderCheckBoxEvents: function () {
 			this._headerCheckbox()
 				.unbind({
 					"click": this._hCheckboxClickHandler,
@@ -784,14 +798,7 @@
 					"mouseout": this._checkboxMouseOutHandler
 				});
 		},
-		_unregisterCheckBoxEvents: function () {
-			this._allCheckboxes()
-				.unbind({
-					"click": this._checkboxClickHandler,
-					"keydown": this._checkboxClickHandler,
-					"mouseover": this._checkboxMouseOverHandler,
-					"mouseout": this._checkboxMouseOutHandler
-				});
+		_unregisterHeaderCheckBoxEvents: function () {
 			this._headerCheckbox()
 				.unbind({
 					"click": this._hCheckboxClickHandler,
