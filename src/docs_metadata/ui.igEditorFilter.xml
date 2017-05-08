@@ -34,50 +34,58 @@
   <methods>
     <method name="destroy">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="exitEditMode">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="hasInvalidMessage">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="remove">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="setFocus">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="delay" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="toggle" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
     <method name="validator">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>

@@ -662,7 +662,8 @@
     </method>
     <method name="destroy">
       <description>
-        <en />
+        <en>
+        </en>
         <ja>複数列ウィジェットを破棄します。</ja>
       </description>
       <codeSamples><![CDATA[ 

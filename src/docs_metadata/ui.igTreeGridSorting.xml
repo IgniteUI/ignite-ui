@@ -2742,7 +2742,8 @@
     </method>
     <method name="destroy">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 
@@ -2793,7 +2794,8 @@
 				$(".selector").igTreeGridSorting("renderMultipleSortingDialogContent", true);
 			 ]]></codeSamples>
       <param name="isToCallEvents" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>

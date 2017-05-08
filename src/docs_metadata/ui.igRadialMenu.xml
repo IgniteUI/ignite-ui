@@ -1420,7 +1420,8 @@ $(".selector").igRadialMenu("itemOption", "item1", "trackStartColor", "#FF0000")
             </choice>
             <choice name="numericgauge" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>

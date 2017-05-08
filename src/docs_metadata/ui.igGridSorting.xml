@@ -2672,7 +2672,8 @@
 				$(".selector").igGridSorting("renderMultipleSortingDialogContent", true);
 			 ]]></codeSamples>
       <param name="isToCallEvents" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>

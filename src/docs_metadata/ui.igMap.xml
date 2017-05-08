@@ -1865,79 +1865,92 @@ $("#map").igMap({
           <choices>
             <choice name="unset" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="none" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="automatic" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="circle" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="triangle" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="pyramid" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="square" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="diamond" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="pentagon" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="hexagon" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="tetragram" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="pentagram" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="hexagram" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
@@ -4168,7 +4181,8 @@ var maxLat = $(".selector").igMap("getActualMaximumValue", "yAxis");
 var maxLon = $(".selector").igMap("getActualMaximumValue", "xAxis");
       ]]></codeSamples>
       <param name="targetName" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -4185,7 +4199,8 @@ var maxLat = $(".selector").igMap("getActualMinimumValue", "yAxis");
 var maxLon = $(".selector").igMap("getActualMinimumValue", "xAxis");
       ]]></codeSamples>
       <param name="targetName" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -4377,7 +4392,8 @@ var response = $(".selector").igMap("notifySetItem", series1DataSource, 1,
     </method>
     <method name="option">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 

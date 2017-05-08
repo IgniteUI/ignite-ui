@@ -1419,7 +1419,8 @@
                 $(".selector").igTileManager("destroy");
              ]]></codeSamples>
       <returns returnType="object">
-        <en />
+        <en>
+        </en>
         <ja />
       </returns>
     </method>

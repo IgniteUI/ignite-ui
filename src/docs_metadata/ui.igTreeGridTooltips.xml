@@ -1121,7 +1121,8 @@
   <methods>
     <method name="destroy">
       <description>
-        <en />
+        <en>
+        </en>
         <ja>ツールチップ ウィジェットを破棄します。</ja>
       </description>
       <codeSamples><![CDATA[ 

@@ -381,7 +381,8 @@
             $(".selector").igColorPickerSplitButton("collapse");
              ]]></codeSamples>
       <param name="e" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="object">
@@ -411,7 +412,8 @@
             $(".selector").igColorPickerSplitButton("expand");
              ]]></codeSamples>
       <param name="e" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="object">
@@ -468,7 +470,8 @@
     </method>
     <method name="widget" inherited="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja>
         このウィジェットを表す要素を返します。
       </ja>

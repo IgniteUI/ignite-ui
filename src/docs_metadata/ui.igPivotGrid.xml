@@ -1424,19 +1424,22 @@
       <choices>
         <choice name="standard" type="object">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
         <choice name="superCompact" type="object">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
         <choice name="tree" type="object">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -2173,7 +2176,8 @@
       $(".selector").igPivotGrid("appliedColumnSortDirections");
       ]]></codeSamples>
       <returns returnType="array">
-        <en />
+        <en>
+        </en>
         <ja />
       </returns>
     </method>
@@ -2186,7 +2190,8 @@
       $(".selector").igPivotGrid("appliedLevelSortDirections");
       ]]></codeSamples>
       <returns returnType="array">
-        <en />
+        <en>
+        </en>
         <ja />
       </returns>
     </method>
@@ -2215,7 +2220,8 @@
         <ja>データ ソースが展開した後に更新するかどうかを示すフラグ。</ja>
       </param>
       <returns returnType="bool">
-        <en />
+        <en>
+        </en>
         <ja />
       </returns>
     </method>
@@ -2253,7 +2259,8 @@
         <ja>データ ソースが展開した後に更新するかどうかを示すフラグ。</ja>
       </param>
       <returns returnType="bool">
-        <en />
+        <en>
+        </en>
         <ja />
       </returns>
     </method>
@@ -2266,7 +2273,8 @@
       $(".selector").igPivotGrid("grid");
       ]]></codeSamples>
       <returns returnType="object">
-        <en />
+        <en>
+        </en>
         <ja />
       </returns>
     </method>

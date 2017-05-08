@@ -2115,7 +2115,8 @@
         <ja>			結果を表すオブジェクト。 <![CDATA[<br/>]]>			現在の列の dataType を表します。</ja>
       </param>
       <param name="dataType" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -2130,7 +2131,8 @@
     </method>
     <method name="destroy">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[
@@ -2185,7 +2187,8 @@
 				var summariesResiltByKey = $("#grid1").igGridSummaries("summariesFor", "ProductID");
 			 ]]></codeSamples>
       <param name="columnKey" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>

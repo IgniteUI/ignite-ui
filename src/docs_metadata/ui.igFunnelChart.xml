@@ -411,7 +411,8 @@ $(".selector").igFunnelChart("option", "innerLabelMemberPath", "value");     ]]>
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -603,7 +604,8 @@ $(".selector").igFunnelChart("option", "outerLabelTextStyle", "16pt Verdona");
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1128,7 +1130,8 @@ $(".selector").igFunnelChart("destroy"); ]]></codeSamples>
     </method>
     <method name="exportVisualData">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 

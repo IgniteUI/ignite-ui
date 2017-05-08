@@ -254,8 +254,9 @@
   <events>
     <event name="cellsMerged" cancel="false">
       <description>
-        <en></en>
-        <ja></ja>
+        <en>
+        </en>
+        <ja />
       </description>
       <arguments>
         <argument name="evt">
@@ -544,7 +545,8 @@
   <methods>
     <method name="destroy">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 

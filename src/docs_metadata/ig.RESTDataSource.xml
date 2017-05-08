@@ -182,7 +182,8 @@
   <options>
     <option name="settings" type="object" defValue="{}">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 
@@ -1210,37 +1211,43 @@
           <choices>
             <choice name="json" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="xml" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="html" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="script" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="jsonp" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="text" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
@@ -1966,19 +1973,22 @@
               <choices>
                 <choice name="none" type="string">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </choice>
                 <choice name="asc" type="string">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </choice>
                 <choice name="desc" type="string">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </choice>
@@ -2155,13 +2165,15 @@
               <choices>
                 <choice name="remote" type="string">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </choice>
                 <choice name="local" type="string">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </choice>
@@ -2293,19 +2305,22 @@
               <choices>
                 <choice name="priortofilteringandpaging" type="string">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </choice>
                 <choice name="afterfilteringbeforepaging" type="string">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </choice>
                 <choice name="afterfilteringandpaging" type="string">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </choice>
@@ -2485,7 +2500,8 @@
             </choice>
             <choice name="empty" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
@@ -2630,12 +2646,14 @@
   <methods>
     <method name="ig.RESTDataSource" isConstructor="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="options" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -3974,7 +3992,8 @@
         <ja>			レコードのインデックス。</ja>
       </param>
       <param name="origDs" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -4022,7 +4041,8 @@
         <ja>			レコードのプライマリ キー。</ja>
       </param>
       <param name="origDs" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -4106,11 +4126,13 @@
 					ds.saveChanges();
 				 ]]></codeSamples>
       <param name="success" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="error" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -4469,15 +4491,18 @@
         <ja>			レコードの総数。</ja>
       </param>
       <param name="key" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="dsObj" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="context" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="number">
@@ -4544,18 +4569,19 @@
 				ds.transformedData("priortofilteringandpaging");
 			 ]]></codeSamples>
       <param name="transformedExecution" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="object">
         <en>.</en>
-        <ja>			.</ja>
+        <ja />
       </returns>
     </method>
     <method name="type" inherited="true">
       <description>
         <en>Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type.</en>
-        <ja>dataSource のタイプを取得または設定します。指定したパラメーターがない場合、settings.type を返します。<![CDATA[<br/>]]>returnType="json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty".</ja>
+        <ja>dataSource のタイプを取得または設定します。指定したパラメーターがない場合、settings.type を返します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				ds = new $.ig.RESTDataSource();

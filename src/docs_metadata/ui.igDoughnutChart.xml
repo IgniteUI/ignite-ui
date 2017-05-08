@@ -650,7 +650,8 @@ $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", itemsSource:
             </choice>
             <choice name="bestFit" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja>ラベルの場所は自動的に決まります。</ja>
               </description>
             </choice>
@@ -753,7 +754,8 @@ var style = {
             </choice>
             <choice name="spline" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja>スライスおよびそのラベルの間に曲線が描画されます。線がスライスからラジアルに出て、ラベルに回転します。</ja>
               </description>
             </choice>
@@ -793,7 +795,8 @@ var style = {
             </choice>
             <choice name="collapsed" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
@@ -934,7 +937,8 @@ var style = {
             </choice>
             <choice name="percent" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja>データ値は合計のパーセンテージとして OthersCategoryThreshold と比較されます。</ja>
               </description>
             </choice>

@@ -54,28 +54,32 @@
   <events>
     <event name="apply" cancel="false">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="cancel" cancel="false">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="hide" cancel="false">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="show" cancel="false">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -83,30 +87,35 @@
   </events>
   <classes>
     <class name="igHtmlEditorPropertiesDialog" value="ui-ightmleditor-dialog">
-      <en />
+      <en>
+      </en>
       <ja />
     </class>
     <class name="igHtmlEditorPropertiesDialogContainer" value="ui-ightmleditor-dialog-container">
-      <en />
+      <en>
+      </en>
       <ja />
     </class>
   </classes>
   <methods>
     <method name="hide">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="show">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="item" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>

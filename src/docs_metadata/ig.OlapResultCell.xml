@@ -116,7 +116,8 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="value" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="number">
@@ -131,7 +132,8 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="value" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="object">

@@ -2303,7 +2303,8 @@
   <methods>
     <method name="destroy">
       <description>
-        <en />
+        <en>
+        </en>
         <ja>非表示ウィジェットを破棄します。</ja>
       </description>
       <codeSamples><![CDATA[ 

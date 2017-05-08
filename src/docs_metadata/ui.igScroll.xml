@@ -1386,7 +1386,8 @@
   <methods>
     <method name="destroy">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 
@@ -1395,22 +1396,26 @@
     </method>
     <method name="option">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="optionName" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="value" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
     <method name="refresh">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 

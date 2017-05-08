@@ -501,7 +501,8 @@ $(".selector").igChartLegend("destroy");
     </method>
     <method name="exportVisualData">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 

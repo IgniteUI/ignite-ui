@@ -1016,31 +1016,36 @@
       <choices>
         <choice name="grid" type="object">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
         <choice name="border" type="object">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
         <choice name="flow" type="object">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
         <choice name="column" type="object">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
         <choice name="vertical" type="object">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>

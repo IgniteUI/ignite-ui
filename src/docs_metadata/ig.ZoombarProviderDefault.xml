@@ -35,7 +35,8 @@
   <options>
     <option name="settings" type="object" defValue="{}">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -174,11 +175,13 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="a" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="b" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>

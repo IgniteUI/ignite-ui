@@ -188,13 +188,15 @@
       <choices>
         <choice name="left" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -359,169 +361,197 @@
           <choices>
             <choice name="empty" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="notEmpty" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="null" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="notNull" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="equals" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="doesNotEqual" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="startsWith" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="contains" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="doesNotContain" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="endsWith" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="greaterThan" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="lessThan" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="greaterThanOrEqualTo" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="lessThanOrEqualTo" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="true" type="bool">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="false" type="bool">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="on" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="notOn" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="before" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="after" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="today" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="yesterday" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="thisMonth" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="lastMonth" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="nextMonth" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="thisYear" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="nextYear" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
             <choice name="lastYear" type="string">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
@@ -3799,7 +3829,8 @@
       <ja>フィルターが詳細ダイアログを表示する場合、機能選択アイコンに適用されるクラス。</ja>
     </class>
     <class name="filterBoolCell" value="">
-      <en />
+      <en>
+      </en>
       <ja />
     </class>
     <class name="filterButton" value="ui-iggrid-filterbutton ui-corner-all ui-icon ui-icon-triangle-1-s">
@@ -3871,7 +3902,8 @@
       <ja>すべてのフィルター エディター要素 (igEditor) に適用されるクラス。</ja>
     </class>
     <class name="filterDateCell" value="">
-      <en />
+      <en>
+      </en>
       <ja />
     </class>
     <class name="filterDialog" value="ui-dialog ui-draggable ui-resizable ui-iggrid-dialog ui-widget ui-widget-content ui-corner-all">
@@ -4059,7 +4091,8 @@
       <ja>項目が yesterday 条件を保持するときに、項目アイコンのスパンに適用されるクラス。</ja>
     </class>
     <class name="filterNumberCell" value="">
-      <en />
+      <en>
+      </en>
       <ja />
     </class>
     <class name="filterRow" value="ui-iggrid-filterrow ui-widget">
@@ -4067,7 +4100,8 @@
       <ja>ヘッダー テーブル内のフィルター行 TR に適用されるクラス。</ja>
     </class>
     <class name="filterTextCell" value="">
-      <en />
+      <en>
+      </en>
       <ja />
     </class>
   </classes>

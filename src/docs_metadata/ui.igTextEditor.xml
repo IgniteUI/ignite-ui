@@ -1729,14 +1729,16 @@
     </method>
     <method name="value" inherited="true">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 
         $(".selector").igTextEditor("value", "New Text");
       ]]></codeSamples>
       <param name="newValue" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>

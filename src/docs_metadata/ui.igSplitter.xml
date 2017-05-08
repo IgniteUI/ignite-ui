@@ -178,13 +178,15 @@
       <choices>
         <choice name="vertical" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
         <choice name="horizontal" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>

@@ -1793,7 +1793,8 @@ $(".selector").igLinearGauge({
       </description>
       <codeSamples><![CDATA[ $(".selector").igLinearGauge("getRangeNames"); ]]></codeSamples>
       <returns returnType="string">
-        <en />
+        <en>
+        </en>
         <ja />
       </returns>
     </method>
@@ -1804,11 +1805,13 @@ $(".selector").igLinearGauge({
       </description>
       <codeSamples><![CDATA[ $(".selector").igLinearGauge("getValueForPoint", "4", "5"); ]]></codeSamples>
       <param name="x" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="y" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="number">

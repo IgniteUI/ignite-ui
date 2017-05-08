@@ -573,19 +573,22 @@ $(".selector").igPieChart("option", "leaderLineMargin", 3);
       <choices>
         <choice name="straight" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
         <choice name="arc" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
         <choice name="spline" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -611,13 +614,15 @@ $(".selector").igPieChart("option", "leaderLineType", "arc");
       <choices>
         <choice name="visible" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1099,13 +1104,15 @@ $(".selector").igPieChart("option", "startAngle", 3);
       <choices>
         <choice name="counterclockwise" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
         <choice name="clockwise" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1602,7 +1609,8 @@ var visualData = $(".selector").igPieChart("exportVisualData");
     </method>
     <method name="option">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -1610,7 +1618,7 @@ var visualData = $(".selector").igPieChart("exportVisualData");
     <method name="print">
       <description>
         <en>Creates a print preview page with the chart, hiding all other elements on the page.</en>
-        <ja />
+        <ja>チャートを表示する印刷プレビュー ページを作成し、ページのすべての他の要素を非表示にします。</ja>
       </description>
       <codeSamples><![CDATA[
 $(".selector").igDataChart("print");
@@ -1619,37 +1627,37 @@ $(".selector").igDataChart("print");
     <method name="removeItem">
       <description>
         <en>Deletes an item from the data source and notifies the chart.</en>
-        <ja />
+        <ja>項目をデータ ソースから削除し、チャートに通知します。</ja>
       </description>
       <codeSamples><![CDATA[
 		    $(".selector").igPieChart("removeItem", 5 );
 	    ]]></codeSamples>
       <param name="index" type="number" optional="false">
         <en>				The index in the data source from where the item will be been removed.</en>
-        <ja />
+        <ja>項目が削除されるデータ ソースのインデックス。</ja>
       </param>
     </method>
     <method name="setItem">
       <description>
         <en>Updates an item in the data source and notifies the chart.</en>
-        <ja />
+        <ja>データ ソース内の項目を更新し、チャートに通知します。</ja>
       </description>
       <codeSamples><![CDATA[
 		    $(".selector").igPieChart("setItem", 5, {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75} );
 	    ]]></codeSamples>
       <param name="index" type="number" optional="false">
         <en>				The index in the data source that we want to change.</en>
-        <ja />
+        <ja>変更するデータ ソースのインデックス。</ja>
       </param>
       <param name="item" type="object" optional="false">
         <en>				the new item that we want to set in the data source.</en>
-        <ja />
+        <ja>データ ソースに設定する新しい項目。</ja>
       </param>
     </method>
     <method name="widget">
       <description>
         <en>Returns the element holding the chart.</en>
-        <ja />
+        <ja>チャートを含む要素を返します。</ja>
       </description>
       <codeSamples><![CDATA[
         var widget = $(".selector").igPieChart("widget");

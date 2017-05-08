@@ -49,23 +49,27 @@
   </options>
   <classes>
     <class name="filePickerClass" value="ui-igbrowsebutton-filepicker">
-      <en />
+      <en>
+      </en>
       <ja />
     </class>
   </classes>
   <methods>
     <method name="attachFilePicker">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="e" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="isHidden" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -78,7 +82,8 @@
     </method>
     <method name="getFilePicker">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>

@@ -443,7 +443,8 @@
     </method>
     <method name="widget">
       <description>
-        <en />
+        <en>
+        </en>
         <ja>
           このウィジェットを表す要素を返します。
       </ja>

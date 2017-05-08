@@ -35,7 +35,8 @@
   <options>
     <option name="options" type="object" defValue="{}">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -79,15 +80,18 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="axisName" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="tupleIndex" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="memberIndex" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="object">
@@ -102,15 +106,18 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="axisName" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="tupleIndex" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="memberIndex" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="object">
@@ -125,11 +132,13 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="partialResult" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="axisName" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="object">

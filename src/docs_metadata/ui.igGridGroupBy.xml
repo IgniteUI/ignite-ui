@@ -3758,7 +3758,8 @@
       <ja>groupBy 集計の空 TD セルに適用されるクラス。</ja>
     </class>
     <class name="groupBySummaryIcon" value="ui-icon ui-icon-calculator ui-iggrid-groupsummary-icon">
-      <en />
+      <en>
+      </en>
       <ja />
     </class>
     <class name="groupBySummaryIconColumn" value="ui-iggrid-summaryiconcolumn">

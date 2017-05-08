@@ -290,7 +290,8 @@
   </events>
   <classes>
     <class name="toolbarButtonWidget" value="ui-igtoolbarbutton">
-      <en />
+      <en>
+      </en>
       <ja />
     </class>
   </classes>
@@ -304,7 +305,8 @@
                 $(".selector").igToolbarButton("activate");
              ]]></codeSamples>
       <param name="event" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -317,7 +319,8 @@
                 $(".selector").igToolbarButton("deactivate");
              ]]></codeSamples>
       <param name="event" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>

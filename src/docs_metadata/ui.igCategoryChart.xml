@@ -530,7 +530,8 @@ $(".selector").igCategoryChart("option", "markerBrushes", [ "#ff0000", "#ffff00"
         </choice>
         <choice name="omit" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -761,7 +762,8 @@ $(".selector").igCategoryChart("option", "subtitle", "This is a subtitle");
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -949,7 +951,8 @@ $(".selector").igCategoryChart("option", "title", "This is a title");
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1320,7 +1323,8 @@ $(".selector").igCategoryChart("option", "transitionInEasingFunction", "cubic");
         </choice>
         <choice name="accordionFromValueAxisMaximum" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1370,7 +1374,8 @@ $(".selector").igCategoryChart("option", "transitionInMode", "sweepFromRight");
         </choice>
         <choice name="random" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1510,7 +1515,8 @@ $(".selector").igCategoryChart("option", "trendLineThickness", 5);
         </choice>
         <choice name="weightedAverage" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1542,7 +1548,8 @@ $(".selector").igCategoryChart("option", "trendLineType", "simpleAverage");
         </choice>
         <choice name="dontPlot" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1777,7 +1784,8 @@ $(".selector").igCategoryChart("option", "xAxisLabelBottomMargin", 10);
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1911,7 +1919,8 @@ $(".selector").igCategoryChart("option", "xAxisLabelTopMargin", 10);
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1943,7 +1952,8 @@ $(".selector").igCategoryChart("option", "xAxisLabelVerticalAlignment", "center"
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -2221,7 +2231,8 @@ $(".selector").igCategoryChart("option", "xAxisTitle", "This is an axis title");
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -2555,7 +2566,8 @@ $(".selector").igCategoryChart("option", "yAxisLabelBottomMargin", 10);
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -2689,7 +2701,8 @@ $(".selector").igCategoryChart("option", "yAxisLabelTopMargin", 10);
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -2721,7 +2734,8 @@ $(".selector").igCategoryChart("option", "yAxisLabelVerticalAlignment", "center"
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -3035,7 +3049,8 @@ $(".selector").igCategoryChart("option", "yAxisTitle", "This is an axis title");
         </choice>
         <choice name="stretch" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -3382,7 +3397,8 @@ $(".selector").igCategoryChart("dataBind");
     </method>
     <method name="destroy">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 
@@ -3391,7 +3407,8 @@ $(".selector").igCategoryChart("destroy");
     </method>
     <method name="exportVisualData">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 
@@ -3447,7 +3464,8 @@ var item = $(".selector").igCategoryChart("getDataItem", 0);
     </method>
     <method name="id">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 

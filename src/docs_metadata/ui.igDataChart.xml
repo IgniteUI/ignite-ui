@@ -3174,7 +3174,8 @@ legend.element;
             </type>
             <choice name="null" type="object">
               <description>
-                <en />
+                <en>
+                </en>
                 <ja />
               </description>
             </choice>
@@ -5452,7 +5453,8 @@ $(".selector").igDataChart("option", "series",
                 </type>
                 <choice name="null" type="object">
                   <description>
-                    <en />
+                    <en>
+                    </en>
                     <ja />
                   </description>
                 </choice>
@@ -11963,7 +11965,8 @@ $(".selector").igDataChart("notifyVisualPropertyChanged", "series1");
     </method>
     <method name="option">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -11971,7 +11974,7 @@ $(".selector").igDataChart("notifyVisualPropertyChanged", "series1");
     <method name="print">
       <description>
         <en>Creates a print preview page with the chart, hiding all other elements on the page.</en>
-        <ja />
+        <ja>チャートを表示する印刷プレビュー ページを作成し、ページのすべての他の要素を非表示にします。</ja>
       </description>
       <codeSamples><![CDATA[
 $(".selector").igDataChart("print");
@@ -11980,170 +11983,170 @@ $(".selector").igDataChart("print");
     <method name="removeItem">
       <description>
         <en>Deletes an item from the data source and notifies the chart.</en>
-        <ja />
+        <ja>項目をデータ ソースから削除し、チャートに通知します。</ja>
       </description>
       <codeSamples><![CDATA[
 		$(".selector").igDataChart("removeItem", 1, "series1");
 	  ]]></codeSamples>
       <param name="index" type="number" optional="false">
         <en>				The index in the data source from where the item will be been removed.</en>
-        <ja />
+        <ja>項目が削除されるデータ ソースのインデックス。</ja>
       </param>
       <param name="targetName" type="string" optional="false">
         <en>				The name of the series or axis bound to the data source. This is required only when the data is bound to series or axis. If the data is bound to dataSource of igDataChart, the second parameter should not be set.</en>
-        <ja />
+        <ja>データ ソースにバインドされたシリーズまたは軸の名前。データシリーズまたは軸にバインドされる場合のみ返します。データを igDataChart の dataSource にバインドする場合、2 つ目パラメーターは設定しないでください。</ja>
       </param>
     </method>
     <method name="renderSeries">
       <description>
         <en>Indicates that a series should render, even though no option has been modified that would normally cause it to refresh.</en>
-        <ja />
+        <ja>更新を実行するオプションが変更されなくても、シリーズを描画することを示します。</ja>
       </description>
       <codeSamples><![CDATA[
 $(".selector").igDataChart("renderSeries", "xAxis", true);
       ]]></codeSamples>
       <param name="targetName" type="string" optional="false">
         <en>				The name of the series to render.</en>
-        <ja />
+        <ja>描画するシリーズの名前。</ja>
       </param>
       <param name="animate" type="bool" optional="false">
         <en>				Whether the change should be animated, if possible.</en>
-        <ja />
+        <ja>可能な場合、変更をアニメーション化するかどうか。</ja>
       </param>
     </method>
     <method name="replayTransitionIn">
       <description>
         <en>Replays the transition in animation for a series, if applicable.</en>
-        <ja />
+        <ja>系列の入るトランジションのアニメーションを再度再生します。</ja>
       </description>
       <codeSamples><![CDATA[
 $(".selector").igDataChart("replayTransitionIn", "series1");
 ]]></codeSamples>
       <param name="targetName" type="string" optional="false">
         <en>			The name of the series to target.</en>
-        <ja />
+        <ja>対象する系列の名前。</ja>
       </param>
       <returns returnType="object">
         <en>			Returns a reference to this chart.</en>
-        <ja />
+        <ja>このチャートへの参照を返します。</ja>
       </returns>
     </method>
     <method name="resetCachedEnhancedInterval">
       <description>
         <en>For the target axis, if using enhanced interval management and precise interval fitting, this will reset the cached maximum label width, and recalculate using the current labels.</en>
-        <ja />
+        <ja>ターゲット軸で、間隔管理と詳細な間隔調整を使用する場合、キャッシュ済みの最大ラベル幅がリセットされ、現在のラベルで再計算されます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="targetName" type="string" optional="false">
         <en>				The name of the axis to notify.</en>
-        <ja />
+        <ja>通知する軸の名前。</ja>
       </param>
       <returns returnType="object">
         <en>				Returns a reference to this chart.</en>
-        <ja />
+        <ja>このチャートへの参照を返します。</ja>
       </returns>
     </method>
     <method name="resetZoom">
       <description>
         <en>Resets the zoom level of the chart to default.</en>
-        <ja />
+        <ja>チャートのズーム レベルをデフォルト値にリセットします。</ja>
       </description>
       <codeSamples><![CDATA[
 		var response = $(".selector").igDataChart("resetZoom");
 	  ]]></codeSamples>
       <returns returnType="object">
         <en>				Returns a reference to this igChart.</en>
-        <ja />
+        <ja>この igChart への参照を返します。</ja>
       </returns>
     </method>
     <method name="scaleValue">
       <description>
         <en>Notifies the target axis that it should scale the requested value into chart space from axis space.<![CDATA[<br/>]]>				For example you can use this method if you want to find where value 50 of the x axis stands scaled to chart's width.</en>
-        <ja />
+        <ja>対象の軸に、要求された値を軸スペースからチャート スペースに拡大するよう通知します。<![CDATA[<br/>]]>たとえば、チャートの幅に相対して x 軸の 50 値の位置を検索するために、このメソッドを使用できます。</ja>
       </description>
       <codeSamples><![CDATA[
 		var scaled = $(".selector").igDataChart("scaleValue", "axis1", 250);
 	  ]]></codeSamples>
       <param name="targetName" type="string" optional="false">
         <en>				The name of the axis to notify.</en>
-        <ja />
+        <ja>通知する軸の名前。</ja>
       </param>
       <param name="unscaledValue" type="number" optional="false">
         <en>				The value in axis space to translate into chart space.</en>
-        <ja />
+        <ja>チャート スペースに変換する軸スペースの値。</ja>
       </param>
       <returns returnType="number">
         <en>				Returns the scaled value.</en>
-        <ja />
+        <ja>スケールされた値を返します。</ja>
       </returns>
     </method>
     <method name="scrollIntoView">
       <description>
         <en>Notifies the target axis or series that it should scroll the requested data item into view.</en>
-        <ja />
+        <ja>対象の軸または系列に、要求されたデータ項目をビューにスクロールするよう通知します。</ja>
       </description>
       <codeSamples><![CDATA[
 		var response = $(".selector").igDataChart("scrollIntoView", 5);
 	  ]]></codeSamples>
       <param name="targetName" type="string" optional="false">
         <en>				The name of the axis or series notify.</en>
-        <ja />
+        <ja>通知する軸または系列の名前。</ja>
       </param>
       <param name="item" type="object" optional="false">
         <en>				The data item to bring into view, if possible.</en>
-        <ja />
+        <ja>可能な場合、ビューに入れるデータ項目。</ja>
       </param>
       <returns returnType="object">
         <en>				Returns a reference to this chart.</en>
-        <ja />
+        <ja>このチャートへの参照を返します。</ja>
       </returns>
     </method>
     <method name="setItem">
       <description>
         <en>Updates an item in the data source and notifies the chart.</en>
-        <ja />
+        <ja>データ ソース内の項目を更新し、チャートに通知します。</ja>
       </description>
       <codeSamples><![CDATA[
 		$(".selector").igDataChart("setItem", 5, {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75}, "series1");
 	  ]]></codeSamples>
       <param name="index" type="number" optional="false">
         <en>				The index of the item in the data source that we want to change.</en>
-        <ja />
+        <ja>変更する必要があるデータ ソース内の項目のインデックス。</ja>
       </param>
       <param name="item" type="object" optional="false">
         <en>				The new item object that will be set in the data source.</en>
-        <ja />
+        <ja>データ ソース内で設定する新規項目オブジェクト。</ja>
       </param>
       <param name="targetName" type="string" optional="false">
         <en>				The name of the series or axis bound to the data source.</en>
-        <ja />
+        <ja>データ ソースにバインドされたシリーズまたは軸の名前。</ja>
       </param>
     </method>
     <method name="simulateHover">
       <description>
         <en>Simulates a hover interaction over a given point in the viewport of a series.</en>
-        <ja />
+        <ja>系列のビューポートの特定のポイントの上にホバー操作をシミュレートします。</ja>
       </description>
       <codeSamples><![CDATA[ 
 $(".selector").igDataChart("simulateHover", "series1", { x: 100, y: 100 });
 ]]></codeSamples>
       <param name="targetName" type="string" optional="false">
         <en>			The name of the series to target.</en>
-        <ja />
+        <ja>対象する系列の名前。</ja>
       </param>
       <param name="seriesPoint" type="object" optional="false">
         <en>			The point at which to hover. Should have an x property with type number and a y property with type number.</en>
-        <ja />
+        <ja>ホバーするポイント。タイプ数を持つ x プロパティおよび y プロパティを持つ必要があります。</ja>
       </param>
       <returns returnType="object">
         <en>			Returns a reference to this chart.</en>
-        <ja />
+        <ja>このチャートへの参照を返します。</ja>
       </returns>
     </method>
     <method name="startTiledZoomingIfNecessary">
       <description>
         <en>Manually starts a tiled zoom if one isn't already running.</en>
-        <ja />
+        <ja>実行されていない場合、タイル ズームを手動的に開始します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 $(".selector").igDataChart("startTiledZoomingIfNecessary");
@@ -12152,41 +12155,41 @@ $(".selector").igDataChart("startTiledZoomingIfNecessary");
     <method name="styleUpdated">
       <description>
         <en>Notify the chart that styles it draws colors from may have been updated.</en>
-        <ja />
+        <ja>色の描画元になるスタイルが更新された可能性があることをチャートに通知します。</ja>
       </description>
       <codeSamples><![CDATA[
 		var response = $(".selector").igDataChart("styleUpdated");
 	  ]]></codeSamples>
       <returns returnType="object">
         <en>				Returns a reference to this igChart.</en>
-        <ja />
+        <ja>この igChart への参照を返します。</ja>
       </returns>
     </method>
     <method name="unscaleValue">
       <description>
         <en>Notifies the target axis that it should unscale the requested value into axis space from chart space.<![CDATA[<br/>]]>				For example you can use this method if you want to find what is the value of x axis unscaled from 0 width of the chart.</en>
-        <ja />
+        <ja>対象の軸に、要求された値をチャート スペースから軸スペースに縮小するよう通知します。<![CDATA[<br/>]]>たとえば、チャートの幅にスケールされないで x 軸の値を検索するために、このメソッドを使用できます。</ja>
       </description>
       <codeSamples><![CDATA[
 		var unscaled = $(".selector").igDataChart("unscaleValue", "axis1", 50);
 	  ]]></codeSamples>
       <param name="targetName" type="string" optional="false">
         <en>				The name of the axis to notify.</en>
-        <ja />
+        <ja>通知する軸の名前。</ja>
       </param>
       <param name="scaledValue" type="number" optional="false">
         <en>				The value in chart space to translate into axis space.</en>
-        <ja />
+        <ja>軸スペースに変換するチャート スペースの値。</ja>
       </param>
       <returns returnType="number">
         <en>				Returns the unscaled value.</en>
-        <ja />
+        <ja>スケールされていない値を返します。</ja>
       </returns>
     </method>
     <method name="widget">
       <description>
         <en>Returns the element holding the chart.</en>
-        <ja />
+        <ja>チャートを含む要素を返します。</ja>
       </description>
       <codeSamples><![CDATA[ var chartWidget = $(".selector").igDataChart("widget"); ]]></codeSamples>
     </method>

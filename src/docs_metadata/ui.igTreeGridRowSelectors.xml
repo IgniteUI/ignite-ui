@@ -1130,7 +1130,8 @@
 				$(".selector").igTreeGridRowSelectors("checkStateById", 1);
 			 ]]></codeSamples>
       <param name="rowId" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="string">
@@ -1140,7 +1141,8 @@
     </method>
     <method name="destroy">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 

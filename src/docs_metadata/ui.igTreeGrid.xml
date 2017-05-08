@@ -4704,11 +4704,13 @@
       <ja>コミット前にグリッドの変更された行に適用されるクラス。</ja>
     </class>
     <class name="mrlGridHeaderTableClass" value="ui-iggrid-headertable-mrl">
-      <en />
+      <en>
+      </en>
       <ja />
     </class>
     <class name="mrlGridTableClass" value="ui-iggrid-table-mrl ui-widget-content">
-      <en />
+      <en>
+      </en>
       <ja />
     </class>
     <class name="recordAltClass" value="ui-ig-altrecord ui-iggrid-altrecord">

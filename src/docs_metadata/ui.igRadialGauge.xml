@@ -1547,7 +1547,8 @@ $(".selector").igRadialGauge("option", "pixelScalingRatio", 2);
         </choice>
         <choice name="clockwise" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1867,7 +1868,8 @@ $(".selector").igRadialGauge({
       </description>
       <codeSamples><![CDATA[ $(".selector").igRadialGauge("addRange", {"Range1": 10} ); ]]></codeSamples>
       <param name="value" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -1908,11 +1910,13 @@ $(".selector").igRadialGauge({
 var point = $(".selector").igRadialGauge("getPointForValue", 20, 0);
  ]]></codeSamples>
       <param name="value" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="extent" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -1934,11 +1938,13 @@ var point = $(".selector").igRadialGauge("getPointForValue", 20, 0);
       </description>
       <codeSamples><![CDATA[ $(".selector").igRadialGauge("getValueForPoint", "4", "5" ); ]]></codeSamples>
       <param name="x" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="y" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="number">
@@ -1953,11 +1959,13 @@ var point = $(".selector").igRadialGauge("getPointForValue", 20, 0);
       </description>
       <codeSamples><![CDATA[ $(".selector").igRadialGauge("needleContainsPoint", "4", "5" ); ]]></codeSamples>
       <param name="x" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <param name="y" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -1968,7 +1976,8 @@ var point = $(".selector").igRadialGauge("getPointForValue", 20, 0);
       </description>
       <codeSamples><![CDATA[ $(".selector").igRadialGauge("removeRange", "range1" ); ]]></codeSamples>
       <param name="value" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -1979,7 +1988,8 @@ var point = $(".selector").igRadialGauge("getPointForValue", 20, 0);
       </description>
       <codeSamples><![CDATA[ $(".selector").igRadialGauge("scaleValue", "1" ); ]]></codeSamples>
       <param name="value" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -1997,7 +2007,8 @@ var point = $(".selector").igRadialGauge("getPointForValue", 20, 0);
       </description>
       <codeSamples><![CDATA[ $(".selector").igRadialGauge("unscaleValue", "1" ); ]]></codeSamples>
       <param name="value" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>
@@ -2008,7 +2019,8 @@ var point = $(".selector").igRadialGauge("getPointForValue", 20, 0);
       </description>
       <codeSamples><![CDATA[ $(".selector").igRadialGauge("updateRange", "range1" ); ]]></codeSamples>
       <param name="value" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
     </method>

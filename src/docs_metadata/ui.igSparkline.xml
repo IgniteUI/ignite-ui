@@ -370,7 +370,8 @@ $(".selector").igSparkline("option", "firstMarkerSize", 1);        ]]></codeSamp
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -490,7 +491,8 @@ $(".selector").igSparkline("option", "highMarkerSize", 1);         ]]></codeSamp
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -555,7 +557,8 @@ $(".selector").igSparkline("option", "horizontalAxisLabel", "Label");        ]]>
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -637,7 +640,8 @@ $(".selector").igSparkline("option", "lastMarkerSize", 1);         ]]></codeSamp
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -719,7 +723,8 @@ $(".selector").igSparkline("option", "lowMarkerSize", 1);        ]]></codeSample
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -784,7 +789,8 @@ $(".selector").igSparkline("option", "markerSize", 1);         ]]></codeSamples>
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -884,7 +890,8 @@ $(".selector").igSparkline("option", "negativeMarkerSize", 1);        ]]></codeS
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -966,7 +973,8 @@ $(".selector").igSparkline("option", "normalRangeMinimum", 10);        ]]></code
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1192,7 +1200,8 @@ $(".selector").igSparkline("option", "trendLineThickness", 1);         ]]></code
         </choice>
         <choice name="weightedAverage" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1223,7 +1232,8 @@ $(".selector").igSparkline("option", "trendLineType", "linearFit");        ]]></
         </choice>
         <choice name="dontPlot" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1305,7 +1315,8 @@ $(".selector").igSparkline("option", "verticalAxisLabel", "Label");      ]]></co
         </choice>
         <choice name="collapsed" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
@@ -1516,7 +1527,8 @@ var chart = $(".selector").igSparkline("chart");
     </method>
     <method name="destroy">
       <description>
-        <en />
+        <en>
+        </en>
         <ja />
       </description>
       <codeSamples><![CDATA[ 

@@ -840,7 +840,8 @@
 				$(".selector").igCheckboxEditor("value", 42);
 				 ]]></codeSamples>
       <param name="newValue" type="object" optional="false">
-        <en />
+        <en>
+        </en>
         <ja />
       </param>
       <returns returnType="string">

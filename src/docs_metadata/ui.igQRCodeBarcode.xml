@@ -808,7 +808,8 @@ $(".selector").igQRCodeBarcode("option", "sizeVersion", "version12");
         </choice>
         <choice name="uniformToFill" type="string">
           <description>
-            <en />
+            <en>
+            </en>
             <ja />
           </description>
         </choice>
