@@ -1347,7 +1347,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				Returns a reference to the jquery object.</en>
-        <ja />
+        <ja>jQuery オブジェクトへの参照を返します。</ja>
       </returns>
     </method>
     <method name="destroy" inherited="true">
@@ -1380,7 +1380,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				Returns reference to jquery object.</en>
-        <ja />
+        <ja>jQuery オブジェクトへの参照を返します。</ja>
       </returns>
     </method>
     <method name="dropDownContainer">
@@ -1393,7 +1393,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				Returns reference to jquery object.</en>
-        <ja />
+        <ja>jQuery オブジェクトへの参照を返します。</ja>
       </returns>
     </method>
     <method name="dropDownVisible">
@@ -1432,7 +1432,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>			The visual editor element.</en>
-        <ja />
+        <ja>視覚エディター要素。</ja>
       </returns>
     </method>
     <method name="findListItemIndex">
@@ -1467,7 +1467,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				Selected list item.</en>
-        <ja />
+        <ja>選択されたリスト項目。</ja>
       </returns>
     </method>
     <method name="getSelectedText">
@@ -1676,7 +1676,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				The jQuery object representing the spin down UI element of the editor.</en>
-        <ja />
+        <ja>エディターのスピン ダウン UI 要素を表す jQuery オブジェクト。</ja>
       </returns>
     </method>
     <method name="spinUp">
@@ -1698,7 +1698,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				The jQuery object representing the spin up UI element of the editor.</en>
-        <ja />
+        <ja>エディターのスピン アップ UI 要素を表す jQuery オブジェクト。</ja>
       </returns>
     </method>
     <method name="validate" inherited="true">

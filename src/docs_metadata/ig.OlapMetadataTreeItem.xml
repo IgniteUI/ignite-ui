@@ -140,7 +140,7 @@
       <codeSamples><![CDATA[  ]]></codeSamples>
       <returns returnType="number">
         <en>A value from the $.ig.MetadataTreeItemType enumeration.</en>
-        <ja />
+        <ja>$.ig.MetadataTreeItemType 列挙体の値。</ja>
       </returns>
     </method>
   </methods>

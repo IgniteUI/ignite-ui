@@ -2110,7 +2110,7 @@
         <option name="type" type="string" defValue="json">
           <description>
             <en>Type of the data source.</en>
-            <ja />
+            <ja>データ ソースのタイプ。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {

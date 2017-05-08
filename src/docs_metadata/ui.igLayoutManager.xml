@@ -557,19 +557,19 @@
             <type name="string">
               <description>
                 <en>The column height can be set in pixels (px), %, em and other units.</en>
-                <ja />
+                <ja>列の高さは、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</ja>
               </description>
             </type>
             <type name="number">
               <description>
                 <en>The column height can be set as a number.</en>
-                <ja />
+                <ja>列の高さは数値で設定できます。</ja>
               </description>
             </type>
           </choices>
           <description>
             <en>Accepts number or string with height in px or percents.</en>
-            <ja />
+            <ja>高さが px またはパーセンテージの数値または文字列を許可します。</ja>
           </description>
           <codeSamples><![CDATA[ 
                     // Initialize

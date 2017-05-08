@@ -141,15 +141,15 @@
       ]]></codeSamples>
       <param name="param1" type="object" optional="true">
         <en>		Initialization object. Described in loaderClass settings.</en>
-        <ja />
+        <ja>初期化オブジェクト。loaderClass の設定参照。</ja>
       </param>
       <param name="param2" type="string" optional="true">
         <en>		Comma separated list of resources to load.</en>
-        <ja />
+        <ja>読み込むリソースのコンマ区切りのリスト</ja>
       </param>
       <param name="param3" type="object" optional="true">
         <en>		Returns an instance of the loader class implementation.</en>
-        <ja />
+        <ja>ローダー クラス実装のインスタンスを返します。</ja>
       </param>
     </method>
   </methods>

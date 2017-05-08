@@ -996,7 +996,7 @@
     <option name="validatorOptions" type="object" defValue="null" inherited="true">
       <description>
         <en>Gets/Sets options supported by the <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> widget.<![CDATA[<br/>]]>				Note: Validation rules of <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]>, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while the corresponding options of the editor prevent values violating the defined rules from being entered.</en>
-        <ja />
+        <ja><![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> ウィジェットによってサポートされるオプションを取得または設定します。<![CDATA[<br/>]]>				注: エラーをトリガーした際に <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> の検証ルールは最小値/長さおよび最大値/長さを別々に適用します。エディターの対応するオプションは、定義された入力規則に反する値の入力を防止します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -1019,7 +1019,7 @@
     <option name="value" type="object" defValue="null">
       <description>
         <en>Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.</en>
-        <ja />
+        <ja>エディター内の値を取得または設定します。エディターのタイプおよび各エディター タイプの dataMode オプションに基づいたオプションを取得または設定する効果。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			//Initialize
@@ -1038,7 +1038,7 @@
     <option name="visibleItemsCount" type="number" defValue="5" inherited="true">
       <description>
         <en>Gets the number of the items to be shown at once when the drop-down list get opened.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				This option is overwritten if the number of list items is less than the set value. In that case the drop-down list displays all the items.<![CDATA[<br/>]]>				This option can not be set runtime.</en>
-        <ja />
+        <ja>ドロップダウン リストが開いたときに表示される項目の数を取得します。<![CDATA[<br/>]]>			   注:<![CDATA[<br/>]]>			   リスト項目の数が設定される値より小さい場合、このオプションは上書きされます。その場合、ドロップダウンはすべての項目を表示します。<![CDATA[<br/>]]>                注: このオプションはランタイムで設定できません。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1055,25 +1055,25 @@
         <type name="string">
           <description>
             <en>The widget width can be set in pixels (px) and percentage (%).</en>
-            <ja />
+            <ja>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
           </description>
         </type>
         <type name="number">
           <description>
             <en>The widget width can be set as a number in pixels.</en>
-            <ja />
+            <ja>ウィジェットの幅は数値としてピクセルで設定できます。</ja>
           </description>
         </type>
         <choice name="null" type="object">
           <description>
             <en>will stretch to fit data, if no other widths are defined.</en>
-            <ja />
+            <ja>他の幅が定義されていない場合、データに合わせて引き伸ばされます。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Gets/Sets the width of the control.</en>
-        <ja />
+        <ja>コントロールの幅を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1576,7 +1576,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				Returns a reference to the jquery object.</en>
-        <ja />
+        <ja>jQuery オブジェクトへの参照を返します。</ja>
       </returns>
     </method>
     <method name="destroy" inherited="true">
@@ -1609,7 +1609,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				Returns reference to jquery object.</en>
-        <ja />
+        <ja>jQuery オブジェクトへの参照を返します。</ja>
       </returns>
     </method>
     <method name="dropDownContainer" inherited="true">
@@ -1622,7 +1622,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				Returns reference to jquery object.</en>
-        <ja />
+        <ja>jQuery オブジェクトへの参照を返します。</ja>
       </returns>
     </method>
     <method name="dropDownVisible" inherited="true">
@@ -1661,7 +1661,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>			The visual editor element.</en>
-        <ja />
+        <ja>視覚エディター要素。</ja>
       </returns>
     </method>
     <method name="findListItemIndex">
@@ -1706,7 +1706,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				Selected list item.</en>
-        <ja />
+        <ja>選択されたリスト項目。</ja>
       </returns>
     </method>
     <method name="hasFocus" inherited="true">
@@ -1898,7 +1898,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				The jQuery object representing the spin down UI element of the editor.</en>
-        <ja />
+        <ja>エディターのスピン ダウン UI 要素を表す jQuery オブジェクト。</ja>
       </returns>
     </method>
     <method name="spinUp">
@@ -1924,7 +1924,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				The jQuery object representing the spin up UI element of the editor.</en>
-        <ja />
+        <ja>エディターのスピン アップ UI 要素を表す jQuery オブジェクト。</ja>
       </returns>
     </method>
     <method name="validate" inherited="true">

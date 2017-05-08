@@ -1263,24 +1263,24 @@
     <method name="syncHeights">
       <description>
         <en>If the 'check' argument is set to true, checks whether the heights of fixed and unfixed tables are equal, if not sync them. Similar check is made for heights of table rows. If the clearRowsHeights argument is set to true, clears rows heights before syncing them.</en>
-        <ja />
+        <ja>'check' 引数が true に設定される場合、固定と非固定の表の高さが等しいかどうかを確認します。そうでない場合は同期します。表の行の高さを同様に確認します。clearRowHeights 引数が true に設定される場合、同期する前に行の高さをクリアします。</ja>
       </description>
       <codeSamples><![CDATA[ 
                 $(".selector").igGridColumnFixing("syncHeights", true, true);
              ]]></codeSamples>
       <param name="check" type="bool" optional="true">
         <en>			If set to true, checks whether the heights of fixed and unfixed tables are equal, if not sync them. If this argument is set to false sync is performed regardless of the current heights.</en>
-        <ja />
+        <ja>true に設定される場合、固定/非固定の表の高さが等しいかどうかを確認します。そうでない場合は高さを同期します。この引数を false に設定した場合、確認は実行されません。行および表の高さが同期されます。</ja>
       </param>
       <param name="clearRowsHeights" type="bool" optional="true">
         <en>			Clears row heigths for all visible rows.</en>
-        <ja />
+        <ja>すべての表示可能な行の高さをクリアします。</ja>
       </param>
     </method>
     <method name="syncRowsHeights">
       <description>
         <en>Syncs rows heights between two collections of rows.</en>
-        <ja />
+        <ja>行の高さを 2 つの行コレクションの間に同期します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				var $fixedRows = $(".selector").igGrid("fixedRows");
@@ -1289,17 +1289,17 @@
 			 ]]></codeSamples>
       <param name="$trs" type="array" optional="false">
         <en>			An array of rows of the first(fixed/unfixed) container.</en>
-        <ja />
+        <ja>最初のコンテナー (固定状態に関係なし) の行の配列。</ja>
       </param>
       <param name="$anotherRows" type="array" optional="false">
         <en>			An array of rows of the second(fixed/unfixed) container.</en>
-        <ja />
+        <ja>第 2 のコンテナー (固定状態に関係なし) の行の配列。</ja>
       </param>
     </method>
     <method name="unfixAllColumns">
       <description>
         <en>Unfixes all fixed columns.</en>
-        <ja />
+        <ja>すべての列の固定解除 (ある場合)。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igGridColumnFixing("unfixAllColumns");
@@ -1308,39 +1308,39 @@
     <method name="unfixColumn">
       <description>
         <en>Unfixes a column by specified column identifier - column key or column index.</en>
-        <ja />
+        <ja>指定した列識別子による固定列解除 - 列キーまたは列インデックス。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igGridColumnFixing("unfixColumn", "Name", false);
 			 ]]></codeSamples>
       <param name="colIdentifier" type="object" optional="false">
         <en>			An identifier of the column to be unfixed - column index or column key.</en>
-        <ja />
+        <ja>固定解除する列の識別子 - 列インデックスまたは列キー。</ja>
       </param>
       <param name="target" type="string" optional="true">
         <en>			Key of the column where the unfixed column should move to.</en>
-        <ja />
+        <ja>固定されていない列の移動先の列のキー。</ja>
       </param>
       <param name="after" type="bool" optional="true">
         <en>			Specifies where the unfixed column should be rendered after or before the target column. This parameter is disregarded if there is no target column specified.</en>
-        <ja />
+        <ja>固定されていない列が対象の列の前または後に移動するかどうかを指定します。指定したターゲット列がない場合、このパラメーターは使用されません。</ja>
       </param>
       <returns returnType="object">
         <en>			Object description: { result: indicates whether unfixing is successful, error: error message describing the reason unfixing has failed, col: reference to the column object(if column identifier is not valid - then its value is null) }.</en>
-        <ja />
+        <ja>オブジェクトの説明: { result: 固定解除が成功したかどうかを示します。error: 固定解除の失敗の理由を説明するエラー メッセージ。col: 列オブジェクトへの参照 (列の識別子が無効な場合、値は null 値です。) }。</ja>
       </returns>
     </method>
     <method name="unfixDataSkippedColumns" deprecated="true">
       <description>
         <en>This function is deprecated - use function unfixNonDataColumns.</en>
-        <ja />
+        <ja>この関数は非推奨です。関数 unfixNonDataColumns を使用してください。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="unfixNonDataColumns">
       <description>
         <en>Unfixes non-data columns (such as the row numbering column of row selectors) if any and if <![CDATA[<a href="ui.iggridcolumnfixing#options:fixingDirection" target="_blank">fixingDirection</a>]]> is left. Does nothing if the non-data columns are already fixed.</en>
-        <ja />
+        <ja><![CDATA[<a href="ui.iggridcolumnfixing#options:fixingDirection" target="_blank">fixingDirection</a>]]> が左の場合、非固定のデータ スキップされた列 (行セレクター機能の非データ列など) を固定解除します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igGridColumnFixing("unfixNonDataColumns");

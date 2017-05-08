@@ -713,7 +713,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>			The visual editor element.</en>
-        <ja />
+        <ja>視覚エディター要素。</ja>
       </returns>
     </method>
     <method name="hasFocus" inherited="true">

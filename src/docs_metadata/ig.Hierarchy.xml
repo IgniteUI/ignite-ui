@@ -202,7 +202,7 @@
       </param>
       <returns returnType="number">
         <en>A value from the $.ig.HierarchyOrigin enumeration.</en>
-        <ja />
+        <ja>$.ig.HierarchyOrigin 列挙体の値。</ja>
       </returns>
     </method>
     <method name="name">

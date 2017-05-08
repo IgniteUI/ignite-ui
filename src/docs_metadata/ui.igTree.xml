@@ -711,13 +711,13 @@
             <choice name="selector" type="string">
               <description>
                 <en>The draggable element will be contained to the bounding box of the first element found by the selector. If no element is found, no containment will be set.</en>
-                <ja />
+                <ja>ドラッグ可能な要素がセレクターによって検索された最初の要素の境界ボックスに含まれます。要素が見つからなかった場合、コンテナーが設定されません。</ja>
               </description>
             </choice>
             <choice name="element" type="object">
               <description>
                 <en>The draggable element will be contained to the bounding box of this element.</en>
-                <ja />
+                <ja>ドラッグ可能な要素がこの要素の境界ボックスに含まれます。</ja>
               </description>
             </choice>
             <choice name="string" type="string">
@@ -1474,7 +1474,7 @@
         <choice name="null" type="object">
           <description>
             <en>Option is ignored.</en>
-            <ja />
+            <ja>このオプションは無視されます。</ja>
           </description>
         </choice>
       </choices>

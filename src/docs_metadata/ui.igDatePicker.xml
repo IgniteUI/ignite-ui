@@ -678,7 +678,7 @@
     <option name="suppressNotifications" type="bool" defValue="false" inherited="true">
       <description>
         <en>Disables/Enables default notifications for basic validation scenarios built in the editors such as required list selection, value wrapping around or spin limits.</en>
-        <ja />
+        <ja>エディターのビルトイン基本検証シナリオで、必須リスト選択、値ラッピング、スピン制限などのデフォルトの通知を有効/無効にします。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -696,7 +696,7 @@
     <option name="tabIndex" type="number" defValue="null" inherited="true">
       <description>
         <en>Gets/Sets tabIndex attribute for the editor input.</en>
-        <ja />
+        <ja>エディター入力の tabIndex 属性を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			  //Initialize
@@ -716,25 +716,25 @@
         <choice name="left" type="string">
           <description>
             <en>The text into the input gets aligned to the left.</en>
-            <ja />
+            <ja>入力したテキストは左揃えになります。</ja>
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
             <en>The text into the input gets aligned to the right.</en>
-            <ja />
+            <ja>入力したテキストは右揃えになります。</ja>
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
             <en>The text into the input gets aligned to the center.</en>
-            <ja />
+            <ja>入力したテキストは中央揃えになります。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Gets/Sets the horizontal alignment of the text in the editor.</en>
-        <ja />
+        <ja>エディター内のテキストの水平配置を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -750,7 +750,7 @@
     <option name="validatorOptions" type="object" defValue="null" inherited="true">
       <description>
         <en>Gets/Sets options supported by the <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> widget.<![CDATA[<br/>]]>				Note: Validation rules of <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]>, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while the corresponding options of the editor prevent values violating the defined rules from being entered.</en>
-        <ja />
+        <ja><![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> ウィジェットによってサポートされるオプションを取得または設定します。<![CDATA[<br/>]]>				注: エラーをトリガーした際に <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> の検証ルールは最小値/長さおよび最大値/長さを別々に適用します。エディターの対応するオプションは、定義された入力規則に反する値の入力を防止します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -773,7 +773,7 @@
     <option name="value" type="date" defValue="null" inherited="true">
       <description>
         <en>Gets/Sets the value of the editor. Date object can be set as value. String can be set and the editor will pass it to the Date object constructor and use the corresponding Date object as the value. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</en>
-        <ja />
+        <ja>エディター内の値を取得または設定します。Date オブジェクトは値として設定できます。 文字列値を渡すと、エディターは日付オブジェクトを作成するために javascript Date オブジェクトのコンストラクターを使用し、結果のオブジェクトを値として使用します。 MVC 日付書式も使用できます。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために displayInputFormat 設定を使用しません。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -793,25 +793,25 @@
         <type name="string">
           <description>
             <en>The widget width can be set in pixels (px) and percentage (%).</en>
-            <ja />
+            <ja>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
           </description>
         </type>
         <type name="number">
           <description>
             <en>The widget width can be set as a number in pixels.</en>
-            <ja />
+            <ja>ウィジェットの幅は数値としてピクセルで設定できます。</ja>
           </description>
         </type>
         <choice name="null" type="object">
           <description>
             <en>will stretch to fit data, if no other widths are defined.</en>
-            <ja />
+            <ja>他の幅が定義されていない場合、データに合わせて引き伸ばされます。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Gets/Sets the width of the control.</en>
-        <ja />
+        <ja>コントロールの幅を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -827,7 +827,7 @@
     <option name="yearShift" type="number" defValue="0" inherited="true">
       <description>
         <en>Gets/Set value used to increase/decrease year part of the date, in order to set difference between year in Gregorian calendar and displayed year.</en>
-        <ja />
+        <ja>グレゴリオ暦での年と表示されている年の差異を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1292,7 +1292,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				Returns a reference to the jquery object.</en>
-        <ja />
+        <ja>jQuery オブジェクトへの参照を返します。</ja>
       </returns>
     </method>
     <method name="destroy">
@@ -1325,7 +1325,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				Returns reference to jquery object.</en>
-        <ja />
+        <ja>jQuery オブジェクトへの参照を返します。</ja>
       </returns>
     </method>
     <method name="dropDownVisible">
@@ -1364,7 +1364,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>			The visual editor element.</en>
-        <ja />
+        <ja>視覚エディター要素。</ja>
       </returns>
     </method>
     <method name="getCalendar">
@@ -1377,7 +1377,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>			Returns a reference to the jquery object.</en>
-        <ja />
+        <ja>jQuery オブジェクトへの参照を返します。</ja>
       </returns>
     </method>
     <method name="getSelectedDate" inherited="true">
@@ -1602,7 +1602,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				The jQuery object representing the spin down UI element of the editor.</en>
-        <ja />
+        <ja>エディターのスピン ダウン UI 要素を表す jQuery オブジェクト。</ja>
       </returns>
     </method>
     <method name="spinUp" inherited="true">
@@ -1632,7 +1632,7 @@
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				The jQuery object representing the spin up UI element of the editor.</en>
-        <ja />
+        <ja>エディターのスピン アップ UI 要素を表す jQuery オブジェクト。</ja>
       </returns>
     </method>
     <method name="validate" inherited="true">

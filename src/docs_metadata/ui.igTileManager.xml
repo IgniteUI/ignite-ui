@@ -261,13 +261,13 @@
         <choice name="null" type="object">
           <description>
             <en>The column count will be automatically calculated.</en>
-            <ja />
+            <ja>列数が自動的に計算されます。</ja>
           </description>
         </choice>
         <choice name="number" type="number">
           <description>
             <en>The column count can be set as a number.</en>
-            <ja />
+            <ja>列数は数値として設定できます。</ja>
           </description>
         </choice>
       </choices>
@@ -492,7 +492,7 @@
     <option name="marginLeft" type="number" defValue="0">
       <description>
         <en>Gets/Sets the horizontal spacing between tiles.<![CDATA[<br/>]]><![CDATA[<br/>]]>                number  The horizontal spacing between tiles can be set as a number.</en>
-        <ja />
+        <ja>タイル間の水平スペースを取得または設定します。<![CDATA[<br/>]]><![CDATA[<br/>]]>                number - タイル間の水平スペースを数値として設定できます。</ja>
       </description>
       <codeSamples><![CDATA[ 
                 //Initialize
@@ -510,7 +510,7 @@
     <option name="marginTop" type="number" defValue="0">
       <description>
         <en>Gets/Sets the vertical spacing between tiles.<![CDATA[<br/>]]><![CDATA[<br/>]]>                number  The vertical spacing between tiles can be set as a number.</en>
-        <ja />
+        <ja>タイル間の垂直スペースを取得または設定します。<![CDATA[<br/>]]><![CDATA[<br/>]]>                number - タイル間の垂直スペースを数値として設定できます。</ja>
       </description>
       <codeSamples><![CDATA[ 
                 //Initialize

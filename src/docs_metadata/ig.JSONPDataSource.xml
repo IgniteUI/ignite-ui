@@ -939,13 +939,13 @@
             <type name="string">
               <description>
                 <en>Setting the name of the callback function for a JSONP request.</en>
-                <ja />
+                <ja>JSONP 要求のコールバック関数の名前を設定します。</ja>
               </description>
             </type>
             <type name="function">
               <description>
                 <en>As of jQuery 1.5, you can also use a function, in which case the value of jsonpCallback is set to the return value of that function.</en>
-                <ja />
+                <ja>jQuery 1.5 以後で、関数も使用できます。jsonpCallback の値が関数の戻り値に設定されます。</ja>
               </description>
             </type>
           </choices>
@@ -2118,7 +2118,7 @@
         <option name="type" type="string" defValue="json">
           <description>
             <en>Type of the data source.</en>
-            <ja />
+            <ja>データ ソースのタイプ。</ja>
           </description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {

@@ -1870,7 +1870,7 @@
       </choices>
       <description>
         <en>Specifies how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's <![CDATA[<a href="ui.iggrid#options:tabIndex" target="_blank">tabIndex</a>]]> property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.</en>
-        <ja />
+        <ja>編集モードを開始するトリガーを取得または設定します。<![CDATA[<br/>]]>				利用可能な値: "click"、"dblclick"、"F2"、"enter"、およびコンマで区切ったこれらの組み合わせ。<![CDATA[<br/>]]>				注:<![CDATA[<br/>]]>				["dblclick", "f2"] に似た文字列の配列もサポートされています。<![CDATA[<br/>]]>				キーボードのトリガーは、グリッドの「Selection」機能が有効な場合のみ有効です。<![CDATA[<br/>]]>				'dblclick' が含まれる場合、'click' の効果はありません。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -2323,7 +2323,7 @@
               </eventType>
               <description>
                 <en>Check if the value is changed which will cause update in the data source. Can be manually set to false to prevent this update.</en>
-                <ja>Check if the value is changed which will cause update in the data source. Can be manually set to false to prevent this update.</ja>
+                <ja>値が変更されて、データ ソースが更新されるかどうかをチェックします。この更新を回避するには、手動的に false に設定できます。</ja>
               </description>
             </argument>
             <argument name="rowAdding">
