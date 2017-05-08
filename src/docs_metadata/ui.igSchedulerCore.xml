@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <widget name="ui.igSchedulerCore" version="17.1.20171.808">
   <overview>
     <en>
@@ -35,7 +35,7 @@
     <option name="agendaViewAppointmentEndTimeBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment end time in an AgendaView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment end time in an AgendaView.</ja>
+        <ja>AgendaView で ig.scheduler.Appointment 終了時間の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -45,28 +45,28 @@
     <option name="agendaViewAppointmentEndTimeSelectedBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of a selected ig.scheduler.Appointment's end time in an AgendaView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of a selected ig.scheduler.Appointment's end time in an AgendaView.</ja>
+        <ja>AgendaView で選択された ig.scheduler.Appointment の終了時間の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentEndTimeSelectedTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for a selected ig.scheduler.Appointment's end time in the AgendaView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for a selected ig.scheduler.Appointment's end time in the AgendaView.</ja>
+        <ja>AgendaView で選択された ig.scheduler.Appointment の終了時間のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentEndTimeTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment end time in the AgendaView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment end time in the AgendaView.</ja>
+        <ja>AgendaView で ig.scheduler.Appointment の終了時間のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentLocationBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment location in an AgendaView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment location in an AgendaView.</ja>
+        <ja>AgendaView で ig.scheduler.Appointment の場所の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -76,42 +76,42 @@
     <option name="agendaViewAppointmentLocationSelectedBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of a selected ig.scheduler.Appointment's location in an AgendaView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of a selected ig.scheduler.Appointment's location in an AgendaView.</ja>
+        <ja>AgendaView で選択された ig.scheduler.Appointment の場所の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentLocationSelectedTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for a selected ig.scheduler.Appointment's location in an AgendaView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for a selected ig.scheduler.Appointment's location in an AgendaView.</ja>
+        <ja>AgendaView で選択された ig.scheduler.Appointment の場所のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentLocationTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment location in an AgendaView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment location in an AgendaView.</ja>
+        <ja>AgendaView で ig.scheduler.Appointment 場所のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentMargin" type="object" defValue="null">
       <description>
         <en>Returns/sets the margin to use for rendering an ig.scheduler.Appointment an an AgendaView.</en>
-        <ja>Returns/sets the margin to use for rendering an ig.scheduler.Appointment an an AgendaView.</ja>
+        <ja>AgendaView で ig.scheduler.Appointment を描画するときに使用する余白を返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentSeparatorLineBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the separator line between ig.scheduler.Appointments in an AgendaView.</en>
-        <ja>Returns/sets the brush to use when rendering the separator line between ig.scheduler.Appointments in an AgendaView.</ja>
+        <ja>AgendaView で ig.scheduler.Appointment の間の分割線を描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentStartTimeBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment start time in an AgendaView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment start time in an AgendaView.</ja>
+        <ja>AgendaView で ig.scheduler.Appointment の開始時間の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -121,28 +121,28 @@
     <option name="agendaViewAppointmentStartTimeSelectedBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of a selected ig.scheduler.Appointment's start time in an AgendaView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of a selected ig.scheduler.Appointment's start time in an AgendaView.</ja>
+        <ja>AgendaView で選択された ig.scheduler.Appointment の開始時間の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentStartTimeSelectedTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for a selected ig.scheduler.Appointment's start time in the AgendaView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for a selected ig.scheduler.Appointment's start time in the AgendaView.</ja>
+        <ja>AgendaView で選択された ig.scheduler.Appointment の開始時間のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentStartTimeTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment start time in the AgendaView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment start time in the AgendaView.</ja>
+        <ja>AgendaView で ig.scheduler.Appointment の開始時間のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentSubjectBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment subject in an AgendaView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of an ig.scheduler.Appointment subject in an AgendaView.</ja>
+        <ja>AgendaView で ig.scheduler.Appointment の件名の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -152,35 +152,35 @@
     <option name="agendaViewAppointmentSubjectSelectedBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of a selected ig.scheduler.Appointment's subject in an AgendaView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of a selected ig.scheduler.Appointment's subject in an AgendaView.</ja>
+        <ja>AgendaView で選択された ig.scheduler.Appointment の件名の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentSubjectSelectedTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for a selected ig.scheduler.Appointment's subject in an AgendaView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for a selected ig.scheduler.Appointment's subject in an AgendaView.</ja>
+        <ja>AgendaView で選択された ig.scheduler.Appointment の件名のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewAppointmentSubjectTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment subject in an AgendaView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for an ig.scheduler.Appointment subject in an AgendaView.</ja>
+        <ja>AgendaView で ig.scheduler.Appointment の件名のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of an AgendaView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of an AgendaView.</ja>
+        <ja>AgendaView の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewDayHeaderBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of a day header in an AgendaView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of a day header in an AgendaView.</ja>
+        <ja>AgendaView で日ヘッダーの Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -190,35 +190,35 @@
     <option name="agendaViewDayHeaderMargin" type="object" defValue="null">
       <description>
         <en>Returns/sets the margin to use for rendering the text for the day header of a MonthView.</en>
-        <ja>Returns/sets the margin to use for rendering the text for the day header of a MonthView.</ja>
+        <ja>MonthView で日ヘッダーのテキストを描画するときに使用する余白を返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewDayHeaderSeparatorLineBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the separator line between a day header and the day's ig.scheduler.Appointments in an AgendaView.</en>
-        <ja>Returns/sets the brush to use when rendering the separator line between a day header and the day's ig.scheduler.Appointments in an AgendaView.</ja>
+        <ja>AgendaView で日ヘッダーおよび日の ig.scheduler.Appointments の間の分割線を描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewDayHeaderTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for a day header in an AgendaView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for a day header in an AgendaView.</ja>
+        <ja>AgendaView で日ヘッダーのテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewInterDaySpacing" type="number" defValue="10">
       <description>
         <en>Returns/sets the spacing between months in a MonthView.</en>
-        <ja>Returns/sets the spacing between months in a MonthView.</ja>
+        <ja>MonthView で月の間の間隔を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewMaximumDate" type="object" defValue="null">
       <description>
         <en>Returns/sets the maximum date for which appointments should be displayed in an AgendaView.  When this property is set, its value will be constrained to the minimumDate and maximumDate dates.</en>
-        <ja>Returns/sets the maximum date for which appointments should be displayed in an AgendaView.  When this property is set, its value will be constrained to the minimumDate and maximumDate dates.</ja>
+        <ja>AgendaView で予定を表示する最大日付を返すか、設定します。このプロパティが設定される場合、値は minimumDate および maximumDate 日付に制約されます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -228,21 +228,21 @@
     <option name="agendaViewMessageTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for the 'No Events' message in an AgendaView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for the 'No Events' message in an AgendaView.</ja>
+        <ja>AgendaView で 'No Events' メッセージのテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="agendaViewMinimumDate" type="object" defValue="null">
       <description>
         <en>Returns/sets the minimum date for which appointments should be displayed in an AgendaView.  When this property is set, its value will be constrained to the minimumDate and minimumDate dates.</en>
-        <ja>Returns/sets the minimum date for which appointments should be displayed in an AgendaView.  When this property is set, its value will be constrained to the minimumDate and minimumDate dates.</ja>
+        <ja>AgendaView で予定を表示する最小日付を返すか、設定します。このプロパティが設定される場合、値は minimumDate および maximumDate 日付に制約されます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="dataSource" type="object" defValue="null">
       <description>
         <en>Returns/sets the ig.scheduler.ScheduleDataSource to use for obtaining the activity data to display in the control.<![CDATA[<br/>]]>	NOTE:  The Appointments property and the dataSource property cannot be used at the same time.<![CDATA[<br/>]]>	For example, if the dataSource property has been set to a ig.scheduler.ScheduleDataSource instance, then any attempt<![CDATA[<br/>]]>	to add an ig.scheduler.Appointment to the AppointmentCollection exposed by the Appointments property<![CDATA[<br/>]]>	is not allowed and will generate an exception.  Similarly, if ig.scheduler.Appointments have been added to the AppointmentCollection <![CDATA[<br/>]]>	exposed by the Appointments property, then any attempt to set the dataSource property to an<![CDATA[<br/>]]>	instance of a ig.scheduler.ScheduleDataSource is not allowed and will generate an exception.</en>
-        <ja>Returns/sets the ig.scheduler.ScheduleDataSource to use for obtaining the activity data to display in the control.<![CDATA[<br/>]]>	NOTE:  The Appointments property and the dataSource property cannot be used at the same time.<![CDATA[<br/>]]>	For example, if the dataSource property has been set to a ig.scheduler.ScheduleDataSource instance, then any attempt to add an ig.scheduler.Appointment to the AppointmentCollection exposed by the Appointments property is not allowed and will generate an exception.  Similarly, if ig.scheduler.Appointments have been added to the AppointmentCollection exposed by the Appointments property, then any attempt to set the dataSource property to an instance of a ig.scheduler.ScheduleDataSource is not allowed and will generate an exception.</ja>
+        <ja>コントロールで表示するアクティビティ データの取得で使用する ig.scheduler.ScheduleDataSource を返すか、設定します。<![CDATA[<br/>]]>	注: Appointments プロパティおよび dataSource プロパティを同時に使用できません。<![CDATA[<br/>]]>	たとえば、dataSource プロパティが ig.scheduler.ScheduleDataSource インスタンスに設定された場合、Appointments プロパティから公開された AppointmentCollection に ig.scheduler.Appointment の追加操作は許可されず、例外を発生します。同様に、Appointments プロパティから公開された AppointmentCollection に  ig.scheduler.Appointments が追加された場合、dataSource プロパティを ig.scheduler.ScheduleDataSource のインスタンスに設定する操作は許可されず、例外を発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -251,19 +251,19 @@
         <type name="string">
           <description>
             <en>The widget height can be set in pixels (px) and percentage (%).</en>
-            <ja>The widget height can be set in pixels (px) and percentage (%).</ja>
+            <ja>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます。</ja>
           </description>
         </type>
         <type name="number">
           <description>
             <en>The widget height can be set as a number.</en>
-            <ja>The widget height can be set as a number.</ja>
+            <ja>ウィジェットの高さは数値として設定できます。</ja>
           </description>
         </type>
       </choices>
       <description>
         <en>The height of the scheduler. It can be set as a number in pixels, string (px) or percentage (%).</en>
-        <ja>The height of the scheduler. It can be set as a number in pixels, string (px) or percentage (%).</ja>
+        <ja>スケジューラの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) を数字で設定できます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -273,21 +273,21 @@
     <option name="maximumDate" type="object" defValue="null">
       <description>
         <en>Returns/sets the earliest DateTime that can possibly be displayed in the control.  Defaults to a date that is 5 years later than the current date.</en>
-        <ja>Returns/sets the earliest DateTime that can possibly be displayed in the control.  Defaults to a date that is 5 years later than the current date.</ja>
+        <ja>コントロールで表示可能な最も早い DateTime を返すか、設定します。現在の日付の 5 年後の日にデフォルトで設定されます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="minimumDate" type="object" defValue="null">
       <description>
         <en>Returns/sets the latest DateTime that can possibly be displayed in the control.  Defaults to a date that is 5 years prior to the current date.</en>
-        <ja>Returns/sets the latest DateTime that can possibly be displayed in the control.  Defaults to a date that is 5 years prior to the current date.</ja>
+        <ja>コントロールで表示可能な最も遅い DateTime を返すか、設定します。現在の日付の 5 年前の日にデフォルトで設定されます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewAgendaAppointmentScope" type="string" defValue="onlyAppointmentsForSelectedMonthViewDay">
       <description>
         <en>Returns/sets the scope of appointments that are displayed in a MonthView's AgendaView.<![CDATA[<br/>]]>	allAppointments  Indicates that appointments for all days should be displayed in an AgendaView when it is a secondary view within a MonthView.<![CDATA[<br/>]]>	onlyAppointmentsForSelectedMonthViewDay  Indicates that only appointments for the day that is current selected in the associated MonthView should be displayed in an AgendaView that is associated with a MonthView as a secondary view.</en>
-        <ja>Returns/sets the scope of appointments that are displayed in a MonthView's AgendaView.<![CDATA[<br/>]]>	allAppointments  Indicates that appointments for all days should be displayed in an AgendaView when it is a secondary view within a MonthView.<![CDATA[<br/>]]>	onlyAppointmentsForSelectedMonthViewDay  Indicates that only appointments for the day that is current selected in the associated MonthView should be displayed in an AgendaView that is associated with a MonthView as a secondary view.</ja>
+        <ja>MonthView の AgendaView で表示される予定のスコープを返すか、設定します。<![CDATA[<br/>]]>	allAppointments - MonthView で AgendaView がセカンダリ ビューの場合、すべての日の予定が表示されることを示します。<![CDATA[<br/>]]>	onlyAppointmentsForSelectedMonthViewDay - セカンダリ ビューの MonthView と関連付けられた AgendaView で MonthView の現在選択されている日のみの予定が表示されることを示します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -307,7 +307,7 @@
       </choices>
       <description>
         <en>Returns/sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.</en>
-        <ja>Returns/sets the visibility of an AgendaView in a MonthView.  When true, the MonthView will display an AgendaView showing the Appointments for the currently selected day at the top of its list of Appointments.</ja>
+        <ja>MonthView で AgendaView の表示状態を取得または設定します。true の場合、MonthView は、Appointments のリストの上にある選択されている日の Appointments を表示する AgendaView を表示します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -317,28 +317,28 @@
     <option name="monthViewBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of a MonthView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of a MonthView.</ja>
+        <ja>MonthView の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewDayActivityIndicatorBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the ActivityIndicator of a day in a MonthView.</en>
-        <ja>Returns/sets the brush to use for filling the ActivityIndicator of a day in a MonthView.</ja>
+        <ja>MonthView で日の ActivityIndicator を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewDayBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of a day in a MonthView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of a day in a MonthView.</ja>
+        <ja>MonthView で日の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewDayContentDisplayMode" type="string" defValue="squareIndicator">
       <description>
         <en>Returns/sets the type of content displayed in a MonthView day.<![CDATA[<br/>]]>	squareIndicator  Indicates that a square indicator (tinted using a color derived from the baseColor defined on the ig.scheduler.ScheduleResource associated with the ig.scheduler.ActivityBase being represented) should be displayed.<![CDATA[<br/>]]>	activitySubject  Indicates that the subject (tinted using a color derived from the baseColor defined on the ig.scheduler.ScheduleResource associated with the ig.scheduler.ActivityBase being represented) should be displayed.</en>
-        <ja>Returns/sets the type of content displayed in a MonthView day.<![CDATA[<br/>]]>	squareIndicator  Indicates that a square indicator (tinted using a color derived from the baseColor defined on the ig.scheduler.ScheduleResource associated with the ig.scheduler.ActivityBase being represented) should be displayed.<![CDATA[<br/>]]>	activitySubject  Indicates that the subject (tinted using a color derived from the baseColor defined on the ig.scheduler.ScheduleResource associated with the ig.scheduler.ActivityBase being represented) should be displayed.</ja>
+        <ja>MonthView 日で表示されるコンテンツのタイプを取得または設定します。<![CDATA[<br/>]]>	squareIndicator - 表示されている ig.scheduler.ActivityBase と関連付けられた ig.scheduler.ScheduleResource で定義される baseColor から派生された色を持つ四角インジケーターが表示されることを示します。<![CDATA[<br/>]]>	activitySubject - 表示されている ig.scheduler.ActivityBase と関連付けられた ig.scheduler.ScheduleResource で定義される baseColor から派生された色を持つ件名が表示されることを示します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -348,7 +348,7 @@
     <option name="monthViewDayOfWeekHeaderBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the background of a MonthView day of week header.</en>
-        <ja>Returns/sets the brush to use for filling the background of a MonthView day of week header.</ja>
+        <ja>MonthView 曜日ヘッダーの背景を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -358,14 +358,14 @@
     <option name="monthViewDayOfWeekHeaderMargin" type="object" defValue="null">
       <description>
         <en>Returns/sets the margin to use for rendering the text for the month day of week header of a MonthView.<![CDATA[<br/>]]>	NOTE: Only the Top and Bottom margin values are applied - the Left and Right values are ignored.</en>
-        <ja>Returns/sets the margin to use for rendering the text for the month day of week header of a MonthView.<![CDATA[<br/>]]>	NOTE: Only the Top and Bottom margin values are applied - the Left and Right values are ignored.</ja>
+        <ja>MonthView の月の曜日ヘッダーのテキストを描画するときに使用する余白を返すか、設定します。<![CDATA[<br/>]]>	注: Top および Bottom 余白値のみが適用されます。Left および Right 値が無視されます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewDayOfWeekHeaderTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for rendering the text for a MonthView day of week header.</en>
-        <ja>Returns/sets the brush to use for rendering the text for a MonthView day of week header.</ja>
+        <ja>MonthView 曜日ヘッダーのテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -385,14 +385,14 @@
       </choices>
       <description>
         <en>Returns/sets the visibility of the MonthView day of week headers.</en>
-        <ja>Returns/sets the visibility of the MonthView day of week headers.</ja>
+        <ja>MonthView 曜日ヘッダーの表示状態を返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewDayTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for a day in the MonthView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for a day in the MonthView.</ja>
+        <ja>MonthView で日のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -412,21 +412,21 @@
       </choices>
       <description>
         <en>Returns/sets the visibility of the horizontal separators between weeks in the MonthView.</en>
-        <ja>Returns/sets the visibility of the horizontal separators between weeks in the MonthView.</ja>
+        <ja>MonthView の週の間の水平セパレーターの表示状態を返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewInterMonthSpacing" type="number" defValue="10">
       <description>
         <en>Returns/sets the spacing between months in a MonthView.</en>
-        <ja>Returns/sets the spacing between months in a MonthView.</ja>
+        <ja>MonthView で月の間の間隔を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewLeadingDayBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of a leading day in a MonthView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of a leading day in a MonthView.</ja>
+        <ja>MonthView で先頭日の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -436,7 +436,7 @@
     <option name="monthViewLeadingDayTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for a leading day in the MonthView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for a leading day in the MonthView.</ja>
+        <ja>MonthView で先頭日のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -456,14 +456,14 @@
       </choices>
       <description>
         <en>Returns/sets the visibility of the leading days in a MonthView (i.e. days from the prior month that occur in the first week of a given month).</en>
-        <ja>Returns/sets the visibility of the leading days in a MonthView (i.e. days from the prior month that occur in the first week of a given month).</ja>
+        <ja>MonthView で先頭日 (特定の月の最初の週にある以前の月の日) の表示状態を返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewNameHeaderBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the background of the month name header in a MonthView.</en>
-        <ja>Returns/sets the brush to use for filling the background of the month name header in a MonthView.</ja>
+        <ja>MonthView で月名ヘッダーの背景を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -473,14 +473,14 @@
     <option name="monthViewNameHeaderMargin" type="object" defValue="null">
       <description>
         <en>Returns/sets the margin to use for rendering the text for the month name header of a MonthView.</en>
-        <ja>Returns/sets the margin to use for rendering the text for the month name header of a MonthView.</ja>
+        <ja>MonthView で月名ヘッダーのテキストを描画するときに使用する余白を返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewNameHeaderTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for rendering the text for the month name header of a MonthView.</en>
-        <ja>Returns/sets the brush to use for rendering the text for the month name header of a MonthView.</ja>
+        <ja>MonthView で月名ヘッダーのテキストを描画するときに使用するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -500,63 +500,63 @@
       </choices>
       <description>
         <en>Returns/sets the visibility of the month name header of a MonthView.</en>
-        <ja>Returns/sets the visibility of the month name header of a MonthView.</ja>
+        <ja>MonthView で月名ヘッダーの表示状態を返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewScrollDirection" type="string" defValue="horizontal">
       <description>
         <en>Returns/sets the ig.scheduler.SchedulerViewScrollDirection which determines the direction in which the MonthView scrolls.<![CDATA[<br/>]]>	vertical  Identifies a Scheduler's view that scrolls vertically.<![CDATA[<br/>]]>	horizontal  Identifies a Scheduler's view that scrolls horizontally.</en>
-        <ja>Returns/sets the ig.scheduler.SchedulerViewScrollDirection which determines the direction in which the MonthView scrolls.<![CDATA[<br/>]]>	vertical  Identifies a Scheduler's view that scrolls vertically.<![CDATA[<br/>]]>	horizontal  Identifies a Scheduler's view that scrolls horizontally.</ja>
+        <ja>MonthView がスクロールする方向を決定する ig.scheduler.SchedulerViewScrollDirection を返すか、設定します。<![CDATA[<br/>]]>	vertical - 垂直方向にスクロールする Scheduler のビューを識別します。<![CDATA[<br/>]]>	horizontal - 水平方向にスクロールする Scheduler のビューを識別します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewSelectedDate" type="object" defValue="null">
       <description>
         <en>Returns/sets the date that is currently selected in the MonthView.  Returns null if no date is currently selected.</en>
-        <ja>Returns/sets the date that is currently selected in the MonthView.  Returns null if no date is currently selected.</ja>
+        <ja>MonthView で現在選択されている日付を返すか、設定します。日付が選択されていない場合は null を返します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewSelectedDayBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the background of a selected day in a MonthView.</en>
-        <ja>Returns/sets the brush to use for filling the background of a selected day in a MonthView.</ja>
+        <ja>MonthView で選択された日の背景を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewSelectedDayTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for rendering the text of a selected day in a MonthView.</en>
-        <ja>Returns/sets the brush to use for rendering the text of a selected day in a MonthView.</ja>
+        <ja>MonthView で選択された日のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewSeparatorLineBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for rendering the separator lines of a MonthView.</en>
-        <ja>Returns/sets the brush to use for rendering the separator lines of a MonthView.</ja>
+        <ja>MonthView の分割線を描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewTodayHighlightBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the highlight circle for the day in the MonthView that represents today.</en>
-        <ja>Returns/sets the brush to use when rendering the highlight circle for the day in the MonthView that represents today.</ja>
+        <ja>MonthView で今日を表す日の強調表示した丸を描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewTodayTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for the day in the MonthView that represents today.</en>
-        <ja>Returns/sets the brush to use when rendering the text for the day in the MonthView that represents today.</ja>
+        <ja>MonthView で今日を表す日のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewTrailingDayBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the Background of a trailing day in a MonthView.</en>
-        <ja>Returns/sets the brush to use for filling the Background of a trailing day in a MonthView.</ja>
+        <ja>MonthView で後続日の Background を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -566,7 +566,7 @@
     <option name="monthViewTrailingDayTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the text for a trailing day in the MonthView.</en>
-        <ja>Returns/sets the brush to use when rendering the text for a trailing day in the MonthView.</ja>
+        <ja>MonthView で後続日のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -586,7 +586,7 @@
       </choices>
       <description>
         <en>Returns/sets the visibility of the trailing days in a MonthView (i.e. days from the following month that occur in the last week of a given month).</en>
-        <ja>Returns/sets the visibility of the trailing days in a MonthView (i.e. days from the following month that occur in the last week of a given month).</ja>
+        <ja>MonthView で後続日 (特定の月の最後の週にある以後の月の日) の表示状態を返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -606,14 +606,14 @@
       </choices>
       <description>
         <en>Returns/sets the visibility of the vertical separators between days of the week in a MonthView.</en>
-        <ja>Returns/sets the visibility of the vertical separators between days of the week in a MonthView.</ja>
+        <ja>MonthView の曜日の間の垂直セパレーターの表示状態を返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="monthViewWeekNumberBackgroundBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for filling the background of a week number in a MonthView.</en>
-        <ja>Returns/sets the brush to use for filling the background of a week number in a MonthView.</ja>
+        <ja>MonthView で週番号の背景を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -623,7 +623,7 @@
     <option name="monthViewWeekNumberTextBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use for rendering the text of a week number in the MonthView.</en>
-        <ja>Returns/sets the brush to use for rendering the text of a week number in the MonthView.</ja>
+        <ja>MonthView で週番号のテキストを描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -643,28 +643,28 @@
       </choices>
       <description>
         <en>Returns/sets the visibility of the week numbers in a MonthView.</en>
-        <ja>Returns/sets the visibility of the week numbers in a MonthView.</ja>
+        <ja>MonthView で週番号の表示状態を取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="selectedAppointment" type="object" defValue="null">
       <description>
         <en>Returns/sets the ig.scheduler.Appointment that is currently selected in the .  Returns null if no ig.scheduler.Appointment is currently selected.</en>
-        <ja>Returns/sets the ig.scheduler.Appointment that is currently selected in the .  Returns null if no ig.scheduler.Appointment is currently selected.</ja>
+        <ja>MonthView で現在選択されている ig.scheduler.Appointment を返すか、設定します。ig.scheduler.Appointment が選択されていない場合は null を返します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="viewMode" type="object" defValue="null">
       <description>
         <en>Returns/sets the ig.scheduler.SchedulerViewMode which determines which view is currently displayed in the component.<![CDATA[<br/>]]>	monthView  Identifies a Scheduler view mode that shows activity for all days in one or more months.<![CDATA[<br/>]]>	agendaView  Identifies a Scheduler view mode that shows activity for one or more days in a list type view.</en>
-        <ja>Returns/sets the ig.scheduler.SchedulerViewMode which determines which view is currently displayed in the component.<![CDATA[<br/>]]>	monthView  Identifies a Scheduler view mode that shows activity for all days in one or more months.<![CDATA[<br/>]]>	agendaView  Identifies a Scheduler view mode that shows activity for one or more days in a list type view.</ja>
+        <ja>コンポーネントで表示されているビューを決定する ig.scheduler.SchedulerViewMode を返すか、設定します。<![CDATA[<br/>]]>	monthView - 1 か月以上のすべての日のアクティビティを表示する Scheduler ビュー モードを識別します。<![CDATA[<br/>]]>	agendaView - リスト型ビューの 1 日以上のアクティビティを表示する Scheduler ビュー モードを識別します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="viewSplitOrientation" type="string" defValue="horizontal">
       <description>
         <en>Returns/sets the ig.scheduler.SchedulerViewSplitOrientation which determines whether the primary and secondary views are split vertically or horizontally.<![CDATA[<br/>]]>	vertical  Identifies a vertical split between the Scheduler's views.<![CDATA[<br/>]]>	horizontal  Identifies a horizontal split between the Scheduler's views.</en>
-        <ja>Returns/sets the ig.scheduler.SchedulerViewSplitOrientation which determines whether the primary and secondary views are split vertically or horizontally.<![CDATA[<br/>]]>	vertical  Identifies a vertical split between the Scheduler's views.<![CDATA[<br/>]]>	horizontal  Identifies a horizontal split between the Scheduler's views.</ja>
+        <ja>プライマリおよびセコンダリ ビューが垂直方向または水平方向に分割されるかどうかを決定する ig.scheduler.SchedulerViewSplitOrientation を返すか、設定します。<![CDATA[<br/>]]>	vertical - Scheduler のビューの間の垂直分割を識別します。<![CDATA[<br/>]]>	horizontal - Scheduler のビューの間の水平分割を識別します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -673,19 +673,19 @@
         <type name="string">
           <description>
             <en>The widget width can be set in pixels (px) and percentage (%).</en>
-            <ja>The widget width can be set in pixels (px) and percentage (%).</ja>
+            <ja>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
           </description>
         </type>
         <type name="number">
           <description>
             <en>The widget width can be set as a number.</en>
-            <ja>The widget width can be set as a number.</ja>
+            <ja>ウィジェット幅は数値として設定できます。</ja>
           </description>
         </type>
       </choices>
       <description>
         <en>The width of the scheduler. It can be set as a number in pixels, string (px) or percentage (%).</en>
-        <ja>The width of the scheduler. It can be set as a number in pixels, string (px) or percentage (%).</ja>
+        <ja>スケジューラの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) を数字で設定できます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -697,70 +697,70 @@
     <event name="appointmentClicked" cancel="false">
       <description>
         <en>Occurs when an ig.scheduler.Appointment is clicked in the Scheduler.</en>
-        <ja>Occurs when an ig.scheduler.Appointment is clicked in the Scheduler.</ja>
+        <ja>ig.scheduler.Appointment が Scheduler でクリックされたときに発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="appointmentDoubleClicked" cancel="false">
       <description>
         <en>Occurs when a Appointment is double clicked.</en>
-        <ja>Occurs when a Appointment is double clicked.</ja>
+        <ja>Appointment がダブルクリックされたときに発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="appointmentSelected" cancel="false">
       <description>
         <en>Occurs when an ig.scheduler.Appointment is selected in the Scheduler.</en>
-        <ja>Occurs when an ig.scheduler.Appointment is selected in the Scheduler.</ja>
+        <ja>ig.scheduler.Appointment が Scheduler で選択されたときに発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="dayClicked" cancel="false">
       <description>
         <en>Occurs when a day is clicked.</en>
-        <ja>Occurs when a day is clicked.</ja>
+        <ja>日をクリックすると発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="dayDoubleClicked" cancel="false">
       <description>
         <en>Occurs when a day is double clicked.</en>
-        <ja>Occurs when a day is double clicked.</ja>
+        <ja>日がダブルクリックされたときに発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="dayOfWeekHeaderClicked" cancel="false">
       <description>
         <en>Occurs when a day of week header is clicked.</en>
-        <ja>Occurs when a day of week header is clicked.</ja>
+        <ja>曜日ヘッダーをクリックすると発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="layoutUpdated" cancel="false">
       <description>
         <en>Occurs when a layout pass for a specific ViewMode has completed.</en>
-        <ja>Occurs when a layout pass for a specific ViewMode has completed.</ja>
+        <ja>特定の ViewMode のレイアウト パスが完了したときに発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="monthHeaderClicked" cancel="false">
       <description>
         <en>Occurs when a month header is clicked.</en>
-        <ja>Occurs when a month header is clicked.</ja>
+        <ja>月ヘッダーがクリックされたときに発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="monthViewSelectedDateChanged" cancel="false">
       <description>
         <en>Occurs when a new date is selected in the MonthView.</en>
-        <ja>Occurs when a new date is selected in the MonthView.</ja>
+        <ja>MonthView で新しい日付が選択されたときに発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="weekNumberClicked" cancel="false">
       <description>
         <en>Occurs when a week number is clicked.</en>
-        <ja>Occurs when a week number is clicked.</ja>
+        <ja>週番号がクリックされたときに発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
@@ -888,15 +888,15 @@
     </class>
     <class name="scheduler" value="ui-igscheduler-core">
       <en>Get the class applied to main element: ui-igscheduler-core.</en>
-      <ja>Get the class applied to main element: ui-igscheduler-core.</ja>
+      <ja>メイン要素に適用されるクラスを取得します: ui-igscheduler-core。</ja>
     </class>
     <class name="tooltip" value="ui-igscheduler-tooltip ui-corner-all">
       <en>Class applied to the tooltip element: ui-igscheduler-tooltip ui-corner-all.</en>
-      <ja>Class applied to the tooltip element: ui-igscheduler-tooltip ui-corner-all.</ja>
+      <ja>ツールチップ要素に適用されるクラス: ui-igscheduler-tooltip ui-corner-all。</ja>
     </class>
     <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">
       <en>Get the class applied to main element, shown when the schedulerCore is opened in a non HTML5 compatible browser.</en>
-      <ja>Get the class applied to main element, shown when the schedulerCore is opened in a non HTML5 compatible browser.</ja>
+      <ja>schedulerCore を HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラスを取得します。</ja>
     </class>
     <class name="weekView" value="ui-igscheduler-weekview">
       <en>
@@ -907,14 +907,14 @@
     <method name="destroy">
       <description>
         <en>Destroys the widget.</en>
-        <ja>Destroys the widget.</ja>
+        <ja>ウィジェットを破棄します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="ensureDayVisibleInAgendaView">
       <description>
         <en>Ensures that the date is visible in the AgendaView, and if not scrolls<![CDATA[<br/>]]>		        the date into view.</en>
-        <ja>Ensures that the date is visible in the AgendaView, and if not scrolls the date into view.</ja>
+        <ja>日付が AgendaView で表示されることを確認します。表示されていない場合、日付をビューにスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="date" type="object" optional="false">
@@ -933,7 +933,7 @@
     <method name="ensureDayVisibleInMonthView">
       <description>
         <en>Ensures that the date is visible in the MonthView, and if not scrolls<![CDATA[<br/>]]>		        the date into view.</en>
-        <ja>Ensures that the date is visible in the MonthView, and if not scrolls the date into view.</ja>
+        <ja>日付が MonthView で表示されることを確認します。表示されていない場合、日付をビューにスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="date" type="object" optional="false">
@@ -948,7 +948,7 @@
     <method name="ensureMonthVisibleInMonthView">
       <description>
         <en>Ensures that the month containing the specified date is visible in the MonthView, and if not scrolls<![CDATA[<br/>]]>		        the month into view.</en>
-        <ja>Ensures that the month containing the specified date is visible in the MonthView, and if not scrolls the month into view.</ja>
+        <ja>指定した日付を含む月が MonthView で表示されることを確認します。表示されていない場合、月をビューにスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="date" type="object" optional="false">
@@ -963,74 +963,74 @@
     <method name="flush">
       <description>
         <en>Forces any pending deferred work to render on the schedulerCore before continuing.</en>
-        <ja>Forces any pending deferred work to render on the schedulerCore before continuing.</ja>
+        <ja>続行する前に、schedulerCore の保留中の操作を描画します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="getElementAtPoint">
       <description>
         <en>Returns the topmost hit-testable element for the specified coordinate.<![CDATA[<br/>]]>			    returnType=element.</en>
-        <ja>Returns the topmost hit-testable element for the specified coordinate.<![CDATA[<br/>]]>			    returnType=element.</ja>
+        <ja>指定した座標の最上位のヒット テスト可能な要素を返します。<![CDATA[<br/>]]>			    returnType=element。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="x" type="number" optional="false">
         <en>The x coordinate of the point.</en>
-        <ja>The x coordinate of the point.</ja>
+        <ja>ポイントの x 座標。</ja>
       </param>
       <param name="y" type="number" optional="false">
         <en>The y coordinate of the point.</en>
-        <ja>The y coordinate of the point.</ja>
+        <ja>ポイントの y 座標。</ja>
       </param>
     </method>
     <method name="getElementForActivity">
       <description>
         <en>Returns the element for the activity on specified day<![CDATA[<br/>]]>			    returnType=element.</en>
-        <ja>Returns the element for the activity on specified day<![CDATA[<br/>]]>			    returnType=element.</ja>
+        <ja>指定した日のアクティビティの要素を返します。<![CDATA[<br/>]]>			    returnType=element。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="activity" type="object" optional="false">
         <en>The activity in question.</en>
-        <ja>The activity in question.</ja>
+        <ja>対象のアクティビティ。</ja>
       </param>
       <param name="viewMode" type="object" optional="false">
         <en>The schedulerViewMode enumeration value.</en>
-        <ja>The schedulerViewMode enumeration value.</ja>
+        <ja>schedulerViewMode 列挙体値。</ja>
       </param>
       <param name="date" type="date" optional="false">
         <en>The specified day.</en>
-        <ja>The specified day.</ja>
+        <ja>指定した日。</ja>
       </param>
     </method>
     <method name="getElementForDay">
       <description>
         <en>Returns the element for the specified day<![CDATA[<br/>]]>			    returnType=element.</en>
-        <ja>Returns the element for the specified day<![CDATA[<br/>]]>			    returnType=element.</ja>
+        <ja>指定した日の要素を返します。<![CDATA[<br/>]]>			    returnType=element。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="date" type="date" optional="false">
         <en>The specified day.</en>
-        <ja>The specified day.</ja>
+        <ja>指定した日。</ja>
       </param>
     </method>
     <method name="hitTest">
       <description>
         <en>Returns the topmost object of a hit test for the specified coordinate.</en>
-        <ja>Returns the topmost object of a hit test for the specified coordinate.</ja>
+        <ja>指定した座標のヒット テストの最上位のオブジェクトを返します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="x" type="number" optional="false">
         <en>The x coordinate of the point.</en>
-        <ja>The x coordinate of the point.</ja>
+        <ja>ポイントの x 座標。</ja>
       </param>
       <param name="y" type="number" optional="false">
         <en>The y coordinate of the point.</en>
-        <ja>The y coordinate of the point.</ja>
+        <ja>ポイントの y 座標。</ja>
       </param>
     </method>
     <method name="styleUpdated">
       <description>
         <en>Notify the schedulerCore that style information used for rendering the menu may have been updated.</en>
-        <ja>Notify the schedulerCore that style information used for rendering the menu may have been updated.</ja>
+        <ja>スケジュールの描画で使用されるスタイル設定情報が更新された可能性があることを schedulerCore に通知します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
