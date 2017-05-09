@@ -542,7 +542,7 @@
 				createGrid({
 					fixedHeaders: true,
 					caption: captionHtml,
-					columnVirtualization: true,
+					virtualization: true,
 					virtualizationMode: "continuous",
 					width: 300,
 					height: 300,
@@ -616,6 +616,7 @@
 						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
 					]
 				});
+				$("#grid").igGrid("destroy");
 				ok($("#grid_caption").length === 0, "The caption was not destroyed.");
 				ok($("#captionContent").length === 0, "The caption was not destroyed.");
 			});
@@ -670,7 +671,6 @@
 						captionRenderedEventArgs = args;
 					}
 				});
-				equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
 				ok($("#grid_caption").length === 0, "Caption should not be rendered");
 				ok(captionRenderingCalled &&
 					!captionRenderedCalled,
@@ -3025,7 +3025,7 @@
 					var row = rows[i];
 					for (var j = 0; j < $(row).children().length; j++) {
 						var cell = $(row).children()[j];
-						var col = $("#grid-mrl").igGrid("getColumnByTD", $(cell)).column.key;
+						var col = $("#grid-mrl").igGrid("getColumnByTD", $(cell)).column;
 						if (rec[col.key]) {
 							if (col.dataType === "date") {
 								equal($($(row).children()[j]).text(), $.ig.formatter(new Date(rec[col.key])).toString(), "The rows should contain the data from the related data record");
@@ -3054,7 +3054,7 @@
 				equal($($("#grid-mrl").igGrid("cellById", 2, "ProductID")).text(), "2", "Cell content is correct.");
 				equal($($("#grid-mrl").igGrid("cellById", 2, "UnitPrice")).text(), "140.29", "Cell content is correct.");
 				equal($($("#grid-mrl").igGrid("cellById", 2, "UnitsInStock")).text(), "602", "Cell content is correct.");
-				equal($($("#grid-mrl").igGrid("cellById", 2, "DateAdded")).text(), "2/22/2000", "Cell content is correct.");
+				equal($($("#grid-mrl").igGrid("cellById", 2, "DateAdded")).text(), "2/21/2000", "Cell content is correct.");
 				equal($($("#grid-mrl").igGrid("cellById", 2, "Unbound")).text(), "Unbound Value", "Cell content is correct.");
 				equal($($("#grid-mrl").igGrid("cellById", 2, "ProductDescription")).text(), "eliyoqfqfei", "Cell content is correct.");
 				equal($($("#grid-mrl").igGrid("cellById", 2, "InStock")).text(), "true", "Cell content is correct.");
@@ -3064,7 +3064,7 @@
 				equal($("#grid-mrl").igGrid("getCellText", 2, "ProductID"), "2", "Cell content is correct.");
 				equal($("#grid-mrl").igGrid("getCellText", 2, "UnitPrice"), "140.29", "Cell content is correct.");
 				equal($("#grid-mrl").igGrid("getCellText", 2, "UnitsInStock"), "602", "Cell content is correct.");
-				equal($("#grid-mrl").igGrid("getCellText", 2, "DateAdded"), "2/22/2000", "Cell content is correct.");
+				equal($("#grid-mrl").igGrid("getCellText", 2, "DateAdded"), "2/21/2000", "Cell content is correct.");
 				equal($("#grid-mrl").igGrid("getCellText", 2, "Unbound"), "Unbound Value", "Cell content is correct.");
 				equal($("#grid-mrl").igGrid("getCellText", 2, "ProductDescription"), "eliyoqfqfei", "Cell content is correct.");
 				equal($("#grid-mrl").igGrid("getCellText", 2, "InStock"), "true", "Cell content is correct.");
@@ -3075,7 +3075,7 @@
 				equal($("#grid-mrl").igGrid("getCellValue", 2, "ProductID"), 2, "Cell content is correct.");
 				equal(parseInt($("#grid-mrl").igGrid("getCellValue", 2, "UnitPrice")), 140, "Cell content is correct.");
 				equal(parseInt($("#grid-mrl").igGrid("getCellValue", 2, "UnitsInStock")), 602, "Cell content is correct.");
-				equal($.ig.formatter($("#grid-mrl").igGrid("getCellValue", 2, "DateAdded")), $.ig.formatter(new Date("2/22/2000")), "Cell content is correct.");
+				equal($.ig.formatter($("#grid-mrl").igGrid("getCellValue", 2, "DateAdded")), $.ig.formatter(new Date("2/21/2000")), "Cell content is correct.");
 				equal($("#grid-mrl").igGrid("getCellValue", 2, "Unbound"), "Unbound Value", "Cell content is correct.");
 				equal($("#grid-mrl").igGrid("getCellValue", 2, "ProductDescription"), "eliyoqfqfei", "Cell content is correct.");
 				equal($("#grid-mrl").igGrid("getCellValue", 2, "InStock"), true, "Cell content is correct.");
