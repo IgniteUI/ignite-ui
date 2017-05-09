@@ -1194,7 +1194,7 @@
             this.options.width = "100%";
             this.options.height = "100%";
             this.options.monthViewScrollMode = "paged";
-            this.options.monthViewNameHeaderVisibility = "collapsed";
+            this.options.monthViewNameVisibility = "collapsed";
             this.options.cultureName = this._options.locale;
 
             // Agenda View Settings
