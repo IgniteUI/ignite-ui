@@ -587,43 +587,6 @@
 				eventArgument="ui.newAgendaRangeStartDate" argType="object" Gets a reference to the newly AgendaView start date.
 			*/
             agendaRangeChanged: "agendaRangeChanged",
-            /* cancel="true" Fired before the scheduler is bound to the data source.
-			```
-				//Bind
-				$(document).delegate(".selector", "igschedulerdatabinding", function (evt, ui) {
-					//return reference to igScheduler
-					ui.owner;
-				});
-
-				//Initialize
-				$(".selector").igScheduler({
-					dataBinding: function(evt, ui) {...}
-				});
-			```
-				eventArgument="evt" argType="event" jQuery event object.
-				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler performing databinding.
-			*/
-            dataBinding: "dataBinding",
-            /* cancel="false" Fired after the scheduler is bound to a data source.
-			```
-				//Bind
-				$(document).delegate(".selector", "igschedulerdatabound", function (evt, ui) {
-					//return reference to igScheduler
-					ui.owner;
-					//return reference to the data the scheduler has been databound to.
-					TODO
-				});
-
-				//Initialize
-				$(".selector").igScheduler({
-					dataBound: function(evt, ui) {...}
-				});
-			```
-				eventArgument="evt" argType="event" jQuery event object.
-				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler performing databinding.
-				eventArgument=TODO argType="object" Gets a reference to the data the scheduler has been databound to.
-			*/
-            dataBound: "dataBound",
             /* cancel="false" Fired when a day is selected from the datepicker calendar.
 			```
 				//Bind
@@ -2356,18 +2319,6 @@
                 newSelectedView: this.options.viewMode
             };
             this._trigger(this.events.viewChanged, event, args);
-        },
-        _triggerDataBinding: function () {
-            var args = {
-                owner: this
-            };
-            return this._trigger(this.events.dataBinding, null, args);
-        },
-        _triggerDataBound: function () {
-            var args = {
-                owner: this
-            };
-            this._trigger(this.events.dataBound, null, args);
         },
         _triggerDaySelected: function () {
             var args = {
