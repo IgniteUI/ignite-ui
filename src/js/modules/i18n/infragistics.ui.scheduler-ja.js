@@ -40,19 +40,7 @@
 		        deleteAppointmentDialogConfirmation: "この予定を削除しますか？",
 		        deleteAppointmentDialogDeleteButtonLabel: "削除",
 		        deleteAppointmentDialogCancelButtonLabel: "キャンセル",
-		        appointmentIndicatorGrapeColor: "グレープ",
-		        appointmentIndicatorLimeColor: "ライム",
-		        appointmentIndicatorFuchsiaColor: "フクシア",
-		        appointmentIndicatorSunflowerColor: "サンフラワー",
-		        appointmentIndicatorTealColor: "ティール",
-		        appointmentIndicatorLeafyColor: "リーフィ",
-		        appointmentIndicatorIndigoColor: "インディゴ",
-		        appointmentIndicatorSkyeColor: "スカイ",
-		        appointmentIndicatorStrawberryColor: "ストロベリー",
-		        appointmentIndicatorChocolateColor: "チョコレート",
-		        appointmentIndicatorStoneColor: "ストーン",
-		        appointmentDialogColorLabel: "色",
-		        appointmentDialogColorAppointmentColor: "予定の色",
+		        appointmentDialogResourceLabel: "Resource",
 		        invalidIntervalErrorMessage: "終了日付が開始日付より前です。"
         	}
         };

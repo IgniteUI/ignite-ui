@@ -40,19 +40,7 @@
 		        deleteAppointmentDialogConfirmation: "Do you want to delete this appointment?",
 		        deleteAppointmentDialogDeleteButtonLabel: "Delete",
 		        deleteAppointmentDialogCancelButtonLabel: "Cancel",
-		        appointmentIndicatorGrapeColor: "Grape",
-		        appointmentIndicatorLimeColor: "Lime",
-		        appointmentIndicatorFuchsiaColor: "Fuchsia",
-		        appointmentIndicatorSunflowerColor: "Sunflower",
-		        appointmentIndicatorTealColor: "Teal",
-		        appointmentIndicatorLeafyColor: "Leafy",
-		        appointmentIndicatorIndigoColor: "Indigo",
-		        appointmentIndicatorSkyeColor: "Skye",
-		        appointmentIndicatorStrawberryColor: "Strawberry",
-		        appointmentIndicatorChocolateColor: "Chocolate",
-		        appointmentIndicatorStoneColor: "Stone",
-		        appointmentDialogColorLabel: "Color",
-		        appointmentDialogColorAppointmentColor: "Appointment Color",
+		        appointmentDialogResourceLabel: "Resource",
 		        invalidIntervalErrorMessage: "The end date you entered occurs before the start date."
 		    }
 	    };
