@@ -213,7 +213,7 @@
                         viewSplitOrientation: "vertical",
                         isHorizontalSeparatorVisibile: true,
                         isVerticalSeparatorVisibile: true,
-                        isWeekdayVisisble: true,
+                        isWeekdayVisible: true,
                         isWeekNumberVisible: true,
                         isPreviousMonthShown: true,
                         isNextMonthShown: true
@@ -227,7 +227,7 @@
                 var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
                 settings.isHorizontalSeparatorVisibile = false;
                 settings.isVerticalSeparatorVisibile = false;
-                settings.isWeekdayVisisble = false;
+                settings.isWeekdayVisible = false;
                 settings.isWeekNumberVisible = false;
                 settings.isPreviousMonthShown = false;
                 settings.isNextMonthShown = false;
@@ -352,20 +352,20 @@
                     //Initialize
                     $(".selector").%%WidgetName%%({
                         monthViewSettings: {
-                            isWeekdayVisisble: true
+                            isWeekdayVisible: true
                         }
                     });
 
                     //Get
-                    var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isWeekdayVisisble;
+                    var isVisible = $(".selector").%%WidgetName%%("option", "monthViewSettings").isWeekdayVisible;
 
                     //Set
                     var setting = $(".selector").%%WidgetName%%("option", "monthViewSettings");
-                    settings.isWeekdayVisisble = false;
+                    settings.isWeekdayVisible = false;
                     $(".selector").%%WidgetName%%("option", "monthViewSettings", settings);
                     ```
                 */
-                isWeekdayVisisble: true,
+                isWeekdayVisible: true,
                 /* type="bool" Gets/sets the visibility of the week numbers in a MonthView.
                     ```
                     //Initialize
@@ -1215,7 +1215,7 @@
             this.options.monthViewVerticalSeparatorVisibility =
 				settings.isVerticalSeparatorVisibile ? "visible" : "collapsed";
             this.options.monthViewDayOfWeekHeaderVisibility =
-				settings.isWeekdayVisisble ? "visible" : "collapsed";
+				settings.isWeekdayVisible ? "visible" : "collapsed";
             this.options.monthViewWeekNumberVisibility =
 				settings.isWeekNumberVisible ? "visible" : "collapsed";
             this.options.monthViewLeadingDayVisibility =
@@ -2552,7 +2552,7 @@
 							"monthViewVerticalSeparatorVisibility",
 							newValue ? "visible" : "collapsed");
                         break;
-                    case "isWeekdayVisisble":
+                    case "isWeekdayVisible":
                         this._options.$scheduler.igSchedulerCore("option",
 							"monthViewDayOfWeekHeaderVisibility",
 							newValue ? "visible" : "collapsed");
