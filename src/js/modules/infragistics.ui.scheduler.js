@@ -693,8 +693,6 @@
 				$(document).delegate(".selector", "igschedulerrendering", function (evt, ui) {
 					//return reference to the scheduler.
 					ui.owner;
-					//return reference to the data the scheduler is going to render.
-					TODO
 				});
 
 				//Initialize
@@ -704,7 +702,6 @@
 			```
 				eventArgument="evt" argType="event" jQuery event object.
 				eventArgument="ui.owner" argType="object" Gets a reference to the scheduler performing rendering.
-				eventArgument=TODO argType="object" Gets a reference to the data the scheduler is going to render.
 			*/
             rendering: "rendering",
             /* cancel="false" Fired after rendering of the scheduler has finished.
