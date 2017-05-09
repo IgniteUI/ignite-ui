@@ -3367,6 +3367,18 @@
 				$("<td></td>").addClass(cssClass).appendTo(row).attr("data-skip", true);
 			}
 		},
+		_dataBound: function (sender, args) {
+			var senderId = sender.currentTarget.id, ownerId = args.owner.element[ 0 ].id,
+				o = args.owner.options;
+			if (ownerId !== senderId && ownerId !== senderId + "_table") {
+				return;
+			}
+			if (o.primaryKey === null ||
+				o.primaryKey === undefined) {
+				this._generatePrimaryKeyValues(args.dataSource.data());
+				o.primaryKey = "ig_pk";
+			}
+		},
 		/* M.H. 10 May 2012 Fix for bug #108221 */
 		_headerrenderedinternal: function (sender, args) {
 			// M.H. 9 Oct 2012 Fix for bug #124072
@@ -3641,19 +3653,22 @@
 			dstr += "</tr>";
 			return dstr;
 		},
-		_getVal: function (data) {
-			var val;
-			/* jscs:disable */
-			if (data.ig_pk) {
-				val = data.ig_pk;
-				/* jscs:enable */
-			} else {
-				val = $.ig.util.getCheckSumForObject(data);//$.ig.uid();
-				/* jscs:disable */
-				data.ig_pk = val;
-				/* jscs:enable */
+		_generatePrimaryKeyValues: function (ds) {
+			ds = ds || [  ];
+			var i, len = ds.length;
+			for (i = 0; i < len; i++) {
+				/*jshint -W106*/
+				/*jscs:disable*/
+				ds[ i ].ig_pk = ds[ i ].ig_pk || $.ig.util.getCheckSumForObject(ds[ i ]);
+				/*jscs:enable*/
+				/*jshint +W106*/
 			}
-			return val;
+		},
+		_getVal: function (rec) {
+			/* jscs:disable */
+			rec.ig_pk = rec.ig_pk || $.ig.util.getCheckSumForObject(rec);
+			return rec.ig_pk;
+			/* jscs:enable */
 		},
 		_hierarchicalRenderColgroup: function (flatRenderColgroup, hierarchicalGrid, table,
 				isHeader, isFooter, autofitLastColumn) {
@@ -3858,6 +3873,7 @@
 			e.bind("iggridheaderrenderedinternal.hierarchicalgrid", headerRenderedInternal);
 			e.bind("iggriddatarendered.hierarchicalgrid", datarendered);
 			e.bind("iggridschemagenerated.hierarchicalgrid", schemaGenerated);
+			e.bind("iggriddatabound.hierarchicalgrid", $.proxy(this._dataBound, this));
 			/* A.T. watch out for live()'s perf. AND SELECTORS. */
 			/* M.H. 5 Nov 2012 Fix for bug #126444 */
 			/* M.H. 10 May 2012 Fix for bug #108221 */
