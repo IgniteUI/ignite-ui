@@ -909,6 +909,42 @@
 					 ]]>
               </codeSamples>
             </option>
+            <option name="pagingMode" type="enumeration" defValue="allRecords">
+              <choices>
+                <choice name="allRecords" type="string">
+                  <description>
+                    <en>Paging is applied for all records - data and non-data records(like group-by records).</en>
+                    <ja>
+                      <br />
+                    </ja>
+                  </description>
+                </choice>
+                <choice name="dataRecordsOnly" type="string">
+                  <description>
+                    <en>Paging is applied ONLY for data records. Non-data records are disregarded in paging calculations.</en>
+                    <ja>
+                      <br />
+                    </ja>
+                  </description>
+                </choice>
+              </choices>
+              <description>
+                <en>. Specifies how paging should be applied when there is at least one grouped column.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+              <codeSamples>
+                <![CDATA[ 
+					ds = new $.ig.HtmlTableDataSource({
+						dataSource: products,
+						groupby: {
+							pagingMode: "allRecords"
+						}
+					});
+				 ]]>
+              </codeSamples>
+            </option>
             <option name="summaries" type="array" elementType="object" defValue="[]">
               <description>
                 <en>Array of objects containing the summaries for each field.<![CDATA[<br/>]]>				Each summary object has the following format { field:"fieldName", summaryFunctions: [] }, where the summaryFunctions arrays can contain either a summary name (avg, sum, count etc.) or a custom function for caclulating a custom summary.</en>
@@ -931,6 +967,59 @@
 						}
 					});
 					 ]]>
+              </codeSamples>
+            </option>
+            <option name="summariesPosition" type="enumeration" defValue="bottom">
+              <choices>
+                <choice name="top" type="string">
+                  <description>
+                    <en>One summary row will be displayed at the top for each group.</en>
+                    <ja>
+                      <br />
+                    </ja>
+                  </description>
+                </choice>
+                <choice name="bottom" type="string">
+                  <description>
+                    <en>One summary row will be displayed at the bottom for each group.</en>
+                    <ja>
+                      <br />
+                    </ja>
+                  </description>
+                </choice>
+                <choice name="both" type="string">
+                  <description>
+                    <en>Two summary rows will be be display for each group. One on the top and one on the bottom.</en>
+                    <ja>
+                      <br />
+                    </ja>
+                  </description>
+                </choice>
+              </choices>
+              <description>
+                <en>Specifies the postion for the summaries for each field inside each group.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+              <codeSamples>
+                <![CDATA[ 
+					ds = new $.ig.HtmlTableDataSource({
+					dataSource: data,
+					groupby: {
+						summariesPosition: "top",
+						summaries: [
+						{
+							field:"Age",
+							summaryFunctions: ["avg","sum"]
+						},
+						{
+							field: "Name",
+							summaryFunctions: ["count", customFunc]
+						}]
+					}
+				});
+				 ]]>
               </codeSamples>
             </option>
           </children>
@@ -3330,7 +3419,7 @@
 				var count = ds.pageCount();
 			 ]]></codeSamples>
       <returns returnType="number">
-        <en>			total number fo pages.</en>
+        <en>			total number of pages.</en>
         <ja>			ページ総数。</ja>
       </returns>
     </method>
@@ -4223,7 +4312,7 @@
       </param>
       <returns returnType="object">
         <en>.</en>
-        <ja></ja>
+        <ja />
       </returns>
     </method>
     <method name="type" inherited="true">

@@ -369,6 +369,15 @@ var index = $(".selector").igBaseChart("findIndexOfItem", item);      ]]></codeS
         <ja>				-1 または項目のインデックスを返します。</ja>
       </returns>
     </method>
+    <method name="flush">
+      <description>
+        <en>Forces any pending deferred work to render on the chart before continuing.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="getData">
       <description>
         <en>Get reference of actual data used by chart.</en>

@@ -1537,7 +1537,7 @@
         <ja>選択された日付を設定します。このメソッドは、dataMode が displayModeText または editModeText に設定される場合のみに利用可能です。<![CDATA[<br/>]]>			この場合、value() メソッドは日付オブジェクトを新しい値として受け取らず、機能の置き換えとして getSelectedDate() を使用できます。</ja>
       </description>
       <codeSamples><![CDATA[ 
-				$(".selector").igDateEditor("selectDate", new Date (2016, 2, 3));
+				$(".selector").igDatePicker("selectDate", new Date (2016, 2, 3));
 			 ]]></codeSamples>
       <param name="date" type="date" optional="false">
         <en>.</en>
@@ -1581,7 +1581,7 @@
         <ja>カーソル位置に基づいて日時期間を減らします。</ja>
       </description>
       <codeSamples><![CDATA[ 
-				$(".selector").igDateEditor("spinDown", 3);
+				$(".selector").igDatePicker("spinDown", 3);
 			 ]]></codeSamples>
       <param name="delta" type="number" optional="true">
         <en>				The decrease delta.</en>
@@ -1598,7 +1598,7 @@
       </ja>
       </description>
       <codeSamples><![CDATA[ 
-				$(".selector").igDateEditor("spinDownButton");
+				$(".selector").igDatePicker("spinDownButton");
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				The jQuery object representing the spin down UI element of the editor.</en>
@@ -1611,7 +1611,7 @@
         <ja>カーソル位置に基づいて日時期間を増加します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-				$(".selector").igDateEditor("spinUp", 2);
+				$(".selector").igDatePicker("spinUp", 2);
 			 ]]></codeSamples>
       <param name="delta" type="number" optional="true">
         <en>				The increase delta.</en>
@@ -1628,7 +1628,7 @@
       </ja>
       </description>
       <codeSamples><![CDATA[ 
-			$(".selector").igDateEditor("spinUpButton");
+			$(".selector").igDatePicker("spinUpButton");
 			 ]]></codeSamples>
       <returns returnType="jquery">
         <en>				The jQuery object representing the spin up UI element of the editor.</en>
