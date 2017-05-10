@@ -970,7 +970,7 @@
 					string type="string" The dialog window width in pixels (400px).
 					number type="number" The dialog window width as a number (400).
 				*/
-				width: "400px",
+				width: "415px",
 				/* type="string|number" Controls the default row edit dialog height.
 				```
 					<script id="dialogTemplate" type="text/html">
