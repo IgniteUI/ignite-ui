@@ -325,6 +325,17 @@ input.ui-igscheduler-appointment-popover-open-button {
 .touch .ui-igscheduler-popover .ui-widget-content {
   height: 100px !important; }
 
+.ui-igscheduler-resources-combo-item-color {
+  width: 14px;
+  height: 14px;
+  position: absolute;
+  top: calc(50% - 5px);
+  left: 5px; }
+
+.ui-igscheduler-resources-combo-item-text {
+  padding-left: 20px; }
+
+/* Popup styles END */
 @media (max-width: 575px) {
   .touch .ui-igscheduler-popover.ui-igpopover {
     width: 188px !important;
