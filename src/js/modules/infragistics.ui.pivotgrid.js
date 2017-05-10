@@ -2741,15 +2741,17 @@
 															memberIndex,
 															tupleIndex);
                 if (noCancel) {
-                    this._ds.expandTupleMember(axisName, tupleIndex, memberIndex);
-                    /*  Set a flag for the toggle operation.*/
-                    this._performsToggle = true;
-                    this._updateGrid(false, true).done(function () {
-                        $this._triggerTupleMemberExpanded(null, axisName, memberIndex, tupleIndex);
-                    }).always(function () {
-                        /*  Reset the flag.*/
-                        $this._performsToggle = false;
-                    });
+					setTimeout(function () {
+						$this._ds.expandTupleMember(axisName, tupleIndex, memberIndex);
+						/*  Set a flag for the toggle operation.*/
+						$this._performsToggle = true;
+						$this._updateGrid(false, true).done(function () {
+							$this._triggerTupleMemberExpanded(null, axisName, memberIndex, tupleIndex);
+						}).always(function () {
+							/*  Reset the flag.*/
+							$this._performsToggle = false;
+						});
+					});
                 }
             } else {
                 noCancel = this._triggerTupleMemberCollapsing(evt,
