@@ -2,6 +2,17 @@
 <widget name="ui.igSchedulerCore" version="17.1.20171.808">
   <overview>
     <en>
+      <description />
+      <screenshot src="" />
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
       <description>
       </description>
       <screenshot src="" />
@@ -12,7 +23,7 @@
       <relatedTopics>
         <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
       </relatedTopics>
-    </en>
+    </ja>
   </overview>
   <dependencies>
     <dependency>jquery.js</dependency>
@@ -98,6 +109,15 @@
       <description>
         <en>Returns/sets the margin to use for rendering an ig.scheduler.Appointment an an AgendaView.</en>
         <ja>AgendaView で ig.scheduler.Appointment を描画するときに使用する余白を返すか、設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="agendaViewAppointmentScope" type="string" defValue="onlyAppointmentsForSelectedDate">
+      <description>
+        <en>Returns/sets the scope of appointments that are displayed in an AgendaView.<![CDATA[<br/>]]>	allAppointments  Indicates that appointments for all days that fall within the agendaViewMinimumDate and agendaViewMaximumDate should be displayed in an AgendaView.<![CDATA[<br/>]]>	onlyAppointmentsForSelectedDate  Indicates that only appointments for the day that is current selected in the Scheduler should be displayed in an AgendaView.</en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -239,10 +259,19 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
+    <option name="cultureName" type="string" defValue="null">
+      <description>
+        <en>Returns or sets the ISO-639<![CDATA[<br/>]]>	language code which identifies the culture used for formatting dates and times.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="dataSource" type="object" defValue="null">
       <description>
-        <en>Returns/sets the ig.scheduler.ScheduleDataSource to use for obtaining the activity data to display in the control.<![CDATA[<br/>]]>	NOTE:  The Appointments property and the dataSource property cannot be used at the same time.<![CDATA[<br/>]]>	For example, if the dataSource property has been set to a ig.scheduler.ScheduleDataSource instance, then any attempt<![CDATA[<br/>]]>	to add an ig.scheduler.Appointment to the AppointmentCollection exposed by the Appointments property<![CDATA[<br/>]]>	is not allowed and will generate an exception.  Similarly, if ig.scheduler.Appointments have been added to the AppointmentCollection <![CDATA[<br/>]]>	exposed by the Appointments property, then any attempt to set the dataSource property to an<![CDATA[<br/>]]>	instance of a ig.scheduler.ScheduleDataSource is not allowed and will generate an exception.</en>
-        <ja>コントロールで表示するアクティビティ データの取得で使用する ig.scheduler.ScheduleDataSource を返すか、設定します。<![CDATA[<br/>]]>	注: Appointments プロパティおよび dataSource プロパティを同時に使用できません。<![CDATA[<br/>]]>	たとえば、dataSource プロパティが ig.scheduler.ScheduleDataSource インスタンスに設定された場合、Appointments プロパティから公開された AppointmentCollection に ig.scheduler.Appointment の追加操作は許可されず、例外を発生します。同様に、Appointments プロパティから公開された AppointmentCollection に  ig.scheduler.Appointments が追加された場合、dataSource プロパティを ig.scheduler.ScheduleDataSource のインスタンスに設定する操作は許可されず、例外を発生します。</ja>
+        <en>Returns/sets the ig.scheduler.ScheduleDataSource to use for obtaining the activity data to display in the control.</en>
+        <ja>コントロールで表示するアクティビティ データの取得で使用する ig.scheduler.ScheduleDataSource を返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -284,24 +313,23 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="monthViewAgendaAppointmentScope" type="string" defValue="onlyAppointmentsForSelectedMonthViewDay">
-      <description>
-        <en>Returns/sets the scope of appointments that are displayed in a MonthView's AgendaView.<![CDATA[<br/>]]>	allAppointments  Indicates that appointments for all days should be displayed in an AgendaView when it is a secondary view within a MonthView.<![CDATA[<br/>]]>	onlyAppointmentsForSelectedMonthViewDay  Indicates that only appointments for the day that is current selected in the associated MonthView should be displayed in an AgendaView that is associated with a MonthView as a secondary view.</en>
-        <ja>MonthView の AgendaView で表示される予定のスコープを返すか、設定します。<![CDATA[<br/>]]>	allAppointments - MonthView で AgendaView がセカンダリ ビューの場合、すべての日の予定が表示されることを示します。<![CDATA[<br/>]]>	onlyAppointmentsForSelectedMonthViewDay - セカンダリ ビューの MonthView と関連付けられた AgendaView で MonthView の現在選択されている日のみの予定が表示されることを示します。</ja>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </option>
     <option name="monthViewAgendaVisibility" type="enumeration" defValue="visible">
       <choices>
         <choice name="visible" type="string">
           <description>
             <en>.</en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>
             </en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
       </choices>
@@ -374,12 +402,18 @@
         <choice name="visible" type="string">
           <description>
             <en>.</en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>
             </en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
       </choices>
@@ -401,12 +435,18 @@
         <choice name="visible" type="string">
           <description>
             <en>.</en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>
             </en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
       </choices>
@@ -445,12 +485,18 @@
         <choice name="visible" type="string">
           <description>
             <en>.</en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>
             </en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
       </choices>
@@ -460,47 +506,62 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="monthViewNameHeaderBackgroundBrush" type="string" defValue="null">
+    <option name="monthViewNameBackgroundBrush" type="string" defValue="null">
       <description>
-        <en>Returns/sets the brush to use for filling the background of the month name header in a MonthView.</en>
-        <ja>MonthView で月名ヘッダーの背景を塗りつぶすブラシを返すか、設定します。</ja>
+        <en>Returns/sets the brush to use for filling the background of the month name in a MonthView.</en>
+        <ja>MonthView で月名の背景を塗りつぶすブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="monthViewNameHeaderFontInfo" type="object" defValue="null">
+    <option name="monthViewNameFontInfo" type="object" defValue="null">
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="monthViewNameHeaderMargin" type="object" defValue="null">
+    <option name="monthViewNameMargin" type="object" defValue="null">
       <description>
-        <en>Returns/sets the margin to use for rendering the text for the month name header of a MonthView.</en>
-        <ja>MonthView で月名ヘッダーのテキストを描画するときに使用する余白を返すか、設定します。</ja>
+        <en>Returns/sets the margin to use for rendering the text for the month name of a MonthView.</en>
+        <ja>MonthView で月名のテキストを描画するときに使用する余白を返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="monthViewNameHeaderTextBrush" type="string" defValue="null">
+    <option name="monthViewNameSeparatorLineBrush" type="string" defValue="null">
       <description>
-        <en>Returns/sets the brush to use for rendering the text for the month name header of a MonthView.</en>
+        <en>Returns/sets the brush to use when rendering the separator line below a month name in a MonthView.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="monthViewNameTextBrush" type="string" defValue="null">
+      <description>
+        <en>Returns/sets the brush to use for rendering the text for the month name of a MonthView.</en>
         <ja>MonthView で月名ヘッダーのテキストを描画するときに使用するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="monthViewNameHeaderVisibility" type="enumeration" defValue="visible">
+    <option name="monthViewNameVisibility" type="enumeration" defValue="visible">
       <choices>
         <choice name="visible" type="string">
           <description>
             <en>.</en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>
             </en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
       </choices>
       <description>
-        <en>Returns/sets the visibility of the month name header of a MonthView.</en>
-        <ja>MonthView で月名ヘッダーの表示状態を返すか、設定します。</ja>
+        <en>Returns/sets the visibility of the month name of a MonthView.</en>
+        <ja>MonthView で月名の表示状態を返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -508,13 +569,6 @@
       <description>
         <en>Returns/sets the ig.scheduler.SchedulerViewScrollDirection which determines the direction in which the MonthView scrolls.<![CDATA[<br/>]]>	vertical  Identifies a Scheduler's view that scrolls vertically.<![CDATA[<br/>]]>	horizontal  Identifies a Scheduler's view that scrolls horizontally.</en>
         <ja>MonthView がスクロールする方向を決定する ig.scheduler.SchedulerViewScrollDirection を返すか、設定します。<![CDATA[<br/>]]>	vertical - 垂直方向にスクロールする Scheduler のビューを識別します。<![CDATA[<br/>]]>	horizontal - 水平方向にスクロールする Scheduler のビューを識別します。</ja>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </option>
-    <option name="monthViewSelectedDate" type="object" defValue="null">
-      <description>
-        <en>Returns/sets the date that is currently selected in the MonthView.  Returns null if no date is currently selected.</en>
-        <ja>MonthView で現在選択されている日付を返すか、設定します。日付が選択されていない場合は null を返します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -575,12 +629,18 @@
         <choice name="visible" type="string">
           <description>
             <en>.</en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>
             </en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
       </choices>
@@ -595,12 +655,18 @@
         <choice name="visible" type="string">
           <description>
             <en>.</en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>
             </en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
       </choices>
@@ -632,12 +698,18 @@
         <choice name="visible" type="string">
           <description>
             <en>.</en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
         <choice name="collapsed" type="string">
           <description>
             <en>
             </en>
+            <ja>
+              <br />
+            </ja>
           </description>
         </choice>
       </choices>
@@ -651,6 +723,15 @@
       <description>
         <en>Returns/sets the ig.scheduler.Appointment that is currently selected in the .  Returns null if no ig.scheduler.Appointment is currently selected.</en>
         <ja>MonthView で現在選択されている ig.scheduler.Appointment を返すか、設定します。ig.scheduler.Appointment が選択されていない場合は null を返します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="selectedDate" type="object" defValue="null">
+      <description>
+        <en>Returns/sets the date that is currently selected in the Scheduler.  Returns null if no date is currently selected.</en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -750,9 +831,9 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="monthViewSelectedDateChanged" cancel="false">
+    <event name="selectedDateChanged" cancel="false">
       <description>
-        <en>Occurs when a new date is selected in the MonthView.</en>
+        <en>Occurs when a new date is selected in the Scheduler.</en>
         <ja>MonthView で新しい日付が選択されたときに発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -769,122 +850,226 @@
     <class name="agendaApptArea" value="ui-igscheduler-agenda-appt-area">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaApptColorBar" value="ui-igscheduler-agenda-appt-color-bar">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaApptEndTime" value="ui-igscheduler-agenda-appt-end-time">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaApptEndTimeSelected" value="ui-igscheduler-agenda-appt-end-time-selected">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaApptHorizontalSeparator" value="ui-igscheduler-agenda-appt-horizontal-separator">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaApptLocation" value="ui-igscheduler-agenda-appt-location">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaApptLocationSelected" value="ui-igscheduler-agenda-appt-location-selected">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaApptSelected" value="ui-igscheduler-agenda-appt-selected">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaApptStartTime" value="ui-igscheduler-agenda-appt-start-time">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaApptStartTimeSelected" value="ui-igscheduler-agenda-appt-start-time-selected">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaApptSubject" value="ui-igscheduler-agenda-appt-subject">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaApptSubjectSelected" value="ui-igscheduler-agenda-appt-subject-selected">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaView" value="ui-igscheduler-agendaview">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaViewDayHeader" value="ui-igscheduler-agendaview-day-header">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="agendaViewMessage" value="ui-igscheduler-agendaview-message">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="dayView" value="ui-igscheduler-dayview">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="horizontalViewSplitter" value="ui-igscheduler-horizontal-view-splitter">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthView" value="ui-igscheduler-monthview">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewActivityIndicator" value="ui-igscheduler-monthview-activity-indicator">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewDay" value="ui-igscheduler-monthview-day">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewDayAppointment" value="ui-igscheduler-monthview-day-appointment">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewDayHorizontalSeparator" value="ui-igscheduler-monthview-day-horizontal-separator">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewDayLeading" value="ui-igscheduler-monthview-day-leading">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewDayOfWeekHeader" value="ui-igscheduler-monthview-day-of-week-header">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewDaySelected" value="ui-igscheduler-monthview-day-selected">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewDayToday" value="ui-igscheduler-monthview-day-today">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewDayTodayIndicator" value="ui-igscheduler-monthview-day-today-indicator">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewDayTrailing" value="ui-igscheduler-monthview-day-trailing">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewDayVerticalSeparator" value="ui-igscheduler-monthview-day-vertical-separator">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewMonthHeader" value="ui-igscheduler-monthview-month-header">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="monthViewMonthHeaderHorizontalSeparator" value="ui-igscheduler-monthview-month-header-horizontal-separator">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="monthViewWeekHeader" value="ui-igscheduler-monthview-week-header">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="scheduler" value="ui-igscheduler-core">
       <en>Get the class applied to main element: ui-igscheduler-core.</en>
@@ -898,9 +1083,19 @@
       <en>Get the class applied to main element, shown when the schedulerCore is opened in a non HTML5 compatible browser.</en>
       <ja>schedulerCore を HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラスを取得します。</ja>
     </class>
+    <class name="verticalViewSplitter" value="ui-igscheduler-vertical-view-splitter">
+      <en>
+      </en>
+      <ja>
+        <br />
+      </ja>
+    </class>
     <class name="weekView" value="ui-igscheduler-weekview">
       <en>
       </en>
+      <ja>
+        <br />
+      </ja>
     </class>
   </classes>
   <methods>
@@ -920,14 +1115,23 @@
       <param name="date" type="object" optional="false">
         <en>
         </en>
+        <ja>
+          <br />
+        </ja>
       </param>
       <param name="animate" type="object" optional="false">
         <en>
         </en>
+        <ja>
+          <br />
+        </ja>
       </param>
       <param name="scrollDayToTop" type="object" optional="false">
         <en>
         </en>
+        <ja>
+          <br />
+        </ja>
       </param>
     </method>
     <method name="ensureDayVisibleInMonthView">
@@ -939,10 +1143,16 @@
       <param name="date" type="object" optional="false">
         <en>
         </en>
+        <ja>
+          <br />
+        </ja>
       </param>
       <param name="animate" type="object" optional="false">
         <en>
         </en>
+        <ja>
+          <br />
+        </ja>
       </param>
     </method>
     <method name="ensureMonthVisibleInMonthView">
@@ -954,10 +1164,16 @@
       <param name="date" type="object" optional="false">
         <en>
         </en>
+        <ja>
+          <br />
+        </ja>
       </param>
       <param name="animate" type="object" optional="false">
         <en>
         </en>
+        <ja>
+          <br />
+        </ja>
       </param>
     </method>
     <method name="flush">

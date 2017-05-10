@@ -1566,6 +1566,15 @@ $(".selector").igPieChart({
 var visualData = $(".selector").igPieChart("exportVisualData");
  ]]></codeSamples>
     </method>
+    <method name="flush">
+      <description>
+        <en>Forces any pending deferred work to render on the chart before continuing.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
     <method name="getData">
       <description>
         <en>Returns data that the pie chart is bound to.</en>

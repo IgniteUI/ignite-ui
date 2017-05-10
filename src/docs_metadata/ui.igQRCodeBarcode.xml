@@ -520,6 +520,15 @@ var height = $(".selector").igQRCodeBarcode("option", "height");
 $(".selector").igQRCodeBarcode("option", "height", "400px");
       ]]></codeSamples>
     </option>
+    <option name="pixelScalingRatio" type="number" defValue="0">
+      <description>
+        <en>Gets or sets the scaling value used to affect the pixel density of the control.<![CDATA[<br/>]]>	A higher scaling ratio will produce crisper visuals at the expense of memory.  Lower values will cause the control<![CDATA[<br/>]]>	to appear blurry.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="sizeVersion" type="enumeration" defValue="undefined">
       <choices>
         <choice name="undefined" type="string">

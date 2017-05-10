@@ -46,9 +46,9 @@
     <dependency>infragistics.spreadsheet.js</dependency>
   </dependencies>
   <options>
-    <option name="activeCell" type="object" defValue="null">
+    <option name="activeCell" type="string" defValue="null">
       <description>
-        <en>Returns or sets the active cell within the selected worksheet.</en>
+        <en>Returns or sets the A1 format address of the current active cell within the selected worksheet.</en>
         <ja>選択されたワークシート内のアクティブ セルを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -121,13 +121,6 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="fixedDecimalPlaceCount" type="number" defValue="2">
-      <description>
-        <en>Returns or sets the number of decimal places by which a whole number typed in during edit mode should be adjusted when isFixedDecimalEnabled is true.</en>
-        <ja>isFixedDecimalEnabled が true のときに編集モードでタイプされる整数によって小数点以下の桁数のを返すか、設定します。</ja>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
         <type name="string">
@@ -156,13 +149,6 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
-    <option name="isFixedDecimalEnabled" type="bool" defValue="false">
-      <description>
-        <en>Returns or sets a boolean indicating whether a fixed decimal place is automatically added when a whole number is entered while in edit mode.</en>
-        <ja>編集モードで整数が入力されるときに固定小数位が自動的に追加されるかどうかを示すブール値を返すか、設定します。</ja>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </option>
     <option name="isFormulaBarVisible" type="bool" defValue="true">
       <description>
         <en>Returns or sets a boolean indicating if the formula bar is displayed within the Spreadsheet.</en>
@@ -174,6 +160,15 @@
       <description>
         <en>Returns or sets a boolean indicating whether the control is in "End mode".<![CDATA[<br/>]]>	End mode is a mode that affects certain keyboard navigation such as navigating with the arrow keys. For example when in <![CDATA[<br/>]]>	end mode and one presses the right arrow, the activeCell will be changed to be the first cell to the right of the current ActiveCell <![CDATA[<br/>]]>	that has a value (even if the value is ""). If there were no cells to the right with a value then it would activate the right most cell in that row. End <![CDATA[<br/>]]>	mode will end automatically such as when one presses an arrow key.</en>
         <ja>コントロールが "End mode" かどうかを示すブール値を返すか、設定します。<![CDATA[<br/>]]>	終了モードとは、方向キーを使用し移動をするようなキーボード ナビゲーションに影響を及ぼすモードです。たとえば、終了モード中に右矢印キーを押すと現在の activeCell の右の値を持つ最初のセルに変更されます (たとえ値が "" の場合も含め)。右に値を持つセルがない場合、この行で一番右にあるセルをアクティブ化します。終了モードは、方向キーを押すときのように自動的に終了します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="isScrollLocked" type="bool" defValue="null">
+      <description>
+        <en>Returns or sets a boolean indicating whether the scroll lock key is toggled.<![CDATA[<br/>]]>	This property is used when certain keys are pressed while the control has focus. For example <![CDATA[<br/>]]>	if an arrow key is pressed while the scroll lock is enabled the cell area will be scrolled rather than changing <![CDATA[<br/>]]>	the active cell. Note: This property is not maintained/changed by the control. It is just queried when <![CDATA[<br/>]]>	performing actions that consider whether the scroll lock is enabled.</en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -283,38 +278,30 @@
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="editModeEntered" cancel="false">
+    <event name="activeCellChanged" cancel="false">
       <description>
-        <en>Invoked when the Spreadsheet has started in-place editing of the activeCell.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.cell to get the ig.spreadsheet.SpreadsheetCell for which the control has entered edit mode.</en>
-        <ja>Spreadsheet が activeCell のインプレース編集を開始したときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.cell を使用すると、コントロールが編集モードに入った ig.spreadsheet.SpreadsheetCell を取得します。</ja>
+        <en>Invoked when the activeCell of the Spreadsheet has changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.</en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="editModeEntering" cancel="true">
+    <event name="activePaneChanged" cancel="false">
       <description>
-        <en>Invoked when the Spreadsheet is about to start in-place editing of the activeCell.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.cell to get the ig.spreadsheet.SpreadsheetCell for which the control is going into edit mode.</en>
-        <ja>Spreadsheet が activeCell のインプレース編集を開始しようとするときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.cell を使用すると、コントロールが編集モードに入る ig.spreadsheet.SpreadsheetCell を取得します。</ja>
+        <en>Invoked when the activePane of the Spreadsheet has changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.</en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
-    <event name="editModeExited" cancel="false">
+    <event name="activeWorksheetChanged" cancel="false">
       <description>
-        <en>Invoked when the Spreadsheet has ended the in-place editing of the activeCell.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.cell to get the ig.spreadsheet.SpreadsheetCell for which the control has exitied edit mode.</en>
-        <ja>Spreadsheet が activeCell のインプレース編集を終了したときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.cell を使用すると、コントロールが編集モードから終了した ig.spreadsheet.SpreadsheetCell を取得します。</ja>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </event>
-    <event name="editModeExiting" cancel="true">
-      <description>
-        <en>Invoked when the Spreadsheet is about to end the in-place editing of the activeCell.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.acceptChanges to get or set a boolean indicating whether the changes will be made to the cell's value when edit mode ends.<![CDATA[<br/>]]>	Use ui.canCancel to get a boolean indicating if the edit mode is being forced to exit edit mode in which case it cannot be cancelled.<![CDATA[<br/>]]>	Use ui.cell to get the ig.spreadsheet.SpreadsheetCell for which the control is exiting edit mode.</en>
-        <ja>Spreadsheet が activeCell のインプレース編集を終了しようとするときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.acceptChanges を使用すると、編集モードが終了したときにセル値が変更されるかどうかを示すブール値を取得または設定します。<![CDATA[<br/>]]>	ui.canCancel を使用すると、キャンセルできない編集モードを終了することを強制されているかどうかを示すブール値を取得します。<![CDATA[<br/>]]>	ui.cell を使用すると、コントロールが編集モードから終了している ig.spreadsheet.SpreadsheetCell を取得します。</ja>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </event>
-    <event name="editModeValidationError" cancel="false">
-      <description>
-        <en>Invoked when the Spreadsheet is exiting edit mode and the new value for the activeCell is not valid based on the criteria of that cell's ig.excel.DataValidationRule.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.action to get or set the action (of type ig.spreadsheet.SpreadsheetEditModeValidationErrorAction) to take in response to the failed validation.<![CDATA[<br/>]]>	Use ui.canStayInEditMode get a boolean boolean indicating whether the cell is allowed to stay in edit mode.<![CDATA[<br/>]]>	Use ui.cell to get the ig.spreadsheet.SpreadsheetCell for which the control has entered edit mode.<![CDATA[<br/>]]>	Use ui.validationRule to get the ig.excel.DataValidationRule which failed validation.<![CDATA[<br/>]]>	The EditModeValidationError is raised while exiting edit mode if the new value for the activeCell is not valid based on the criteria of that cell's ig.excel.DataValidationRule. <![CDATA[<br/>]]>	Since the rule needs to evaluate the value of the cell and potentially other cell's in the Worksheet, the value is first applied to the cell(s) and then is validated. By default if the event is not handled and the <![CDATA[<br/>]]>	showErrorMessageForInvalidValue is true, a message box will be displayed to the end user to determine what action to take. One can handle this event and specify the action that should <![CDATA[<br/>]]>	be taken using the action.Note: The validation rule will not be evaluated if edit mode is being cancelled such as when the user presses Escape to cancel edit.Note: The action will default to AcceptChange if the ShowErrorMessageForInvalidValue of the validationRule is false; otherwise it will default to ShowPrompt.Note: Like Microsoft Excel, only the validation rule of the active cell is considered even if the update is affecting other cells in the selection.</en>
-        <ja>Spreadsheet が編集モードを終了し、activeCell の新しい値がセルの ig.excel.DataValidationRule の条件に基づいて有効ではない場合に発生されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.action を使用すると、失敗した検証に応答するアクション (ig.spreadsheet.SpreadsheetEditModeValidationErrorAction 型) を取得または設定します。<![CDATA[<br/>]]>	ui.canStayInEditMode を使用すると、セルが編集モードを保持することが許可されるかどうかを示すブール値を取得します。<![CDATA[<br/>]]>	ui.cell を使用すると、コントロールが編集モードに入った ig.spreadsheet.SpreadsheetCell を取得します。<![CDATA[<br/>]]>	ui.validationRule を使用すると、検証に失敗した ig.excel.DataValidationRule を取得します。<![CDATA[<br/>]]>	編集モードを終了する際に activeCell の新しい値がセルの ig.excel.DataValidationRule の条件に基づいて有効ではない場合に EditModeValidationError が発生されます。 <![CDATA[<br/>]]>	ルールがセルの値およびワークシートのその他のセルの値を評価する必要があるため、値は最初にセルに適用され、その後に検証されます。デフォルトで、イベントが処理されずに showErrorMessageForInvalidValue が true の場合、実行するアクションを決定するためにメッセージ ボックスがエンドユーザーに表示されます。このイベントを処理し、アクションを使用して実行するアクションを指定できます。 注: Escape または「編集のキャンセル」を押して編集モードをキャンセルすると検証ルールは評価されません。注: validationRule の ShowErrorMessageForInvalidValue が false の場合、アクションのデフォルト値は AcceptChange になります。それ以外の場合、デフォルト値は ShowPrompt になります。注: Microsoft Excel のように、更新が選択のその他のセルに影響する場合もアクティブなセルの検証ルールが評価されます。</ja>
+        <en>Invoked when the activeWorksheet of the Spreadsheet has changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.</en>
+        <ja>
+          <br />
+        </ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
@@ -407,6 +394,54 @@
       <en>Get the class applied to the element that is displayed while dragging the vertical column splitter.</en>
       <ja>垂直の列スプリッターをドラッグするときに表示される要素に適用されるクラスを取得します。</ja>
     </class>
+    <class name="formulaBar" value="ui-igspreadsheet-formulabar">
+      <en>Get the class applied to the area that contains the elements for the formula bar.</en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="formulaBarButtonContainer" value="ui-igspreadsheet-formulabarbuttoncontainer">
+      <en>Get the class applied to the area within the formula bar containing the enter and cancel buttons.</en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="formulaBarCancelButton" value="ui-igspreadsheet-formulabarcancelbutton">
+      <en>Get the class applied to the cancel button within the formula bar.</en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="formulaBarEnterButton" value="ui-igspreadsheet-formulabarenterbutton">
+      <en>Get the class applied to the enter button within the formula bar.</en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="formulaBarExpandButton" value="ui-igspreadsheet-formulabarexpandbutton">
+      <en>Get the class applied to the button within the formula bar used to expand/collapse the height of the formula bar.</en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="formulaBarExpandButtonOpen" value="ui-igspreadsheet-formulabarexpandbutton-open">
+      <en>Get the class applied to the formula bar expand button when the formula bar is expanded.</en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="formulaBarTextAreaContainer" value="ui-igspreadsheet-formulabartextareacontainer">
+      <en>Get the class applied to the element containing the text area within the formula bar.</en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="formulaBarTextAreaSplitter" value="ui-igspreadsheet-formulabartextareasplitter">
+      <en>Get the class applied to the element used to resize the formula bar text area.</en>
+      <ja>
+        <br />
+      </ja>
+    </class>
     <class name="headerResizeLine" value="ui-igspreadsheet-header-resizeline">
       <en>Get the class whose style information is used to render the preview line displayed while a header is being resized.</en>
       <ja>ヘッダーがサイズ変更されている場合に表示されるプレビュー線を描画するために使用されるスタイル情報のクラスを取得します。</ja>
@@ -426,6 +461,18 @@
     <class name="invalidData" value="ui-igspreadsheet-invaliddata">
       <en>Get the class whose style information is used to render the invalid data adorner.</en>
       <ja>無効なデータ ガイドを描画するために使用されるスタイル情報のクラスを取得します。</ja>
+    </class>
+    <class name="nameBoxContainer" value="ui-igspreadsheet-nameboxcontainer">
+      <en>Get the class applied to the area that contains the namebox within the formula bar.</en>
+      <ja>
+        <br />
+      </ja>
+    </class>
+    <class name="nameBoxSplitter" value="ui-igspreadsheet-nameboxsplitter">
+      <en>Get the class applied to the element after the namebox that is used to adjust the width of the name box.</en>
+      <ja>
+        <br />
+      </ja>
     </class>
     <class name="rowHeader" value="ui-igspreadsheet-rowheader">
       <en>Get the class whose style information is used to render the row headers.</en>
@@ -579,7 +626,7 @@
       <en>Get the class applied to the element that represents a worksheet tab when it is selected but is not active.</en>
       <ja>選択されているがアクティブではないワークシート タブを表す要素に適用されるクラスを取得します。</ja>
     </class>
-    <class name="tooltip" value="ui-igspreadsheet-tooltip ui-widget-content ui-corner-all">
+    <class name="tooltip" value="ui-igspreadsheet-tooltip ui-tooltip ui-widget-content ui-corner-all">
       <en>Get the class applied to the spreadsheet's tooltip.</en>
       <ja>スプレッドシートのツールチップに適用されるクラスを取得します。</ja>
     </class>
@@ -605,8 +652,8 @@
 				$(".selector").igSpreadsheet(ig.spreadsheet.SpreadsheetAction.ClearContents);
 			 ]]></codeSamples>
       <param name="action" type="object" optional="false">
-        <en>An enumeration that identifies the action to execute.</en>
-        <ja>実行するアクションを識別する列挙体。</ja>
+        <en>An <![CDATA[<a href="ig.spreadsheet.SpreadsheetAction" target="_blank">enumeration</a>]]> that identifies the action to execute.</en>
+        <ja>実行するアクションを識別する<![CDATA[<a href="ig.spreadsheet.SpreadsheetAction" target="_blank">列挙体</a>]]>。</ja>
       </param>
       <returns returnType="bool">
         <en>			A boolean indicating if the action was performed.</en>
@@ -640,24 +687,6 @@
         <ja>activeCell の書式を取得し、アクティブな選択の全体に変更を適用するために使用されるオブジェクトを返します。<![CDATA[<br/>]]>		        このオブジェクトに対するすべての変更は、選択対象のすべてのオブジェクトに影響を与えます。たとえば、Font.Name が「Arial」を返す場合があります。これは、他のセルが別のフォントを使用していても、アクティブ セルには、このフォントが解決されたフォント名として指定されるためです。ただし、このオブジェクトの Font.Name を「Arial」に設定した場合、選択の影響を受けるすべてのオブジェクトの Font.Name はその値に更新されます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
-    </method>
-    <method name="getCellEditMode">
-      <description>
-        <en>Returns an enumeration used to indicate the current edit mode state.</en>
-        <ja>現在の編集モード状態を示すために使用する列挙体を返します。</ja>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </method>
-    <method name="getIsInEditMode">
-      <description>
-        <en>Returns a boolean indicating if the control is currently editing the value of the activeCell.</en>
-        <ja>コントロールが現在 activeCell の値を編集しているかどうかを示すブール値を返します。</ja>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <returns returnType="bool">
-        <en>.</en>
-        <ja />
-      </returns>
     </method>
     <method name="getIsRenamingWorksheet">
       <description>

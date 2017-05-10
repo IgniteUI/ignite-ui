@@ -263,7 +263,8 @@
           </choices>
           <description>
             <en>Reference/name of a function (string or function) used for custom comparison.
-              The function accepts the following arguments:<![CDATA[<br/>]]>            val1 - the first value to compare<![CDATA[<br/>]]>              val2 - the second value to compare<![CDATA[<br/>]]>            recordsData - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare<![CDATA[<br/>]]>            The function returns the following numeric value:<![CDATA[<br/>]]>              0 - indicating that values are equal<![CDATA[<br/>]]>            1 - indicating that val1 &amp;gt; val2<![CDATA[<br/>]]>            -1 - indicating that val1 &amp;lt; val2.</en>
+              The function accepts the following arguments:<![CDATA[<br/>]]>					val1 - the first value to compare<![CDATA[<br/>]]>					val2 - the second value to compare<![CDATA[<br/>]]>					recordsData - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare<![CDATA[<br/>]]>					The function returns the following numeric value:<![CDATA[<br/>]]>					0 - indicating that values are equal<![CDATA[<br/>]]>					1 - indicating that val1 &amp;gt; val2<![CDATA[<br/>]]>					-1 - indicating that val1 &amp;lt; val2.
+            </en>
             <ja>カスタム比較に使用される関数 (文字列または関数) への参照。
             関数は以下の引数を受け取ります:<![CDATA[<br/>]]>            val1: 比較する最初の値<![CDATA[<br/>]]>            val2: 比較する 2 番目の値<![CDATA[<br/>]]>              recordsData - 3 つのプロパティを持つオブジェクト: fieldName - 並べ替えたフィールドの名前; record1 - 比較する最初のレコード; record2 - 比較する 2 番目のレコード<![CDATA[<br/>]]>              関数は以下の数値を返します:<![CDATA[<br/>]]>              0 - 値が等しい場合<![CDATA[<br/>]]>              1 - val1 &amp;gt; val2 の場合<![CDATA[<br/>]]>              -1 - val1 &amp;lt; val2 の場合</ja>
           </description>
@@ -369,7 +370,7 @@
         </option>
         <option name="groupSummaries" type="enumeration" elementType="object" defValue="[]">
           <description>
-            <en>Enables/disables default summaries per group data island or specifies summaries that are general to all columns.</en>
+            <en>Enables/disables default summaries per group data island or specifies summaries that are applied to specific column no matter the group.</en>
             <ja>グループのデータ アイランドごとにデフォルト集計を有効/無効にするか、すべての列に適用する集計を指定します。</ja>
           </description>
           <codeSamples>
@@ -432,13 +433,13 @@
               <choices>
                 <choice name="string" type="string">
                   <description>
-                    <en>the name of the summary that will be used.</en>
+                    <en>the name of the summary that will be used. All summaries are defined in $.ig.util.defaultSummaryMethods.</en>
                     <ja>使用される集計の名前。</ja>
                   </description>
                 </choice>
                 <choice name="function" type="function">
                   <description>
-                    <en>function that will be used as a summary.</en>
+                    <en>custom function that will be used as a summary.</en>
                     <ja>集計として使用される関数。</ja>
                   </description>
                 </choice>
@@ -1207,10 +1208,20 @@
 						});
 					 ]]></codeSamples>
         </option>
-        <option name="summaryFunction" type="string" defValue="">
+        <option name="summaryFunction" type="enumeration" defValue="">
+          <choices>
+            <choice name="function" type="function">
+              <description>
+                <en>Custom summary function that will be appliled to all columns.</en>
+                <ja>
+                  <br />
+                </ja>
+              </description>
+            </choice>
+          </choices>
           <description>
-            <en>Specifies the summary name that will be applied to the appropriate column.<![CDATA[<br/>]]><![CDATA[<br/>]]>					count  Calculate the number of records in the group. Corresponding function: $.ig.util.summaries.count<![CDATA[<br/>]]>					min   Calculate the minimum value for column in the group. Corresponding function: $.ig.util.summaries.min<![CDATA[<br/>]]>					max  Calculate the minimum value for column in the group. Corresponding function: $.ig.util.summaries.max<![CDATA[<br/>]]>					sum  Calculate the sum of the elements for column in the group. Corresponding function: $.ig.util.summaries.sum<![CDATA[<br/>]]>					avg  Calculate the avarage value for column in the group. Corresponding function: $.ig.util.summaries.avg.</en>
-            <ja>適切な列に適用される集計名を指定します。<![CDATA[<br/>]]><![CDATA[<br/>]]>					count  グループにあるレコードの数を計算します。相対する関数: $.ig.util.summaries.count<![CDATA[<br/>]]>					min   グループの列の最小値を計算します。相対する関数: $.ig.util.summaries.min<![CDATA[<br/>]]>					max  グループの列の最大値を計算します。相対する関数: $.ig.util.summaries.max<![CDATA[<br/>]]>					sum  グループの列の要素の合計を計算します。相対する関数: $.ig.util.summaries.sum<![CDATA[<br/>]]>					avg  グループの列の平均値を計算します。相対する関数: $.ig.util.summaries.avg</ja>
+            <en>Specifies the summary name that will be applied to the appropriate column.</en>
+            <ja>適切な列に適用される集計名を指定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -1249,6 +1260,51 @@
 					 ]]></codeSamples>
         </option>
       </children>
+    </option>
+    <option name="groupSummariesPosition" type="enumeration" defValue="bottom">
+      <choices>
+        <choice name="top" type="string">
+          <description>
+            <en>One summary row will be displayed at the top for each group.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>
+            <en>One summary row will be displayed at the bottom for each group.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+        <choice name="both" type="string">
+          <description>
+            <en>Two summary rows will be be display for each group. One on the top and one on the bottom.</en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Specifies the groupSummaries postion inside each group.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "GroupBy",
+						groupSummariesPosition: top
+					}]
+				});
+			 ]]>
+      </codeSamples>
     </option>
     <option name="indentation" type="number" defValue="30">
       <description>
