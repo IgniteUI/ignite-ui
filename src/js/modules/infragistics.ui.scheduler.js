@@ -1382,6 +1382,12 @@
                 return;
             }
 
+            // Bug fix 236770 D.G. 10 May 2017 [Scheduler] Edit popover remains open when changing the selected day using keyboard arrows
+            if (this._options.$appointmentPopover &&
+                    this._options.$appointmentPopoverContainer.css("display") !== "none") {
+                this._options.$appointmentPopover.igPopover("hide");
+            }
+
             setTimeout(function (self, clickedDate) {
                 var selectedDayElement =
 					self._options.$scheduler.igSchedulerCore("getElementForDay", clickedDate);
