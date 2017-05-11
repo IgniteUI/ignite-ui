@@ -90,7 +90,7 @@
                 ```
             */
             views: [ "monthView", "agendaView" ],
-            /* type="monthView|agendaView" Gets/Sets current view mode in the Scheduler.
+            /* type="monthView|agendaView" Gets/Sets current view mode in the Scheduler. If this options is not defined, then the first defined view in the views property is taken.
                 ```
                 //Initialize
                 $(".selector").%%WidgetName%%({
@@ -106,7 +106,7 @@
             monthView type="string" Enables MonthView in the Scheduler.
             agendaView type="string" Enables AgendaView in the Scheduler.
             */
-            viewMode: "monthView",
+            viewMode: null,
             /* type="date" Gets/Sets selected date in the Scheduler.
                 ```
                 //Initialize
@@ -1150,6 +1150,9 @@
 				settings = this.options.monthViewSettings,
 				orientation = this._getSplitOrientation();
 
+            this.options.viewMode = this.options.viewMode !== null ?
+				this.options.viewMode : this.options.views[0] || "monthView";
+
             // Fixed options
             this.options.width = "100%";
             this.options.height = "100%";
@@ -1223,8 +1226,12 @@
                     this._options.$calendar.datepicker("hide");
                     this._options.$dateRangeButton.removeClass(this.css.dateRangeButton);
                     this._options.$dateRangeButton.addClass(this.css.disabledDateRangeButton);
-                    this._options.$monthViewButton.addClass(this.css.selectedTab);
-                    this._options.$agendaViewButton.removeClass(this.css.selectedTab);
+                    if (this._options.$monthViewButton) {
+                    	this._options.$monthViewButton.addClass(this.css.selectedTab);
+                    }
+                    if (this._options.$agendaViewButton) {
+                    	this._options.$agendaViewButton.removeClass(this.css.selectedTab);
+                    }
                     break;
 
                 case "agendaView":
@@ -1234,8 +1241,12 @@
                     this._selectDate(this._options.$scheduler.igSchedulerCore("option", "selectedDate"));
                     this._options.$dateRangeButton.removeClass(this.css.disabledDateRangeButton);
                     this._options.$dateRangeButton.addClass(this.css.dateRangeButton);
-                    this._options.$agendaViewButton.addClass(this.css.selectedTab);
-                    this._options.$monthViewButton.removeClass(this.css.selectedTab);
+                    if (this._options.$agendaViewButton) {
+                    	this._options.$agendaViewButton.addClass(this.css.selectedTab);
+                    }
+                    if (this._options.$monthViewButton) {
+                    	this._options.$monthViewButton.removeClass(this.css.selectedTab);
+                    }
                     break;
             }
         },
@@ -1297,44 +1308,52 @@
             var self = this;
 
             this._options.$todayButton.on("click", function () {
-                self._selectDate(new Date());
+            	self._selectDate(new Date());
             });
 
             this._options.$previousButton.on("click", function () {
-                var date = self._options.$calendar.datepicker("getDate");
-                self._changeTimePeriod(date, -1);
+            	var date = self._options.$calendar.datepicker("getDate");
+            	self._changeTimePeriod(date, -1);
             });
 
             this._options.$dateRangeButton.on("click", function () {
-                var view = self._options.$scheduler.igSchedulerCore("option", "viewMode");
+            	var view = self._options.$scheduler.igSchedulerCore("option", "viewMode");
 
-                if (view === "monthView") {
-                    return;
-                } else {
-                    self._options.$calendar.datepicker("show");
-                }
+            	if (view === "monthView") {
+            		return;
+            	} else {
+            		self._options.$calendar.datepicker("show");
+            	}
             });
 
             this._options.$nextButton.on("click", function () {
-                var date = self._options.$calendar.datepicker("getDate");
-                self._changeTimePeriod(date, 1);
+            	var date = self._options.$calendar.datepicker("getDate");
+            	self._changeTimePeriod(date, 1);
             });
 
-            this._options.$monthViewButton.on("click", function () {
-                self._tabSwitcher("monthView", event);
-            });
+            if (this._options.$monthViewButton) {
+            	this._options.$monthViewButton.on("click", function () {
+            		self._tabSwitcher("monthView", event);
+            	});
+            }
 
-            this._options.$agendaViewButton.on("click", function () {
-                self._tabSwitcher("agendaView", event);
-            });
+            if (this._options.$agendaViewButton) {
+            	this._options.$agendaViewButton.on("click", function () {
+            		self._tabSwitcher("agendaView", event);
+            	});
+            }
         },
         _detachHeaderEventHandlers: function () {
             this._options.$todayButton.off();
             this._options.$previousButton.off();
             this._options.$dateRangeButton.off();
             this._options.$nextButton.off();
-            this._options.$monthViewButton.off();
-            this._options.$agendaViewButton.off();
+            if (this._options.$monthViewButton) {
+            	this._options.$monthViewButton.off();
+            }
+            if (this._options.$agendaViewButton) {
+            	this._options.$agendaViewButton.off();
+            }
         },
         _attachSchedulerEventHandlers: function () {
             this._options.$scheduler.on("igschedulercoredayclicked",
