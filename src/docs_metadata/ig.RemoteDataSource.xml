@@ -894,25 +894,19 @@
                 <choice name="allRecords" type="string">
                   <description>
                     <en>Paging is applied for all records - data and non-data records(like group-by records).</en>
-                    <ja>
-                      <br />
-                    </ja>
+                    <ja>ページングは、データおよびグループ化レコードなどのデータ以外のレコードを含むすべてのレコードに適用されます。</ja>
                   </description>
                 </choice>
                 <choice name="dataRecordsOnly" type="string">
                   <description>
                     <en>Paging is applied ONLY for data records. Non-data records are disregarded in paging calculations.</en>
-                    <ja>
-                      <br />
-                    </ja>
+                    <ja>ページングがデータ レコードのみに適用されます。データ以外のレコードはページング計算で無視されます。</ja>
                   </description>
                 </choice>
               </choices>
               <description>
                 <en>. Specifies how paging should be applied when there is at least one grouped column.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グループ化された列が 1 つ以上ある場合、ページングの適用方法を指定します。</ja>
               </description>
               <codeSamples>
                 <![CDATA[ 
@@ -954,33 +948,25 @@
                 <choice name="top" type="string">
                   <description>
                     <en>One summary row will be displayed at the top for each group.</en>
-                    <ja>
-                      <br />
-                    </ja>
+                    <ja>各グループの上部に集計行が 1 行表示されます。</ja>
                   </description>
                 </choice>
                 <choice name="bottom" type="string">
                   <description>
                     <en>One summary row will be displayed at the bottom for each group.</en>
-                    <ja>
-                      <br />
-                    </ja>
+                    <ja>各グループの下部に集計行が 1 行表示されます。</ja>
                   </description>
                 </choice>
                 <choice name="both" type="string">
                   <description>
                     <en>Two summary rows will be be display for each group. One on the top and one on the bottom.</en>
-                    <ja>
-                      <br />
-                    </ja>
+                    <ja>各グループに集計行が 2 行表示されます。上部および下部にも表示されます。</ja>
                   </description>
                 </choice>
               </choices>
               <description>
                 <en>Specifies the postion for the summaries for each field inside each group.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>各グループで各フィールドの集計位置を指定します。</ja>
               </description>
               <codeSamples>
                 <![CDATA[ 

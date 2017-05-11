@@ -258,9 +258,7 @@
     <option name="adjustVirtualHeights" type="bool" defValue="false" inherited="true">
       <description>
         <en>If this option is set to true, the height of the grid row will be calculated automatically based on the <![CDATA[<a href="ui.ighierarchicalgrid#options:avgRowHeight" target="_blank">avgRowHeight</a>]]> and the visible virtual records. If no <![CDATA[<a href="ui.ighierarchicalgrid#options:avgRowHeight" target="_blank">avgRowHeight</a>]]> is specified, it will be calculated automatically at runtime.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>このオプションが true に設定した場合、グリッド行の高さがに <![CDATA[<a href="ui.ighierarchicalgrid#options:avgRowHeight" target="_blank">avgRowHeight</a>]]> と表示バーチャル レコードに基づいて自動的に計算されます。<![CDATA[<a href="ui.ighierarchicalgrid#options:avgRowHeight" target="_blank">avgRowHeight</a>]]> を指定されていない場合、ランタイムで自動的に計算されます。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -277,9 +275,7 @@
     <option name="aggregateTransactions" type="bool" defValue="false" inherited="true">
       <description>
         <en>If set to true, the following behavior will take place:<![CDATA[<br/>]]>				If a new row is added, and then deleted, there will be no transaction added to the log.<![CDATA[<br/>]]>				If a new row is added, edited, then deleted, there will be no transaction added to the log.<![CDATA[<br/>]]>				If several edits are made to a row or an individual cell, this should result in a single transaction.<![CDATA[<br/>]]>				Note: This option takes effect only when <![CDATA[<a href="ui.ighierarchicalgrid#options:autoCommit" target="_blank">autoCommit</a>]]> is set to false.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>true に設定した場合、次の動作を実行します:<![CDATA[<br/>]]>				新しい行が追加された後に削除された場合、トランザクションはログに追加されません。<![CDATA[<br/>]]>				新しい行を追加し、編集した後に削除された場合、トランザクションはログに追加されません。<![CDATA[<br/>]]>				行または特定のセルに複数の編集を実行すると、単一のトランザクションになります。<![CDATA[<br/>]]>				注: このオプションは、<![CDATA[<a href="ui.ighierarchicalgrid#options:autoCommit" target="_blank">autoCommit</a>]]> が false に設定される場合のみに適用されます。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -296,9 +292,7 @@
     <option name="alternateRowStyles" type="bool" defValue="true" inherited="true">
       <description>
         <en>Enables/disables rendering of alternating row styles (odd and even rows receive different styling).</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>交互行スタイル (奇数行と偶数行で異なるスタイルになる) のレンダリングを有効または無効にします。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -337,9 +331,7 @@
     <option name="autoAdjustHeight" type="bool" defValue="true" inherited="true">
       <description>
         <en>If autoAdjustHeight is set to false, the <![CDATA[<a href="ui.ighierarchicalgrid#options:height" target="_blank">height</a>]]> will be set only on the scrolling container, and all other UI elements such as paging footer / filter row / headers will add on top of that, so the total height of the grid will be more than this value - the height of the scroll container (content area) will not be dynamically calculated. Setting this option to false will usually result in a lot better initial rendering performance for large data sets ( &amp;gt; 1000 rows rendered at once, no <![CDATA[<a href="ui.ighierarchicalgrid#options:virtualization" target="_blank">virtualization</a>]]> enabled), since no reflows will be made by browsers when accessing DOM properties such as offsetHeight.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>autoAdjustHeight は false に設定される場合、<![CDATA[<a href="ui.ighierarchicalgrid#options:height" target="_blank">height</a>]]> はスクロール コンテナーのみに設定されます。ページング フッター、フィルター行、ヘッダーなどのすべての他の UI 要素は高さを追加します。グリッドの合計高さはこの値より大きくなります。スクロール コンテナー (コンテンツ領域) の高さは動的に計算されません。このオプションを false に設定すると、大きいデータセット (&amp;gt; 1000 行の描画、<![CDATA[<a href="ui.ighierarchicalgrid#options:virtualization" target="_blank">仮想化</a>]]>が無効) の最初の描画パフォーマンスを改善します。offsetHeight などの DOM プロパティにアクセスすると、ブラウザーはリフローしません。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -356,9 +348,7 @@
     <option name="autoCommit" type="bool" defValue="false" inherited="true">
       <description>
         <en>Automatically commits the transactions as rows/cells are being edited to the client data source. A <![CDATA[<a href="ui.ighierarchicalgrid#methods:saveChanges" target="_blank">saveChanges</a>]]> call still needs to be performed in order to commit the transactions to a server-side data source.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>行またはセルを編集するとトランザクションをクライアント データソースに自動的にコミットします。その場合も、トランザクションをサーバー側のデータソースにコミットするために、<![CDATA[<a href="ui.ighierarchicalgrid#methods:saveChanges" target="_blank">saveChanges</a>]]> 呼び出しを実行する必要があります。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -375,9 +365,7 @@
     <option name="autofitLastColumn" type="bool" defValue="true" inherited="true">
       <description>
         <en>If set to true and all columns' widths are specified and their combined width is less than the grid width then the last column width will be automatically adjusted to fill the remaining empty space of the grid.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>true およびすべての列の幅を指定し、合計幅がグリッド幅より小さい場合、最後の列幅がグリッドにフィットするよう自動的に調整されます。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -396,49 +384,37 @@
         <choice name="date" type="string">
           <description>
             <en>formats only Date columns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>日付列のみ書式設定します。</ja>
           </description>
         </choice>
         <choice name="number" type="string">
           <description>
             <en>formats only number columns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>数値列のみ書式設定します。</ja>
           </description>
         </choice>
         <choice name="dateandnumber" type="string">
           <description>
             <en>formats both Date and number columns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>日付列および数値列を書式設定します。</ja>
           </description>
         </choice>
         <choice name="true" type="bool">
           <description>
             <en>formats Date and number columns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>日付列および数値列を書式設定します。</ja>
           </description>
         </choice>
         <choice name="false" type="bool">
           <description>
             <en>auto formatting is disabled.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>自動書式設定を無効にします。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Sets gets ability to automatically format text in cells for numeric and date columns. The format patterns and rules for numbers and dates are defined in $.ig.regional.defaults object. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columns-and-layout#column-formatting" target="_blank">Here column formatting is explained in details</a>]]>.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>数値列および日付列のセルの自動書式設定テキストを取得または設定します。数値および日付の書式パターンおよびルールは $.ig.regional.defaults オブジェクトで定義されます。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#column-formatting" target="_blank">以下は列形式の詳細です。</a>]]></ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -454,9 +430,7 @@
     <option name="autoGenerateColumns" type="bool" defValue="true" inherited="true">
       <description>
         <en>If no <![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> collection is defined, and autoGenerateColumns is set to true, <![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> will be inferred from the data source before the <![CDATA[<a href="ui.iggrid#events:dataRendering" target="_blank">dataRendering</a>]]> event is fired. The inferred <![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> collection will be available to the developer for modification at <![CDATA[<a href="ui.iggrid#events:dataRendering" target="_blank">dataRendering</a>]]>. If autoGenerateColumns is not explicitly set and <![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> has at least one column defined then autoGenerateColumns is automatically set to false.<![CDATA[<br/>]]>				If autoGenerateColumns is true and there are columns defined auto-generated columns will render after the explicitly defined ones.<![CDATA[<br/>]]>				Since auto-generated columns don't have width defined consider setting <![CDATA[<a href="ui.ighierarchicalgrid#options:defaultColumnWidth" target="_blank">defaultColumnWidth</a>]]> as well.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> コレクションが定義されず、autoGenerateColumns が true に設定された場合、<![CDATA[<a href="ui.iggrid#events:dataRendering" target="_blank">dataRendering</a>]]> イベントが発生される前に <![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> がデータ ソースによって推測されます。暗示された <![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> コレクションは <![CDATA[<a href="ui.iggrid#events:dataRendering" target="_blank">dataRendering</a>]]> で変更できます。autoGenerateColumns が明示的に設定されておらず、<![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> に 1 つ以上の列が定義されている場合、autoGenerateColumns は自動的に false に設定されます。<![CDATA[<br/>]]>				autoGenerateColumns が true で列が自動生成列に定義された列がある場合、明示的に定義した後に描画されます。<![CDATA[<br/>]]>				自動生成列に幅が定義されないため、<![CDATA[<a href="ui.ighierarchicalgrid#options:defaultColumnWidth" target="_blank">defaultColumnWidth</a>]]> の設定も検討してください。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -492,25 +466,19 @@
         <choice name="string" type="string">
           <description>
             <en>The avarage column width can be set in pixels ("25px").</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>平均列幅はピクセル (25px) で設定できます。</ja>
           </description>
         </choice>
         <choice name="number" type="number">
           <description>
             <en>The avarage column width can be set in pixels as a number (25).</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>平均列幅は数値 (25) として設定できます。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Used for <![CDATA[<a href="ui.ighierarchicalgrid#options:columnVirtualization" target="_blank">column virtualization</a>]]> in <![CDATA[<a href="ui.ighierarchicalgrid#options:virtualizationMode" target="_blank">fixed mode</a>]]>. This is the average value in pixels for a column width.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<a href="ui.ighierarchicalgrid#options:virtualizationMode" target="_blank">固定モード</a>]]>で<![CDATA[<a href="ui.ighierarchicalgrid#options:columnVirtualization" target="_blank">列仮想化</a>]]>に使用されます。これは列幅の平均値 (ピクセル単位) です。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -528,25 +496,19 @@
         <choice name="string" type="string">
           <description>
             <en>The avarage row height can be set in pixels ("25px").</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>平均行幅はピクセル ("25px") で設定できます。</ja>
           </description>
         </choice>
         <choice name="number" type="number">
           <description>
             <en>The avarage row height can be set in pixels as a number (25).</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>行の平均幅は数値 (25) として設定できます。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Used for <![CDATA[<a href="ui.ighierarchicalgrid#options:rowVirtualization" target="_blank">row virtualization</a>]]> in <![CDATA[<a href="ui.ighierarchicalgrid#options:virtualizationMode" target="_blank">fixed mode</a>]]>. This is the average value in pixels (default) that will be used to calculate how many rows to render as the end user scrolls. Also all rows' height will be automatically set to this value.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<a href="ui.ighierarchicalgrid#options:virtualizationMode" target="_blank">固定モード</a>]]>で<![CDATA[<a href="ui.ighierarchicalgrid#options:rowVirtualization" target="_blank">行仮想化</a>]]>に使用されます。これは列幅の平均値 (デフォルトでピクセル単位) で、エンドユーザーがスクロールするときに何行描画するかを計算するために使用されます。また、すべての行の高さは自動的にこの値に設定されます。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -562,9 +524,7 @@
     <option name="caption" type="string" defValue="null" inherited="true">
       <description>
         <en>Caption text that will be shown above the grid header.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>グリッド ヘッダーの上に表示されるキャプション テキスト。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -674,7 +634,7 @@
     <option name="columns" type="array" elementType="object" defValue="[]" inherited="true">
       <description>
         <en>An array of column objects. Checkout the <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columns-and-layout#defining-columns" target="_blank">Columns and Layout</a>]]> topic for details on configuring the columns array.</en>
-        <ja>列オブジェクトの配列。</ja>
+        <ja>列オブジェクトの配列。columns 配列の構成については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#defining-columns" target="_blank">「列およびレイアウト」</a>]]>トピックを参照してください。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -701,9 +661,7 @@
         <option name="colSpan" type="number" defValue="1">
           <description>
             <en>Specifies the colSpan of the cell in a Multi-Row Layout configuration. colSpan 0 is not supported and will be changed to 1 by the grid. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-multirowlayout" target="_blank">Here you can find more about the Multi-Row Layout feature</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>複数行レイアウト構成でセルの colSpan を指定します。colSpan 0 はサポートされていないため、グリッドにより 1 に変更されます。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">ここに複数行レイアウト機能の詳細を参照できます。</a>]]></ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -725,9 +683,7 @@
         <option name="columnCssClass" type="string" defValue="null">
           <description>
             <en>Space-separated list of CSS classes to be applied on the data cells of this column. The class is not applied if the column has a column <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.template" target="_blank">template</a>]]> defined, which contains full &amp;lt;td&amp;gt; definition in the template.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>この列のデータ セルに適用される CSS クラスのスペースで分割されたリスト。このクラスは、テンプレートに完全な &amp;lt;td&amp;gt; 定義を含む、列 <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.template" target="_blank">template</a>]]> が定義されている列がある場合、適用されません。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						<style>
@@ -753,9 +709,7 @@
         <option name="columnIndex" type="number" defValue="null">
           <description>
             <en>Specifies the column index of the cell in a Multi-Row Layout configuration. All columns must have this property set for the multi-row-layout mode to be enabled. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-multirowlayout" target="_blank">Here you can find more about the Multi-Row Layout feature</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>複数行レイアウト構成でセルの列インデックスを指定します。複数行レイアウト モードを有効にするには、すべての列にこのプロパティを設定する必要があります。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">ここに複数行レイアウト機能の詳細を参照できます。</a>]]></ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -779,9 +733,7 @@
           </choices>
           <description>
             <en>Data type of the column cell values: string, number, bool, date, object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列のセル値のデータ型: string、number、bool、date、または object。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -803,25 +755,19 @@
             <choice name="local" type="string">
               <description>
                 <en>The dates for this column will be rendered in the client's local timezone.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>この列の日付がクライアントのローカル タイムゾーンで描画されます。</ja>
               </description>
             </choice>
             <choice name="utc" type="string">
               <description>
                 <en>The dates for this column will be rendered in their UTC representation.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>この列の日付が UTC 表記で描画されます。</ja>
               </description>
             </choice>
           </choices>
           <description>
             <en>Determines the way in which dates will be displayed in the grid for this column.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>グリッドのこの列で日付が表示される方法を決定します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -839,9 +785,7 @@
         <option name="format" type="string" defValue="null">
           <description>
             <en>Gets/Sets the type of formatting for cells of the column. Default value is null. Checkout <![CDATA[<a href="http://www.igniteui.com/help/formatting-dates-numbers-and-strings" target="_blank">Formatting Dates, Numbers and Strings</a>]]> for details on the valid formatting specifiers.<![CDATA[<br/>]]><![CDATA[<br/>]]>						If dataType is "date", then supported formats are following: "date", "dateLong", "dateTime", "time", "timeLong", "MM/dd/yyyy", "MMM-d, yy, h:mm:ss tt", "dddd d MMM", etc.<![CDATA[<br/>]]>						If dataType is "number", then supported numeric formats are following: "number", "currency", "percent", "int", "double", "0.00", "#.0####", "0", "#.#######", etc.<![CDATA[<br/>]]>						The value of "double" will be similar to "number", but with unlimited maximum number of decimal places.<![CDATA[<br/>]]>						The format patterns and rules for numbers and dates are defined in $.ig.regional.defaults object.<![CDATA[<br/>]]>						If dataType is "string" or not set, then format is rendered as it is with replacement of possible "{0}" flag by value in cell. Example, if format is set to "Name: {0}" and value in cell is "Bob", then value will appear as "Name: Bob"<![CDATA[<br/>]]>						If value is set to "checkbox", then checkboxes are used regardless of renderCheckboxes option of the grid. That has effect only when dataType option of column is set to "bool".</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列のセルの書式タイプを取得または設定します。デフォルト値は null です。有効な書式指定子については、<![CDATA[<a href="http://jp.igniteui.com/help/formatting-dates-numbers-and-strings" target="_blank">日付、番号、文字列の書式設定</a>]]>を参照してください。<![CDATA[<br/>]]><![CDATA[<br/>]]>						dataType が "date" の場合、次の書式がサポートされます。"date", "dateLong", "dateTime", "time", "timeLong", "MM/dd/yyyy", "MMM-d, yy, h:mm:ss tt", "dddd d MMM" など。<![CDATA[<br/>]]>						dataType が "number" の場合、次の書式がサポートされます。 "number", "currency", "percent", "int", "double", "0.00", "#.0####", "0", "#.#######", etc.<![CDATA[<br/>]]>						"double" の値は "number" と同様ですが、小数点以下の桁数に制限はありません。<![CDATA[<br/>]]>						数値および日付の書式パターンおよびルールは $.ig.regional.defaults オブジェクトで定義されます。<![CDATA[<br/>]]>						dataType が "string" または設定されていない場合、可能性のある書式は "{0}" フラグの代用で描画されます。たとえば、書式が Name: {0} に設定されていて、セル値が  Bob の場合、値は Name: Bob として表示されます。<![CDATA[<br/>]]>						値が checkbox に設定される場合、グリッドの renderCheckboxes オプションを無視し、チェックボックスが常に使用されます。列の dataType オプションが bool に設定される場合のみに影響します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -863,25 +807,19 @@
             <choice name="string" type="string">
               <description>
                 <en>The name of the function which will be used for formatting the cell values.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>セル値を書式設定するために使用される関数の名前。</ja>
               </description>
             </choice>
             <choice name="function" type="function">
               <description>
                 <en>Function which will be used for formatting the cell values. The function should accept a value and return the new formatted value.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>セル値を書式設定するために使用される関数。関数は値を取得して、新しく書式設定された値を返します。</ja>
               </description>
             </choice>
           </choices>
           <description>
             <en>Reference to a function (string or function) which will be used for formatting the cell values. The function should accept a value and return the new formatted value. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columns-and-layout#column-formatting" target="_blank">Here column formatting is explained in details</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>セル値を書式設定するために使用される関数 (文字列または関数) への参照。関数は値を取得して、新しく書式設定された値を返します。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#column-formatting" target="_blank">列形式の詳細です。</a>]]></ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -901,25 +839,19 @@
             <choice name="string" type="string">
               <description>
                 <en>The name of the JavaScript function.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>JavaScript 関数の名前。</ja>
               </description>
             </choice>
             <choice name="function" type="function">
               <description>
                 <en>Reference to the JavaScript function.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>JavaScript 関数への参照。</ja>
               </description>
             </choice>
           </choices>
           <description>
             <en>A reference to or the name of a JavaScript function, which will calculate the value of the current cell based on other cell values in the same row. Used with <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.unbound" target="_blank">unbound columns</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>同じ行の他のセル値に基づいて現在のセルの値を計算する JavaScript 関数への参照または名前。<![CDATA[<a href="ui.ighierarchicalgrid#options:columns.unbound" target="_blank">非バインド列</a>]]>で使用されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -941,9 +873,7 @@
         <option name="group" type="array" elementType="object" defValue="[]">
           <description>
             <en>Array of child column definitions. If the column has the property group than the grid has multi column headers.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>子列定義の配列。列がプロパティ グループを持つ場合、グリッドは複数列ヘッダーを含みます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -971,9 +901,7 @@
         <option name="groupOptions" type="object" defValue="{}">
           <description>
             <en>Options used to configure collapsible column <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.group" target="_blank">groups</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>縮小可能な列 <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.group" target="_blank">groups</a>]]> の構成に使用されるオプション。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -1019,9 +947,7 @@
             <option name="allowGroupCollapsing" type="bool" defValue="false">
               <description>
                 <en>Sets whether expansion indicators are visible in the group header.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列ヘッダーに展開インジケーターを表示するかどうかを設定します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 							//Initialize
@@ -1068,9 +994,7 @@
             <option name="expanded" type="bool" defValue="true">
               <description>
                 <en>Sets whether the group is expanded or collapsed. Applied only if the allowGroupCollapsing is set to true.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グループが展開または縮小されるかどうかを設定します。allowGroupCollapsing が true に設定された場合のみ適用します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 							//Initialize
@@ -1119,41 +1043,31 @@
                 <choice name="never" type="string">
                   <description>
                     <en>never hide the group.</en>
-                    <ja>
-                      <br />
-                    </ja>
+                    <ja>グループを非表示にしません。</ja>
                   </description>
                 </choice>
                 <choice name="always" type="string">
                   <description>
                     <en>always hide the group.</en>
-                    <ja>
-                      <br />
-                    </ja>
+                    <ja>グループを常に非表示にします。</ja>
                   </description>
                 </choice>
                 <choice name="parentcollapsed" type="string">
                   <description>
                     <en>hide the group when its parent group is collapsed.</en>
-                    <ja>
-                      <br />
-                    </ja>
+                    <ja>親グループが縮小されるときにグループを非表示にします。</ja>
                   </description>
                 </choice>
                 <choice name="parentexpanded" type="string">
                   <description>
                     <en>hide the group when its parent group is expanded.</en>
-                    <ja>
-                      <br />
-                    </ja>
+                    <ja>親グループが展開されるときにグループを非表示にします。</ja>
                   </description>
                 </choice>
               </choices>
               <description>
                 <en>Sets when should the group be hidden. Applied only if the allowGroupCollapsing is set to true.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グループが非表示にされる条件を設定します。allowGroupCollapsing が true に設定された場合のみ適用します。</ja>
               </description>
               <codeSamples><![CDATA[ 
 							//Initialize
@@ -1201,9 +1115,7 @@
         <option name="headerCssClass" type="string" defValue="null">
           <description>
             <en>Space-separated list of CSS classes to be applied on the header cell of this column.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>この列のヘッダー セルに適用される CSS クラスのスペースで分割されたリスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						<style>
@@ -1228,9 +1140,7 @@
         <option name="headerText" type="string" defValue="null">
           <description>
             <en>Header text for the specified column.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>指定した列のヘッダー テキスト。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -1249,9 +1159,7 @@
         <option name="hidden" type="bool" defValue="false">
           <description>
             <en>Initial visibility of the column. A column can be hidden without the Hiding feature being enabled but there will be no UI for unhiding it. Columns can be defined as hidden in the options of the Hiding feature as well and those definitions take precedence.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列の初期表示状態 (表示/非表示)。非表示機能が有効ではなくても列を非表示にすることができますが、表示にするための UI はありません。非表示機能のオプションで列を非表示として定義することもでき、これらの定義が優先されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -1270,9 +1178,7 @@
         <option name="key" type="string" defValue="null">
           <description>
             <en>The property in the data source to which the column is bound. Also used to identify the column by, and find specific columns with API methods such as <![CDATA[<a href="ui.ighierarchicalgrid#methods:columnByKey" target="_blank">columnByKey</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列がバインドされるデータ ソースのプロパティ。また、<![CDATA[<a href="ui.ighierarchicalgrid#methods:columnByKey" target="_blank">columnByKey</a>]]> などの API メソッドを使用して列を識別し、特定の列を検索するために使用されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -1293,25 +1199,19 @@
             <choice name="string" type="string">
               <description>
                 <en>The name of the mapper function.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>マッパー関数の名前。</ja>
               </description>
             </choice>
             <choice name="function" type="function">
               <description>
                 <en>Reference to the mapper function.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>マッパー関数への参照。</ja>
               </description>
             </choice>
           </choices>
           <description>
             <en>This option is applicable only for columns with <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.dataType" target="_blank">dataType</a>]]> of object. Reference to a function, or the name of the function, that will be used for complex data extraction from the data records, whose return value will be used for all data operations associated with this column and will be displayed as cell value. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columns-and-layout#defining-mapper" target="_blank">Here you can find more examples of how to setup a column mapper</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは、object の <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.dataType" target="_blank">dataType</a>]]> の列のみ適用できます。データレコードからの複雑なデータ抽出に使用される関数への参照、または関数の名前。戻り値はこの列に関連付けられたすべてのデータ操作に使用され、セル値として表示されます。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#defining-mapper" target="_blank">ここは列マッパー構成のその他の例です。</a>]]></ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -1338,9 +1238,7 @@
         <option name="navigationIndex" type="number" defValue="null">
           <description>
             <en>Specifies the navigation index of the cell for the TAB sequence when the cells are in edit mode in a Multi-Row Layout grid. Has no effect otherwise. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-multirowlayout" target="_blank">Here you can find more about the Multi-Row Layout feature</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>複数行レイアウトを持つグリッドでセルが編集モードにある場合、TAB シーケンスでセルのナビゲーション インデックスを指定します。それ以外の場合に結果がありません。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">ここは以下は複数行レイアウト機能の詳細です。</a>]]></ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -1361,9 +1259,7 @@
         <option name="rowIndex" type="number" defValue="null">
           <description>
             <en>Specifies the row index of the cell in a Multi-Row Layout configuration. All columns must have this property set for the multi-row-layout mode to be enabled. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-multirowlayout" target="_blank">Here you can find more about the Multi-Row Layout feature</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>複数行レイアウト構成でセルの行インデックスを指定します。複数行レイアウト モードを有効にするには、すべての列にこのプロパティを設定する必要があります。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">ここは複数行レイアウト機能の詳細です。</a>]]></ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -1385,18 +1281,14 @@
         <option name="rowspan" type="number" defValue="0" deprecated="true">
           <description>
             <en>This option has been deprecated as of the June 2016 service release.<![CDATA[<br/>]]>					Adjust span of multi column header cell. Use option rowSpan.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>このオプションは 2016 年 6 月のサービス リリースより非推奨となります。<![CDATA[<br/>]]>					複数列ヘッダー セルのスパンを変更します。代わりに rowSpan オプションを使用します。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="rowSpan" type="number" defValue="1">
           <description>
             <en>Specifies the rowSpan of the cell in a Multi-Row Layout configuration. rowSpan 0 is not supported and will be changed to 1 by the grid. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-multirowlayout" target="_blank">Here you can find more about the Multi-Row Layout feature</a>]]>. If multi-row-layout is not used but multi-column-header is set then this option is used to adjust span of header cell.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>複数行レイアウト構成でセルの rowSpan を指定します。rowSpan 0 はサポートされていないため、グリッドにより 1 に変更されます。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">ここは複数行レイアウト機能の詳細です。</a>]]>複数行レイアウトが使用されていないが複数列ヘッダーを設定する場合、このオプションはヘッダー セルのスパンを変更するために使用されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -1418,9 +1310,7 @@
         <option name="template" type="string" defValue="null">
           <description>
             <en>Sets a template for an individual column. the contents of the template should be the HTML markup that goes inside the table cell, or the entire table cell markup. <![CDATA[<a href="http://www.igniteui.com/help/creating-a-basic-column-template-in-the-iggrid" target="_blank">Here&apos;s an example of creating a basic column template</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>個々の列のテンプレートを設定します。テンプレートのコンテンツは、テーブル セル内に入る HTML マークアップまたはテーブル セル マークアップ全体でなければなりません。<![CDATA[<a href="http://jp.igniteui.com/help/creating-a-basic-column-template-in-the-iggrid" target="_blank">ここは基本列テンプレートの作成の例です。</a>]]></ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -1439,9 +1329,7 @@
         <option name="unbound" type="bool" defValue="false">
           <description>
             <en>Sets whether column data is derived from the datasource. If set to true, then the cells in this column are not bound to the data source. The data in this column is populated using <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.formula" target="_blank">formula</a>]]>, or using <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.unboundValues" target="_blank">unboundValues</a>]]>, or through the <![CDATA[<a href="ui.ighierarchicalgrid#methods:setUnboundValues" target="_blank">setUnboundValues</a>]]> API method. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-unboundcolumns-overview" target="_blank">Here&apos;s an overview of the unbound columns feature</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列データーがデータ ソースにバインドされるかどうかを設定します。true の場合、この列のセルはデータソースにバインドされません。<![CDATA[<a href="ui.ighierarchicalgrid#options:columns.formula" target="_blank">formula</a>]]>、<![CDATA[<a href="ui.ighierarchicalgrid#options:columns.unboundValues" target="_blank">unboundValues</a>]]>、または <![CDATA[<a href="ui.ighierarchicalgrid#methods:setUnboundValues" target="_blank">setUnboundValues</a>]]> API メソッドを使用して列のデータを生成します。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-unboundcolumns-overview" target="_blank">非バインド列機能の概要です。</a>]]></ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -1472,9 +1360,7 @@
         <option name="unboundValues" type="array" defValue="null">
           <description>
             <en>Array of values which will be populated in the column cells at initialization, if the column is <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.unbound" target="_blank">unbound</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列が<![CDATA[<a href="ui.ighierarchicalgrid#options:columns.unbound" target="_blank">非バインド</a>]]>の場合、初期化で列セルに生成される値の配列。</ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -1503,25 +1389,19 @@
             <choice name="string" type="string">
               <description>
                 <en>The column width can be set in pixels (px), percentage (%) or as '*' in order to auto-size based on the cells and header content.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列幅は、ピクセル (px) およびパーセンテージ (％) で設定します。セルとヘッダーのコンテンツに基づいて自動サイズ調整するには、'*' を設定します。</ja>
               </description>
             </choice>
             <choice name="number" type="number">
               <description>
                 <en>The column width can be set as a number.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列幅は数値として設定できます。</ja>
               </description>
             </choice>
           </choices>
           <description>
             <en>Width of the column in pixels or percentage. Can also be set as '*', in which case the width auto-size based on the content of the column cells (including the header text).						If width is not defined and <![CDATA[<a href="ui.ighierarchicalgrid#options:defaultColumnWidth" target="_blank">defaultColumnWidth</a>]]> is set, it is assumed for all columns.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列幅 (ピクセルまたはパーセント)。列セルのコンテンツ (ヘッダー テキストを含む) に基づいた幅自動サイズ調整の場合、'*' として設定もできます。幅が定義されずに <![CDATA[<a href="ui.ighierarchicalgrid#options:defaultColumnWidth" target="_blank">defaultColumnWidth</a>]]> が設定される場合、すべての列に適用されます。</ja>
           </description>
           <codeSamples><![CDATA[ 
 							// Initialize
@@ -1541,9 +1421,7 @@
     <option name="columnVirtualization" type="bool" defValue="false" inherited="true">
       <description>
         <en>Enables virtualization for columns only. Column virtualization can work only in combination with fixed row virtalization. Setting columnVirtualization to true will automatically set <![CDATA[<a href="ui.ighierarchicalgrid#options:virtualization" target="_blank">virtualization</a>]]> to true and <![CDATA[<a href="ui.ighierarchicalgrid#options:virtualizationMode" target="_blank">virtualizationMode</a>]]> to "fixed".</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>列のみの可視化を有効にします。列の仮想化は、固定行仮想化でのみで有効です。columnVirtualization を true に設定すると、<![CDATA[<a href="ui.ighierarchicalgrid#options:virtualization" target="_blank">virtualization</a>]]> が自動的に true に設定され <![CDATA[<a href="ui.ighierarchicalgrid#options:virtualizationMode" target="_blank">virtualizationMode</a>]]> が fixed に設定されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				// Initialize
@@ -1558,9 +1436,7 @@
     <option name="dataSource" type="object" defValue="null" inherited="true">
       <description>
         <en>Can be any valid data source accepted by <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>, or an instance of an $.ig.DataSource itself.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> が受け取る任意の有効なデータソース、または $.ig.DataSource 自体のインスタンスにすることができます。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1583,9 +1459,7 @@
     <option name="dataSourceType" type="string" defValue="null" inherited="true">
       <description>
         <en>Explicitly set data source type (such as "json"). Please refer to the documentation of <![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">$.ig.DataSource type</a>]]>.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>データ ソースのタイプ ("json" など) を明示的に設定します。<![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">$.ig.DataSource 型</a>]]>のヘルプを参照してください。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1600,9 +1474,7 @@
     <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
       <description>
         <en>Specifies a remote URL as a data source, from which data will be retrieved using the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>リモート URL をデータ ソースとして指定します。そこから <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> を使用してデータが取得されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1637,25 +1509,19 @@
         <choice name="string" type="string">
           <description>
             <en>The default column width can be set in pixels ("100px").</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>デフォルトの列幅はピクセル ("100px") で設定できます。</ja>
           </description>
         </choice>
         <choice name="number" type="number">
           <description>
             <en>The default column width can be set in pixels as a number (100).</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>デフォルトの列幅は数値 (100) としてピクセルで設定できます。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Default column width that will be set for all columns, that don't have <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.width" target="_blank">column width</a>]]> defined.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<a href="ui.ighierarchicalgrid#options:columns.width" target="_blank">列幅</a>]]>が設定されていないすべての列に設定されるデフォルトの列幅。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -1671,9 +1537,7 @@
     <option name="enableHoverStyles" type="bool" defValue="true" inherited="true">
       <description>
         <en>Enables/disables rendering of hover styles when the mouse is over a record. This can be useful in templating scenarios, for example, where we don't want to apply hover styling to templated content.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>マウスがレコードの上にある場合にホバー スタイルの描画を有効/無効にします。テンプレートされたコンテンツにホバー スタイル設定を適用しないテンプレートなどの場合に便利です。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -1690,9 +1554,7 @@
     <option name="enableResizeContainerCheck" type="bool" defValue="true" inherited="true">
       <description>
         <en>Enables/disables grid adjusting its dimensions when its <![CDATA[<a href="ui.ighierarchicalgrid#options:width" target="_blank">width</a>]]> and/or <![CDATA[<a href="ui.ighierarchicalgrid#options:height" target="_blank">height</a>]]> is set in percent (%) and grid parent DOM container is resized.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<a href="ui.ighierarchicalgrid#options:width" target="_blank">width</a>]]> または <![CDATA[<a href="ui.ighierarchicalgrid#options:height" target="_blank">height</a>]]> がパーセント (%) で設定され、グリッドの親 DOM コンテナーがサイズ変更された場合にグリッドのサイズ変更を有効/無効にします。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -1712,9 +1574,7 @@
     <option name="enableUTCDates" type="bool" defValue="false" inherited="true">
       <description>
         <en>Nables/Disables serializing client date as UTC ISO 8061 string instead of using the local time and zone values.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ローカル時間およびゾーン値の代わりにクライアント側の日付を UTC ISO 8061 文字列としてのシリアル化を有効/無効にします。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -1785,33 +1645,25 @@
         <choice name="none" type="string">
           <description>
             <en>Always hide the feature chooser icon; The feature chooser is shown on tapping/clicking the column header.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>機能セレクター アイコンを常に非表示します。機能セレクターは列ヘッダーをクリック/タップするときに表示されます。</ja>
           </description>
         </choice>
         <choice name="desktopOnly" type="string">
           <description>
             <en>Always show the icon on desktop but hide when touch device detected.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>デスクトップでアイコンを常に表示しますが、タッチ デバイスで非表示します。</ja>
           </description>
         </choice>
         <choice name="always" type="string">
           <description>
             <en>Always show it in any environment. Chooser is shown when tapping the gear icon or column header.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>環境に関係なく常に表示します。機能セレクターは、ギア アイコンまたは列ヘッダーをタップすると表示します。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Configures how the feature chooser icon should display on header cells - e.g. to display as gear icon or not.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>機能セレクター アイコンをヘッダー セルに表示する方法を構成します (ギアアイコンの表示など)。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -1827,9 +1679,7 @@
     <option name="features" type="array" elementType="object" defValue="[]" inherited="true">
       <description>
         <en>List of grid feature definitions: sorting, paging, etc. Each feature goes with its separate options that are documented for the feature accordingly. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-features-landing-page" target="_blank">Here you can find detailed documentation for all igGrid features</a>]]>.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>並べ替え、ページングなどのグリッド機能の定義のリスト。各機能はそれぞれ別のオプションを使用します。オプションについては機能ごとに文書化されています。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-features-landing-page" target="_blank">すべての igGrid 機能の詳細はここを参照してください。</a>]]></ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -1865,9 +1715,7 @@
         <option name="name" type="string" defValue="null">
           <description>
             <en>Name of the feature to be enabled.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>有効にする機能の名前。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
@@ -1876,9 +1724,7 @@
     <option name="fixedFooters" type="bool" defValue="true" inherited="true">
       <description>
         <en>Footers will be fixed if this option is set to true, and only the grid data will be scrollable. If <![CDATA[<a href="ui.ighierarchicalgrid#options:virtualization" target="_blank">virtualization</a>]]> is enabled, fixedFooters will always act as if it's true, no matter which value is set.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>このオプションが true の場合はフッターが固定されるため、グリッド データのみがスクロール可能になります。<![CDATA[<a href="ui.ighierarchicalgrid#options:virtualization" target="_blank">virtualization</a>]]> が有効な場合、fixedFooters は、どの値が設定されていても常に true として機能します。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -1898,9 +1744,7 @@
     <option name="fixedHeaders" type="bool" defValue="true" inherited="true">
       <description>
         <en>Headers will be fixed if this option is set to true, and only the grid data will be scrollable. If <![CDATA[<a href="ui.ighierarchicalgrid#options:virtualization" target="_blank">virtualization</a>]]> is enabled, fixedHeaders will always act as if it's true, no matter which value is set.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>このオプションが True の場合、ヘッダーが固定されるので、グリッド データのみがスクロール可能です。<![CDATA[<a href="ui.ighierarchicalgrid#options:virtualization" target="_blank">virtualization</a>]]> が有効な場合、fixedHeaders は、どの値が設定されていても常に True として機能します。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -1919,33 +1763,25 @@
         <choice name="string" type="string">
           <description>
             <en>The widget height can be set in pixels (px) and percentage (%).</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます。</ja>
           </description>
         </choice>
         <choice name="number" type="number">
           <description>
             <en>The widget height can be set as a number.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ウィジェットの高さは数値として設定できます。</ja>
           </description>
         </choice>
         <choice name="null" type="object">
           <description>
             <en>will stretch vertically to fit data.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>データに合わせて垂直に拡張します。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">Here you can find more info about setting igGrid height</a>]]>.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>これは、データ行のあるスクロール コンテナー、ヘッダー、フッター、フィルター行など (もしあれば)、すべての UI 要素を含むグリッドの合計の高さです。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">ここは igGrid の高さの設定に関する詳細です。</a>]]></ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -1993,9 +1829,7 @@
     <option name="jsonpRequest" type="bool" defValue="false" inherited="true">
       <description>
         <en>When dataSource is a remote URL, defines whether to set the type of the remote data source to JSONP.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>dataSource がリモート URL の場合、リモート データ ソースのタイプを JSONP 設定するかどうかを定義します。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2012,9 +1846,7 @@
     <option name="localSchemaTransform" type="bool" defValue="true" inherited="true">
       <description>
         <en>If this option is set to false, the data to which the grid is bound will be used "as is" with no additional transformations based on <![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> defined. Otherwise only the subset of data properties used in the <![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> defined will be extracted in a new object and used.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>このオプションが False の場合、グリッドがバインドされるデータは、定義された <![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> に基づく追加の変換なく「そのまま」で使用されます。定義済みの <![CDATA[<a href="ui.ighierarchicalgrid#options:columns" target="_blank">columns</a>]]> で使用されるデータ プロパティのサブセットのみが新しいオブジェクトに抽出され、使用されます。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2046,9 +1878,7 @@
     <option name="mergeUnboundColumns" type="bool" defValue="false" inherited="true">
       <description>
         <en>Merge unbound columns values inside data source when data source is remote. If true then the unbound columns are merged to the data source at runtime on the server. Note that data source is expanded with the new data and this could cause performance issues when the data is huge. If mergeUnboundColumns is false then the unbound data is sent and merged on the client. This option is used by the <![CDATA[<a href="http://www.igniteui.com/help/iggrid-developing-asp-net-mvc-applications-with-iggrid" target="_blank">igGrid MVC Helper</a>]]>.<![CDATA[<br/>]]>				Checkout <![CDATA[<a href="http://www.igniteui.com/help/iggrid-unboundcolumns-populating-with-data-remotely" target="_blank">Populating Unbound Columns Remotely (igGrid)</a>]]> topic for more information.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>データ ソースがリモートの場合、データソース内に非バインド列を結合します。True の場合、非バインド列はランタイムでサーバーのデータソースに結合されます。注: データ ソースは新しいデータで拡張されるため、データが大きい場合はパフォーマンスに影響がある場合があります。mergeUnboundColumns が false の場合、非バインド データが送信されてクライアントで結合されます。このオプションは <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-developing-asp-net-mvc-applications-with-iggrid" target="_blank">igGrid MVC ヘルパー</a>]]>で使用されます。<![CDATA[<br/>]]>				詳細については、<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-unboundcolumns-populating-with-data-remotely" target="_blank">「非バインド列をリモートに生成 (igGrid)」</a>]]>トピックを参照してください。 </ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2096,9 +1926,7 @@
     <option name="primaryKey" type="string" defValue="null" inherited="true">
       <description>
         <en>Key of the column containing unique identifiers for the data records.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>データ レコードの一意識別子を含む列キー。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2115,9 +1943,7 @@
     <option name="renderCheckboxes" type="bool" defValue="false" inherited="true">
       <description>
         <en>Gets sets ability to render checkboxes and use checkbox editor when dataType of a column is "bool". Checkboxes are not rendered for boolean values in columns with a <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.template" target="_blank">column template</a>]]>.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>列の dataType が bool の場合、チェックボックスを描画してチェックボックス エディターを使用する機能を取得または設定します。<![CDATA[<a href="ui.ighierarchicalgrid#options:columns.template" target="_blank">列テンプレート</a>]]>を持つ列でブール値のためにチェックボックスが描画されません。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2137,9 +1963,7 @@
     <option name="requestType" type="string" defValue="GET" inherited="true">
       <description>
         <en>Specifies the HTTP verb to be used to issue the requests to a remote data source.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>リモート データ ソースに要求を送信するために使用される HTTP 動詞を指定します。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2156,9 +1980,7 @@
     <option name="responseContentType" type="string" defValue="application/json; charset=utf-8" inherited="true">
       <description>
         <en>Content type of the response. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>応答のコンテンツ タイプ。<![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> の contentType を参照してください。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2175,9 +1997,7 @@
     <option name="responseDataKey" type="string" defValue="null" inherited="true">
       <description>
         <en>See <![CDATA[<a href="ig.datasource#options:settings.responseDataKey" target="_blank">$.ig.DataSource responseDataKey</a>]]>. This is the property in the responses where data records are held, if the response is wrapped.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<a href="ig.datasource#options:settings.responseDataKey" target="_blank">$.ig.DataSource の responseDataKey</a>]]> を参照してください。これは、応答がラップした場合にデータ レコードが保持される応答内のプロパティです。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2194,9 +2014,7 @@
     <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
       <description>
         <en>See <![CDATA[<a href="ig.datasource#options:settings.responseTotalRecCountKey" target="_blank">$.ig.DataSource responseTotalRecCountKey</a>]]>. Property in the response specifying the total number of records on the server.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<a href="ig.datasource#options:settings.responseTotalRecCountKey" target="_blank">$.ig.DataSource の responseTotalRecCountKey</a>]]> を参照してください。サーバー上のレコード総数を指定する応答内のプロパティです。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2228,9 +2046,7 @@
     <option name="restSettings" type="object" defValue="{}" inherited="true">
       <description>
         <en>Settings related to REST compliant update routines.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>REST コンプライアント更新ルーチンに関連する設定。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2260,9 +2076,7 @@
         <option name="contentSerializer" type="function" defValue="null">
           <description>
             <en>Specifies a custom function to serialize content sent to the server. It should accept a single object or an array of objects and return a string. If not specified, JSON.stringify() will be used.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>サーバーに送信するコンテンツをシリアル化するカスタム関数を指定します。単一のオブジェクトまたはオブジェクトの配列を受け入れ文字列を返します。指定されていない場合、JSON.stringify() が使用されます。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -2282,9 +2096,7 @@
         <option name="contentType" type="string" defValue="application/json; charset=utf-8">
           <description>
             <en>Specifies the content type of the request. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>要求のコンテンツ タイプを指定します。<![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> の contentType を参照してください。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -2304,9 +2116,7 @@
         <option name="create" type="object" defValue="{}">
           <description>
             <en>Settings for create requests.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>作成要求の設定。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -2329,9 +2139,7 @@
             <option name="batch" type="bool" defValue="false">
               <description>
                 <en>Specifies whether create requests will be sent in batches.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>作成要求がバッチで送信されるかどうかを指定します。</ja>
               </description>
               <codeSamples>
                 <![CDATA[ 
@@ -2354,9 +2162,7 @@
             <option name="template" type="string" defValue="null">
               <description>
                 <en>Specifies a remote URL template. Use ${id} in place of the resource id.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>リモート URL テンプレートを指定します。リソース ID の代わりに ${id} を使用します。</ja>
               </description>
               <codeSamples>
                 <![CDATA[ 
@@ -2378,9 +2184,7 @@
             <option name="url" type="string" defValue="null">
               <description>
                 <en>Specifies a remote URL to which create requests will be sent. This will be used for both batch and non-batch, however if template is also set, this URL will only be used for batch requests.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>作成要求を送信するリモート URL を指定します。バッチおよび非バッチの両方で使用されますが、テンプレートも設定されている場合、この URL はバッチ要求にのみ使用されます。</ja>
               </description>
               <codeSamples>
                 <![CDATA[ 
@@ -2405,45 +2209,35 @@
         <option name="encodeRemoveInRequestUri" type="bool" defValue="true">
           <description>
             <en>Specifies whether the ids of the removed resources are send through the request URI.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>削除されたリソースの id が要求 URI を介して送信されるかどうかを指定します。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="remove" type="object" defValue="{}">
           <description>
             <en>Settings for remove requests.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>削除要求の設定。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
           <children>
             <option name="batch" type="bool" defValue="false">
               <description>
                 <en>Specifies whether update requests will be sent in batches.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>更新要求がバッチで送信されるかどうかを指定します。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
             <option name="template" type="string" defValue="null">
               <description>
                 <en>Specifies a remote URL template. Use ${id} in place of the resource id.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>リモート URL テンプレートを指定します。リソース ID の代わりに ${id} を使用します。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
             <option name="url" type="string" defValue="null">
               <description>
                 <en>Specifies a remote URL to which remove requests will be sent. This will be used for both batch and non-batch, however if template is also set, this URL will only be used for batch requests.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>削除要求を送信するリモート URL を指定します。バッチおよび非バッチの両方で使用されますが、テンプレートも設定されている場合、この URL はバッチ要求にのみ使用されます。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
@@ -2452,36 +2246,28 @@
         <option name="update" type="object" defValue="{}">
           <description>
             <en>Settings for update requests.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>更新要求の設定。</ja>
           </description>
           <codeSamples><![CDATA[  ]]></codeSamples>
           <children>
             <option name="batch" type="bool" defValue="false">
               <description>
                 <en>Specifies whether update requests will be sent in batches.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>更新要求がバッチで送信されるかどうかを指定します。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
             <option name="template" type="string" defValue="null">
               <description>
                 <en>Specifies a remote URL template. Use ${id} in place of the resource id.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>リモート URL テンプレートを指定します。リソース ID の代わりに ${id} を使用します。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
             <option name="url" type="string" defValue="null">
               <description>
                 <en>Specifies a remote URL to which update requests will be sent. This will be used for both batch and non-batch, however if template is also set, this URL will only be used for batch requests.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>更新要求を送信するリモート URL を指定します。バッチおよび非バッチの両方で使用されますが、テンプレートも設定されている場合、この URL はバッチ要求にのみ使用されます。</ja>
               </description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
@@ -2492,9 +2278,7 @@
     <option name="rowVirtualization" type="bool" defValue="false" inherited="true">
       <description>
         <en>Enables virtualization for rows only. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-virtualization-overview" target="_blank">Here you can find more info about igGrid row virtualization</a>]]>.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>行のみの仮想化を有効にします。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-virtualization-overview" target="_blank">igGrid の行仮想化の詳細についてはここを参照してください。</a>]]></ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2511,9 +2295,7 @@
     <option name="scrollSettings" type="object" defValue="{}" inherited="true">
       <description>
         <en>Settings related to content scrolling.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>コンテンツのスクロールに関連する設定。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2542,9 +2324,7 @@
         <option name="inertiaDuration" type="number" defValue="1">
           <description>
             <en>Sets gets the modifier for how long the inertia last on touch devices.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>タッチ デバイスで慣性が持続する時間の修飾子を取得または設定します。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -2566,9 +2346,7 @@
         <option name="inertiaStep" type="number" defValue="1">
           <description>
             <en>Sets gets the modifier for how much the inertia scrolls on touch devices. Note: Value set to 0 would disable touch movements. Value set to -1 would invert them.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>タッチ デバイスで慣性がスクロールする量の修飾子を取得または設定します。注: 値を 0 に設定するとタッチ動作を無効にします。値を -1 に設定すると、反転します。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -2590,9 +2368,7 @@
         <option name="scrollLeft" type="number" defValue="0">
           <description>
             <en>Sets gets current horizontal position.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>現在の水平位置を取得または設定します。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -2614,9 +2390,7 @@
         <option name="scrollTop" type="number" defValue="0">
           <description>
             <en>Sets gets current vertical position.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>現在の垂直位置を取得または設定します。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -2638,9 +2412,7 @@
         <option name="smoothing" type="bool" defValue="false">
           <description>
             <en>Sets gets if smoother scrolling with small intertia should be used when using the mouse wheel.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>マウス ホイールを使用する場合、小さい慣性を持つスムーズ スクロールを使用するかどうかを取得または設定します。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -2662,9 +2434,7 @@
         <option name="smoothingDuration" type="number" defValue="1">
           <description>
             <en>Sets or gets the modifier for how long the scroll ‘animation’ lasts when using the mouse wheel once. This is used only for the <![CDATA[<a href="ui.ighierarchicalgrid#options:scrollSettings.smoothing" target="_blank">smooth scrolling behavior</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>マウス ホイールを一度使用した場合にスクロールのアニメーションが持続する時間の修飾子を取得または設定します。<![CDATA[<a href="ui.ighierarchicalgrid#options:scrollSettings.smoothing" target="_blank">スムーズ スクロール動作</a>]]>のみで使用されます。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -2686,9 +2456,7 @@
         <option name="smoothingStep" type="number" defValue="1">
           <description>
             <en>Sets or gets the modifier for how many pixels will be scrolled when using the mouse wheel once. This is used only for the <![CDATA[<a href="ui.ighierarchicalgrid#options:scrollSettings.smoothing" target="_blank">smooth scrolling behavior</a>]]>.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>マウス ホイールを一度使用した場合にスクロールするピクセルを決定する修飾子を取得または設定します。<![CDATA[<a href="ui.ighierarchicalgrid#options:scrollSettings.smoothing" target="_blank">スムーズ スクロール動作</a>]]>のみで使用されます。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -2710,9 +2478,7 @@
         <option name="wheelStep" type="number" defValue="50">
           <description>
             <en>Sets gets the step of the default scrolling behavior when using the mouse wheel.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>マウス ホイールを使用する場合、デフォルトのスクロール動作のステップを取得または設定します。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -2736,9 +2502,7 @@
     <option name="serializeTransactionLog" type="bool" defValue="true" inherited="true">
       <description>
         <en>If true, the transaction log will always be sent in the request for remote data, by the data source. Also this means that if there are values in the log, a POST will be performed instead of GET.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>True の場合、トランザクション ログがデータ ソースによってリモート データの要求に常に送られます。また、ログに値がある場合、GET ではなく POST が実行されることを意味します。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2755,9 +2519,7 @@
     <option name="showFooter" type="bool" defValue="true" inherited="true">
       <description>
         <en>Controls the visibility of the grid footer.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>グリッドのフッターの可視性を制御します。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2777,9 +2539,7 @@
     <option name="showHeader" type="bool" defValue="true" inherited="true">
       <description>
         <en>Controls the visibility of the grid header.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>グリッドのヘッダーの可視性を制御します。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2799,9 +2559,7 @@
     <option name="tabIndex" type="number" defValue="0" inherited="true">
       <description>
         <en>Initial tabIndex attribute that will be set on all focusable elements.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>すべてのフォーカス可能な要素に設定される初期 tabIndex 属性。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2820,25 +2578,19 @@
         <choice name="infragistics" type="string">
           <description>
             <en>The grid will use the Infragistics Templating engine to render its <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.template" target="_blank">column templates</a>]]> and specific parts of the UI.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>グリッドは、<![CDATA[<a href="ui.ighierarchicalgrid#options:columns.template" target="_blank">列テンプレート</a>]]>および UI の特定の部分を描画するために Infragistics テンプレート エンジンを使用します。</ja>
           </description>
         </choice>
         <choice name="jsRender" type="string">
           <description>
             <en>The grid will use jsRender to render its <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.template" target="_blank">column templates</a>]]> and specific parts of the UI.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>グリッドは jsRender を使用して、<![CDATA[<a href="ui.ighierarchicalgrid#options:columns.template" target="_blank">列テンプレート</a>]]>および特定の UI パーツを使用して描画します。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>The templating engine that will be used to render the grid <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.template" target="_blank">column templates</a>]]>. <![CDATA[<a href="http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/05/30/using-different-template-engines-with-ignite-ui-controls.aspx" target="_blank">Here you can find</a>]]> how to use templating engines other than igTemplating and jsRender.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>グリッドの<![CDATA[<a href="ui.ighierarchicalgrid#options:columns.template" target="_blank">列テンプレート</a>]]>を描画するために使用されるテンプレート エンジン。igTemplating と jsRender 以外のテンプレート エンジンの使用方法は、<![CDATA[<a href="http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/05/30/using-different-template-engines-with-ignite-ui-controls.aspx" target="_blank">ここを参照してください。</a>]]></ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2854,9 +2606,7 @@
     <option name="updateUrl" type="string" defValue="null" inherited="true">
       <description>
         <en>URL to which updating requests will be made.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>更新要求先の URL。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2873,9 +2623,7 @@
     <option name="virtualization" type="bool" defValue="false" inherited="true">
       <description>
         <en>Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-performance-guide" target="_blank">Here you can find more info about the performance guidelines when using the igGrid</a>]]>.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>列および行の仮想化を同時に有効または無効にします。仮想化が描画のパフォーマンスを改善します。有効な場合、描画される行 (DOM 要素) の数は定数で、グリッドの表示可能なビューポートに関連します。エンド ユーザーがスクロールすると、新しいデータを描画するために DOM 要素を動的に更新します。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-performance-guide" target="_blank">igGrid の使用のパフォーマンス情報をここに参照してください。</a>]]></ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2894,25 +2642,19 @@
         <choice name="fixed" type="string">
           <description>
             <en>Renders only the visible rows and/or columns in the grid. On scrolling the same rows and/or columns are updated with new data from the data source. Only fixed virtualization can work with column virtualization at the same time. Fixed virtualization is not supported by some grid features: Resizing, Group By, Responsive.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>表示される行/列のみグリッドに描画されます。スクロールすると、同じ行/列がデータ ソースからの新しいデータで更新されます。固定仮想化のみ列仮想化と同時に動作します。固定仮想化がサポートされないグリッド機能 (サイズ変更、グループ化、レスポンシブ) があります。</ja>
           </description>
         </choice>
         <choice name="continuous" type="string">
           <description>
             <en>renders a pre-defined number of rows in the grid. On scrolling the continuous virtualization loads another portion of rows and disposes the current one.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>定義済みの行数がグリッドに描画されます。スクロールすると、連続仮想化は行の他の部分を読み込み、現在の行の部分を破棄します。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Determines row virtualization mode.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>行仮想化モードを決定します。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2930,9 +2672,7 @@
     <option name="virtualizationMouseWheelStep" type="number" defValue="null" inherited="true">
       <description>
         <en>Number of pixels to scroll the grid by, when virtualization is enabled, and mouse wheel scrolling is performed over the virtual grid area. If "null" the step will be equal to the <![CDATA[<a href="ui.ighierarchicalgrid#options:avgRowHeight" target="_blank">avgRowHeight</a>]]>.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>仮想化が有効で、仮想グリッド領域上でマウス ホイールのスクロールを実行するときにグリッドのスクロールするピクセル数。"null" の場合、ステップは <![CDATA[<a href="ui.ighierarchicalgrid#options:avgRowHeight" target="_blank">avgRowHeight</a>]]> になります。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2954,33 +2694,25 @@
         <choice name="string" type="string">
           <description>
             <en>The widget width can be set in pixels (px) or percentage (%). Example values: "800px", "800" (defaults to pixels), "100%".</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ウィジェット幅をピクセル (px) またはパーセンテージ (%) に設定できます。値の例: "800px"、"800" (デフォルト単位はピクセル)、"100%"。</ja>
           </description>
         </choice>
         <choice name="number" type="number">
           <description>
             <en>The widget width can be set in pixels as a number. Example values: 800, 700.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>ウィジェット幅はピクセルの数値で設定できます。値の例: 800、700。</ja>
           </description>
         </choice>
         <choice name="null" type="object">
           <description>
             <en>will stretch to fit the sum of the columns widths.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>列幅の合計に合わせるために引き伸ばします。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Defines the grid width in pixels or percents. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">Here you can find more info about setting igGrid width</a>]]>.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>グリッドの幅をピクセル単位またはパーセントで定義します。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">igGrid の width の設定の詳細についてはここを参照してください。</a>]]></ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -3000,9 +2732,7 @@
     <event name="captionRendered" cancel="false" inherited="true">
       <description>
         <en>Event fired after the caption has been rendered.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>キャプションが描画された後に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -3012,9 +2742,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -3037,9 +2765,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="captionContainer">
@@ -3049,9 +2775,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the caption container.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>キャプション コンテナーへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -3074,9 +2798,7 @@
     <event name="captionRendering" cancel="true" inherited="true">
       <description>
         <en>Event fired before the caption starts its rendering.<![CDATA[<br/>]]>			Return false in order to cancel caption rendering.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>キャプションが描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			キャプションの描画をキャンセルするには、false を返します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -3086,9 +2808,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -3111,9 +2831,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -3134,9 +2852,7 @@
     <event name="cellClick" cancel="false" inherited="true">
       <description>
         <en>Event fired when a cell is clicked.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>セルをクリックしたときに発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -3146,9 +2862,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -3171,9 +2885,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to cell DOM element.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>セル DOM 要素への参照を取得します。</ja>
               </description>
             </argument>
             <argument name="rowIndex">
@@ -3183,9 +2895,7 @@
               </eventType>
               <description>
                 <en>Gets the row index.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>行インデックスを取得します。</ja>
               </description>
             </argument>
             <argument name="rowKey">
@@ -3195,9 +2905,7 @@
               </eventType>
               <description>
                 <en>Gets the row key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>行キーを取得します。</ja>
               </description>
             </argument>
             <argument name="colIndex">
@@ -3207,9 +2915,7 @@
               </eventType>
               <description>
                 <en>Gets the column index of the DOM element.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>DOM 要素の列インデックスを取得します。</ja>
               </description>
             </argument>
             <argument name="colKey">
@@ -3219,9 +2925,7 @@
               </eventType>
               <description>
                 <en>Gets the column key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列キーを取得します。</ja>
               </description>
             </argument>
             <argument name="owner">
@@ -3231,9 +2935,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -3267,9 +2969,7 @@
     <event name="cellRightClick" cancel="false" inherited="true">
       <description>
         <en>Event fired when a cell is right clicked.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>セルを右クリックしたときに発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -3279,9 +2979,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -3304,9 +3002,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to cell DOM element.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>セル DOM 要素への参照を取得します。</ja>
               </description>
             </argument>
             <argument name="rowIndex">
@@ -3316,9 +3012,7 @@
               </eventType>
               <description>
                 <en>Gets the row index.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>行インデックスを取得します。</ja>
               </description>
             </argument>
             <argument name="rowKey">
@@ -3328,9 +3022,7 @@
               </eventType>
               <description>
                 <en>Gets the row key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>行キーを取得します。</ja>
               </description>
             </argument>
             <argument name="colIndex">
@@ -3340,9 +3032,7 @@
               </eventType>
               <description>
                 <en>Gets the column index of the DOM element.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>DOM 要素の列インデックスを取得します。</ja>
               </description>
             </argument>
             <argument name="colKey">
@@ -3352,9 +3042,7 @@
               </eventType>
               <description>
                 <en>Gets the column key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列キーを取得します。</ja>
               </description>
             </argument>
             <argument name="row">
@@ -3364,9 +3052,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the row DOM element.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>行 DOM 要素への参照を取得します。 </ja>
               </description>
             </argument>
             <argument name="owner">
@@ -3376,9 +3062,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -3772,9 +3456,7 @@
     <event name="columnsCollectionModified" cancel="false" inherited="true">
       <description>
         <en>Event fired after the columns colection has been modified(e.g. a column is hidden).</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>列コレクションを修正した後に発生するイベント (列を非表示にするなど) 。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -3784,9 +3466,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -3809,9 +3489,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -3835,9 +3513,7 @@
     <event name="created" cancel="false" inherited="true">
       <description>
         <en>Fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote).</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>グリッドが作成して最初の構造が描画されるときに発生されます。データ ソースがリモートの場合、データがない可能性があります。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -3847,9 +3523,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -3872,9 +3546,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -3893,9 +3565,7 @@
     <event name="dataBinding" cancel="true" inherited="true">
       <description>
         <en>Event fired before data binding takes place.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Return false in order to cancel data binding.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>データ バインドの実行前に発生するイベント。<![CDATA[<br/>]]><![CDATA[<br/>]]>			データ バインディングをキャンセルするには、false を返します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -3905,9 +3575,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -3930,9 +3598,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="dataSource">
@@ -3942,9 +3608,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the igDataSource object.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>igDataSource オブジェクトへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -3968,9 +3632,7 @@
     <event name="dataBound" cancel="false" inherited="true">
       <description>
         <en>Event fired after data binding is complete.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>データ バインドが完了した後に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -3980,9 +3642,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -4005,9 +3665,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="dataSource">
@@ -4017,9 +3675,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the igDataSource object.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>igDataSource オブジェクトへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -4043,9 +3699,7 @@
     <event name="dataRendered" cancel="false" inherited="true">
       <description>
         <en>Event fired after all of the data records in the grid table body have been rendered.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>グリッド テーブル本体内のすべてのデータ レコードが描画された後に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -4055,9 +3709,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -4080,9 +3732,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -4106,9 +3756,7 @@
     <event name="dataRendering" cancel="true" inherited="true">
       <description>
         <en>Event fired before the TBODY holding the data records starts its rendering.<![CDATA[<br/>]]>			Return false in order to cancel data records rendering.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>データ レコードを保持する TBODY が描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			データ レコードの再バインディングをキャンセルするには、false を返します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -4118,9 +3766,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -4143,9 +3789,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -4171,9 +3815,7 @@
     <event name="destroyed" cancel="false" inherited="true">
       <description>
         <en>Fired when the grid is destroyed.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>グリッドが破棄されたときに発生します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -4183,9 +3825,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -4208,9 +3848,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -4229,9 +3867,7 @@
     <event name="footerRendered" cancel="false" inherited="true">
       <description>
         <en>Event fired after the footer has been rendered.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>フッターが描画された後に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -4241,9 +3877,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -4266,9 +3900,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="table">
@@ -4278,9 +3910,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to footers table DOM element.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>フッター テーブルの DOM 要素への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -4303,9 +3933,7 @@
     <event name="footerRendering" cancel="true" inherited="true">
       <description>
         <en>Event fired before the footer starts its rendering.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Return false in order to cancel footer rendering.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>フッターが描画を開始する前に発生するイベント。<![CDATA[<br/>]]><![CDATA[<br/>]]>			フッターの描画をキャンセルするには、false を返します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -4315,9 +3943,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -4340,9 +3966,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -4363,9 +3987,7 @@
     <event name="headerCellRendered" cancel="false" inherited="true">
       <description>
         <en>Event fired after every TH in the grid header has been rendered.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>グリッド ヘッダー内のすべての TH が描画された後に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -4375,9 +3997,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -4400,9 +4020,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="columnKey">
@@ -4412,9 +4030,7 @@
               </eventType>
               <description>
                 <en>Gets the column key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>列キーを取得します。</ja>
               </description>
             </argument>
             <argument name="th">
@@ -4424,9 +4040,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to header cell DOM element.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>ヘッダー セル DOM 要素への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -4451,9 +4065,7 @@
     <event name="headerRendered" cancel="false" inherited="true">
       <description>
         <en>Event fired after the header has been rendered.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ヘッダーが描画された後に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -4463,9 +4075,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -4488,9 +4098,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="table">
@@ -4500,9 +4108,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to headers table DOM element.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>ヘッダー テーブルの DOM 要素への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -4525,9 +4131,7 @@
     <event name="headerRendering" cancel="true" inherited="true">
       <description>
         <en>Event fired before the header starts its rendering.<![CDATA[<br/>]]>			Return false in order to cancel header rendering.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ヘッダーの描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			ヘッダーの描画をキャンセルするには、false を返します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -4537,9 +4141,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -4562,9 +4164,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -4585,9 +4185,7 @@
     <event name="rendered" cancel="false" inherited="true">
       <description>
         <en>Event fired after the whole grid widget has been rendered (including headers, footers, etc.).<![CDATA[<br/>]]>			This event is fired only when the grid is being initialized.<![CDATA[<br/>]]>			It will not be fired if the grid is rebound to its data<![CDATA[<br/>]]>			(for example, when calling the dataBind() API method<![CDATA[<br/>]]>			or when changing the page size (when paging is enabled)).</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>グリッド ウィジェット全体 (ヘッダー、フッターなどを含む) が描画された後に発生するイベント。<![CDATA[<br/>]]>			このイベントは、グリッドが初期化しているときのみに発生します。<![CDATA[<br/>]]>			グリッドがデータに再バインドされる場合に発生しません。たとえば、dataBind() API メソッドを呼び出すか、ページングが有効な場合にページ サイズを変更する場合など。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -4597,9 +4195,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。 </ja>
           </description>
         </argument>
         <argument name="ui">
@@ -4622,9 +4218,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -4645,9 +4239,7 @@
     <event name="rendering" cancel="true" inherited="true">
       <description>
         <en>Event fired before the grid starts rendering (all contents).<![CDATA[<br/>]]>			This event is fired only when the grid is being initialized.<![CDATA[<br/>]]>			It will not be fired if the grid is rebound to its data<![CDATA[<br/>]]>			(for example, when calling the dataBind() API method<![CDATA[<br/>]]>			or when changing the page size (when paging is enabled)).<![CDATA[<br/>]]>			Return false in order to cancel grid rendering.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>グリッドが (すべてのコンテンツの) 描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			このイベントは、グリッドが初期化しているときのみに発生します。<![CDATA[<br/>]]>			グリッドがデータに再バインドされる場合に発生しません。たとえば、dataBind() API メソッドを呼び出すか、ページングが有効な場合にページ サイズを変更する場合など。<![CDATA[<br/>]]>			グリッドの描画をキャンセルするには、false を返します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -4657,9 +4249,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -4682,9 +4272,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -4708,9 +4296,7 @@
     <event name="requestError" cancel="false" inherited="true">
       <description>
         <en>Event fired if there is an error in the request, when the grid is doing a remote operation,<![CDATA[<br/>]]>				such as data binding, paging, sorting, etc.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>イベントは、グリッドがリモート操作 (データ バインディング、ページング、並べ替えなど) を実行しているときに、要求にエラーがある場合に発生します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -4720,9 +4306,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -4745,9 +4329,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="message">
@@ -4757,9 +4339,7 @@
               </eventType>
               <description>
                 <en>Gets the processed error message sent by the server.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>サーバーによって送信された処理済みのエラー メッセージを取得します。</ja>
               </description>
             </argument>
             <argument name="response">
@@ -4769,9 +4349,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the whole response object.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>応答オブジェクトの全体への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -5129,9 +4707,7 @@
     <event name="rowsRendered" cancel="false" inherited="true">
       <description>
         <en>Event fired after data rows are rendered.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>データ行が描画された後に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -5141,9 +4717,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -5166,9 +4740,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="tbody">
@@ -5178,9 +4750,7 @@
               </eventType>
               <description>
                 <en>Gets reference to the grid's table body.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドのテーブル本文への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -5206,9 +4776,7 @@
     <event name="rowsRendering" cancel="true" inherited="true">
       <description>
         <en>Event fired before actual data rows (TRs) are rendered.<![CDATA[<br/>]]>			Return false in order to cancel rows rendering.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>実際のデータ行 (TRs) が描画される前に発生するイベント。<![CDATA[<br/>]]>			行の描画をキャンセルするには、false を返します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -5218,9 +4786,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -5243,9 +4809,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="tbody">
@@ -5255,9 +4819,7 @@
               </eventType>
               <description>
                 <en>Gets reference to the grid's table body.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドのテーブル本文への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -5283,9 +4845,7 @@
     <event name="schemaGenerated" cancel="false" inherited="true">
       <description>
         <en>Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>修正する必要がある場合に、$.ig.DataSource スキーマが生成された後に発生するイベント。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -5295,9 +4855,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -5320,9 +4878,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the grid.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>グリッドへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="schema">
@@ -5332,9 +4888,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to data source schema.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>データ ソース スキーマへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="dataSource">
@@ -5344,9 +4898,7 @@
               </eventType>
               <description>
                 <en>Gets reference to data source.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>データ ソースへの参照を取得します。</ja>
               </description>
             </argument>
           </arguments>

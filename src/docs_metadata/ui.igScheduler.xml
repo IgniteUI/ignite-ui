@@ -106,9 +106,7 @@
     <option name="appointmentDialogSuppress" type="bool" defValue="false">
       <description>
         <en>Gets/Sets whether the appointment dialog and the related day and appointment popups should be shown.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>予定ダイアログおよび関連する日および予定ポップアップを表示するかどうかを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[ 
                 // Initialize
@@ -212,9 +210,7 @@
         <option name="appointmentMode" type="string" defValue="auto">
           <description>
             <en>Gets/Sets the type of content displayed in a MonthView day.<![CDATA[<br/>]]><![CDATA[<br/>]]>                auto  Depending on the screen size, indicates square indicator mode for the appointment in the Month View, if scheduler size is larger than 768px, otherwise identifies horizontal one.<![CDATA[<br/>]]>                indicator  Indicates that a square indicator should be displayed.<![CDATA[<br/>]]>                detailed  Indicates that the subject should be displayed.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>MonthView 日で表示されるコンテンツのタイプを取得または設定します。<![CDATA[<br/>]]><![CDATA[<br/>]]>                auto - スケジューラのサイズが 768px より大きい場合、画面サイズに基づいて、月ビューで予定の四角インジケーター モードを示します。それ以外の場合、水平のモードを識別します。<![CDATA[<br/>]]>                indicator - 四角インジケーターが表示されることを示します。<![CDATA[<br/>]]>                detailed - 件名が表示されることを示します。</ja>
           </description>
           <codeSamples><![CDATA[ 
                     //Initialize
@@ -385,7 +381,7 @@
         <option name="viewSplitOrientation" type="string" defValue="auto">
           <description>
             <en>Gets/Sets the orientation, which determines whether the MonthView and AgendaView views are split vertically or horizontally. This option can be used when the AgendaView is displayed in the MonthView.<![CDATA[<br/>]]><![CDATA[<br/>]]>                auto  Depending on the screen size, identifies vertical split if scheduler size is larger than 768px, otherwise identifies horizontal one.<![CDATA[<br/>]]><![CDATA[<br/>]]>				vertical  Identifies a vertical split between the Scheduler's views.<![CDATA[<br/>]]>				horizontal  Identifies a horizontal split between the Scheduler's views.</en>
-            <ja>MonthView および AgendaView が垂直方向または水平方向に分割されるかどうかを決定する方向を取得または設定します。このオプションは、AgendaView が MonthView で表示される場合に使用可能です。<![CDATA[<br/>]]><![CDATA[<br/>]]>                auto  Depending on the screen size, identifies vertical split if scheduler size is larger than 768px, otherwise identifies horizontal one.<![CDATA[<br/>]]><![CDATA[<br/>]]>				vertical - Scheduler のビューの間の垂直分割を識別します。<![CDATA[<br/>]]>				horizontal - Scheduler のビューの間の水平分割を識別します。</ja>
+            <ja>MonthView および AgendaView が垂直方向または水平方向に分割されるかどうかを決定する方向を取得または設定します。このオプションは、AgendaView が MonthView で表示される場合に使用可能です。<![CDATA[<br/>]]><![CDATA[<br/>]]>                auto - スケジューラのサイズが 768px より大きい場合、画面サイズに基づいて、垂直分割を示します。それ以外の場合、水平のモードを識別します。<![CDATA[<br/>]]><![CDATA[<br/>]]>				vertical - Scheduler のビューの間の垂直分割を識別します。<![CDATA[<br/>]]>				horizontal - Scheduler のビューの間の水平分割を識別します。</ja>
           </description>
           <codeSamples><![CDATA[ 
                     //Initialize
@@ -675,9 +671,7 @@
     <event name="appointmentCreated" cancel="false">
       <description>
         <en>Fired after an appointment is created.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>予定が作成された後に発生します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -687,9 +681,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -712,9 +704,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="appointment">
@@ -724,9 +714,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the created appointment.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>作成した予定への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -752,9 +740,7 @@
     <event name="appointmentCreating" cancel="true">
       <description>
         <en>Fired before an appointment is created.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>予定が作成される前に発生します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -764,9 +750,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -789,9 +773,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="appointment">
@@ -801,9 +783,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the appointment which is going to be created.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>作成する予定への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -829,9 +809,7 @@
     <event name="appointmentDeleted" cancel="false">
       <description>
         <en>Fired after an appointment is deleted.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>予定が削除された後に発生します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -841,9 +819,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -866,9 +842,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="appointmentId">
@@ -879,9 +853,7 @@
               </eventType>
               <description>
                 <en>Gets the id of the deleted appointment.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>削除した予定の ID を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -907,9 +879,7 @@
     <event name="appointmentDeleting" cancel="true">
       <description>
         <en>Fired before an appointment is deleted.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>予定が削除される前に発生します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -919,9 +889,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -944,9 +912,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="appointment">
@@ -956,9 +922,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the appointment which is going to be deleted.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>削除する予定への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -994,9 +958,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -1019,9 +981,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="element">
@@ -1031,9 +991,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the appointment dialog.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>予定ダイアログへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="isAppointmentNew">
@@ -1043,9 +1001,7 @@
               </eventType>
               <description>
                 <en>Gets whether we are creating or updating an appointment.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>操作が予定の作成または更新を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -1081,9 +1037,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -1106,9 +1060,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="element">
@@ -1118,9 +1070,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the appointment dialog.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>予定ダイアログへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="isAppointmentNew">
@@ -1130,9 +1080,7 @@
               </eventType>
               <description>
                 <en>Gets whether we are creating or updating an appointment.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>操作が予定の作成または更新を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -1168,9 +1116,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -1193,9 +1139,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="element">
@@ -1205,9 +1149,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the appointment dialog.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>予定ダイアログへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="isAppointmentNew">
@@ -1217,9 +1159,7 @@
               </eventType>
               <description>
                 <en>Gets whether we are creating or updating an appointment.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>操作が予定の作成または更新を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -1255,9 +1195,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -1280,9 +1218,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="element">
@@ -1292,9 +1228,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the appointment dialog.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>予定ダイアログへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="isAppointmentNew">
@@ -1304,9 +1238,7 @@
               </eventType>
               <description>
                 <en>Gets whether we are creating or updating an appointment.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>操作が予定の作成または更新を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -1332,9 +1264,7 @@
     <event name="appointmentEdited" cancel="false">
       <description>
         <en>Fired after an appointment is edited.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>予定が編集された後に発生します。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -1344,9 +1274,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -1369,9 +1297,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="appointment">
@@ -1381,9 +1307,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the edited appointment.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>編集した予定への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -1407,9 +1331,7 @@
     <event name="appointmentEditing" cancel="true">
       <description>
         <en>Fired before an appointment is edited.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>予定が編集される前に発生されます。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -1419,9 +1341,7 @@
           </eventType>
           <description>
             <en>JQuery event object.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>jQuery イベント オブジェクト。</ja>
           </description>
         </argument>
         <argument name="ui">
@@ -1444,9 +1364,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the scheduler.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>スケジューラへの参照を取得します。</ja>
               </description>
             </argument>
             <argument name="appointment">
@@ -1456,9 +1374,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the original appointment.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>元の予定への参照を取得します。</ja>
               </description>
             </argument>
             <argument name="newAppointment">
@@ -1468,9 +1384,7 @@
               </eventType>
               <description>
                 <en>Gets a reference to the appointment with the edited values.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>編集した値を含む予定への参照を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -1970,123 +1884,83 @@
     </class>
     <class name="appointmentDialogCancelButton" value="ui-igscheduler-appointment-dialog-cancel-button">
       <en>Class applied to the appointment dialog cancel button. Default value is 'ui-igscheduler-appointment-dialog-cancel-button'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログの [キャンセル] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-dialog-cancel-button' です。</ja>
     </class>
     <class name="appointmentDialogCreateButton" value="ui-igscheudler-appointment-dialog-create-button">
       <en>Class applied to the appointment dialog create button. Default value is 'ui-igscheudler-appointment-dialog-create-button'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログの [作成] ボタンに適用されるクラス。デフォルト値は 'ui-igscheudler-appointment-dialog-create-button' です。</ja>
     </class>
     <class name="appointmentDialogDescription" value="ui-igscheduler-appointment-dialog-description">
       <en>Class applied to the appointment dialog description editor. Default value is 'ui-igscheduler-appointment-dialog-description'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログの説明エディターに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-dialog-description' です。</ja>
     </class>
     <class name="appointmentDialogForm" value="ui-igscheduler-appointment-dialog-form">
       <en>Class applied to the appointment dialog form. Default value is 'ui-igscheduler-appointment-dialog-form'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログのフォームに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-dialog-form' です。</ja>
     </class>
     <class name="appointmentDialogFormGroup" value="ui-igscheduler-appointment-form-group">
       <en>Class applied to an appointment dialog form group. Default value is 'ui-igscheduler-appointment-form-group'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログのフォーム グループに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-form-group' です。</ja>
     </class>
     <class name="appointmentDialogFromDate" value="ui-igscheduler-appointment-dialog-from-date">
       <en>Class applied to the appointment dialog from datepicker. Default value is 'ui-igscheduler-appointment-dialog-from-date'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログの開始日付 datepicker に適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-dialog-from-date' です。</ja>
     </class>
     <class name="appointmentDialogFromDateTimeLabel" value="ui-igscheduler-appointment-dialog-from-date-time-label">
       <en>Class applied to the appointment dialog from datetime label. Default value is 'ui-igscheduler-appointment-dialog-from-date-time-label'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログの開始日付 datetime ラベルに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-dialog-from-date-time-label' です。</ja>
     </class>
     <class name="appointmentDialogFromTime" value="ui-igscheduler-appointment-dialog-from-time">
       <en>Class applied to the appointment dialog from timepicker. Default value is 'ui-igscheduler-appointment-dialog-from-time'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログの開始日付 timepicker に適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-dialog-from-time' です。</ja>
     </class>
     <class name="appointmentDialogLocation" value="ui-igscheduler-appointment-dialog-location">
       <en>Class applied to the appointment dialog location editor. Default value is 'ui-igscheduler-appointment-dialog-location'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログの場所エディターに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-dialog-location' です。</ja>
     </class>
     <class name="appointmentDialogSaveButton" value="ui-igscheduler-appointment-dialog-save-button">
       <en>Class applied to the appointment dialog save button. Default value is 'ui-igscheduler-appointment-dialog-save-button'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログの [保存] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-dialog-save-button' です。</ja>
     </class>
     <class name="appointmentDialogSubject" value="ui-igscheduler-appointment-dialog-subject">
       <en>Class applied to the appointment dialog subject editor. Default value is 'ui-igscheduler-appointment-dialog-subject'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログの件名エディターに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-dialog-subject' です。</ja>
     </class>
     <class name="appointmentDialogToDate" value="ui-igscheduler-appointment-dialog-to-date">
       <en>Class applied to the appointment dialog to datepicker. Default value is 'ui-igscheduler-appointment-dialog-to-date'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログの終了日付 datepicker に適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-dialog-to-date' です。</ja>
     </class>
     <class name="appointmentDialogToDateTimeLabel" value="ui-igscheduler-appointment-dialog-to-date-time-label">
       <en>Class applied to the appointment dialog to datetime label. Default value is 'ui-igscheduler-appointment-dialog-to-date-time-label'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログの終了日付 datetime ラベルに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-dialog-to-date-time-label' です。</ja>
     </class>
     <class name="appointmentDialogToTime" value="ui-igscheduler-appointment-dialog-to-time">
       <en>Class applied to the appointment dialog to timepicker. Default value is 'ui-igscheduler-appointment-dialog-to-time'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログの終了日付 timepicker に適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-dialog-to-time' です。</ja>
     </class>
     <class name="appointmentPopoverActions" value="ui-igscheduler-appointment-actions">
       <en>Class applied to the appointment popover actions - open and delete. Default value is 'ui-igscheduler-appointment-actions'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ポップオーバーの「開く」と「削除」操作に適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-actions' です。</ja>
     </class>
     <class name="appointmentPopoverContent" value="ui-igscheduler-appointment-popover-content">
       <en>Class applied to the appointment popover content. Default value is 'ui-igscheduler-appointment-popover-content'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ポップオーバーのコンテンツに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-popover-content' です。</ja>
     </class>
     <class name="appointmentPopoverDeleteButton" value="ui-igscheduler-appointment-popover-delete-button">
       <en>Class applied to the appointment popover delete button. Default value is 'ui-igscheduler-appointment-popover-delete-button'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ポップオーバーの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-popover-delete-button' です。</ja>
     </class>
     <class name="appointmentPopoverFromTo" value="ui-igscheduler-appointment-popover-from-to">
       <en>Class applied to the appointment popover start and end time. Default value is 'ui-igscheduler-appointment-popover-from-to'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ポップオーバーの開始時間および終了時間に適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-popover-from-to' です。</ja>
     </class>
     <class name="appointmentPopoverOpenButton" value="ui-igscheduler-appointment-popover-open-button">
       <en>Class applied to the appointment popover open button. Default value is 'ui-igscheduler-appointment-popover-open-button'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ポップオーバーの [開く] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-popover-open-button' です。</ja>
     </class>
     <class name="appointmentPopoverSubject" value="ui-igscheduler-appointment-popover-subject">
       <en>Class applied to the appointment popover subject. Default value is 'ui-igscheduler-appointment-popover-subject'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ポップオーバーの件名に適用されるクラス。デフォルト値は 'ui-igscheduler-appointment-popover-subject' です。</ja>
     </class>
     <class name="body" value="ui-igscheduler-body">
       <en>Class applied to the body element, which contains the schedule view(s). Default value is 'ui-igscheduler-body'.</en>
@@ -2106,39 +1980,27 @@
     </class>
     <class name="dayPopoverContent" value="ui-igscheduler-day-popover-content">
       <en>Class applied to the day popover content. Default value is 'ui-igscheduler-day-popover-content'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>日ポップオーバーのコンテンツに適用されるクラス。デフォルト値は 'ui-igscheduler-day-popover-content' です。</ja>
     </class>
     <class name="dayPopoverCreateButton" value="ui-igscheduler-day-popover-create-button">
       <en>Class applied to the day popover create button. Default value is 'ui-igscheduler-day-popover-create-button'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>日ポップオーバーの [作成] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-day-popover-create-button' です。</ja>
     </class>
     <class name="deleteAppointmentDialogActions" value="ui-igscheduler-delete-appointment-dialog-actions">
       <en>Class applied to the delete appointment dialog actions. Default value is 'ui-igscheduler-delete-appointment-dialog-actions'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定の削除ダイアログの操作に適用されるクラス。デフォルト値は 'ui-igscheduler-delete-appointment-dialog-actions' です。</ja>
     </class>
     <class name="deleteAppointmentDialogCancelButton" value="ui-igscheduler-delete-appointment-dialog-cancel-button">
       <en>Class applied to the delete appointment dialog cancel button. Default value is 'ui-igscheduler-delete-appointment-dialog-cancel-button'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定の削除ダイアログの [キャンセル] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-appointment-dialog-cancel-button' です。</ja>
     </class>
     <class name="deleteAppointmentDialogConfirmation" value="ui-igscheduler-delete-appointment-dialog-confirmation">
       <en>Class applied to the delete appointment confirmation dialog. Default value is 'ui-igscheduler-delete-appointment-dialog-confirmation'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定の削除確認ダイアログに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-appointment-dialog-confirmation' です。</ja>
     </class>
     <class name="deleteAppointmentDialogDeleteButton" value="ui-igscheduler-delete-appointment-dialog-delete-button">
       <en>Class applied to the delete appointment dialog delete button. Default value is 'ui-igscheduler-delete-appointment-dialog-delete-button'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定の削除ダイアログの [削除] ボタンに適用されるクラス。デフォルト値は 'ui-igscheduler-delete-appointment-dialog-delete-button' です。</ja>
     </class>
     <class name="disabledDateRangeButton" value="ui-igscheduler-navigator-disabled-date-range-button">
       <en>Class applied to the date display element in MonthView. Default value is 'ui-igscheduler-navigator-disabled-date-range-button'.</en>
@@ -2166,21 +2028,15 @@
     </class>
     <class name="resourcesCombo" value="ui-igscheduler-resources-combo">
       <en>Class applied to the combo resources element.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>コンボのリソース要素に適用されるクラス。</ja>
     </class>
     <class name="resourcesComboItemColor" value="ui-igscheduler-resources-combo-item-color">
       <en>Class applied to the combo item resource color element.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>コンボの項目リソース色要素に適用されるクラス。</ja>
     </class>
     <class name="resourcesComboItemDisplayText" value="ui-igscheduler-resources-combo-item-text">
       <en>Class applied to the combo item resource text element.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>コンボの項目リソース テキスト要素に適用されるクラス。</ja>
     </class>
     <class name="scheduler" value="ui-igscheduler">
       <en>Class applied to the main/top element. Default value is 'ui-igscheduler'.</en>
@@ -2192,9 +2048,7 @@
     </class>
     <class name="sideBySideGroup" value="ui-igscheduler-side-by-side-group">
       <en>Class applied to side by side group of input fields in the appointment dialog. Default value is 'ui-igscheduler-side-by-side-group'.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>予定ダイアログで入力フィールドのグループに適用されるクラス。デフォルト値は 'ui-igscheduler-side-by-side-group' です。</ja>
     </class>
     <class name="tabs" value="ui-igscheduler-tabs">
       <en>Class applied to the individual view mode tabs. Default value is 'ui-igscheduler-tabs'.</en>
@@ -2217,9 +2071,7 @@
     <method name="createAppointment">
       <description>
         <en>Creates a new appointment and renders it to the scheduler.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>新しい予定を作成してスケジュールに描画します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			$(".selector").igScheduler("createAppointment", {
@@ -2243,9 +2095,7 @@
       </param>
       <returns returnType="object">
         <en>			The transaction appointment object that was created.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>作成されたトランザクション予定オブジェクト。</ja>
       </returns>
     </method>
     <method name="dateRangeButton">
@@ -2264,18 +2114,14 @@
     <method name="deleteAppointment">
       <description>
         <en>Deletes appointment from the appointment collection.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>予定を予定コレクションから削除します。</ja>
       </description>
       <codeSamples><![CDATA[ 
 			$(".selector").igScheduler("deleteAppointment", appointment);
 			 ]]></codeSamples>
       <param name="appointment" type="object" optional="false">
         <en>			appointment.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>予定。</ja>
       </param>
     </method>
     <method name="destroy">
@@ -2290,9 +2136,7 @@
     <method name="editAppointment">
       <description>
         <en>Deletes appointment from the appointment collection.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>予定を編集します。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -2308,9 +2152,7 @@
       </codeSamples>
       <param name="appointment" type="object" optional="false">
         <en>			appointment.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>予定。</ja>
       </param>
       <param name="updateAppoinment" type="object" optional="false">
         <en>			updateAppoinment.</en>
@@ -2322,9 +2164,7 @@
     <method name="getAppointmentById">
       <description>
         <en>Gets reference to appointment by id.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>ID によって予定への参照を取得します。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 

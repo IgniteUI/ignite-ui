@@ -49,7 +49,7 @@
     <option name="activeCell" type="string" defValue="null">
       <description>
         <en>Returns or sets the A1 format address of the current active cell within the selected worksheet.</en>
-        <ja>選択されたワークシート内のアクティブ セルを返すか、設定します。</ja>
+        <ja>選択されたワークシート内の現在アクティブ セルの A1 書式アドレスを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -166,9 +166,7 @@
     <option name="isScrollLocked" type="bool" defValue="null">
       <description>
         <en>Returns or sets a boolean indicating whether the scroll lock key is toggled.<![CDATA[<br/>]]>	This property is used when certain keys are pressed while the control has focus. For example <![CDATA[<br/>]]>	if an arrow key is pressed while the scroll lock is enabled the cell area will be scrolled rather than changing <![CDATA[<br/>]]>	the active cell. Note: This property is not maintained/changed by the control. It is just queried when <![CDATA[<br/>]]>	performing actions that consider whether the scroll lock is enabled.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Scroll Lock キーが切り替わったかどうかを示すブール値を取得または設定します。<![CDATA[<br/>]]>	このプロパティは、コントロールにフォーカスがある場合に特定のキーが押されたときに使用されます。<![CDATA[<br/>]]>	たとえば、スクロール ロックが有効な場合に矢印キーが押されたら、アクティブ セルを変更せずにセル領域がスクロールされます。<![CDATA[<br/>]]>	注: このプロパティはコントロールによって処理/変更されません。スクロール ロックが有効かどうかに影響される操作の実行でクエリされます。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -281,27 +279,21 @@
     <event name="activeCellChanged" cancel="false">
       <description>
         <en>Invoked when the activeCell of the Spreadsheet has changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Spreadsheet の activeCell が変更されたときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="activePaneChanged" cancel="false">
       <description>
         <en>Invoked when the activePane of the Spreadsheet has changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Spreadsheet の activePane が変更されたときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
     <event name="activeWorksheetChanged" cancel="false">
       <description>
         <en>Invoked when the activeWorksheet of the Spreadsheet has changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Spreadsheet の activeWorksheet が変更されたときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
@@ -396,51 +388,35 @@
     </class>
     <class name="formulaBar" value="ui-igspreadsheet-formulabar">
       <en>Get the class applied to the area that contains the elements for the formula bar.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>数式バーの要素を含む領域に適用されるクラスを取得します。</ja>
     </class>
     <class name="formulaBarButtonContainer" value="ui-igspreadsheet-formulabarbuttoncontainer">
       <en>Get the class applied to the area within the formula bar containing the enter and cancel buttons.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>Enter および [キャンセル] ボタンを含む数式バー内の領域に適用されるクラスを取得します。</ja>
     </class>
     <class name="formulaBarCancelButton" value="ui-igspreadsheet-formulabarcancelbutton">
       <en>Get the class applied to the cancel button within the formula bar.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>数式バー内の [キャンセル] ボタンに適用されるクラスを取得します。</ja>
     </class>
     <class name="formulaBarEnterButton" value="ui-igspreadsheet-formulabarenterbutton">
       <en>Get the class applied to the enter button within the formula bar.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>数式バー内の [Enter] ボタンに適用されるクラスを取得します。</ja>
     </class>
     <class name="formulaBarExpandButton" value="ui-igspreadsheet-formulabarexpandbutton">
       <en>Get the class applied to the button within the formula bar used to expand/collapse the height of the formula bar.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>数式バーの高さを展開/縮小するために使用される数式バー内のボタンに適用されるクラスを取得します。</ja>
     </class>
     <class name="formulaBarExpandButtonOpen" value="ui-igspreadsheet-formulabarexpandbutton-open">
       <en>Get the class applied to the formula bar expand button when the formula bar is expanded.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>数式バーが展開される場合、数式バーの展開ボタンに適用されるクラスを取得します。</ja>
     </class>
     <class name="formulaBarTextAreaContainer" value="ui-igspreadsheet-formulabartextareacontainer">
       <en>Get the class applied to the element containing the text area within the formula bar.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>数式バー内のテキスト領域を含む要素に適用されるクラスを取得します。</ja>
     </class>
     <class name="formulaBarTextAreaSplitter" value="ui-igspreadsheet-formulabartextareasplitter">
       <en>Get the class applied to the element used to resize the formula bar text area.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>数式バーのテキスト領域をサイズ変更する要素に適用されるクラスを取得します。</ja>
     </class>
     <class name="headerResizeLine" value="ui-igspreadsheet-header-resizeline">
       <en>Get the class whose style information is used to render the preview line displayed while a header is being resized.</en>
@@ -464,15 +440,11 @@
     </class>
     <class name="nameBoxContainer" value="ui-igspreadsheet-nameboxcontainer">
       <en>Get the class applied to the area that contains the namebox within the formula bar.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>数式バーの名前ボックスを含む領域に適用されるクラスを取得します。</ja>
     </class>
     <class name="nameBoxSplitter" value="ui-igspreadsheet-nameboxsplitter">
       <en>Get the class applied to the element after the namebox that is used to adjust the width of the name box.</en>
-      <ja>
-        <br />
-      </ja>
+      <ja>名前ボックスの幅を変更する隣の要素に適用されるクラスを取得します。</ja>
     </class>
     <class name="rowHeader" value="ui-igspreadsheet-rowheader">
       <en>Get the class whose style information is used to render the row headers.</en>

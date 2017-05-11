@@ -3435,9 +3435,7 @@ var index = $(".selector").igCategoryChart("findIndexOfItem", item);
     <method name="flush" inherited="true">
       <description>
         <en>Forces any pending deferred work to render on the chart before continuing.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>続行の前に保留中の作業をチャートで描画するように強制します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>

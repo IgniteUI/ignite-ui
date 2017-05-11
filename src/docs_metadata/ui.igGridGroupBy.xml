@@ -371,7 +371,7 @@
         <option name="groupSummaries" type="enumeration" elementType="object" defValue="[]">
           <description>
             <en>Enables/disables default summaries per group data island or specifies summaries that are applied to specific column no matter the group.</en>
-            <ja>グループのデータ アイランドごとにデフォルト集計を有効/無効にするか、すべての列に適用する集計を指定します。</ja>
+            <ja>グループのデータ アイランドごとにデフォルト集計を有効/無効にするか、グループに関係なく特定の列に適用する集計を指定します。</ja>
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -434,13 +434,13 @@
                 <choice name="string" type="string">
                   <description>
                     <en>the name of the summary that will be used. All summaries are defined in $.ig.util.defaultSummaryMethods.</en>
-                    <ja>使用される集計の名前。</ja>
+                    <ja>使用される集計の名前。すべての集計が $.ig.util.defaultSummaryMethods で定義されます。</ja>
                   </description>
                 </choice>
                 <choice name="function" type="function">
                   <description>
                     <en>custom function that will be used as a summary.</en>
-                    <ja>集計として使用される関数。</ja>
+                    <ja>集計として使用されるカスタム関数。</ja>
                   </description>
                 </choice>
               </choices>
@@ -1213,9 +1213,7 @@
             <choice name="function" type="function">
               <description>
                 <en>Custom summary function that will be appliled to all columns.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>集計として使用されるカスタム関数。</ja>
               </description>
             </choice>
           </choices>
@@ -1266,33 +1264,25 @@
         <choice name="top" type="string">
           <description>
             <en>One summary row will be displayed at the top for each group.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>各グループの上部に集計行が 1 行表示されます。</ja>
           </description>
         </choice>
         <choice name="bottom" type="string">
           <description>
             <en>One summary row will be displayed at the bottom for each group.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>各グループの下部に集計行が 1 行表示されます。</ja>
           </description>
         </choice>
         <choice name="both" type="string">
           <description>
             <en>Two summary rows will be be display for each group. One on the top and one on the bottom.</en>
-            <ja>
-              <br />
-            </ja>
+            <ja>各グループに集計行が 2 行表示されます。上部および下部にも表示されます。</ja>
           </description>
         </choice>
       </choices>
       <description>
         <en>Specifies the groupSummaries postion inside each group.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>各グループで groupSummaries の位置を指定します。</ja>
       </description>
       <codeSamples>
         <![CDATA[ 

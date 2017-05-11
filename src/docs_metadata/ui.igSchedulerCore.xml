@@ -115,9 +115,7 @@
     <option name="agendaViewAppointmentScope" type="string" defValue="onlyAppointmentsForSelectedDate">
       <description>
         <en>Returns/sets the scope of appointments that are displayed in an AgendaView.<![CDATA[<br/>]]>	allAppointments  Indicates that appointments for all days that fall within the agendaViewMinimumDate and agendaViewMaximumDate should be displayed in an AgendaView.<![CDATA[<br/>]]>	onlyAppointmentsForSelectedDate  Indicates that only appointments for the day that is current selected in the Scheduler should be displayed in an AgendaView.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>AgendaView で表示される予定のスコープを返すか、設定します。<![CDATA[<br/>]]>	allAppointments - AgendaView で agendaViewMinimumDate および agendaViewMaximumDate の間にあるすべての日の予定が表示されることを示します。<![CDATA[<br/>]]>	onlyAppointmentsForSelectedDate - AgendaView で Scheduler の現在選択されている日のみの予定が表示されることを示します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -262,9 +260,7 @@
     <option name="cultureName" type="string" defValue="null">
       <description>
         <en>Returns or sets the ISO-639<![CDATA[<br/>]]>	language code which identifies the culture used for formatting dates and times.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>日付および時間の書式設定で使用されるカルチャを識別する ISO-639 言語コードを取得または設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -526,9 +522,7 @@
     <option name="monthViewNameSeparatorLineBrush" type="string" defValue="null">
       <description>
         <en>Returns/sets the brush to use when rendering the separator line below a month name in a MonthView.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>MonthView で 月名の下の分割線を描画するブラシを返すか、設定します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -729,9 +723,7 @@
     <option name="selectedDate" type="object" defValue="null">
       <description>
         <en>Returns/sets the date that is currently selected in the Scheduler.  Returns null if no date is currently selected.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Scheduler で現在選択されている日付を返すか、設定します。日付が選択されていない場合は null を返します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -834,7 +826,7 @@
     <event name="selectedDateChanged" cancel="false">
       <description>
         <en>Occurs when a new date is selected in the Scheduler.</en>
-        <ja>MonthView で新しい日付が選択されたときに発生します。</ja>
+        <ja>Scheduler で新しい日付が選択されたときに発生します。</ja>
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </event>
