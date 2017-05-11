@@ -2488,6 +2488,9 @@
 					throw new Error($.ig.Grid.locale.colVirtualizationDenied);
 				}
 				this.options.virtualizationMode = "fixed";
+			} else if (this.options.virtualization && this.options.virtualizationMode === "continuous") {
+				/* M.H. 9 May 2017 Fix for bug 234641: When hiding the last column in virtual grid the headers and cells become misaligned. */
+				this.options.rowVirtualization = true;
 			}
 			/* virtualization always uses fixed headers */
 			/* S.S. May 11, 2012 #103088, Regardless of what the user sets, all virtualization uses
