@@ -1519,8 +1519,8 @@
 			eventArgument="ui.owner.rowID" argType="object" Gets the row's PK value.
 			eventArgument="ui.update" argType="bool" Check if any of the values is changed which will cause update in the data source. Can be manually set to false to prevent this update.
 			eventArgument="ui.rowAdding" argType="bool" Checks if the edit mode is for adding a new row.
-			eventArgument="ui.values[key]" argType="object" Gets or set the new value for the column with the specified key.
-			eventArgument="ui.oldValues[key]" argType="object" Gets the old value for the column with the specified key.
+			eventArgument="ui.values" argType="object" Gets or set the new value for the column with the specified key.
+			eventArgument="ui.oldValues" argType="object" Gets the old value for the column with the specified key.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%editrowending", function (evt, ui) {
@@ -1537,10 +1537,10 @@
 					ui.update;
 
 					// get value of cell in column with the key
-					ui.values[key];
+					ui.values;
 
 					// to get old value of cell in column with the key
-					ui.oldValues[key];
+					ui.oldValues;
 
 					// check if that event is raised while new-row-adding
 					ui.rowAdding;
@@ -1565,8 +1565,8 @@
 			eventArgument="ui.rowID" argType="object" Gets the row's PK value.
 			eventArgument="ui.update" argType="bool" Check if any of the values is changed which will cause update in the data source.
 			eventArgument="ui.rowAdding" argType="bool" Check if the edit mode is for adding a new row.
-			eventArgument="ui.values[key]" argType="object" Gets the new value for the column with the specified key.
-			eventArgument="ui.oldValues[key]" argType="object" Gets the old value for the column with the specified key.
+			eventArgument="ui.values" argType="object" Gets the new value for the column with the specified key.
+			eventArgument="ui.oldValues" argType="object" Gets the old value for the column with the specified key.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%editrowended", function (evt, ui) {
@@ -1583,10 +1583,10 @@
 					ui.update;
 
 					// get value of cell in column with the key
-					ui.values[key];
+					ui.values;
 
 					// to get old value of cell in column with the key
-					ui.oldValues[key];
+					ui.oldValues;
 
 					// check if that event is raised while new-row-adding
 					ui.rowAdding;
@@ -1823,8 +1823,8 @@
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
-			eventArgument="ui.values[key]" argType="object" Gets the value for the column with the specified key.
-			eventArgument="ui.oldValues[key]" argType="object" Gets the default value (before editing) for the column with the specified key.
+			eventArgument="ui.values" argType="object" Gets the value for the column with the specified key.
+			eventArgument="ui.oldValues" argType="object" Gets the default value (before editing) for the column with the specified key.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%rowadding", function (evt, ui) {
@@ -1835,10 +1835,10 @@
 					ui.owner;
 
 					// get new value of cell in column with the key
-					ui.values[key];
+					ui.values;
 
 					// get default value (before editing) of cell in column with the key
-					ui.oldValues[key];
+					ui.oldValues;
 				});
 
 				//Initialize
@@ -1857,8 +1857,8 @@
 			eventArgument="evt" argType="event" jQuery event object.
 			eventArgument="ui.owner" argType="event" Gets a reference to GridUpdating.
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
-			eventArgument="ui.values[key]" argType="object" Gets the value for the column with the specified key.
-			eventArgument="ui.oldValues[key]" argType="object" Gets the default value (before editing) for the column with the specified key.
+			eventArgument="ui.values" argType="object" Gets the value for the column with the specified key.
+			eventArgument="ui.oldValues" argType="object" Gets the default value (before editing) for the column with the specified key.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%rowadded", function (evt, ui) {
@@ -1869,10 +1869,10 @@
 					ui.owner;
 
 					// get new value of cell in column with the key
-					ui.values[key];
+					ui.values;
 
 					// get default value (before editing) of cell in column with the key
-					ui.oldValues[key];
+					ui.oldValues;
 				});
 
 				//Initialize

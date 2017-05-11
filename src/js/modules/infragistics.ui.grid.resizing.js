@@ -196,11 +196,11 @@
 		events: {
 			/* cancel="true" event fired before a resizing operation is executed.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument=" ui.owner" argType="object" Gets a reference to the GridResizing widget.
-			eventArgument=" ui.owner.grid" argType="object" Gets a reference to the grid widget.
-			eventArgument=" ui.columnIndex" argType="number" Gets the resized column index.
-			eventArgument=" ui.columnKey" argType="string" Gets the resized column key.
-			eventArgument=" ui.desiredWidth" argType="number" Gets the desired width(before min/max coercion) for the resized column.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridResizing widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnIndex" argType="number" Gets the resized column index.
+			eventArgument="ui.columnKey" argType="string" Gets the resized column key.
+			eventArgument="ui.desiredWidth" argType="number" Gets the desired width(before min/max coercion) for the resized column.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnresizing", function (evt, ui) {
@@ -235,11 +235,11 @@
 			columnResizing: "columnResizing",
 			/* event fired(only when columnFixing is enabled) when trying to resize column in fixed area so total width of unfixed area to be less than minimalVisibleAreaWidth(option defined in columnFixing)
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument=" ui.owner" argType="object" Gets a reference to the GridResizing widget.
-			eventArgument=" ui.owner.grid" argType="object" Gets a reference to the grid widget.
-			eventArgument=" ui.columnIndex" argType="number" Gets the resized column index.
-			eventArgument=" ui.columnKey" argType="string" Gets the resized column key.
-			eventArgument=" ui.desiredWidth" argType="number" Gets the desired width(before min/max coercion) for the resized column.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridResizing widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnIndex" argType="number" Gets the resized column index.
+			eventArgument="ui.columnKey" argType="string" Gets the resized column key.
+			eventArgument="ui.desiredWidth" argType="number" Gets the desired width(before min/max coercion) for the resized column.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnresizingrefused", function (evt, ui) {
@@ -276,12 +276,12 @@
 			columnResizingRefused: "columnResizingRefused",
 			/* event fired after the resizing has been executed and results are rendered
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument=" ui.owner" argType="object" Gets a reference to the GridResizing widget.
-			eventArgument=" ui.owner.grid" argType="object" Gets a reference to the grid widget.
-			eventArgument=" ui.columnIndex" argType="number" Gets the resized column index.
-			eventArgument=" ui.columnKey" argType="string" Gets the resized column key.
-			eventArgument=" ui.originalWidth" argType="number" Gets the original column width.
-			eventArgument=" ui.newWidth" argType="number" Gets the final column width after resizing.
+			eventArgument="ui.owner" argType="object" Gets a reference to the GridResizing widget.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid widget.
+			eventArgument="ui.columnIndex" argType="number" Gets the resized column index.
+			eventArgument="ui.columnKey" argType="string" Gets the resized column key.
+			eventArgument="ui.originalWidth" argType="number" Gets the original column width.
+			eventArgument="ui.newWidth" argType="number" Gets the final column width after resizing.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnresized", function (evt, ui) {
