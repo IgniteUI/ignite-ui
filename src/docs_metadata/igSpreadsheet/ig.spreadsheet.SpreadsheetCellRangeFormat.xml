@@ -1,0 +1,750 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.spreadsheet.SpreadsheetCellRangeFormat" version="">
+  <overview>
+    <en>
+      <description>Returns and sets formatting information on a range of cells.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <br />
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.xml.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.documents.core_openxml.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.excel_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.undo.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="alignment" overloadId="0">
+      <description>
+        <en>Gets the horizontal alignment of the content in a cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.spreadsheet.SpreadsheetCellRangeFormat" method="verticalAlignment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.HorizontalCellAlignment.html">HorizontalCellAlignment</a> enumeration.]]></en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.HorizontalCellAlignment">
+        <en>The horizontal alignment of the content in a cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="alignment" overloadId="1">
+      <description>
+        <en>Sets the horizontal alignment of the content in a cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.spreadsheet.SpreadsheetCellRangeFormat" method="verticalAlignment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.HorizontalCellAlignment.html">HorizontalCellAlignment</a> enumeration.]]></en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.HorizontalCellAlignment" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="ig.excel.HorizontalCellAlignment">
+        <en>The horizontal alignment of the content in a cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="fill" overloadId="0">
+      <description>
+        <en>Gets the fill of the cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.CellFill" />
+        <seealso type="ig.excel.CellFillPattern" />
+        <seealso type="ig.excel.CellFillLinearGradient" />
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellFill">
+        <en>The fill of the cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="fill" overloadId="1">
+      <description>
+        <en>Sets the fill of the cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.excel.CellFill" />
+        <seealso type="ig.excel.CellFillPattern" />
+        <seealso type="ig.excel.CellFillLinearGradient" />
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellFill" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="ig.excel.CellFill">
+        <en>The fill of the cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="font">
+      <description>
+        <en>Gets the default font formatting.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    This font formatting is just the default font used in the cell. This can be overridden by strings on a character by character basis by
+    using the <a href="ig.excel.FormattedString.html">FormattedString</a> class.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorkbookFont">
+        <en>The default font formatting.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="formatString" overloadId="0">
+      <description>
+        <en>Gets the number format string.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">For more information on excel format strings, consult Microsoft Excel help.</p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="validateFormatStrings" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[The assigned value is an invalid format string and <a href="ig.excel.Workbook.html#methods:validateFormatStrings">Workbook.validateFormatStrings</a> is True.]]></en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>The number format string.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="formatString" overloadId="1">
+      <description>
+        <en>Sets the number format string.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">For more information on excel format strings, consult Microsoft Excel help.</p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="validateFormatStrings" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[The assigned value is an invalid format string and <a href="ig.excel.Workbook.html#methods:validateFormatStrings">Workbook.validateFormatStrings</a> is True.]]></en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="string">
+        <en>The number format string.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="indent" overloadId="0">
+      <description>
+        <en>Gets the indent in units of average character widths.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    A value of -1 indicates that the default value should be used.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The assigned value is not -1 and is outside the valid indent level range of 0 and 250.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The indent in units of average character widths or -1 to use the default indent.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="indent" overloadId="1">
+      <description>
+        <en>Sets the indent in units of average character widths.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    A value of -1 indicates that the default value should be used.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The assigned value is not -1 and is outside the valid indent level range of 0 and 250.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="number">
+        <en>The indent in units of average character widths or -1 to use the default indent.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="locked" overloadId="0">
+      <description>
+        <en>Gets the valid which indicates whether the cell is locked in protected mode.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">The Locked valid is used in Excel file only if the associated <a href="ig.excel.Worksheet.html">Worksheet</a> or <a href="ig.excel.Workbook.html">Workbook</a> 
+    is protected. Otherwise the value is ignored.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <seealsos />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en>The valid which indicates whether the cell is locked in protected mode.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="locked" overloadId="1">
+      <description>
+        <en>Sets the valid which indicates whether the cell is locked in protected mode.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">The Locked valid is used in Excel file only if the associated <a href="ig.excel.Worksheet.html">Worksheet</a> or <a href="ig.excel.Workbook.html">Workbook</a> 
+    is protected. Otherwise the value is ignored.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <seealsos />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en>The valid which indicates whether the cell is locked in protected mode.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="rotation" overloadId="0">
+      <description>
+        <en>Gets the rotation of the cell content in degrees.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Cell text rotation, in degrees; 0 – 90 is up 0 – 90 degrees, 91 – 180 is down 1 – 90 degrees, and 255 is vertical.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>The rotation of the cell content in degrees.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="rotation" overloadId="1">
+      <description>
+        <en>Sets the rotation of the cell content in degrees.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    Cell text rotation, in degrees; 0 – 90 is up 0 – 90 degrees, 91 – 180 is down 1 – 90 degrees, and 255 is vertical.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="number">
+        <en>The rotation of the cell content in degrees.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="setBorders">
+      <description>
+        <en>Sets the specified borders for the associated range to the specified style and color.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="borders" type="ig.spreadsheet.SpreadsheetCellRangeBorders" optional="false">
+        <en>Identifies the borders to be changed</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="borderColor" type="ig.excel.WorkbookColorInfo" optional="false">
+        <en>The color for the borders</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="borderStyle" type="ig.excel.CellBorderLineStyle" optional="false">
+        <en>The style for the borders</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="shrinkToFit" overloadId="0">
+      <description>
+        <en>Gets the value indicating whether the cell content will shrink to fit the cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If True, the size of the cell font will shrink so all data fits within the cell.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en>The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en>The value indicating whether the cell content will shrink to fit the cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="shrinkToFit" overloadId="1">
+      <description>
+        <en>Sets the value indicating whether the cell content will shrink to fit the cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If True, the size of the cell font will shrink so all data fits within the cell.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en>The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en>The value indicating whether the cell content will shrink to fit the cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="style" overloadId="0">
+      <description>
+        <en><![CDATA[Gets the parent <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> of the format.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The parent style of a cell or differential format provides default format values. Depending on which FormatOptions 
+    flags are present, only certain groups of format properties will be resolved from parent style. When any of the properties in a
+    group is set to a non-default value, the FormatOptions will automatically have that flag included so the format provides values
+    in that group rather than the style providing values in that group.
+    </p>
+    <p class="body">
+    By default, all cell and differential formats will have a parent style of the normal style, which is exposed by the 
+    <a href="ig.excel.WorkbookStyleCollection.html#methods:normalStyle">WorkbookStyleCollection.normalStyle</a> property. If a value of null is assigned as the Style for a cell or differential 
+    format, then NormalStyle will actually be set.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="styles" />
+        <seealso type="ig.excel.WorkbookStyle" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is non-null and the format is a style format.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[The value assigned is from a different <a href="ig.excel.Workbook.html">Workbook</a>.]]></en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookStyle">
+        <en><![CDATA[A <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> instance if this is a cell or differential format, or null if this is a style format.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="style" overloadId="1">
+      <description>
+        <en><![CDATA[Sets the parent <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> of the format.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    The parent style of a cell or differential format provides default format values. Depending on which FormatOptions 
+    flags are present, only certain groups of format properties will be resolved from parent style. When any of the properties in a
+    group is set to a non-default value, the FormatOptions will automatically have that flag included so the format provides values
+    in that group rather than the style providing values in that group.
+    </p>
+    <p class="body">
+    By default, all cell and differential formats will have a parent style of the normal style, which is exposed by the 
+    <a href="ig.excel.WorkbookStyleCollection.html#methods:normalStyle">WorkbookStyleCollection.normalStyle</a> property. If a value of null is assigned as the Style for a cell or differential 
+    format, then NormalStyle will actually be set.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="styles" />
+        <seealso type="ig.excel.WorkbookStyle" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">
+          <en>The value assigned is non-null and the format is a style format.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en><![CDATA[The value assigned is from a different <a href="ig.excel.Workbook.html">Workbook</a>.]]></en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookStyle" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="ig.excel.WorkbookStyle">
+        <en><![CDATA[A <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> instance if this is a cell or differential format, or null if this is a style format.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="verticalAlignment" overloadId="0">
+      <description>
+        <en>Gets the vertical alignment of the content in a cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.spreadsheet.SpreadsheetCellRangeFormat" method="alignment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.VerticalCellAlignment.html">VerticalCellAlignment</a> enumeration.]]></en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.VerticalCellAlignment">
+        <en>The vertical alignment of the content in a cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="verticalAlignment" overloadId="1">
+      <description>
+        <en>Sets the vertical alignment of the content in a cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <seealsos>
+        <seealso type="ig.spreadsheet.SpreadsheetCellRangeFormat" method="alignment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en><![CDATA[The value assigned is not defined in the <a href="ig.excel.VerticalCellAlignment.html">VerticalCellAlignment</a> enumeration.]]></en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.VerticalCellAlignment" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="ig.excel.VerticalCellAlignment">
+        <en>The vertical alignment of the content in a cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="wrapText" overloadId="0">
+      <description>
+        <en>Gets the value which indicates whether text will wrap in a cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If True, and the row associated with the cell has a default <a href="ig.excel.WorksheetRow.html#methods:height">WorksheetRow.height</a>, the row's
+    height will automatically be increased to fit wrapped content.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en>The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">
+        <en>The value which indicates whether text will wrap in a cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="wrapText" overloadId="1">
+      <description>
+        <en>Sets the value which indicates whether text will wrap in a cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">
+    If True, and the row associated with the cell has a default <a href="ig.excel.WorksheetRow.html#methods:height">WorksheetRow.height</a>, the row's
+    height will automatically be increased to fit wrapped content.
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">
+          <en>The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en>The value which indicates whether text will wrap in a cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.spreadsheet.SpreadsheetScrollRegion" version="">
+  <overview>
+    <en>
+      <description><![CDATA[Base class for the object that represents a row or column of <a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> instances.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <br />
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.xml.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.documents.core_openxml.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.excel_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.undo.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.spreadsheet.SpreadsheetScrollRegion" isConstructor="true">
+      <description>
+        <en><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetScrollRegion.html">SpreadsheetScrollRegion</a>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="actualExtent">
+      <description>
+        <en>Returns the actual displayed width or height of the area.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="endIndex">
+      <description>
+        <en>Returns the index of the last visible item including partially visible.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isFrozen">
+      <description>
+        <en>Returns a boolean indicating if the area supports scrolling.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="startIndex">
+      <description>
+        <en>Returns the index of the first visible item.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

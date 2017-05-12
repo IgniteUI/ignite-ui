@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.spreadsheet.SpreadsheetHeaderHitTestResult" version="">
+  <overview>
+    <en>
+      <description />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <br />
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.xml.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.documents.core_openxml.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.excel_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.undo.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="index">
+      <description>
+        <en>Returns the index of the row or column header associated with the point.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="scrollRegion">
+      <description>
+        <en>Returns the scroll region of the row or column header associated with the specified point.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body">This property will return either a <a href="ig.spreadsheet.SpreadsheetRowScrollRegion.html">SpreadsheetRowScrollRegion</a> if this is a row header or a 
+    <a href="ig.spreadsheet.SpreadsheetColumnScrollRegion.html">SpreadsheetColumnScrollRegion</a> if this is a column header.</p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

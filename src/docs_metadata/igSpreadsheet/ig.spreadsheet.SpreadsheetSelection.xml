@@ -1,0 +1,499 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.spreadsheet.SpreadsheetSelection" version="">
+  <overview>
+    <en>
+      <description>An object that represents the selected items within a Spreadsheet</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <br />
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.xml.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.documents.core_openxml.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.excel_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.undo.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="activeCell">
+      <description>
+        <en>Returns the cell that represents the active cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="activeCellRangeIndex">
+      <description>
+        <en>Returns the index of the selection group that contains the active cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="addActiveCellRange" overloadId="1">
+      <description>
+        <en>Adds a new cell range for the specified cell and makes it the active cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The activeCell must be within the specified range.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>The new range to add</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="activeCell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>The new active cell for which a new selection will be added. This must be a cell within range.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="extendRangeForMergedCells" type="boolean" optional="true">
+        <en>True to adjust the range such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="addActiveCellRange" overloadId="2">
+      <description>
+        <en>Adds a new cell range for the specified cell and makes it the active cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The activeCellAddress must be within the specified rangeAddress.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rangeAddress" type="string" optional="false">
+        <en>The new A1 address of the range to add</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="activeCellAddress" type="string" optional="false">
+        <en>The A1 address of the new active cell for which a new selection will be added. This must be a cell within rangeAddress.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="extendRangeForMergedCells" type="boolean" optional="true">
+        <en>True to adjust the rangeAddress such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="addCellRange" overloadId="0">
+      <description>
+        <en><![CDATA[Adds a new range to the end of the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>The range to be added</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="extendRangeForMergedCells" type="boolean" optional="true">
+        <en>True to adjust the range such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="addCellRange" overloadId="1">
+      <description>
+        <en><![CDATA[Adds a new range to the end of the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rangeAddress" type="string" optional="false">
+        <en>The A1 address of the range to be added</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="extendRangeForMergedCells" type="boolean" optional="true">
+        <en>True to adjust the rangeAddress such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="cellRanges">
+      <description>
+        <en>Returns a read-only collection of the ranges of cells that are selected.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="cellRangesAddress" overloadId="0">
+      <description>
+        <en>Returns a string containing the cell ranges in A1 cell reference mode.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    If there are multiple ranges then they are separated by the default union operator (',').
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="cellRangesAddress" overloadId="1">
+      <description>
+        <en>Sets a string containing the cell ranges in A1 cell reference mode.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="note">
+    If there are multiple ranges then they are separated by the default union operator (',').
+    </p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="clearCellRanges">
+      <description>
+        <en><![CDATA[Resets the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> to a single range containing only the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="replaceActiveCellRange" overloadId="1">
+      <description>
+        <en><![CDATA[Replaces the range containing the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> with the specified range and using the specified cell as the new <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The activeCell must be within the specified range.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en><![CDATA[The new range that will replace the range at index <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="activeCell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>The new active cell from within that range.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="extendRangeForMergedCells" type="boolean" optional="true">
+        <en>True to adjust the range such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en>A boolean indicating if the operation was performed.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="replaceActiveCellRange" overloadId="2">
+      <description>
+        <en><![CDATA[Replaces the range containing the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> with the specified range and using the specified cell as the new <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The activeCellAddress must be within the specified rangeAddress.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rangeAddress" type="string" optional="false">
+        <en><![CDATA[The A1 address of the new range that will replace the range at index <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="activeCellAddress" type="string" optional="false">
+        <en>The A1 address of the new active cell from within that range.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="extendRangeForMergedCells" type="boolean" optional="true">
+        <en>True to adjust the rangeAddress such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en>A boolean indicating if the operation was performed.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="resetSelection" overloadId="0">
+      <description>
+        <en>Clears the current selection and uses the specified information to reinitialize the selection.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">
+          <en>The ranges cannot be null.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The ranges cannot be a 0 length array.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The activeCell must be within the range index specified by the newActiveRangeIndex.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The newActiveRangeIndex must be an index within the specified ranges.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="ranges" type="ig.spreadsheet.SpreadsheetCellRange[]" optional="false">
+        <en>The new selection ranges. There must be 1 or more ranges.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="activeCell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en><![CDATA[The cell to use for the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>. This must be within the specified ranges.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="newActiveRangeIndex" type="number" optional="false">
+        <en>The index of the range that contains the active cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="extendRangeForMergedCells" type="boolean" optional="true">
+        <en>True to adjust the ranges such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="resetSelection" overloadId="2">
+      <description>
+        <en><![CDATA[Clears the current selection and uses the specified cell as the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> and specified range as the new selection.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The activeCell must be within the specified range.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>The new selection range</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="activeCell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en><![CDATA[The cell to use for the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>. This must be within the specified range.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="extendRangeForMergedCells" type="boolean" optional="true">
+        <en>True to adjust the range such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="resetSelection" overloadId="3">
+      <description>
+        <en>Clears the current selection and uses the specified information to reinitialize the selection.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentException">
+          <en>The rangesAddress must contain at least 1 cell/range.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+        <exception name="ig.ArgumentException">
+          <en>The activeCellAddress must be within the range index specified by the newActiveRangeIndex.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The newActiveRangeIndex must be an index within the specified rangesAddress.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rangesAddress" type="string" optional="false">
+        <en>The new selection ranges. There must be 1 or more ranges.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="activeCellAddress" type="string" optional="false">
+        <en><![CDATA[The cell to use for the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>. This must be within the specified rangesAddress.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="newActiveRangeIndex" type="number" optional="false">
+        <en>The index of the range that contains the active cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="extendRangeForMergedCells" type="boolean" optional="true">
+        <en>True to adjust the rangesAddress such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="setActiveCell" overloadId="0">
+      <description>
+        <en><![CDATA[Changes the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> and <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a> to the specified values.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>The selected cell to change to the active cell</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="rangeIndex" type="number" optional="true">
+        <en><![CDATA[Optionally the index of the range in the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> that contains the specified cell.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="setActiveCell" overloadId="1">
+      <description>
+        <en><![CDATA[Changes the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> and <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a> to the specified values.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellAddress" type="string" optional="false">
+        <en>The A1 address of the selected cell to change to the active cell</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="rangeIndex" type="number" optional="true">
+        <en><![CDATA[Optionally the index of the range in the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> that contains the specified cell.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+  </methods>
+</class>

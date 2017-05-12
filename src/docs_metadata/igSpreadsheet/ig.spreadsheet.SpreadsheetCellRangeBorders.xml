@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.spreadsheet.SpreadsheetCellRangeBorders" version="" isEnum="true">
+  <overview>
+    <en>
+      <description>Enumeration used to identify the borders of a cell range.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <br />
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.xml.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.documents.core_openxml.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.excel_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.undo.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="63">
+      <description>
+        <en>Border along the outside and inside of the range. This is equivalent to choosing OutsideBorder and InsideBorder.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="bottomBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="8">
+      <description>
+        <en>Border at the bottom edge of the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="diagonalDown" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="64">
+      <description>
+        <en>Border running from the upper left corner to the lower right of each cell in the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="diagonalUp" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="128">
+      <description>
+        <en>Border running from the lower left corner to the upper right corner of each cell in the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="insideBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="48">
+      <description>
+        <en>Border along the inside of the range. This is equivalent to choosing InsideVertical and InsideHorizontal</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="insideHorizontal" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="16">
+      <description>
+        <en>Horizontal border for all cells within the center excluding the outside edge of the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="insideVertical" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="32">
+      <description>
+        <en>Vertical border for all cells within the center excluding the outside edge of the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="leftBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="1">
+      <description>
+        <en>Border at the left edge of the range</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="outsideBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="15">
+      <description>
+        <en>Border along the outside of the range. This is equivalent to choosing LeftBorder, RightBorder, TopBorder and BottomBorder.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="rightBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="4">
+      <description>
+        <en>Border at the right edge of the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="topBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="2">
+      <description>
+        <en>Border at the top edge of the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

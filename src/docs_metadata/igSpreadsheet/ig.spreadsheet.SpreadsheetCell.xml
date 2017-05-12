@@ -1,0 +1,325 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.spreadsheet.SpreadsheetCell" version="">
+  <overview>
+    <en>
+      <description>Represents a single cell in the Spreadsheet</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <br />
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.xml.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.documents.core_openxml.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.excel_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.undo.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.spreadsheet.SpreadsheetCell" isConstructor="true" overloadId="1">
+      <description>
+        <en><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="row" type="number" optional="false">
+        <en>The index of the row.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="column" type="number" optional="false">
+        <en>The index of the column.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="ig.spreadsheet.SpreadsheetCell" isConstructor="true" overloadId="2">
+      <description>
+        <en><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> with the specified A1 style cell address]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">
+        <en>The address of the cell using the A1 cell reference mode.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="ig.spreadsheet.SpreadsheetCell" isConstructor="true" overloadId="0">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="column">
+      <description>
+        <en>Returns the index of the column.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals" overloadId="0">
+      <description>
+        <en><![CDATA[Compares the value of this SheetCell instance to the specified <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="other" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en><![CDATA[The instance of the <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> to compare]]></en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en><![CDATA[True if the specified SheetCell has the same <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> and <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a>; otherwise false.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="equals" overloadId="1">
+      <description>
+        <en><![CDATA[Compares the specified <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> to this instance's values.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The object to compare to the current instance</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en><![CDATA[True if the object is a SheetCell with the same <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> and <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Returns a hash value for the <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>A hash value for the SheetCell</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="l_op_Equality" isStatic="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="d1" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="d2" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="l_op_Equality_Lifted" isStatic="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="d1" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="d2" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="l_op_Inequality" isStatic="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="d1" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="d2" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="l_op_Inequality_Lifted" isStatic="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="d1" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="d2" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="op_Equality" isStatic="true">
+      <description>
+        <en><![CDATA[Compares two <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> instances to determine if they are equal]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="d1" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>The first SheetCell instance</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="d2" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>The second SheetCell instance</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en><![CDATA[True if the objects have the same <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> and <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a>; otherwise false.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="op_Inequality" isStatic="true">
+      <description>
+        <en><![CDATA[Compares two <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> instances to determine if they are not equal]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="d1" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>The first SheetCell instance</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="d2" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>The second SheetCell instance</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en><![CDATA[True if the objects have a different <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> and/or <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a>; otherwise false.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="row">
+      <description>
+        <en>Returns the index of the row</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toString">
+      <description>
+        <en><![CDATA[Returns a string representation of the <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>A string representation row and column index.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+  </methods>
+</class>

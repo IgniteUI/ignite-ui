@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.spreadsheet.SpreadsheetPane" version="">
+  <overview>
+    <en>
+      <description><![CDATA[Provides information about a visualization of a group of rows and columns in a <a href="ig.excel.Worksheet.html">Worksheet</a>]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <br />
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.xml.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.documents.core_openxml.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.excel_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.undo.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="columnScrollRegion">
+      <description>
+        <en><![CDATA[Returns the <a href="ig.spreadsheet.SpreadsheetColumnScrollRegion.html">SpreadsheetColumnScrollRegion</a> that contains the pane.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="rowScrollRegion">
+      <description>
+        <en><![CDATA[Returns the <a href="ig.spreadsheet.SpreadsheetRowScrollRegion.html">SpreadsheetRowScrollRegion</a> that contains the pane.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="scrollCellIntoView" overloadId="0">
+      <description>
+        <en><![CDATA[Used to ensure that a specified cell is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>The cell that is to be brought into view</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="scrollCellIntoView" overloadId="1">
+      <description>
+        <en><![CDATA[Used to ensure that a specified cell is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellAddress" type="string" optional="false">
+        <en>The A1 style address of the cell that is to be brought into view</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="scrollColumnIntoView">
+      <description>
+        <en><![CDATA[Used to ensure that a specified column is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The index must be 0 or greater.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>0 based index of the column to be brought into view.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="scrollRangeIntoView" overloadId="0">
+      <description>
+        <en><![CDATA[Used to ensure that a specified cell is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>The cell range that is to be brought into view</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="scrollRangeIntoView" overloadId="1">
+      <description>
+        <en><![CDATA[Used to ensure that a specified cell is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rangeAddress" type="string" optional="false">
+        <en>The A1 style address of the cell range that is to be brought into view</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="scrollRowIntoView">
+      <description>
+        <en><![CDATA[Used to ensure that a specified row is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">
+          <en>The index must be 0 or greater.</en>
+          <ja>
+            <br />
+          </ja>
+        </exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">
+        <en>0 based index of the row to be brought into view.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="selection">
+      <description>
+        <en>Returns an object that represents the selection within the pane.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <remarks>
+        <en><![CDATA[<p class="body"><b>Note:</b> Only the selection of the active pane is rendered.</p>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="visibleRange">
+      <description>
+        <en>Returns a range that represents the current visible range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

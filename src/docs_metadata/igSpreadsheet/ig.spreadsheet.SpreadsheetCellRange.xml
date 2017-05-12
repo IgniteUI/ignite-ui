@@ -1,0 +1,557 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.spreadsheet.SpreadsheetCellRange" version="">
+  <overview>
+    <en>
+      <description>Represents a range of one or more cells.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
+    </en>
+    <ja>
+      <br />
+    </ja>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_collectionsExtended.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.xml.js</dependency>
+    <dependency>infragistics.documents.core_core.js</dependency>
+    <dependency>infragistics.documents.core_openxml.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_jquerydom.js</dependency>
+    <dependency>infragistics.excel_core.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.undo.js</dependency>
+  </dependencies>
+  <options>
+    <option name="empty" type="ig.spreadsheet.SpreadsheetCellRange" isStatic="true">
+      <description>
+        <en>Returns a SheetCellRange instance that represents a null or unspecified/empty range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.spreadsheet.SpreadsheetCellRange" isConstructor="true" overloadId="1">
+      <description>
+        <en><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetCellRange.html">SpreadsheetCellRange</a>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="firstRow" type="number" optional="false">
+        <en>The index of the first row in the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="firstColumn" type="number" optional="false">
+        <en>The index of the first column in the range</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="ig.spreadsheet.SpreadsheetCellRange" isConstructor="true" overloadId="2">
+      <description>
+        <en><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetCellRange.html">SpreadsheetCellRange</a>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="firstRow" type="number" optional="false">
+        <en>The index of the first row in the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="firstColumn" type="number" optional="false">
+        <en>The index of the first column in the range</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="lastRow" type="number" optional="false">
+        <en>The index of the last row in the range</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="lastColumn" type="number" optional="false">
+        <en>The index of the last column in the range</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="ig.spreadsheet.SpreadsheetCellRange" isConstructor="true" overloadId="3">
+      <description>
+        <en><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetCellRange.html">SpreadsheetCellRange</a> with the specified A1 style ramge address]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">
+        <en>The address of the cell range using the A1 cell reference mode.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="ig.spreadsheet.SpreadsheetCellRange" isConstructor="true" overloadId="0">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains" overloadId="0">
+      <description>
+        <en>Returns a boolean indicating if the specified cell is within the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
+        <en>The cell to evaluate</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en>Returns true if the cell is within the range; otherwise false.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="contains" overloadId="1">
+      <description>
+        <en>Returns a boolean indicating if the specified range is completely within this range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>The range to evaluate</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en>Returns true if the range is within this range; otherwise false.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="contains" overloadId="2">
+      <description>
+        <en>Returns a boolean indicating if the specified cell is within the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="row" type="number" optional="false">
+        <en>The row to evaluate</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="column" type="number" optional="false">
+        <en>The column to evaluate</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en>Returns true if the cell is within the range; otherwise false.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="equals" overloadId="0">
+      <description>
+        <en><![CDATA[Compares the value of this SheetCellRange instance to the specified <a href="ig.spreadsheet.SpreadsheetCellRange.html">SpreadsheetCellRange</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="other" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en><![CDATA[The instance of the <a href="ig.spreadsheet.SpreadsheetCellRange.html">SpreadsheetCellRange</a> to compare]]></en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en><![CDATA[True if the specified SheetCellRange has the same <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:firstRow">SpreadsheetCellRange.firstRow</a>, <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:lastRow">SpreadsheetCellRange.lastRow</a>, <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:firstColumn">SpreadsheetCellRange.firstColumn</a> and <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:lastColumn">SpreadsheetCellRange.lastColumn</a>; otherwise false.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="equals" overloadId="1">
+      <description>
+        <en><![CDATA[Compares the specified <a href="ig.spreadsheet.SpreadsheetCellRange.html">SpreadsheetCellRange</a> to this instance's values.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        <en>The object to compare to the current instance</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en><![CDATA[True if the object is a SheetCellRange with the same <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:firstRow">SpreadsheetCellRange.firstRow</a>, <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:lastRow">SpreadsheetCellRange.lastRow</a>, <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:firstColumn">SpreadsheetCellRange.firstColumn</a> and <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:lastColumn">SpreadsheetCellRange.lastColumn</a>.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="firstColumn">
+      <description>
+        <en>Returns the index of the first column in the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="firstRow">
+      <description>
+        <en>Returns the index of the first row in the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getHashCode">
+      <description>
+        <en><![CDATA[Returns a hash value for the <a href="ig.spreadsheet.SpreadsheetCellRange.html">SpreadsheetCellRange</a>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">
+        <en>A hash value for the SheetCellRange</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="intersect">
+      <description>
+        <en>Returns a range that represents the common area within the current and specified range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>The range to intersect with.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="ig.spreadsheet.SpreadsheetCellRange">
+        <en><![CDATA[A range that represents the common area between the current and specified range or <a href="ig.spreadsheet.SpreadsheetCellRange.html#options:empty">SpreadsheetCellRange.empty</a> if there is no overlap.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="intersectsWith">
+      <description>
+        <en>Returns a boolean indicating if the current and specified range overlap.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>The range to compare with.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en>Returns true if the ranges have at least 1 row and column in common; otherwise false.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="isEmpty">
+      <description>
+        <en>Returns a boolean indicating if the structure represents a valid range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isSingleCell">
+      <description>
+        <en>Returns a boolean indicating if the range represents a single cell.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="l_op_Equality" isStatic="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="d1" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="d2" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="l_op_Equality_Lifted" isStatic="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="d1" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="d2" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="l_op_Inequality" isStatic="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="d1" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="d2" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="l_op_Inequality_Lifted" isStatic="true">
+      <description>
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="d1" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="d2" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+    </method>
+    <method name="lastColumn">
+      <description>
+        <en>Returns the index of the last column in the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="lastRow">
+      <description>
+        <en>Returns the index of the last row in the range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="op_Equality" isStatic="true">
+      <description>
+        <en><![CDATA[Compares two <a href="ig.spreadsheet.SpreadsheetCellRange.html">SpreadsheetCellRange</a> instances to determine if they are equal]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="d1" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>The first SheetCellRange instance</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="d2" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>The second SheetCellRange instance</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en><![CDATA[True if the objects have the same <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:firstRow">SpreadsheetCellRange.firstRow</a>, <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:lastRow">SpreadsheetCellRange.lastRow</a>, <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:firstColumn">SpreadsheetCellRange.firstColumn</a> and <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:lastColumn">SpreadsheetCellRange.lastColumn</a>; otherwise false.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="op_Inequality" isStatic="true">
+      <description>
+        <en><![CDATA[Compares two <a href="ig.spreadsheet.SpreadsheetCellRange.html">SpreadsheetCellRange</a> instances to determine if they are not equal]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="d1" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>The first SheetCellRange instance</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="d2" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>The second SheetCellRange instance</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="boolean">
+        <en><![CDATA[True if the objects have a different <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:firstRow">SpreadsheetCellRange.firstRow</a>, <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:lastRow">SpreadsheetCellRange.lastRow</a>, <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:firstColumn">SpreadsheetCellRange.firstColumn</a> and/or <a href="ig.spreadsheet.SpreadsheetCellRange.html#methods:lastColumn">SpreadsheetCellRange.lastColumn</a>; otherwise false.]]></en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>
+        <en><![CDATA[Returns a string representation of the <a href="ig.spreadsheet.SpreadsheetCellRange.html">SpreadsheetCellRange</a>]]></en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+        <en>A string representation of the row and column indices.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="toString" overloadId="1">
+      <description>
+        <en>Returns a string representation of the range using the specified mode.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="mode" type="ig.excel.CellReferenceMode" optional="false">
+        <en>An enumeration used to indicate how references are represented</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="string">
+        <en>A string containing the upper left cell if this is a single cell otherwise a string containing the upper left and lower right cells.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+    <method name="union">
+      <description>
+        <en>Returns a range that contains the contains the current and specified range.</en>
+        <ja>
+          <br />
+        </ja>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
+        <en>The range to combine with.</en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <returns returnType="ig.spreadsheet.SpreadsheetCellRange">
+        <en>A range that is large enough to contain the current and specified range.</en>
+        <ja>
+          <br />
+        </ja>
+      </returns>
+    </method>
+  </methods>
+</class>
