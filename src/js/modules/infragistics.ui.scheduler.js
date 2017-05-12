@@ -1056,10 +1056,9 @@
 				.addClass(this.css.body)
 				.appendTo(this.element);
 
-            this._setDefaults();
             this._options.$scheduler = $("<div></div>")
 				.appendTo(this._options.$body)
-				.igSchedulerCore(this.options);
+				.igSchedulerCore(this._setDefaults());
             this._options.$scheduler.one("igschedulercorelayoutupdated", function () {
 
                 // Use this event as equivalent of render one, and becuase it fires multiple times, use 'one' the detach it after the first call.
@@ -1145,46 +1144,51 @@
 					.append("<span>" + $.ig.SchedulerLocale.locale[ value ] + "</span>");
         },
         _setDefaults: function () {
-            var selDate = this.options.selectedDate,
+        	var selDate = this.options.selectedDate,
 				interval = this.options.agendaViewSettings.dateRangeInterval,
 				settings = this.options.monthViewSettings,
-				orientation = this._getSplitOrientation();
+				orientation = this._getSplitOrientation(), 
+				coreOptions;
 
             this.options.viewMode = this.options.viewMode !== null ?
 				this.options.viewMode : this.options.views[0] || "monthView";
 
+            coreOptions = $.extend(true, {}, this.options);
+
             // Fixed options
-            this.options.width = "100%";
-            this.options.height = "100%";
-            this.options.monthViewScrollMode = "paged";
-            this.options.monthViewNameVisibility = "collapsed";
-            this.options.cultureName = this._options.locale;
+            coreOptions.width = "100%";
+            coreOptions.height = "100%";
+            coreOptions.monthViewScrollMode = "paged";
+            coreOptions.monthViewNameVisibility = "collapsed";
+            coreOptions.cultureName = this._options.locale;
 
             // Agenda View Settings
-            this.options.agendaViewMinimumDate = selDate;
-            this.options.agendaViewMaximumDate = new $.ig.Date.prototype.addDays(selDate, interval);
+            coreOptions.agendaViewMinimumDate = selDate;
+            coreOptions.agendaViewMaximumDate = new $.ig.Date.prototype.addDays(selDate, interval);
 
             // Month View Settings
-            this.options.monthViewAgendaVisibility =
+            coreOptions.monthViewAgendaVisibility =
 				settings.isAgendaVisible ? "visible" : "collapsed";
-            this.options.agendaViewAppointmentScope =
+            coreOptions.agendaViewAppointmentScope =
 				settings.agendaVisibilityType;
-            this.options.viewSplitOrientation =
+            coreOptions.viewSplitOrientation =
 				orientation;
-            this.options.monthViewDayContentDisplayMode =
+            coreOptions.monthViewDayContentDisplayMode =
 				(orientation === "vertical") ? "activitySubject" : "squareIndicator";
-            this.options.monthViewHorizontalSeparatorVisibility =
+            coreOptions.monthViewHorizontalSeparatorVisibility =
 				settings.isHorizontalSeparatorVisibile ? "visible" : "collapsed";
-            this.options.monthViewVerticalSeparatorVisibility =
+            coreOptions.monthViewVerticalSeparatorVisibility =
 				settings.isVerticalSeparatorVisibile ? "visible" : "collapsed";
-            this.options.monthViewDayOfWeekHeaderVisibility =
+            coreOptions.monthViewDayOfWeekHeaderVisibility =
 				settings.isWeekdayVisible ? "visible" : "collapsed";
-            this.options.monthViewWeekNumberVisibility =
+            coreOptions.monthViewWeekNumberVisibility =
 				settings.isWeekNumberVisible ? "visible" : "collapsed";
-            this.options.monthViewLeadingDayVisibility =
+            coreOptions.monthViewLeadingDayVisibility =
 				settings.isPreviousMonthShown ? "visible" : "collapsed";
-            this.options.monthViewTrailingDayVisibility =
+            coreOptions.monthViewTrailingDayVisibility =
 				settings.isNextMonthShown ? "visible" : "collapsed";
+
+            return coreOptions;
         },
         _dateRangeButtonText: function (date) {
             var viewMode = this.options.viewMode, pattern;
@@ -1250,7 +1254,7 @@
                     break;
             }
         },
-        _changeTimePeriod: function (date, delta) {
+        _changeTimePeriod: function (delta) {
             var newDate, startAgendaRangeDate, agendaRange, noCancel;
 
             if (this._options.$scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
@@ -1312,8 +1316,7 @@
             });
 
             this._options.$previousButton.on("click", function () {
-            	var date = self._options.$calendar.datepicker("getDate");
-            	self._changeTimePeriod(date, -1);
+            	self._changeTimePeriod(-1);
             });
 
             this._options.$dateRangeButton.on("click", function () {
@@ -1327,8 +1330,7 @@
             });
 
             this._options.$nextButton.on("click", function () {
-            	var date = self._options.$calendar.datepicker("getDate");
-            	self._changeTimePeriod(date, 1);
+            	self._changeTimePeriod(1);
             });
 
             if (this._options.$monthViewButton) {
