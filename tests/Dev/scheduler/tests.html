@@ -9,6 +9,11 @@
     <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
     <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
     <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.toolbarbutton.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.splitbutton.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.colorpicker.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
+    <link type="text/css" href="https://rawgit.com/IgniteUI/ignite-ui/master/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
     <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.scheduler.css" rel="stylesheet" />
 
     <link type="text/css" href="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
@@ -22,8 +27,10 @@
     <!-- util -->
     <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
     <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
-    <link type="text/css" href="https://rawgit.com/IgniteUI/ignite-ui/master/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
     <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
+
+    <script src="../../../Source/ClientUI/js/modules/i18n/regional/infragistics.ui.regional-en.js"></script>
 
     <!-- ext -->
     <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ext_core.js"></script>
@@ -46,7 +53,7 @@
     <!-- Test data -->
     <script src="scheduler.js.sample.testdata.js"></script>
 
-    <!-- scheduler, popover, editors, notifier -->
+    <!-- scheduler, popover, editors, notifier, valifdator, combo, shared -->
     <script src="../../../Source/ClientUI/js/modules/infragistics.scheduler.core.js"></script>
     <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.scheduler.core-en.js"></script>
     <script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.js"></script>
@@ -55,10 +62,16 @@
     <script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.core.js"></script>
     <script src="../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
     <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
     <script src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
     <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
     <script src="../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
     <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.shared-en.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.combo.js"></script>
+    <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.combo-en.js"></script>
 
 
     <!--The control source is instrumented and used by the Istnabul to generated code coverage.
@@ -83,6 +96,9 @@
 	</div>
 	<div id="testBedContainer" style="float:left;overflow:auto;padding:20px;position:absolute;width:1000px; height:100%">
 		<div id="scheduler"></div>
+        <table id="tableScheduler"></table>
+        <div id="monthView"></div>
+        <div id="switchMonths"></div>
 	</div>
 	<script type="text/javascript">
 		//  Total number of appointments that will be generated
@@ -101,12 +117,179 @@
 
 			function loadTestbeds() {
 				//  Generate test data
-				var today = $.ig.Date.prototype.today();
-				var firstOfThisMonth = $.ig.Date.prototype.fromValues(today.getFullYear(), $.ig.Date.prototype.getMonth(today), 1, 0, 0, 0, 0);
-				var min = $.ig.Date.prototype.addMonths(firstOfThisMonth, monthsToSpanInPast * -1);
-				var max = $.ig.Date.prototype.addMonths(firstOfThisMonth, monthsToSpanInFuture + 1);
+			//	var today = $.ig.Date.prototype.today();
+			//	var firstOfThisMonth = $.ig.Date.prototype.fromValues(today.getFullYear(), $.ig.Date.prototype.getMonth(today), 1, 0, 0, 0, 0);
+			//	var min = $.ig.Date.prototype.addMonths(firstOfThisMonth, monthsToSpanInPast * -1);
+			//	var max = $.ig.Date.prototype.addMonths(firstOfThisMonth, monthsToSpanInFuture + 1);
 
 			//	var ds = $.ig.DataSourceFactory.prototype.create1(min, max, appointmentCount, resourceCount);
+				var appointments = new $.ig.DataSource({
+				    primaryKey: "id",
+				    dataSource: [
+                        {
+                            "resourceId": "grape",
+                            "id": "ID_1",
+                            "start": new Date("2017-04-08T11:00:00.000Z"),
+                            "end": new Date("2017-04-08T12:00:00.000Z"),
+                            "subject": "tusktorgjs",
+                            "location": null,
+                            "description":
+                                "tvwgonioibinroxormobyngccpcxbriueybijbbwnvjgfusawqorsnlutmlfrvroihdlxrpmfwxskgtkjxmklkxlrxoebptouuub"
+                        }, {
+                            "resourceId": "lime",
+                            "id": "ID_5",
+                            "start": new Date("2017-04-24T12:45:00.000Z"),
+                            "end": new Date("2017-04-24T14:45:00.000Z"),
+                            "subject": "bsjdpaxsbq",
+                            "location": null,
+                            "description":
+                                "bbdpwlceigmxaebveufvonhmsdfmltnrsfhxjkqkpxudqnwbibexfvtdqkytmautrveiqqiunhvjrsggxqfmaomfvbnsbwqgapgy"
+                        }, {
+                            "resourceId": "fuchsia",
+                            "id": "ID_8",
+                            "start": new Date("2017-04-30T11:00:00.000Z"),
+                            "end": new Date("2017-04-30T12:00:00.000Z"),
+                            "subject": "fuchsia",
+                            "location": null,
+                            "description":
+                                "coxhtrvlutcsxneqrdvsrkiinwinfbkmjeaxwbldxbpmhfoauxscdufuirhtlwsowgtkicmuvhdwyvgutuafuxbotimkgcwpfjlo"
+                        }, {
+                            "resourceId": "sunflower",
+                            "id": "ID_15",
+                            "start": new Date("2017-04-10T05:45:00.000Z"),
+                            "end": new Date("2017-04-10T06:15:00.000Z"),
+                            "subject": "ogljkqnlcd",
+                            "location": null,
+                            "description":
+                                "hjmgkjqhjlimtenhprufcshoycroiapifekbotokxjbrjmwbxbvqmrvqcimmsnrrsdweqadnqodnpcckpxbdonliodkjpdyxsxot"
+                        }, {
+                            "resourceId": "pumpkin",
+                            "id": "ID_16",
+                            "start": new Date("2017-04-03T12:45:00.000Z"),
+                            "end": new Date("2017-04-03T13:45:00.000Z"),
+                            "subject": "csgdsswfwi",
+                            "location": null,
+                            "description":
+                                "fcdrpuyesebxpssugpkmdhgqcindaqliqjablmbbgjnisilvgtvnwwpuvslsddgvjavrdqwirlpulhgejudpwbbllkpwwnxhygwi"
+                        }, {
+                            "resourceId": "teal",
+                            "id": "ID_17",
+                            "start": new Date("2017-04-14T07:45:00.000Z"),
+                            "end": new Date("2017-04-15T07:45:00.000Z"),
+                            "subject": "fxlrjbherw",
+                            "location": null,
+                            "description":
+                                "lmugicngukpsjiwrwvhggotguhovnhesqqgirpvojxgehpxgoxdrctjhgdmviituxfxwwkglbwkmpclfatvrpxdxmxadfxcyujif"
+                        }, {
+                            "resourceId": "leafy",
+                            "id": "ID_19",
+                            "start": new Date("2017-04-09T11:45:00.000Z"),
+                            "end": new Date("2017-04-10T11:45:00.000Z"),
+                            "subject": "lxnukfkwjf",
+                            "location": null,
+                            "description":
+                                "mqtcwdiluhnhvbsydtfmkpdbhvtiohvqsyrargrfahjdodhdwmoeilarcxhmyjqqbmddtijenygbffpcuuquqilfnkkvwwupucmm"
+                        }, {
+                            "resourceId": "indigo",
+                            "id": "ID_21",
+                            "start": new Date("2017-04-25T13:15:00.000Z"),
+                            "end": new Date("2017-04-27T13:15:00.000Z"),
+                            "subject": "fxyceiwyuf",
+                            "location": null,
+                            "description":
+                                "imdkkqfuyrgftxnvofntjvxlrnlywijkggxovqjtnbyqxuavwaqimdytbmbkrsncwyxwuwwrgugjwjmmtxtgyhlysjqfcfncvqce"
+                        }, {
+                            "resourceId": "skye",
+                            "id": "ID_27",
+                            "start": new Date("2017-04-19T09:45:00.000Z"),
+                            "end": new Date("2017-04-19T09:55:00.000Z"),
+                            "subject": "nqknxsbihk",
+                            "location": null,
+                            "description":
+                                "qokcmrrdhnmbfijsocwiafpwertkuhsoostqxpwipygardbwwlapfuwcxkummuwgfetxkhsrsgnbkrahxgpyfiwssdlxnncjjowg"
+                        }, {
+                            "resourceId": "strawberry",
+                            "id": "ID_29",
+                            "start": new Date("2017-04-04T08:00:00.000Z"),
+                            "end": new Date("2017-04-04T08:30:00.000Z"),
+                            "subject": "hqvplmdnmw",
+                            "location": null,
+                            "description":
+                                "todgwydkejcekwnsuotkhnmsivwtxsotbsduaeicorobgexjlhehcohvaisvmnpsmixvuippqjfudbjrdneyvfjomusykfsfvsct"
+                        }, {
+                            "resourceId": "chocolate",
+                            "id": "ID_33",
+                            "start": new Date("2017-04-02T06:45:00.000Z"),
+                            "end": new Date("2017-04-03T06:45:00.000Z"),
+                            "subject": "njljlwwvcc",
+                            "location": null,
+                            "description":
+                                "tjyytrfvojdebpiflpgyqvevwebmvduocxwtfhbogduhpmeflgpyuhshylfgxjyfdtvwdmpdgvqkqyiqppvhadeokgjxnmunwlrs"
+                        }, {
+                            "resourceId": "resource-12",
+                            "id": "ID_36",
+                            "start": new Date("2017-04-26T13:45:00.000Z"),
+                            "end": new Date("2017-04-26T21:45:00.000Z"),
+                            "subject": "gdvqgwlgmf",
+                            "location": null,
+                            "description":
+                                "xtpvkqmlqsgjlrhlgmmoujmbonnxwduvmjxltempeianwoqpsmbspegsyyubcelprepeqskxwirqnttpjltpxrummbuonrnrfmew"
+                        }
+				    ]
+				});
+
+				resources = [
+                    {
+                        id: "grape",
+                        displayName: "Grape",
+                        colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.grape
+                    },
+                    {
+                        id: "lime",
+                        displayName: "Lime"
+                    },
+                    {
+                        id: "fuchsia",
+                        displayName: "Fuchsia"
+                    },
+                    {
+                        id: "sunflower",
+                        displayName: "Sunflower"
+                    },
+                    {
+                        id: "pumpkin",
+                        displayName: "Pumpkin"
+                    },
+                    {
+                        id: "teal",
+                        displayName: "Teal"
+                    },
+                    {
+                        id: "leafy",
+                        displayName: "Leafy"
+                    },
+                    {
+                        id: "indigo",
+                        displayName: "Indigo"
+                    },
+                    {
+                        id: "skye",
+                        displayName: "Skye"
+                    },
+                    {
+                        id: "strawberry",
+                        displayName: "Strawberry"
+                    },
+                    {
+                        id: "chocolate",
+                        displayName: "Chocolate"
+                    }
+				];
+
+				appointments.dataBind();
+				scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
+				scheduleListDataSource.resourceItemsSource(resources);
+				scheduleListDataSource.appointmentItemsSource(appointments);
 
 				ds2 = new $.ig.DataSource({
 				    primaryKey: "id",
@@ -219,12 +402,12 @@
 				});
 
 				$("#scheduler").igScheduler({
-					height: "500px",
-					width: "700px",
+					height: "800px",
+					width: "100px",
 					views: ["month", "agenda"],
 					viewMode: "monthView",
-					dataSource: ds2,
-				//	selectedDate: new Date(2017, 3, 20),
+					dataSource: scheduleListDataSource,
+					selectedDate: new Date(2017, 3, 15),
 					agendaViewSettings: {
 						// dateRangeInterval: 3
 					},
@@ -240,9 +423,76 @@
 						showNextMonthDays: true //monthViewTrai
 					},
 					viewChanging: function () {
-						//return false;
+					    //return false;
+					},
+					appointmentDialogOpening: function (evt, ui) {
+					    //console.log("appointment dialog opening, is appointment new :" + ui.isAppointmentNew);
+					    //return false;
+					},
+					appointmentDialogOpened: function (evt, ui) {
+					    //console.log("appointment dialog opened, is appointment new :" + ui.isAppointmentNew);
+					},
+					appointmentDialogClosing: function (evt, ui) {
+					    //console.log("appointment dialog closing, is appointment new :" + ui.isAppointmentNew);
+					    //return false;
+					},
+					appointmentDialogClosed: function (evt, ui) {
+					    //console.log("appointment dialog closed, is appointment new :" + ui.isAppointmentNew);
+					},
+					appointmentCreating: function (evt, ui) {
+					    //console.log("appointment creating");
+					    //console.log(ui.appointment);
+					    //return false;
+					},
+					appointmentCreated: function (evt, ui) {
+					    //console.log("appointment created");
+					    //console.log(ui.appointment);
+					},
+					appointmentDeleting: function (evt, ui) {
+					    //console.log("appointment deleting");
+					    //console.log(ui.appointment);
+					    //return false;
+					},
+					appointmentDeleted: function (evt, ui) {
+					    //console.log("appointment deleted");
+					    //console.log(ui.appointmentId);
+					},
+					appointmentEditing: function (evt, ui) {
+					    //console.log("appointment editing");
+					    //console.log(ui.appointment);
+					    //console.log(ui.newAppointment);
+					},
+					appointmentEdited: function (evt, ui) {
+					    //console.log("appointment edited");
+					    //console.log(ui.appointment);
 					}
 				});
+
+				$("#switchMonths").igScheduler({
+				    height: "800px",
+				    width: "800px",
+				    views: ["month", "agenda"],
+				    viewMode: "monthView",
+				    dataSource: scheduleListDataSource,
+				});
+
+				//$("#monthView").igScheduler({
+				//    height: "800px",
+				//    width: "1700px",
+				//    views: ["month"],
+				//    viewMode: "monthView",
+				//    dataSource: scheduleListDataSource,
+				//    selectedDate: new Date(2017, 3, 15),
+				//});
+
+				//$("#tableScheduler").igScheduler({
+				//    height: "800px",
+				//    width: "1700px",
+				//    views: ["agenda"],
+				//    viewMode: "monthView",
+				//    dataSource: scheduleListDataSource,
+				//    selectedDate: new Date(2017, 3, 15),
+				//});
 			}
 
 			initialized = false;
@@ -265,9 +515,21 @@
 				ok($schedulcheMalkoSladkoUhh.data("igScheduler") !== undefined, "Scheduler is not initialized");
 			});
 
+			var testId = "Init in month view"
+			test(testId, 1, function () {
+			    var $schedulcheMalkoSladkoUhh = $("#monthView");
+			    ok($schedulcheMalkoSladkoUhh.data("igScheduler") !== undefined, "Scheduler is not initialized properly");
+			});
+
+			var testId = 'Init in table in agenda view';
+			test(testId, 1, function () {
+			    var $schedulcheMalkoSladkoUhh = $("#tableScheduler");
+			    ok($schedulcheMalkoSladkoUhh.data("igScheduler") !== undefined, "Scheduler is not initialized properly");
+			});
+
 			var testId = 'Setters';
 			test(testId, 5, function () {
-				var $schedulcheMalkoSladkoUhh = $("#scheduler");
+			    var $schedulcheMalkoSladkoUhh = $("#scheduler");
 
 				$schedulcheMalkoSladkoUhh.igScheduler("option", "selectedDate", new Date(2017, 4, 25));
 				date = $schedulcheMalkoSladkoUhh.igScheduler("option", "selectedDate");
@@ -290,6 +552,39 @@
 				$schedulcheMalkoSladkoUhh.igScheduler("option", "monthViewSettings", monthSettings);
 				monthSettings = $schedulcheMalkoSladkoUhh.igScheduler("option", "monthViewSettings");
 				ok(!(monthSettings.isHorizontalSeparatorVisibile || monthSettings.isVerticalSeparatorVisibile || monthSettings.isPreviousMonthShown || monthSettings.isNextMonthShown), "Options not updated");
+			});
+
+			var testId = 'Switch between views';
+			test(testId, 3, function () {
+			    var $schedulcheMalkoSladkoUhh = $("#scheduler");
+			    equal($schedulcheMalkoSladkoUhh.data().igScheduler.options.viewMode, "monthView", "Month view is not current view");
+
+			    $schedulcheMalkoSladkoUhh.igScheduler("option", "viewMode", "agendaView");
+			    equal($schedulcheMalkoSladkoUhh.data().igScheduler.options.viewMode, "agendaView", "Agenda view is not current view");
+
+			    $schedulcheMalkoSladkoUhh.igScheduler("option", "viewMode", "monthView");
+			    equal($schedulcheMalkoSladkoUhh.data().igScheduler.options.viewMode, "monthView", "Month view is not current view");
+
+			});
+
+			var testId = 'Switch months';
+			test(testId, 26, function () {
+			    var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+			    var $schedulcheMalkoSladkoUhh = $("#switchMonths");
+			    var today = new Date();
+			    equal($schedulcheMalkoSladkoUhh.igScheduler("option", "selectedDate").getDate(), today.getDate(), "Correct date is selected");
+			    equal($schedulcheMalkoSladkoUhh.igScheduler("option", "selectedDate").getMonth(), today.getMonth(), "Correct month is selected");
+
+			    for (var i = 0; i < 12; i++) {
+			        newDate = today;
+			        newDate.setMonth(today.getMonth() + i);
+			        $schedulcheMalkoSladkoUhh.data().igScheduler._selectDate(newDate);
+			        equal($schedulcheMalkoSladkoUhh.igScheduler("option", "selectedDate"), newDate, "Next month date is selected");
+			        equal($schedulcheMalkoSladkoUhh.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Next month date is selected");
+			        equal($($schedulcheMalkoSladkoUhh.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected has the corrected css class applied");
+			        
+			    }
+
 			});
 
 			var testId = "Destroy";
