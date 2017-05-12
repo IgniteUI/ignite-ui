@@ -40,7 +40,7 @@
 		        deleteAppointmentDialogConfirmation: "この予定を削除しますか？",
 		        deleteAppointmentDialogDeleteButtonLabel: "削除",
 		        deleteAppointmentDialogCancelButtonLabel: "キャンセル",
-		        appointmentDialogResourceLabel: "Resource",
+		        appointmentDialogResourceLabel: "リソース",
 		        invalidIntervalErrorMessage: "終了日付が開始日付より前です。"
         	}
         };
