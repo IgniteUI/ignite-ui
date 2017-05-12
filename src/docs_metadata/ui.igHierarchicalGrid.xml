@@ -1211,7 +1211,7 @@
           </choices>
           <description>
             <en>This option is applicable only for columns with <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.dataType" target="_blank">dataType</a>]]> of object. Reference to a function, or the name of the function, that will be used for complex data extraction from the data records, whose return value will be used for all data operations associated with this column and will be displayed as cell value. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columns-and-layout#defining-mapper" target="_blank">Here you can find more examples of how to setup a column mapper</a>]]>.</en>
-            <ja>このオプションは、object の <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.dataType" target="_blank">dataType</a>]]> の列のみ適用できます。データレコードからの複雑なデータ抽出に使用される関数への参照、または関数の名前。戻り値はこの列に関連付けられたすべてのデータ操作に使用され、セル値として表示されます。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#defining-mapper" target="_blank">ここは列マッパー構成のその他の例です。</a>]]></ja>
+            <ja>このオプションは、object の <![CDATA[<a href="ui.ighierarchicalgrid#options:columns.dataType" target="_blank">dataType</a>]]> の列のみ適用できます。データレコードからの複雑なデータ抽出に使用される関数への参照、または関数の名前。戻り値はこの列に関連付けられたすべてのデータ操作に使用され、セル値として表示されます。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#defining-mapper" target="_blank">列マッパー構成のその他の例はここを参照してください。</a>]]></ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -1259,7 +1259,7 @@
         <option name="rowIndex" type="number" defValue="null">
           <description>
             <en>Specifies the row index of the cell in a Multi-Row Layout configuration. All columns must have this property set for the multi-row-layout mode to be enabled. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-multirowlayout" target="_blank">Here you can find more about the Multi-Row Layout feature</a>]]>.</en>
-            <ja>複数行レイアウト構成でセルの行インデックスを指定します。複数行レイアウト モードを有効にするには、すべての列にこのプロパティを設定する必要があります。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">ここは複数行レイアウト機能の詳細です。</a>]]></ja>
+            <ja>複数行レイアウト構成でセルの行インデックスを指定します。複数行レイアウト モードを有効にするには、すべての列にこのプロパティを設定する必要があります。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">複数行レイアウト機能の詳細はここを参照してください。</a>]]></ja>
           </description>
           <codeSamples><![CDATA[ 
 						//Initialize
@@ -1310,7 +1310,7 @@
         <option name="template" type="string" defValue="null">
           <description>
             <en>Sets a template for an individual column. the contents of the template should be the HTML markup that goes inside the table cell, or the entire table cell markup. <![CDATA[<a href="http://www.igniteui.com/help/creating-a-basic-column-template-in-the-iggrid" target="_blank">Here&apos;s an example of creating a basic column template</a>]]>.</en>
-            <ja>個々の列のテンプレートを設定します。テンプレートのコンテンツは、テーブル セル内に入る HTML マークアップまたはテーブル セル マークアップ全体でなければなりません。<![CDATA[<a href="http://jp.igniteui.com/help/creating-a-basic-column-template-in-the-iggrid" target="_blank">ここは基本列テンプレートの作成の例です。</a>]]></ja>
+            <ja>個々の列のテンプレートを設定します。テンプレートのコンテンツは、テーブル セル内に入る HTML マークアップまたはテーブル セル マークアップ全体でなければなりません。<![CDATA[<a href="http://jp.igniteui.com/help/creating-a-basic-column-template-in-the-iggrid" target="_blank">基本列テンプレートの例はここを参照してください。</a>]]></ja>
           </description>
           <codeSamples><![CDATA[ 
 						// Initialize
@@ -1781,7 +1781,7 @@
       </choices>
       <description>
         <en>This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">Here you can find more info about setting igGrid height</a>]]>.</en>
-        <ja>これは、データ行のあるスクロール コンテナー、ヘッダー、フッター、フィルター行など (もしあれば)、すべての UI 要素を含むグリッドの合計の高さです。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">ここは igGrid の高さの設定に関する詳細です。</a>]]></ja>
+        <ja>これは、データ行のあるスクロール コンテナー、ヘッダー、フッター、フィルター行など (もしあれば)、すべての UI 要素を含むグリッドの合計の高さです。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">igGrid の高さの設定についてはここを参照してください。</a>]]></ja>
       </description>
       <codeSamples>
         <![CDATA[ 
