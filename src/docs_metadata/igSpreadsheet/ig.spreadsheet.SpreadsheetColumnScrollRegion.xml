@@ -12,7 +12,14 @@
       </relatedTopics>
     </en>
     <ja>
-      <br />
+      <description><![CDATA[Represents one or more <a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> instances in a vertical column]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
     </ja>
   </overview>
   <dependencies>

@@ -12,7 +12,14 @@
       </relatedTopics>
     </en>
     <ja>
-      <br />
+      <description />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
     </ja>
   </overview>
   <dependencies>
@@ -38,27 +45,24 @@
     <method name="cell">
       <description>
         <en>Returns the cell associated with the point.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Returns the cell associated with the point.</ja>
       </description>
       <remarks>
         <en><![CDATA[<p class="note">Note: This cell is the actual row and column indexes that are associated with the point. The actual cell 
     at those offsets may be a merged cell and this cell may not represent the upper left of the merged cell. To see if there is 
     a merged cell then one could use the <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedMergedCellsRegion">WorksheetRow.getCellAssociatedMergedCellsRegion</a> method of the associated 
     row of the activeWorksheet.</p>]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[<p class="note">Note: This cell is the actual row and column indexes that are associated with the point. The actual cell 
+    at those offsets may be a merged cell and this cell may not represent the upper left of the merged cell. To see if there is 
+    a merged cell then one could use the <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedMergedCellsRegion">WorksheetRow.getCellAssociatedMergedCellsRegion</a> method of the associated 
+    row of the activeWorksheet.</p>]]></ja>
       </remarks>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="pane">
       <description>
         <en>Returns the pane associated with the specified point.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Returns the pane associated with the specified point.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>

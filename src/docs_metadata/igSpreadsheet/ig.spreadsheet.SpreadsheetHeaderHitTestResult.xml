@@ -12,7 +12,14 @@
       </relatedTopics>
     </en>
     <ja>
-      <br />
+      <description />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
     </ja>
   </overview>
   <dependencies>
@@ -38,24 +45,21 @@
     <method name="index">
       <description>
         <en>Returns the index of the row or column header associated with the point.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Returns the index of the row or column header associated with the point.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="scrollRegion">
       <description>
         <en>Returns the scroll region of the row or column header associated with the specified point.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Returns the scroll region of the row or column header associated with the specified point.</ja>
       </description>
       <remarks>
         <en><![CDATA[<p class="body">This property will return either a <a href="ig.spreadsheet.SpreadsheetRowScrollRegion.html">SpreadsheetRowScrollRegion</a> if this is a row header or a 
     <a href="ig.spreadsheet.SpreadsheetColumnScrollRegion.html">SpreadsheetColumnScrollRegion</a> if this is a column header.</p>]]></en>
         <ja>
-          <br />
+          <![CDATA[<p class="body">This property will return either a <a href="ig.spreadsheet.SpreadsheetRowScrollRegion.html">SpreadsheetRowScrollRegion</a> if this is a row header or a 
+    <a href="ig.spreadsheet.SpreadsheetColumnScrollRegion.html">SpreadsheetColumnScrollRegion</a> if this is a column header.</p>]]>
         </ja>
       </remarks>
       <codeSamples><![CDATA[ ]]></codeSamples>

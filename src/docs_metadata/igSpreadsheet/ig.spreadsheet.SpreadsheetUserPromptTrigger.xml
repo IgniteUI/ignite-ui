@@ -12,7 +12,14 @@
       </relatedTopics>
     </en>
     <ja>
-      <br />
+      <description>Identifies the action that led to the prompt being displayed.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
     </ja>
   </overview>
   <dependencies>
@@ -37,252 +44,196 @@
     <option name="changePartOfDataTable" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="25">
       <description>
         <en>Changes cannot be made to only a portion of the data table.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Changes cannot be made to only a portion of the data table.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="clearCellContentError" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="0">
       <description>
         <en>An error occurred while clearing the contents of the selected cells.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>An error occurred while clearing the contents of the selected cells.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="conflictingWorksheetName" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="4">
       <description>
         <en>The name entered during an in-place edit/rename of a Worksheet Name conflicts with the name of an existing Worksheet.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The name entered during an in-place edit/rename of a Worksheet Name conflicts with the name of an existing Worksheet.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="copyInvalidRanges" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="17">
       <description>
         <en>The selection is invalid for a copy operation. If there are multiple ranges then the items must have the same start and end row or start and end column without overlapping and without leaving any gaps.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The selection is invalid for a copy operation. If there are multiple ranges then the items must have the same start and end row or start and end column without overlapping and without leaving any gaps.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="deletingLockedColumnCells" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="26">
       <description>
         <en>One or more cells are locked within the columns that are being deleted.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>One or more cells are locked within the columns that are being deleted.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="deletingLockedRowCells" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="27">
       <description>
         <en>One or more cells are locked within the rows that are being deleted.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>One or more cells are locked within the rows that are being deleted.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="deletingWorksheets" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="5">
       <description>
         <en>One or more worksheets are being deleted which may result in loss of data.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>One or more worksheets are being deleted which may result in loss of data.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="editError" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="2">
       <description>
         <en>An error occurred while attempting to update the active cell or selected cells while exiting edit mode.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>An error occurred while attempting to update the active cell or selected cells while exiting edit mode.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="formulaParseError" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="1">
       <description>
         <en>An error occurred while parsing the formula entered while in edit mode.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>An error occurred while parsing the formula entered while in edit mode.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="general" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="18">
       <description>
         <en>An error occurred during some operation other than the ones relating to the other members of this enum.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>An error occurred during some operation other than the ones relating to the other members of this enum.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="intersectsMergedCells" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="16">
       <description>
         <en>The target range(s) intersect with but does not contain one or more merged cells.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The target range(s) intersect with but does not contain one or more merged cells.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="invalidArrayFormulaLockedState" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="24">
       <description>
         <en>The Locked state of the target cells for an array formula are not consistent.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The Locked state of the target cells for an array formula are not consistent.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="invalidCommandForMixedCellSelections" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="8">
       <description>
         <en>A command was being invoked that isn't valid when there are a combination of rows or columns and cells selected.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>A command was being invoked that isn't valid when there are a combination of rows or columns and cells selected.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="invalidCommandForMultipleSelections" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="7">
       <description>
         <en>A command was being invoked that isn't valid when there is more than one selected cell ranges.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>A command was being invoked that isn't valid when there is more than one selected cell ranges.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="invalidCommandForOverlappingSelections" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="6">
       <description>
         <en>A command was being invoked that isn't valid when there are selected cell ranges that overlap.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>A command was being invoked that isn't valid when there are selected cell ranges that overlap.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="invalidHyperlinkAddress" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="20">
       <description>
         <en>An error occurred while trying to navigate to the target address of a hyperlink.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>An error occurred while trying to navigate to the target address of a hyperlink.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="invalidHyperlinkReference" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="21">
       <description>
         <en>The hyperlink is a reference to a location within the workbook but that location is not a location that currently exists.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The hyperlink is a reference to a location within the workbook but that location is not a location that currently exists.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="invalidNameBoxValue" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="9">
       <description>
         <en>A value was entered into the name box of the formula bar that did not represent the address to navigate to nor a valid name to use for the selection.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>A value was entered into the name box of the formula bar that did not represent the address to navigate to nor a valid name to use for the selection.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="invalidProtectedWorksheetChange" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="22">
       <description>
         <en>The operation being performed involves one or more cells that are locked in a protected Worksheet.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The operation being performed involves one or more cells that are locked in a protected Worksheet.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="invalidWorksheetName" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="3">
       <description>
         <en>The name entered during an in-place edit/rename of a Worksheet Name violates the constraints.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The name entered during an in-place edit/rename of a Worksheet Name violates the constraints.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="noSingleAllowedEditRange" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="23">
       <description>
         <en>The operation being performed involves one or more cells that are locked but not all the locked cells can be unlocked by a single range or not all required ranges were unlocked when the editRangePasswordNeeded event was invoked.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The operation being performed involves one or more cells that are locked but not all the locked cells can be unlocked by a single range or not all required ranges were unlocked when the editRangePasswordNeeded event was invoked.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="pasteCellRangeSize" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="10">
       <description>
         <en>The source area and target areas of the paste operation do have have the same size.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The source area and target areas of the paste operation do have have the same size.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="pasteError" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="14">
       <description>
         <en>An unspecified error occurred during a paste operation.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>An unspecified error occurred during a paste operation.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="pasteIntersectsMergedCells" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="15">
       <description>
         <en>The target range(s) intersect with but does not contain one or more merged cells.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The target range(s) intersect with but does not contain one or more merged cells.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="pasteInvalidSheetCount" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="13">
       <description>
         <en>The number of selected sheets in the target workbook is not an integral multiple of the number of selected sheets in the source workbook.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The number of selected sheets in the target workbook is not an integral multiple of the number of selected sheets in the source workbook.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="pasteInvalidSourceRanges" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="12">
       <description>
         <en>The selection in the source is invalid. Either it is empty/unset or there are multiple cell ranges in the source that do not form a valid copy selection. There must be at least 1 cell range selected and all items must have the same start and end row or start and end column without overlapping and without leaving any gaps.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The selection in the source is invalid. Either it is empty/unset or there are multiple cell ranges in the source that do not form a valid copy selection. There must be at least 1 cell range selected and all items must have the same start and end row or start and end column without overlapping and without leaving any gaps.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="pasteMultipleSourceAndTargetRanges" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="11">
       <description>
         <en>There are multiple cell ranges in the source and target sheets.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>There are multiple cell ranges in the source and target sheets.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="tableChangeWithMultipleSelectedSheets" type="ig.spreadsheet.SpreadsheetUserPromptTrigger" isStatic="true" defValue="19">
       <description>
         <en>The operation cannot be performed when there are multiple sheets selected and the change would affect a table in one of the worksheets.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>The operation cannot be performed when there are multiple sheets selected and the change would affect a table in one of the worksheets.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>

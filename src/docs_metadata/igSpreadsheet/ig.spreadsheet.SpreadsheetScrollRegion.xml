@@ -12,7 +12,14 @@
       </relatedTopics>
     </en>
     <ja>
-      <br />
+      <description><![CDATA[Base class for the object that represents a row or column of <a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> instances.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <relatedSamples>
+        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      </relatedSamples>
+      <relatedTopics>
+        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      </relatedTopics>
     </ja>
   </overview>
   <dependencies>
@@ -38,45 +45,35 @@
     <method name="ig.spreadsheet.SpreadsheetScrollRegion" isConstructor="true">
       <description>
         <en><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetScrollRegion.html">SpreadsheetScrollRegion</a>]]></en>
-        <ja>
-          <br />
-        </ja>
+        <ja><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetScrollRegion.html">SpreadsheetScrollRegion</a>]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="actualExtent">
       <description>
         <en>Returns the actual displayed width or height of the area.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Returns the actual displayed width or height of the area.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="endIndex">
       <description>
         <en>Returns the index of the last visible item including partially visible.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Returns the index of the last visible item including partially visible.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="isFrozen">
       <description>
         <en>Returns a boolean indicating if the area supports scrolling.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Returns a boolean indicating if the area supports scrolling.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="startIndex">
       <description>
         <en>Returns the index of the first visible item.</en>
-        <ja>
-          <br />
-        </ja>
+        <ja>Returns the index of the first visible item.</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
