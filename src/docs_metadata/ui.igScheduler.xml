@@ -2,14 +2,83 @@
 <widget name="ui.igScheduler" version="17.1.20171.808">
   <overview>
     <en>
-      <description />
-      <screenshot src="" />
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>
+        <![CDATA[
+        <p>The igScheduler control provides a common scheduling solution for presenting and managing time periods and the associated activities.</p>
+        <p>The following code snippet demonstrates how to initialize the igScheduler control.</p>
+        <a href="http://www.igniteui.com/help/igscheduler-overview" target="_blank">Click here for more information
+        on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igScheduler control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]>
+      </description>
+      <screenshot src="images/igScheduler.png" />
+      <codeSamples>
+        <![CDATA[
+        <!doctype html>
+          <html>
+          <head>
+          <!-- Infragistics Combined CSS -->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+          <!-- jQuery Core -->
+          <script src="js/modernizr.min.js"></script>
+          <script src="js/jquery.min.js"></script>
+          <!-- jQuery UI -->
+          <script src="js/jquery-ui.min.js" type="text/javascript"></script>
+          <!-- Infragistics Scripts -->
+          <script src="igniteui/js/infragistics.loader.js" type="text/javascript"></script>
+			    <script src="data-files/scheduler-data.js" type="text/javascript"></script>
+          <script type="text/javascript">
+     	          $.ig.loader({
+                    scriptPath: "../../igniteui/js/",
+                    cssPath: "../../igniteui/css/",
+                    resources: "igScheduler"
+                });
+
+                $.ig.loader(function () {
+                    var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource(),
+                          appointmentsDS = new $.ig.DataSource({
+                              primaryKey: "id",
+                              dataSource: appointments
+                          });
+
+                    appointmentsDS.dataBind();
+
+                    scheduleListDataSource.resourceItemsSource(resources);
+                    scheduleListDataSource.appointmentItemsSource(appointmentsDS);
+
+                    $("#scheduler").igScheduler({
+                        height: "550px",
+                        width: "100%",
+                        agendaViewSettings: {
+                            dateRangeInterval: 10
+                        },
+                        views: ["agendaView"],
+                        selectedDate: today,
+                        dataSource: scheduleListDataSource
+                    });
+                });
+          </script>
+          </head>
+          <body>
+              <div id="scheduler"></div>
+          </body>
+          </html>
+      ]]>
+      </codeSamples>
       <relatedSamples>
-        <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+        <link title="Overview" src="http://www.igniteui.com/scheduler/overview" />
+        <link title="Subject indicators" src="http://www.igniteui.com/scheduler/subject-indicators" />
+        <link title="Appointment indicators" src="http://www.igniteui.com/scheduler/appointment-indicators" />
+        <link title="Agenda View" src="http://www.igniteui.com/scheduler/agenda-view" />
       </relatedSamples>
       <relatedTopics>
-        <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+        <link title="igScheduler Overview" src="http://www.igniteui.com/help/igscheduler-landing" />
+        <link title="Adding igScheduler" src="http://www.igniteui.com/help/igscheduler-adding-igscheduler" />
+        <link title="Configuring igScheduler" src="http://www.igniteui.com/help/igscheduler-configuring" />
+        <link title="Styling and Theming" src="http://www.igniteui.com/help/igscheduler-using-themes" />
+        <link title="Known issues and limitations" src="http://www.igniteui.com/help/igscheduler-known-limitations" />
+        <link title="igScheduler Accsessibility Compliance" src="http://www.igniteui.com/help/igscheduler-accessibility-compliance" />
       </relatedTopics>
     </en>
     <ja>
