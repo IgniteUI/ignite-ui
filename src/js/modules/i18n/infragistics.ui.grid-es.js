@@ -235,7 +235,7 @@ if (!$.ig.Grid) {
 
 		locale: {
 			selectionNotLoaded: "igGridSelection no se ha inicializado. Para evitar recibir este mensaje de error, habilite la función de Selección para la cuadrícula o bien establezca la propiedad requireSelection de la función Selectores de Filas como Falso.",
-			columnVirtualizationEnabled: "igGridRowSelectors no se admite cuando la virtualización de columnas está habilitada. Para evitar recibir este mensaje de error, habilite solo la virtualización de filas mediante la activación de la propiedad 'rowVirtualization' de la cuadrícula o la modificación del modo de virtualización a 'continuous'.",
+			columnVirtualizationEnabled: "igGridRowSelectors no se admite cuando la virtualización de columnas está habilitada. Utilice rowVirtualization o ajuste el virtualizationMode a 'continuous'.",
 			selectedRecordsText: "Ha seleccionado los registros ${checked}.",
 			deselectedRecordsText: "Ha anulado la selección de los registros ${unchecked}.",
 			selectAllText: "Seleccionar todos los registros ${totalRecordsCount}",

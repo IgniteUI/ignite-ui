@@ -235,7 +235,7 @@
 
 		    locale: {
 			    selectionNotLoaded: "igGridSelection ist nicht initialisiert. Um den Erhalt dieser Fehlermeldung zu vermeiden, aktivieren Sie bitte das Feature Selection für das Raster oder legen Sie die Eigenschaft requireSelection property der Funktion Row Selectors auf False fest.",
-			    columnVirtualizationEnabled: "igGridRowSelectors wird bei aktivierter Spaltenvirtualisierung nicht unterstützt. Um das Erhalten dieser Fehlermeldung zu vermeiden, aktivieren Sie die Zeilenvirtualisierung bitte nur durch Aktivieren der Eigenschaft 'rowVirtualization' des Rasters oder durch Ändern des Virtualisierungsmodus auf 'continuous'.",
+			    columnVirtualizationEnabled: "igGridRowSelectors wird bei aktivierter Spaltenvirtualisierung nicht unterstützt. Verwenden Sie rowVirtualization oder stellen Sie den virtualizationMode auf 'continuous'.",
 			    selectedRecordsText: "Sie haben ${checked} Datensätze ausgewählt.",
 			    deselectedRecordsText: "Sie haben die Auswahl von ${unchecked} Datensätzen aufgehoben.",
 			    selectAllText: "Wählen Sie alle ${totalRecordsCount} Datensätze aus",

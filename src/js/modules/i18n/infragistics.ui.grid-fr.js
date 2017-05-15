@@ -235,7 +235,7 @@ if (!$.ig.Grid) {
 
 		locale: {
 			selectionNotLoaded: "igGridSelection n'est pas initialisé. Pour éviter de recevoir ce message d'erreur, veuillez activer la fonctionnalité Sélection pour la grille ou définir la propriété requireSelection de la fonction de Sélectionneurs de lignes sur faux.",
-			columnVirtualizationEnabled: "igGridRowSelectors n'est pas pris en charge lorsque la virtualisation de colonne est activée. Pour éviter de recevoir ce message d'erreur, veuillez activer uniquement la virtualisation de ligne en réglant la propriété 'rowVirtualization' de la grille sur vrai ou en changeant le mode de virtualisation sur 'continuous'.",
+			columnVirtualizationEnabled: "igGridRowSelectors n'est pas pris en charge lorsque la virtualisation de colonne est activée. Utilisez RowVirtualization ou réglez virtualizationMode sur 'continuous'.",
 			selectedRecordsText: "Vous avez sélectionné les archives ${checked}.",
 			deselectedRecordsText: "Vous avez désélectionné les archives ${unchecked}.",
 			selectAllText: "Sélectionner toutes les archives ${totalRecordsCount}",
