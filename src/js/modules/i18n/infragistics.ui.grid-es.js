@@ -159,7 +159,7 @@ if (!$.ig.Grid) {
 			modalDialogButtonCancelText: 'Cancelar',
 			fixedVirualizationNotSupported: 'La función GroupBy no funciona si la virtualización está ajustada.',
 			summaryRowTitle: 'Fila de resumen de agrupamiento',
-			summaryIconTitle: "Summary for {0}: {1}"
+			summaryIconTitle: "Resumen para {0}: {1}"
 		}
 	});
 
@@ -325,7 +325,7 @@ if (!$.ig.Grid) {
 			undefinedCellValue: 'No se puede seleccionar Undefined como valor de celda.',
 			addChildTooltip: 'Añada una fija hija',
 			multiRowGridNotSupportedWithCurrentEditMode: "Cuando la cuadrícula tiene una disposición de renglón múltiple habilitada, solo es compatible el modo de edición de cuadro de diálogo.",
-			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
+			virtualizationNotSupportedWithoutAutoCommit: "No se admite habilitar la actualización ni la visualización mientras autoCommit esté establecido como falso. Active la opción autoCommit de la cuadrícula."
 		}
     });
 
@@ -348,7 +348,7 @@ if (!$.ig.Grid) {
             featureChooserNotReferenced: "No se hace referencia al script del Selector de Funciones. Para evitar recibir este mensaje de error, incluya el archivo ig.ui.grid.featurechooser.js o bien use el cargador o uno de los archivos de script combinado.",
             movingToolTipMove: 'Mover',
             featureChooserSubmenuText: 'Mover',
-            columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
+            columnVirtualizationEnabled: "El movimiento de columna requiere un ajuste de virtualización diferente. Utilice rowVirtualization o ajuste el virtualizationMode a 'continuous'."
         }
     });
 
@@ -415,9 +415,9 @@ if (!$.ig.Grid) {
     $.extend($.ig.igGridMultiColumnHeaders, {
     	locale: {
     	    multiColumnHeadersNotSupportedWithColumnVirtualization: 'La función de encabezados de columnas múltiples no se admite con columnVirtualization',
-    	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'You should have at least one column shown when you expand or collapse a multi-column header.',
-    	    collapsedColumnIconTooltip: "Expand",
-    	    expandedColumnIconTooltip: "Collapse"
+    	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Debe mostrarse al menos una columna cuando expanda o contraiga un encabezado multicolumna.',
+    	    collapsedColumnIconTooltip: "Expandir",
+    	    expandedColumnIconTooltip: "Contraer"
     	}
     });
 

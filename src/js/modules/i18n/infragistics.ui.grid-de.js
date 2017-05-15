@@ -159,7 +159,7 @@
 			    modalDialogButtonCancelText: 'Abbrechen',
 			    fixedVirualizationNotSupported: 'Die GroupBy-Funktion funktioniert nicht bei der fixierten Virtualisierung.',
 			    summaryRowTitle: 'Gruppierungszusammenfassungszeile',
-			    summaryIconTitle: "Summary for {0}: {1}"
+			    summaryIconTitle: "Auswahl für {0}: {1}"
 		    }
 	    });
 
@@ -325,7 +325,7 @@
 			    undefinedCellValue: 'Nicht definiert, kann nicht als Zellenwert festgelegt werden.',
 			    addChildTooltip: 'Tochterzeile hinzufügen',
 			    multiRowGridNotSupportedWithCurrentEditMode: "Wenn mehrzeiliges Layout für das Raster aktiviert ist, wird lediglich der Dialogbearbeitungsmodus unterstützt.",
-			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
+			    virtualizationNotSupportedWithoutAutoCommit: "Die Aktivierung von Aktualisierung und Virtualisierung wird nicht unterstützt, wenn autoCommit auf Falsch festgelegt ist. Bitte aktivieren Sie die Option autoCommit des Rasters."
 		    }
         });
 
@@ -348,7 +348,7 @@
                 featureChooserNotReferenced: "Featureauswahl-Skript ist nicht referenziert. Um den Erhalt dieser Fehlermeldung zu vermeiden, schließen Sie bitte die Datei ig.ui.grid.featurechooser.js ein oder verwenden Sie das Ladeprogramm oder eine der kombinierten Skript-Dateien.",
                 movingToolTipMove: 'Verschieben',
                 featureChooserSubmenuText: 'Verschieben',
-                columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
+                columnVirtualizationEnabled: "Das Verschieben von Spalten erfordert eine andere Virtualisierungskonfiguration. Verwenden Sie rowVirtualization oder stellen Sie den virtualizationMode auf 'continuous'."
             }
         });
     
@@ -415,9 +415,9 @@
     $.extend($.ig.igGridMultiColumnHeaders, {
     	locale: {
     	    multiColumnHeadersNotSupportedWithColumnVirtualization: 'Bei columnVirtualization wird die Funktion für mehrspaltige Kopfzeilen nicht unterstützt',
-    	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'You should have at least one column shown when you expand or collapse a multi-column header.',
-    	    collapsedColumnIconTooltip: "Expand",
-    	    expandedColumnIconTooltip: "Collapse"
+    	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Es sollte mindestens eine Spalte angezeigt werden, wenn Sie mehrzeilige Kopfzeilen erweitern oder reduzieren.',
+    	    collapsedColumnIconTooltip: "Erweitern",
+    	    expandedColumnIconTooltip: "Reduzieren"
     	}
     });
 

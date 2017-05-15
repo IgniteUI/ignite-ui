@@ -159,7 +159,7 @@ if (!$.ig.Grid) {
 			modalDialogButtonCancelText: 'Annuler',
 			fixedVirualizationNotSupported: 'La fonction GroupBy ne fonctionne pas avec la virtualisation verrouillée.',
 			summaryRowTitle: 'Groupement de la ligne résumé',
-			summaryIconTitle: "Summary for {0}: {1}"
+			summaryIconTitle: "Résumé pour {0} : {1}"
 		}
 	});
 
@@ -325,7 +325,7 @@ if (!$.ig.Grid) {
             undefinedCellValue: '"Undefined" ne peut être défini comme valeur de cellule.',
             addChildTooltip: 'Ajouter une ligne enfant',
             multiRowGridNotSupportedWithCurrentEditMode: "Lorsque la mise en page à lignes multiples est activée pour la grille, seul le mode d’édition de dialogue est pris en charge.",
-			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
+            virtualizationNotSupportedWithoutAutoCommit: "L’activation de mise à jour et de virtualisation lorsque autoCommit est défini sur faux n’est pas prise en charge. Veuillez définir l’option autoCommit de la grille sur vrai."
 		}
     });
 
@@ -348,7 +348,7 @@ if (!$.ig.Grid) {
             featureChooserNotReferenced: "Le script de choix de fonctionnalité n'est pas référencé. Pour éviter de recevoir ce message d'erreur, veuillez inclure le fichier ig.ui.grid.featurechooser.js ou utiliser le chargeur ou utiliser l'un des fichiers de script combiné.",
             movingToolTipMove: 'Déplacer',
             featureChooserSubmenuText: 'Déplacer',
-            columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
+            columnVirtualizationEnabled: "Le déplacement de colonne requiert un paramètre de virtualisation différent. Utilisez RowVirtualization ou réglez virtualizationMode sur 'continuous'."
         }
     });
 
@@ -416,9 +416,9 @@ if (!$.ig.Grid) {
     $.extend($.ig.igGridMultiColumnHeaders, {
     	locale: {
     	    multiColumnHeadersNotSupportedWithColumnVirtualization: "La fonction d'en-têtes de colonnes multiples n'est pas prise en charge avec columnVirtualization",
-    	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'You should have at least one column shown when you expand or collapse a multi-column header.',
-    	    collapsedColumnIconTooltip: "Expand",
-    	    expandedColumnIconTooltip: "Collapse"
+    	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Au moins un colonne doit être affichée lorsque vous agrandissez ou réduisez l’en-tête de colonnes multiples.',
+    	    collapsedColumnIconTooltip: "Développer",
+    	    expandedColumnIconTooltip: "Réduire"
     	}
     });
 
