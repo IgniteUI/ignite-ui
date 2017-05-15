@@ -471,7 +471,7 @@
 
 			if (success === true) {
 				currentPage = this.grid.dataSource.dataView()
-					.slice(this.grid.allRows().length);
+					.slice(this.grid.allRows().length - this.grid.pendingTransactions().length);
 			}
 			this._requestPending = false;
 			this.grid.dataSource.settings.paging.pageIndex = 0;

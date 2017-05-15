@@ -1105,7 +1105,7 @@
 				// load data
 				$grid.data("igGrid").container().find(".ui-iggrid-loadmorebutton>input").click();
 				equal($grid.igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
-				equal($grid.igGrid("allRows").length, 10);
+				equal($grid.igGrid("allRows").length, 12);
 				equal($grid.data("igGrid").dataSource.dataView().length, 10);
 				$grid.igGrid("commit");
 				equal($grid.igGrid("allRows").length, 10);
@@ -1137,6 +1137,25 @@
 				equal($grid.igGrid("pendingTransactions").length, 0);
 				equal($grid.data("igGrid").dataSource.data()[$grid.data("igGrid").dataSource.data().length - 1].ProductID, 1000);
 			});
+
+			test("testAddingRowsAutoCommitFalse2", function () {
+			    var $grid = $("#grid2");
+			    $grid.igGridUpdating("addRow", { ProductID: 1000, Name: "Name1", ProductNumber: "Number1", Color: "red", SafetyStockLevel: "1000", StandardCost: 10 });
+			    equal($grid.igGrid("allRows").length, 6);
+			    equal($grid.igGrid("allTransactions").length, 1);
+			    equal($grid.igGrid("pendingTransactions").length, 1);
+			    equal($grid.data("igGrid").dataSource.dataView().length, 5);
+			    $grid.data("igGrid").container().find(".ui-iggrid-loadmorebutton>input").click();
+
+			    equal($grid.igGrid("allRows").length, 11);
+			    equal($grid.igGrid("allRows")[6].children[0].innerText, "317");
+			    equal($grid.data("igGrid").dataSource.dataView().length, 10);
+			    equal($grid.igGrid("allTransactions").length, 1);
+			    equal($grid.igGrid("pendingTransactions").length, 1);
+			    $grid.igGrid("commit");
+			    equal($grid.igGrid("allRows").length, 10);
+			});
+
 			test("testAddingRowsAutoCommitTrueEmptyDs", function () {
 				var $grid = $("#grid1");
 				$grid.data("igGrid").container().find(".ui-iggrid-loadmorebutton>input").click();
