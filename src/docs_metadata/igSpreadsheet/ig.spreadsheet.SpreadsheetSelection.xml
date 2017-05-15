@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <class name="ig.spreadsheet.SpreadsheetSelection" version="">
   <overview>
     <en>
@@ -12,7 +12,7 @@
       </relatedTopics>
     </en>
     <ja>
-      <description>An object that represents the selected items within a Spreadsheet</description>
+      <description>Spreadsheet で選択された項目を表すオブジェクト。</description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <relatedSamples>
         <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
@@ -45,108 +45,108 @@
     <method name="activeCell">
       <description>
         <en>Returns the cell that represents the active cell.</en>
-        <ja>Returns the cell that represents the active cell.</ja>
+        <ja>アクティブ セルを表すセルを返します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="activeCellRangeIndex">
       <description>
         <en>Returns the index of the selection group that contains the active cell.</en>
-        <ja>Returns the index of the selection group that contains the active cell.</ja>
+        <ja>アクティブ セルを含む選択グループのインデックスを返します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="addActiveCellRange" overloadId="1">
       <description>
         <en>Adds a new cell range for the specified cell and makes it the active cell.</en>
-        <ja>Adds a new cell range for the specified cell and makes it the active cell.</ja>
+        <ja>指定のセルに新しいセル範囲を追加しセルをアクティブ セルにします。</ja>
       </description>
       <exceptions>
         <exception name="ig.ArgumentException">
           <en>The activeCell must be within the specified range.</en>
-          <ja>The activeCell must be within the specified range.</ja>
+          <ja>activeCell が指定の範囲内にある必要があります。</ja>
         </exception>
       </exceptions>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
         <en>The new range to add</en>
-        <ja>The new range to add</ja>
+        <ja>追加される新規の範囲。</ja>
       </param>
       <param name="activeCell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
         <en>The new active cell for which a new selection will be added. This must be a cell within range.</en>
-        <ja>The new active cell for which a new selection will be added. This must be a cell within range.</ja>
+        <ja>新しい選択が追加される新しいアクティブ セル。範囲内のセルである必要があります。</ja>
       </param>
       <param name="extendRangeForMergedCells" type="boolean" optional="true">
         <en>True to adjust the range such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
-        <ja>True to adjust the range such that it contains any intersecting merged cells; otherwise false to use the range as it is.</ja>
+        <ja>True に設定し範囲が交差している結合セルを含むように調整します。そうでない場合は False に設定し範囲をそのまま使用します。</ja>
       </param>
     </method>
     <method name="addActiveCellRange" overloadId="2">
       <description>
         <en>Adds a new cell range for the specified cell and makes it the active cell.</en>
-        <ja>Adds a new cell range for the specified cell and makes it the active cell.</ja>
+        <ja>指定のセルに新しいセル範囲を追加しセルをアクティブ セルにします。</ja>
       </description>
       <exceptions>
         <exception name="ig.ArgumentException">
           <en>The activeCellAddress must be within the specified rangeAddress.</en>
-          <ja>The activeCellAddress must be within the specified rangeAddress.</ja>
+          <ja>activeCellAddress が指定の rangeAddress 内にある必要があります。</ja>
         </exception>
       </exceptions>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="rangeAddress" type="string" optional="false">
         <en>The new A1 address of the range to add</en>
-        <ja>The new A1 address of the range to add</ja>
+        <ja>追加する範囲の新しい A1 アドレス。</ja>
       </param>
       <param name="activeCellAddress" type="string" optional="false">
         <en>The A1 address of the new active cell for which a new selection will be added. This must be a cell within rangeAddress.</en>
-        <ja>The A1 address of the new active cell for which a new selection will be added. This must be a cell within rangeAddress.</ja>
+        <ja>新しい選択が追加される新しいアクティブ セルの A1 アドレス。rangeAddress 内のセルである必要があります。</ja>
       </param>
       <param name="extendRangeForMergedCells" type="boolean" optional="true">
         <en>True to adjust the rangeAddress such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
-        <ja>True to adjust the rangeAddress such that it contains any intersecting merged cells; otherwise false to use the range as it is.</ja>
+        <ja>True に設定し rangeAddress が交差している結合セルを含むように調整します。そうでない場合は False に設定し範囲をそのまま使用します。</ja>
       </param>
     </method>
     <method name="addCellRange" overloadId="0">
       <description>
         <en><![CDATA[Adds a new range to the end of the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a>]]></en>
-        <ja><![CDATA[Adds a new range to the end of the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a>]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> の終わりに新しい範囲を追加します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
         <en>The range to be added</en>
-        <ja>The range to be added</ja>
+        <ja>追加する範囲。</ja>
       </param>
       <param name="extendRangeForMergedCells" type="boolean" optional="true">
         <en>True to adjust the range such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
-        <ja>True to adjust the range such that it contains any intersecting merged cells; otherwise false to use the range as it is.</ja>
+        <ja>True に設定し範囲が交差している結合セルを含むように調整します。そうでない場合は False に設定し範囲をそのまま使用します。</ja>
       </param>
     </method>
     <method name="addCellRange" overloadId="1">
       <description>
         <en><![CDATA[Adds a new range to the end of the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a>]]></en>
-        <ja><![CDATA[Adds a new range to the end of the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a>]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> の終わりに新しい範囲を追加します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="rangeAddress" type="string" optional="false">
         <en>The A1 address of the range to be added</en>
-        <ja>The A1 address of the range to be added</ja>
+        <ja>追加する範囲の A1 アドレス。</ja>
       </param>
       <param name="extendRangeForMergedCells" type="boolean" optional="true">
         <en>True to adjust the rangeAddress such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
-        <ja>True to adjust the rangeAddress such that it contains any intersecting merged cells; otherwise false to use the range as it is.</ja>
+        <ja>True に設定し rangeAddress が交差している結合セルを含むように調整します。そうでない場合は False に設定し範囲をそのまま使用します。</ja>
       </param>
     </method>
     <method name="cellRanges">
       <description>
         <en>Returns a read-only collection of the ranges of cells that are selected.</en>
-        <ja>Returns a read-only collection of the ranges of cells that are selected.</ja>
+        <ja>選択されたセルの範囲の読み取り専用のコレクションを返します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="cellRangesAddress" overloadId="0">
       <description>
         <en>Returns a string containing the cell ranges in A1 cell reference mode.</en>
-        <ja>Returns a string containing the cell ranges in A1 cell reference mode.</ja>
+        <ja>A1 セル参照モードでセル範囲を含む文字列を返します。</ja>
       </description>
       <remarks>
         <en><![CDATA[<p class="note">
@@ -154,7 +154,7 @@
     </p>]]></en>
         <ja>
           <![CDATA[<p class="note">
-    If there are multiple ranges then they are separated by the default union operator (',').
+    複数の範囲がある場合、デフォルトの共用体演算子 (',') で区切られます。
     </p>]]>
         </ja>
       </remarks>
@@ -163,7 +163,7 @@
     <method name="cellRangesAddress" overloadId="1">
       <description>
         <en>Sets a string containing the cell ranges in A1 cell reference mode.</en>
-        <ja>Sets a string containing the cell ranges in A1 cell reference mode.</ja>
+        <ja>A1 セル参照モードでセル範囲を含む文字列を設定します。</ja>
       </description>
       <remarks>
         <en><![CDATA[<p class="note">
@@ -171,7 +171,7 @@
     </p>]]></en>
         <ja>
           <![CDATA[<p class="note">
-    If there are multiple ranges then they are separated by the default union operator (',').
+    複数の範囲がある場合、デフォルトの共用体演算子 (',') で区切られます。
     </p>]]>
         </ja>
       </remarks>
@@ -187,199 +187,199 @@
     <method name="clearCellRanges">
       <description>
         <en><![CDATA[Resets the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> to a single range containing only the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>]]></en>
-        <ja><![CDATA[Resets the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> to a single range containing only the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> を <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> のみを含む単一の範囲にリセットします。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="replaceActiveCellRange" overloadId="1">
       <description>
         <en><![CDATA[Replaces the range containing the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> with the specified range and using the specified cell as the new <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>.]]></en>
-        <ja><![CDATA[Replaces the range containing the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> with the specified range and using the specified cell as the new <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>.]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> を含む範囲を指定の範囲で置き換えます。指定のセルを新しい <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> として使用します。]]></ja>
       </description>
       <exceptions>
         <exception name="ig.ArgumentException">
           <en>The activeCell must be within the specified range.</en>
-          <ja>The activeCell must be within the specified range.</ja>
+          <ja>activeCell が指定の範囲内にある必要があります。</ja>
         </exception>
       </exceptions>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
         <en><![CDATA[The new range that will replace the range at index <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a>.]]></en>
-        <ja><![CDATA[The new range that will replace the range at index <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a>.]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a> インデックスで範囲を置き換える新しい範囲。]]></ja>
       </param>
       <param name="activeCell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
         <en>The new active cell from within that range.</en>
-        <ja>The new active cell from within that range.</ja>
+        <ja>この範囲内での新しいアクティブ セル。</ja>
       </param>
       <param name="extendRangeForMergedCells" type="boolean" optional="true">
         <en>True to adjust the range such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
-        <ja>True to adjust the range such that it contains any intersecting merged cells; otherwise false to use the range as it is.</ja>
+        <ja>True に設定し範囲が交差している結合セルを含むように調整します。そうでない場合は False に設定し範囲をそのまま使用します。</ja>
       </param>
       <returns returnType="boolean">
         <en>A boolean indicating if the operation was performed.</en>
-        <ja>A boolean indicating if the operation was performed.</ja>
+        <ja>アクションが実行されたかどうかを示すブール値。</ja>
       </returns>
     </method>
     <method name="replaceActiveCellRange" overloadId="2">
       <description>
         <en><![CDATA[Replaces the range containing the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> with the specified range and using the specified cell as the new <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>.]]></en>
-        <ja><![CDATA[Replaces the range containing the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> with the specified range and using the specified cell as the new <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>.]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> を含む範囲を指定の範囲で置き換えます。指定のセルを新しい <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> として使用します。]]></ja>
       </description>
       <exceptions>
         <exception name="ig.ArgumentException">
           <en>The activeCellAddress must be within the specified rangeAddress.</en>
-          <ja>The activeCellAddress must be within the specified rangeAddress.</ja>
+          <ja>activeCellAddress が指定の rangeAddress 内にある必要があります。</ja>
         </exception>
       </exceptions>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="rangeAddress" type="string" optional="false">
         <en><![CDATA[The A1 address of the new range that will replace the range at index <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a>.]]></en>
-        <ja><![CDATA[The A1 address of the new range that will replace the range at index <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a>.]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a> インデックスで範囲を置き換える新しい範囲の A1 アドレス。]]></ja>
       </param>
       <param name="activeCellAddress" type="string" optional="false">
         <en>The A1 address of the new active cell from within that range.</en>
-        <ja>The A1 address of the new active cell from within that range.</ja>
+        <ja>この範囲内での新しいアクティブ セルの A1 アドレス。</ja>
       </param>
       <param name="extendRangeForMergedCells" type="boolean" optional="true">
         <en>True to adjust the rangeAddress such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
-        <ja>True to adjust the rangeAddress such that it contains any intersecting merged cells; otherwise false to use the range as it is.</ja>
+        <ja>True に設定し rangeAddress が交差している結合セルを含むように調整します。そうでない場合は False に設定し範囲をそのまま使用します。</ja>
       </param>
       <returns returnType="boolean">
         <en>A boolean indicating if the operation was performed.</en>
-        <ja>A boolean indicating if the operation was performed.</ja>
+        <ja>アクションが実行されたかどうかを示すブール値。</ja>
       </returns>
     </method>
     <method name="resetSelection" overloadId="0">
       <description>
         <en>Clears the current selection and uses the specified information to reinitialize the selection.</en>
-        <ja>Clears the current selection and uses the specified information to reinitialize the selection.</ja>
+        <ja>現在の選択範囲をクリアし指定の情報を用いて選択を再初期化します。</ja>
       </description>
       <exceptions>
         <exception name="ig.ArgumentNullException">
           <en>The ranges cannot be null.</en>
-          <ja>The ranges cannot be null.</ja>
+          <ja>範囲は Null に設定できません。</ja>
         </exception>
         <exception name="ig.ArgumentException">
           <en>The ranges cannot be a 0 length array.</en>
-          <ja>The ranges cannot be a 0 length array.</ja>
+          <ja>範囲は 0 の長さ配列に設定できません。</ja>
         </exception>
         <exception name="ig.ArgumentException">
           <en>The activeCell must be within the range index specified by the newActiveRangeIndex.</en>
-          <ja>The activeCell must be within the range index specified by the newActiveRangeIndex.</ja>
+          <ja>activeCell は newActiveRangeIndex が指定した範囲インデックス内にある必要があります。</ja>
         </exception>
         <exception name="ig.ArgumentOutOfRangeException">
           <en>The newActiveRangeIndex must be an index within the specified ranges.</en>
-          <ja>The newActiveRangeIndex must be an index within the specified ranges.</ja>
+          <ja>newActiveRangeIndex が指定の範囲内にあるインデックスである必要があります。</ja>
         </exception>
       </exceptions>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="ranges" type="ig.spreadsheet.SpreadsheetCellRange[]" optional="false">
         <en>The new selection ranges. There must be 1 or more ranges.</en>
-        <ja>The new selection ranges. There must be 1 or more ranges.</ja>
+        <ja>新しい選択範囲。範囲は少なくても 1 つがある必要があります。</ja>
       </param>
       <param name="activeCell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
         <en><![CDATA[The cell to use for the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>. This must be within the specified ranges.]]></en>
-        <ja><![CDATA[The cell to use for the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>. This must be within the specified ranges.]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> で使用するセル。指定の範囲内にある必要があります。]]></ja>
       </param>
       <param name="newActiveRangeIndex" type="number" optional="false">
         <en>The index of the range that contains the active cell.</en>
-        <ja>The index of the range that contains the active cell.</ja>
+        <ja>アクティブ セルを含む範囲のインデックス。</ja>
       </param>
       <param name="extendRangeForMergedCells" type="boolean" optional="true">
         <en>True to adjust the ranges such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
-        <ja>True to adjust the ranges such that it contains any intersecting merged cells; otherwise false to use the range as it is.</ja>
+        <ja>True に設定し範囲が交差している結合セルを含むように調整します。そうでない場合は False に設定し範囲をそのまま使用します。</ja>
       </param>
     </method>
     <method name="resetSelection" overloadId="2">
       <description>
         <en><![CDATA[Clears the current selection and uses the specified cell as the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> and specified range as the new selection.]]></en>
-        <ja><![CDATA[Clears the current selection and uses the specified cell as the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> and specified range as the new selection.]]></ja>
+        <ja><![CDATA[現在の選択範囲をクリアし指定のセルを <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> として使用し指定の範囲を新しい選択範囲として使用します。]]></ja>
       </description>
       <exceptions>
         <exception name="ig.ArgumentException">
           <en>The activeCell must be within the specified range.</en>
-          <ja>The activeCell must be within the specified range.</ja>
+          <ja>activeCell が指定の範囲内にある必要があります。</ja>
         </exception>
       </exceptions>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
         <en>The new selection range</en>
-        <ja>The new selection range</ja>
+        <ja>新しい選択範囲。</ja>
       </param>
       <param name="activeCell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
         <en><![CDATA[The cell to use for the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>. This must be within the specified range.]]></en>
-        <ja><![CDATA[The cell to use for the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>. This must be within the specified range.]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> で使用するセル。指定の範囲内にある必要があります。]]></ja>
       </param>
       <param name="extendRangeForMergedCells" type="boolean" optional="true">
         <en>True to adjust the range such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
-        <ja>True to adjust the range such that it contains any intersecting merged cells; otherwise false to use the range as it is.</ja>
+        <ja>True に設定し範囲が交差している結合セルを含むように調整します。そうでない場合は False に設定し範囲をそのまま使用します。</ja>
       </param>
     </method>
     <method name="resetSelection" overloadId="3">
       <description>
         <en>Clears the current selection and uses the specified information to reinitialize the selection.</en>
-        <ja>Clears the current selection and uses the specified information to reinitialize the selection.</ja>
+        <ja>現在の選択範囲をクリアし指定の情報を用いて選択を再初期化します。</ja>
       </description>
       <exceptions>
         <exception name="ig.ArgumentException">
           <en>The rangesAddress must contain at least 1 cell/range.</en>
-          <ja>The rangesAddress must contain at least 1 cell/range.</ja>
+          <ja>rangesAddress は少なくとも 1 セル/範囲を含む必要があります。</ja>
         </exception>
         <exception name="ig.ArgumentException">
           <en>The activeCellAddress must be within the range index specified by the newActiveRangeIndex.</en>
-          <ja>The activeCellAddress must be within the range index specified by the newActiveRangeIndex.</ja>
+          <ja>activeCellAddress は newActiveRangeIndex が指定した範囲インデックス内にある必要があります。</ja>
         </exception>
         <exception name="ig.ArgumentOutOfRangeException">
           <en>The newActiveRangeIndex must be an index within the specified rangesAddress.</en>
-          <ja>The newActiveRangeIndex must be an index within the specified rangesAddress.</ja>
+          <ja>newActiveRangeIndex が指定の rangesAddress 内にあるインデックスである必要があります。</ja>
         </exception>
       </exceptions>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="rangesAddress" type="string" optional="false">
         <en>The new selection ranges. There must be 1 or more ranges.</en>
-        <ja>The new selection ranges. There must be 1 or more ranges.</ja>
+        <ja>新しい選択範囲。範囲は少なくても 1 つがある必要があります。</ja>
       </param>
       <param name="activeCellAddress" type="string" optional="false">
         <en><![CDATA[The cell to use for the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>. This must be within the specified rangesAddress.]]></en>
-        <ja><![CDATA[The cell to use for the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a>. This must be within the specified rangesAddress.]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> で使用するセル。指定の rangesAddress 内にある必要があります。]]></ja>
       </param>
       <param name="newActiveRangeIndex" type="number" optional="false">
         <en>The index of the range that contains the active cell.</en>
-        <ja>The index of the range that contains the active cell.</ja>
+        <ja>アクティブ セルを含む範囲のインデックス。</ja>
       </param>
       <param name="extendRangeForMergedCells" type="boolean" optional="true">
         <en>True to adjust the rangesAddress such that it contains any intersecting merged cells; otherwise false to use the range as it is.</en>
-        <ja>True to adjust the rangesAddress such that it contains any intersecting merged cells; otherwise false to use the range as it is.</ja>
+        <ja>True に設定し rangesAddress が交差している結合セルを含むように調整します。そうでない場合は False に設定し範囲をそのまま使用します。</ja>
       </param>
     </method>
     <method name="setActiveCell" overloadId="0">
       <description>
         <en><![CDATA[Changes the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> and <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a> to the specified values.]]></en>
-        <ja><![CDATA[Changes the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> and <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a> to the specified values.]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> と <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a> を指定した値に更新します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="cell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
         <en>The selected cell to change to the active cell</en>
-        <ja>The selected cell to change to the active cell</ja>
+        <ja>アクティブ セルに変更する選択セル。</ja>
       </param>
       <param name="rangeIndex" type="number" optional="true">
         <en><![CDATA[Optionally the index of the range in the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> that contains the specified cell.]]></en>
-        <ja><![CDATA[Optionally the index of the range in the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> that contains the specified cell.]]></ja>
+        <ja><![CDATA[指定のセルを含む <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> の範囲インデックス (オプション)。]]></ja>
       </param>
     </method>
     <method name="setActiveCell" overloadId="1">
       <description>
         <en><![CDATA[Changes the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> and <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a> to the specified values.]]></en>
-        <ja><![CDATA[Changes the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> and <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a> to the specified values.]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCell">SpreadsheetSelection.activeCell</a> と <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:activeCellRangeIndex">SpreadsheetSelection.activeCellRangeIndex</a> を指定した値に更新します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="cellAddress" type="string" optional="false">
         <en>The A1 address of the selected cell to change to the active cell</en>
-        <ja>The A1 address of the selected cell to change to the active cell</ja>
+        <ja>アクティブ セルに変更する選択セルの A1 アドレス。</ja>
       </param>
       <param name="rangeIndex" type="number" optional="true">
         <en><![CDATA[Optionally the index of the range in the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> that contains the specified cell.]]></en>
-        <ja><![CDATA[Optionally the index of the range in the <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> that contains the specified cell.]]></ja>
+        <ja><![CDATA[指定のセルを含む <a href="ig.spreadsheet.SpreadsheetSelection.html#methods:cellRanges">SpreadsheetSelection.cellRanges</a> の範囲インデックス (オプション)。]]></ja>
       </param>
     </method>
   </methods>

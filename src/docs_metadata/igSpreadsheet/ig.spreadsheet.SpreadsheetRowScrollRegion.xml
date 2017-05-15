@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <class name="ig.spreadsheet.SpreadsheetRowScrollRegion" version="">
   <overview>
     <en>
@@ -12,7 +12,7 @@
       </relatedTopics>
     </en>
     <ja>
-      <description><![CDATA[Returns one or more <a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> instances in a horizontal row.]]></description>
+      <description><![CDATA[水平行内の 1 つ以上の <a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> インスタンスを返します。]]></description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <relatedSamples>
         <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->

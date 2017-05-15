@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <class name="ig.spreadsheet.SpreadsheetScrollRegion" version="">
   <overview>
     <en>
@@ -12,7 +12,7 @@
       </relatedTopics>
     </en>
     <ja>
-      <description><![CDATA[Base class for the object that represents a row or column of <a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> instances.]]></description>
+      <description><![CDATA[<a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> インスタンスの行または列を表すオブジェクトの基本クラス。]]></description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <relatedSamples>
         <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
@@ -45,35 +45,35 @@
     <method name="ig.spreadsheet.SpreadsheetScrollRegion" isConstructor="true">
       <description>
         <en><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetScrollRegion.html">SpreadsheetScrollRegion</a>]]></en>
-        <ja><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetScrollRegion.html">SpreadsheetScrollRegion</a>]]></ja>
+        <ja><![CDATA[新しい <a href="ig.spreadsheet.SpreadsheetScrollRegion.html">SpreadsheetScrollRegion</a> を初期化します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="actualExtent">
       <description>
         <en>Returns the actual displayed width or height of the area.</en>
-        <ja>Returns the actual displayed width or height of the area.</ja>
+        <ja>実際に表示される領域の幅または高さを返します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="endIndex">
       <description>
         <en>Returns the index of the last visible item including partially visible.</en>
-        <ja>Returns the index of the last visible item including partially visible.</ja>
+        <ja>部分的な表示を含む最後に表示される項目のインデックスを返します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="isFrozen">
       <description>
         <en>Returns a boolean indicating if the area supports scrolling.</en>
-        <ja>Returns a boolean indicating if the area supports scrolling.</ja>
+        <ja>領域でスクロールをサポートするかどうかを示すブール値を返します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="startIndex">
       <description>
         <en>Returns the index of the first visible item.</en>
-        <ja>Returns the index of the first visible item.</ja>
+        <ja>最初に表示される項目のインデックスを返します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>

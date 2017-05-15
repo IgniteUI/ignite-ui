@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <class name="ig.spreadsheet.SpreadsheetHeaderHitTestResult" version="">
   <overview>
     <en>
@@ -45,21 +45,20 @@
     <method name="index">
       <description>
         <en>Returns the index of the row or column header associated with the point.</en>
-        <ja>Returns the index of the row or column header associated with the point.</ja>
+        <ja>ポイントに関連付けられた行または列ヘッダーのインデックスを返します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="scrollRegion">
       <description>
         <en>Returns the scroll region of the row or column header associated with the specified point.</en>
-        <ja>Returns the scroll region of the row or column header associated with the specified point.</ja>
+        <ja>指定したポイントと関連付けられた行または列ヘッダーのスクロール領域を返します。</ja>
       </description>
       <remarks>
         <en><![CDATA[<p class="body">This property will return either a <a href="ig.spreadsheet.SpreadsheetRowScrollRegion.html">SpreadsheetRowScrollRegion</a> if this is a row header or a 
     <a href="ig.spreadsheet.SpreadsheetColumnScrollRegion.html">SpreadsheetColumnScrollRegion</a> if this is a column header.</p>]]></en>
         <ja>
-          <![CDATA[<p class="body">This property will return either a <a href="ig.spreadsheet.SpreadsheetRowScrollRegion.html">SpreadsheetRowScrollRegion</a> if this is a row header or a 
-    <a href="ig.spreadsheet.SpreadsheetColumnScrollRegion.html">SpreadsheetColumnScrollRegion</a> if this is a column header.</p>]]>
+          <![CDATA[<p class="body">このプロパティは、行ヘッダーの場合に <a href="ig.spreadsheet.SpreadsheetRowScrollRegion.html">SpreadsheetRowScrollRegion</a> を返し、列ヘッダーの場合に <a href="ig.spreadsheet.SpreadsheetColumnScrollRegion.html">SpreadsheetColumnScrollRegion</a> を返します。</p>]]>
         </ja>
       </remarks>
       <codeSamples><![CDATA[ ]]></codeSamples>

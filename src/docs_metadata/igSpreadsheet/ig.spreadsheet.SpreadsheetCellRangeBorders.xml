@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <class name="ig.spreadsheet.SpreadsheetCellRangeBorders" version="" isEnum="true">
   <overview>
     <en>
@@ -12,7 +12,7 @@
       </relatedTopics>
     </en>
     <ja>
-      <description>Enumeration used to identify the borders of a cell range.</description>
+      <description>セル範囲の境界を識別する列挙体。</description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <relatedSamples>
         <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
@@ -44,77 +44,77 @@
     <option name="allBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="63">
       <description>
         <en>Border along the outside and inside of the range. This is equivalent to choosing OutsideBorder and InsideBorder.</en>
-        <ja>Border along the outside and inside of the range. This is equivalent to choosing OutsideBorder and InsideBorder.</ja>
+        <ja>範囲の外側と内側に沿った境界線。これは、OutsideBorder および InsideBorder を選択することと同じです。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="bottomBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="8">
       <description>
         <en>Border at the bottom edge of the range.</en>
-        <ja>Border at the bottom edge of the range.</ja>
+        <ja>範囲の下端にある境界線。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="diagonalDown" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="64">
       <description>
         <en>Border running from the upper left corner to the lower right of each cell in the range.</en>
-        <ja>Border running from the upper left corner to the lower right of each cell in the range.</ja>
+        <ja>範囲内の各セルの左上隅から右下隅までの境界線。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="diagonalUp" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="128">
       <description>
         <en>Border running from the lower left corner to the upper right corner of each cell in the range.</en>
-        <ja>Border running from the lower left corner to the upper right corner of each cell in the range.</ja>
+        <ja>範囲内の各セルの左下隅から右上隅までの境界線。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="insideBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="48">
       <description>
         <en>Border along the inside of the range. This is equivalent to choosing InsideVertical and InsideHorizontal</en>
-        <ja>Border along the inside of the range. This is equivalent to choosing InsideVertical and InsideHorizontal</ja>
+        <ja>範囲の内側に沿った境界線。これは、InsideVertical および InsideHorizontal を選択することと同じです。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="insideHorizontal" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="16">
       <description>
         <en>Horizontal border for all cells within the center excluding the outside edge of the range.</en>
-        <ja>Horizontal border for all cells within the center excluding the outside edge of the range.</ja>
+        <ja>範囲の外縁を除く中心から範囲内のすべてのセルを対象とした水平方向の境界線。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="insideVertical" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="32">
       <description>
         <en>Vertical border for all cells within the center excluding the outside edge of the range.</en>
-        <ja>Vertical border for all cells within the center excluding the outside edge of the range.</ja>
+        <ja>範囲の外縁を除く中心から範囲内のすべてのセルを対象とした垂直方向の境界線。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="leftBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="1">
       <description>
         <en>Border at the left edge of the range</en>
-        <ja>Border at the left edge of the range</ja>
+        <ja>範囲の左端にある境界線。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="outsideBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="15">
       <description>
         <en>Border along the outside of the range. This is equivalent to choosing LeftBorder, RightBorder, TopBorder and BottomBorder.</en>
-        <ja>Border along the outside of the range. This is equivalent to choosing LeftBorder, RightBorder, TopBorder and BottomBorder.</ja>
+        <ja>範囲の外側に沿った境界線。これは、LeftBorder、RightBorder、TopBorder、BottomBorder を選択することと同じです。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="rightBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="4">
       <description>
         <en>Border at the right edge of the range.</en>
-        <ja>Border at the right edge of the range.</ja>
+        <ja>範囲の右端にある境界線。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="topBorder" type="ig.spreadsheet.SpreadsheetCellRangeBorders" isStatic="true" defValue="2">
       <description>
         <en>Border at the top edge of the range.</en>
-        <ja>Border at the top edge of the range.</ja>
+        <ja>範囲の上端にある境界線。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>

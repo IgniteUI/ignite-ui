@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <class name="ig.spreadsheet.SpreadsheetAction" version="" isEnum="true">
   <overview>
     <en>
@@ -12,7 +12,7 @@
       </relatedTopics>
     </en>
     <ja>
-      <description>Enumeration used to identify an action to be taken by the Spreadsheet</description>
+      <description>Spreadsheet が実行するアクションを識別するための列挙体。</description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <relatedSamples>
         <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
@@ -44,1169 +44,1169 @@
     <option name="activateAndSelectNextWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="103">
       <description>
         <en><![CDATA[Activates and selects the next visible <a href="ig.excel.Worksheet.html">Worksheet</a> after the activeWorksheet]]></en>
-        <ja><![CDATA[Activates and selects the next visible <a href="ig.excel.Worksheet.html">Worksheet</a> after the activeWorksheet]]></ja>
+        <ja><![CDATA[activeWorksheet の後の表示される次の <a href="ig.excel.Worksheet.html">Worksheet</a> をアクティブ化し選択します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="activateAndSelectPreviousWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="104">
       <description>
         <en><![CDATA[Activates and selects the previous visible <a href="ig.excel.Worksheet.html">Worksheet</a> before the activeWorksheet]]></en>
-        <ja><![CDATA[Activates and selects the previous visible <a href="ig.excel.Worksheet.html">Worksheet</a> before the activeWorksheet]]></ja>
+        <ja><![CDATA[activeWorksheet の前の表示される前の <a href="ig.excel.Worksheet.html">Worksheet</a> をアクティブ化し選択します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="activateNextOutOfViewWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="110">
       <description>
         <en>Activates the visible worksheet that is the last partially visible worksheet tab in view or next visible worksheet if the last visible item is fully in view.</en>
-        <ja>Activates the visible worksheet that is the last partially visible worksheet tab in view or next visible worksheet if the last visible item is fully in view.</ja>
+        <ja>最後の部分的に見えるワークシート タブのワークシート、最後の見える項目が完全に見える場合は次の見えるワークシートをアクティブ化します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="activateNextPane" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="1">
       <description>
         <en><![CDATA[Activates the next <a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> if there are multiple panes and they are not frozen.]]></en>
-        <ja><![CDATA[Activates the next <a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> if there are multiple panes and they are not frozen.]]></ja>
+        <ja><![CDATA[複数の固定していないペインが表示されている場合、次の <a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> をアクティブ化します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="activateNextWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="101">
       <description>
         <en><![CDATA[Activates the next visible <a href="ig.excel.Worksheet.html">Worksheet</a> after the activeWorksheet]]></en>
-        <ja><![CDATA[Activates the next visible <a href="ig.excel.Worksheet.html">Worksheet</a> after the activeWorksheet]]></ja>
+        <ja><![CDATA[activeWorksheet の後の表示される次の <a href="ig.excel.Worksheet.html">Worksheet</a> をアクティブ化します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="activatePreviousOutOfViewWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="109">
       <description>
         <en>Activates the visible worksheet that is before the first worksheet tab in view.</en>
-        <ja>Activates the visible worksheet that is before the first worksheet tab in view.</ja>
+        <ja>最初の見えるワークシート タブの前の表示済みワークシートをアクティブ化します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="activatePreviousPane" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="0">
       <description>
         <en><![CDATA[Activates the previous <a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> if there are multiple panes and they are not frozen.]]></en>
-        <ja><![CDATA[Activates the previous <a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> if there are multiple panes and they are not frozen.]]></ja>
+        <ja><![CDATA[複数の固定していないペインが表示されている場合、以前の <a href="ig.spreadsheet.SpreadsheetPane.html">SpreadsheetPane</a> をアクティブ化します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="activatePreviousWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="102">
       <description>
         <en><![CDATA[Activates the previous visible <a href="ig.excel.Worksheet.html">Worksheet</a> before the activeWorksheet]]></en>
-        <ja><![CDATA[Activates the previous visible <a href="ig.excel.Worksheet.html">Worksheet</a> before the activeWorksheet]]></ja>
+        <ja><![CDATA[activeWorksheet の前の表示される前の <a href="ig.excel.Worksheet.html">Worksheet</a> をアクティブ化します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="addNewWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="99">
       <description>
         <en><![CDATA[Adds a new <a href="ig.excel.Worksheet.html">Worksheet</a> after the current active worksheet and activates it.]]></en>
-        <ja><![CDATA[Adds a new <a href="ig.excel.Worksheet.html">Worksheet</a> after the current active worksheet and activates it.]]></ja>
+        <ja><![CDATA[現在のアクティブ ワークシートの後に <a href="ig.excel.Worksheet.html">Worksheet</a> を追加しアクティブ化します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="alignHorizontalCenter" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="127">
       <description>
         <en>Changes the horizontal alignment of the cell formats for the current selection switching between Center and General.</en>
-        <ja>Changes the horizontal alignment of the cell formats for the current selection switching between Center and General.</ja>
+        <ja>現在の選択に対応するセルの書式設定の水平方向の配置を、中央揃えと標準の間で切り替えます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="alignHorizontalJustify" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="128">
       <description>
         <en>Changes the horizontal alignment of the cell formats for the current selection switching between Justify and General.</en>
-        <ja>Changes the horizontal alignment of the cell formats for the current selection switching between Justify and General.</ja>
+        <ja>現在の選択に対応するセルの書式設定の水平方向の配置を、両端揃えと標準の間で切り替えます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="alignHorizontalLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="129">
       <description>
         <en>Changes the horizontal alignment of the cell formats for the current selection switching between Left and General.</en>
-        <ja>Changes the horizontal alignment of the cell formats for the current selection switching between Left and General.</ja>
+        <ja>現在の選択に対応するセルの書式設定の水平方向の配置を、左揃えと標準の間で切り替えます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="alignHorizontalRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="130">
       <description>
         <en>Changes the horizontal alignment of the cell formats for the current selection switching between Right and General.</en>
-        <ja>Changes the horizontal alignment of the cell formats for the current selection switching between Right and General.</ja>
+        <ja>現在の選択に対応するセルの書式設定の水平方向の配置を、右揃えと標準の間で切り替えます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="alignVerticalBottom" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="133">
       <description>
         <en>Changes the vertical alignment of the cell formats for the current selection to Bottom.</en>
-        <ja>Changes the vertical alignment of the cell formats for the current selection to Bottom.</ja>
+        <ja>現在の選択に対応するセルの書式設定の水平方向の配置を、下揃えに切り替えます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="alignVerticalMiddle" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="132">
       <description>
         <en>Changes the vertical alignment of the cell formats for the current selection to Middle.</en>
-        <ja>Changes the vertical alignment of the cell formats for the current selection to Middle.</ja>
+        <ja>現在の選択に対応するセルの書式設定の水平方向の配置を、上下中央揃えに切り替えます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="alignVerticalTop" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="131">
       <description>
         <en>Changes the vertical alignment of the cell formats for the current selection to Top.</en>
-        <ja>Changes the vertical alignment of the cell formats for the current selection to Top.</ja>
+        <ja>現在の選択に対応するセルの書式設定の水平方向の配置を、上揃えに切り替えます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="autoFitColumnWidth" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="94">
       <description>
         <en><![CDATA[Updates the <a href="ig.excel.WorksheetColumn.html#methods:width">WorksheetColumn.width</a> based on the size of the content in the columns associated with the activeSelection so that it will be resized based on the size of the contents.]]></en>
-        <ja><![CDATA[Updates the <a href="ig.excel.WorksheetColumn.html#methods:width">WorksheetColumn.width</a> based on the size of the content in the columns associated with the activeSelection so that it will be resized based on the size of the contents.]]></ja>
+        <ja><![CDATA[コンテンツのサイズに基づいてサイズ変更されるように、activeSelection に関連付けられた列の内容のサイズに基づいて <a href="ig.excel.WorksheetColumn.html#methods:width">WorksheetColumn.width</a> を更新します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="autoFitRowHeight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="93">
       <description>
         <en><![CDATA[Updates the <a href="ig.excel.WorksheetRow.html#methods:height">WorksheetRow.height</a> to be -1 for rows associated with the activeSelection so that it will be resized based on the size of the contents.]]></en>
-        <ja><![CDATA[Updates the <a href="ig.excel.WorksheetRow.html#methods:height">WorksheetRow.height</a> to be -1 for rows associated with the activeSelection so that it will be resized based on the size of the contents.]]></ja>
+        <ja><![CDATA[コンテンツのサイズに基づいてサイズ変更されるように、activeSelection に関連付けられた行で <a href="ig.excel.WorksheetRow.html#methods:height">WorksheetRow.height</a> を -1 に更新します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cancelRenameWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="172">
       <description>
         <en>Exits the renaming of a worksheet without committing the changes to the name</en>
-        <ja>Exits the renaming of a worksheet without committing the changes to the name</ja>
+        <ja>名前の変更を保存しないでワークシートの名前変更を終了します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellAbove" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="8">
       <description>
         <en>Navigates to the cell above the active cell.</en>
-        <ja>Navigates to the cell above the active cell.</ja>
+        <ja>現在のアクティブ セルの上にあるセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellBelow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="9">
       <description>
         <en>Navigates to the cell below the active cell.</en>
-        <ja>Navigates to the cell below the active cell.</ja>
+        <ja>現在のアクティブ セルの下にあるセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellInNextSelectionRange" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="81">
       <description>
         <en><![CDATA[Activates the first cell in the next cell range of the <a href="ig.spreadsheet.SpreadsheetSelection.html">SpreadsheetSelection</a>]]></en>
-        <ja><![CDATA[Activates the first cell in the next cell range of the <a href="ig.spreadsheet.SpreadsheetSelection.html">SpreadsheetSelection</a>]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html">SpreadsheetSelection</a> の次のセル範囲の最初のセルをアクティブ化します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellInPreviousSelectionRange" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="82">
       <description>
         <en><![CDATA[Activates the first cell in the previous cell range of the <a href="ig.spreadsheet.SpreadsheetSelection.html">SpreadsheetSelection</a>]]></en>
-        <ja><![CDATA[Activates the first cell in the previous cell range of the <a href="ig.spreadsheet.SpreadsheetSelection.html">SpreadsheetSelection</a>]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetSelection.html">SpreadsheetSelection</a> の以前のセル範囲の最初のセルをアクティブ化します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellInSelectionAbove" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="4">
       <description>
         <en>Navigates to the cell above within the selection if multiple cells are selected otherwise navigates to the cell above.</en>
-        <ja>Navigates to the cell above within the selection if multiple cells are selected otherwise navigates to the cell above.</ja>
+        <ja>複数のセルが選択されている場合、選択範囲内の上のセルに移動します。この条件が満たされない場合、上のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellInSelectionBelow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="5">
       <description>
         <en>Navigates to the cell below within the selection if multiple cells are selected otherwise navigates to the cell below.</en>
-        <ja>Navigates to the cell below within the selection if multiple cells are selected otherwise navigates to the cell below.</ja>
+        <ja>複数のセルが選択されている場合、選択範囲内の下のセルに移動します。この条件が満たされない場合、下のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellInSelectionLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="3">
       <description>
         <en>Navigates to the previous cell within the selection if multiple cells are selected otherwise navigates to the cell to the left.</en>
-        <ja>Navigates to the previous cell within the selection if multiple cells are selected otherwise navigates to the cell to the left.</ja>
+        <ja>複数のセルが選択されている場合、選択範囲内の次のセルに移動します。この条件が満たされない場合、右のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellInSelectionRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="2">
       <description>
         <en>Navigates to the next cell within the selection if multiple cells are selected otherwise navigates to the cell to the right.</en>
-        <ja>Navigates to the next cell within the selection if multiple cells are selected otherwise navigates to the cell to the right.</ja>
+        <ja>複数のセルが選択されている場合、選択範囲内の次のセルに移動します。この条件が満たされない場合、右のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="7">
       <description>
         <en>Navigates to the cell to the left of the active cell.</en>
-        <ja>Navigates to the cell to the left of the active cell.</ja>
+        <ja>現在のアクティブ セルの左にあるセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellPageAbove" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="19">
       <description>
         <en>Scrolls up one page and activates a cell in the same column and relative visible row.</en>
-        <ja>Scrolls up one page and activates a cell in the same column and relative visible row.</ja>
+        <ja>1 ページをスクロールアップし、同一列と相対的可視の行のセルをアクティブ化します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellPageBelow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="18">
       <description>
         <en>Scrolls down one page and activates a cell in the same column and relative visible row.</en>
-        <ja>Scrolls down one page and activates a cell in the same column and relative visible row.</ja>
+        <ja>1 ページをスクロールダウンし、同一列と相対的可視の行のセルをアクティブ化します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellPageLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="21">
       <description>
         <en>Scrolls left one page and activates a cell in the same row and relative visible column.</en>
-        <ja>Scrolls left one page and activates a cell in the same row and relative visible column.</ja>
+        <ja>1 ページを左へスクロールし、同一行と相対的可視の列のセルをアクティブ化します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellPageRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="20">
       <description>
         <en>Scrolls right one page and activates a cell in the same row and relative visible column.</en>
-        <ja>Scrolls right one page and activates a cell in the same row and relative visible column.</ja>
+        <ja>1 ページを右へスクロールし、同一行と相対的可視の列のセルをアクティブ化します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="6">
       <description>
         <en>Navigates to the cell to the right of the active cell.</en>
-        <ja>Navigates to the cell to the right of the active cell.</ja>
+        <ja>現在のアクティブ セルの右にあるセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellWithDataAbove" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="12">
       <description>
         <en>Navigates to the cell above the active cell that has data or the first cell in the column if there are none with data.</en>
-        <ja>Navigates to the cell above the active cell that has data or the first cell in the column if there are none with data.</ja>
+        <ja>現在のアクティブ セルの上に位置するデータを含んでいるセルに移動します。データを含むセルがなければ列の最初のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellWithDataBelow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="13">
       <description>
         <en>Navigates to the cell below the active cell that has data or the last cell in the column if there are none with data.</en>
-        <ja>Navigates to the cell below the active cell that has data or the last cell in the column if there are none with data.</ja>
+        <ja>現在のアクティブ セルの下に位置するデータを含んでいるセルに移動します。データを含むセルがなければ列の最後のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellWithDataLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="10">
       <description>
         <en>Navigates to the cell to the left of the active cell that has data or the first cell in the row if there are none with data.</en>
-        <ja>Navigates to the cell to the left of the active cell that has data or the first cell in the row if there are none with data.</ja>
+        <ja>現在のアクティブ セルの左に位置するデータを含んでいるセルに移動します。データを含むセルがなければ行の最初のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cellWithDataRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="11">
       <description>
         <en>Navigates to the cell to the right of the active cell that has data or the last cell in the row if there are none with data.</en>
-        <ja>Navigates to the cell to the right of the active cell that has data or the last cell in the row if there are none with data.</ja>
+        <ja>現在のアクティブ セルの右に位置するデータを含んでいるセルに移動します。データを含むセルがなければ行の最後のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="circleInvalidData" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="170">
       <description>
         <en>Checks the validity of all the cells in the current activeWorksheet based on their associated DataValidationRule if it has one.</en>
-        <ja>Checks the validity of all the cells in the current activeWorksheet based on their associated DataValidationRule if it has one.</ja>
+        <ja>ある場合、関連付けられた DataValidationRule に基づいて現在の activeWorksheet のセルをすべて検証します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="clearContents" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="79">
       <description>
         <en>Clears the value of the selected cells.</en>
-        <ja>Clears the value of the selected cells.</ja>
+        <ja>選択されたセルの値をクリアします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="clearFormats" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="158">
       <description>
         <en>Resets the cell format for the cells associated with the selection including the row and column cell format for rows and columns that are entirely selected.</en>
-        <ja>Resets the cell format for the cells associated with the selection including the row and column cell format for rows and columns that are entirely selected.</ja>
+        <ja>全体に選択される行および列の行/列セル書式設定を含み、選択と関連するセルのセル書式設定をリセットします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="clearHyperlinks" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="166">
       <description>
         <en>Removes hyperlinks from the selected cells without removing the formatting.</en>
-        <ja>Removes hyperlinks from the selected cells without removing the formatting.</ja>
+        <ja>書式設定を解除しないで、選択したセルからハイパーリンクを解除します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="clearValidationCircles" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="171">
       <description>
         <en>Clears any invalidation circles that are cached for the current activeWorksheet</en>
-        <ja>Clears any invalidation circles that are cached for the current activeWorksheet</ja>
+        <ja>現在の activeWorksheet のためにキャッシュされる無効化サークルをクリアします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="commitRenameWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="173">
       <description>
         <en>Attempts to exit the renaming of a worksheet and committing the changes to the name.</en>
-        <ja>Attempts to exit the renaming of a worksheet and committing the changes to the name.</ja>
+        <ja>名前の変更を保存してワークシートの名前変更を終了しようとします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="copy" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="149">
       <description>
         <en>Copies the information from the selection to the clipboard.</en>
-        <ja>Copies the information from the selection to the clipboard.</ja>
+        <ja>選択情報をクリップボードにコピーします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="cut" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="148">
       <description>
         <en>Copies the information from the selection to the clipboard and clears the contents.</en>
-        <ja>Copies the information from the selection to the clipboard and clears the contents.</ja>
+        <ja>選択情報をクリップボードにコピーし、内容をクリアします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="decreaseFontSize" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="126">
       <description>
         <en>Decreases the size of the font for the cell format of the current selection based on the current state of the active cell.</en>
-        <ja>Decreases the size of the font for the cell format of the current selection based on the current state of the active cell.</ja>
+        <ja>アクティブ セルの現在の状態に基づき選択範囲のセル書式のフォント サイズを小さくします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="decreaseIndentation" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="124">
       <description>
         <en>Decreases the Indent of the cell format of the current selection based on the current state of each cell and potentially changing other properties such as horizontal alignment to one that supports indentation.</en>
-        <ja>Decreases the Indent of the cell format of the current selection based on the current state of each cell and potentially changing other properties such as horizontal alignment to one that supports indentation.</ja>
+        <ja>各セルの現在の書式に基づき選択範囲のセル書式のインデントを小さくします。インデントをサポートする水平方向の配置などのプロパティを変更することもあります。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="deleteCells" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="157">
       <description>
         <en>Deletes the cells associated with the current selection and shifts the cells based on where data is in adjacent cells.</en>
-        <ja>Deletes the cells associated with the current selection and shifts the cells based on where data is in adjacent cells.</ja>
+        <ja>現在の選択範囲に基づいてセルを削除し隣接セルのデータの位置によってセルを移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="deleteCellsShiftLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="154">
       <description>
         <en>Deletes the cells associated with the current selection and shifts the cells that exist on the right of the selection to the left.</en>
-        <ja>Deletes the cells associated with the current selection and shifts the cells that exist on the right of the selection to the left.</ja>
+        <ja>現在の選択範囲に関連付けられたセルを削除し選択範囲の右のセルを左へ移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="deleteCellsShiftUp" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="155">
       <description>
         <en>Deletes the cells associated with the current selection and shifts the cells that exist below of the selection upward.</en>
-        <ja>Deletes the cells associated with the current selection and shifts the cells that exist below of the selection upward.</ja>
+        <ja>現在の選択範囲に関連付けられたセルを削除し選択範囲の下のセルを上へ移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="deleteColumns" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="146">
       <description>
         <en>Removes columns associated with the current selection.</en>
-        <ja>Removes columns associated with the current selection.</ja>
+        <ja>現在の選択に関連付けられた列を削除します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="deleteRows" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="144">
       <description>
         <en>Removes rows associated with the current selection.</en>
-        <ja>Removes rows associated with the current selection.</ja>
+        <ja>現在の選択に関連付けられた行を削除します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="deleteWorksheets" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="114">
       <description>
         <en>Removes the selected worksheets from the associated Workbook.</en>
-        <ja>Removes the selected worksheets from the associated Workbook.</ja>
+        <ja>関連付けられた Workbook から選択済みのワークシートを削除します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="edgeCellWithDataAbove" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="16">
       <description>
         <en>Navigates to the farthest contiguous cell with data above the active cell. If the active cell has no data or the cell above does not have data, it will navigate to the start of the next cell that has data in that direction or the first cell in the column if there are no more cells with data.</en>
-        <ja>Navigates to the farthest contiguous cell with data above the active cell. If the active cell has no data or the cell above does not have data, it will navigate to the start of the next cell that has data in that direction or the first cell in the column if there are no more cells with data.</ja>
+        <ja>現在のアクティブ セルの上にあるデータを含む最も離れた隣接のセルに移動します。アクティブ セルがデータを含まない場合、あるいは上にあるセルがデータを含まない場合、同一方向のデータを含むセルの開始点に移動します。データを含むセルがなければ列の最初のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="edgeCellWithDataBelow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="17">
       <description>
         <en>Navigates to the farthest contiguous cell with data below the active cell. If the active cell has no data or the cell below does not have data, it will navigate to the start of the next cell that has data in that direction or the last cell in the column if there are no more cells with data.</en>
-        <ja>Navigates to the farthest contiguous cell with data below the active cell. If the active cell has no data or the cell below does not have data, it will navigate to the start of the next cell that has data in that direction or the last cell in the column if there are no more cells with data.</ja>
+        <ja>現在のアクティブ セルの下にあるデータを含む最も離れた隣接のセルに移動します。アクティブ セルがデータを含まない場合、あるいは下にあるセルがデータを含まない場合、同一方向のデータを含むセルの開始点に移動します。データを含むセルがなければ列の最後のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="edgeCellWithDataLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="14">
       <description>
         <en>Navigates to the farthest contiguous cell with data to the left of the active cell. If the active cell has no data or the cell to the left does not have data, it will navigate to the start of the next cell that has data in that direction or the first cell in the row if there are no more cells with data.</en>
-        <ja>Navigates to the farthest contiguous cell with data to the left of the active cell. If the active cell has no data or the cell to the left does not have data, it will navigate to the start of the next cell that has data in that direction or the first cell in the row if there are no more cells with data.</ja>
+        <ja>現在のアクティブ セルの左にあるデータを含む最も離れた隣接のセルに移動します。アクティブ セルがデータを含まない場合、あるいは左にあるセルがデータを含まない場合、同一方向のデータを含むセルの開始点に移動します。データを含むセルがなければ行の最初のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="edgeCellWithDataRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="15">
       <description>
         <en>Navigates to the farthest contiguous cell with data to the right of the active cell. If the active cell has no data or the cell to the right does not have data, it will navigate to the start of the next cell that has data in that direction or the last cell in the row if there are no more cells with data.</en>
-        <ja>Navigates to the farthest contiguous cell with data to the right of the active cell. If the active cell has no data or the cell to the right does not have data, it will navigate to the start of the next cell that has data in that direction or the last cell in the row if there are no more cells with data.</ja>
+        <ja>現在のアクティブ セルの右にあるデータを含む最も離れた隣接のセルに移動します。アクティブ セルがデータを含まない場合、あるいは右にあるセルがデータを含まない場合、同一方向のデータを含むセルの開始点に移動します。データを含むセルがなければ行の最後のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="enterEndMode" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="36">
       <description>
         <en>Changes the isInEndMode to true</en>
-        <ja>Changes the isInEndMode to true</ja>
+        <ja>isInEndMode を True に変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="enterKeyNavigation" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="87">
       <description>
         <en>The cell adjacent to the active cell in the direction indicated by the enterKeyNavigationDirection should be activated.</en>
-        <ja>The cell adjacent to the active cell in the direction indicated by the enterKeyNavigationDirection should be activated.</ja>
+        <ja>enterKeyNavigationDirection に指定された方向のアクティブ セルに隣接しているセルをアクティブ化する必要があります。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="exitEndMode" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="37">
       <description>
         <en>Changes the isInEndMode to false</en>
-        <ja>Changes the isInEndMode to false</ja>
+        <ja>isInEndMode を False に変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="firstCellInRow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="30">
       <description>
         <en>Navigates to the first cell in the row</en>
-        <ja>Navigates to the first cell in the row</ja>
+        <ja>行の最初のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="firstCellInView" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="31">
       <description>
         <en>Navigates to the upper left cell in view.</en>
-        <ja>Navigates to the upper left cell in view.</ja>
+        <ja>表示領域の上左のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="firstCellInViewWithinSelection" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="71">
       <description>
         <en>Changes the activeCell to be the upper left most cell in view within the active selection range.</en>
-        <ja>Changes the activeCell to be the upper left most cell in view within the active selection range.</ja>
+        <ja>activeCell を現在の選択範囲における表示領域の左上のセルに変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="firstCellInWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="32">
       <description>
         <en>Navigates to the first cell in the Worksheet.</en>
-        <ja>Navigates to the first cell in the Worksheet.</ja>
+        <ja>ワークシートの最初のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="firstScrollableCellInRow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="33">
       <description>
         <en>Navigates to the cell of the first scrollable column in the row. This is the same as FirstCellInRow unless there are frozen panes and then the first scrollable column is based on the number of frozen column.</en>
-        <ja>Navigates to the cell of the first scrollable column in the row. This is the same as FirstCellInRow unless there are frozen panes and then the first scrollable column is based on the number of frozen column.</ja>
+        <ja>行の最初のスクロール可能な列のセルに移動します。固定したペインがなければ FirstCellInRow と同じものです。固定したペインがある場合、最初のスクロール可能な列は固定した列の数に準拠します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="firstScrollableCellInWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="34">
       <description>
         <en>Navigates to the cell for the first scrollable row and column in the Worksheet. This is the same as FirstCellInView unless there are frozen panes and then the first scrollable row and column are based on the number of frozen rows and columns.</en>
-        <ja>Navigates to the cell for the first scrollable row and column in the Worksheet. This is the same as FirstCellInView unless there are frozen panes and then the first scrollable row and column are based on the number of frozen rows and columns.</ja>
+        <ja>ワークシート内での最初のスクロール可能な行および列のセルに移動します。固定したペインがなければ FirstCellInView と同じものです。固定したペインがある場合、最初のスクロール可能な行および列は固定した行と列の数に準拠します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="firstUnlockedCell" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="167">
       <description>
         <en>Navigates to the leftmost unlocked cell of the topmost row.</en>
-        <ja>Navigates to the leftmost unlocked cell of the topmost row.</ja>
+        <ja>最上行の最左ロック解除セルへ移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="freezeFirstColumn" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="137">
       <description>
         <en>Changes the DisplayOptions of the active worksheet so that the first currently visible column will be frozen at the left and the right area can scroll from the next column until the last column.</en>
-        <ja>Changes the DisplayOptions of the active worksheet so that the first currently visible column will be frozen at the left and the right area can scroll from the next column until the last column.</ja>
+        <ja>現在表示されている列を上部で固定させ、左右の領域を次の列から最後の列までスクロールできるように、アクティブなワークシートの DisplayOptions を変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="freezeFirstRow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="136">
       <description>
         <en>Changes the DisplayOptions of the active worksheet so that the first currently visible row will be frozen at the top and the bottom area can scroll from the next row until the last row.</en>
-        <ja>Changes the DisplayOptions of the active worksheet so that the first currently visible row will be frozen at the top and the bottom area can scroll from the next row until the last row.</ja>
+        <ja>現在表示されている行を上部で固定させ、下部領域を次の行から最後の行までスクロールできるように、アクティブなワークシートの DisplayOptions を変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="hideColumns" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="89">
       <description>
         <en><![CDATA[Sets the <a href="ig.excel.RowColumnBase.html#methods:hidden">RowColumnBase.hidden</a> to true for the columns associated with the activeSelection.]]></en>
-        <ja><![CDATA[Sets the <a href="ig.excel.RowColumnBase.html#methods:hidden">RowColumnBase.hidden</a> to true for the columns associated with the activeSelection.]]></ja>
+        <ja><![CDATA[activeSelection に関連付けられた列の <a href="ig.excel.RowColumnBase.html#methods:hidden">RowColumnBase.hidden</a> を True に変更します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="hideRows" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="91">
       <description>
         <en><![CDATA[Sets the <a href="ig.excel.RowColumnBase.html#methods:hidden">RowColumnBase.hidden</a> to true for the rows associated with the activeSelection.]]></en>
-        <ja><![CDATA[Sets the <a href="ig.excel.RowColumnBase.html#methods:hidden">RowColumnBase.hidden</a> to true for the rows associated with the activeSelection.]]></ja>
+        <ja><![CDATA[activeSelection に関連付けられた行の <a href="ig.excel.RowColumnBase.html#methods:hidden">RowColumnBase.hidden</a> を True に変更します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="increaseFontSize" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="125">
       <description>
         <en>Increases the size of the font for the cell format of the current selection based on the current state of the active cell.</en>
-        <ja>Increases the size of the font for the cell format of the current selection based on the current state of the active cell.</ja>
+        <ja>アクティブ セルの現在の状態に基づき選択範囲のセル書式のフォント サイズを大きくします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="increaseIndentation" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="123">
       <description>
         <en>Increases the Indent of the cell format of the current selection based on the current state of each cell and potentially changing other properties such as horizontal alignment to one that supports indentation.</en>
-        <ja>Increases the Indent of the cell format of the current selection based on the current state of each cell and potentially changing other properties such as horizontal alignment to one that supports indentation.</ja>
+        <ja>各セルの現在の書式に基づき選択範囲のセル書式のインデントを大きくします。インデントをサポートする水平方向の配置などのプロパティを変更することもあります。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="insertCells" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="156">
       <description>
         <en>Inserts cells based on the current selection and shifts the cells based on where data is in adjacent cells.</en>
-        <ja>Inserts cells based on the current selection and shifts the cells based on where data is in adjacent cells.</ja>
+        <ja>現在の選択範囲に基づいてセルを挿入し隣接セルのデータの位置によってセルを移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="insertCellsShiftDown" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="153">
       <description>
         <en>Inserts cells before the cells associated with the current selection shifting the existing cells down.</en>
-        <ja>Inserts cells before the cells associated with the current selection shifting the existing cells down.</ja>
+        <ja>現在の選択範囲に関連付けられたセルの前にセルを挿入し既存のセルを下へ移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="insertCellsShiftRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="152">
       <description>
         <en>Inserts cells before the cells associated with the current selection shifting the existing cells to the right.</en>
-        <ja>Inserts cells before the cells associated with the current selection shifting the existing cells to the right.</ja>
+        <ja>現在の選択範囲に関連付けられたセルの前にセルを挿入し既存のセルを右へ移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="insertColumns" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="147">
       <description>
         <en>Inserts columns before the columns associated with the current selection. If multiple columns are selected then multiple columns will be inserted.</en>
-        <ja>Inserts columns before the columns associated with the current selection. If multiple columns are selected then multiple columns will be inserted.</ja>
+        <ja>現在の選択に関連付けられた列の前に列を挿入します。複数の列が選択されている場合は、複数の列が挿入されます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="insertNewWorksheets" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="100">
       <description>
         <en><![CDATA[Inserts a new <a href="ig.excel.Worksheet.html">Worksheet</a> for each selected Worksheet before the active worksheet and activates the first new sheet.]]></en>
-        <ja><![CDATA[Inserts a new <a href="ig.excel.Worksheet.html">Worksheet</a> for each selected Worksheet before the active worksheet and activates the first new sheet.]]></ja>
+        <ja><![CDATA[選択済みの Worksheet 毎に、アクティブのワークシートの前に新規の <a href="ig.excel.Worksheet.html">Worksheet</a> を挿入し最初の新規シートをアクティブ化します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="insertRows" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="145">
       <description>
         <en>Inserts rows before the rows associated with the current selection. If multiple rows are selected then multiple rows will be inserted.</en>
-        <ja>Inserts rows before the rows associated with the current selection. If multiple rows are selected then multiple rows will be inserted.</ja>
+        <ja>現在の選択に関連付けられた行の前に行を挿入します。複数の行が選択されている場合は、複数の行が挿入されます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="lastCellInView" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="35">
       <description>
         <en>Navigates to the lower right cell in view.</en>
-        <ja>Navigates to the lower right cell in view.</ja>
+        <ja>表示領域の右下のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="lastCellInViewWithinSelection" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="72">
       <description>
         <en>Changes the activeCell to be the lower right most cell in view within the active selection range.</en>
-        <ja>Changes the activeCell to be the lower right most cell in view within the active selection range.</ja>
+        <ja>activeCell を現在の選択範囲における表示領域の右下のセルに変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="lastUnlockedCell" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="168">
       <description>
         <en>Navigates to the rightmost unlocked cell of the bottommost row.</en>
-        <ja>Navigates to the rightmost unlocked cell of the bottommost row.</ja>
+        <ja>最下行の最右ロック解除セルへ移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="lastUsedCell" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="38">
       <description>
         <en>Navigates to the last row and column for which data or formatting have been provided.</en>
-        <ja>Navigates to the last row and column for which data or formatting have been provided.</ja>
+        <ja>データまたは書式が指定された最後の行および列に移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="lastUsedCellInRow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="39">
       <description>
         <en>Navigates the column of the end of the used range but stays within the current row of the active cell.</en>
-        <ja>Navigates the column of the end of the used range but stays within the current row of the active cell.</ja>
+        <ja>使用範囲の最後の列を移動するがアクティブ セルの現在の行に残ります。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="mergeCells" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="96">
       <description>
         <en>Merges the selected cells into one cell.</en>
-        <ja>Merges the selected cells into one cell.</ja>
+        <ja>選択セルを 1 つのセルに結合します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="mergeCellsAcross" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="95">
       <description>
         <en>Merge the selected cells in one row into one cell.</en>
-        <ja>Merge the selected cells in one row into one cell.</ja>
+        <ja>単一の行の選択セルを 1 つのセルに結合します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="mergeCellsAndCenter" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="97">
       <description>
         <en>Combine and center the contents of the selected cells into a new larger cell.</en>
-        <ja>Combine and center the contents of the selected cells into a new larger cell.</ja>
+        <ja>選択セルのコンテンツを新しい大きいセルに結合し中央揃えします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="openHyperlink" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="164">
       <description>
         <en>Executes the hyperlink associated with the selection when a single cell is selected.</en>
-        <ja>Executes the hyperlink associated with the selection when a single cell is selected.</ja>
+        <ja>単一のセルが選択した場合、選択に関連付けられたハイパーリンクを実行します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="paste" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="150">
       <description>
         <en>Updates the selection based on the information in the clipboard.</en>
-        <ja>Updates the selection based on the information in the clipboard.</ja>
+        <ja>クリップボードの情報に基づいて選択を更新します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="redo" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="85">
       <description>
         <en>Used to re-execute the last change operation that was undo, if possible.</en>
-        <ja>Used to re-execute the last change operation that was undo, if possible.</ja>
+        <ja>可能であれば、「元に戻す」が実行された最後の変更操作を再実行します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="removeColumnScrollRegionSplit" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="138">
       <description>
         <en>Removes the vertical split and sets the LeftPaneWidth of the UnfrozenPaneSettings to 0.</en>
-        <ja>Removes the vertical split and sets the LeftPaneWidth of the UnfrozenPaneSettings to 0.</ja>
+        <ja>垂直方向の分割を削除し、UnfrozenPaneSettings の LeftPaneWidth を 0 に設定します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="removeHyperlinks" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="165">
       <description>
         <en>Removes hyperlinks associated with the selected cells.</en>
-        <ja>Removes hyperlinks associated with the selected cells.</ja>
+        <ja>選択したセルに関連付けられたハイパーリンクを解除します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="removeRowScrollRegionSplit" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="140">
       <description>
         <en>Removes the horizontal split and sets the TopPaneHeight of the UnfrozenPaneSettings to 0.</en>
-        <ja>Removes the horizontal split and sets the TopPaneHeight of the UnfrozenPaneSettings to 0.</ja>
+        <ja>水平方向の分割を削除し、UnfrozenPaneSettings の TopPaneHeight を 0 に設定します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="removeScrollRegionSplits" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="142">
       <description>
         <en>Removes both the horizontal and vertical splits so that there is only a single scrolling region remaining.</en>
-        <ja>Removes both the horizontal and vertical splits so that there is only a single scrolling region remaining.</ja>
+        <ja>1 つのスクロール領域のみが残るように、水平方向および垂直方向の分割を削除します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="renameWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="113">
       <description>
         <en>Enters edit mode on the tab associated with the active worksheet.</en>
-        <ja>Enters edit mode on the tab associated with the active worksheet.</ja>
+        <ja>アクティブ ワークシートに関連付けられたタブで編集モードに入ります。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="resetNameBoxWidth" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="169">
       <description>
         <en>Resets the NameBoxWidth to its default value.</en>
-        <ja>Resets the NameBoxWidth to its default value.</ja>
+        <ja>NameBoxWidth をそのデフォルト値にリセットします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="scrollDown" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="25">
       <description>
         <en>Scrolls the active pane's row scroll region down by 1 row.</en>
-        <ja>Scrolls the active pane's row scroll region down by 1 row.</ja>
+        <ja>アクティブ ペインの行スクロール ウィンドウを下へ １ 行でスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="scrollLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="22">
       <description>
         <en>Scrolls the active pane's column scroll region left by 1 column.</en>
-        <ja>Scrolls the active pane's column scroll region left by 1 column.</ja>
+        <ja>アクティブ ペインの列スクロール ウィンドウを左へ １ 列でスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="scrollNextWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="105">
       <description>
         <en><![CDATA[Increments the <a href="ig.excel.WorkbookWindowOptions.html#methods:firstVisibleTabIndex">WorkbookWindowOptions.firstVisibleTabIndex</a> to the next visible worksheet]]></en>
-        <ja><![CDATA[Increments the <a href="ig.excel.WorkbookWindowOptions.html#methods:firstVisibleTabIndex">WorkbookWindowOptions.firstVisibleTabIndex</a> to the next visible worksheet]]></ja>
+        <ja><![CDATA[次の表示済みのワークシートまで <a href="ig.excel.WorkbookWindowOptions.html#methods:firstVisibleTabIndex">WorkbookWindowOptions.firstVisibleTabIndex</a> をインクリメントします。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="scrollPageAbove" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="28">
       <description>
         <en>Scrolls the active pane's row scroll region up by the size of the viewable area.</en>
-        <ja>Scrolls the active pane's row scroll region up by the size of the viewable area.</ja>
+        <ja>アクティブ ペインの行スクロール ウィンドウを上へ表示可能領域のサイズでスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="scrollPageBelow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="29">
       <description>
         <en>Scrolls the active pane's row scroll region down by the size of the viewable area.</en>
-        <ja>Scrolls the active pane's row scroll region down by the size of the viewable area.</ja>
+        <ja>アクティブ ペインの行スクロール ウィンドウを下へ表示可能領域のサイズでスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="scrollPageLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="26">
       <description>
         <en>Scrolls the active pane's column scroll region left by the size of the viewable area.</en>
-        <ja>Scrolls the active pane's column scroll region left by the size of the viewable area.</ja>
+        <ja>アクティブ ペインの列スクロール ウィンドウを左へ表示可能領域のサイズでスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="scrollPageRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="27">
       <description>
         <en>Scrolls the active pane's column scroll region right by the size of the viewable area.</en>
-        <ja>Scrolls the active pane's column scroll region right by the size of the viewable area.</ja>
+        <ja>アクティブ ペインの列スクロール ウィンドウを右へ表示可能領域のサイズでスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="scrollPreviousWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="106">
       <description>
         <en><![CDATA[Decrements the <a href="ig.excel.WorkbookWindowOptions.html#methods:firstVisibleTabIndex">WorkbookWindowOptions.firstVisibleTabIndex</a> to the previous visible worksheet]]></en>
-        <ja><![CDATA[Decrements the <a href="ig.excel.WorkbookWindowOptions.html#methods:firstVisibleTabIndex">WorkbookWindowOptions.firstVisibleTabIndex</a> to the previous visible worksheet]]></ja>
+        <ja><![CDATA[前の表示済みのワークシートまで <a href="ig.excel.WorkbookWindowOptions.html#methods:firstVisibleTabIndex">WorkbookWindowOptions.firstVisibleTabIndex</a> をデクリメントします。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="scrollRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="23">
       <description>
         <en>Scrolls the active pane's column scroll region right by 1 column.</en>
-        <ja>Scrolls the active pane's column scroll region right by 1 column.</ja>
+        <ja>アクティブ ペインの列スクロール ウィンドウを右へ １ 列でスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="scrollToFirstWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="107">
       <description>
         <en>Scrolls the tab area such that the first visible worksheet tab is in view</en>
-        <ja>Scrolls the tab area such that the first visible worksheet tab is in view</ja>
+        <ja>最初の表示済みのワークシートのタブが見えるようにタブ領域をスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="scrollToLastWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="108">
       <description>
         <en>Scrolls the tab area such that the last visible worksheet tab is in view</en>
-        <ja>Scrolls the tab area such that the last visible worksheet tab is in view</ja>
+        <ja>最後の表示済みのワークシートのタブが見えるようにタブ領域をスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="scrollUp" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="24">
       <description>
         <en>Scrolls the active pane's row scroll region up by 1 row.</en>
-        <ja>Scrolls the active pane's row scroll region up by 1 row.</ja>
+        <ja>アクティブ ペインの行スクロール ウィンドウを上へ １ 行でスクロールします。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectActiveCellOnly" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="84">
       <description>
         <en>Changes the selection such that it only contains the ActiveCell.</en>
-        <ja>Changes the selection such that it only contains the ActiveCell.</ja>
+        <ja>選択で ActiveCell のみを含むよう変更を実行します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectAllCells" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="67">
       <description>
         <en>Replaces the selection range containing the active cell with a selection range that encompasses the entire worksheet.</en>
-        <ja>Replaces the selection range containing the active cell with a selection range that encompasses the entire worksheet.</ja>
+        <ja>アクティブ セルを含む選択範囲を、ワークシート全体を含む選択範囲と置き換えます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectAllWorksheets" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="111">
       <description>
         <en>Selects all the visible worksheet tabs within the workbook</en>
-        <ja>Selects all the visible worksheet tabs within the workbook</ja>
+        <ja>ワークブックですべての表示済みのワークシート タブを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCellAbove" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="43">
       <description>
         <en>Selects from the active cell to the cell above the active cell.</en>
-        <ja>Selects from the active cell to the cell above the active cell.</ja>
+        <ja>現在のアクティブ セルからアクティブ セルの上にあるセルを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCellBelow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="44">
       <description>
         <en>Selects from the active cell to the cell below the active cell.</en>
-        <ja>Selects from the active cell to the cell below the active cell.</ja>
+        <ja>現在のアクティブ セルからアクティブ セルの下にあるセルを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCellLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="42">
       <description>
         <en>Selects from the active cell to the cell to the left of the active cell.</en>
-        <ja>Selects from the active cell to the cell to the left of the active cell.</ja>
+        <ja>現在のアクティブ セルからアクティブ セルの左にあるセルを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCellPageAbove" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="54">
       <description>
         <en>Scrolls up one page and selects from the active cell to  a cell in the same column and relative visible row.</en>
-        <ja>Scrolls up one page and selects from the active cell to  a cell in the same column and relative visible row.</ja>
+        <ja>1 ページをスクロールアップし、アクティブ セルから同一列と相対的可視の行のセルを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCellPageBelow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="53">
       <description>
         <en>Scrolls down one page and selects from the active cell to  a cell in the same column and relative visible row.</en>
-        <ja>Scrolls down one page and selects from the active cell to  a cell in the same column and relative visible row.</ja>
+        <ja>1 ページをスクロールダウンし、アクティブ セルから同一列と相対的可視の行のセルを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCellPageLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="56">
       <description>
         <en>Scrolls left one page and selects from the active cell to a cell in the same row and relative visible column.</en>
-        <ja>Scrolls left one page and selects from the active cell to a cell in the same row and relative visible column.</ja>
+        <ja>1 ページを左へスクロールし、アクティブ セルから同一行と相対的可視の列のセルを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCellPageRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="55">
       <description>
         <en>Scrolls right one page and selects from the active cell to  a cell in the same row and relative visible column.</en>
-        <ja>Scrolls right one page and selects from the active cell to  a cell in the same row and relative visible column.</ja>
+        <ja>1 ページを右へスクロールし、アクティブ セルから同一行と相対的可視の列のセルを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCellRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="41">
       <description>
         <en>Selects from the active cell to the cell to the right of the active cell.</en>
-        <ja>Selects from the active cell to the cell to the right of the active cell.</ja>
+        <ja>現在のアクティブ セルからアクティブ セルの右にあるセルを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCellWithDataAbove" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="47">
       <description>
         <en>Selects from the active cell to the cell above the active cell that has data or the first cell in the column if there are none with data.</en>
-        <ja>Selects from the active cell to the cell above the active cell that has data or the first cell in the column if there are none with data.</ja>
+        <ja>現在のアクティブ セルからアクティブ セルの上に位置するデータを含んでいるセルに移動します。データを含むセルがなければ列の最初のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCellWithDataBelow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="48">
       <description>
         <en>Selects from the active cell to the cell below the active cell that has data or the last cell in the column if there are none with data.</en>
-        <ja>Selects from the active cell to the cell below the active cell that has data or the last cell in the column if there are none with data.</ja>
+        <ja>現在のアクティブ セルからアクティブ セルの下に位置するデータを含んでいるセルに移動します。データを含むセルがなければ列の最後のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCellWithDataLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="45">
       <description>
         <en>Selects from the active cell to the cell to the left of the active cell that has data or the first cell in the row if there are none with data.</en>
-        <ja>Selects from the active cell to the cell to the left of the active cell that has data or the first cell in the row if there are none with data.</ja>
+        <ja>現在のアクティブ セルからアクティブ セルの左に位置するデータを含んでいるセルに移動します。データを含むセルがなければ行の最初のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCellWithDataRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="46">
       <description>
         <en>Selects from the active cell to the cell to the right of the active cell that has data or the last cell in the row if there are none with data.</en>
-        <ja>Selects from the active cell to the cell to the right of the active cell that has data or the last cell in the row if there are none with data.</ja>
+        <ja>現在のアクティブ セルからアクティブ セルの右に位置するデータを含んでいるセルに移動します。データを含むセルがなければ行の最後のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectColumns" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="66">
       <description>
         <en>Replaces the selection range containing the active cell with a selection range that encompasses the columns for that range.</en>
-        <ja>Replaces the selection range containing the active cell with a selection range that encompasses the columns for that range.</ja>
+        <ja>アクティブ セルを含む選択範囲を、この範囲の列を含む選択範囲と置き換えます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCurrentArray" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="80">
       <description>
         <en>Selects the region associated with an array formula that is applied to the active cell.</en>
-        <ja>Selects the region associated with an array formula that is applied to the active cell.</ja>
+        <ja>アクティブ セルに適用された配列数式に関連付けられた領域を選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectCurrentRegion" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="40">
       <description>
         <en>Selects the cells adjacent to the active cell that have data or selects the entire worksheet if the current region is already selected or the current cell range selection isn't contained within the calculated current region.</en>
-        <ja>Selects the cells adjacent to the active cell that have data or selects the entire worksheet if the current region is already selected or the current cell range selection isn't contained within the calculated current region.</ja>
+        <ja>データを含むアクティブ セルに隣接しているセルを選択します。現在の範囲が既に選択されている場合、または現在のセルの範囲選択が計算された現在の範囲にない場合、ワークシート全体を選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectEdgeCellWithDataAbove" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="51">
       <description>
         <en>Selects from the active cell to the farthest contiguous cell with data above the active cell. If the active cell has no data or the cell above does not have data, it will navigate to the start of the next cell that has data in that direction or the first cell in the column if there are no more cells with data.</en>
-        <ja>Selects from the active cell to the farthest contiguous cell with data above the active cell. If the active cell has no data or the cell above does not have data, it will navigate to the start of the next cell that has data in that direction or the first cell in the column if there are no more cells with data.</ja>
+        <ja>現在のアクティブ セルからアクティブ セルからデータを含む一番離れた連続セルからアクティブセルの上のセルまを選択します。アクティブ セルがデータを含まない場合、あるいは上にあるセルがデータを含まない場合、同一方向のデータを含むセルの開始点に移動します。データを含むセルがなければ列の最初のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectEdgeCellWithDataBelow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="52">
       <description>
         <en>Selects from the active cell to the farthest contiguous cell with data below the active cell. If the active cell has no data or the cell below does not have data, it will navigate to the start of the next cell that has data in that direction or the last cell in the column if there are no more cells with data.</en>
-        <ja>Selects from the active cell to the farthest contiguous cell with data below the active cell. If the active cell has no data or the cell below does not have data, it will navigate to the start of the next cell that has data in that direction or the last cell in the column if there are no more cells with data.</ja>
+        <ja>現在のアクティブ セルからアクティブ セルからデータを含む一番離れた連続セルからアクティブセルの下のセルを選択します。アクティブ セルがデータを含まない場合、あるいは下にあるセルがデータを含まない場合、同一方向のデータを含むセルの開始点に移動します。データを含むセルがなければ列の最後のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectEdgeCellWithDataLeft" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="49">
       <description>
         <en>Selects from the active cell to the farthest contiguous cell with data to the left of the active cell. If the active cell has no data or the cell to the left does not have data, it will navigate to the start of the next cell that has data in that direction or the first cell in the row if there are no more cells with data.</en>
-        <ja>Selects from the active cell to the farthest contiguous cell with data to the left of the active cell. If the active cell has no data or the cell to the left does not have data, it will navigate to the start of the next cell that has data in that direction or the first cell in the row if there are no more cells with data.</ja>
+        <ja>現在のアクティブ セルからデータを含む一番離れたセルからアクティブセルの左のセルを選択します。アクティブ セルがデータを含まない場合、あるいは左にあるセルがデータを含まない場合、同一方向のデータを含むセルの開始点に移動します。データを含むセルがなければ行の最初のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectEdgeCellWithDataRight" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="50">
       <description>
         <en>Selects from the active cell to the farthest contiguous cell with data to the right of the active cell. If the active cell has no data or the cell to the right does not have data, it will navigate to the start of the next cell that has data in that direction or the last cell in the row if there are no more cells with data.</en>
-        <ja>Selects from the active cell to the farthest contiguous cell with data to the right of the active cell. If the active cell has no data or the cell to the right does not have data, it will navigate to the start of the next cell that has data in that direction or the last cell in the row if there are no more cells with data.</ja>
+        <ja>現在のアクティブ セルからアクティブ セルからデータを含む一番離れた連続セルからアクティブセルの右のセルを選択します。アクティブ セルがデータを含まない場合、あるいは右にあるセルがデータを含まない場合、同一方向のデータを含むセルの開始点に移動します。データを含むセルがなければ行の最後のセルに移動します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectFirstCellInRow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="57">
       <description>
         <en>Selects from the active cell to the first cell in the row</en>
-        <ja>Selects from the active cell to the first cell in the row</ja>
+        <ja>アクティブ セルから行の最初のセルを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectFirstCellInView" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="58">
       <description>
         <en>Selects from the active cell to the upper left cell in view.</en>
-        <ja>Selects from the active cell to the upper left cell in view.</ja>
+        <ja>アクティブ セルから表示領域の左上のセルを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectFirstCellInWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="59">
       <description>
         <en>Selects from the active cell to the first cell in the Worksheet.</en>
-        <ja>Selects from the active cell to the first cell in the Worksheet.</ja>
+        <ja>アクティブ セルからワークシートの最初のセルを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectFirstScrollableCellInRow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="60">
       <description>
         <en>Selects from the active cell to the cell of the first scrollable column in the row. This is the same as FirstCellInRow unless there are frozen panes and then the first scrollable column is based on the number of frozen column.</en>
-        <ja>Selects from the active cell to the cell of the first scrollable column in the row. This is the same as FirstCellInRow unless there are frozen panes and then the first scrollable column is based on the number of frozen column.</ja>
+        <ja>アクティブ セルから行の最初のスクロール可能な列のセルを選択します。固定したペインがなければ FirstCellInRow と同じものです。固定したペインがある場合、最初のスクロール可能な列は固定した列の数に準拠します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectFirstScrollableCellInWorksheet" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="61">
       <description>
         <en>Selects from the active cell to the cell for the first scrollable row and column in the Worksheet. This is the same as FirstCellInView unless there are frozen panes and then the first scrollable row and column are based on the number of frozen rows and columns.</en>
-        <ja>Selects from the active cell to the cell for the first scrollable row and column in the Worksheet. This is the same as FirstCellInView unless there are frozen panes and then the first scrollable row and column are based on the number of frozen rows and columns.</ja>
+        <ja>アクティブ セルからワークシートの最初のスクロール可能な行および列のセルを選択します。固定したペインがなければ FirstCellInView と同じものです。固定したペインがある場合、最初のスクロール可能な行および列は固定した行と列の数に準拠します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectLastCellInView" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="62">
       <description>
         <en>Selects from the active cell to the lower right cell in view.</en>
-        <ja>Selects from the active cell to the lower right cell in view.</ja>
+        <ja>アクティブ セルから表示領域の右下のセルを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectLastUsedCell" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="63">
       <description>
         <en>Selects from the active cell to the last row and column for which data or formatting have been provided.</en>
-        <ja>Selects from the active cell to the last row and column for which data or formatting have been provided.</ja>
+        <ja>アクティブ セルからデータまたは書式が指定された最後の行および列を選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectLastUsedCellInRow" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="64">
       <description>
         <en>Selects from the active cell the column of the end of the used range but stays within the current row of the active cell.</en>
-        <ja>Selects from the active cell the column of the end of the used range but stays within the current row of the active cell.</ja>
+        <ja>アクティブ セルから使用範囲の最後の列を選択しますがアクティブ セルの現在の行に残ります。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectRows" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="65">
       <description>
         <en>Replaces the selection range containing the active cell with a selection range that encompasses the rows for that range.</en>
-        <ja>Replaces the selection range containing the active cell with a selection range that encompasses the rows for that range.</ja>
+        <ja>アクティブ セルを含む選択範囲を、この範囲の行を含む選択範囲と置き換えます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="selectVisibleCellsOnly" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="83">
       <description>
         <en>Chnages the selection such that it only does not contain any hidden rows or columns.</en>
-        <ja>Chnages the selection such that it only does not contain any hidden rows or columns.</ja>
+        <ja>選択が非表示の行および列のみを含まないように変更を実行します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="shiftEnterKeyNavigation" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="88">
       <description>
         <en>The cell adjacent to the active cell in the reverse of the direction indicated by the enterKeyNavigationDirection should be activated.</en>
-        <ja>The cell adjacent to the active cell in the reverse of the direction indicated by the enterKeyNavigationDirection should be activated.</ja>
+        <ja>enterKeyNavigationDirection に指定されたのとは逆の方向の、アクティブ セルに隣接しているセルをアクティブ化する必要があります。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="snapColumnScrollRegionSplit" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="139">
       <description>
         <en>Adjusts the width of the left row scroll region such that it is aligned to the edge of a column.</en>
-        <ja>Adjusts the width of the left row scroll region such that it is aligned to the edge of a column.</ja>
+        <ja>左側の行スクロール領域の幅が列の端に揃うように調整します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="snapRowScrollRegionSplit" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="141">
       <description>
         <en>Adjusts the height of the top row scroll region such that it is aligned to the edge of a row.</en>
-        <ja>Adjusts the height of the top row scroll region such that it is aligned to the edge of a row.</ja>
+        <ja>上部の行スクロール領域の高さが行の端に揃うように調整します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="snapScrollRegionSplits" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="143">
       <description>
         <en>Adjusts the height of the top and left scrolling regions such that they are aligned to the edge or a row and column respectively.</en>
-        <ja>Adjusts the height of the top and left scrolling regions such that they are aligned to the edge or a row and column respectively.</ja>
+        <ja>上部および左側のスクロール領域の高さが、それぞれ端または行および列に揃うように調整します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="switchToAddToSelectionMode" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="70">
       <description>
         <en>Changes the selectionMode to AddToSelection.</en>
-        <ja>Changes the selectionMode to AddToSelection.</ja>
+        <ja>selectionMode を AddToSelection に変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="switchToExtendSelectionMode" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="69">
       <description>
         <en>Changes the selectionMode to ExtendSelection.</en>
-        <ja>Changes the selectionMode to ExtendSelection.</ja>
+        <ja>selectionMode を ExtendSelection に変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="switchToNormalSelectionMode" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="68">
       <description>
         <en>Changes the selectionMode to Normal.</en>
-        <ja>Changes the selectionMode to Normal.</ja>
+        <ja>selectionMode を Normal に変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="toggleBold" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="119">
       <description>
         <en>Changes the bold state of the cell format of the current selection based on the bold state of the active cell.</en>
-        <ja>Changes the bold state of the cell format of the current selection based on the bold state of the active cell.</ja>
+        <ja>アクティブ セルの太字状態に基づき現在の選択範囲のセル書式の太字状態を変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="toggleDoubleUnderline" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="161">
       <description>
         <en>Changes the underline state of the cell format of the current selection based on the underline state of the active cell.</en>
-        <ja>Changes the underline state of the cell format of the current selection based on the underline state of the active cell.</ja>
+        <ja>アクティブ セルの下線状態に基づき現在の選択範囲のセル書式の下線状態を変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="toggleFreezePanes" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="135">
       <description>
         <en>Changes the DisplayOptions of the active worksheet to add or remove frozen areas. If the worksheet currently has frozen areas then they will be removed. If the worksheet currently has unfrozen splits then they will be converted to frozen splits. Otherwise it will create frozen areas based on the current active cell.</en>
-        <ja>Changes the DisplayOptions of the active worksheet to add or remove frozen areas. If the worksheet currently has frozen areas then they will be removed. If the worksheet currently has unfrozen splits then they will be converted to frozen splits. Otherwise it will create frozen areas based on the current active cell.</ja>
+        <ja>アクティブなワークシートの DisplayOptions を変更して、固定領域を追加または削除します。ワークシートに存在する固定領域は削除されます。ワークシートに存在する固定されていない領域は、固定された分割に変換されます。それ以外の場合は、現在のアクティブ セルに基づいて固定領域が作成されます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="toggleItalic" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="120">
       <description>
         <en>Changes the italic state of the cell format of the current selection based on the italic state of the active cell.</en>
-        <ja>Changes the italic state of the cell format of the current selection based on the italic state of the active cell.</ja>
+        <ja>アクティブ セルの斜体状態に基づき現在の選択範囲のセル書式の斜体状態を変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="toggleShowFormulasInCells" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="159">
       <description>
         <en><![CDATA[Changes the <a href="ig.excel.DisplayOptions.html#methods:showFormulasInCells">DisplayOptions.showFormulasInCells</a> of the selected worksheets.]]></en>
-        <ja><![CDATA[Changes the <a href="ig.excel.DisplayOptions.html#methods:showFormulasInCells">DisplayOptions.showFormulasInCells</a> of the selected worksheets.]]></ja>
+        <ja><![CDATA[選択したワークシートの <a href="ig.excel.DisplayOptions.html#methods:showFormulasInCells">DisplayOptions.showFormulasInCells</a> を変更します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="toggleSplitPanes" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="134">
       <description>
         <en>Changes the DisplayOptions of the active worksheet to add or remove resizable split areas that are separately scrollable. If the worksheet currently has split areas then the splits will be removed. If the worksheet has frozen areas they will be converted to splits. Otherwise it will create split areas based on the current active cell.</en>
-        <ja>Changes the DisplayOptions of the active worksheet to add or remove resizable split areas that are separately scrollable. If the worksheet currently has split areas then the splits will be removed. If the worksheet has frozen areas they will be converted to splits. Otherwise it will create split areas based on the current active cell.</ja>
+        <ja>アクティブなワークシートの DisplayOptions を変更して、個別にスクロールできるサイズ変更可能な分割領域を追加または削除します。ワークシートに分割領域が存在する場合、分割は削除されます。ワークシートに固定領域が存在する場合は、分割に変換されます。それ以外の場合は、現在のアクティブ セルに基づいて分割領域が作成されます。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="toggleStrikeThrough" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="121">
       <description>
         <en>Changes the strikethrough state of the cell format of the current selection based on the strikethrough state of the active cell.</en>
-        <ja>Changes the strikethrough state of the cell format of the current selection based on the strikethrough state of the active cell.</ja>
+        <ja>アクティブ セルの取り消し線状態に基づき現在の選択範囲のセル書式の取り消し線状態を変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="toggleSubscript" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="163">
       <description>
         <en>Changes the subscript state of the cell format of the current selection based on the subscript state of the active cell.</en>
-        <ja>Changes the subscript state of the cell format of the current selection based on the subscript state of the active cell.</ja>
+        <ja>アクティブ セルの下付き文字状態に基づき現在の選択範囲のセル書式の下付き文字状態を変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="toggleSuperscript" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="162">
       <description>
         <en>Changes the superscript state of the cell format of the current selection based on the superscript state of the active cell.</en>
-        <ja>Changes the superscript state of the cell format of the current selection based on the superscript state of the active cell.</ja>
+        <ja>アクティブ セルの上付き文字状態に基づき現在の選択範囲のセル書式の上付き文字状態を変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="toggleUnderline" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="160">
       <description>
         <en>Changes the underline state of the cell format of the current selection based on the underline state of the active cell.</en>
-        <ja>Changes the underline state of the cell format of the current selection based on the underline state of the active cell.</ja>
+        <ja>アクティブ セルの下線状態に基づき現在の選択範囲のセル書式の下線状態を変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="toggleWrapText" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="122">
       <description>
         <en>Changes the wrap state of the cell format of the current selection based on the wrap state of the active cell.</en>
-        <ja>Changes the wrap state of the cell format of the current selection based on the wrap state of the active cell.</ja>
+        <ja>アクティブ セルの折り返し状態に基づき現在の選択範囲のセル書式の折り返し状態を変更します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="undo" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="86">
       <description>
         <en>Used to reverse the last change operation.</en>
-        <ja>Used to reverse the last change operation.</ja>
+        <ja>最後の変更操作を元に戻します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="unhideColumns" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="90">
       <description>
         <en><![CDATA[Sets the <a href="ig.excel.RowColumnBase.html#methods:hidden">RowColumnBase.hidden</a> to false for the columns associated with the activeSelection.]]></en>
-        <ja><![CDATA[Sets the <a href="ig.excel.RowColumnBase.html#methods:hidden">RowColumnBase.hidden</a> to false for the columns associated with the activeSelection.]]></ja>
+        <ja><![CDATA[activeSelection に関連付けられた列の <a href="ig.excel.RowColumnBase.html#methods:hidden">RowColumnBase.hidden</a> を False に変更します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="unhideRows" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="92">
       <description>
         <en><![CDATA[Sets the <a href="ig.excel.RowColumnBase.html#methods:hidden">RowColumnBase.hidden</a> to false for the rows associated with the activeSelection.]]></en>
-        <ja><![CDATA[Sets the <a href="ig.excel.RowColumnBase.html#methods:hidden">RowColumnBase.hidden</a> to false for the rows associated with the activeSelection.]]></ja>
+        <ja><![CDATA[activeSelection に関連付けられた行の <a href="ig.excel.RowColumnBase.html#methods:hidden">RowColumnBase.hidden</a> を False に変更します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="unmergeCells" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="98">
       <description>
         <en>Split the current cell in multiple cells</en>
-        <ja>Split the current cell in multiple cells</ja>
+        <ja>現在のセルを複数のセルに分割します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="unselectWorksheets" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="112">
       <description>
         <en>Clears the selected worksheet tabs such that only the active tab is selected.</en>
-        <ja>Clears the selected worksheet tabs such that only the active tab is selected.</ja>
+        <ja>選択済みのワークシート タブをクリアしアクティブ タブのみを選択します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="zoomIn" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="115">
       <description>
         <en><![CDATA[Changes the magnification of the currently selected <a href="ig.excel.Worksheet.html">Worksheet</a> of the Spreadsheet to a higher value in increments of 10%]]></en>
-        <ja><![CDATA[Changes the magnification of the currently selected <a href="ig.excel.Worksheet.html">Worksheet</a> of the Spreadsheet to a higher value in increments of 10%]]></ja>
+        <ja><![CDATA[選択済みの Spreadsheet の <a href="ig.excel.Worksheet.html">Worksheet</a> の拡大率を 10% 単位でインクリメントします。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="zoomOut" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="116">
       <description>
         <en><![CDATA[Changes the magnification of the currently selected <a href="ig.excel.Worksheet.html">Worksheet</a> of the Spreadsheet to a lower value in increments of 10%]]></en>
-        <ja><![CDATA[Changes the magnification of the currently selected <a href="ig.excel.Worksheet.html">Worksheet</a> of the Spreadsheet to a lower value in increments of 10%]]></ja>
+        <ja><![CDATA[選択済みの Spreadsheet の <a href="ig.excel.Worksheet.html">Worksheet</a> の拡大率を 10% 単位でデクリメントします。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="zoomTo100" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="118">
       <description>
         <en><![CDATA[Changes the magnification of the currently selected <a href="ig.excel.Worksheet.html">Worksheet</a> of the Spreadsheet to 100%]]></en>
-        <ja><![CDATA[Changes the magnification of the currently selected <a href="ig.excel.Worksheet.html">Worksheet</a> of the Spreadsheet to 100%]]></ja>
+        <ja><![CDATA[選択済みの Spreadsheet の <a href="ig.excel.Worksheet.html">Worksheet</a> の拡大率を 100% に変更します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>
     <option name="zoomToSelection" type="ig.spreadsheet.SpreadsheetAction" isStatic="true" defValue="117">
       <description>
         <en><![CDATA[Changes the magnification of the currently selected <a href="ig.excel.Worksheet.html">Worksheet</a> to display the currently selected cells.]]></en>
-        <ja><![CDATA[Changes the magnification of the currently selected <a href="ig.excel.Worksheet.html">Worksheet</a> to display the currently selected cells.]]></ja>
+        <ja><![CDATA[選択済みの <a href="ig.excel.Worksheet.html">Worksheet</a> の拡大率を変更し選択セルを表示します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </option>

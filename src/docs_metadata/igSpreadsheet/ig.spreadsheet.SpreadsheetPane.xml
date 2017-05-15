@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <class name="ig.spreadsheet.SpreadsheetPane" version="">
   <overview>
     <en>
@@ -12,7 +12,7 @@
       </relatedTopics>
     </en>
     <ja>
-      <description><![CDATA[Provides information about a visualization of a group of rows and columns in a <a href="ig.excel.Worksheet.html">Worksheet</a>]]></description>
+      <description><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> で行および列のグループの視覚化についての情報を提供します。]]></description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <relatedSamples>
         <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
@@ -45,110 +45,110 @@
     <method name="columnScrollRegion">
       <description>
         <en><![CDATA[Returns the <a href="ig.spreadsheet.SpreadsheetColumnScrollRegion.html">SpreadsheetColumnScrollRegion</a> that contains the pane.]]></en>
-        <ja><![CDATA[Returns the <a href="ig.spreadsheet.SpreadsheetColumnScrollRegion.html">SpreadsheetColumnScrollRegion</a> that contains the pane.]]></ja>
+        <ja><![CDATA[ペインを含む <a href="ig.spreadsheet.SpreadsheetColumnScrollRegion.html">SpreadsheetColumnScrollRegion</a> を返します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="rowScrollRegion">
       <description>
         <en><![CDATA[Returns the <a href="ig.spreadsheet.SpreadsheetRowScrollRegion.html">SpreadsheetRowScrollRegion</a> that contains the pane.]]></en>
-        <ja><![CDATA[Returns the <a href="ig.spreadsheet.SpreadsheetRowScrollRegion.html">SpreadsheetRowScrollRegion</a> that contains the pane.]]></ja>
+        <ja><![CDATA[ペインを含む <a href="ig.spreadsheet.SpreadsheetRowScrollRegion.html">SpreadsheetRowScrollRegion</a> を返します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="scrollCellIntoView" overloadId="0">
       <description>
         <en><![CDATA[Used to ensure that a specified cell is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></en>
-        <ja><![CDATA[Used to ensure that a specified cell is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></ja>
+        <ja><![CDATA[指定のセルが <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a> に完全に表示されるために使用されます。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="cell" type="ig.spreadsheet.SpreadsheetCell" optional="false">
         <en>The cell that is to be brought into view</en>
-        <ja>The cell that is to be brought into view</ja>
+        <ja>画面に表示されるセル。</ja>
       </param>
     </method>
     <method name="scrollCellIntoView" overloadId="1">
       <description>
         <en><![CDATA[Used to ensure that a specified cell is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></en>
-        <ja><![CDATA[Used to ensure that a specified cell is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></ja>
+        <ja><![CDATA[指定のセルが <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a> に完全に表示されるために使用されます。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="cellAddress" type="string" optional="false">
         <en>The A1 style address of the cell that is to be brought into view</en>
-        <ja>The A1 style address of the cell that is to be brought into view</ja>
+        <ja>画面に表示されるセルの A1 スタイルのアドレス。</ja>
       </param>
     </method>
     <method name="scrollColumnIntoView">
       <description>
         <en><![CDATA[Used to ensure that a specified column is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></en>
-        <ja><![CDATA[Used to ensure that a specified column is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></ja>
+        <ja><![CDATA[指定の列が <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a> に完全に表示されるために使用されます。]]></ja>
       </description>
       <exceptions>
         <exception name="ig.ArgumentOutOfRangeException">
           <en>The index must be 0 or greater.</en>
-          <ja>The index must be 0 or greater.</ja>
+          <ja>インデックスは 0 より大きい必要があります。</ja>
         </exception>
       </exceptions>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="index" type="number" optional="false">
         <en>0 based index of the column to be brought into view.</en>
-        <ja>0 based index of the column to be brought into view.</ja>
+        <ja>表示される列の 0 から開始するインデックス。</ja>
       </param>
     </method>
     <method name="scrollRangeIntoView" overloadId="0">
       <description>
         <en><![CDATA[Used to ensure that a specified cell is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></en>
-        <ja><![CDATA[Used to ensure that a specified cell is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></ja>
+        <ja><![CDATA[指定のセルが <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a> に完全に表示されるために使用されます。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="range" type="ig.spreadsheet.SpreadsheetCellRange" optional="false">
         <en>The cell range that is to be brought into view</en>
-        <ja>The cell range that is to be brought into view</ja>
+        <ja>画面に表示されるセル範囲。</ja>
       </param>
     </method>
     <method name="scrollRangeIntoView" overloadId="1">
       <description>
         <en><![CDATA[Used to ensure that a specified cell is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></en>
-        <ja><![CDATA[Used to ensure that a specified cell is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></ja>
+        <ja><![CDATA[指定のセルが <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a> に完全に表示されるために使用されます。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="rangeAddress" type="string" optional="false">
         <en>The A1 style address of the cell range that is to be brought into view</en>
-        <ja>The A1 style address of the cell range that is to be brought into view</ja>
+        <ja>画面に表示されるセル範囲の A1 スタイルのアドレス。</ja>
       </param>
     </method>
     <method name="scrollRowIntoView">
       <description>
         <en><![CDATA[Used to ensure that a specified row is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></en>
-        <ja><![CDATA[Used to ensure that a specified row is fully in view within the <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a>.]]></ja>
+        <ja><![CDATA[指定の行が <a href="ig.spreadsheet.SpreadsheetPane.html#methods:visibleRange">SpreadsheetPane.visibleRange</a> に完全に表示されるために使用されます。]]></ja>
       </description>
       <exceptions>
         <exception name="ig.ArgumentOutOfRangeException">
           <en>The index must be 0 or greater.</en>
-          <ja>The index must be 0 or greater.</ja>
+          <ja>インデックスは 0 より大きい必要があります。</ja>
         </exception>
       </exceptions>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="index" type="number" optional="false">
         <en>0 based index of the row to be brought into view.</en>
-        <ja>0 based index of the row to be brought into view.</ja>
+        <ja>表示される行の 0 から開始するインデックス。</ja>
       </param>
     </method>
     <method name="selection">
       <description>
         <en>Returns an object that represents the selection within the pane.</en>
-        <ja>Returns an object that represents the selection within the pane.</ja>
+        <ja>ペイン内のセクションを表すオブジェクトを返します。</ja>
       </description>
       <remarks>
         <en><![CDATA[<p class="body"><b>Note:</b> Only the selection of the active pane is rendered.</p>]]></en>
-        <ja><![CDATA[<p class="body"><b>Note:</b> Only the selection of the active pane is rendered.</p>]]></ja>
+        <ja><![CDATA[<p class="body"><b>注:</b>アクティブ ペイン選択のみが表示されます。</p>]]></ja>
       </remarks>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="visibleRange">
       <description>
         <en>Returns a range that represents the current visible range.</en>
-        <ja>Returns a range that represents the current visible range.</ja>
+        <ja>現在表示された範囲を表す範囲を返します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>

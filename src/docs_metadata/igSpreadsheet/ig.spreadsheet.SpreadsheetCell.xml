@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <class name="ig.spreadsheet.SpreadsheetCell" version="">
   <overview>
     <en>
@@ -12,7 +12,7 @@
       </relatedTopics>
     </en>
     <ja>
-      <description>Represents a single cell in the Spreadsheet</description>
+      <description>Spreadsheet の単一のセルを表します。</description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <relatedSamples>
         <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
@@ -45,27 +45,27 @@
     <method name="ig.spreadsheet.SpreadsheetCell" isConstructor="true" overloadId="1">
       <description>
         <en><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a>]]></en>
-        <ja><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a>]]></ja>
+        <ja><![CDATA[新しい <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> を初期化します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="row" type="number" optional="false">
         <en>The index of the row.</en>
-        <ja>The index of the row.</ja>
+        <ja>行のインデックス。</ja>
       </param>
       <param name="column" type="number" optional="false">
         <en>The index of the column.</en>
-        <ja>The index of the column.</ja>
+        <ja>列のインデックス。</ja>
       </param>
     </method>
     <method name="ig.spreadsheet.SpreadsheetCell" isConstructor="true" overloadId="2">
       <description>
         <en><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> with the specified A1 style cell address]]></en>
-        <ja><![CDATA[Initializes a new <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> with the specified A1 style cell address]]></ja>
+        <ja><![CDATA[指定された A1 スタイルのセル アドレスで新しい <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> を初期化します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="address" type="string" optional="false">
         <en>The address of the cell using the A1 cell reference mode.</en>
-        <ja>The address of the cell using the A1 cell reference mode.</ja>
+        <ja>A1 セル参照モードを使用するセルのアドレス。</ja>
       </param>
     </method>
     <method name="ig.spreadsheet.SpreadsheetCell" isConstructor="true" overloadId="0">
@@ -81,49 +81,49 @@
     <method name="column">
       <description>
         <en>Returns the index of the column.</en>
-        <ja>Returns the index of the column.</ja>
+        <ja>列のインデックスを返します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="equals" overloadId="0">
       <description>
         <en><![CDATA[Compares the value of this SheetCell instance to the specified <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a>.]]></en>
-        <ja><![CDATA[Compares the value of this SheetCell instance to the specified <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a>.]]></ja>
+        <ja><![CDATA[この SheetCell インスタンスの値と指定された <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> を比較します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="other" type="ig.spreadsheet.SpreadsheetCell" optional="false">
         <en><![CDATA[The instance of the <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> to compare]]></en>
-        <ja><![CDATA[The instance of the <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> to compare]]></ja>
+        <ja><![CDATA[比較される <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> インスタンス。]]></ja>
       </param>
       <returns returnType="boolean">
         <en><![CDATA[True if the specified SheetCell has the same <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> and <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a>; otherwise false.]]></en>
-        <ja><![CDATA[True if the specified SheetCell has the same <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> and <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a>; otherwise false.]]></ja>
+        <ja><![CDATA[指定された SheetCell に同じ <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> および <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a> がある場合は True。そうでない場合は False。]]></ja>
       </returns>
     </method>
     <method name="equals" overloadId="1">
       <description>
         <en><![CDATA[Compares the specified <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> to this instance's values.]]></en>
-        <ja><![CDATA[Compares the specified <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> to this instance's values.]]></ja>
+        <ja><![CDATA[このインスタンスの値と指定された <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> を比較します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="obj" type="object" optional="false">
         <en>The object to compare to the current instance</en>
-        <ja>The object to compare to the current instance</ja>
+        <ja>現在のインスタンスと比較するオブジェクト。</ja>
       </param>
       <returns returnType="boolean">
         <en><![CDATA[True if the object is a SheetCell with the same <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> and <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a>.]]></en>
-        <ja><![CDATA[True if the object is a SheetCell with the same <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> and <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a>.]]></ja>
+        <ja><![CDATA[オブジェクトが同じ <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> および <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a> を含む SheetCell である場合、True を返します。]]></ja>
       </returns>
     </method>
     <method name="getHashCode">
       <description>
         <en><![CDATA[Returns a hash value for the <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a>]]></en>
-        <ja><![CDATA[Returns a hash value for the <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a>]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> のハッシュ値を返します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <returns returnType="number">
         <en>A hash value for the SheetCell</en>
-        <ja>A hash value for the SheetCell</ja>
+        <ja>SheetCell のハッシュ値。</ja>
       </returns>
     </method>
     <method name="l_op_Equality" isStatic="true">
@@ -225,57 +225,57 @@
     <method name="op_Equality" isStatic="true">
       <description>
         <en><![CDATA[Compares two <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> instances to determine if they are equal]]></en>
-        <ja><![CDATA[Compares two <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> instances to determine if they are equal]]></ja>
+        <ja><![CDATA[等しいかどうかを決定するために 2 つの <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> インスタンスを比較します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="d1" type="ig.spreadsheet.SpreadsheetCell" optional="false">
         <en>The first SheetCell instance</en>
-        <ja>The first SheetCell instance</ja>
+        <ja>第 1 の SheetCell インスタンス。</ja>
       </param>
       <param name="d2" type="ig.spreadsheet.SpreadsheetCell" optional="false">
         <en>The second SheetCell instance</en>
-        <ja>The second SheetCell instance</ja>
+        <ja>第 2 の SheetCell インスタンス。</ja>
       </param>
       <returns returnType="boolean">
         <en><![CDATA[True if the objects have the same <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> and <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a>; otherwise false.]]></en>
-        <ja><![CDATA[True if the objects have the same <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> and <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a>; otherwise false.]]></ja>
+        <ja><![CDATA[オブジェクトが、同じ <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> および <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a> を持つ場合は True。そうでない場合は False を返します。]]></ja>
       </returns>
     </method>
     <method name="op_Inequality" isStatic="true">
       <description>
         <en><![CDATA[Compares two <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> instances to determine if they are not equal]]></en>
-        <ja><![CDATA[Compares two <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> instances to determine if they are not equal]]></ja>
+        <ja><![CDATA[等しいかどうかを決定するために 2 つの <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> インスタンスを比較します。]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <param name="d1" type="ig.spreadsheet.SpreadsheetCell" optional="false">
         <en>The first SheetCell instance</en>
-        <ja>The first SheetCell instance</ja>
+        <ja>第 1 の SheetCell インスタンス。</ja>
       </param>
       <param name="d2" type="ig.spreadsheet.SpreadsheetCell" optional="false">
         <en>The second SheetCell instance</en>
-        <ja>The second SheetCell instance</ja>
+        <ja>第 2 の SheetCell インスタンス。</ja>
       </param>
       <returns returnType="boolean">
         <en><![CDATA[True if the objects have a different <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> and/or <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a>; otherwise false.]]></en>
-        <ja><![CDATA[True if the objects have a different <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> and/or <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a>; otherwise false.]]></ja>
+        <ja><![CDATA[オブジェクトの <a href="ig.spreadsheet.SpreadsheetCell.html#methods:row">SpreadsheetCell.row</a> または <a href="ig.spreadsheet.SpreadsheetCell.html#methods:column">SpreadsheetCell.column</a> が異なる場合は True。そうでない場合は False。]]></ja>
       </returns>
     </method>
     <method name="row">
       <description>
         <en>Returns the index of the row</en>
-        <ja>Returns the index of the row</ja>
+        <ja>行のインデックスを返します。</ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
     </method>
     <method name="toString">
       <description>
         <en><![CDATA[Returns a string representation of the <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a>]]></en>
-        <ja><![CDATA[Returns a string representation of the <a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a>]]></ja>
+        <ja><![CDATA[<a href="ig.spreadsheet.SpreadsheetCell.html">SpreadsheetCell</a> オブジェクトの文字列表現を返します]]></ja>
       </description>
       <codeSamples><![CDATA[ ]]></codeSamples>
       <returns returnType="string">
         <en>A string representation row and column index.</en>
-        <ja>A string representation row and column index.</ja>
+        <ja>行および列インデックスの文字列形式。</ja>
       </returns>
     </method>
   </methods>
