@@ -2241,18 +2241,21 @@
 				start: new Date(2017, 04, 05, 12, 30),
 				end: new Date(2017, 04, 05, 12, 30),
 				// if not set the stone is considered for default
-				resourceId: "grape",
+				resourceId: 4,
 				description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit."
 			});
 			```
 			returnType="object" The transaction appointment object that was created. */
-            var dataSource, igDataSource,
-				id = appointment.id || $.ig.util.createGuid();
+            var dataSource, igDataSource;
+
+            if (!appointment.id) {
+                appointment.id = $.ig.util.createGuid();
+            }
 
             dataSource = this.options.dataSource;
             igDataSource = dataSource.appointmentItemsSource();
 
-            return igDataSource.addRow(id, appointment, true);
+            return igDataSource.addRow(appointment.id, appointment, true);
         },
         deleteAppointment: function (appointment) {
             /* Deletes appointment from the appointment collection
@@ -2279,7 +2282,7 @@
 				location: "Somewhere"
 				start: new Date(2017, 04, 05, 12, 30),
 				end: new Date(2017, 04, 05, 12, 30),
-				resourceId: "grape",
+				resourceId: 4,
 				description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit."
 			});
 			```
