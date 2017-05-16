@@ -2,7 +2,9 @@
 <widget name="ui.igSpreadsheet" version="17.1.20171.808">
   <overview>
     <en>
-      <description />
+      <description><![CDATA[
+        <p>The igSpreadsheet control allows visualization of spreadsheet data, represented by the data model supported by the Infragistics Javascript Excel Library comprising of Workbooks, Worksheets, Cells, Formulas and more.</p>
+      ]]></description>
       <screenshot src="images/EN/igSpreadsheet.png" />
       <codeSamples>
 				<![CDATA[ 
@@ -17,25 +19,25 @@
 					<!-- Ignite UI Required Combined JavaScript Files -->
 					<script src="js/infragistics.loader.js" type="text/javascript"></script>
 
-				</head>
-				<body>
-					<div id="spreadsheet"></div>
-					<script type="text/javascript">
-						$.ig.loader({
-							scriptPath: "js/",
-							cssPath: "css/",
-							resources: "igSpreadsheet",
-							ready: function () {
-								$("#spreadsheet").igSpreadsheet({
-									height: "600",
-									width: "100%",
-									activeCell: "D4"
-								});
-							}
-						});
-					</script>
-				</body>
-				</html>]]></codeSamples>
+					</head>
+					<body>
+						<div id="spreadsheet"></div>
+						<script type="text/javascript">
+							$.ig.loader({
+								scriptPath: "js/",
+								cssPath: "css/",
+								resources: "igSpreadsheet",
+								ready: function () {
+									$("#spreadsheet").igSpreadsheet({
+										height: "600",
+										width: "100%",
+										activeCell: "D4"
+									});
+								}
+							});
+						</script>
+					</body>
+					</html>]]></codeSamples>
       <relatedSamples>
         <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
 				<link title="igSpreadsheet Overview" src="http://www.igniteui.com/spreadsheet/overview" />
@@ -61,25 +63,25 @@
 					<!-- Ignite UI Required Combined JavaScript Files -->
 					<script src="js/infragistics.loader.js" type="text/javascript"></script>
 
-				</head>
-				<body>
-					<div id="spreadsheet"></div>
-					<script type="text/javascript">
-						$.ig.loader({
-							scriptPath: "js/",
-							cssPath: "css/",
-							resources: "igSpreadsheet",
-							ready: function () {
-								$("#spreadsheet").igSpreadsheet({
-									height: "600",
-									width: "100%",
-									activeCell: "D4"
-								});
-							}
-						});
-					</script>
-				</body>
-				</html>]]></codeSamples>
+					</head>
+					<body>
+						<div id="spreadsheet"></div>
+						<script type="text/javascript">
+							$.ig.loader({
+								scriptPath: "js/",
+								cssPath: "css/",
+								resources: "igSpreadsheet",
+								ready: function () {
+									$("#spreadsheet").igSpreadsheet({
+										height: "600",
+										width: "100%",
+										activeCell: "D4"
+									});
+								}
+							});
+						</script>
+					</body>
+					</html>]]></codeSamples>
       <relatedSamples>
         <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
 				<link title="igSpreadsheet Overview" src="http://www.igniteui.com/spreadsheet/overview" />
