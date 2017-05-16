@@ -159,7 +159,7 @@ if (!$.ig.Grid) {
             modalDialogButtonCancelText: 'Отказ',
             fixedVirualizationNotSupported: 'GroupBy изисква още една виртуализационна настройка. virtualizationMode трябва да бъде зададен като "continuous".',
             summaryRowTitle: 'Групиране на сумарния ред',
-            summaryIconTitle: "Summary for {0}: {1}"
+            summaryIconTitle: "Обобщение за {0}: {1}"
         }
     });
 
@@ -189,7 +189,7 @@ if (!$.ig.Grid) {
         $.extend($.ig.GridResizing, {
             locale: {
                 noSuchVisibleColumn: "Не съществува видима колона със зададения ключ. Методът showColumn() трябва да бъде използван върху колоната преди да се опитате да промените размерите ѝ.",
-            	resizingAndFixedVirtualizationNotSupported: 'Оразмеряването на колоните изисква различни настройки на виртуализация. Използвайте rowVirtualization и настройте virtualizationMode на "continuous".'
+                resizingAndFixedVirtualizationNotSupported: 'Оразмеряването на колоните изисква различни настройки на виртуализация. Използвайте rowVirtualization или настройте virtualizationMode на "continuous".'
             }
         });
 
@@ -325,7 +325,7 @@ if (!$.ig.Grid) {
             undefinedCellValue: 'Недефинирани не могат да бъдат зададени като стойност на клетка.',
             addChildTooltip: 'Добави нов подред',
             multiRowGridNotSupportedWithCurrentEditMode: "Когато мрежата има включен multi-row-layout се поддържа единствено режим на редактиране на диалози.",
-			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
+            virtualizationNotSupportedWithoutAutoCommit: " Не е поддържано активирането на Ъпдейтване и виртуализация докато autoCommit е настроено на false. Моля настройте опцията rautoCommit на мрежата на true."
         }
     });
 
@@ -348,7 +348,7 @@ if (!$.ig.Grid) {
             featureChooserNotReferenced: 'Липсва референция към FeatureChooser. Реферирайте infragistics.ui.grid.featurechooser.js във Вашия проект или един от комбинираните скриптови файлове.',
             movingToolTipMove: 'Премести',
             featureChooserSubmenuText: 'Премести',
-            columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
+            columnVirtualizationEnabled: "Преместването на колони изисква различни настройки на виртуализация. Използвайте rowVirtualization или настройте virtualizationMode на 'continuous'."
         }
     });
 
