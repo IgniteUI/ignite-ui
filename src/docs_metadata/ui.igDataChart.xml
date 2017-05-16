@@ -10365,7 +10365,7 @@ $(".selector").igDataChart("option", "windowRectMinWidth", 0.5);
       </description>
       <codeSamples><![CDATA[ 
       // Delegate
-     $(document).delegate(".selector", "igdatachartassigningCategoryMarkerStyle", function (evt, ui) {
+     $(document).delegate(".selector", "igdatachartassigningcategorymarkerstyle", function (evt, ui) {
         
     // Overrides the default strokeThickness property of the marker.
     ui.strokeThickness;
@@ -10398,7 +10398,7 @@ $(".selector").igDataChart({
       </description>
       <codeSamples><![CDATA[
       // Delegate
-$(document).delegate(".selector", "igdatachartassigningCategoryStyle", function (evt, ui) {
+$(document).delegate(".selector", "igdatachartassigningcategorystyle", function (evt, ui) {
         
     // Specifies the start index of the range of data that is currently being highlighted.
     ui.startIndex;
