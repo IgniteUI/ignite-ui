@@ -103,6 +103,12 @@
             <div id="events"></div>
         </div>
         <div class="container">
+            <div id="monthView"></div>
+        </div>
+        <div class="container">
+            <div id="agendaView"></div>
+        </div>
+        <div class="container">
             <table id="tableScheduler"></table>
         </div>
         <div class="container">
@@ -587,14 +593,23 @@
 				    }
 				});
 
-				//$("#tableScheduler").igScheduler({
-				//    height: "800px",
-				//    width: "1700px",
-				//    views: ["agenda"],
-				//    viewMode: "monthView",
-				//    dataSource: scheduleListDataSource,
-				//    selectedDate: new Date(2017, 3, 15),
-				//});
+				$("#monthView").igScheduler({
+				    height: "800px",
+				    width: "1700px",
+				    views: ["month"],
+				    viewMode: "monthView",
+				    dataSource: scheduleListDataSource,
+				    selectedDate: new Date(2017, 3, 15),
+				});
+
+				$("#agendaView").igScheduler({
+				    height: "800px",
+				    width: "1700px",
+				    views: ["agenda"],
+				    viewMode: "agendaView",
+				    dataSource: scheduleListDataSource,
+				    selectedDate: new Date(2017, 3, 15),
+				});
 			}
 
 			initialized = false;
@@ -625,7 +640,7 @@
 
 			var testId = 'Init in table in agenda view';
 			test(testId, 1, function () {
-			    var $sched = $("#tableScheduler");
+			    var $sched = $("#agendaView");
 			    ok($sched.data("igScheduler") !== undefined, "Scheduler is not initialized properly");
 			});
 
@@ -688,7 +703,7 @@
 
 			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Next month date is selected");
 			        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected day has the corrected css class applied");
-			        
+			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Correct label is displayed");
 			    }
 
 			    for (var i = 0; i < 12; i++) {
@@ -698,20 +713,8 @@
 			        equal($sched.igScheduler("option", "selectedDate"), newDate, "Previous month date is selected");
 			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Previous month date is selected");
 			        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected day has the corrected css class applied");
+			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Correct label is displayed");
 			    }
-			});
-
-			var testId = 'Verify events fire';
-			test(testId, 4, function () {
-			    appointmentDoubleClickedFired = 0, dayDoubleClicked = 0, layoutUpdated = 0, appointmentClicked = 0, appointmentSelected = 0,
-                dayClicked = 0, dayOfWeekHeaderClicked = 0, monthHeaderClicked = 0, selectedDateChanged = 0, weekNumberClicked = 0;
-
-			    var $sched = $("#events");
-			    day = new Date(2017, 3, 1);
-			    var selectedDay = $sched.igScheduler("option", "selectedDate");
-			    equal($sched.find(".date-range-button-text").text(), monthNames[selectedDay.getMonth()] + " " + selectedDay.getFullYear(), "Correct label is displayed");
-
-
 			});
 
 			var testId = 'Select today';
