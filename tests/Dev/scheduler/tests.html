@@ -17,6 +17,7 @@
     <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.scheduler.css" rel="stylesheet" />
 
     <link type="text/css" href="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+    <script src="https://cdn.polyfill.io/v2/polyfill.min.js?features=Intl.~locale.en"></script>
 
     <script type="text/javascript" src="http://ajax.aspnetcdn.com/ajax/modernizr/modernizr-2.8.3.js"></script>
     <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
@@ -94,13 +95,50 @@
 		<h2 id="qunit-userAgent"></h2>
 		<ol id="qunit-tests"></ol>
 	</div>
-	<div id="testBedContainer" style="float:left;overflow:auto;padding:20px;position:absolute;width:1000px; height:100%">
-		<div id="scheduler"></div>
-        <table id="tableScheduler"></table>
-        <div id="monthView"></div>
-        <div id="switchMonths"></div>
-	</div>
+	<div id="testBedContainer" style="float:left;overflow:auto;padding:20px;position:absolute;width:1450px; height:100%">
+        <div class="container">
+            <div id="scheduler"></div>
+        </div>
+        <div class="container">
+            <div id="events"></div>
+        </div>
+        <div class="container">
+            <table id="tableScheduler"></table>
+        </div>
+        <div class="container">
+            <div id="noSelectedDate"></div>
+        </div>
 	<script type="text/javascript">
+        function clickElement(element, ctrl, shift) {
+            var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
+
+            mouseUp.ctrlKey = mouseDown.ctrlKey = ctrl === true;
+            mouseUp.shiftKey = mouseDown.shiftKey = shift === true;
+            mouseDown.which = mouseUp.which = 1;
+            element.trigger(mouseDown);
+            element.trigger(mouseUp);
+        }
+
+        function emulateKeyBoard(key, ctrl, shift, alt, element) {
+            var keyDown = jQuery.Event("keydown"),
+                keyUp = jQuery.Event("keyup");
+
+            keyDown.ctrlKey = keyUp.ctrlKey = ctrl;
+            keyDown.altKey = keyUp.altKey = alt;
+            keyDown.shiftKey = keyUp.shiftKey = shift;
+
+            switch (key) {
+                case "up": keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.UP; break;
+                case "left": keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.LEFT; break;
+                case "right": keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.RIGHT; break;
+                case "down": keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.DOWN; break;
+                default: keyDown.keyCode = keyUp.keyCode = key; break;
+            }
+
+            element.trigger(keyDown);
+            element.trigger(keyUp);
+        }
+        monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 		//  Total number of appointments that will be generated
 		var appointmentCount = 100;
 
@@ -403,7 +441,7 @@
 
 				$("#scheduler").igScheduler({
 					height: "800px",
-					width: "100px",
+					width: "1400px",
 					views: ["month", "agenda"],
 					viewMode: "monthView",
 					dataSource: scheduleListDataSource,
@@ -423,7 +461,10 @@
 						showNextMonthDays: true //monthViewTrai
 					},
 					viewChanging: function () {
-					    //return false;
+					    
+					},
+					dayClicked: function () {
+					 //   dayClicked++;
 					},
 					appointmentDialogOpening: function (evt, ui) {
 					    //console.log("appointment dialog opening, is appointment new :" + ui.isAppointmentNew);
@@ -468,22 +509,83 @@
 					}
 				});
 
-				$("#switchMonths").igScheduler({
+				$("#noSelectedDate").igScheduler({
 				    height: "800px",
-				    width: "800px",
+				    width: "1400px",
 				    views: ["month", "agenda"],
 				    viewMode: "monthView",
 				    dataSource: scheduleListDataSource,
 				});
 
-				//$("#monthView").igScheduler({
-				//    height: "800px",
-				//    width: "1700px",
-				//    views: ["month"],
-				//    viewMode: "monthView",
-				//    dataSource: scheduleListDataSource,
-				//    selectedDate: new Date(2017, 3, 15),
-				//});
+				$("#events").igScheduler({
+				    height: "800px",
+				    width: "1400px",
+				    views: ["month", "agenda"],
+				    viewMode: "monthView",
+				    dataSource: scheduleListDataSource,
+				    selectedDate: new Date(2017, 3, 15),
+				    agendaViewSettings: {
+				        // dateRangeInterval: 3
+				    },
+				    monthViewSettings: {
+				        isAgendaVisible: true, //monthViewAgendaVisibility: "collapsed",
+				        //agendaVisibilityType: "allAppointments", //monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
+				        //viewSplitOrientation: "vertical", //viewSplitOrientation: "horizontal",
+				        //isHorizontalSeparatorVisibile: false, //monthViewHorizontalSeparatorVisibility: "collapsed",
+				        isVerticalSeparatorVisibile: true, //monthViewVerticalSeparatorVisibility: "collapsed",
+				        //isWeekdayVisisble: false, //monthViewDayOfWeekHeaderVisibility: "collapsed",
+				        isWeekNumberVisible: true, //monthViewWeekNumberVisibility: "collapsed",
+				        showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
+				        showNextMonthDays: true //monthViewTrai
+				    },
+				    viewChanging: function () {
+
+				    },
+				    dayClicked: function () {
+				        dayClicked++;
+				    },
+				    appointmentDialogOpening: function (evt, ui) {
+				        //console.log("appointment dialog opening, is appointment new :" + ui.isAppointmentNew);
+				        //return false;
+				    },
+				    appointmentDialogOpened: function (evt, ui) {
+				        //console.log("appointment dialog opened, is appointment new :" + ui.isAppointmentNew);
+				    },
+				    appointmentDialogClosing: function (evt, ui) {
+				        //console.log("appointment dialog closing, is appointment new :" + ui.isAppointmentNew);
+				        //return false;
+				    },
+				    appointmentDialogClosed: function (evt, ui) {
+				        //console.log("appointment dialog closed, is appointment new :" + ui.isAppointmentNew);
+				    },
+				    appointmentCreating: function (evt, ui) {
+				        //console.log("appointment creating");
+				        //console.log(ui.appointment);
+				        //return false;
+				    },
+				    appointmentCreated: function (evt, ui) {
+				        //console.log("appointment created");
+				        //console.log(ui.appointment);
+				    },
+				    appointmentDeleting: function (evt, ui) {
+				        //console.log("appointment deleting");
+				        //console.log(ui.appointment);
+				        //return false;
+				    },
+				    appointmentDeleted: function (evt, ui) {
+				        //console.log("appointment deleted");
+				        //console.log(ui.appointmentId);
+				    },
+				    appointmentEditing: function (evt, ui) {
+				        //console.log("appointment editing");
+				        //console.log(ui.appointment);
+				        //console.log(ui.newAppointment);
+				    },
+				    appointmentEdited: function (evt, ui) {
+				        //console.log("appointment edited");
+				        //console.log(ui.appointment);
+				    }
+				});
 
 				//$("#tableScheduler").igScheduler({
 				//    height: "800px",
@@ -511,88 +613,186 @@
 
 			var testId = 'Init';
 			test(testId, 1, function () {
-				var $schedulcheMalkoSladkoUhh = $("#scheduler");
-				ok($schedulcheMalkoSladkoUhh.data("igScheduler") !== undefined, "Scheduler is not initialized");
+				var $sched = $("#scheduler");
+				ok($sched.data("igScheduler") !== undefined, "Scheduler is not initialized");
 			});
 
 			var testId = "Init in month view"
 			test(testId, 1, function () {
-			    var $schedulcheMalkoSladkoUhh = $("#monthView");
-			    ok($schedulcheMalkoSladkoUhh.data("igScheduler") !== undefined, "Scheduler is not initialized properly");
+			    var $sched = $("#monthView");
+			    ok($sched.data("igScheduler") !== undefined, "Scheduler is not initialized properly");
 			});
 
 			var testId = 'Init in table in agenda view';
 			test(testId, 1, function () {
-			    var $schedulcheMalkoSladkoUhh = $("#tableScheduler");
-			    ok($schedulcheMalkoSladkoUhh.data("igScheduler") !== undefined, "Scheduler is not initialized properly");
+			    var $sched = $("#tableScheduler");
+			    ok($sched.data("igScheduler") !== undefined, "Scheduler is not initialized properly");
 			});
 
 			var testId = 'Setters';
-			test(testId, 5, function () {
-			    var $schedulcheMalkoSladkoUhh = $("#scheduler");
+			test(testId, 6, function () {
+			    var $sched = $("#scheduler");
 
-				$schedulcheMalkoSladkoUhh.igScheduler("option", "selectedDate", new Date(2017, 4, 25));
-				date = $schedulcheMalkoSladkoUhh.igScheduler("option", "selectedDate");
+			    $sched.igScheduler("option", "selectedDate", new Date(2017, 4, 25));
+			    equal($sched.find(".date-range-button-text").text(), monthNames[$sched.igScheduler("option", "selectedDate").getMonth()] + " " + $sched.igScheduler("option", "selectedDate").getFullYear(), "Correct label is displayed");
+				date = $sched.igScheduler("option", "selectedDate");
 				equal(date.getFullYear(), 2017, "Year is not updated");
 				equal(date.getMonth(), 4, "Month is not updated");
 				equal(date.getDate(), 25, "Date is not updated");
 
-				agendaSettings = $schedulcheMalkoSladkoUhh.igScheduler("option", "agendaViewSettings");
+				agendaSettings = $sched.igScheduler("option", "agendaViewSettings");
 				agendaSettings.dateRangeInterval = 1;
-				$schedulcheMalkoSladkoUhh.igScheduler("option", "agendaViewSettings", agendaSettings);
-				equal($schedulcheMalkoSladkoUhh.igScheduler("option", "agendaViewSettings").dateRangeInterval, 1, "Option not updated");
+				$sched.igScheduler("option", "agendaViewSettings", agendaSettings);
+				equal($sched.igScheduler("option", "agendaViewSettings").dateRangeInterval, 1, "Option not updated");
 
-				monthSettings = $schedulcheMalkoSladkoUhh.igScheduler("option", "monthViewSettings");
+				monthSettings = $sched.igScheduler("option", "monthViewSettings");
 				monthSettings.isHorizontalSeparatorVisibile = false;
 				monthSettings.isVerticalSeparatorVisibile = false;
 				//monthSettings.isWeekdayVisisble = false;
 				//monthSettings.isWeekNumberVisible = false;
 				monthSettings.isPreviousMonthShown = false;
 				monthSettings.isNextMonthShown = false;
-				$schedulcheMalkoSladkoUhh.igScheduler("option", "monthViewSettings", monthSettings);
-				monthSettings = $schedulcheMalkoSladkoUhh.igScheduler("option", "monthViewSettings");
+				$sched.igScheduler("option", "monthViewSettings", monthSettings);
+				monthSettings = $sched.igScheduler("option", "monthViewSettings");
 				ok(!(monthSettings.isHorizontalSeparatorVisibile || monthSettings.isVerticalSeparatorVisibile || monthSettings.isPreviousMonthShown || monthSettings.isNextMonthShown), "Options not updated");
 			});
 
 			var testId = 'Switch between views';
 			test(testId, 3, function () {
-			    var $schedulcheMalkoSladkoUhh = $("#scheduler");
-			    equal($schedulcheMalkoSladkoUhh.data().igScheduler.options.viewMode, "monthView", "Month view is not current view");
+			    var $sched = $("#scheduler");
+			    equal($sched.data().igScheduler.options.viewMode, "monthView", "Month view is not current view");
 
-			    $schedulcheMalkoSladkoUhh.igScheduler("option", "viewMode", "agendaView");
-			    equal($schedulcheMalkoSladkoUhh.data().igScheduler.options.viewMode, "agendaView", "Agenda view is not current view");
+			    $sched.igScheduler("option", "viewMode", "agendaView");
+			    equal($sched.data().igScheduler.options.viewMode, "agendaView", "Agenda view is not current view");
 
-			    $schedulcheMalkoSladkoUhh.igScheduler("option", "viewMode", "monthView");
-			    equal($schedulcheMalkoSladkoUhh.data().igScheduler.options.viewMode, "monthView", "Month view is not current view");
+			    $sched.igScheduler("option", "viewMode", "monthView");
+			    equal($sched.data().igScheduler.options.viewMode, "monthView", "Month view is not current view");
 
 			});
 
 			var testId = 'Switch months';
-			test(testId, 26, function () {
-			    var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-			    var $schedulcheMalkoSladkoUhh = $("#switchMonths");
-			    var today = new Date();
-			    equal($schedulcheMalkoSladkoUhh.igScheduler("option", "selectedDate").getDate(), today.getDate(), "Correct date is selected");
-			    equal($schedulcheMalkoSladkoUhh.igScheduler("option", "selectedDate").getMonth(), today.getMonth(), "Correct month is selected");
+			test(testId, 113, function () {
+			    var $sched = $("#scheduler");
+			    var today = new Date(2017, 3, 15);
+			    equal($sched.igScheduler("option", "selectedDate").getDate(), today.getDate(), "Correct date is selected");
+			    equal($sched.igScheduler("option", "selectedDate").getMonth(), today.getMonth(), "Correct month is selected");
 
-			    for (var i = 0; i < 12; i++) {
+			    for (var i = 0; i < 15; i++) {
 			        newDate = today;
 			        newDate.setMonth(today.getMonth() + i);
-			        $schedulcheMalkoSladkoUhh.data().igScheduler._selectDate(newDate);
-			        equal($schedulcheMalkoSladkoUhh.igScheduler("option", "selectedDate"), newDate, "Next month date is selected");
-			        equal($schedulcheMalkoSladkoUhh.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Next month date is selected");
-			        equal($($schedulcheMalkoSladkoUhh.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected has the corrected css class applied");
+			        $sched.data().igScheduler._selectDate(newDate);
+			        equal($sched.igScheduler("option", "selectedDate"), newDate, "Next month date is selected");
+			        equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate").getTime(), newDate.getTime(), "AgendaView MinDate is properly set");
+			        equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMaximumDate").getTime(), new $.ig.Date.prototype.addDays(newDate,
+                    $sched.data().igScheduler.options.agendaViewSettings.dateRangeInterval).getTime(), "AgendaView MinDate is properly set");
+
+			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Next month date is selected");
+			        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected day has the corrected css class applied");
 			        
 			    }
+
+			    for (var i = 0; i < 12; i++) {
+			        newDate = new Date(2016, 10, 8);
+			        newDate.setMonth(newDate.getMonth() - i);
+			        $sched.data().igScheduler._selectDate(newDate);
+			        equal($sched.igScheduler("option", "selectedDate"), newDate, "Previous month date is selected");
+			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Previous month date is selected");
+			        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected day has the corrected css class applied");
+			    }
+			});
+
+			var testId = 'Verify events fire';
+			test(testId, 4, function () {
+			    appointmentDoubleClickedFired = 0, dayDoubleClicked = 0, layoutUpdated = 0, appointmentClicked = 0, appointmentSelected = 0,
+                dayClicked = 0, dayOfWeekHeaderClicked = 0, monthHeaderClicked = 0, selectedDateChanged = 0, weekNumberClicked = 0;
+
+			    var $sched = $("#events");
+			    day = new Date(2017, 3, 1);
+			    var selectedDay = $sched.igScheduler("option", "selectedDate");
+			    equal($sched.find(".date-range-button-text").text(), monthNames[selectedDay.getMonth()] + " " + selectedDay.getFullYear(), "Correct label is displayed");
+
+
+			});
+
+			var testId = 'Select today';
+			test(testId, 2, function () {
+			    var $sched = $("#noSelectedDate");
+			    var today = new Date();
+			    equal($sched.igScheduler("option", "selectedDate").getDate(), today.getDate(), "Correct date is selected");
+			    equal($sched.igScheduler("option", "selectedDate").getMonth(), today.getMonth(), "Correct month is selected");
+			});
+
+
+			var testId = 'CRUD Operations';
+			test(testId, 9, function () {
+                var appId, app,
+                    $sched = $("#scheduler");
+                    today = new Date();
+                    startDay = new Date(today.getYear(), today.getMonth() + 3, today.getDay(), 10, 30, 30);
+                    endDay = new Date(today.getYear(), today.getMonth() + 3, today.getDay(), 16, 30, 30);
+                    initialDataLength = $sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length;
+
+			    var appointment = new Object();
+			    appointment.subject = "Musical performance";
+			    appointment.description = "This is happening today !";
+			    appointment.location = "Sofia";
+			    appointment.start = today;
+			    appointment.end = today;
+			    appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
+			    equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + 1, "Corresnponding number of rows in the data");
+			    app = $sched.data().igScheduler.getAppointmentById(appId);
+			    $sched.data().igScheduler.deleteAppointment(app);
+			    equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength - 1, "Corresnponding number of rows in the data");
+
+			    for (var i = 1; i < 5; i++) {
+			        appointment = {};
+			        appointment.subject = "event number " + i;
+                    appointment.location = "Sofia";
+                    appointment.start = startDay
+                    appointment.end = endDay;
+                    appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
+			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + 1 + i, "Corresnponding number of rows in the data");
+			        app = $sched.data().igScheduler.getAppointmentById(appId);
+			        $sched.data().igScheduler.deleteAppointment(app);
+			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + 1 - i, "Corresnponding number of rows in the data");
+			    }
+
+			    initialDataLength = $sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length;
+
+			    for (var i = 1; i < 5; i++) {
+			        var startDay = new Date(today.getYear(), today.getMonth() + i, today.getDay() - i, 10, 30, 30);
+			        var endDay = new Date(today.getYear(), today.getMonth() + i, today.getDay() - i, 16, 30, 30);
+			        appointment = {};
+			        appointment.subject = "event number " + i;
+			        appointment.location = "Sofia";
+			        appointment.start = startDay;
+			        appointment.end = endDay;
+			        appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
+			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + i, "Corresnponding number of rows in the data");
+			        app = $sched.data().igScheduler.getAppointmentById(appId);
+			        appointment.subject = "Updated event number " + i;
+			        appointment.location = "Plovdiv";
+			        $sched.data().igScheduler.editAppointment(app, appointment);
+			        $sched.data().igScheduler.deleteAppointment(app);
+			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength - i, "Corresnponding number of rows in the data");
+                }
+
+			    appointment = new Object();
+			    appointment.subject = "event number " + i;
+			    appointment.start = startDay;
+                appointment.end = endDay;
+                $sched.data().igScheduler.createAppointment(appointment);
+			    equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + i, "Corresnponding number of rows in the data");
+
 
 			});
 
 			var testId = "Destroy";
 			test(testId, 1, function () {
-				var $schedulcheMalkoSladkoUhh = $("#scheduler");
-				$schedulcheMalkoSladkoUhh.igScheduler("destroy");
+				var $sched = $("#scheduler");
+				$sched.igScheduler("destroy");
 
-				equal($schedulcheMalkoSladkoUhh.html(), "", "Scheduler is not destroyed");
+				equal($sched.html(), "", "Scheduler is not destroyed");
 			});
 		});
 
