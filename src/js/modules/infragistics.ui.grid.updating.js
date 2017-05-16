@@ -3814,7 +3814,8 @@
 				colSetting ? colSetting.editorOptions || null : null,
 				this._getNextTabIndex(),
 				format,
-				element
+				element,
+				this.grid._calcOffsetForCol(null, column, true)
 			);
 			provider.attachErrorEvents(vh.errorShowing, vh.errorShown, vh.errorHidden);
 			if (!element) {

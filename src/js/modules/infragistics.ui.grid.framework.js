@@ -12103,11 +12103,11 @@
 			}
 			return "local";
 		},
-		_calcOffsetForCol: function (record, col) {
+		_calcOffsetForCol: function (record, col, noBias) {
 			// translates grid offset in milliseconds to corresponding minute offset
 			var offset = this._getOffsetForCol(record, col);
 			if (offset !== null || col.dateDisplayType === "utc") {
-				return 0;
+				return noBias ? Math.floor(offset / (60 * 1000)) : 0;
 			} else {
 				return null;
 			}

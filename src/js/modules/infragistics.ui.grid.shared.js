@@ -924,7 +924,7 @@
 	});
 	/* Date */
 	$.ig.EditorProviderDate = $.ig.EditorProviderDate || $.ig.EditorProviderBase.extend({
-		createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
+		createEditor: function (callbacks, key, editorOptions, tabIndex, format, element, offset) {
 			element = element || $("<span />");
 			if (!element.igDateEditor) {
 				throw new Error($.ig.GridUpdating.locale.igDateEditorException);
@@ -934,13 +934,20 @@
 				this.options.dateInputFormat = format;
 			}
 			this.options.allowNullValue = true;
+			this.options.displayTimeOffset = offset;
 			element.igDateEditor(this.options);
 			this.editor = element.data("igDateEditor");
 			return this.editor.editorContainer();
+		},
+		setValue: function (value, newOffset) {
+			if (newOffset !== undefined) {
+				this.editor._setOption("displayTimeOffset", newOffset);
+			}
+			this._super(value);
 		}
 	});
 	$.ig.EditorProviderDatePicker = $.ig.EditorProviderDatePicker || $.ig.EditorProviderBase.extend({
-		createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
+		createEditor: function (callbacks, key, editorOptions, tabIndex, format, element, offset) {
 			element = element || $("<span />");
 			if (!element.igDatePicker) {
 				throw new Error($.ig.GridUpdating.locale.igDatePickerException);
@@ -950,6 +957,7 @@
 				this.options.dateInputFormat = format;
 			}
 			this.options.allowNullValue = true;
+			this.options.displayTimeOffset = offset;
 			element.igDatePicker(this.options);
 			this.editor = element.data("igDatePicker");
 			return this.editor.editorContainer();
@@ -960,6 +968,12 @@
 				$("#ui-datepicker-div").hide();
 			}
 			this._super();
+		},
+		setValue: function (value, newOffset) {
+			if (newOffset !== undefined) {
+				this.editor._setOption("displayTimeOffset", newOffset);
+			}
+			this._super(value);
 		}
 	});
 	$.ig.EditorProviderBoolean = $.ig.EditorProviderBoolean || $.ig.EditorProviderBase.extend({
