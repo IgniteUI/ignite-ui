@@ -48,7 +48,11 @@
       </relatedTopics>
     </en>
     <ja>
-      <description />
+      <description>
+        <![CDATA[
+        <p>igSpreadsheet コントロールでは、Infragistics JavaScript Excel Library でサポートされるデータ モデルによって表されるスプレッドシート データの表示ができます。データ モデルには、ワークブック、ワークシート、セル、数式などが含まれます。</p>
+      ]]>
+      </description>
       <screenshot src="images/EN/igSpreadsheet.png" />
       <codeSamples>
 				<![CDATA[
@@ -84,11 +88,11 @@
 					</html>]]></codeSamples>
       <relatedSamples>
         <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
-				<link title="igSpreadsheet Overview" src="http://www.igniteui.com/spreadsheet/overview" />
+				<link title="igSpreadsheet の概要" src="http://jp.igniteui.com/spreadsheet/overview" />
       </relatedSamples>
       <relatedTopics>
         <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
-				<link title="isSpreadsheet Overview" src="http://www.igniteui.com/help/igspreadsheet-overview" />
+				<link title="igSpreadsheet の概要" src="http://jp.igniteui.com/help/igspreadsheet-overview" />
       </relatedTopics>
     </ja>
   </overview>
