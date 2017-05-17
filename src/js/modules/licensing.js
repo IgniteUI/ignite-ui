@@ -5,6 +5,19 @@
  * File version: <build_number>
  */
 
+(function (factory) {
+    if (typeof define === "function" && define.amd) {
+
+        // AMD. Register as an anonymous module.
+        define( [
+			"jquery"
+        ], factory );
+    } else {
+
+        // Browser globals
+        factory(jQuery);
+    }
+}
 (function ($) {
 	$(document).ready(function () {
 		var wm = $("#__ig_wm__").length > 0 ? $("#__ig_wm__") :
@@ -16,4 +29,4 @@
 			zIndex: 1000
 		}).addClass("ui-igtrialwatermark");
 	});
-}(jQuery));
+}));// REMOVE_FROM_COMBINED_FILES
