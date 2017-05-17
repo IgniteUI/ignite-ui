@@ -686,9 +686,11 @@
 			});
 
 			var testId = 'Switch months';
-			test(testId, 113, function () {
+			test(testId, 141, function () {
 			    var $sched = $("#scheduler");
 			    var today = new Date(2017, 3, 15);
+			    var selectedDate = $sched.igScheduler("option", "selectedDate");
+			    equal($sched.find(".date-range-button-text").text(), monthNames[selectedDate.getMonth()] + " " + selectedDate.getFullYear(), "Correct label is displayed:" + $sched.find(".date-range-button-text").text());
 			    equal($sched.igScheduler("option", "selectedDate").getDate(), today.getDate(), "Correct date is selected");
 			    equal($sched.igScheduler("option", "selectedDate").getMonth(), today.getMonth(), "Correct month is selected");
 
@@ -703,7 +705,7 @@
 
 			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Next month date is selected");
 			        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected day has the corrected css class applied");
-			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Correct label is displayed");
+			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Correct label is displayed:" + $sched.find(".date-range-button-text").text());
 			    }
 
 			    for (var i = 0; i < 12; i++) {
@@ -713,7 +715,7 @@
 			        equal($sched.igScheduler("option", "selectedDate"), newDate, "Previous month date is selected");
 			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Previous month date is selected");
 			        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected day has the corrected css class applied");
-			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Correct label is displayed");
+			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Correct label is displayed:" + $sched.find(".date-range-button-text").text());
 			    }
 			});
 
@@ -727,7 +729,7 @@
 
 
 			var testId = 'CRUD Operations';
-			test(testId, 9, function () {
+			test(testId, 79, function () {
                 var appId, app,
                     $sched = $("#scheduler");
                     today = new Date();
@@ -740,63 +742,73 @@
 			    appointment.description = "This is happening today !";
 			    appointment.location = "Sofia";
 			    appointment.start = today;
-			    appointment.end = today;
+			    appointment.end = new Date(today.getTime() + 1);
 			    appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
 			    equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + 1, "Corresnponding number of rows in the data");
+
 			    app = $sched.data().igScheduler.getAppointmentById(appId);
+			    equal(appointment.subject, app.subject(), "correct subject value");
+			    equal(appointment.description, app.description(), "correct description values");
+			    equal(appointment.location, app.location(), "correct location value");
+			    equal(appointment.start, app.start(), "correct start date");
+			    equal(appointment.end, app.end(), "correct end date");
+
 			    $sched.data().igScheduler.deleteAppointment(app);
-			    equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength - 1, "Corresnponding number of rows in the data");
+			    equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength, "Corresnponding number of rows in the data");
 
 			    for (var i = 1; i < 5; i++) {
 			        appointment = {};
-			        appointment.subject = "event number " + i;
-                    appointment.location = "Sofia";
+			        appointment.subject = "Event is " + i;
+                    appointment.location = "Varna";
                     appointment.start = startDay
                     appointment.end = endDay;
                     appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
-			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + 1 + i, "Corresnponding number of rows in the data");
+			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + 1, "Corresnponding number of rows in the data");
 			        app = $sched.data().igScheduler.getAppointmentById(appId);
+			        equal(appointment.subject, app.subject(), "correct subject value");
+			        equal(appointment.description, app.description(), "correct description values");
+			        equal(appointment.location, app.location(), "correct location value");
+			        equal(appointment.start, app.start(), "correct start date");
+			        equal(appointment.end, app.end(), "correct end date");
 			        $sched.data().igScheduler.deleteAppointment(app);
-			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + 1 - i, "Corresnponding number of rows in the data");
+			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength, "Corresnponding number of rows in the data");
 			    }
 
-			    initialDataLength = $sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length;
-
 			    for (var i = 1; i < 5; i++) {
-			        var startDay = new Date(today.getYear(), today.getMonth() + i, today.getDay() - i, 10, 30, 30);
-			        var endDay = new Date(today.getYear(), today.getMonth() + i, today.getDay() - i, 16, 30, 30);
+			        startDay = new Date(today.getYear(), today.getMonth() + i, today.getDay() - i, 10, 30, 30);
+			        endDay = new Date(today.getYear(), today.getMonth() + i, today.getDay() - i, 16, 30, 30);
 			        appointment = {};
 			        appointment.subject = "event number " + i;
 			        appointment.location = "Sofia";
 			        appointment.start = startDay;
 			        appointment.end = endDay;
 			        appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
-			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + i, "Corresnponding number of rows in the data");
+			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + 1, "Corresnponding number of rows in the data");
 			        app = $sched.data().igScheduler.getAppointmentById(appId);
+			        equal(appointment.subject, app.subject(), "correct subject value");
+			        equal(appointment.description, app.description(), "correct description values");
+			        equal(appointment.location, app.location(), "correct location value");
+			        equal(appointment.start, app.start(), "correct start date");
+			        equal(appointment.end, app.end(), "correct end date");
 			        appointment.subject = "Updated event number " + i;
 			        appointment.location = "Plovdiv";
 			        $sched.data().igScheduler.editAppointment(app, appointment);
+			        equal(appointment.subject, app.subject(), "correct subject value");
+			        equal(appointment.location, app.location(), "correct location value");
+			        equal(appointment.start, app.start(), "correct start date");
+			        equal(appointment.end, app.end(), "correct end date");
 			        $sched.data().igScheduler.deleteAppointment(app);
-			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength - i, "Corresnponding number of rows in the data");
+			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength, "Corresnponding number of rows in the data");
                 }
 
-			    appointment = new Object();
-			    appointment.subject = "event number " + i;
-			    appointment.start = startDay;
-                appointment.end = endDay;
-                $sched.data().igScheduler.createAppointment(appointment);
-			    equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength + i, "Corresnponding number of rows in the data");
-
-
 			});
 
-			var testId = "Destroy";
-			test(testId, 1, function () {
-				var $sched = $("#scheduler");
-				$sched.igScheduler("destroy");
-
-				equal($sched.html(), "", "Scheduler is not destroyed");
-			});
+			//var testId = "Destroy";
+			//test(testId, 1, function () {
+			//	var $sched = $("#scheduler");
+			//	$sched.igScheduler("destroy");
+			//	equal($sched.html(), "", "Scheduler is not destroyed");
+			//});
 		});
 
 	</script>
