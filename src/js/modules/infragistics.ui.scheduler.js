@@ -2271,6 +2271,8 @@
             }
 
             result = dataSource.deleteAppointment(appointment);
+            // D.G. 17.5.2017 - Bug fix #237283 deleting an appointment does not remove it from the igDataSource - deleting the appointment from the igDataSoure
+            dataSource.appointmentItemsSource().deleteRow(appointment.id(), true);
 
             return result;
         },
@@ -2282,7 +2284,7 @@
 				location: "Somewhere"
 				start: new Date(2017, 04, 05, 12, 30),
 				end: new Date(2017, 04, 05, 12, 30),
-				resourceId: 4,
+				resourceId: 4g,
 				description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit."
 			});
 			```
