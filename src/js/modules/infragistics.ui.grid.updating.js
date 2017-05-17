@@ -3431,7 +3431,9 @@
 				provider.setSize(Math.max(8, width), Math.max(10, height));
 				validator = provider.validator();
 				newValue = args.value;
-				provider.setValue(newValue);
+				provider.setValue(newValue,
+					false,
+					this.grid._calcOffsetForCol(this._origRec, this.grid.columnByKey(columnKey), true));
 			}
 			this._originalValues = this._originalValues || {};
 			this._originalValues[ columnKey ] = editor && newValue === value ? provider.getValue() : value;
@@ -4851,6 +4853,7 @@
 			}
 			if (original || notNew) {
 				// return the latest record values
+				this._origRec = record;
 				return $.type(columnKey) === "string" ? record[ columnKey ] : record;
 			}
 			/* the record was not found in the data source or as part of a transaction
@@ -5744,7 +5747,9 @@
 					if (providerWrapper && providerWrapper.has(element).length) {
 						// already init, only change value
 						provider = providerWrapper.igEditorFilter("option", "provider");
-						provider.setValue(val);
+						provider.setValue(val,
+							false,
+							this.grid._calcOffsetForCol(this._origRec, cols[ i ], true));
 					} else {
 						// we need to create the editor
 						if (ro) {
@@ -5758,7 +5763,9 @@
 						providerWrapper = this._createEditor(null, key, element);
 						this._editors[ key ] = providerWrapper;
 						provider = providerWrapper.igEditorFilter("option", "provider");
-						provider.setValue(val);
+						provider.setValue(val,
+							false,
+							this.grid._calcOffsetForCol(this._origRec, cols[ i ], true));
 					}
 					if (this._columnToFocus === key) {
 						this._columnToFocus = providerWrapper;

@@ -939,7 +939,7 @@
 			this.editor = element.data("igDateEditor");
 			return this.editor.editorContainer();
 		},
-		setValue: function (value, newOffset) {
+		setValue: function (value, fe, newOffset) {
 			if (newOffset !== undefined) {
 				this.editor._setOption("displayTimeOffset", newOffset);
 			}
@@ -969,7 +969,7 @@
 			}
 			this._super();
 		},
-		setValue: function (value, newOffset) {
+		setValue: function (value, fe, newOffset) {
 			if (newOffset !== undefined) {
 				this.editor._setOption("displayTimeOffset", newOffset);
 			}
