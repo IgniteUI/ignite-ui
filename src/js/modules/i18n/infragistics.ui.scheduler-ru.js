@@ -49,7 +49,7 @@
                 deleteAppointmentDialogCancelButtonLabel: "Cancel",
                 appointmentDialogResourceLabel: "Resource",
                 invalidIntervalErrorMessage: "The end date you entered occurs before the start date.",
-                dialogCloseButtonText: "Close"
+                dialogCloseButtonText: "закрыть"
         	}
         };
     }
