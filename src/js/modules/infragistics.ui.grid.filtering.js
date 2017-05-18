@@ -3271,7 +3271,8 @@
 				/*	M.W.H. Fix for bug #204763: When custom filter is set as default its text is not in the editor. */
 				condName = this._resolveConditionNameFromExpression(expressions[ i ]);
 				for (j = 0; j < items.length; j++) {
-					if ($(items[ j ]).attr("data-cond") === condName) {
+					if ($(items[ j ]).attr("data-cond") === condName ||
+						($(items[ j ]).attr("data-cond") === "" && condName === undefined)) {
 						 /* update selection */
 						/* L.A. 29 October 2012 - Fixing bug #124166 - Filter client API method doesn't rebind the grid */
 						this._selectDropDownItem({ currentTarget: items[ j ] }, null, expressions[ i ]);
@@ -3709,7 +3710,8 @@
 					"'> <a  class='ui-corner-all'>" + this.options.labels.clear + "</a> </li>";
 				for (i = 0; i < conds.length; ++i) {
 					liHtml += "<li tabindex='" + this.grid.options.tabIndex + "' class='" +
-					this.css.filterDropDownListItem + "' data-cond='" + conds[ i ].condition + "' >" +
+					this.css.filterDropDownListItem + "' data-cond='" +
+						(conds[ i ].condition === undefined ? "" : conds[ i ].condition) + "' >" +
 						"<a  class='ui-corner-all'>" + conds[ i ].text + "</a> </li>";
 				}
 				ul.append(liHtml);
@@ -4829,7 +4831,7 @@
 					obj.itemClass + " " + list[ i ].itemClass : obj.itemClass;
 				cond = "<li class='" + classes + "' tabindex='" +
 					this.grid.options.tabIndex +
-					"' data-cond='" + list[ i ].condition +
+					"' data-cond='" + (list[ i ].condition === undefined ? "" : list[ i ].condition) +
 					"'><span class='" + obj.imgContainerClass + "'>" +
 					"<span class='" + this.css.filterItemIcon + " " + list[ i ].imgClass + "'></span></span>" +
 					"<span class='" + obj.textClass + "'>" + list[ i ].text + "</span></li>";
@@ -5217,7 +5219,7 @@
 			button.attr("title",
 						this.options.tooltipTemplate
 							.replace("${condition}", this.options.labels.noFilter));
-			if ($target.attr("data-cond") === undefined) {
+			if ($target.attr("data-cond") === "") {
 				button.attr("title",
 						this.options.tooltipTemplate
 							.replace("${condition}", this.options.labels.noFilter));
@@ -5243,7 +5245,7 @@
 					$target.parent().data("focussed", true);
 					$target.focus();
 			}
-			if (filterCondition !== undefined) {
+			if (filterCondition !== undefined && filterCondition !== "") {
 				/* change the editor condition */
 				this.options.columnSettings[ parseInt(colIndex, 10) ].condition = filterCondition;
 				/* apply active state on target */
@@ -5312,7 +5314,7 @@
 						$target.find(".ui-iggrid-filtericonclear").length > 0)) {
 					/* clear editor */
 					/* if the default condition does not require an entry, set disabled to false on the editor */
-					if (!requiresEntry || filterCondition === undefined) {
+					if (!requiresEntry || filterCondition === undefined || filterCondition === "") {
 						this._editors[ colIndex ]
 								.element
 								.igGridFilterEditor(
