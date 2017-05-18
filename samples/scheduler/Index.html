@@ -3,18 +3,20 @@
 <head>
     <title>igScheduler Test</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link type="text/css" href="css/themes/superhero/infragistics.theme.css" rel="stylesheet" />
-    <link type="text/css" href="css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
-    <link type="text/css" href="css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
-    <link type="text/css" href="css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
-    <link type="text/css" href="css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+    <link type="text/css" href="igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link type="text/css" href="igniteui/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+    <link type="text/css" href="igniteui/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+    <link type="text/css" href="igniteui/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+    <link type="text/css" href="igniteui/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
 
-    <link type="text/css" href="css/structure/modules/infragistics.ui.toolbarbutton.css" rel="stylesheet" />
-    <link type="text/css" href="css/structure/modules/infragistics.ui.splitbutton.css" rel="stylesheet" />
-    <link type="text/css" href="css/structure/modules/infragistics.ui.colorpicker.css" rel="stylesheet" />
-    <link type="text/css" href="css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
+    <link type="text/css" href="igniteui/css/structure/modules/infragistics.ui.toolbarbutton.css" rel="stylesheet" />
+    <link type="text/css" href="igniteui/css/structure/modules/infragistics.ui.splitbutton.css" rel="stylesheet" />
+    <link type="text/css" href="igniteui/css/structure/modules/infragistics.ui.colorpicker.css" rel="stylesheet" />
+    <link type="text/css" href="igniteui/css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
+	<link type="text/css" href="https://rawgit.com/IgniteUI/ignite-ui/master/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
-    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.scheduler.css" rel="stylesheet" />
+    <link type="text/css" href="igniteui/css/structure/modules/infragistics.ui.scheduler.css" rel="stylesheet" />
+
 
     <!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
     <!--<script src="http://code.jquery.com/jquery-1.9.1.js"></script>-->
@@ -23,71 +25,31 @@
     <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.js"></script>
     <script type="text/javascript" src="http://code.jquery.com/ui/1.11.1/jquery-ui.js"></script>
 
-    <!--
-    <script type="text/javascript" src="http://malihu.github.io/custom-scrollbar/jquery.mCustomScrollbar.concat.js"></script>
-    -->
-    <!-- util -->
-    <script type="text/javascript" src="js/infragistics.util.js"></script>
-    <script type="text/javascript" src="js/infragistics.util.jquery.js"></script>
-    <script type="text/javascript" src="js/infragistics.templating.js"></script>
-    <link type="text/css" href="https://rawgit.com/IgniteUI/ignite-ui/master/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
-    <script type="text/javascript" src="js/infragistics.ui.scroll.js"></script>
 
-    <script src="js/i18n/regional/infragistics.ui.regional-en.js"></script>
+	<script src="igniteui/js/infragistics.core.js"></script>
+	<script src="igniteui/js/infragistics.lob.js"></script>
 
-    <!-- ext -->
-    <script src="js/infragistics.ext_core.js"></script>
-    <script src="js/infragistics.ext_text.js"></script>
-    <script src="js/infragistics.ext_collections.js"></script>
-    <script src="js/infragistics.ext_io.js"></script>
-    <script src="js/infragistics.ext_ui.js"></script>
-    <script src="js/infragistics.ext_collectionsExtended.js"></script>
-    <script src="js/infragistics.ext_threading.js"></script>
-    <script src="js/infragistics.ext_web.js"></script>
-
-    <!-- xml -->
-    <script src="js/infragistics.xml.js"></script>
-
-    <!-- dv -->
-    <script src="js/infragistics.dv_core.js"></script>
-    <script src="js/infragistics.dv_jquerydom.js"></script>
-
-    <!-- $.ig.DataSource -->
-    <script src="js/infragistics.datasource.js"></script>
-
-    <!-- Test data -->
-    <script src="js/scheduler.js.sample.testdata.js"></script>
+	<!-- ext -->
+	<script src="igniteui/js/modules/infragistics.ext_core.js"></script>
+	<script src="igniteui/js/modules/infragistics.ext_text.js"></script>
+	<script src="igniteui/js/modules/infragistics.ext_collections.js"></script>
+	<script src="igniteui/js/modules/infragistics.ext_io.js"></script>
+	<script src="igniteui/js/modules/infragistics.ext_ui.js"></script>
+	<script src="igniteui/js/modules/infragistics.ext_collectionsExtended.js"></script>
+	<script src="igniteui/js/modules/infragistics.ext_threading.js"></script>
+	<script src="igniteui/js/modules/infragistics.ext_web.js"></script>
+	<!-- xml -->
+	<script src="igniteui/js/modules/infragistics.xml.js"></script>
+	<!-- dv -->	
+	<script src="igniteui/js/modules/infragistics.dv_core.js"></script>
+	<script src="igniteui/js/modules/infragistics.dv_jquerydom.js"></script>
 
     <!-- scheduler -->
-    <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-en.js"></script>
-    <script src="js/infragistics.scheduler.core.js"></script>
-    <script src="js/i18n/infragistics.scheduler.core-en.js"></script>
-    <script src="js/infragistics.ui.scheduler.core.js"></script>
-    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.js"></script>
+    <script src="igniteui/js/modules/infragistics.scheduler.core.js"></script>
+    <script src="igniteui/js/modules/infragistics.ui.scheduler.core.js"></script>
 
-    <!-- popover -->
-    <script src="js/i18n/infragistics.ui.popover-en.js"></script>
-    <script src="js/infragistics.ui.popover.js"></script>
-
-    <!-- editors -->
-    <script src="js/i18n/infragistics.ui.validator-en.js"></script>
-    <script src="js/infragistics.ui.validator.js"></script>
-
-    <!-- editors -->
-    <script src="js/i18n/infragistics.ui.editors-en.js"></script>
-    <script src="js/infragistics.ui.editors.js"></script>
-
-    <!-- notifier -->
-    <script src="js/i18n/infragistics.ui.notifier-en.js"></script>
-    <script src="js/infragistics.ui.notifier.js"></script>
-
-    <!-- shared -->
-    <script src="js/i18n/infragistics.shared-en.js"></script>
-    <script src="js/infragistics.ui.shared.js"></script>
-
-    <!-- combo -->
-    <script src="js/i18n/infragistics.ui.combo-en.js"></script>
-    <script src="js/infragistics.ui.combo.js"></script>
+	<!--<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-en.js"></script>-->
+    <script src="igniteui/js/modules/infragistics.ui.scheduler.js"></script>
 
     <style type="text/css">
         html, body {
@@ -272,26 +234,26 @@
             scheduleListDataSource.appointmentItemsSource(appointments);
 
             $("#scheduler").igScheduler({
-                height: "100%",
-                width: "100%",
-                views: ["monthView", "agendaView"],
-                viewMode: "agendaView",
+               // height: "100%",
+                //width: "100%",
+                //views: ["monthView", "agendaView"],
+                //viewMode: "agendaView",
                 selectedDate: new Date(2017, 3, 15),
                 dataSource: scheduleListDataSource,
                 agendaViewSettings: {
                     // dateRangeInterval: 3
                 },
                 monthViewSettings: {
-                    isAgendaVisible: true, //monthViewAgendaVisibility: "collapsed",
+                    //isAgendaVisible: true, //monthViewAgendaVisibility: "collapsed",
                     //agendaVisibilityType: "allAppointments", //monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
                     //viewSplitOrientation: "horizontal", //viewSplitOrientation: "horizontal",
                     //isHorizontalSeparatorVisibile: false, //monthViewHorizontalSeparatorVisibility: "collapsed",
-                    isVerticalSeparatorVisibile: true, //monthViewVerticalSeparatorVisibility: "collapsed",
+                    //isVerticalSeparatorVisibile: true, //monthViewVerticalSeparatorVisibility: "collapsed",
                     //isWeekdayVisisble: false, //monthViewDayOfWeekHeaderVisibility: "collapsed",
 
-                    isWeekNumberVisible: true, //monthViewWeekNumberVisibility: "collapsed",
-                    showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
-                    showNextMonthDays: true //monthViewTrai
+                    //isWeekNumberVisible: true, //monthViewWeekNumberVisibility: "collapsed",
+                    //showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
+                    //showNextMonthDays: true //monthViewTrai
                 },
                 viewChanging: function () {
                     //return false;
