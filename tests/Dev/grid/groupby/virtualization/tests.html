@@ -346,17 +346,18 @@
 				//scroll to bottom
 				$("#grid_scrollContainer").scrollTop(1000000);
 				stop();
-
+				
 				setTimeout(function () {
 					var summaryRows = $("#grid").find("tr.ui-iggrid-summaryrow");
 					equal(summaryRows.length, 1, "There should be 1 summary row in the current chunk.");
 					//collapse related group
-					var id = summaryRows.attr("data-id").replace("_summary", "");
+					var id = summaryRows.attr("data-id").replace("_bottomSummary", "");
 					$("#grid").igGridGroupBy("collapse", id);
+					$("#grid_scrollContainer").scrollTop(1000000);
 					setTimeout(function () {
 						summaryRows = $("#grid").find("tr.ui-iggrid-summaryrow");
 						equal(summaryRows.length, 1, "There should be 1 summary row in the current chunk.");
-						ok(id !== $(summaryRows[0]).attr("data-id").replace("_summary", ""), "The visible summary row should be from a different group.");
+						ok(id !== $(summaryRows[0]).attr("data-id").replace("_bottomSummary", ""), "The visible summary row should be from a different group.");
 
 						//ungroup and scroll to bottom
 						$("#grid").igGridGroupBy("ungroupAll");
@@ -451,7 +452,7 @@
 						//start scrolling until bottom
 
 						var intertval = setInterval(function () {
-							var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 }, isSimulated: true });
+							var evt = jQuery.Event("wheel", { originalEvent: { deltaX: 0, deltaY: 1 }, isSimulated: true });
 							$("#grid1_displayContainer").trigger(evt);
 						}, 1);
 
