@@ -159,7 +159,7 @@ if (!$.ig.Grid) {
 			modalDialogButtonCancelText: 'Отмена',
 			fixedVirualizationNotSupported: 'Функция GroupBy не работает с фиксированной виртуализацией.',
 			summaryRowTitle: 'Группирование строки итогов',
-			summaryIconTitle: "Summary for {0}: {1}"
+			summaryIconTitle: "Сводка для {0}: {1}"
 		}
 	});
 
@@ -235,7 +235,7 @@ if (!$.ig.Grid) {
 
 		locale: {
 			selectionNotLoaded: "igGridSelection не включена. Чтобы избежать этого сообщения об ошибке, включите опцию селекции (Selection) в таблице или установите опцию requireSelection в модуле Row Selectors в false.",
-			columnVirtualizationEnabled: "Если включена виртуализация столбцов, опция igGridRowSelectors не поддерживается. Для того чтобы предотвратить получение этого сообщения об ошибке, включите только виртуализацию строк, активировав свойство сетки 'rowVirtualization', либо измените режим виртуализации на 'continuous'.",
+			columnVirtualizationEnabled: "Если включена виртуализация столбцов, опция igGridRowSelectors не поддерживается. Используйте опцию rowVirtualization или установите для параметра virtualizationMode значение 'continuous'.",
 			selectedRecordsText: "Вы выделили ${checked} записей.",
 			deselectedRecordsText: "Вы сняли выделение с ${unchecked} записей.",
 			selectAllText: "Выделить записи, всего ${totalRecordsCount}",
@@ -325,7 +325,7 @@ if (!$.ig.Grid) {
 			undefinedCellValue: 'В качестве значения ячейки нельзя установить неопределенное значение.',
 			addChildTooltip: 'Добавьте дочернюю строку',
 			multiRowGridNotSupportedWithCurrentEditMode: "Если для сетки включен макет с несколькими строками, поддерживается только режим редактирования диалога.",
-			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
+			virtualizationNotSupportedWithoutAutoCommit: "Пока деактивирована опция autoCommit, включение обновления и виртуализации не поддерживается. Активируйте опцию сетки autoCommit."
 		}
 	});
 
@@ -348,7 +348,7 @@ if (!$.ig.Grid) {
             featureChooserNotReferenced: "Скрипт модуля выбора опций отсутствует. Чтобы избежать этой ошибки, добавьте ссылку на файл ig.ui.grid.featurechooser.js, используйте загрузчик или ссылку на комбинированный скрипт.",
             movingToolTipMove: 'Переместить',
             featureChooserSubmenuText: 'Двигать',
-            columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
+            columnVirtualizationEnabled: "Для перемещения столбца требуется другая установка виртуализации. Используйте опцию rowVirtualization или установите для параметра virtualizationMode значение 'continuous'."
         }
     });
 
@@ -415,9 +415,9 @@ if (!$.ig.Grid) {
     $.extend($.ig.igGridMultiColumnHeaders, {
     	locale: {
     	    multiColumnHeadersNotSupportedWithColumnVirtualization: 'Заголовки для нескольких столбцов не поддерживаются с опцией columnVirtualization',
-    	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'You should have at least one column shown when you expand or collapse a multi-column header.',
-    	    collapsedColumnIconTooltip: "Expand",
-    	    expandedColumnIconTooltip: "Collapse"
+    	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'При растягивании или сжатии заголовка для нескольких столбцов у вас должен отображаться хотя бы один столбец.',
+    	    collapsedColumnIconTooltip: "Растянуть",
+    	    expandedColumnIconTooltip: "Сжать"
     	}
     });
 
