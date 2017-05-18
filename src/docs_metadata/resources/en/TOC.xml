@@ -1,130 +1,131 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <components>
-    <widgets>
-        <widget name="igBaseChart" api="ui.igBaseChart.xml" />
-        <widget name="igBrowseButton" api="ui.igBrowseButton.xml" />
-        <widget name="igBulletGraph" api="ui.igBulletGrap.xml" />
-        <widget name="igButton" api="ui.igButton.xml" />
-        <widget name="igCategoryChart" api="ui.igCategoryChart.xml"/>
-        <widget name="igChartLegend" api="ui.igChartLegend.xml"/>
-        <widget name="igCheckboxEditor" api="ui.igCheckboxEditor.xml"/>
-        <widget name="igColorPicker" api="ui.igColorPicker.xml"/>
-        <widget name="igColorPickerSplitButton" api="ui.igColorPickerSplitButton.xml"/>
-        <widget name="igCurrencyEditor" api="ui.igCurrencyEditor.xml" />
-        <widget name="igDataChart" api="ui.igDataChart.xml"/>
-        <widget name="igDateEditor" api="ui.igDateEditor.xml" />
-        <widget name="igDatePicker" api="ui.igDatePicker.xml" />
-        <widget name="igDoughnutChart" api="ui.igDoughnutChart.xml" />
-        <widget name="igFunnelChart" api="ui.igFunnelChart.xml" />
-        <widget name="igGrid" api="ui.igGrid.xml" />
-        <widget name="igGridFiltering" api="ui.igGridFiltering.xml"/>
-        <widget name="igGridPaging" api="ui.igGridPaging.xml"/>
-        <widget name="igGridSelection" api="ui.igGridSelection.xml" />
-        <widget name="igGridSorting" api="ui.igGridSorting.xml" />
-        <widget name="igHtmlEditor" api="ui.igHtmlEditor.xml" />
-        <widget name="igLayoutManager" api="ui.igLayoutManager" />
-        <widget name="igMaskEditor" api="ui.igMaskEditor.xml" />
-        <widget name="igNumericEditor" api="ui.igNumericEditor.xml" />
-        <widget name="igPercentEditor" api="ui.igPercentEditor.xml" />
-        <widget name="igProgressBar" api="ui.igProgressBar.xml" />
-        <widget name="igSlider" api="ui.igSlider.xml" />
-        <widget name="igSplitter" api="ui.igSplitter.xml" />
-        <widget name="igTextEditor" api="ui.igTextEditor.xml" />
-        <widget name="igUpload" api="ui.igUpload.xml" />
-        <widget name="igVideoPlayer" api="ui.igVideoPlayer.xml" />
-        <widget name="igGridFeatureChooser" api="ui.igGridFeatureChooser.xml"/>
-        <widget name="igGridGroupBy" api="ui.igGridGroupBy.xml"/>
-        <widget name="igGridHiding" api="ui.igGridHiding.xml"/>
-        <widget name="igGridResizing" api="ui.igGridResizing.xml"/>
-        <widget name="igGridResponsive" api="ui.igGridResponsive.xml"/>
-        <widget name="igGridRowSelectors" api="ui.igGridRowSelectors.xml"/>
-        <widget name="igGridSummaries" api="ui.igGridSummaries.xml"/>
-        <widget name="igGridTooltips" api="ui.igGridTooltips.xml"/>
-        <widget name="igGridUpdating" api="ui.igGridUpdating.xml"/>
-        <widget name="igHierarchicalGrid" api="ui.igHierarchicalGrid.xml"/>
-        <widget name="igCombo" api="ui.igCombo.xml"/>
-        <widget name="igTree" api="ui.igTree.xml"/>
-        <widget name="igRadialMenu" api="ui.igRadialMenu.xml"/>
-        <widget name="igMap" api="ui.igMap.xml" />
-        <widget name="igGridMergedCells" api="ui.igGridMergedCells.xml" />
-        <widget name="igGridMultiColumnHeaders" api="ui.igGridMultiColumnHeaders.xml" />
-        <widget name="igGridColumnFixing" api="ui.igGridColumnFixing.xml" />
-        <widget name="igGridColumnMoving" api="ui.igGridColumnMoving.xml" />
-        <widget name="igGridAppendRowsOnDemand" api="ui.igGridAppendRowsOnDemand.xml" />
-        <widget name="igDialog" api="ui.igDialog.xml" />
-        <widget name="igList" api="mobile.igList.xml" />
-        <widget name="igListView" api="mobile.igListView.xml" />
-        <widget name="igListViewFiltering" api="mobile.igListViewFiltering.xml" />
-        <widget name="igListViewSorting" api="mobile.igListViewSorting.xml" />
-        <widget name="igListViewLoadOnDemand" api="mobile.igListViewLoadOnDemand.xml" />
-        <widget name="igLinearGauge" api="ui.igLinearGauge.xml" />
-        <widget name="igQRCodeBarcode" api="ui.igQRCodeBarcode.xml" />
-        <widget name="igRadialGauge" api="ui.igRadialGauge.xml" />
-        <widget name="igRating (Mobile)" api="mobile.igRating.xml" />
-        <widget name="igRating" api="ui.igRating.xml" />
-        <widget name="igSparkline" api="ui.igSparkline.xml" />
-        <widget name="igSplitButton" api="ui.igSplitButton.xml" />
-        <widget name="igTileManager" api="ui.igTileManager.xml" />
-        <widget name="igToolbar" api="ui.igToolbar.xml" />
-        <widget name="igToolbarButton" api="ui.igToolbarButton.xml" />
-        <widget name="igPivotView" api="ui.igPivotView.xml" />
-        <widget name="igPivotGrid" api="ui.igPivotGrid.xml" />
-        <widget name="igPivotDataSelector" api="ui.igPivotDataSelector.xml" />
-        <widget name="igPopover" api="ui.igPopover.xml" />
-        <widget name="igZoombar" api="ui.igZoombar.xml" />
-        <widget name="igTreeGrid" api="ui.igTreeGrid.xml" />
-        <widget name="igTreeGridFiltering" api="ui.igTreeGridFiltering.xml" />
-        <widget name="igTreeGridHiding" api="ui.igTreeGridHiding.xml"/>
-        <widget name="igTreeGridMultiColumnHeaders" api="ui.igTreeGridMultiColumnHeaders.xml" />
-        <widget name="igTreeGridPaging" api="ui.igTreeGridPaging.xml" />
-        <widget name="igTreeGridSelection" api="ui.igTreeGridSelection.xml" />
-        <widget name="igTreeGridSorting" api="ui.igTreeGridSorting.xml" />
-        <widget name="igTreeGridColumnFixing" api="ui.igTreeGridColumnFixing.xml"/>
-        <widget name="igTreeGridTooltips" api="ui.igTreeGridTooltips.xml"/>
-        <widget name="igTreeGridUpdating" api="ui.igTreeGridUpdating.xml" />
-        <widget name="igTreeGridRowSelectors" api="ui.igTreeGridRowSelectors.xml" />
-        <widget name="igTreeGridColumnMoving" api="ui.igTreeGridColumnMoving.xml" />
-        <widget name="igTreeGridResizing" api="ui.igTreeGridResizing.xml" />
-        <widget name="igScroll" api="ui.igScroll.xml" />
+		<widgets>
+				<widget name="igBaseChart" api="ui.igBaseChart.xml" />
+				<widget name="igBrowseButton" api="ui.igBrowseButton.xml" />
+				<widget name="igBulletGraph" api="ui.igBulletGrap.xml" />
+				<widget name="igButton" api="ui.igButton.xml" />
+				<widget name="igCategoryChart" api="ui.igCategoryChart.xml"/>
+				<widget name="igChartLegend" api="ui.igChartLegend.xml"/>
+				<widget name="igCheckboxEditor" api="ui.igCheckboxEditor.xml"/>
+				<widget name="igColorPicker" api="ui.igColorPicker.xml"/>
+				<widget name="igColorPickerSplitButton" api="ui.igColorPickerSplitButton.xml"/>
+				<widget name="igCurrencyEditor" api="ui.igCurrencyEditor.xml" />
+				<widget name="igDataChart" api="ui.igDataChart.xml"/>
+				<widget name="igDateEditor" api="ui.igDateEditor.xml" />
+				<widget name="igDatePicker" api="ui.igDatePicker.xml" />
+				<widget name="igDoughnutChart" api="ui.igDoughnutChart.xml" />
+				<widget name="igFunnelChart" api="ui.igFunnelChart.xml" />
+				<widget name="igGrid" api="ui.igGrid.xml" />
+				<widget name="igGridFiltering" api="ui.igGridFiltering.xml"/>
+				<widget name="igGridPaging" api="ui.igGridPaging.xml"/>
+				<widget name="igGridSelection" api="ui.igGridSelection.xml" />
+				<widget name="igGridSorting" api="ui.igGridSorting.xml" />
+				<widget name="igHtmlEditor" api="ui.igHtmlEditor.xml" />
+				<widget name="igLayoutManager" api="ui.igLayoutManager" />
+				<widget name="igMaskEditor" api="ui.igMaskEditor.xml" />
+				<widget name="igNumericEditor" api="ui.igNumericEditor.xml" />
+				<widget name="igPercentEditor" api="ui.igPercentEditor.xml" />
+				<widget name="igProgressBar" api="ui.igProgressBar.xml" />
+				<widget name="igSlider" api="ui.igSlider.xml" />
+				<widget name="igSplitter" api="ui.igSplitter.xml" />
+				<widget name="igTextEditor" api="ui.igTextEditor.xml" />
+				<widget name="igUpload" api="ui.igUpload.xml" />
+				<widget name="igVideoPlayer" api="ui.igVideoPlayer.xml" />
+				<widget name="igGridFeatureChooser" api="ui.igGridFeatureChooser.xml"/>
+				<widget name="igGridGroupBy" api="ui.igGridGroupBy.xml"/>
+				<widget name="igGridHiding" api="ui.igGridHiding.xml"/>
+				<widget name="igGridResizing" api="ui.igGridResizing.xml"/>
+				<widget name="igGridResponsive" api="ui.igGridResponsive.xml"/>
+				<widget name="igGridRowSelectors" api="ui.igGridRowSelectors.xml"/>
+				<widget name="igGridSummaries" api="ui.igGridSummaries.xml"/>
+				<widget name="igGridTooltips" api="ui.igGridTooltips.xml"/>
+				<widget name="igGridUpdating" api="ui.igGridUpdating.xml"/>
+				<widget name="igHierarchicalGrid" api="ui.igHierarchicalGrid.xml"/>
+				<widget name="igCombo" api="ui.igCombo.xml"/>
+				<widget name="igTree" api="ui.igTree.xml"/>
+				<widget name="igRadialMenu" api="ui.igRadialMenu.xml"/>
+				<widget name="igMap" api="ui.igMap.xml" />
+				<widget name="igGridMergedCells" api="ui.igGridMergedCells.xml" />
+				<widget name="igGridMultiColumnHeaders" api="ui.igGridMultiColumnHeaders.xml" />
+				<widget name="igGridColumnFixing" api="ui.igGridColumnFixing.xml" />
+				<widget name="igGridColumnMoving" api="ui.igGridColumnMoving.xml" />
+				<widget name="igGridAppendRowsOnDemand" api="ui.igGridAppendRowsOnDemand.xml" />
+				<widget name="igDialog" api="ui.igDialog.xml" />
+				<widget name="igList" api="mobile.igList.xml" />
+				<widget name="igListView" api="mobile.igListView.xml" />
+				<widget name="igListViewFiltering" api="mobile.igListViewFiltering.xml" />
+				<widget name="igListViewSorting" api="mobile.igListViewSorting.xml" />
+				<widget name="igListViewLoadOnDemand" api="mobile.igListViewLoadOnDemand.xml" />
+				<widget name="igLinearGauge" api="ui.igLinearGauge.xml" />
+				<widget name="igQRCodeBarcode" api="ui.igQRCodeBarcode.xml" />
+				<widget name="igRadialGauge" api="ui.igRadialGauge.xml" />
+				<widget name="igRating (Mobile)" api="mobile.igRating.xml" />
+				<widget name="igRating" api="ui.igRating.xml" />
+				<widget name="igSparkline" api="ui.igSparkline.xml" />
+				<widget name="igSplitButton" api="ui.igSplitButton.xml" />
+				<widget name="igTileManager" api="ui.igTileManager.xml" />
+				<widget name="igToolbar" api="ui.igToolbar.xml" />
+				<widget name="igToolbarButton" api="ui.igToolbarButton.xml" />
+				<widget name="igPivotView" api="ui.igPivotView.xml" />
+				<widget name="igPivotGrid" api="ui.igPivotGrid.xml" />
+				<widget name="igPivotDataSelector" api="ui.igPivotDataSelector.xml" />
+				<widget name="igPopover" api="ui.igPopover.xml" />
+				<widget name="igZoombar" api="ui.igZoombar.xml" />
+				<widget name="igTreeGrid" api="ui.igTreeGrid.xml" />
+				<widget name="igTreeGridFiltering" api="ui.igTreeGridFiltering.xml" />
+				<widget name="igTreeGridHiding" api="ui.igTreeGridHiding.xml"/>
+				<widget name="igTreeGridMultiColumnHeaders" api="ui.igTreeGridMultiColumnHeaders.xml" />
+				<widget name="igTreeGridPaging" api="ui.igTreeGridPaging.xml" />
+				<widget name="igTreeGridSelection" api="ui.igTreeGridSelection.xml" />
+				<widget name="igTreeGridSorting" api="ui.igTreeGridSorting.xml" />
+				<widget name="igTreeGridColumnFixing" api="ui.igTreeGridColumnFixing.xml"/>
+				<widget name="igTreeGridTooltips" api="ui.igTreeGridTooltips.xml"/>
+				<widget name="igTreeGridUpdating" api="ui.igTreeGridUpdating.xml" />
+				<widget name="igTreeGridRowSelectors" api="ui.igTreeGridRowSelectors.xml" />
+				<widget name="igTreeGridColumnMoving" api="ui.igTreeGridColumnMoving.xml" />
+				<widget name="igTreeGridResizing" api="ui.igTreeGridResizing.xml" />
+				<widget name="igScroll" api="ui.igScroll.xml" />
+				<widget name="igScheduler" api="ui.igScheduler.xml" />
 				<widget name="igSpreadsheet" api="ui.igSpreadsheet.xml" />
 
 		</widgets>
-    <classes>
-        <class name="loader" api="loader.xml" />
-        <class name="loaderClass" api="loaderClass.xml" />
-        <class name="loader (Mobile)" api="mobile.loader.xml" />
-        <class name="loaderClass (Mobile)" api="mobile.loaderClass.xml" />
-        <class name="DataSource" api="ig.DataSource.xml" />
-        <class name="ArrayDataSource" api="ig.ArrayDataSource.xml" parentName="DataSource" />
-        <class name="FunctionDataSource" api="ig.FunctionDataSource.xml" parentName="DataSource" />
-        <class name="HtmlTableDataSource" api="ig.HtmlTableDataSource.xml" parentName="DataSource" />
-        <class name="JSONDataSource" api="ig.JSONDataSource.xml" parentName="DataSource" />
-        <class name="JSONPDataSource" api="ig.JSONPDataSource.xml" parentName="DataSource" />
-        <class name="KnockoutDataSource" api="ig.KnockoutDataSource.xml" parentName="DataSource" />
-        <class name="MashupDataSource" api="ig.MashupDataSource.xml" parentName="DataSource" />
-        <class name="RemoteDataSource" api="ig.RemoteDataSource.xml" parentName="DataSource" />
-        <class name="RESTDataSource" api="ig.RestDataSource.xml" parentName="DataSource" />
-        <class name="TreeHierarchicalDataSource" api="ig.TreeHierarchicalDataSource.xml" parentName="DataSource" />
-        <class name="XmlDataSource" api="ig.XmlDataSource.xml" parentName="DataSource" />
-        <class name="OlapDataSource" api="ig.OlapXmlaDataSource.xml" />
-        <class name="Catalog" api="ig.Catalog.xml" parentName="OlapDataSource" />
-        <class name="Cube" api="ig.Cube.xml" parentName="OlapDataSource" />
-        <class name="Dimension" api="ig.Dimension.xml" parentName="OlapDataSource" />
-        <class name="Hierarchy" api="ig.Hierarchy.xml" parentName="OlapDataSource" />
-        <class name="Level" api="ig.Level.xml" parentName="OlapDataSource" />
-        <class name="Measure" api="ig.Measure.xml" parentName="OlapDataSource" />
-        <class name="MeasureGroup" api="ig.MeasureGroup.xml" parentName="OlapDataSource" />
-        <class name="MeasureList" api="ig.MeasureList.xml" parentName="OlapDataSource" />
-        <class name="OlapFlatDataSource" api="ig.OlapFlatDataSource.xml" parentName="OlapDataSource" />
-        <class name="OlapMetadataTreeItem" api="ig.OlapMetadataTreeItem.xml" parentName="OlapDataSource" />
-        <class name="OlapResult" api="ig.OlapResult.xml" parentName="OlapDataSource" />
-        <class name="OlapResultAxis" api="ig.OlapResultAxis.xml" parentName="OlapDataSource" />
-        <class name="OlapResultAxisMember" api="ig.OlapResultAxisMember.xml" parentName="OlapDataSource" />
-        <class name="OlapResultCell" api="ig.OlapResultCell.xml" parentName="OlapDataSource" />
-        <class name="OlapResultTuple" api="ig.OlapResultTuple.xml" parentName="OlapDataSource" />
-        <class name="OlapTableView" api="ig.OlapTableView.xml" parentName="OlapDataSource" />
-        <class name="OlapTableViewHeaderCell" api="ig.OlapTableViewHeaderCell.xml" parentName="OlapDataSource" />
-        <class name="OlapTableViewResultCell" api="ig.OlapTableViewResultCell.xml" parentName="OlapDataSource" />
-        <class name="GridExcelExporter" api="ig.GridExcelExporter.xml"/>
-    </classes>
+		<classes>
+				<class name="loader" api="loader.xml" />
+				<class name="loaderClass" api="loaderClass.xml" />
+				<class name="loader (Mobile)" api="mobile.loader.xml" />
+				<class name="loaderClass (Mobile)" api="mobile.loaderClass.xml" />
+				<class name="DataSource" api="ig.DataSource.xml" />
+				<class name="ArrayDataSource" api="ig.ArrayDataSource.xml" parentName="DataSource" />
+				<class name="FunctionDataSource" api="ig.FunctionDataSource.xml" parentName="DataSource" />
+				<class name="HtmlTableDataSource" api="ig.HtmlTableDataSource.xml" parentName="DataSource" />
+				<class name="JSONDataSource" api="ig.JSONDataSource.xml" parentName="DataSource" />
+				<class name="JSONPDataSource" api="ig.JSONPDataSource.xml" parentName="DataSource" />
+				<class name="KnockoutDataSource" api="ig.KnockoutDataSource.xml" parentName="DataSource" />
+				<class name="MashupDataSource" api="ig.MashupDataSource.xml" parentName="DataSource" />
+				<class name="RemoteDataSource" api="ig.RemoteDataSource.xml" parentName="DataSource" />
+				<class name="RESTDataSource" api="ig.RestDataSource.xml" parentName="DataSource" />
+				<class name="TreeHierarchicalDataSource" api="ig.TreeHierarchicalDataSource.xml" parentName="DataSource" />
+				<class name="XmlDataSource" api="ig.XmlDataSource.xml" parentName="DataSource" />
+				<class name="OlapDataSource" api="ig.OlapXmlaDataSource.xml" />
+				<class name="Catalog" api="ig.Catalog.xml" parentName="OlapDataSource" />
+				<class name="Cube" api="ig.Cube.xml" parentName="OlapDataSource" />
+				<class name="Dimension" api="ig.Dimension.xml" parentName="OlapDataSource" />
+				<class name="Hierarchy" api="ig.Hierarchy.xml" parentName="OlapDataSource" />
+				<class name="Level" api="ig.Level.xml" parentName="OlapDataSource" />
+				<class name="Measure" api="ig.Measure.xml" parentName="OlapDataSource" />
+				<class name="MeasureGroup" api="ig.MeasureGroup.xml" parentName="OlapDataSource" />
+				<class name="MeasureList" api="ig.MeasureList.xml" parentName="OlapDataSource" />
+				<class name="OlapFlatDataSource" api="ig.OlapFlatDataSource.xml" parentName="OlapDataSource" />
+				<class name="OlapMetadataTreeItem" api="ig.OlapMetadataTreeItem.xml" parentName="OlapDataSource" />
+				<class name="OlapResult" api="ig.OlapResult.xml" parentName="OlapDataSource" />
+				<class name="OlapResultAxis" api="ig.OlapResultAxis.xml" parentName="OlapDataSource" />
+				<class name="OlapResultAxisMember" api="ig.OlapResultAxisMember.xml" parentName="OlapDataSource" />
+				<class name="OlapResultCell" api="ig.OlapResultCell.xml" parentName="OlapDataSource" />
+				<class name="OlapResultTuple" api="ig.OlapResultTuple.xml" parentName="OlapDataSource" />
+				<class name="OlapTableView" api="ig.OlapTableView.xml" parentName="OlapDataSource" />
+				<class name="OlapTableViewHeaderCell" api="ig.OlapTableViewHeaderCell.xml" parentName="OlapDataSource" />
+				<class name="OlapTableViewResultCell" api="ig.OlapTableViewResultCell.xml" parentName="OlapDataSource" />
+				<class name="GridExcelExporter" api="ig.GridExcelExporter.xml"/>
+		</classes>
 </components>

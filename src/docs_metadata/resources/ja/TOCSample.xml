@@ -154,9 +154,14 @@
 		<HelpTOCNode Title="ui.igValidator" Url="ui.igValidator.html"></HelpTOCNode>
 		<HelpTOCNode Title="ui.igVideoPlayer" Url="ui.igVideoPlayer.html"></HelpTOCNode>
 		<HelpTOCNode Title="ui.igScroll" Url="ui.igScroll.html"></HelpTOCNode>
+	</HelpTOCNode>
+	<HelpTOCNode Title="Scheduling" Url="ui.igScheduler.html">
+		<HelpTOCNode Title="ui.igScheduler" Url="ui.igScheduler.html"></HelpTOCNode>
+	</HelpTOCNode>
+	<HelpTOCNode Title="Spreadsheet" Url="ui.igSpreadsheet.html">
 		<HelpTOCNode Title="ui.igSpreadsheet" Url="ui.igSpreadsheet.html"></HelpTOCNode>
 	</HelpTOCNode>
-		<HelpTOCNode Title="igExcel" Url="ig.excel.Workbook.html">
+		<HelpTOCNode Title="igExcel Engine" Url="ig.excel.Workbook.html">
 				<HelpTOCNode Title="ig.excel.AnyValueDataValidationRule" Url="ig.excel.AnyValueDataValidationRule.html" />
 				<HelpTOCNode Title="ig.excel.ArgumentExceptionExtension" Url="ig.excel.ArgumentExceptionExtension.html" />
 				<HelpTOCNode Title="ig.excel.ArgumentOutOfRangeExceptionExtension" Url="ig.excel.ArgumentOutOfRangeExceptionExtension.html" />
