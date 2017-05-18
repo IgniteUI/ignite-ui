@@ -48,7 +48,8 @@
                 deleteAppointmentDialogDeleteButtonLabel: "Изтриване",
                 deleteAppointmentDialogCancelButtonLabel: "Отказ",
                 appointmentDialogColorLabel: "Ресурс",
-                invalidIntervalErrorMessage: "Крайната дата предхожда началната дата."
+                invalidIntervalErrorMessage: "Крайната дата предхожда началната дата.",
+                dialogCloseButtonText: "Затваряне"
         	}
 	    };
     }

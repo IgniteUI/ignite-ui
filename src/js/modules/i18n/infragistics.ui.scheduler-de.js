@@ -48,7 +48,8 @@
                 deleteAppointmentDialogDeleteButtonLabel: "Löschen",
                 deleteAppointmentDialogCancelButtonLabel: "Abbrechen",
                 appointmentDialogResourceLabel: "Ressource",
-                invalidIntervalErrorMessage: "Das von Ihnen eingegebene Ende liegt vor dem Beginn."
+                invalidIntervalErrorMessage: "Das von Ihnen eingegebene Ende liegt vor dem Beginn.",
+                dialogCloseButtonText: "Close"
         	}
         };
     }

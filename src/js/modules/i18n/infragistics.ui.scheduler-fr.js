@@ -48,7 +48,8 @@
                 deleteAppointmentDialogDeleteButtonLabel: "Supprimer",
                 deleteAppointmentDialogCancelButtonLabel: "Annuler",
                 appointmentDialogResourceLabel: "Ressource",
-                invalidIntervalErrorMessage: "La date de fin entrée a lieu avant la date de début."
+                invalidIntervalErrorMessage: "La date de fin entrée a lieu avant la date de début.",
+                dialogCloseButtonText: "Close"
             }
         };
     }

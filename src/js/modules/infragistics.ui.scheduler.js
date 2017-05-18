@@ -1611,6 +1611,7 @@
 				    width: this._getDialogWidth(),
 				    position: this._getDialogPosition(),
 				    resizable: false,
+				    closeText: $.ig.SchedulerLocale.locale.dialogCloseButtonText,
 				    create: function () {
 				        $appointmentDialogForm.append($subjectLocationContainer);
 				        self._renderAppointmentDialogSubject($subjectLocationContainer);
@@ -1967,7 +1968,8 @@
 				    modal: true,
 				    width: this._getDialogWidth(),
 				    position: this._getDialogPosition(),
-				    resizable: false
+				    resizable: false,
+				    closeText: $.ig.SchedulerLocale.locale.dialogCloseButtonText
 				});
         },
         _initializeAppointmentDialogFieldsValidator: function (container) {
