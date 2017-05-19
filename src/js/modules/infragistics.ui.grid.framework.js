@@ -5413,7 +5413,7 @@
 				container - then container width should be recalculated - fix for bug 209777. */
 				/* M.H. 18 Nov 2015 Fix for bug 209777: When the columns have width
 				and grid's width option is not set the grid does not have a proper width. */
-				this._scrollWidthAddedToContainerWidth = (!!this.options.height); // if height is null then vertical scrollbar should not be rendered
+				this._scrollWidthAddedToContainerWidth = this.hasVerticalScrollbar(); // if height is null then vertical scrollbar should not be rendered
 				width = this._calculateContainerWidth(this._scrollWidthAddedToContainerWidth);
 				if (width > 0) {
 					if (rendered) {
