@@ -696,18 +696,18 @@
 						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
 						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
 					],
-					features: 
+					features:
 					[
 						{ name: "Summaries" }
 					]
 				});
 				var $el = $("#grid"),
-                    paddingHead = parseFloat($el.find(">thead>tr:first>th:last").css("padding-right")),
-                    paddingFoot = parseFloat($el.find(">tfoot>tr:first>td:last").css("padding-right")),
-                    paddingBody = parseFloat($el.find(">tbody>tr:first>td:last").css("padding-right"));
+					paddingHead = parseFloat($el.find(">thead>tr:first>th:last").css("padding-right")),
+					paddingFoot = parseFloat($el.find(">tfoot>tr:first>td:last").css("padding-right")),
+					paddingBody = parseFloat($el.find(">tbody>tr:first>td:last").css("padding-right"));
 				ok(paddingHead >= 17 &&
-                    paddingHead === paddingFoot &&
-                    paddingHead === paddingBody, "Test padding-right of the last cell");
+					paddingHead === paddingFoot &&
+					paddingHead === paddingBody, "Test padding-right of the last cell");
 			});
 			// test bug 231717: "&nbsp" string is rendered for empty numeric cells with template and format set
 			test("&nbsp string is rendered for empty numeric cells with template and format set", function () {
@@ -887,15 +887,15 @@
 						});
 
 						var northwindProductsJSON = [
-				{ "ID": 0, "Name": "Bread", "Description": "Whole grain bread", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "Category": { "ID": 0, "Name": "Food" } },
-				{ "ID": 1, "Name": "Milk", "Description": "Low fat milk", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "Category": { "ID": 1, "Name": "Beverages" } },
-				{ "ID": 2, "Name": "Vint Soda", "Description": "Americana Variety - Mix of 6 flavors", "DiscontinuedDate": null, "Rating": 3, "Price": "20.9", "Category": { "ID": 1, "Name": "Beverages" } },
-				{ "ID": 3, "Name": "Havina Cola", "Description": "The Original Key Lime Cola", "Rating": 3, "Price": "19.9", "Category": { "ID": 1, "Name": "Beverages" } },
-				{ "ID": 4, "Name": "Fruit Punch", "Description": "Mango flavor, 8.3 Ounce Cans (Pack of 24)","DiscontinuedDate": null, "Rating": 3, "Price": "22.99", "Category": { "ID": 1, "Name": "Beverages" } },
-				{ "ID": 5, "Name": "Cranberry Juice", "Description": "16-Ounce Plastic Bottles (Pack of 12)", "DiscontinuedDate": null, "Rating": 3, "Price": "22.8", "Category": { "ID": 1, "Name": "Beverages" }, },
-				{ "ID": 6, "Name": "Pink Lemonade", "Description": "36 Ounce Cans (Pack of 3)", "DiscontinuedDate": null, "Rating": 3, "Price": "18.8", "Category": { "ID": 1, "Name": "Beverages" }, },
-				{ "ID": 7, "Name": "DVD Player", "Description": "1080P Upconversion DVD Player", "DiscontinuedDate": null, "Rating": 3, "Price": "35.88", "Category": { "ID": 2, "Name": "Electronics" } },
-				{ "ID": 8, "Name": "LCD HDTV", "Description": "42 inch 1080p LCD with Built-in Blu-ray Disc Player", "DiscontinuedDate": null, "Rating": 3, "Price": "1088.8", "Category": { "ID": 2, "Name": "Electronics" } }
+							{ "ID": 0, "Name": "Bread", "Description": "Whole grain bread", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "Category": { "ID": 0, "Name": "Food" } },
+							{ "ID": 1, "Name": "Milk", "Description": "Low fat milk", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "Category": { "ID": 1, "Name": "Beverages" } },
+							{ "ID": 2, "Name": "Vint Soda", "Description": "Americana Variety - Mix of 6 flavors", "DiscontinuedDate": null, "Rating": 3, "Price": "20.9", "Category": { "ID": 1, "Name": "Beverages" } },
+							{ "ID": 3, "Name": "Havina Cola", "Description": "The Original Key Lime Cola", "Rating": 3, "Price": "19.9", "Category": { "ID": 1, "Name": "Beverages" } },
+							{ "ID": 4, "Name": "Fruit Punch", "Description": "Mango flavor, 8.3 Ounce Cans (Pack of 24)", "DiscontinuedDate": null, "Rating": 3, "Price": "22.99", "Category": { "ID": 1, "Name": "Beverages" } },
+							{ "ID": 5, "Name": "Cranberry Juice", "Description": "16-Ounce Plastic Bottles (Pack of 12)", "DiscontinuedDate": null, "Rating": 3, "Price": "22.8", "Category": { "ID": 1, "Name": "Beverages" }, },
+							{ "ID": 6, "Name": "Pink Lemonade", "Description": "36 Ounce Cans (Pack of 3)", "DiscontinuedDate": null, "Rating": 3, "Price": "18.8", "Category": { "ID": 1, "Name": "Beverages" }, },
+							{ "ID": 7, "Name": "DVD Player", "Description": "1080P Upconversion DVD Player", "DiscontinuedDate": null, "Rating": 3, "Price": "35.88", "Category": { "ID": 2, "Name": "Electronics" } },
+							{ "ID": 8, "Name": "LCD HDTV", "Description": "42 inch 1080p LCD with Built-in Blu-ray Disc Player", "DiscontinuedDate": null, "Rating": 3, "Price": "1088.8", "Category": { "ID": 2, "Name": "Electronics" } }
 						];
 						$("#mappedGrid").igGrid({
 							columns: [
@@ -2933,7 +2933,7 @@
 					[4, 5]
 				]);
 				$("#grid-mrl").igGrid("destroy");
-				
+
 				// some indexes applied - the remaining should be assigned values in order of browser tab sequence
 				initMRLGrid(sourceData, [
 					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
@@ -4112,22 +4112,22 @@
 
 			//bug 230855
 			test("Test getElementInfo when grid is virtualized.", function () {
-					var data = [];
+				var data = [];
 				for (var i = 0; i < 500; i++) {
 					data.push({ ProductID: i * 2, Name: "Name " + i });
-					}
-					var options = {
-						width: '1000px',
-						height: '800px',
-						dataSource: data,
-						primaryKey: 'ProductID',
-						virtualization: true,
-						virtualizationMode: 'continuous',
-						columns: [
-							{ headerText: 'ProductID (PrimaryKey)', key: 'ProductID', dataType: 'number', width: '200px' },
-							{ headerText: 'Name', key: 'Name', dataType: 'string', width: '300px' },
-						],
-					};
+				}
+				var options = {
+					width: '1000px',
+					height: '800px',
+					dataSource: data,
+					primaryKey: 'ProductID',
+					virtualization: true,
+					virtualizationMode: 'continuous',
+					columns: [
+						{ headerText: 'ProductID (PrimaryKey)', key: 'ProductID', dataType: 'number', width: '200px' },
+						{ headerText: 'Name', key: 'Name', dataType: 'string', width: '300px' },
+					],
+				};
 
 				stop();
 				$("#grid-bug-automation").igGrid(options);
@@ -4211,58 +4211,58 @@
 
 			});
 
-            // Bug 232103
+			// Bug 232103
 			test("Horizontal scrollbar appears when virtualizationMode is 'fixed'", function () {
-			    var grid = $("<table id='grid_232103'></table>").appendTo($("#testbed"));
-			    var data = [];
-			    for (var i = 0; i < 500; i++) {
-			        data.push({ ProductID: i * 2, Name: "Name " + i, ProductNumber: i * 3, MakeFlag: i % 2 == 0 });
-			    }
-			    var options = {
-			        autoGenerateColumns: false,
-			        renderCheckboxes: true,
-			        width: "100%",
-			        height: "400px",
-			        rowVirtualization: true,
-			        virtualizationMode: "fixed",
-			        avgRowHeight: "20px",
-			        columns: [
-                        { headerText: "Product ID", key: "ProductID", dataType: "number", width: "15%" },
-                        { headerText: "Name", key: "Name", dataType: "string", width: "40%" },
-                        { headerText: "Product Number", key: "ProductNumber", dataType: "number", width: "30%" },
-                        { headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "15%" },
-			        ],
-			        dataSource: data
-			    };
+				var grid = $("<table id='grid_232103'></table>").appendTo($("#testbed"));
+				var data = [];
+				for (var i = 0; i < 500; i++) {
+					data.push({ ProductID: i * 2, Name: "Name " + i, ProductNumber: i * 3, MakeFlag: i % 2 == 0 });
+				}
+				var options = {
+					autoGenerateColumns: false,
+					renderCheckboxes: true,
+					width: "100%",
+					height: "400px",
+					rowVirtualization: true,
+					virtualizationMode: "fixed",
+					avgRowHeight: "20px",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "15%" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "40%" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "number", width: "30%" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "15%" },
+					],
+					dataSource: data
+				};
 
-			    grid.igGrid(options);
-			    equal($("#grid_232103_hscroller_container").is(":visible"), false, "Horizontal scrollbar should not be rendered");
+				grid.igGrid(options);
+				equal($("#grid_232103_hscroller_container").is(":visible"), false, "Horizontal scrollbar should not be rendered");
 			});
 
 			//bug 233927
 			test("Test autosizing of columns for initially hidden columns.", function () {
 				var grid = $("<table id='grid_233927'></table>").appendTo($("#testbed"));
-			    var data = [];
-			    for (var i = 0; i < 10; i++) {
-			        data.push({ ProductID: i * 2, Name: "Looooooooong Name " + i, ProductNumber: i * 3, MakeFlag: i % 2 == 0 });
-			    }
-			    var options = {
-			        autoGenerateColumns: false,
+				var data = [];
+				for (var i = 0; i < 10; i++) {
+					data.push({ ProductID: i * 2, Name: "Looooooooong Name " + i, ProductNumber: i * 3, MakeFlag: i % 2 == 0 });
+				}
+				var options = {
+					autoGenerateColumns: false,
 					autofitLastColumn: false,
-			        renderCheckboxes: true,
-			        width: "100%",
-			        height: "400px",
-			        avgRowHeight: "20px",
-			        columns: [
-                        { headerText: "Product ID", key: "ProductID", dataType: "number", width: "*" },
-                        { headerText: "Name", key: "Name", dataType: "string", width: "*", hidden: true },
-                        { headerText: "Product Number", key: "ProductNumber", dataType: "number", width: "*" },
-                        { headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "*" },
-			        ],
-			        dataSource: data
-			    };
+					renderCheckboxes: true,
+					width: "100%",
+					height: "400px",
+					avgRowHeight: "20px",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "*" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "*", hidden: true },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "number", width: "*" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "*" },
+					],
+					dataSource: data
+				};
 
-			    grid.igGrid(options);
+				grid.igGrid(options);
 
 				$("#grid_233927").igGrid("showColumn", "Name");
 
@@ -4273,8 +4273,168 @@
 					var colGroup = $("#grid_233927").find("colgroup > col:eq(1)");
 					ok(colGroup.width() > 100, "Width should be recalculated after column is shown.");
 				}, 400);
+			});
 
-
+			// bug 237292 and others
+			test("Ensure header height remains the same when features add icons to it", 7, function () {
+				var baseline, grid = $("<table></table>").attr("id", "height_check").appendTo($("#testbed")),
+					ds = [
+						{ "ProductID": 1, "UnitsInStock": 0, "ProductDescription": "Laptop", "UnitPrice": "$ 1000", "Seller": "Petko" },
+						{ "ProductID": 2, "UnitsInStock": 15, "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "Seller": "Petko" },
+						{ "ProductID": 3, "UnitsInStock": 43, "ProductDescription": "Beer", "UnitPrice": "$ 1000", "Seller": "Todor" },
+						{ "ProductID": 4, "UnitsInStock": 32, "ProductDescription": "mobile phone", "UnitPrice": "$ 1000", "Seller": "Petko" },
+						{ "ProductID": 5, "UnitsInStock": 65, "ProductDescription": "trainers", "UnitPrice": "$ 1000", "Seller": "Todor" }
+					];
+				// check height without w/h
+				grid.igGrid({
+					primaryKey: "ProductID",
+					autoGenerateColumns: false,
+					columns: [
+						{ key: "ProductID", headerText: " ", dataType: "number", width: "20%" },
+						{ key: "UnitsInStock", headerText: "Stock", dataType: "number", width: "20%" },
+						{ key: "ProductDescription", headerText: "Description", dataType: "string", width: "20%" },
+						{ key: "UnitPrice", headerText: "Price", dataType: "string", width: "20%" },
+						{ key: "Seller", headerText: "Seller", dataType: "string", width: "20%" },
+					],
+					dataSource: ds
+				});
+				baseline = grid.igGrid("headersTable").children("thead").outerHeight();
+				grid.igGrid("destroy");
+				// check height with w/h
+				grid.igGrid({
+					primaryKey: "ProductID",
+					width: "500px",
+					height: "200px",
+					autoGenerateColumns: false,
+					columns: [
+						{ key: "ProductID", headerText: " ", dataType: "number", width: "20%" },
+						{ key: "UnitsInStock", headerText: "Stock", dataType: "number", width: "20%" },
+						{ key: "ProductDescription", headerText: "Description", dataType: "string", width: "20%" },
+						{ key: "UnitPrice", headerText: "Price", dataType: "string", width: "20%" },
+						{ key: "Seller", headerText: "Seller", dataType: "string", width: "20%" },
+					],
+					dataSource: ds
+				});
+				ok(Math.abs(grid.igGrid("headersTable").children("thead").outerHeight() - baseline) < 4,
+					"Header height remains somewhat similar for grids with scroll container");
+				grid.igGrid("destroy");
+				// check height with virtualization
+				grid.igGrid({
+					primaryKey: "ProductID",
+					width: "500px",
+					height: "200px",
+					virtualization: true,
+					virtualizationMode: "continuous",
+					autoGenerateColumns: false,
+					columns: [
+						{ key: "ProductID", headerText: "ID", dataType: "number", width: "20%" },
+						{ key: "UnitsInStock", headerText: "Stock", dataType: "number", width: "20%" },
+						{ key: "ProductDescription", headerText: "Description", dataType: "string", width: "20%" },
+						{ key: "UnitPrice", headerText: "Price", dataType: "string", width: "20%" },
+						{ key: "Seller", headerText: "Seller", dataType: "string", width: "20%" },
+					],
+					dataSource: ds
+				});
+				ok(Math.abs(grid.igGrid("headersTable").children("thead").outerHeight() - baseline) < 4,
+					"Header height remains somewhat similar for grids with continuous virtualization.");
+				grid.igGrid("destroy");
+				// check height with sorting
+				grid.igGrid({
+					primaryKey: "ProductID",
+					width: "500px",
+					height: "200px",
+					autoGenerateColumns: false,
+					columns: [
+						{ key: "ProductID", headerText: " ", dataType: "number", width: "20%" },
+						{ key: "UnitsInStock", headerText: "Stock", dataType: "number", width: "20%" },
+						{ key: "ProductDescription", headerText: "Description", dataType: "string", width: "20%" },
+						{ key: "UnitPrice", headerText: "Price", dataType: "string", width: "20%" },
+						{ key: "Seller", headerText: "Seller", dataType: "string", width: "20%" },
+					],
+					dataSource: ds,
+					features: [{ name: "Sorting" }]
+				});
+				// sort a column
+				grid.igGridSorting("sortColumn", "UnitsInStock", "asc");
+				ok(Math.abs(grid.igGrid("headersTable").children("thead").outerHeight() - baseline) < 4,
+					"Header height remains somewhat similar for grids with sorted column.");
+				grid.igGrid("destroy");
+				// check height with hiding
+				grid.igGrid({
+					primaryKey: "ProductID",
+					width: "500px",
+					height: "200px",
+					autoGenerateColumns: false,
+					columns: [
+						{ key: "ProductID", headerText: " ", dataType: "number", width: "20%" },
+						{ key: "UnitsInStock", headerText: "Stock", dataType: "number", width: "20%" },
+						{ key: "ProductDescription", headerText: "Description", dataType: "string", width: "20%" },
+						{ key: "UnitPrice", headerText: "Price", dataType: "string", width: "20%" },
+						{ key: "Seller", headerText: "Seller", dataType: "string", width: "20%" },
+					],
+					dataSource: ds,
+					features: [{ name: "Hiding" }]
+				});
+				ok(Math.abs(grid.igGrid("headersTable").children("thead").outerHeight() - baseline) < 4,
+					"Header height remains somewhat similar for grids with hiding enabled.");
+				grid.igGrid("destroy");
+				// check height with summaries
+				grid.igGrid({
+					primaryKey: "ProductID",
+					width: "500px",
+					height: "200px",
+					autoGenerateColumns: false,
+					columns: [
+						{ key: "ProductID", headerText: " ", dataType: "number", width: "20%" },
+						{ key: "UnitsInStock", headerText: "Stock", dataType: "number", width: "20%" },
+						{ key: "ProductDescription", headerText: "Description", dataType: "string", width: "20%" },
+						{ key: "UnitPrice", headerText: "Price", dataType: "string", width: "20%" },
+						{ key: "Seller", headerText: "Seller", dataType: "string", width: "20%" },
+					],
+					dataSource: ds,
+					features: [{ name: "Summaries" }]
+				});
+				ok(Math.abs(grid.igGrid("headersTable").children("thead").outerHeight() - baseline) < 4,
+					"Header height remains somewhat similar for grids with summaries enabled.");
+				grid.igGrid("destroy");
+				// check height with column moving
+				grid.igGrid({
+					primaryKey: "ProductID",
+					width: "500px",
+					height: "200px",
+					autoGenerateColumns: false,
+					columns: [
+						{ key: "ProductID", headerText: " ", dataType: "number", width: "20%" },
+						{ key: "UnitsInStock", headerText: "Stock", dataType: "number", width: "20%" },
+						{ key: "ProductDescription", headerText: "Description", dataType: "string", width: "20%" },
+						{ key: "UnitPrice", headerText: "Price", dataType: "string", width: "20%" },
+						{ key: "Seller", headerText: "Seller", dataType: "string", width: "20%" },
+					],
+					dataSource: ds,
+					features: [{ name: "ColumnMoving" }]
+				});
+				ok(Math.abs(grid.igGrid("headersTable").children("thead").outerHeight() - baseline) < 4,
+					"Header height remains somewhat similar for grids with column moving enabled.");
+				grid.igGrid("destroy");
+				// check height with column moving & hiding > feature chooser enabled
+				grid.igGrid({
+					primaryKey: "ProductID",
+					width: "500px",
+					height: "200px",
+					autoGenerateColumns: false,
+					columns: [
+						{ key: "ProductID", headerText: " ", dataType: "number", width: "20%" },
+						{ key: "UnitsInStock", headerText: "Stock", dataType: "number", width: "20%" },
+						{ key: "ProductDescription", headerText: "Description", dataType: "string", width: "20%" },
+						{ key: "UnitPrice", headerText: "Price", dataType: "string", width: "20%" },
+						{ key: "Seller", headerText: "Seller", dataType: "string", width: "20%" },
+					],
+					dataSource: ds,
+					features: [{ name: "Summaries" }, { name: "Hiding" }]
+				});
+				ok(Math.abs(grid.igGrid("headersTable").children("thead").outerHeight() - baseline) < 4,
+					"Header height remains somewhat similar for grids with feature chooser enabled.");
+				grid.igGrid("destroy").remove();
 			});
 		});
 	</script>
@@ -4292,7 +4452,7 @@
 		<table id="northwindGrid1"></table>
 		<table id="northwindGrid2"></table>
 		<table id="northwindGrid3"></table>
-        <table id="northwindGrid4"></table>
+		<table id="northwindGrid4"></table>
 		<table id="mappedGrid"></table>
 		<table id="TestGrid"></table>
 		<br />
