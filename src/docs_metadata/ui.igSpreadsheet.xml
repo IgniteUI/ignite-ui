@@ -5,7 +5,7 @@
       <description><![CDATA[
         <p>The igSpreadsheet control allows visualization of spreadsheet data, represented by the data model supported by the Infragistics Javascript Excel Library comprising of Workbooks, Worksheets, Cells, Formulas and more.</p>
       ]]></description>
-      <screenshot src="images/EN/igSpreadsheet.png" />
+      <screenshot src="images/igSpreadsheet.png" />
       <codeSamples>
 				<![CDATA[ 
 				<!DOCTYPE html>
