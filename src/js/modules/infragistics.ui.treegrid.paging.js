@@ -560,11 +560,14 @@
 			this._trigger(this.events.contextRowRendered, null, eArgs);
 		},
 		_rowAdded: function (row) {
+			/* M.H. 19 May 2017 Fix for bug 237420: When trying to add a row In TreeGrid and Paging is enabled JavaScript error is thrown */
+			if (!row || $.type(row) === "string") {
+				return;
+			}
 			var isChildRow = parseInt(row.attr("aria-level")) > 0,
 				id, index, pageSize, targetPage;
 			/* P.Zh. 9 May 2016 Fix for bug 219040: When autoCommit is false and paging is enabled adding a child throws an error.*/
-			if (!row ||
-				this.options.type === "remote" ||
+			if (this.options.type === "remote" ||
 				(this.options.mode !== "allLevels" && isChildRow) ||
 					!this.grid.options.autoCommit) {
 				return;

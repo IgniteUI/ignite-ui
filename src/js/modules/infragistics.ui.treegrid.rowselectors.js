@@ -176,9 +176,13 @@
 		_rowAdded: function (row) {
 			var parents, directParent, t, lt;
 			$.ui.igGridRowSelectors.prototype._rowAdded.apply(this, arguments);
+			/* M.H. 19 May 2017 Fix for bug 237420: When trying to add a row In TreeGrid and Paging is enabled JavaScript error is thrown */
+			if (!row || $.type(row) === "string") {
+				return;
+			}
 			if (this.options.rowSelectorNumberingMode  === "sequential") {
 				this._reapplyNumbering({ row: row });
-			} else if (row) {
+			} else {
 				parents = this.grid.dataSource.getParentRowsForRow(row.data("id"));
 				if (parents.length > 1) {
 					// make sure that a child is being added
