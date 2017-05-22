@@ -624,7 +624,7 @@
 						equal(getRowSelectorIndex($trs.eq(1)), 1, "Test row index of first data row");
 						//start scrolling until bottom
 						var intertval = setInterval(function () {
-							var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 }, isSimulated: true });
+							var evt = jQuery.Event("wheel", { originalEvent: { deltaX: 0, deltaY: 1 }, isSimulated: true });
 							$("#grid_displayContainer").trigger(evt);
 						}, 1);
 						setTimeout(function () {
