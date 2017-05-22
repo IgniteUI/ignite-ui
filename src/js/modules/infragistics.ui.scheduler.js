@@ -26,16 +26,13 @@
 * infragistics.dv_jquerydom.js
 * infragistics.datasource.js
 * infragistics.scheduler.core.js
-* infragistics.ui.scheduler.js
+* infragistics.ui.scheduler.core.js
+* infragistics.ui.shared.js
 * infragistics.ui.popover.js
 * infragistics.ui.validator.js
-* infragistics.ui.editors.js
 * infragistics.ui.notifier.js
-* infragistics.ui.shared.js
-* infragistics.ui.toolbarbutton.js
-* infragistics.ui.splitbutton.js
-* infragistics.ui.colorpicker.js
-* infragistics.ui.colorpickersplitbutton.js
+* infragistics.ui.editors.js
+* infragistics.ui.combo.js
 *
 * Example to use:
 *	<script type="text/javascript">
