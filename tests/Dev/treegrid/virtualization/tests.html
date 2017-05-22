@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8" />
@@ -354,6 +354,7 @@
 			});
 
 			//217501
+			/*
 			test("Test scrolling the grid when the height of the rows of the next chunk is bigger than the previous", function () {
 				stop();
 				var generatedData = [];
@@ -365,7 +366,7 @@
 						generatedData.push({ "employeeID": i * 1000 + (limit + i + j), "PID": i, "firstName": "Andrew" + i + (i !== 99 ? '' : '<br /> new line'), "lastName": "Fuller" + i, "reportsTo": i })
 					}
 				}
-
+			
 				createTreeGrid({
 					dataSource: generatedData,
 					width: "700px",
@@ -373,24 +374,23 @@
 					primaryKey: "employeeID",
 					foreignKey: "PID",
 					columns: [
-				  { headerText: "Employee ID", key: "employeeID", width: "40%", dataType: "number" },
-				  { headerText: "First Name", key: "firstName", width: "20%", dataType: "string" },
-				  { headerText: "Last Name", key: "lastName", width: "20%", dataType: "string" },
-				  { headerText: "Reports To", key: "reportsTo", width: "20%", dataType: "number" }
+						{ headerText: "Employee ID", key: "employeeID", width: "40%", dataType: "number" },
+						{ headerText: "First Name", key: "firstName", width: "20%", dataType: "string" },
+						{ headerText: "Last Name", key: "lastName", width: "20%", dataType: "string" },
+						{ headerText: "Reports To", key: "reportsTo", width: "20%", dataType: "number" }
 					],
 					virtualization: true,
 					virtualizationMode: "continuous"
 				}, false, false, 50);
-
+			
 				$("#treegrid").igTreeGrid("virtualScrollTo", 10000);
 				stop();
 				//wait to scroll to bottom
 				setTimeout(function () {
 					$("#treegrid").igTreeGrid("toggleRow", 99, function () { });
-
 					setTimeout(function () {
 						start();
-
+			
 						var currScrollTop = $("#treegrid_scrollContainer").scrollTop();
 						var errorCount = 0;
 						try {
@@ -406,7 +406,7 @@
 					}, 100);
 				}, 500);
 			});
-
+			*/
 			//bug #220137
 			test("test expanding a column in virtual treegrid retains the focus to the indicator", function () {
 				stop();

@@ -1160,7 +1160,8 @@
 			}
 		});
 		test("Test hiding and showing a column when caption is enabled", function () {
-			var cols = [
+			var captionHtml = "<span>Caption test</span>",
+				cols = [
 			{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "100px" },
 			{ headerText: "Product Name", key: "Name", dataType: "string", width: "100px" },
 			{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "100px" },
@@ -1176,9 +1177,10 @@
 			$('<table id="gridCaption"></table>').appendTo(document.body);
 			$("#gridCaption").igGrid(
 				{
+					caption: captionHtml,
 					autoGenerateColumns: false,
 					//width: "500px",
-					//height: "500px",
+					height: "400px",
 					primaryKey: "ProductID",
 					columns: cols,
 					dataSource: data,
@@ -1191,14 +1193,14 @@
 
 			$("#gridCaption").igGridResizing("resize", "Name", 400);
 
-			equal($("#gridCaption_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-			equal($("#gridCaption_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+			equal($("#gridCaption_container").children().first().attr("id"), "gridCaption_caption", "First child of the grid container should be caption");
+			equal($("#gridCaption_caption").outerWidth(), $("#gridCaption_container").outerWidth(), "The caption and the grid do not have the same width.");
 			equal($("#gridCaption_caption").outerWidth(), 700, "The grid does not have the same width.");
 			equal($("#gridCaption_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 
 			$("#gridCaption").igGridResizing("resize", "Name", 50);
 
-			equal($("#gridCaption_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+			equal($("#gridCaption_caption").outerWidth(), $("#gridCaption_container").outerWidth(), "The caption and the grid do not have the same width.");
 			equal($("#gridCaption_caption").outerWidth(), 350, "The grid does not have the same width.");
 			equal($("#gridCaption_container").outerHeight(), 400, "The grid does not have the correct height.");
 		});

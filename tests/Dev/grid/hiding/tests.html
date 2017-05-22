@@ -1074,10 +1074,11 @@
 		}
 	});
 	test("Test hiding and showing a column when caption is enabled", function () {
-		var table = $("<table id='grid'></table>");
+		var table = $("<table id='grid'></table>"), captionHtml = "Test caption";
 		table.appendTo("body");
 		$(table).igGrid({
 			autoCommit: true,
+			caption: captionHtml,
 			dataSource: [
 				{ "id": 1, "Name": "John Smith", "Age": 45 },
 				{ "id": 2, "Name": "Mary Johnson", "Age": 32 },
@@ -1095,20 +1096,23 @@
 				{ name: "Hiding" }
 			]
 		});
-
 		$("#grid").igGridHiding("hideColumn", "Name");
+		stop();
+		setTimeout(function () {
+			equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
+			equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+			equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
+			equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+			equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
 
-		equal($("#grid_container").children().first().attr("id"), "grid_caption", "First child of the grid container should be caption");
-		equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-		equal($("#grid_caption").outerWidth(), 400, "The grid does not have the same width.");
-		equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
-		equal($("#grid_caption").html(), captionHtml, "Test caption when option fixedHeaders is false");
-
-		$("#grid").igGridHiding("showColumn", "Name");
-
-		equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
-		equal($("#grid_caption").outerWidth(), 600, "The grid does not have the same width.");
-		equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+			$("#grid").igGridHiding("showColumn", "Name");
+		}, 10);
+		setTimeout(function () {
+			start();
+			equal($("#grid_caption").outerWidth(), $("#grid_container").outerWidth(), "The caption and the grid do not have the same width.");
+			equal($("#grid_caption").outerWidth(), 600, "The grid does not have the same width.");
+			equal($("#grid_container").outerHeight(), 400, "The grid does not have the correct height.");
+		}, 50);
 	});
 	</script>
 </head>

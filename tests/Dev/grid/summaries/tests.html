@@ -98,18 +98,15 @@
 				var d, id = "grid_bugfixing", $grid, dr, $lastEditingCell;
 				$grid = $('#' + id);
 				$grid.find('>tbody>tr[data-id=0]>td:first').click();
+				ok($grid.igGridUpdating('isEditing'), "Test whether grid is in editing mode");
 				dr = $grid.data("igGrid").dataSource.data()[1];
-				console.log(typeof $grid.data("igGrid"));
 				dr["UnitsInStock"] = "test1";
 				$grid.igGridUpdating('updateRow', 1, dr);
-				ok($grid.igGridUpdating('isEditing'), "Test whether grid is in editing mode");
+				$grid.find('>tbody>tr[data-id=0]>td:first').click();
 				$lastEditingCell = $grid.find('td.ui-iggrid-editingcell').last();
 				ok($lastEditingCell.length && $lastEditingCell.parent().attr('data-id') == 0,
 								"Test cell in edit mode");
-
-
 			});
-
 			//T.B. test bug #219899 - igGrid Summaries do not function properly when initialized on a widget element that is initially detached from the document
 			test("Test bug #219899", function () {
 				var div = $("<div><table id='gridSummaries'></table><div>");
