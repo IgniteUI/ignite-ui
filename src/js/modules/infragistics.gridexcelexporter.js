@@ -12,6 +12,7 @@
  *  jquery.ui.core.js
  *  jquery.ui.widget.js
  *  FileSaver.js
+ *  Intl.js
  *  infragistics.ui.grid.framework.js
  *  infragistics.ui.grid.columnfixing.js
  *  infragistics.ui.grid.filtering.js
@@ -19,7 +20,9 @@
  *  infragistics.ui.grid.paging.js
  *  infragistics.ui.grid.sorting.js
  *  infragistics.ui.grid.summaries.js
- *  infragistics.excel.js
+ *  infragistics.excel_core.js
+ *  infragistics.excel_functions.js
+ *  infragistics.excel_openxml.js
  */
 
 /*global Class, saveAs */

@@ -9,6 +9,7 @@
 * jquery-1.9.1.js
 * jquery.ui.core.js
 * jquery.ui.widget.js
+* Intl.js
 * infragistics.templating.js
 * infragistics.util.js
 * infragistics.util.jquery.js
