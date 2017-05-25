@@ -141,6 +141,28 @@
             element.trigger(keyDown);
             element.trigger(keyUp);
         }
+
+        function emulateMouseActions(element, event) {
+            var mouseEvent;
+
+            switch (event) {
+                case "mouseenter":
+                    mouseEvent = jQuery.Event("mouseenter");
+                    break;
+                case "mouseleave":
+                    mouseEvent = jQuery.Event("mouseleave");
+                    break;
+                case "mouseup":
+                    mouseEvent = jQuery.Event("mousedown");
+                    break;
+                case "mousedown":
+                    mouseEvent = jQuery.Event("mouseup");
+                    break;
+            }
+
+            $(element).trigger(mouseEvent);
+        }
+
         monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 		//  Total number of appointments that will be generated
 		var appointmentCount = 100;
@@ -520,76 +542,6 @@
 				    dataSource: scheduleListDataSource,
 				});
 
-				$("#events").igScheduler({
-				    height: "800px",
-				    width: "1400px",
-				    views: ["month", "agenda"],
-				    viewMode: "monthView",
-				    dataSource: scheduleListDataSource,
-				    selectedDate: new Date(2017, 3, 15),
-				    agendaViewSettings: {
-				        // dateRangeInterval: 3
-				    },
-				    monthViewSettings: {
-				        isAgendaVisible: true, //monthViewAgendaVisibility: "collapsed",
-				        //agendaVisibilityType: "allAppointments", //monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
-				        //viewSplitOrientation: "vertical", //viewSplitOrientation: "horizontal",
-				        //isHorizontalSeparatorVisibile: false, //monthViewHorizontalSeparatorVisibility: "collapsed",
-				        isVerticalSeparatorVisibile: true, //monthViewVerticalSeparatorVisibility: "collapsed",
-				        //isWeekdayVisisble: false, //monthViewDayOfWeekHeaderVisibility: "collapsed",
-				        isWeekNumberVisible: true, //monthViewWeekNumberVisibility: "collapsed",
-				        showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
-				        showNextMonthDays: true //monthViewTrai
-				    },
-				    viewChanging: function () {
-
-				    },
-				    dayClicked: function () {
-				        dayClicked++;
-				    },
-				    appointmentDialogOpening: function (evt, ui) {
-				        //console.log("appointment dialog opening, is appointment new :" + ui.isAppointmentNew);
-				        //return false;
-				    },
-				    appointmentDialogOpened: function (evt, ui) {
-				        //console.log("appointment dialog opened, is appointment new :" + ui.isAppointmentNew);
-				    },
-				    appointmentDialogClosing: function (evt, ui) {
-				        //console.log("appointment dialog closing, is appointment new :" + ui.isAppointmentNew);
-				        //return false;
-				    },
-				    appointmentDialogClosed: function (evt, ui) {
-				        //console.log("appointment dialog closed, is appointment new :" + ui.isAppointmentNew);
-				    },
-				    appointmentCreating: function (evt, ui) {
-				        //console.log("appointment creating");
-				        //console.log(ui.appointment);
-				        //return false;
-				    },
-				    appointmentCreated: function (evt, ui) {
-				        //console.log("appointment created");
-				        //console.log(ui.appointment);
-				    },
-				    appointmentDeleting: function (evt, ui) {
-				        //console.log("appointment deleting");
-				        //console.log(ui.appointment);
-				        //return false;
-				    },
-				    appointmentDeleted: function (evt, ui) {
-				        //console.log("appointment deleted");
-				        //console.log(ui.appointmentId);
-				    },
-				    appointmentEditing: function (evt, ui) {
-				        //console.log("appointment editing");
-				        //console.log(ui.appointment);
-				        //console.log(ui.newAppointment);
-				    },
-				    appointmentEdited: function (evt, ui) {
-				        //console.log("appointment edited");
-				        //console.log(ui.appointment);
-				    }
-				});
-
 				$("#monthView").igScheduler({
 				    height: "800px",
 				    width: "1700px",
@@ -740,7 +692,7 @@
 			});
 
 			var testId = 'Switch months';
-			test(testId, 141, function () {
+			test(testId, 192, function () {
 			    var $sched = $("#scheduler");
 			    testRendering($sched.igScheduler("option", "viewMode"), true, $sched);
 			    var today = new Date(2017, 3, 15);
@@ -856,6 +808,36 @@
 			        $sched.data().igScheduler.deleteAppointment(app);
 			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, initialDataLength, "Corresnponding number of rows in the data");
                 }
+
+			});
+
+			var testId = 'Rendering create appointment dialog';
+			test(testId, 10, function () {
+			    var $sched = $("#scheduler");
+
+			    $sched.data().igScheduler._onDayClicked(undefined, { clickedDate: $sched.igScheduler("option", "selectedDate") });
+			    var dayPopover = $sched.data().igScheduler._options.$dayPopover,
+                    dayPopoverContent = $sched.data().igScheduler._options.$dayPopoverContent,
+                    dayPopoverCreateButton = $sched.data().igScheduler._options.$dayPopoverCreateButton,
+                    css = $sched.data().igScheduler.css;
+
+			    equal(dayPopover.data().igPopover !== undefined, true, "igPopover is initialized");
+			    equal(dayPopover.data().igPopover.options.contentTemplate.hasClass(css.dayPopoverContent), true, "igPopover template is there");
+			    equal(dayPopover.data().igPopover.options.headerTemplate.title, $.ig.SchedulerLocale.locale.dayPopoverTitle, "igPopover header teamplte title is correct");
+
+			    equal(dayPopoverCreateButton.data().igButton !== undefined, true, "igButton is initialized");
+			    equal(dayPopoverCreateButton.hasClass(css.dayPopoverCreateButton), true, "dayPopoverCreateButton class is applied to igButton");
+			    equal(dayPopoverCreateButton.data().igButton.options.labelText === $.ig.SchedulerLocale.locale.appointmentDialogCreateAppointmentButtonLabel, true, "igButton label text is correct");
+
+			    $(dayPopoverCreateButton).click();
+			    dayPopover.igPopover("hide");
+
+			    var appointmentDialog = $sched.data().igScheduler._options.$appointmentDialog;
+
+			    equal(appointmentDialog.data().dialog !== undefined, true, "dialog is initialized");
+			    equal(appointmentDialog.data().dialog.options.position.at, $sched.data().igScheduler._getDialogPosition().at, "dialog is positioned properly");
+			    equal(appointmentDialog.data().dialog.options.position.my, $sched.data().igScheduler._getDialogPosition().my, "dialog is positioned properly");
+			    equal(dayPopoverCreateButton.data().igButton.options.labelText === $.ig.SchedulerLocale.locale.appointmentDialogCreateAppointmentButtonLabel, true, "igButton label text is correct");
 
 			});
 
