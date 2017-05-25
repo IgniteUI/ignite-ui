@@ -1252,7 +1252,7 @@
                     break;
             }
         },
-        _changeTimePeriod: function (delta) {
+        _changeTimePeriod: function (event, delta) {
             var newDate, startAgendaRangeDate, agendaRange, noCancel;
 
             if (this._options.$scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
@@ -1313,8 +1313,8 @@
             	self._selectDate(new Date());
             });
 
-            this._options.$previousButton.on("click", function () {
-            	self._changeTimePeriod(-1);
+            this._options.$previousButton.on("click", function (event) {
+            	self._changeTimePeriod(event, -1);
             });
 
             this._options.$dateRangeButton.on("click", function () {
@@ -1327,8 +1327,8 @@
             	}
             });
 
-            this._options.$nextButton.on("click", function () {
-            	self._changeTimePeriod(1);
+            this._options.$nextButton.on("click", function (event) {
+            	self._changeTimePeriod(event, 1);
             });
 
             if (this._options.$monthViewButton) {
@@ -2358,7 +2358,7 @@
                 element: this.element,
                 date: this.options.selectedDate
             };
-            this._trigger(this.events.daySelected, event, args);
+            this._trigger(this.events.daySelected, null, args);
         },
         _triggerMonthChanging: function (event, newSelectedDate) {
             var args = {
