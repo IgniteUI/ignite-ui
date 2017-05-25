@@ -1332,13 +1332,13 @@
             });
 
             if (this._options.$monthViewButton) {
-            	this._options.$monthViewButton.on("click", function () {
+            	this._options.$monthViewButton.on("click", function (event) {
             		self._tabSwitcher("monthView", event);
             	});
             }
 
             if (this._options.$agendaViewButton) {
-            	this._options.$agendaViewButton.on("click", function () {
+            	this._options.$agendaViewButton.on("click", function (event) {
             		self._tabSwitcher("agendaView", event);
             	});
             }
