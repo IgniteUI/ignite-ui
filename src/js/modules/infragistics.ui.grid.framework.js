@@ -925,7 +925,7 @@
 					rowSpan: 1
 				}
 			],
-			/* type="object" Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
+		    /* type="array|object|string" Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -943,6 +943,9 @@
 				//Set
 				$(".selector").%%WidgetName%%("option", "dataSource", ds);
 			```
+                array type="array" dataSource as an array
+				object type="object" ddataSource as an object
+				string type="string" dataSource as a string
 			*/
 			dataSource: null,
 			/* type="string" Specifies a remote URL as a data source, from which data will be retrieved using the [$.ig.DataSource](ig.datasource).
