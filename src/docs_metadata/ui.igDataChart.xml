@@ -831,8 +831,8 @@ $(".selector").igDataChart("option", "axes",
         </option>
         <option name="label" type="object" defValue="null">
           <description>
-            <en>Gets or sets the axis label format string.</en>
-            <ja>軸ラベルの書式文字列を取得または設定します。</ja>
+            <en>Gets or sets the label mapping property to use for axis labels.</en>
+            <ja>Gets or sets the label mapping property to use for axis labels.</ja>
           </description>
           <codeSamples><![CDATA[
 var data = [{ "Label": "2009", "Item1": "Value1", "Item2": 1000, "Item3": 1019.75}, 
@@ -3026,10 +3026,10 @@ $(".selector").igDataChart("option", "series",
     );
     ]]></codeSamples>
     </option>
-    <option name="horizontalZoomable" type="bool" defValue="false">
+    <option name="horizontalZoomable" type="bool" defValue="false" deprecated="true">
       <description>
-        <en>Gets or sets the current Chart's horizontal zoomability.</en>
-        <ja>現在の Chart の水平ズーム可否を取得または設定します。</ja>
+        <en>Gets or sets the current Chart's horizontal zoomability.  This option is deprecated - please use `isHorizontalZoomEnabled` instead.</en>
+        <ja>現在の Chart の水平ズーム可否を取得または設定します。  This option is deprecated - please use `isHorizontalZoomEnabled` instead.</ja>
       </description>
       <codeSamples><![CDATA[
 		//	Initialization
@@ -3043,6 +3043,13 @@ $(".selector").igDataChart("option", "series",
 		//	Set
 		$(".selector").igDataChart("option", "horizontalZoomable", true);
 	  ]]></codeSamples>
+    </option>
+    <option name="isHorizontalZoomEnabled" type="bool" defValue="false">
+      <description>
+        <en>Gets or sets the current Chart's horizontal zoomability.</en>
+        <ja>現在の Chart の水平ズーム可否を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="isPagePanningAllowed" type="bool" defValue="true">
       <description>
@@ -3097,6 +3104,13 @@ var opValue = $(".selector").igDataChart("option", "isSurfaceInteractionDisabled
 //	Set
 $(".selector").igDataChart("option", "isSurfaceInteractionDisabled", true);
 ]]></codeSamples>
+    </option>
+    <option name="isVerticalZoomEnabled" type="bool" defValue="false">
+      <description>
+        <en>Gets or sets the current Chart's vertical zoomability.</en>
+        <ja>現在の Chart の垂直ズーム可否を取得または設定します。</ja>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="leftMargin" type="number" defValue="0">
       <description>
@@ -10167,10 +10181,10 @@ $(".selector").igDataChart({
 		$(".selector").igDataChart("option", "useTiledZooming", true);
 	  ]]></codeSamples>
     </option>
-    <option name="verticalZoomable" type="bool" defValue="false">
+    <option name="verticalZoomable" type="bool" defValue="false" deprecated="true">
       <description>
-        <en>Gets or sets the current Chart's vertical zoomability.</en>
-        <ja>現在の Chart の垂直ズーム可否を取得または設定します。</ja>
+        <en>Gets or sets the current Chart's vertical zoomability.  This option is deprecated - please use `isVerticalZoomEnabled` instead.</en>
+        <ja>現在の Chart の垂直ズーム可否を取得または設定します。  This option is deprecated - please use `isVerticalZoomEnabled` instead.</ja>
       </description>
       <codeSamples><![CDATA[
 		//	Initialization

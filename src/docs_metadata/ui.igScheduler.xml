@@ -328,8 +328,8 @@
       <children>
         <option name="agendaVisibilityType" type="string" defValue="allAppointments">
           <description>
-            <en>Gets/Sets the scope of appointments that are displayed in a MonthView's AgendaView.<![CDATA[<br/>]]><![CDATA[<br/>]]>				allAppointments  Indicates that appointments for all days should be displayed in an AgendaView when it is a secondary view within a MonthView.<![CDATA[<br/>]]>				onlyAppointmentsForSelectedMonthViewDay  Indicates that only appointments for the day that is current selected in the associated MonthView should be displayed in an AgendaView that is associated with a MonthView as a secondary view.</en>
-            <ja>MonthView の AgendaView で表示される予定のスコープを取得または設定します。<![CDATA[<br/>]]><![CDATA[<br/>]]>				allAppointments - MonthView で AgendaView がセカンダリ ビューの場合、すべての日の予定が表示されることを示します。<![CDATA[<br/>]]>				onlyAppointmentsForSelectedMonthViewDay - セカンダリ ビューの MonthView と関連付けられた AgendaView で MonthView の現在選択されている日のみの予定が表示されることを示します。</ja>
+            <en>Gets/Sets the scope of appointments that are displayed in a MonthView's AgendaView.<![CDATA[<br/>]]><![CDATA[<br/>]]>                allAppointments  Indicates that appointments for all days should be displayed in an AgendaView when it is a secondary view within a MonthView.<![CDATA[<br/>]]>                onlyAppointmentsForSelectedMonthViewDay  Indicates that only appointments for the day that is current selected in the associated MonthView should be displayed in an AgendaView that is associated with a MonthView as a secondary view.</en>
+            <ja>MonthView の AgendaView で表示される予定のスコープを取得または設定します。<![CDATA[<br/>]]><![CDATA[<br/>]]>                allAppointments - MonthView で AgendaView がセカンダリ ビューの場合、すべての日の予定が表示されることを示します。<![CDATA[<br/>]]>                onlyAppointmentsForSelectedMonthViewDay - セカンダリ ビューの MonthView と関連付けられた AgendaView で MonthView の現在選択されている日のみの予定が表示されることを示します。</ja>
           </description>
           <codeSamples><![CDATA[ 
 					//Initialize
@@ -516,8 +516,8 @@
         </option>
         <option name="viewSplitOrientation" type="string" defValue="auto">
           <description>
-            <en>Gets/Sets the orientation, which determines whether the MonthView and AgendaView views are split vertically or horizontally. This option can be used when the AgendaView is displayed in the MonthView.<![CDATA[<br/>]]><![CDATA[<br/>]]>                auto  Depending on the screen size, identifies vertical split if scheduler size is larger than 768px, otherwise identifies horizontal one.<![CDATA[<br/>]]><![CDATA[<br/>]]>				vertical  Identifies a vertical split between the Scheduler's views.<![CDATA[<br/>]]>				horizontal  Identifies a horizontal split between the Scheduler's views.</en>
-            <ja>MonthView および AgendaView が垂直方向または水平方向に分割されるかどうかを決定する方向を取得または設定します。このオプションは、AgendaView が MonthView で表示される場合に使用可能です。<![CDATA[<br/>]]><![CDATA[<br/>]]>                auto - スケジューラのサイズが 768px より大きい場合、画面サイズに基づいて、垂直分割を示します。それ以外の場合、水平のモードを識別します。<![CDATA[<br/>]]><![CDATA[<br/>]]>				vertical - Scheduler のビューの間の垂直分割を識別します。<![CDATA[<br/>]]>				horizontal - Scheduler のビューの間の水平分割を識別します。</ja>
+            <en>Gets/Sets the orientation, which determines whether the MonthView and AgendaView views are split vertically or horizontally. This option can be used when the AgendaView is displayed in the MonthView.<![CDATA[<br/>]]><![CDATA[<br/>]]>                auto  Depending on the screen size, identifies vertical split if scheduler size is larger than 768px, otherwise identifies horizontal one.<![CDATA[<br/>]]>                vertical  Identifies a vertical split between the Scheduler's views.<![CDATA[<br/>]]>                horizontal  Identifies a horizontal split between the Scheduler's views.</en>
+            <ja>MonthView および AgendaView が垂直方向または水平方向に分割されるかどうかを決定する方向を取得または設定します。このオプションは、AgendaView が MonthView で表示される場合に使用可能です。<![CDATA[<br/>]]><![CDATA[<br/>]]>                auto - スケジューラのサイズが 768px より大きい場合、画面サイズに基づいて、垂直分割を示します。それ以外の場合、水平のモードを識別します。<![CDATA[<br/>]]>                vertical - Scheduler のビューの間の垂直分割を識別します。<![CDATA[<br/>]]>				horizontal - Scheduler のビューの間の水平分割を識別します。</ja>
           </description>
           <codeSamples><![CDATA[ 
                     //Initialize
@@ -553,7 +553,7 @@
 				var isEnabled = $(".selector").igScheduler("option", "enableTodayButton");
 				 ]]></codeSamples>
     </option>
-    <option name="viewMode" type="enumeration" defValue="monthView">
+    <option name="viewMode" type="enumeration" defValue="null">
       <choices>
         <choice name="monthView" type="string">
           <description>
@@ -569,8 +569,8 @@
         </choice>
       </choices>
       <description>
-        <en>Gets/Sets current view mode in the Scheduler.</en>
-        <ja>Scheduler の現在ビュー モードを取得または設定します。</ja>
+        <en>Gets/Sets current view mode in the Scheduler. If this options is not defined, then the first defined view in the views property is taken.</en>
+        <ja>Scheduler の現在ビュー モードを取得または設定します。 If this options is not defined, then the first defined view in the views property is taken.</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1162,8 +1162,8 @@
     </event>
     <event name="appointmentDialogClosing" cancel="true">
       <description>
-        <en>Fired before closing the dialog window for adding/editing appointment.</en>
-        <ja>予定の追加/編集のダイアログ ウィンドウが閉じる前に発生されます。</ja>
+        <en>Fired before closing the dialog for adding/editing appointment.</en>
+        <ja>予定の追加/編集のダイアログが閉じる前に発生されます。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -1241,8 +1241,8 @@
     </event>
     <event name="appointmentDialogOpened" cancel="false">
       <description>
-        <en>Fired after opening the dialog window for creating/editing appointment.</en>
-        <ja>予定の作成/編集のダイアログ ウィンドウが開いた後に発生されます。</ja>
+        <en>Fired after opening the dialog for creating/editing appointment.</en>
+        <ja>予定の作成/編集のダイアログが開いた後に発生されます。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -1320,8 +1320,8 @@
     </event>
     <event name="appointmentDialogOpening" cancel="true">
       <description>
-        <en>Fired before opening the dialog window for creating/editing appointment.</en>
-        <ja>予定の追加/編集のダイアログ ウィンドウが開く前に発生されます。</ja>
+        <en>Fired before opening the dialog for creating/editing appointment.</en>
+        <ja>予定の追加/編集のダイアログが開く前に発生されます。</ja>
       </description>
       <arguments>
         <argument name="evt">
@@ -2218,7 +2218,7 @@
 				start: new Date(2017, 04, 05, 12, 30),
 				end: new Date(2017, 04, 05, 12, 30),
 				// if not set the stone is considered for default
-				resourceId: "grape",
+				resourceId: 4,
 				description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit."
 			});
 			 ]]></codeSamples>
@@ -2281,7 +2281,7 @@
 				location: "Somewhere"
 				start: new Date(2017, 04, 05, 12, 30),
 				end: new Date(2017, 04, 05, 12, 30),
-				resourceId: "grape",
+				resourceId: 4,
 				description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit."
 			});
 			 ]]>

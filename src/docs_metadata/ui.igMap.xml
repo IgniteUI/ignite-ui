@@ -405,8 +405,8 @@ $(".selector").igMap("option", "backgroundContent", {
         </option>
         <option name="tilePath" type="string" defValue="null">
           <description>
-            <en>Gets or sets the map tile image uri. This is a bing maps specific option.</en>
-            <ja>マップ タイル イメージの URI を取得または設定します。これは Bing Maps のみのオプションです。</ja>
+            <en>Gets or sets the map tile image uri.<![CDATA[<br/>]]>                For Bing Maps this is populated by bing imagery.<![CDATA[<br/>]]>                For Open Street Map this option can accept custom URL for the tiles. Default is: 'tile.openstreetmap.org/{Z}/{X}/{Y}.png'. No protocol set means that 'http://' or 'https://' will be prepended automatically depending on the hosting site protocol. {Z} - denotes tile zoom, {X} - denotes tile horizontal position, {Y} - denotes tile vertical position.</en>
+            <ja>マップ タイル イメージの URI を取得または設定します。<![CDATA[<br/>]]>                For Bing Maps this is populated by bing imagery.<![CDATA[<br/>]]>                For Open Street Map this option can accept custom URL for the tiles. Default is: 'tile.openstreetmap.org/{Z}/{X}/{Y}.png'. No protocol set means that 'http://' or 'https://' will be prepended automatically depending on the hosting site protocol. {Z} - denotes tile zoom, {X} - denotes tile horizontal position, {Y} - denotes tile vertical position.</ja>
           </description>
           <codeSamples><![CDATA[
 //Initialization

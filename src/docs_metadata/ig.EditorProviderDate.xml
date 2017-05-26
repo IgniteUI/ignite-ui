@@ -92,6 +92,13 @@
         </en>
         <ja />
       </param>
+      <param name="offset" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
     </method>
     <method name="destroy" inherited="true">
       <description>
@@ -198,17 +205,33 @@
         <ja />
       </param>
     </method>
-    <method name="setValue" inherited="true">
+    <method name="setValue">
       <description>
         <en>
         </en>
         <ja />
       </description>
       <codeSamples><![CDATA[  ]]></codeSamples>
-      <param name="val" type="object" optional="false">
+      <param name="value" type="object" optional="false">
         <en>
         </en>
-        <ja />
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="fe" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
+      </param>
+      <param name="newOffset" type="object" optional="false">
+        <en>
+        </en>
+        <ja>
+          <br />
+        </ja>
       </param>
     </method>
     <method name="textChanged" inherited="true">

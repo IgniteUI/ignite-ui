@@ -124,42 +124,113 @@
         <en>Returns or sets the A1 format address of the current active cell within the selected worksheet.</en>
         <ja>選択されたワークシート内の現在アクティブ セルの A1 書式アドレスを返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igSpreadsheet({
+					activeCell : "B4"
+				});
+
+				// Get
+				var activeCell = $(".selector").igSpreadsheet("option", "activeCell");
+
+				// Set
+				$(".selector").igSpreadsheet("option", "activeCell", "B4");
+			 ]]></codeSamples>
     </option>
     <option name="activeWorksheet" type="object" defValue="null">
       <description>
         <en>Returns or sets the Worksheet from the workbook whose content should be displayed within the control.</en>
         <ja>コンテンツがコントロール内に表示されるワークブックからワークシートを返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		var wb = new $.ig.excel.Workbook($.ig.excel.WorkbookFormat.excel2007);
+		var sheet1 = wb.worksheets().add("sheet1");
+		var sheet2 = wb.worksheets().add("sheet2");
+		var sheet3 = wb.worksheets().add("sheet3");
+		$(".selector").igSpreadsheet({
+			workbook: wb,
+			activeWorksheet: sheet2
+		});
+	
+		//Get
+		var activeWorksheet = $(".selector").igSpreadsheet("option", "activeWorksheet");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "activeWorksheet", sheet2);
+	 ]]></codeSamples>
     </option>
     <option name="allowAddWorksheet" type="bool" defValue="true">
       <description>
         <en>Returns or sets a boolean indicating whether the spreadsheet allows adding worksheets.</en>
         <ja>スプレッドシートでワークシートの追加を許可するかどうかを示すブール値を返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			allowAddWorksheet: false
+		});
+	
+		//Get
+		var allowAddWorksheet = $(".selector").igSpreadsheet("option", "allowAddWorksheet");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "allowAddWorksheet", false);
+	 ]]></codeSamples>
     </option>
     <option name="allowDeleteWorksheet" type="bool" defValue="true">
       <description>
         <en>Returns or sets a boolean indicating whether the spreadsheet allows deleting worksheets.</en>
         <ja>スプレッドシートでワークシートの削除を許可するかどうかを示すブール値を返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			allowDeleteWorksheet: false
+		});
+	
+		//Get
+		var allowDeleteWorksheet = $(".selector").igSpreadsheet("option", "allowDeleteWorksheet");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "allowDeleteWorksheet", false);
+	 ]]></codeSamples>
     </option>
     <option name="areGridlinesVisible" type="bool" defValue="true">
       <description>
         <en>Returns or sets a boolean indicating if the grid lines are displayed in the selected worksheets.</en>
         <ja>グリッド線が選択のワークシートに表示されるかどうかを示すブール値を返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			areGridlinesVisible: false
+		});
+	
+		//Get
+		var areGridlinesVisible = $(".selector").igSpreadsheet("option", "areGridlinesVisible");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "areGridlinesVisible", false);
+	 ]]></codeSamples>
     </option>
     <option name="areHeadersVisible" type="bool" defValue="true">
       <description>
         <en>Returns or sets a boolean indicating if the row and column headers are displayed for the selected worksheets.</en>
         <ja>行と列のヘッダーが選択のワークシートに表示されるかどうかを示すブール値を返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			areHeadersVisible: false
+		});
+	
+		//Get
+		var areHeadersVisible = $(".selector").igSpreadsheet("option", "areHeadersVisible");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "areHeadersVisible", false);
+	 ]]></codeSamples>
     </option>
     <option name="enterKeyNavigationDirection" type="enumeration" defValue="down">
       <choices>
@@ -192,17 +263,28 @@
         <en>Returns or sets an enumeration indicating the direction of the cell adjacent to the activeCell that should be activated when the enter key is pressed.	This property is only used if the isEnterKeyNavigationEnabled is set to true. Also, the reverse direction is <![CDATA[<br/>]]>	navigated when Shift + Enter are pressed.</en>
         <ja>Enter キーを押すときにアクティブ化される activeCell に隣接するセルの方向示す列挙体を返すか、設定します。	このプロパティは、isEnterKeyNavigationEnabled が True に設定されている場合にのみ使用できます。また、Shift + Enter を押すと反対の方向へ移動します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			enterKeyNavigationDirection: "right"
+		});
+	
+		//Get
+		var enterKeyNavigationDirection = $(".selector").igSpreadsheet("option", "enterKeyNavigationDirection");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "enterKeyNavigationDirection", "right");
+	 ]]></codeSamples>
     </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <type name="string" type="string">
           <description>
             <en>The widget height can be set in pixels (px) and percentage (%).</en>
             <ja>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます。</ja>
           </description>
         </type>
-        <type name="number">
+        <type name="number" type="number">
           <description>
             <en>The widget height can be set as a number.</en>
             <ja>ウィジェットの高さは数値として設定できます。</ja>
@@ -213,56 +295,148 @@
         <en>The height of the spreadsheet. It can be set as a number in pixels, string (px) or percentage (%).</en>
         <ja>スプレッドシートの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) を数字で設定できます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igSpreadsheet({
+					height : "800px"
+				});
+				// Get
+				var height = $(".selector").igSpreadsheet("option", "height");
+				// Set
+				$(".selector").igSpreadsheet("option", "height", "800px");
+			 ]]></codeSamples>
     </option>
     <option name="isEnterKeyNavigationEnabled" type="bool" defValue="true">
       <description>
         <en>Returns or sets a boolean indicating whether the adjacent cell indicated by the enterKeyNavigationDirection should be navigated to when the enter key is pressed.</en>
         <ja>Enter キーを押したときに enterKeyNavigationDirection で示されている隣接するセルが移動するかどうかを示すブール値を返す、または設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			isEnterKeyNavigationEnabled: false
+		});
+	
+		//Get
+		var isEnterKeyNavigationEnabled = $(".selector").igSpreadsheet("option", "isEnterKeyNavigationEnabled");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "isEnterKeyNavigationEnabled", false);
+	 ]]></codeSamples>
     </option>
     <option name="isFormulaBarVisible" type="bool" defValue="true">
       <description>
         <en>Returns or sets a boolean indicating if the formula bar is displayed within the Spreadsheet.</en>
         <ja>数式バーが Spreadsheet で表示されるかどうかを示すブール値を返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			isFormulaBarVisible: false
+		});
+	
+		//Get
+		var isFormulaBarVisible = $(".selector").igSpreadsheet("option", "isFormulaBarVisible");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "isFormulaBarVisible", false);
+	 ]]></codeSamples>
     </option>
     <option name="isInEndMode" type="bool" defValue="false">
       <description>
         <en>Returns or sets a boolean indicating whether the control is in "End mode".<![CDATA[<br/>]]>	End mode is a mode that affects certain keyboard navigation such as navigating with the arrow keys. For example when in <![CDATA[<br/>]]>	end mode and one presses the right arrow, the activeCell will be changed to be the first cell to the right of the current ActiveCell <![CDATA[<br/>]]>	that has a value (even if the value is ""). If there were no cells to the right with a value then it would activate the right most cell in that row. End <![CDATA[<br/>]]>	mode will end automatically such as when one presses an arrow key.</en>
         <ja>コントロールが "End mode" かどうかを示すブール値を返すか、設定します。<![CDATA[<br/>]]>	終了モードとは、方向キーを使用し移動をするようなキーボード ナビゲーションに影響を及ぼすモードです。たとえば、終了モード中に右矢印キーを押すと現在の activeCell の右の値を持つ最初のセルに変更されます (たとえ値が "" の場合も含め)。右に値を持つセルがない場合、この行で一番右にあるセルをアクティブ化します。終了モードは、方向キーを押すときのように自動的に終了します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			isInEndMode: true
+		});
+	
+		//Get
+		var isInEndMode = $(".selector").igSpreadsheet("option", "isInEndMode");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "isInEndMode", true);
+	 ]]></codeSamples>
     </option>
     <option name="isScrollLocked" type="bool" defValue="null">
       <description>
         <en>Returns or sets a boolean indicating whether the scroll lock key is toggled.<![CDATA[<br/>]]>	This property is used when certain keys are pressed while the control has focus. For example <![CDATA[<br/>]]>	if an arrow key is pressed while the scroll lock is enabled the cell area will be scrolled rather than changing <![CDATA[<br/>]]>	the active cell. Note: This property is not maintained/changed by the control. It is just queried when <![CDATA[<br/>]]>	performing actions that consider whether the scroll lock is enabled.</en>
         <ja>Scroll Lock キーが切り替わったかどうかを示すブール値を取得または設定します。<![CDATA[<br/>]]>	このプロパティは、コントロールにフォーカスがある場合に特定のキーが押されたときに使用されます。<![CDATA[<br/>]]>	たとえば、スクロール ロックが有効な場合に矢印キーが押されたら、アクティブ セルを変更せずにセル領域がスクロールされます。<![CDATA[<br/>]]>	注: このプロパティはコントロールによって処理/変更されません。スクロール ロックが有効かどうかに影響される操作の実行でクエリされます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			isScrollLocked: true
+		});
+	
+		//Get
+		var isScrollLocked = $(".selector").igSpreadsheet("option", "isScrollLocked");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "isScrollLocked", true);
+	 ]]></codeSamples>
     </option>
     <option name="isUndoEnabled" type="bool" defValue="true">
       <description>
         <en>Returns or sets a boolean indicating whether undo is enabled for the control.</en>
         <ja>元に戻すがコントロールで有効かどうかを示すブール値を返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			isUndoEnabled: false
+		});
+	
+		//Get
+		var isUndoEnabled = $(".selector").igSpreadsheet("option", "isUndoEnabled");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "isUndoEnabled", false);
+	 ]]></codeSamples>
     </option>
     <option name="nameBoxWidth" type="number" defValue="102">
       <description>
         <en>Returns or sets the width of the name box within the formula bar.</en>
         <ja>数式バー内の名前ボックスの幅を返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			nameBoxWidth: 150
+		});
+	
+		//Get
+		var nameBoxWidth = $(".selector").igSpreadsheet("option", "nameBoxWidth");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "nameBoxWidth", 150);
+	 ]]></codeSamples>
     </option>
     <option name="selectedWorksheets" type="object" defValue="null">
       <description>
         <en>Type="ig.excel.Worksheet[]" Returns or sets an array of the Worksheets whose tabs are selected.</en>
         <ja>Type="ig.excel.Worksheet[]" タブが選択されるワークシートの配列を返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		var wb = new $.ig.excel.Workbook($.ig.excel.WorkbookFormat.excel2007);
+		var sheet1 = wb.worksheets().add("sheet1");
+		var sheet2 = wb.worksheets().add("sheet2");
+		var sheet3 = wb.worksheets().add("sheet3");
+		$(".selector").igSpreadsheet({
+			workbook: wb,
+			activeWorksheet: sheet1,
+			selectedWorksheets: [sheet1, sheet3]
+		});
+	
+		//Get
+		var selectedWorksheets = $(".selector").igSpreadsheet("option", "selectedWorksheets");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "selectedWorksheets", [sheet1, sheet3]);
+	 ]]></codeSamples>
     </option>
     <option name="selectionMode" type="enumeration" defValue="normal">
       <choices>
@@ -289,24 +463,46 @@
         <en>Returns or sets a value indicating how the selection is updated when interacting with the cells via the mouse or keyboard.</en>
         <ja>マウスやキーボードでセルを操作しているときに選択が更新される方法を示す値を返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			selectionMode: "extendSelection"
+		});
+	
+		//Get
+		var selectionMode = $(".selector").igSpreadsheet("option", "selectionMode");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "selectionMode", "extendSelection");
+	 ]]></codeSamples>
     </option>
     <option name="validationInputMessagePosition" type="object" defValue="null">
       <description>
         <en>Returns or sets the position of the screen tip used to display the input message for the data validation rule associated with the active cell.<![CDATA[<br/>]]>	The provided object should have numeric properties called x and y.</en>
         <ja>アクティブ セルと関連付けられたデータ検証条件の入力メッセージの表示に使用される画面ヒントの位置を返すか、設定します。<![CDATA[<br/>]]>	提供されたオブジェクトは、x および y と呼ばれる数値プロパティを持っている必要があります。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			validationInputMessagePosition: { x: 50, y: 50 }
+		});
+	
+		//Get
+		var validationInputMessagePosition = $(".selector").igSpreadsheet("option", "validationInputMessagePosition");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "validationInputMessagePosition", { x: 50, y: 50 });
+	 ]]></codeSamples>
     </option>
     <option name="width" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <type name="string" type="string">
           <description>
             <en>The widget width can be set in pixels (px) and percentage (%).</en>
             <ja>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
           </description>
         </type>
-        <type name="number">
+        <type name="number" type="number">
           <description>
             <en>The widget width can be set as a number.</en>
             <ja>ウィジェット幅は数値として設定できます。</ja>
@@ -317,93 +513,826 @@
         <en>The width of the spreadsheet. It can be set as a number in pixels, string (px) or percentage (%).</en>
         <ja>スプレッドシートの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) を数字で設定できます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igSpreadsheet({
+					width : "800px"
+				});
+				// Get
+				var width = $(".selector").igSpreadsheet("option", "width");
+				// Set
+				$(".selector").igSpreadsheet("option", "width", "800px");
+			 ]]></codeSamples>
     </option>
     <option name="workbook" type="object" defValue="null">
       <description>
         <en>Returns or sets the workbook whose information is displayed in the control.</en>
         <ja>情報がコントロールで表示されるワークブックを返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		var wb = new $.ig.excel.Workbook($.ig.excel.WorkbookFormat.excel2007);
+		wb.worksheets().add("sheet1");
+		$(".selector").igSpreadsheet({
+			workbook: wb
+		});
+	
+		//Get
+		var workbook = $(".selector").igSpreadsheet("option", "workbook");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "workbook", wb);
+	 ]]></codeSamples>
     </option>
     <option name="zoomLevel" type="number" defValue="100">
       <description>
         <en>Returns or sets the magnification of the selected worksheets.</en>
         <ja>選択済みのワークシートの倍率を返すか、設定します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igSpreadsheet({
+			zoomLevel: 150
+		});
+	
+		//Get
+		var zoomLevel = $(".selector").igSpreadsheet("option", "zoomLevel");
+	
+		//Set
+		$(".selector").igSpreadsheet("option", "zoomLevel", 150);
+	 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="actionExecuted" cancel="false">
       <description>
-        <en>Invoked when an action is executed on the Spreadsheet.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.action to obtain the ig.spreadsheet.SpreadsheetAction that was executed.</en>
-        <ja>アクションが Spreadsheet で実行されるときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.action を使用すると、実行された ig.spreadsheet.SpreadsheetAction を取得します。</ja>
+        <en>Invoked when an action is executed on the Spreadsheet.</en>
+        <ja>アクションが Spreadsheet で実行されるときに呼び出されます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="action">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the <![CDATA[<a href="ig.spreadsheet.SpreadsheetAction" target="_blank">action</a>]]> that was executed.</en>
+                <ja>実行された <![CDATA[<a href="ig.spreadsheet.SpreadsheetAction" target="_blank">SpreadsheetAction</a>]]> を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples>
+        <![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector"), "igspreadsheetactionexecuted", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			actionExecuted: function(evt, ui) {...}
+		});
+	 ]]>
+      </codeSamples>
     </event>
     <event name="actionExecuting" cancel="true">
       <description>
-        <en>Invoked when an action is about to be executed by the Spreadsheet.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.action to obtain the ig.spreadsheet.SpreadsheetAction that was executed.</en>
-        <ja>アクションが Spreadsheet で実行されようとするときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.action を使用すると、実行された ig.spreadsheet.SpreadsheetAction を取得します。</ja>
+        <en>Invoked when an action is about to be executed by the Spreadsheet.</en>
+        <ja>アクションが Spreadsheet で実行されようとするときに呼び出されます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="action">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the <![CDATA[<a href="ig.spreadsheet.SpreadsheetAction" target="_blank">action</a>]]> that is about to be executed.</en>
+                <ja>実行される <![CDATA[<a href="ig.spreadsheet.SpreadsheetAction" target="_blank">SpreadsheetAction</a>]]> を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples>
+        <![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector"), "igspreadsheetactionexecuting", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			actionExecuting: function(evt, ui) {...}
+		});
+	 ]]>
+      </codeSamples>
     </event>
     <event name="activeCellChanged" cancel="false">
       <description>
-        <en>Invoked when the activeCell of the Spreadsheet has changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.</en>
-        <ja>Spreadsheet の activeCell が変更されたときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。</ja>
+        <en>Invoked when the activeCell of the Spreadsheet has changed.</en>
+        <ja>Spreadsheet の activeCell が変更されたときに呼び出されます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="oldValue">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the previous active cell.</en>
+                <ja>Gets the previous active cell.</ja>
+              </description>
+            </argument>
+            <argument name="newValue">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the current active cell.</en>
+                <ja>Gets the current active cell.</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples>
+        <![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector"), "igspreadsheetactivecellchanged", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			activeCellChanged: function(evt, ui) {...}
+		});
+	 ]]>
+      </codeSamples>
     </event>
     <event name="activePaneChanged" cancel="false">
       <description>
-        <en>Invoked when the activePane of the Spreadsheet has changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.</en>
-        <ja>Spreadsheet の activePane が変更されたときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。</ja>
+        <en>Invoked when the activePane of the Spreadsheet has changed.</en>
+        <ja>Spreadsheet の activePane が変更されたときに呼び出されます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="oldActivePane">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the previous active <![CDATA[<a href="ig.spreadsheet.SpreadsheetPane" target="_blank">pane</a>]]>.</en>
+                <ja>Gets the previous active <![CDATA[<a href="ig.spreadsheet.SpreadsheetPane" target="_blank">pane</a>]]>. </ja>
+              </description>
+            </argument>
+            <argument name="newActivePane">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current active <![CDATA[<a href="ig.spreadsheet.SpreadsheetPane" target="_blank">pane</a>]]>.</en>
+                <ja>Gets the current active <![CDATA[<a href="ig.spreadsheet.SpreadsheetPane" target="_blank">pane</a>]]>.</ja>
+              </description>
+            </argument>
+            <argument name="activeCell">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the active cell of the new active pane or null if there is no active pane.</en>
+                <ja>Gets the active cell of the new active pane or null if there is no active pane.</ja>
+              </description>
+            </argument>
+            <argument name="visibleRange">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the current visible range of the new active pane or null if there is no active pane.</en>
+                <ja>Gets the current visible range of the new active pane or null if there is no active pane.</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples>
+        <![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector"), "igspreadsheetactivepanechanged", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			activePaneChanged: function(evt, ui) {...}
+		});
+	 ]]>
+      </codeSamples>
     </event>
     <event name="activeWorksheetChanged" cancel="false">
       <description>
-        <en>Invoked when the activeWorksheet of the Spreadsheet has changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.</en>
-        <ja>Spreadsheet の activeWorksheet が変更されたときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。</ja>
+        <en>Invoked when the activeWorksheet of the Spreadsheet has changed.</en>
+        <ja>Spreadsheet の activeWorksheet が変更されたときに呼び出されます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="oldActiveWorksheet">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the previous active <![CDATA[<a href="ig.excel.Worksheet" target="_blank">worksheet</a>]]>.</en>
+                <ja>Gets the previous active <![CDATA[<a href="ig.excel.Worksheet" target="_blank">worksheet</a>]]>.</ja>
+              </description>
+            </argument>
+            <argument name="oldActiveWorksheetName">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the name of the previous active worksheet or null if oldActiveWorksheet is null.</en>
+                <ja>Gets the name of the previous active worksheet or null if oldActiveWorksheet is null.</ja>
+              </description>
+            </argument>
+            <argument name="newActiveWorksheet">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the current active <![CDATA[<a href="ig.excel.Worksheet" target="_blank">worksheet</a>]]>.</en>
+                <ja>Gets the current active <![CDATA[<a href="ig.excel.Worksheet" target="_blank">worksheet</a>]]>.</ja>
+              </description>
+            </argument>
+            <argument name="newActiveWorksheetName">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Gets the name of the new active worksheet or null if newActiveWorksheet is null.</en>
+                <ja>Gets the name of the new active worksheet or null if newActiveWorksheet is null.</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples>
+        <![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector"), "igspreadsheetactiveworksheetchanged", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			activeWorksheetChanged: function(evt, ui) {...}
+		});
+	 ]]>
+      </codeSamples>
     </event>
     <event name="editRangePasswordNeeded" cancel="true">
       <description>
-        <en>Invoked when the Spreadsheet is performing an operation on a protected Worksheet and there is a single range that may be unlocked to allow the operation to be performed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.ranges to get an array of protected ig.excel.WorksheetProtectedRange that should be unlocked.<![CDATA[<br/>]]>	Use ui.unprotect parameterless function to unlock the associated ranges.</en>
-        <ja>保護された Worksheet で Spreadsheet が操作を実行し、操作の実行を許可するためにロック解除する単一の範囲がある場合に呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.ranges を使用すると、ロックを解除する保護された ig.excel.WorksheetProtectedRange の配列を取得します。<![CDATA[<br/>]]>	ui.unprotect パラメーターなしの関数を使用すると、関連付けられた範囲をロック解除します。</ja>
+        <en>Invoked when the Spreadsheet is performing an operation on a protected Worksheet and there is a single range that may be unlocked to allow the operation to be performed.</en>
+        <ja>保護された Worksheet で Spreadsheet が操作を実行し、操作の実行を許可するためにロック解除する単一の範囲がある場合に呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="ranges">
+              <eventType>
+                <name>Array</name>
+                <link>http://api.jquery.com/Types/#Array</link>
+              </eventType>
+              <description>
+                <en>Get an array of <![CDATA[<a href="ig.excel.WorksheetProtectedRange" target="_blank">protected range</a>]]> objects that should be unlocked.</en>
+                <ja>ロックを解除する保護された <![CDATA[<a href="ig.excel.WorksheetProtectedRange" target="_blank">WorksheetProtectedRange</a>]]> の配列を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="unprotect">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Get a parameterless function that may be invoked to unlock the associated ranges.</en>
+                <ja>関連付けられた範囲をロック解除するために呼び出すパラメーターなしの関数を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples>
+        <![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector"), "igspreadsheeteditrangepasswordneeded", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			editRangePasswordNeeded: function(evt, ui) {...}
+		});
+	 ]]>
+      </codeSamples>
     </event>
     <event name="hyperlinkExecuting" cancel="true">
       <description>
-        <en>Invoked when a hyperlink is being followed in the Spreadsheet.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.hyperlink to get the ig.excel.WorksheetHyperlink to be executed.<![CDATA[<br/>]]>	Use ui.workingDirectory to get or set the working directory to use when the hyperlink is a file reference.</en>
-        <ja>ハイパーリンクが Spreadsheet で開かれる時に発生します。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.hyperlink を使用すると、実行する ig.excel.WorksheetHyperlink を取得します。<![CDATA[<br/>]]>	ui.workingDirectory を使用すると、ハイパーリンクがファイル参照を表すときに使用する作業ディレクトリを取得または設定します。</ja>
+        <en>Invoked when a hyperlink is being followed in the Spreadsheet.</en>
+        <ja>ハイパーリンクが Spreadsheet で開かれる時に発生します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="hyperlink">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Get the <![CDATA[<a href="ig.excel.WorksheetHyperlink" target="_blank">hyperlink</a>]]> to be executed.</en>
+                <ja>実行する <![CDATA[<a href="ig.excel.WorksheetHyperlink" target="_blank">WorksheetHyperlink</a>]]> を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples>
+        <![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector"), "igspreadsheethyperlinkexecuting", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			hyperlinkExecuting: function(evt, ui) {...}
+		});
+	 ]]>
+      </codeSamples>
     </event>
     <event name="selectionChanged" cancel="false">
       <description>
-        <en>Invoked when the selection for a ig.spreadsheet.SpreadsheetPane of the Spreadsheet is changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.pane to get the ig.spreadsheet.SpreadsheetPane for which the selection has changed.</en>
-        <ja>Spreadsheet の ig.spreadsheet.SpreadsheetPane の選択が変更されたときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.pane を使用すると、選択が変更された ig.spreadsheet.SpreadsheetPane を取得します。</ja>
+        <en>Invoked when the selection for a ig.spreadsheet.SpreadsheetPane of the Spreadsheet is changed.</en>
+        <ja>Spreadsheet の ig.spreadsheet.SpreadsheetPane の選択が変更されたときに呼び出されます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="pane">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Get the <![CDATA[<a href="ig.spreadsheet.SpreadsheetPane" target="_blank">pane</a>]]> for which the selection has changed.</en>
+                <ja>選択が変更された <![CDATA[<a href="ig.spreadsheet.SpreadsheetPane" target="_blank">SpreadsheetPane</a>]]> を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples>
+        <![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector"), "igspreadsheetselectionchanged", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			selectionChanged: function(evt, ui) {...}
+		});
+	 ]]>
+      </codeSamples>
     </event>
     <event name="userPromptDisplaying" cancel="true">
       <description>
-        <en>Invoked when the user will be prompted with a message regarding an operation that is being performed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Use ui.canCancel to get a boolean indicating if the operation that triggered the prompt can be cancelled.<![CDATA[<br/>]]>	Use ui.displayMessage to get a boolean indicating if a message will be displayed to the end user.<![CDATA[<br/>]]>	Use ui.exception to get the exception for the error, if there was one.<![CDATA[<br/>]]>	Use ui.message to get or set the message that will be displayed.<![CDATA[<br/>]]>	Use ui.trigger to get the ig.spreadsheet.SpreadsheetUserPromptTrigger indicating the action caused the prompt to be displayed.</en>
-        <ja>ユーザーが操作に関するメッセージを表示されるときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.canCancel を使用すると、プロンプトをトリガーした操作がキャンセル可能かどうかを示すブール値を取得します。<![CDATA[<br/>]]>	ui.displayMessage を使用すると、エンド ユーザーにメッセージを表示するかどうかを示すブール値を取得します。<![CDATA[<br/>]]>	ui.exception を使用すると、エラー例外 (ある場合) を取得します。<![CDATA[<br/>]]>	ui.message を使用して、表示するメッセージを取得または設定します。<![CDATA[<br/>]]>	ui.trigger を使用すると、プロンプトを表示させる操作を示す ig.spreadsheet.SpreadsheetUserPromptTrigger を取得します。</ja>
+        <en>Invoked when the user will be prompted with a message regarding an operation that is being performed.</en>
+        <ja>ユーザーが操作に関するメッセージを表示されるときに呼び出されます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="canCancel">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Get a boolean indicating if the operation that triggered the prompt can be cancelled.</en>
+                <ja>プロンプトをトリガーした操作がキャンセル可能かどうかを示すブール値を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="displayMessage">
+              <eventType>
+                <name>Bool</name>
+                <link>http://api.jquery.com/Types/#Boolean</link>
+              </eventType>
+              <description>
+                <en>Get a boolean indicating if a message will be displayed to the end user.</en>
+                <ja>エンド ユーザーにメッセージを表示するかどうかを示すブール値を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="exception">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the exception for the error, if there was one.</en>
+                <ja>エラー例外 (ある場合) を取得します。</ja>
+              </description>
+            </argument>
+            <argument name="message">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Get or set the message that will be displayed.</en>
+                <ja>表示するメッセージを取得または設定します。</ja>
+              </description>
+            </argument>
+            <argument name="trigger">
+              <eventType>
+                <name>String</name>
+                <link>http://api.jquery.com/Types/#String</link>
+              </eventType>
+              <description>
+                <en>Get the <![CDATA[<a href="ig.spreadsheet.SpreadsheetUserPromptTrigger" target="_blank">action</a>]]> that caused the prompt to be displayed.</en>
+                <ja>プロンプトを表示させる操作を示す <![CDATA[<a href="ig.spreadsheet.SpreadsheetUserPromptTrigger" target="_blank">SpreadsheetUserPromptTrigger</a>]]> を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples>
+        <![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector"), "igspreadsheetuserpromptdisplaying", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			userPromptDisplaying: function(evt, ui) {...}
+		});
+	 ]]>
+      </codeSamples>
     </event>
     <event name="workbookDirtied" cancel="false">
       <description>
-        <en>Invoked when a change has been made to the workbook that might require a save.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain a reference to spreadsheet widget.<![CDATA[<br/>]]>	Note: This event is invoked asynchronously with regards to the change(s) that <![CDATA[<br/>]]>	have occurred. Also some changes alone are not considered to dirty the Workbook even though it <![CDATA[<br/>]]>	does change state on the Workbook or one of its subobjects. An example of that would be a zoom <![CDATA[<br/>]]>	type operation (e.g. changing the magnificationInNormalView).</en>
-        <ja>ワークブックに対して、保存が必要な可能性のある変更がされたときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	スプレッドシート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	注: このイベントは、発生した変更とは非同期的に呼び出されます。 また一部の変更だけは、ワークブックまたはそのサブオブジェクトの 1 つの状態が変更されてもダーティと見なされません。 その一例として、ズーム操作 （magnificationInNormalView の変更など） があります。</ja>
+        <en>Invoked when a change has been made to the workbook that might require a save.<![CDATA[<br/>]]>	Note: This event is invoked asynchronously with regards to the change(s) that <![CDATA[<br/>]]>	have occurred. Also some changes alone are not considered to dirty the Workbook even though it <![CDATA[<br/>]]>	does change state on the Workbook or one of its subobjects. An example of that would be a zoom <![CDATA[<br/>]]>	type operation (e.g. changing the magnificationInNormalView).</en>
+        <ja>ワークブックに対して、保存が必要な可能性のある変更がされたときに呼び出されます。<![CDATA[<br/>]]>	注: このイベントは、発生した変更とは非同期的に呼び出されます。 また一部の変更だけは、ワークブックまたはそのサブオブジェクトの 1 つの状態が変更されてもダーティと見なされません。 その一例として、ズーム操作 （magnificationInNormalView の変更など） があります。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <arguments>
+        <argument name="evt">
+          <eventType>
+            <name>Event</name>
+            <link>http://api.jquery.com/Types/#Event</link>
+          </eventType>
+          <description>
+            <en>JQuery event object.</en>
+            <ja>jQuery イベント オブジェクト。</ja>
+          </description>
+        </argument>
+        <argument name="ui">
+          <eventType>
+            <name>Object</name>
+            <link>http://api.jquery.com/Types/#Object</link>
+          </eventType>
+          <description>
+            <en>
+            </en>
+            <ja>
+              <br />
+            </ja>
+          </description>
+          <arguments>
+            <argument name="owner">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets a reference to the spreadsheet widget.</en>
+                <ja>スプレッドシート ウィジェットへの参照を取得します。</ja>
+              </description>
+            </argument>
+          </arguments>
+        </argument>
+      </arguments>
+      <codeSamples>
+        <![CDATA[ 
+		//Delegate
+		$(document).delegate(".selector"), "igspreadsheetworkbookdirtied", function (evt, ui) {
+			...
+		});
+	
+		//Initialize
+		$(".selector").igSpreadsheet({
+			workbookDirtied: function(evt, ui) {...}
+		});
+	 ]]>
+      </codeSamples>
     </event>
   </events>
   <classes>
@@ -686,7 +1615,9 @@
         <en>Destroys the widget.</en>
         <ja>ウィジェットを破棄します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				var executed = $(".selector").igSpreadsheet("destroy");
+			 ]]></codeSamples>
     </method>
     <method name="executeAction">
       <description>
@@ -694,11 +1625,11 @@
         <ja>指定の ID に関連するアクションを実行します。</ja>
       </description>
       <codeSamples><![CDATA[ 
-				$(".selector").igSpreadsheet(ig.spreadsheet.SpreadsheetAction.ClearContents);
+				var executed = $(".selector").igSpreadsheet("executeAction", "clearContents");
 			 ]]></codeSamples>
       <param name="action" type="object" optional="false">
-        <en>An <![CDATA[<a href="ig.spreadsheet.SpreadsheetAction" target="_blank">enumeration</a>]]> that identifies the action to execute.</en>
-        <ja>実行するアクションを識別する<![CDATA[<a href="ig.spreadsheet.SpreadsheetAction" target="_blank">列挙体</a>]]>。</ja>
+        <en>An <![CDATA[<a href="ig.spreadsheet.SpreadsheetAction" target="_blank">enumeration</a>]]> or string that identifies the action to execute.</en>
+        <ja>実行するアクションを識別する<![CDATA[<a href="ig.spreadsheet.SpreadsheetAction" target="_blank">列挙体</a>]]>または文字列。</ja>
       </param>
       <returns returnType="bool">
         <en>			A boolean indicating if the action was performed.</en>
@@ -710,35 +1641,45 @@
         <en>Forces any pending deferred work to render on the spreadsheet before continuing.</en>
         <ja>続行の前に保留中の作業をスプレッドシートで描画するように強制します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				var executed = $(".selector").igSpreadsheet("flush");
+			 ]]></codeSamples>
     </method>
     <method name="getActivePane">
       <description>
         <en>Returns an object that represents the pane with the focus.</en>
         <ja>フォーカスを受けたペインを表すオブジェクトを返します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				var activePane = $(".selector").igSpreadsheet("getActivePane");
+			 ]]></codeSamples>
     </method>
     <method name="getActiveSelection">
       <description>
         <en>Returns an object that represents the current selection of the active pane.</en>
         <ja>アクティブなペインの現在選択を表すオブジェクトを返します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				var activeSelection = $(".selector").igSpreadsheet("getActiveSelection");
+			 ]]></codeSamples>
     </method>
     <method name="getActiveSelectionCellRangeFormat">
       <description>
         <en>Returns an object used to get the formatting of the activeCell and where modifications are applied to the entire active selection.<![CDATA[<br/>]]>		        Any changes made to this object will affect all the objects in the selection. So for example, the <![CDATA[<br/>]]>		        Font.Name may return "Arial" because the active cell has that as its resolved font name even though the other <![CDATA[<br/>]]>		        cells are using a different font but if you set the Font.Name of this object to "Arial" then all the objects <![CDATA[<br/>]]>		        affected by the selection will have their Font.Name updated to that value.</en>
         <ja>activeCell の書式を取得し、アクティブな選択の全体に変更を適用するために使用されるオブジェクトを返します。<![CDATA[<br/>]]>		        このオブジェクトに対するすべての変更は、選択対象のすべてのオブジェクトに影響を与えます。たとえば、Font.Name が「Arial」を返す場合があります。これは、他のセルが別のフォントを使用していても、アクティブ セルには、このフォントが解決されたフォント名として指定されるためです。ただし、このオブジェクトの Font.Name を「Arial」に設定した場合、選択の影響を受けるすべてのオブジェクトの Font.Name はその値に更新されます。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				var activeSelectionCellRangeFormat = $(".selector").igSpreadsheet("getActiveSelectionCellRangeFormat");
+			 ]]></codeSamples>
     </method>
     <method name="getIsRenamingWorksheet">
       <description>
         <en>Returns a boolean indicating if the user is currently editing the name of the active worksheet.</en>
         <ja>ユーザーがアクティブなワークシートの名前を編集しているかどうかを示すブール値を返します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				var isRenamingWorksheet = $(".selector").igSpreadsheet("getIsRenamingWorksheet");
+			 ]]></codeSamples>
       <returns returnType="bool">
         <en>.</en>
         <ja />
@@ -749,29 +1690,18 @@
         <en>Returns an array of the panes for the activeWorksheet.<![CDATA[<br/>]]>			    returnType="ig.spreadsheet.SpreadsheetPane[]".</en>
         <ja>activeWorksheet のペインの配列を返します。<![CDATA[<br/>]]>			    returnType="ig.spreadsheet.SpreadsheetPane[]".</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </method>
-    <method name="hitTest">
-      <description>
-        <en>Returns the topmost object of a hit test for the specified coordinate.</en>
-        <ja>指定した座標のヒット テストの最上位のオブジェクトを返します。</ja>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <param name="x" type="number" optional="false">
-        <en>The x coordinate of the point.</en>
-        <ja>ポイントの x 座標。</ja>
-      </param>
-      <param name="y" type="number" optional="false">
-        <en>The y coordinate of the point.</en>
-        <ja>ポイントの y 座標。</ja>
-      </param>
+      <codeSamples><![CDATA[ 
+				var panes = $(".selector").igSpreadsheet("getPanes");
+			 ]]></codeSamples>
     </method>
     <method name="styleUpdated">
       <description>
         <en>Notify the spreadsheet that style information used for rendering the spreadsheet may have been updated.</en>
         <ja>メニューの描画で使用されるスタイル設定情報が更新された可能性があることをスプレッドシートに通知します。</ja>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				var executed = $(".selector").igSpreadsheet("styleUpdated");
+			 ]]></codeSamples>
     </method>
   </methods>
 </widget>

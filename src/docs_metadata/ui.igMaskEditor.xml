@@ -375,7 +375,7 @@
     </option>
     <option name="padChar" type="string" defValue=" ">
       <description>
-        <en>Gets/Sets character which is used as replacement of not-filled required position in mask when editor is in display mode (not focused). Note that this option is visible, only when the <![CDATA[<a href="ui.igmaskeditor#options:revertIfNotValid" target="_blank">revertIfNotValid</a>]]> option is set to false.</en>
+        <en>Gets/Sets character which is used as replacement of not-filled required position in mask when editor is in display mode (not focused).</en>
         <ja>エディターが表示モード (フォーカスなし) のときにマスク内の埋められていない必要な位置の代用として使用する文字を取得します。</ja>
       </description>
       <codeSamples><![CDATA[ 

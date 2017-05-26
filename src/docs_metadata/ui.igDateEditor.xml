@@ -200,10 +200,10 @@
       </choices>
       <description>
         <en>Gets the value type returned by the get of value() method and option. Also affects how the value is stored for form submit.
-          The <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> option can be used to output an UTC ISO string instead.<![CDATA[<br/>]]>					For example 10:00 AM from a client with local offset of 5 hours ahead of GMT will be serialized as:<![CDATA[<br/>]]>					"2016-11-11T10:00:00+05:00".
+          The <![CDATA[<a href="ui.igdateeditor#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> option can be used to output an UTC ISO string instead.<![CDATA[<br/>]]>					For example 10:00 AM from a client with local offset of 5 hours ahead of GMT will be serialized as:<![CDATA[<br/>]]>					"2016-11-11T10:00:00+05:00".
         </en>
         <ja>value() メソッドおよびオプションの取得で返される値の型を取得します。フォームの送信のために値が保存される方法に影響します。
-        <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> オプションを使用すると、その代わりに UTC ISO 文字列を出力します。<![CDATA[<br/>]]>        たとえば、GMT から 5 時間遅れのローカル オフセットを持つクライアントからの「午前10:00」値は以下のようにシリアル化します。<![CDATA[<br/>]]>        "2016-11-11T10:00:00+05:00"。</ja>
+        <![CDATA[<a href="ui.igdateeditor#options:enableUTCDates" target="_blank">enableUTCDates</a>]]> オプションを使用すると、その代わりに UTC ISO 文字列を出力します。<![CDATA[<br/>]]>        たとえば、GMT から 5 時間遅れのローカル オフセットを持つクライアントからの「午前10:00」値は以下のようにシリアル化します。<![CDATA[<br/>]]>        "2016-11-11T10:00:00+05:00"。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -282,8 +282,8 @@
     </option>
     <option name="enableUTCDates" type="bool" defValue="false">
       <description>
-        <en>Enables/Disables serializing client date as UTC ISO 8061 string instead of using the local time and zone values.<![CDATA[<br/>]]>				The option is only applied in "date" <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:dataMode" target="_blank">dataMode</a>]]>.</en>
-        <ja>ローカル時間およびゾーン値の代わりにクライアント側の日付を UTC ISO 8061 文字列としてのシリアル化を有効/無効にします。<![CDATA[<br/>]]>				このオプションは "date" <![CDATA[<a href="ui.%%WidgetNameLowered%%#options:dataMode" target="_blank">dataMode</a>]]> のみで適用されます。</ja>
+        <en>Enables/Disables serializing client date as UTC ISO 8061 string instead of using the local time and zone values.<![CDATA[<br/>]]>				The option is only applied in "date" <![CDATA[<a href="ui.igdateeditor#options:dataMode" target="_blank">dataMode</a>]]>.</en>
+        <ja>ローカル時間およびゾーン値の代わりにクライアント側の日付を UTC ISO 8061 文字列としてのシリアル化を有効/無効にします。<![CDATA[<br/>]]>				このオプションは "date" <![CDATA[<a href="ui.igdateeditor#options:dataMode" target="_blank">dataMode</a>]]> のみで適用されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -422,8 +422,8 @@
     </option>
     <option name="maxValue" type="date" defValue="null">
       <description>
-        <en>Gets the maximum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</en>
-        <ja>ユーザーがエディターに入力できる最大値を取得または設定します。Date オブジェクトは値として設定できます。文字列値を渡すと、エディターは日付オブジェクトを作成するために javascript Date オブジェクトのコンストラクターを使用し、結果のオブジェクトを比較で使用します。MVC 日付書式も使用できます。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために displayInputFormat 設定を使用しません。</ja>
+        <en>Gets the maximum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the dateInputFormat to extract the date.</en>
+        <ja>ユーザーがエディターに入力できる最大値を取得または設定します。Date オブジェクトは値として設定できます。文字列値を渡すと、エディターは日付オブジェクトを作成するために javascript Date オブジェクトのコンストラクターを使用し、結果のオブジェクトを比較で使用します。MVC 日付書式も使用できます。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために dateInputFormat 設定を使用しません。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -440,8 +440,8 @@
     </option>
     <option name="minValue" type="date" defValue="null">
       <description>
-        <en>Gets the minimum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</en>
-        <ja>ユーザーがエディターに入力できる最小値を取得または設定します。Date オブジェクトは値として設定できます。文字列値を渡すと、エディターは日付オブジェクトを作成するために javascript Date オブジェクトのコンストラクターを使用し、結果のオブジェクトを比較で使用します。MVC 日付書式も使用できます。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために displayInputFormat 設定を使用しません。</ja>
+        <en>Gets the minimum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the dateInputFormat to extract the date.</en>
+        <ja>ユーザーがエディターに入力できる最小値を取得または設定します。Date オブジェクトは値として設定できます。文字列値を渡すと、エディターは日付オブジェクトを作成するために javascript Date オブジェクトのコンストラクターを使用し、結果のオブジェクトを比較で使用します。MVC 日付書式も使用できます。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために dateInputFormat 設定を使用しません。</ja>
       </description>
       <codeSamples><![CDATA[ 
 					//Initialize
@@ -718,8 +718,8 @@
     </option>
     <option name="value" type="date" defValue="null">
       <description>
-        <en>Gets/Sets the value of the editor. Date object can be set as value. String can be set and the editor will pass it to the Date object constructor and use the corresponding Date object as the value. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</en>
-        <ja>エディター内の値を取得または設定します。Date オブジェクトは値として設定できます。文字列を設定すると、エディターがその値を Date オブジェクトのコンストラクターに渡し、相対する Date オブジェクトを値として使用します。MVC 日付書式も使用できます。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために displayInputFormat 設定を使用しません。</ja>
+        <en>Gets/Sets the value of the editor. Date object can be set as value. String can be set and the editor will pass it to the Date object constructor and use the corresponding Date object as the value. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the dateInputFormat to extract the date.</en>
+        <ja>エディター内の値を取得または設定します。Date オブジェクトは値として設定できます。文字列を設定すると、エディターがその値を Date オブジェクトのコンストラクターに渡し、相対する Date オブジェクトを値として使用します。MVC 日付書式も使用できます。<![CDATA[<br/>]]>				注: このプロパティは、日付を抽出するために dateInputFormat 設定を使用しません。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
@@ -1478,10 +1478,10 @@
     </method>
     <method name="value">
       <description>
-        <en>Gets/Sets editor value.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</en>
+        <en>Gets/Sets editor value.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Note! This option doesn't use the dateInputFormat to extract the date.</en>
         <ja>
-        エディター値を取得または設定します。<![CDATA[<br/>]]>注: このプロパティは、日付を抽出するために displayInputFormat 設定を使用しません。
-      </ja>
+        エディター値を取得または設定します。<![CDATA[<br/>]]>注: このプロパティは、日付を抽出するために dateInputFormat 設定を使用しません。
+        </ja>
       </description>
       <codeSamples><![CDATA[ 
 				$(".selector").igDateEditor("value", new Date (2016, 2, 3);

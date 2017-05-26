@@ -1581,7 +1581,7 @@
 					$("#grid").igGridUpdating("option", "rowEditDialogOptions").showReadonlyEditors = false;
 				 ]]></codeSamples>
         </option>
-        <option name="width" type="enumeration" defValue="400px">
+        <option name="width" type="enumeration" defValue="415px">
           <choices>
             <choice name="string" type="string">
               <description>
@@ -2614,6 +2614,26 @@
                 <ja>編集モードが新しい行の追加かどうかを確認します。</ja>
               </description>
             </argument>
+            <argument name="values">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the new value for the column with the specified key.</en>
+                <ja>Gets the new value for the column with the specified key.</ja>
+              </description>
+            </argument>
+            <argument name="oldValues">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the old value for the column with the specified key.</en>
+                <ja>Gets the old value for the column with the specified key.</ja>
+              </description>
+            </argument>
           </arguments>
         </argument>
       </arguments>
@@ -2633,10 +2653,10 @@
 					ui.update;
 
 					// get value of cell in column with the key
-					ui.values[key];
+					ui.values;
 
 					// to get old value of cell in column with the key
-					ui.oldValues[key];
+					ui.oldValues;
 
 					// check if that event is raised while new-row-adding
 					ui.rowAdding;
@@ -2732,6 +2752,26 @@
                 <ja>編集モードが新しい行の追加かどうかを確認します。</ja>
               </description>
             </argument>
+            <argument name="values">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets or set the new value for the column with the specified key.</en>
+                <ja>Gets or set the new value for the column with the specified key.</ja>
+              </description>
+            </argument>
+            <argument name="oldValues">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the old value for the column with the specified key.</en>
+                <ja>Gets the old value for the column with the specified key.</ja>
+              </description>
+            </argument>
           </arguments>
         </argument>
       </arguments>
@@ -2751,10 +2791,10 @@
 					ui.update;
 
 					// get value of cell in column with the key
-					ui.values[key];
+					ui.values;
 
 					// to get old value of cell in column with the key
-					ui.oldValues[key];
+					ui.oldValues;
 
 					// check if that event is raised while new-row-adding
 					ui.rowAdding;
@@ -3104,6 +3144,26 @@
                 <ja>igGrid への参照を取得します。</ja>
               </description>
             </argument>
+            <argument name="values">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the value for the column with the specified key.</en>
+                <ja>Gets the value for the column with the specified key.</ja>
+              </description>
+            </argument>
+            <argument name="oldValues">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the default value (before editing) for the column with the specified key.</en>
+                <ja>Gets the default value (before editing) for the column with the specified key.</ja>
+              </description>
+            </argument>
           </arguments>
         </argument>
       </arguments>
@@ -3117,10 +3177,10 @@
 					ui.owner;
 
 					// get new value of cell in column with the key
-					ui.values[key];
+					ui.values;
 
 					// get default value (before editing) of cell in column with the key
-					ui.oldValues[key];
+					ui.oldValues;
 				});
 
 				//Initialize
@@ -3183,6 +3243,26 @@
                 <ja>igGrid への参照を取得します。</ja>
               </description>
             </argument>
+            <argument name="values">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the value for the column with the specified key.</en>
+                <ja>Gets the value for the column with the specified key.</ja>
+              </description>
+            </argument>
+            <argument name="oldValues">
+              <eventType>
+                <name>Object</name>
+                <link>http://api.jquery.com/Types/#Object</link>
+              </eventType>
+              <description>
+                <en>Gets the default value (before editing) for the column with the specified key.</en>
+                <ja>Gets the default value (before editing) for the column with the specified key.</ja>
+              </description>
+            </argument>
           </arguments>
         </argument>
       </arguments>
@@ -3196,10 +3276,10 @@
 					ui.owner;
 
 					// get new value of cell in column with the key
-					ui.values[key];
+					ui.values;
 
 					// get default value (before editing) of cell in column with the key
-					ui.oldValues[key];
+					ui.oldValues;
 				});
 
 				//Initialize
