@@ -1827,7 +1827,9 @@
 					mouseup: this._cancelEventHandler,
 					click: this._cancelEventHandler
 				});
-			$container = $("<div></div>")
+			/* M.H. 29 May 2017 Fix for bug 237086: Sorting indicator duplicates on every sort if there is a currentSortDirection set and ColumnMoving feature is enabled */
+			$container = th.find(".ui-iggrid-indicatorcontainer");
+			$container = $container.length ? $container : $("<div></div>")
 				.addClass(this.css.dropDownIndicatorContainer).appendTo(th);
 			$button.appendTo($anchor);
 			$anchor.appendTo($container);
