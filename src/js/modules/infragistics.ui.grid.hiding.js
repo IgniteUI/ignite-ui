@@ -2380,12 +2380,8 @@
 			return dropDown;
 		},
 		_toggleDropDown: function (button, dropDown, isCalledFromBlur) {
-			var th, rOffset,
-				isLast,
-				offset,
-				left,
-				isVisible = (dropDown.is(":visible") === true),
-				self = this;
+			var th, rOffset, isLast, offset, left, self = this,
+				isVisible = (dropDown.is(":visible") === true);
 			if ((dropDown.data("isAnimating") === true) ||
 					(isVisible === false && isCalledFromBlur === true)) {
 				return;
@@ -2397,10 +2393,12 @@
 				offset = $.ig.util.offset(th);
 				if (isLast) {
 					left = offset.left + th.outerWidth() - dropDown.outerWidth();
-					left = Math.max(0, left);
 				} else {
-					left = offset.left;
+					/* M.H. 30 May 2017 Fix for bug 237138: When the hiding indicator is next to the igSplitter showing the hiding dropdown moves the grid. */
+					left = (th.closest("div").outerWidth() - th.position().left < dropDown.outerWidth()) ?
+							button.outerWidth() + offset.left - dropDown.outerWidth() : offset.left;
 				}
+				left = Math.max(0, left);
 				rOffset = $.ig.util.getRelativeOffset(dropDown);
 				dropDown.css("top", offset.top + th.outerHeight() - rOffset.top);
 				dropDown.css("left", left - rOffset.left);
