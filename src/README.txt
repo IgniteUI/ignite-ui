@@ -56,4 +56,4 @@ http://www.jsviews.com/#jsrender
 MIT License: https://github.com/BorisMoore/jsrender/blob/master/MIT-LICENSE.txt
 
 ==============================================================
-Copyright © 2011-2016 Infragistics, Inc. All rights reserved.
+Copyright © 2011-2017 Infragistics, Inc. All rights reserved.
