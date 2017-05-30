@@ -832,7 +832,7 @@ $(".selector").igDataChart("option", "axes",
         <option name="label" type="object" defValue="null">
           <description>
             <en>Gets or sets the label mapping property to use for axis labels.</en>
-            <ja>Gets or sets the label mapping property to use for axis labels.</ja>
+            <ja>軸ラベルに使用するラベル マッピング プロパティを取得または設定します。</ja>
           </description>
           <codeSamples><![CDATA[
 var data = [{ "Label": "2009", "Item1": "Value1", "Item2": 1000, "Item3": 1019.75}, 
@@ -3029,7 +3029,7 @@ $(".selector").igDataChart("option", "series",
     <option name="horizontalZoomable" type="bool" defValue="false" deprecated="true">
       <description>
         <en>Gets or sets the current Chart's horizontal zoomability.  This option is deprecated - please use `isHorizontalZoomEnabled` instead.</en>
-        <ja>現在の Chart の水平ズーム可否を取得または設定します。  This option is deprecated - please use `isHorizontalZoomEnabled` instead.</ja>
+        <ja>現在の Chart の水平ズーム可否を取得または設定します。このオプションは非推奨です。代わりに isHorizontalZoomEnabled を使用してください。</ja>
       </description>
       <codeSamples><![CDATA[
 		//	Initialization
@@ -10184,7 +10184,7 @@ $(".selector").igDataChart({
     <option name="verticalZoomable" type="bool" defValue="false" deprecated="true">
       <description>
         <en>Gets or sets the current Chart's vertical zoomability.  This option is deprecated - please use `isVerticalZoomEnabled` instead.</en>
-        <ja>現在の Chart の垂直ズーム可否を取得または設定します。  This option is deprecated - please use `isVerticalZoomEnabled` instead.</ja>
+        <ja>現在の Chart の垂直ズーム可否を取得または設定します。このオプションは非推奨です。代わりに isVerticalZoomEnabled を使用してください。</ja>
       </description>
       <codeSamples><![CDATA[
 		//	Initialization

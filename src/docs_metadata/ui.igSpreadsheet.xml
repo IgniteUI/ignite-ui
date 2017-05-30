@@ -742,7 +742,7 @@
               </eventType>
               <description>
                 <en>Gets the previous active cell.</en>
-                <ja>Gets the previous active cell.</ja>
+                <ja>前のアクティブ セルを取得します。</ja>
               </description>
             </argument>
             <argument name="newValue">
@@ -752,7 +752,7 @@
               </eventType>
               <description>
                 <en>Gets the current active cell.</en>
-                <ja>Gets the current active cell.</ja>
+                <ja>現在のアクティブ セルを取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -818,7 +818,7 @@
               </eventType>
               <description>
                 <en>Gets the previous active <![CDATA[<a href="ig.spreadsheet.SpreadsheetPane" target="_blank">pane</a>]]>.</en>
-                <ja>Gets the previous active <![CDATA[<a href="ig.spreadsheet.SpreadsheetPane" target="_blank">pane</a>]]>. </ja>
+                <ja>前のアクティブ <![CDATA[<a href="ig.spreadsheet.SpreadsheetPane" target="_blank">ペイン</a>]]>を取得します。 </ja>
               </description>
             </argument>
             <argument name="newActivePane">
@@ -828,7 +828,7 @@
               </eventType>
               <description>
                 <en>Gets the current active <![CDATA[<a href="ig.spreadsheet.SpreadsheetPane" target="_blank">pane</a>]]>.</en>
-                <ja>Gets the current active <![CDATA[<a href="ig.spreadsheet.SpreadsheetPane" target="_blank">pane</a>]]>.</ja>
+                <ja>現在のアクティブ <![CDATA[<a href="ig.spreadsheet.SpreadsheetPane" target="_blank">ペイン</a>]]>を取得します。</ja>
               </description>
             </argument>
             <argument name="activeCell">
@@ -838,7 +838,7 @@
               </eventType>
               <description>
                 <en>Gets the active cell of the new active pane or null if there is no active pane.</en>
-                <ja>Gets the active cell of the new active pane or null if there is no active pane.</ja>
+                <ja>新しいアクティブ ペインのアクティブ セルを取得します。アクティブ ペインがない場合は null。</ja>
               </description>
             </argument>
             <argument name="visibleRange">
@@ -848,7 +848,7 @@
               </eventType>
               <description>
                 <en>Gets the current visible range of the new active pane or null if there is no active pane.</en>
-                <ja>Gets the current visible range of the new active pane or null if there is no active pane.</ja>
+                <ja>新しいアクティブ ペインの現在の表示範囲を取得します。アクティブ ペインがない場合は null。</ja>
               </description>
             </argument>
           </arguments>
@@ -914,7 +914,7 @@
               </eventType>
               <description>
                 <en>Gets the previous active <![CDATA[<a href="ig.excel.Worksheet" target="_blank">worksheet</a>]]>.</en>
-                <ja>Gets the previous active <![CDATA[<a href="ig.excel.Worksheet" target="_blank">worksheet</a>]]>.</ja>
+                <ja>前のアクティブ <![CDATA[<a href="ig.excel.Worksheet" target="_blank">ワークシート</a>]]>を取得します。</ja>
               </description>
             </argument>
             <argument name="oldActiveWorksheetName">
@@ -924,7 +924,7 @@
               </eventType>
               <description>
                 <en>Gets the name of the previous active worksheet or null if oldActiveWorksheet is null.</en>
-                <ja>Gets the name of the previous active worksheet or null if oldActiveWorksheet is null.</ja>
+                <ja>前のアクティブ ワークシートの名前を取得します。oldActiveWorksheet が null の場合は null。</ja>
               </description>
             </argument>
             <argument name="newActiveWorksheet">
@@ -934,7 +934,7 @@
               </eventType>
               <description>
                 <en>Gets the current active <![CDATA[<a href="ig.excel.Worksheet" target="_blank">worksheet</a>]]>.</en>
-                <ja>Gets the current active <![CDATA[<a href="ig.excel.Worksheet" target="_blank">worksheet</a>]]>.</ja>
+                <ja>現在のアクティブ <![CDATA[<a href="ig.excel.Worksheet" target="_blank">ワークシート</a>]]>を取得します。</ja>
               </description>
             </argument>
             <argument name="newActiveWorksheetName">
@@ -944,7 +944,7 @@
               </eventType>
               <description>
                 <en>Gets the name of the new active worksheet or null if newActiveWorksheet is null.</en>
-                <ja>Gets the name of the new active worksheet or null if newActiveWorksheet is null.</ja>
+                <ja>新しいアクティブ ワークシートの名前を取得します。newActiveWorksheet が null の場合は null。</ja>
               </description>
             </argument>
           </arguments>

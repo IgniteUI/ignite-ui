@@ -2771,9 +2771,7 @@
               </eventType>
               <description>
                 <en>Gets the new value for the column with the specified key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>指定したキーで列の新しい値を取得します。</ja>
               </description>
             </argument>
             <argument name="oldValues">
@@ -2783,9 +2781,7 @@
               </eventType>
               <description>
                 <en>Gets the old value for the column with the specified key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>指定したキーで列の古い値を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -2893,7 +2889,7 @@
               </eventType>
               <description>
                 <en>Check if any of the values is changed which will cause update in the data source. Can be manually set to false to prevent this update.</en>
-                <ja>Check if any of the values is changed which will cause update in the data source. Can be manually set to false to prevent this update.</ja>
+                <ja>データ ソースに更新を実行する値変更があるかどうかを確認します。この更新を回避するには、手動的に false に設定できます。</ja>
               </description>
             </argument>
             <argument name="rowAdding">
@@ -2913,9 +2909,7 @@
               </eventType>
               <description>
                 <en>Gets or set the new value for the column with the specified key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>指定したキーで列の新しい値を取得または設定します。</ja>
               </description>
             </argument>
             <argument name="oldValues">
@@ -2925,9 +2919,7 @@
               </eventType>
               <description>
                 <en>Gets the old value for the column with the specified key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>指定したキーで列の古い値を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -3309,9 +3301,7 @@
               </eventType>
               <description>
                 <en>Gets the value for the column with the specified key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>指定したキーの列の値を取得します。</ja>
               </description>
             </argument>
             <argument name="oldValues">
@@ -3321,9 +3311,7 @@
               </eventType>
               <description>
                 <en>Gets the default value (before editing) for the column with the specified key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>指定したキーの列のデフォルト値 (編集前) を取得します。</ja>
               </description>
             </argument>
           </arguments>
@@ -3412,9 +3400,7 @@
               </eventType>
               <description>
                 <en>Gets the value for the column with the specified key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>指定したキーの列の値を取得します。</ja>
               </description>
             </argument>
             <argument name="oldValues">
@@ -3424,9 +3410,7 @@
               </eventType>
               <description>
                 <en>Gets the default value (before editing) for the column with the specified key.</en>
-                <ja>
-                  <br />
-                </ja>
+                <ja>指定したキーの列のデフォルト値 (編集前) を取得します。</ja>
               </description>
             </argument>
           </arguments>

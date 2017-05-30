@@ -406,7 +406,7 @@ $(".selector").igMap("option", "backgroundContent", {
         <option name="tilePath" type="string" defValue="null">
           <description>
             <en>Gets or sets the map tile image uri.<![CDATA[<br/>]]>                For Bing Maps this is populated by bing imagery.<![CDATA[<br/>]]>                For Open Street Map this option can accept custom URL for the tiles. Default is: 'tile.openstreetmap.org/{Z}/{X}/{Y}.png'. No protocol set means that 'http://' or 'https://' will be prepended automatically depending on the hosting site protocol. {Z} - denotes tile zoom, {X} - denotes tile horizontal position, {Y} - denotes tile vertical position.</en>
-            <ja>マップ タイル イメージの URI を取得または設定します。<![CDATA[<br/>]]>                For Bing Maps this is populated by bing imagery.<![CDATA[<br/>]]>                For Open Street Map this option can accept custom URL for the tiles. Default is: 'tile.openstreetmap.org/{Z}/{X}/{Y}.png'. No protocol set means that 'http://' or 'https://' will be prepended automatically depending on the hosting site protocol. {Z} - denotes tile zoom, {X} - denotes tile horizontal position, {Y} - denotes tile vertical position.</ja>
+            <ja>マップ タイル イメージの URI を取得または設定します。<![CDATA[<br/>]]>                Bing Maps では、bing イメージで生成されます。<![CDATA[<br/>]]>                Open Street Map では、このオプションはタイルにカスタム URL を使用できます。デフォルトは、'tile.openstreetmap.org/{Z}/{X}/{Y}.png'。プロトコル設定なしの場合は、'http://' または 'https://' がホスティング サイトのプロトコルに基づいて自動的に追加されます。{Z} - タイル ズームを表します。{X} - タイルの水平位置を表します。{Y} - タイルの垂直位置を表します。</ja>
           </description>
           <codeSamples><![CDATA[
 //Initialization

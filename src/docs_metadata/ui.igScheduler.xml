@@ -570,7 +570,7 @@
       </choices>
       <description>
         <en>Gets/Sets current view mode in the Scheduler. If this options is not defined, then the first defined view in the views property is taken.</en>
-        <ja>Scheduler の現在ビュー モードを取得または設定します。 If this options is not defined, then the first defined view in the views property is taken.</ja>
+        <ja>Scheduler の現在ビュー モードを取得または設定します。この位置が定義されていない場合、views プロパティで最初に定義したビューが取得されます。</ja>
       </description>
       <codeSamples><![CDATA[ 
 				//Initialize
