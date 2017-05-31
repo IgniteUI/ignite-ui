@@ -103,7 +103,7 @@
 			testId_7 = "test 7: test expand a row which is not in the display container";
 			testId_8 = "test 8: test scroll to bottom and collapse last parent";
 
-			test(testId_1, function () {
+			test(testId_1, 4, function () {
 				stop();
 				createTreeGrid({
 					virtualization: true,
@@ -117,19 +117,14 @@
 				//not all records are rendered
 				ok($("#treegrid tbody tr").length < $("#treegrid").data("igTreeGrid").options.dataSource.length,
 					"Rendered records are less than records in datasource");
-
 				$("#treegrid").igTreeGrid("toggleRow", 1, function() {
 					//row height should not change on collapsing rows
 					equal($("#treegrid tbody tr:first").outerHeight(), rowHeight, "Row height is changed on collapsing");
-
 					//scroll height should be equal to height of the row
 					equal($("#treegrid_scrollContainer div").css("height"), rowHeight + "px", "Scroll bar has updated correctly");
-
 					//only one row is rendered
 					equal($("#treegrid tbody tr").length, 1, "Only one row should be rendered");
-					start();
 				});
-				stop();
 			});
 
 			test(testId_2, function() {
@@ -179,7 +174,6 @@
 
 					ok($("#treegrid tbody tr").length < $("#treegrid").data("igTreeGrid").options.dataSource.length,
 						"Rendered records should be less than records in datasource");
-
 					$(document).off("igtreegridvirtualrecordsrender", "#treegrid");
 					start();
 				});
@@ -408,32 +402,17 @@
 			});
 			*/
 			//bug #220137
-			test("test expanding a column in virtual treegrid retains the focus to the indicator", function () {
+			test("test expanding a column in virtual treegrid retains the focus to the indicator", 1, function () {
 				stop();
-				stop();
-				createTreeGrid({
-					virtualization: true,
-					virtualizationMode: "continuous",
-					height: 200
-				}, true, false, 50);
-
-				
 				$("#container").append("<div id='treegrid1'></div>");
 				$("#treegrid1").igTreeGrid($.extend(true, {}, treeGridHierarchicalDSOpts));
-
-				$("#treegrid tbody tr:first span[data-expand-button]").focus();
-				$("#treegrid tbody tr:first span[data-expand-button]").mouseup();
-
-				stop();
-				$("#treegrid").one("igtreegridrowcollapsed", function() {
-					setTimeout(function () {
-						ok($("#treegrid tbody tr:first span[data-expand-button]")[0] === document.activeElement,
-						"Expand button is retained active");
-						$("#treegrid1").igTreeGrid("destroy").remove();
-						start();
-					}, 1);
+				$("#treegrid1").one("igtreegridrowcollapsed", function() {
+					ok($("#treegrid1 tbody tr:first span[data-expand-button]")[0] === document.activeElement,
+					"Expand button is retained active");
+					$("#treegrid1").igTreeGrid("destroy").remove();
 				});
-
+				$("#treegrid1 tbody tr:first span[data-expand-button]").focus();
+				$("#treegrid1 tbody tr:first span[data-expand-button]").mouseup();
 			});
 
 			//bug 224621

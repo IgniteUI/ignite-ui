@@ -99,7 +99,7 @@
 					}
 				);
 				$("#treegrid").igTreeGrid("collapseRow", 5);
-				$("#treegrid tbody th.ui-iggrid-rowselector-class").each(
+				$("#treegrid tbody >tr:visible>th.ui-iggrid-rowselector-class").each(
 					function (index, element) {
 						equal(parseInt($(element).find("span.ui-iggrid-rowselector-row-number")[0].innerHTML),
 							index + 1,
@@ -321,15 +321,13 @@
 						"The child of the next row selector");
 					ok(rowSelectorsHasValidValues("treegrid"), "Row selector values are valid");
 					$(document).off("igtreegridrowcollapsed", "#treegrid");
-					start();
 				});
 
 				$("#treegrid tbody tr[data-id='5'] td.ui-igtreegrid-expansion-indicator-cell span.ui-igtreegrid-expansion-indicator").mouseup();
-				stop();
 			});
 
 			testName = "test hierarchical numberig format is applied correctly when expanding rows";
-			test(testName, function () {
+			test(testName, 6, function () {
 				var expanderSelector = "#treegrid tbody tr[data-id='5'] td.ui-igtreegrid-expansion-indicator-cell span.ui-igtreegrid-expansion-indicator";
 				stop();
 				createTreeGrid({
@@ -360,13 +358,11 @@
 						"1.6",
 						"The row after the expanded one has correct row selectors value");
 					$(document).off("igtreegridrowexpanded");
-					start();
 				});
 				//collapse and expand
 				$("#treegrid").igTreeGrid("collapseRow", 5, function () {
 					$(expanderSelector).mouseup();
 				});
-				stop();
 			});
 
 			testName = "test hierarchical numberig format is applied correctly when expanding rows";
@@ -402,13 +398,11 @@
 						"1.6",
 						"The row after the expanded one has correct row selectors value");
 					$(document).off("igtreegridrowexpanded");
-					start();
 				});
 				//expand with API and click on the expander icon
 				$("#treegrid").igTreeGrid("expandRow", 0, function () {
 					$(expanderSelector).mouseup();
 				});
-				stop();
 			});
 
 			testName = "test disabling row numbering";
@@ -620,11 +614,9 @@
 					ok($("#treegrid tbody tr[data-id='4'] span.ui-igcheckbox-normal>span").hasClass("ui-igcheckbox-normal-on"),
 						"The checkbox of the selected row is checked");
 					$(document).off("igtreegridrowexpanded", "#treegrid");
-					start();
 				});
 				//expand first row
 				$(expanderSelector).mouseup();
-				stop();
 			});
 
 			testName = "test hierarchical numbering mode with paging";
@@ -1253,10 +1245,8 @@
 							"The height of fixed and unfixed part of row with id " + $(element).attr("data-id") + " are correct");
 					});
 					$(document).off("igtreegridrowcollapsed");
-					start();
 				});
 				$("#treegrid tbody tr:first td.ui-igtreegrid-expansion-indicator-cell span.ui-igtreegrid-expansion-indicator").mouseup();
-				stop();
 			});
 
 			testName = "test column fixing and row selectors with hierarchical numbering";

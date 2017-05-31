@@ -1456,7 +1456,7 @@
 				paramType="function" optional="true" If specified it is called once the row is expanded/collapsed
 			*/
 			var primaryKeyCol, noCancel = true, func, args, callbackArgs, rowId, $row, me = this,
-				rows, $fRow, $ufRow, isExpanded = expand;
+				rows, $fRow, $ufRow, isExpanded = expand, $tr, $ae, $cell, cellInd;
 			if (row instanceof $) {
 				$row = row;
 				if (!_aNull(this.options.primaryKey)) {
@@ -1507,33 +1507,28 @@
 			if (noCancel) {
 				/* M.K.2/19/2015 Fix for bug 189178: Loading indicator does not show when loading data on demand */
 				this._loadingIndicator.show();
-				setTimeout(function () {
-					/*if (!_aNull(me.options.primaryKey)) {
-					D.K. Fix for bug #205275 - Losing focus when trying to expand/collapse using keyboard navigation when using paging */
-					var $tr, $ae = $(document.activeElement),
-						$cell = $ae.closest("td"),
-						cellInd = $cell.index();
-						me.dataSource.setExpandedStateByPrimaryKey(rowId, expand, callbackArgs);
-					if (me._rerenderGridRowsOnToggle()) {
-						$tr = me.element.find("[data-id=\"" + rowId + "\"]");
-						if ($tr.length) {
-							if ($ae.is("tr")) {
-								$ae = $tr;
-								$tr.focus();
-							}
-							if ($ae.is("td")) {
-								$ae = $tr.children("td:nth-child(" + (cellInd + 1) + ")");
-								$ae.focus();
-							} else if ($ae.attr("data-expand-button") !== undefined) {
-								$ae = $tr.find("[data-expand-button]");
-								$ae.focus();
-							}
+				/*if (!_aNull(me.options.primaryKey)) {
+				D.K. Fix for bug #205275 - Losing focus when trying to expand/collapse using keyboard navigation when using paging */
+				$ae = $(document.activeElement);
+				$cell = $ae.closest("td");
+				cellInd = $cell.index();
+				me.dataSource.setExpandedStateByPrimaryKey(rowId, expand, callbackArgs);
+				if (me._rerenderGridRowsOnToggle()) {
+					$tr = me.element.find("[data-id=\"" + rowId + "\"]");
+					if ($tr.length) {
+						if ($ae.is("tr")) {
+							$ae = $tr;
+							$tr.focus();
+						}
+						if ($ae.is("td")) {
+							$ae = $tr.children("td:nth-child(" + (cellInd + 1) + ")");
+							$ae.focus();
+						} else if ($ae.attr("data-expand-button") !== undefined) {
+							$ae = $tr.find("[data-expand-button]");
+							$ae.focus();
 						}
 					}
-					/*} else {
-						me.dataSource.setExpandedStateByRowIndex(rowId, expand, callbackArgs);
-					} */
-				}, 0);
+				}
 			}
 		},
 		_toggleRowSuccessors: function ($row) {

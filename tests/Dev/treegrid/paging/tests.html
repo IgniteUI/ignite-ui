@@ -147,7 +147,7 @@
 			});
 
 			//bug #188124
-			test("test paging label changes when collapsing rows", function() {
+			test("test paging label changes when collapsing rows", 1, function() {
 				stop();
 				createTreeGrid({
 					features: [
@@ -157,9 +157,7 @@
 
 				treegrid.igTreeGrid("collapseRow", 0, function() {
 					ok(isRowCollapsed(treegrid.find("tbody tr:first")), "first row is collapsed");
-					start();
 				});
-				stop();
 			});
 
 			//Bug #229997 - When paging is enabled after editing a value in TreeGrid the tooltip shows incorrect text
@@ -461,7 +459,6 @@
 				// collapse record and check whether  paging label/index/dropdown are not changed
 				$grid.igTreeGrid("collapseRow", 0, function () {
 					verifyPaging(gridId, 1, 3, 1, 4);
-					start();
 					// go to the (last)second page using API pageIndex
 					$grid.igTreeGridPaging("pageIndex", 1);
 					verifyPaging(gridId, 2, 1, 4, 4);
@@ -478,7 +475,6 @@
 					equal($grid.find(">tbody>tr").length, "1", "Test whether only first root record is visible and expansion state is persisted");
 					ok(!isRowExpanded($grid.find(">tbody>tr:first")), "Test whether the root record is collapsed");
 				});
-				stop();
 			});
 
 			test("Mode: 'allLevels'", function () {
@@ -494,11 +490,8 @@
 					],
 					width: 600
 				}, undefined, undefined, undefined, gridId);
-			
 				stop();
-			
 				setTimeout(function () {
-			
 					equal($("#" + gridId + ">tbody>tr").length, pageSize, "Count of records should be " + pageSize);
 					$grid = $("#" + gridId);
 					$grid.igTreeGrid("collapseRow", 0, function () {

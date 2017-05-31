@@ -141,10 +141,8 @@
 						equal($("#treegrid").find("tbody tr:first").attr("aria-owns"),
 							"treegrid_4 treegrid_5 treegrid_6 treegrid_7",
 							"The attribute area owns has the immediate childer ids");
-						start();
 					});
 				});
-				stop();
 			});
 
 			//bug #189460
@@ -155,12 +153,10 @@
 					ok(isRowCollapsed(treegrid.find("tbody tr:first")));
 					areInvisibleRowsWithId([4, 5, 6, 7, 8, 9, 10]);
 					treegrid.igTreeGrid("toggleRow", treegrid.find("tbody tr:first"), function () {
-						start();
 						ok(isRowExpanded(treegrid.find("tbody tr:first")));
 						areVisibleRowsWithId([4, 5, 6, 7, 8, 9, 10]);
 					});
 				});
-				stop();
 			});
 
 			//collapseRow($(tr)) & expandRow($(tr))
@@ -170,12 +166,10 @@
 					ok(isRowCollapsed(treegrid.find("tbody tr:first")));
 					areInvisibleRowsWithId([4, 5, 6, 7, 8, 9, 10]);
 					treegrid.igTreeGrid("expandRow", treegrid.find("tbody tr:first"), function () {
-						start();
 						ok(isRowExpanded(treegrid.find("tbody tr:first")));
 						areVisibleRowsWithId([4, 5, 6, 7, 8, 9, 10]);
 					});
 				});
-				stop();
 			});
 
 			//destroy
@@ -279,9 +273,7 @@
 					equal(treegrid.find("tbody tr[data-id='2'] span.ui-igtreegrid-expansion-indicator").attr("title"),
 						"CLOSE IT FROM HERE",
 						"Tooltip of the collapse button is correctly set");
-					start();
 				});
-				stop();
 			});
 
 			test(testId_24, function () {
@@ -805,9 +797,7 @@
 					$("#container").append("<table id='treegrid'></table>");
 					//reaply the treegrid to variable since this test broke it.
 					treegrid = $("#treegrid");
-					start();
 				});
-				stop();
 			});
 
 			test(testId_230, function () {

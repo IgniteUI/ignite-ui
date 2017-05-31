@@ -374,7 +374,7 @@
 			});
 
 			//bug #185956
-			test(testId_6, function () {
+			test(testId_6, 33, function () {
 				stop();
 				createTreeGrid({
 					features: [
@@ -387,18 +387,12 @@
 				}, true);
 
 				treegrid.igTreeGrid("dataBind");
-
 				equal(treegrid.find("tbody tr").length, 15, "All treegrid records are rendered");
-
 				treegrid.igTreeGridColumnFixing("fixColumn", "id");
 				$(document).on("igtreegridrowcollapsed", "#treegrid", function (evt, ui) {
 					ok($("#treegrid_fixed tbody tr[data-id='0'] span.ui-igtreegrid-expansion-indicator").hasClass("ui-icon-plus"), "First row is collapsed");
-
-					$("#treegrid_fixed span[data-expand-button]").eq(0).mouseup();
-
 					$(document).on("igtreegridrowexpanded", "#treegrid", function (evt, ui) {
 						ok($("#treegrid_fixed tbody tr[data-id='0'] span.ui-igtreegrid-expansion-indicator").hasClass("ui-icon-minus"), "First row is collapsed");
-
 						//verify are row heights syncronized
 						treegrid.find("tbody tr").each(function (index, element) {
 							equal($(element).position().top,
@@ -411,13 +405,11 @@
 						//off
 						$(document).off("igtreegridrowcollapsed");
 						$(document).off("igtreegridrowexpanded");
-						start();
 					});
-
+					$("#treegrid_fixed span[data-expand-button]").eq(0).mouseup();
 				});
 
 				$("#treegrid_fixed span[data-expand-button]").eq(0).mouseup();
-				stop();
 			});
 
 			test(testId_7, function () {
@@ -473,7 +465,6 @@
 						//off
 						$(document).off("igtreegridrowcollapsed");
 						$(document).off("igtreegridrowexpanded");
-						start();
 					});
 
 					//trigger click and verify we are not in edit mode and row should be collapsed
@@ -481,7 +472,6 @@
 				});
 				//trigger expanding
 				firstRow.find("span[data-expand-button]").eq(0).mouseup();
-				stop();
 			});
 
 			test(testId_8, function () {
