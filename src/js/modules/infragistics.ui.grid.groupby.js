@@ -870,7 +870,7 @@
 					*/
 					groupSummaries: [
 						{
-							/* type="string|function" Specifies the summary name or function that will be applied.
+						    /* type="string|function" Specifies the summary name or function that will be applied. If the name is not found in $.ig.util.defaultSummaryMethods and if a function with the same name is defined inside the window, it will use it instead.
 							```
 								//Initialize
 								$(".selector").igGrid({
@@ -909,7 +909,7 @@
 									]
 								});
 							```
-							string type="string" the name of the summary that will be used. All summaries are defined in $.ig.util.defaultSummaryMethods.
+							string type="string" the name of the summary that will be used. All summaries are defined in $.ig.util.defaultSummaryMethods. 
 							function type="function" custom function that will be used as a summary.
 							*/
 							summaryFunction: null,
@@ -950,8 +950,9 @@
 							```
 							*/
 							summaryTemplate: "{label}{result}",
-							/* type="bool" Enables/disables the use of formatted result depending on the column the summary is applied to. 
-								If a column doesn't have formmater specified, no formatter will be applied to the summary result as well.
+						    /* type="string" Applies format for the summary value.
+                                This format option is null by default and is not taken into account, but if column format is specified, it will take that into consideration.
+                                If neither this option and a column format are specified, depending on the [autoFormat](ui.iggrid#options:autoFormat) option, it will decide if it should take the regional settings.
 							```
 								//Initialize
 								$(".selector").igGrid({
@@ -1553,8 +1554,9 @@
 					```
 					*/
 					summaryTemplate: "{label}{value}",
-					/* type="bool" Enables/disables the use of formatted result depending on the column the summary is applied to. 
-						If a column doesn't have formmater specified, no formatter will be applied to the summary result as well.
+				    /* type="string" Applies format for the summary value.
+                        This format option is null by default and is not taken into account, but if column format is specified, it will take that into consideration.
+                        If neither this option and a column format are specified, depending on the [autoFormat](ui.iggrid#options:autoFormat) option, it will decide if it should take the regional settings.
 					```
 						//Initialize
 						$(".selector").igGrid({
