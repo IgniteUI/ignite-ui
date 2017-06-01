@@ -88,36 +88,202 @@
 		options: {
 			// specific hierarchical grid options go here. everything else gets merged with the flat grid CSS (meaning root level)
 			// even though this widget *does not extend* the flat grid
-			/* type="number" Only the first level will be data-bound initially. Also serves as "render" depth, meaning that depending on this prop, the grid will */
+			/* type="number" Only the first level will be data-bound initially. Also serves as "render" depth, meaning that depending on this prop, the grid will
+			```
+			//Initialize
+			$(".selector").%%WidgetName%%({
+				initialDataBindDepth: 1
+			});
+
+			//Get
+			 var accessibility = $(".selector").%%WidgetName%%("option", "initialDataBindDepth");
+			```
+			*/
 			initialDataBindDepth: -1,
-			/* type="number" No levels will be automatically expanded when the widget is instantiated for the first time */
+			/* type="number" No levels will be automatically expanded when the widget is instantiated for the first time
+			```
+			//Initialize
+			$(".selector").%%WidgetName%%({
+				initialExpandDepth: 1
+			});
+
+			//Get
+			var accessibility = $(".selector").%%WidgetName%%("option", "initialExpandDepth");
+			```
+			*/
 			initialExpandDepth: -1,
-			/* type="bool" If true, encodes all requests using OData conventions and the $expand syntax */
+			/* type="bool" If true, encodes all requests using OData conventions and the $expand syntax
+			```
+			//Initialize
+			$(".selector").%%WidgetName%%({
+				odata: true
+			});
+
+			//Get
+			var accessibility = $(".selector").%%WidgetName%%("option", "odata");
+
+			//Set
+			$(".selector").%%WidgetName%%("option", "odata", true);
+			```
+			*/
 			odata: false,
 			/* type="bool" If true, load on demand will be achieved using REST compliant resource access with appropriate url-s for
-				the ajax GET calls. */
+				the ajax GET calls.
+			```
+			//Initialize
+			$(".selector").%%WidgetName%%({
+				rest: true
+			});
+
+			//Get
+			var rest = $(".selector").%%WidgetName%%("option", "rest");
+			```
+			*/
 			rest: false,
-			/* type="number" Specifies the limit on the number of levels to bind to */
+			/* type="number" Specifies the limit on the number of levels to bind to
+			```
+			//Initialize
+			$(".selector").%%WidgetName%%({
+				maxDataBindDepth: 3
+			});
+
+			//Get
+			var accessibility = $(".selector").%%WidgetName%%("option", "maxDataBindDepth");
+			```
+			*/
 			maxDataBindDepth: -1,
-			/* type="string" Specifies the default property in the response where children will be located */
+			/* type="string" Specifies the default property in the response where children will be located
+			```
+			//Initialize
+			$(".selector").%%WidgetName%%({
+				defaultChildrenDataProperty: "childLayout"
+			});
+			//Get
+			var accessibility = $(".selector").%%WidgetName%%("option", "defaultChildrenDataProperty");
+
+			//Set
+			$(".selector").%%WidgetName%%("option", "defaultChildrenDataProperty", "childLayout");
+			```
+			*/
 			defaultChildrenDataProperty: "children",
 			/* type="bool" if true, will autogenerate all layouts assuming default values for "childrenDataProperty"
 				When autoGenerateLayouts is enabled, it will automatically generate all columns recursively. (all columns on all levels)
+			```
+			//Initialize
+			$(".selector").%%WidgetName%%({
+				autoGenerateLayouts: true
+			});
+
+			//Get
+			var accessibility = $(".selector").%%WidgetName%%("option", "autoGenerateLayouts");
+
+			//Set
+			$(".selector").%%WidgetName%%("option", "autoGenerateLayouts", true);
+			```
 			*/
 			autoGenerateLayouts: false,
-			/* type="bool" applies a linear animation - either expanding or collapsing depending on the parent row state */
+			/* type="bool" applies a linear animation - either expanding or collapsing depending on the parent row state
+			```
+			//Initialize
+			$(".selector").%%WidgetName%%({
+				expandCollapseAnimations: true
+			});
+
+			//Get
+			var accessibility = $(".selector").%%WidgetName%%("option", "expandCollapseAnimations");
+			//Set
+			$(".selector").%%WidgetName%%("option", "expandCollapseAnimations", true);
+			```
+			*/
 			expandCollapseAnimations: true,
-			/* type="number" Specifies the expand column width */
+			/* type="number" Specifies the expand column width
+			```
+			//Initialize
+			$(".selector").%%ParentWidgetName%%({
+				expandColWidth: 50
+			});
+
+			//Get
+			var expandColWidth = $(".selector").%%WidgetName%%("option", "expandColWidth");
+			```
+			*/
 			expandColWidth: 30,
-			/* type="string" Specifies the delimiter for constructing paths , for hierarchical lookup of data */
+			/* type="string" Specifies the delimiter for constructing paths , for hierarchical lookup of data
+			```
+			//Initialize
+			$(".selector").%%WidgetName%%({
+				pathSeparator: "/"
+			});
+
+			//Get
+			var pathSeparator = $(".selector").%%WidgetName%%("option", "pathSeparator");
+			```
+			*/
 			pathSeparator: "/",
-			/* type="number" The row expanding/collapsing animation duration in ms. */
+			/* type="number" The row expanding/collapsing animation duration in ms.
+			```
+			//Initialize
+			 $(".selector").%%WidgetName%%({
+				animationDuration: 1000
+			});
+
+			//Get
+			var accessibility = $(".selector").%%WidgetName%%("option", "animationDuration");
+
+			//Set
+			$(".selector").%%WidgetName%%("option", "animationDuration", 1000);
+			$(".selector").%%WidgetName%%("dataBind");
+			```
+			*/
 			animationDuration: 500,
-			/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently collapsed */
+			/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently collapsed
+			```
+			//Initialize
+			$(".selector").%%WidgetName%%({
+				expandTooltip: "Custom expnad tooltip text"
+			});
+
+			//Get
+			var accessibility = $(".selector").%%WidgetName%%("option", "expandTooltip");
+
+			//Set
+			$(".selector").%%WidgetName%%("option", "expandTooltip", "Custom expnad tooltip text");
+			$(".selector").%%WidgetName%%("dataBind");
+			```
+			*/
 			expandTooltip: $.ig.Grid.locale.expandTooltip,
-			/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently expanded */
+			/* type="string" Specifies the default tooltip applied to an expand column cell, that is currently expanded
+			```
+			//Initialize
+			$(".selector").%%WidgetName%%({
+				collapseTooltip: "Custom Collapse Tooltip Text"
+			});
+
+			//Get
+			var accessibility = $(".selector").%%WidgetName%%("option", "collapseTooltip");
+
+			//Set
+			$(".selector").%%WidgetName%%("option", "collapseTooltip", "Custom Collapse Tooltip Text");
+			```
+			*/
 			collapseTooltip: $.ig.Grid.locale.collapseTooltip,
-			/* type="array" List of columnLayout objects that specify the structure of the child grids. All options that are applicable to a flat grid are also applicable here */
+			/* type="array" List of columnLayout objects that specify the structure of the child grids. All options that are applicable to a flat grid are also applicable here
+			```
+			//Initialize
+			$(".selector").%%WidgetName%%({
+				autoGenerateLayouts: false,
+				columnLayouts: [
+					{
+						key: "Products",
+						primaryKey: "ProductID",
+						foreignKey: "CategoryID",
+						responseDataKey: "d.results",
+						autoGenerateColumns: true
+					}
+				]
+			});
+			```
+			*/
 			columnLayouts: [
 				{
 					/* type="string" Specifies the columnLayout key. This is the property that holds the data records for the current column layout. */
@@ -1710,24 +1876,137 @@
 				eventArgument="evt" argType="event" jQuery event object.
 				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that's about to be expanded.
+				```
+				//Bind after initialization
+				$(document).delegate(".selector", "%%WidgetNameLowered%%rowexpanding", function (evt, ui) {
+					//return the triggered event
+					evt;
+					//pointer to the object that triggers the event, which in our case is igHierarchicalGrid
+					evt.target;
+					//pointer to the object that listins for the event, which in our case is igHierarchicalGrid
+					evt.currentTarget;
+					//the type of the event, which following the jquery UI convention is 'ighierarchicalgridrowexpanding'
+					evt.type;
+					//reference to the Hierarchical grid widget
+
+					ui.owner;
+					//gets all igHierarchical Grid widgets
+					ui.owner.allChildrenWidgets;
+
+					//jQuery wrapper of the parent row object
+					ui.parentrow;
+					//get the HTML DOM row object
+					ui.parentrow[0];
+				});
+
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					rowExpanding : function(e, args) {...}
+				});
+				```
 			*/
 			rowExpanding: "rowExpanding",
 			/* Event which is fired after a hierarchical row has been expanded
 				eventArgument="evt" argType="event" jQuery event object.
 				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that was expanded.
+				```
+				//Bind after initialization
+				$(document).delegate(".selector", "%%WidgetNameLowered%%rowexpanded", function (evt, ui) {
+					//return the triggered event
+					evt
+					//pointer to the object that triggers the event, which in our case is igHierarchicalGrid
+					evt.target;
+					//pointer to the object that listins for the event, which in our case is igHierarchicalGrid
+					evt.currentTarget;
+					//the type of the event, which following the jquery UI convention is 'ighierarchicalgridrowexpanded'
+					evt.type;
+
+					//reference to the Hierarchical grid widget
+					ui.owner;
+					//gets all igHierarchical Grid widgets
+					ui.owner.allChildrenWidgets;
+
+					//jQuery wrapper of the parent row object
+					ui.parentrow;
+					//get the HTML DOM row object
+					ui.parentrow[0];
+				});
+
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					rowExpanded : function(e, args) {...}
+				});
+				```
 			*/
 			rowExpanded: "rowExpanded",
 			/* cancel="true" Event which is fired when a hierarchical row is about to be collapsed
 				eventArgument="evt" argType="event" jQuery event object.
 				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that's about to be collapsed.
+				```
+				//Bind after initialization
+				$(document).delegate(".selector", "%%WidgetNameLowered%%rowcollapsing", function (evt, ui) {
+					//return the triggered event
+					evt;
+					//pointer to the object that triggers the event, which in our case is igHierarchicalGrid
+					evt.target;
+					//pointer to the object that listins for the event, which in our case is igHierarchicalGrid
+					evt.currentTarget;
+					//the type of the event, which following the jquery UI convention is 'ighierarchicalgridrowcollapsing'
+					evt.type;
+
+					//reference to the Hierarchical grid widget
+					ui.owner;
+					//gets all igHierarchical Grid widgets
+					ui.owner.allChildrenWidgets;
+
+					//jQuery wrapper of the parent row object
+					ui.parentrow;
+					//get the HTML DOM row object
+					ui.parentrow[0];
+				});
+
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					rowCollapsing : function(e, args) {...}
+				});
+				```
 			*/
 			rowCollapsing: "rowCollapsing",
 			/* Event which is fired when a hierarchical row has been collapsed
 				eventArgument="evt" argType="event" jQuery event object.
 				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that was collapsed.
+				```
+				//Bind after initialization
+				$(document).delegate(".selector", "%%WidgetNameLowered%%rowcollapsed", function (evt, ui) {
+				//return the triggered event
+				evt;
+
+				//pointer to the object that triggers the event, which in our case is igHierarchicalGrid
+				evt.target;
+				//pointer to the object that listins for the event, which in our case is igHierarchicalGrid
+				evt.currentTarget;
+				//the type of the event, which following the jquery UI convention is 'ighierarchicalgridrowcollapsed'
+				evt.type;
+
+				//reference to the Hierarchical grid widget
+				ui.owner;
+				//gets all igHierarchical Grid widgets
+				ui.owner.allChildrenWidgets;
+
+				//jQuery wrapper of the parent row object
+				ui.parentrow;
+				//get the HTML DOM row object
+				ui.parentrow[0];
+				});
+
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					rowCollapsed : function(e, args) {...}
+				});
+				```
 			*/
 			rowCollapsed: "rowCollapsed",
 			/* cancel="true" Event which is fired when children are about to be populated (Load on demand)
@@ -1735,6 +2014,37 @@
 				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that's about to be populated.
 				eventArgument="args.id" argType="object" Gets the data ID of the row.
+				```
+				//Bind after initialization
+				$(document).delegate(".selector", "%%WidgetNameLowered%%childrenpopulating", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					//pointer to the object that triggers the event, which in our case is igHierarchicalGrid
+					evt.target;
+					//pointer to the object that listins for the event, which in our case is igHierarchicalGrid
+					evt.currentTarget;
+					//the type of the event, which following the jquery UI convention is 'ighierarchicalgridchildrenpopulating'
+					evt.type;
+
+					//custom row id that is combination from the primaryKey and the id of the row
+					ui.id;
+					//reference to the Hierarchical grid widget
+					ui.owner;
+					//gets all igHierarchical Grid widgets
+					ui.owner.allChildrenWidgets;
+
+					//jQuery wrapper of the parent row object
+					ui.parentrow;
+					//get the HTML DOM row object
+					ui.parentrow[0];
+				});
+
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					childrenPopulating : function(e, args) {...}
+				});
+				```
 			*/
 			childrenPopulating: "childrenPopulating",
 			/* Event which is fired when children have been populated (Load on demand)
@@ -1742,6 +2052,38 @@
 				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that was populated.
 				eventArgument="args.id" argType="object" Gets the data ID of the row.
+				```
+				//Bind after initialization
+				$(document).delegate(".selector","%%WidgetNameLowered%%childrenpopulated", function (evt, ui) {
+
+					//return the triggered event
+					evt;
+					//pointer to the object that triggers the event, which in our case is igHierarchicalGrid
+					evt.target;
+					//pointer to the object that listins for the event, which in our case is igHierarchicalGrid
+					evt.currentTarget;
+					//the type of the event, which following the jquery UI convention is 'ighierarchicalgridchildrenpopulated'
+					evt.type;
+
+					//custom row id that is combination from the primaryKey and the id of the row
+					ui.id;
+
+					//reference to the Hierarchical grid widget
+					ui.owner;
+					//gets all igHierarchical Grid widgets
+					ui.owner.allChildrenWidgets;
+
+					//jQuery wrapper of the parent row object
+					ui.parentrow;
+					//get the HTML DOM row object
+					ui.parentrow[0];
+				});
+
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					childrenPopulated : function(e, args) {...}
+				});
+				```
 			*/
 			childrenPopulated: "childrenPopulated",
 			/*  Event fired when child grid is rendered
@@ -1749,18 +2091,79 @@
 				eventArgument="args.owner" argType="object" Gets access the hierarchical grid object.
 				eventArgument="args.parentrow" argType="$" Gets access the row element for the row that's about to be populated.
 				eventArgument="args.childgrid" argType="object" Gets reference to the child grid.
+				```
+				$(document).delegate(".selector", "igchildgridrendered", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					//reference to the hierarchical grid object
+					ui.owner;
+
+					//reference to the row element for the row that's about to be populated
+					ui.parentrow;
+
+					//reference to the child grid
+					ui.childgrid;
+				});
+				```
 			*/
 			childGridRendered: "childGridRendered",
 			/*
 				event fired before a child grid is going to be created, allows the developer to override the child grid creation
 				cancel="true"
 				eventArgument="evt" argType="event" jQuery event object.
+				```
+				 //Bind after initialization
+				$(document).delegate(".selector", "igchildgridcreating", function (evt, ui) {
+					//the triggered event
+					evt;
+					//reference to the DOM object on which the event is attached to (the one returned from the $(".selector"))
+					evt.target;
+
+					//reference to the DOM object which triggered the event
+					evt.currentTarget;
+
+					//type of the event according to the jQuery UI convention:	"igchildgridcreating"
+					evt.type;
+
+					// reference to the child grid DOM element which is to be created
+					ui.element
+
+					// reference to the options of the child grid which is to created
+					ui.options
+
+					// reference to the Hierarchical grid widget
+					ui.owner;
+
+					// reference to the path to the child grid which is to be created
+					ui.path
+				});
+				```
 			*/
 			childGridCreating: "igchildgridcreating",
 			/*
 				event fired after a child grid is created
 				cancel="false"
 				eventArgument="evt" argType="event" jQuery event object.
+			```
+			//Bind after initialization
+			$(document).delegate(".selector", "igchildgridcreated", function (evt, ui) {
+
+				//the triggered event
+				evt;
+				//reference to the DOM object on which the event is attached to (the one returned from the $(".selector"))
+				evt.target;
+				//reference to the DOM object which triggered the event
+				evt.currentTarget;
+				//type of the event according to the jQuery UI convention: "igchildgridcreated"
+				evt.type;
+
+				// reference to the created child grid DOM element
+				ui.element
+				//reference to the Hierarchical grid widget
+				ui.owner;
+			});
+			```
 			*/
 			childGridCreated: "igchildgridcreated",
 			/* @Inherited@ Event fired when a cell is clicked.
