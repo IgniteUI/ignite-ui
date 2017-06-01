@@ -2655,6 +2655,9 @@
 		},
 		dataBind: function () {
 			/* Data binds the hierarchical grid. No child grids will be created or rendered by default, unless there is initialExpandDepth >= 0 set.
+			```
+				$(".selector").%%WidgetName%%("dataBind"); 
+			```
 			*/
 			var hds, hdsoptions, rootds, opts;
 			/* this._parseLayouts(); */
@@ -2788,18 +2791,28 @@
 		root: function () {
 			/* returns the element of the root grid (igGrid)
 				returnType="object" jquery wrapped element of the root grid
+				```
+					var hierarchicalGridRoot = $(".selector").%%WidgetName%%("root");
+				```
 			*/
 			return this._root;
 		},
 		rootWidget: function () {
 			/* returns the widget object of the root grid (igGrid)
 				returnType="object" widget object of the root igGrid (not igHierarchicalGrid)
+				```
+					var hierarchicalGridRootWidget = $(".selector").%%WidgetName%%("rootWidget");
+
+				```
 			*/
 			return this.root().data("igGrid");
 		},
 		allChildrenWidgets: function () {
 			/* returns a flat list of all child grid widgets (not elements) - recursive
 				returnType="object"
+				```
+				var hierarchicalGridWidgets = $(".selector").%%WidgetName%%("allChildrenWidgets");
+				```
 			*/
 			return this.root().find(".ui-iggrid-table").map(function () {
 				return $(this).data("igGrid");
@@ -2808,6 +2821,9 @@
 		allChildren: function () {
 			/* returns a flat list of all child grid elements (recursive)
 				returnType="object"
+				```
+					var hierarchicalGridChildren = $(".selector").%%WidgetName%%("allChildren");
+				```
 			*/
 			return this.root().find("table[data-childgrid='true']");
 		},
@@ -2816,6 +2832,15 @@
 				Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
 				paramType="dom" accepts a dom element, or a jquery wrapped dom element that should be a TR and should specify a parent row
 				paramType="function" optional="true" Specifies a custom function to be called when parent row is toggled(optional). Takes 2 arguments - first is hierarchical grid object, second is the row element that was toggled
+				```
+				var parentGrid = $("#idGrid").%%WidgetName%%("rootWidget"),
+					rowDomElement = parentGrid.rowAt(0);
+				$(".selector").%%WidgetName%%("toggle", rowDomElement);
+				//OR
+				$(".selector").%%WidgetName%%("toggle", rowDomElement, function () {
+					// Custom code executed after the toggle operation finishes
+				});
+		```
 			*/
 			this._toggleInternal({ target: $(element).find(".ui-iggrid-expandcolumn") }, true, callback);
 		},
@@ -2824,6 +2849,15 @@
 				Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
 				paramType="dom" accepts a dom element, or a jquery wrapped dom element that should be a TR and should specify a parent row
 				paramType="function" optional="true" Specifies a custom function to be called when parent row is expanded(optional). Takes 2 arguments first is hierarchical grid object, second is the row element that was expanded
+				```
+				var parentGrid = $("#idGrid").%%WidgetName%%("rootWidget"),
+					rowDomElement = parentGrid.rowAt(0);
+					$(".selector").%%WidgetName%%("expand", rowDomElement);
+					// OR
+					$(".selector").%%WidgetName%%("expand", rowDomElement, function () {
+						// Custom code executed after the expand operation finishes
+					});
+				```
 			*/
 			/* if there is load on demand we need to use toggleInternal */
 			if (!this.populated(id)) {
@@ -2889,6 +2923,11 @@
 			/* checks if a parent row is expanded or not
 				paramType="dom" accepts a dom element, or a jquery wrapped dom element that should be a TR and should specify a parent row
 				returnType="bool" specifies if the row is currently expanded or collapsed
+				```
+				var parentGrid = $("#idGrid").%%WidgetName%%("rootWidget"),
+				rowDomElement = parentGrid.rowAt(0),
+				accessibility =  $(".selector").%%WidgetName%%("expanded", rowDomElement);
+				```
 			*/
 			var $e = element.length !== undefined ? element : $(element);
 			if ($e === null || $e === undefined) {
@@ -2963,6 +3002,15 @@
 				Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.
 				paramType="dom" accepts a dom element, or a jquery wrapped dom element that should be a TR and should specify a parent row
 				paramType="function" optional="true" Specifies a custom function to be called when parent row is expanded(optional). Takes 2 arguments - first is hierarchical grid object, second is the row element that was collapsed
+				```
+				var parentGrid = $("#idGrid").%%WidgetName%%("rootWidget"),
+				rowDomElement = parentGrid.rowAt(0);
+				$(".selector").%%WidgetName%%("collapse", rowDomElement);
+				// OR
+				$(".selector").%%WidgetName%%("collapse", rowDomElement, function () {
+					// Custom code executed after the collapse operation finishes
+				});
+				```
 			*/
 			this._collapse(id, true, callback);
 		},
@@ -3017,6 +3065,11 @@
 			/* checks if a parent row is currently collapsed
 				paramType="dom" accepts a dom element, or a jquery wrapped dom element that should be a TR and should specify a parent row
 				returnType="bool" returns a boolean value indicating if the parent row specified by the "element" is currently collapsed or expanded
+				```
+				var parentGrid = $("#idGrid").%%WidgetName%%("rootWidget"),
+				rowDomElement = parentGrid.rowAt(0),
+				accessibility = $(".selector").%%WidgetName%%("collapsed", rowDomElement); 
+				```
 			*/
 			var $e = element.length !== undefined ? element : $(element);
 			if ($e === null || $e === undefined) {
@@ -3039,6 +3092,11 @@
 			/* checks if a parent row is populated with data
 				paramType="dom" accepts a dom element, or a jquery wrapped dom element that should be a TR and should specify a parent row
 				returnType="bool" returns a boolean value indicating if the parent row's child grids are populated and created
+				```
+				var parentGrid = $("#idGrid").%%WidgetName%%("rootWidget"),
+				rowDomElement = parentGrid.rowAt(0),
+				accessibility =  $(".selector").%%WidgetName%%("populated", rowDomElement);
+				```
 			*/
 			var $e = element.length !== undefined ? element : $(element);
 			if ($e === null || $e === undefined) {
@@ -4293,6 +4351,9 @@
 		},
 		commit: function () {
 			/* Commits pending transactions to the client data source for main and all child grids.
+			```
+			$(".selector").%%WidgetName%%("commit");
+			```
 			*/
 			var elem = this.element;
 			elem.find(".ui-iggrid-table").each(function () {
@@ -4303,6 +4364,9 @@
 		rollback: function (rebind) {
 			/* Clears the transaction log (delegates to igDataSource). Note that this does not update the UI. In case the UI must be updated, set the second parameter "updateUI" to true, which will trigger a call to dataBind() to re-render the contents.
 				paramType="bool" optional="true" Whether to perform a rebind.
+				```
+				$(".selector").%%WidgetName%%("rollback", true);
+				```
 			*/
 			var elem = this.element;
 			elem.find(".ui-iggrid-table").each(function () {
@@ -4328,6 +4392,18 @@
 			/* posts to the settings.updateUrl using $.ajax, by serializing the changes as url params
 			paramType="function" Specifies a custom function to be called when AJAX request to the updateUrl option succeeds(optional)
 			paramType="function" Specifies a custom function to be called when AJAX request to the updateUrl option fails(optional)
+			```
+			//Example 1: Save changes without callbacks
+			$(".selector").igHierarchicalGrid("saveChanges");
+
+			// Example 2: Save changes with success and error callbacks
+			$(".selector").igHierarchicalGrid("saveChanges", function (data) {
+				$("#message").text("Changes were saved successfully").fadeIn(3000).fadeOut(5000);
+			},
+			function(jqXHR, textStatus, errorThrown) {
+				$("#message").text("An error occurred while saving the changes. Error details: " + textStatus).fadeIn(3000).fadeOut(5000);
+			});
+			```
 			*/
 			var self = this,
 				opts,
@@ -4577,7 +4653,11 @@
 			this.element.unbind(".hierarchicalgrid");
 		},
 		destroy: function () {
-			/* destroys the hierarchical grid by recursively destroying all child grids */
+			/* destroys the hierarchical grid by recursively destroying all child grids
+			```
+			$(".selector").%%WidgetName%%("destroy");
+			```
+			*/
 			this._clearVariablesAndEvents();
 			this.rootWidget().destroy();
 			$.Widget.prototype.destroy.call(this);
