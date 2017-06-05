@@ -812,7 +812,7 @@
 			});
 
 			var testId = 'Rendering create appointment dialog';
-			test(testId, 10, function () {
+			test(testId, 50, function () {
 			    var $sched = $("#scheduler");
 
 			    $sched.data().igScheduler._onDayClicked(undefined, { clickedDate: $sched.igScheduler("option", "selectedDate") });
@@ -821,6 +821,7 @@
                     dayPopoverCreateButton = $sched.data().igScheduler._options.$dayPopoverCreateButton,
                     css = $sched.data().igScheduler.css;
 
+                // test create appointment dialog
 			    equal(dayPopover.data().igPopover !== undefined, true, "igPopover is initialized");
 			    equal(dayPopover.data().igPopover.options.contentTemplate.hasClass(css.dayPopoverContent), true, "igPopover template is there");
 			    equal(dayPopover.data().igPopover.options.headerTemplate.title, $.ig.SchedulerLocale.locale.dayPopoverTitle, "igPopover header teamplte title is correct");
@@ -829,16 +830,81 @@
 			    equal(dayPopoverCreateButton.hasClass(css.dayPopoverCreateButton), true, "dayPopoverCreateButton class is applied to igButton");
 			    equal(dayPopoverCreateButton.data().igButton.options.labelText === $.ig.SchedulerLocale.locale.appointmentDialogCreateAppointmentButtonLabel, true, "igButton label text is correct");
 
-			    $(dayPopoverCreateButton).click();
-			    dayPopover.igPopover("hide");
 
-			    var appointmentDialog = $sched.data().igScheduler._options.$appointmentDialog;
+			    $(dayPopoverCreateButton).click();
+
+
+                // test the appointment dialog
+			    var appointmentDialog = $sched.data().igScheduler._options.$appointmentDialog,
+                    appointmentDialogSubject = $sched.data().igScheduler._options.$appointmentDialogSubject;
+			        appointmentDialogLocation = $sched.data().igScheduler._options.$appointmentDialogLocation,
+                    appointmentDialogFromDate = $sched.data().igScheduler._options.$appointmentDialogFromDate,
+                    appointmentDialogFromTime = $sched.data().igScheduler._options.$appointmentDialogFromTime,
+                    appointmentDialogToDate = $sched.data().igScheduler._options.$appointmentDialogToDate,
+                    appointmentDialogToTime = $sched.data().igScheduler._options.$appointmentDialogToTime,
+                    appointmentDialogResourceCombo = $sched.data().igScheduler._options.$appointmentDialogResourceCombo,
+                    appointmentDialogDescription = $sched.data().igScheduler._options.$appointmentDialogDescription,
+                    appointmentDialogCreateButton = $sched.data().igScheduler._options.$appointmentDialogCreateButton,
+                    appointmentDialogCancelButton = $sched.data().igScheduler._options.$appointmentDialogCancelButton;
 
 			    equal(appointmentDialog.data().dialog !== undefined, true, "dialog is initialized");
 			    equal(appointmentDialog.data().dialog.options.position.at, $sched.data().igScheduler._getDialogPosition().at, "dialog is positioned properly");
 			    equal(appointmentDialog.data().dialog.options.position.my, $sched.data().igScheduler._getDialogPosition().my, "dialog is positioned properly");
-			    equal(dayPopoverCreateButton.data().igButton.options.labelText === $.ig.SchedulerLocale.locale.appointmentDialogCreateAppointmentButtonLabel, true, "igButton label text is correct");
+			    equal(appointmentDialog.data().dialog.options.width, $sched.data().igScheduler._getDialogWidth(), "dialog width is proper");
+			    equal(appointmentDialog.data().dialog.options.closeText, $.ig.SchedulerLocale.locale.dialogCloseButtonText, "Dialog close text is correct");
+			    ok(appointmentDialog.find("div.ui-igscheduler-side-by-side-group").length === 3, "Side groups are rendered");
+			    ok(appointmentDialog.find("div.ui-igscheduler-appointment-form-group").length === 9, "Form groups are renderes");
+			    ok(appointmentDialog.find("label").length === 6, "Labels are rendered");
 
+			    // 1. test the subject field
+			    equal(appointmentDialog.find("label")[0].innerText, $.ig.SchedulerLocale.locale.appointmentDialogSubjectLabel, "Subject label text is correct");
+			    equal(appointmentDialogSubject.hasClass(css.appointmentDialogSubject), true, "appointmentDialogSubject has correct class applied");
+			    equal(appointmentDialogSubject.data().igTextEditor != undefined, true, "igTextEditor is initialized");
+
+			    // 2. Test the location field
+			    equal(appointmentDialog.find("label")[1].innerText, $.ig.SchedulerLocale.locale.appointmentDialogLocationLabel, "Location label text is correct");
+			    equal(appointmentDialogLocation.hasClass(css.appointmentDialogLocation), true, "appointmentDialogLocation has correct class applied");
+			    equal(appointmentDialogLocation.data().igTextEditor != undefined, true, "igTextEditor is initialized");
+
+			    // 2. Test the From date fields
+			    equal(appointmentDialog.find("label")[2].innerText, $.ig.SchedulerLocale.locale.appointmentDialogFromLabel, "From label text is correct");
+			    equal(appointmentDialogFromDate.hasClass(css.appointmentDialogFromDate), true, "appointmentDialogFromDate has correct class applied");
+			    equal(appointmentDialogFromTime.hasClass(css.appointmentDialogFromTime), true, "appointmentDialogFromTime has correct class applied");
+			    equal(appointmentDialogFromDate.data().igDatePicker != undefined, true, "igDatePicker is initialized");
+			    equal(appointmentDialogFromDate.data().igDatePicker.options.dateDisplayFormat, "M/d/yyyy", "igDatePicker has proper display format set");
+			    equal(appointmentDialogFromDate.data().igDatePicker.options.dateInputFormat, "M/d/yyyy", "igDatePicker has proper input format set");
+			    equal(appointmentDialogFromTime.data().igDateEditor != undefined, true, "igDateEditor is initialized");
+			    equal(appointmentDialogFromTime.data().igDateEditor.options.buttonType, $sched.data().igScheduler._options.appointmentDialogTimePickersOptions.buttonType, "DateEditor button type is spin");
+			    equal(appointmentDialogFromTime.data().igDateEditor.options.dateInputFormat, "h:mm tt", "igDateEditor input format is time");
+			    equal(appointmentDialogFromTime.data().igDateEditor.options.dateDisplayFormat, "h:mm tt", "igDateEditor display format is time");
+
+			    // 3. Test the To date fields
+			    equal(appointmentDialog.find("label")[3].innerText, $.ig.SchedulerLocale.locale.appointmentDialogToLabel, "From label text is correct");
+			    equal(appointmentDialogToDate.hasClass(css.appointmentDialogToDate), true, "appointmentDialogToDate has correct class applied");
+			    equal(appointmentDialogToTime.hasClass(css.appointmentDialogToTime), true, "appointmentDialogToTime has correct class applied");
+			    equal(appointmentDialogToDate.data().igDatePicker != undefined, true, "igDatePicker is initialized");
+			    equal(appointmentDialogToDate.data().igDatePicker.options.dateDisplayFormat, "M/d/yyyy", "igDatePicker has proper display format set");
+			    equal(appointmentDialogToDate.data().igDatePicker.options.dateInputFormat, "M/d/yyyy", "igDatePicker has proper input format set");
+			    equal(appointmentDialogToTime.data().igDateEditor != undefined, true, "igDateEditor is initialized");
+			    equal(appointmentDialogToTime.data().igDateEditor.options.buttonType, $sched.data().igScheduler._options.appointmentDialogTimePickersOptions.buttonType, "DateEditor button type is spin");
+			    equal(appointmentDialogToTime.data().igDateEditor.options.dateInputFormat, "h:mm tt", "igDateEditor input format is time");
+			    equal(appointmentDialogToTime.data().igDateEditor.options.dateDisplayFormat, "h:mm tt", "igDateEditor display format is time");
+
+			    // 4. Test the Resource field
+			    equal(appointmentDialog.find("label")[4].innerText, $.ig.SchedulerLocale.locale.appointmentDialogResourceLabel, "Resource label text is correct");
+			    equal(appointmentDialogResourceCombo.hasClass(css.resourcesCombo), true, "appointmentDialogResourceCombo has correct class applied");
+			    equal(appointmentDialogResourceCombo.data().igCombo != undefined, true, "igCombo is initialized");
+			    equal(appointmentDialogResourceCombo.data().igCombo.options.textKey, "displayName", "igCombo text key is correct");
+			    equal(appointmentDialogResourceCombo.data().igCombo.options.valueKey, "id", "igCombo value key is correct");
+			    equal(appointmentDialogResourceCombo.data().igCombo.options.itemTemplate, $sched.data().igScheduler._options.resourcesComboItemTemplate, "igCombo item template is correct");
+			    equal(appointmentDialogResourceCombo.data().igCombo.options.dataSource.data().length, $sched.data().igScheduler.options.dataSource.resourceItemsSource().length, "igCombo data source length is correct");
+
+			    // 5. Test the Description field
+			    equal(appointmentDialog.find("label")[5].innerText, $.ig.SchedulerLocale.locale.appointmentDialogDescriptionLabel, "Description label text is correct");
+			    equal(appointmentDialogDescription.hasClass(css.appointmentDialogDescription), true, "appointmentDialogResourceCombo has correct class applied");
+			    equal(appointmentDialogDescription.data().igTextEditor != undefined, true, "igCombo is initialized");
+
+			    setTimeout(function () { dayPopover.igPopover("hide"); }, 100);
 			});
 
 			//var testId = "Destroy";
