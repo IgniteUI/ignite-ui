@@ -614,7 +614,7 @@
 
 			    //for (var i = 0; i < 12; i++) {
 			    //    minDate = new Date(minDate.getFullYear(),
-                //        minDate.getMonth(),
+			    //        minDate.getMonth(),setters
                 //        minDate.getDate() + i * agendaRange);
 
 			    //    $sched.data().igScheduler._changeTimePeriod(i);
@@ -648,6 +648,9 @@
 				$sched.igScheduler("option", "monthViewSettings", monthSettings);
 				monthSettings = $sched.igScheduler("option", "monthViewSettings");
 				ok(!(monthSettings.isHorizontalSeparatorVisibile || monthSettings.isVerticalSeparatorVisibile || monthSettings.isPreviousMonthShown || monthSettings.isNextMonthShown), "Options not updated");
+
+				$sched.igScheduler("option", "width", 530);
+				equal($sched.igScheduler("option", "width"), 530, "Scheduler width is updated");
 			});
 
 			var testId = 'Switch between views';
@@ -812,7 +815,7 @@
 			});
 
 			var testId = 'Rendering create appointment dialog';
-			test(testId, 50, function () {
+			test(testId, 66, function () {
 			    var $sched = $("#scheduler");
 
 			    $sched.data().igScheduler._onDayClicked(undefined, { clickedDate: $sched.igScheduler("option", "selectedDate") });
@@ -845,7 +848,8 @@
                     appointmentDialogResourceCombo = $sched.data().igScheduler._options.$appointmentDialogResourceCombo,
                     appointmentDialogDescription = $sched.data().igScheduler._options.$appointmentDialogDescription,
                     appointmentDialogCreateButton = $sched.data().igScheduler._options.$appointmentDialogCreateButton,
-                    appointmentDialogCancelButton = $sched.data().igScheduler._options.$appointmentDialogCancelButton;
+                    appointmentDialogCancelButton = $sched.data().igScheduler._options.$appointmentDialogCancelButton,
+                    appointmentDialogSaveButton = $sched.data().igScheduler._options.$appointmentDialogSaveButton;
 
 			    equal(appointmentDialog.data().dialog !== undefined, true, "dialog is initialized");
 			    equal(appointmentDialog.data().dialog.options.position.at, $sched.data().igScheduler._getDialogPosition().at, "dialog is positioned properly");
@@ -903,6 +907,36 @@
 			    equal(appointmentDialog.find("label")[5].innerText, $.ig.SchedulerLocale.locale.appointmentDialogDescriptionLabel, "Description label text is correct");
 			    equal(appointmentDialogDescription.hasClass(css.appointmentDialogDescription), true, "appointmentDialogResourceCombo has correct class applied");
 			    equal(appointmentDialogDescription.data().igTextEditor != undefined, true, "igCombo is initialized");
+
+			    // 6. Test the Create, Cancel, Submit button
+			    equal(appointmentDialogCreateButton.hasClass(css.appointmentDialogCreateButton), true, "appointmentDialogCreateButton has correct class applied");
+			    equal(appointmentDialogCreateButton.data().igButton != undefined, true, "igButton is initialized");
+			    equal(appointmentDialogCreateButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.appointmentDialogCreateButtonLabel, "Correct label text is applied to create button");
+
+			    // 7. Test the Cancel button
+			    equal(appointmentDialogCancelButton.hasClass(css.appointmentDialogCancelButton), true, "appointmentDialogCancelButton has correct class applied");
+			    equal(appointmentDialogCancelButton.data().igButton != undefined, true, "igButton is initialized");
+			    equal(appointmentDialogCancelButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.appointmentDialogCancelButtonLabel, "Correct label text is applied to create button");
+
+			    // 7. Test the Save button
+			    equal(appointmentDialogSaveButton.hasClass(css.appointmentDialogSaveButton), true, "appointmentDialogSaveButton has correct class applied");
+			    equal(appointmentDialogSaveButton.data().igButton != undefined, true, "igButton is initialized");
+			    equal(appointmentDialogSaveButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.appointmentDialogSaveButtonLabel, "Correct label text is applied to create button");
+
+			    // 8. Test the Validator
+			    equal(appointmentDialog.data().igValidator !== undefined, true, "igValidator is initialized");
+
+			    equal(appointmentDialog.data().igValidator.options.fields[0].selector[0].id, appointmentDialogSubject[0].id, "igValidator field is correct");
+			    equal(appointmentDialog.data().igValidator.options.fields[1].selector[0].id, appointmentDialogFromDate[0].id, "igValidator field is correct");
+			    equal(appointmentDialog.data().igValidator.options.fields[2].selector[0].id, appointmentDialogFromTime[0].id, "igValidator field is correctct");
+			    equal(appointmentDialog.data().igValidator.options.fields[3].selector[0].id, appointmentDialogToDate[0].id, "igValidator field is correct");
+			    equal(appointmentDialog.data().igValidator.options.fields[4].selector[0].id, appointmentDialogToTime[0].id, "igValidator field is correct");
+
+
+			    $sched.data().igScheduler.options.appointmentDialogSuppress = true;
+			    equal($sched.igScheduler("option", "appointmentDialogSuppress"), true, "appointmentDialogSuppress is enabled");
+
+
 
 			    setTimeout(function () { dayPopover.igPopover("hide"); }, 100);
 			});
