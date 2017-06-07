@@ -839,14 +839,12 @@
 				this._handleEventCallback(this.callbacks.rowExported, args);
 				this._xlRowIndex++;
 
-				// H.A. 24 November 2015 fix 210140
-				if (this._gridType === "igHierarchicalGrid" && args.element !== undefined) {
-					if (!this._grid.expanded(args.element) && this.settings.dataExportMode === "expandedRows") {
-						continue;
-					}
+				if (this.settings.dataExportMode === "expandedRows" && args.element &&
+                    args.element.attr("aria-expanded") === "false") {
+				    continue;
+				} else if (this._gridType !== "igGrid") {
+				    this._goThroughChildren(dataRow, xlRow, rowIndex, 1, args);
 				}
-
-				this._goThroughChildren(dataRow, xlRow, rowIndex, 1, args);
 				this._exportedProps = [];
 			}
 
@@ -943,8 +941,7 @@
 
 		},
 
-		_goThroughChildren: function (dataRow, xlRow, rowIndex, indent,
-            args, parentDataRowProp, childRowIndex) {
+		_goThroughChildren: function (dataRow, xlRow, rowIndex, indent, args, parentDataRowProp) {
 		    var responseDataKey, dataRowObj, shouldContinue, prop, eventArgs, childGrid, noCancel,
                 rowId, i, y;
 
@@ -954,21 +951,13 @@
 			}
 
 			shouldContinue = true;
-			childGrid = $(args.element).next("[data-container='true']").find("table[data-childgrid='true']");
-			if (args.element === undefined && this.settings.dataExportMode === "expandedRows") {
-				shouldContinue = false;
-			} else {
-				if (this._gridType === "igHierarchicalGrid" &&
-                    childRowIndex !== undefined &&
-                    this.settings.dataExportMode !== "allRows") {
-				    if (args.element !== null && !this._grid.expanded(args.element) &&
-                        this.settings.dataExportMode === "expandedRows") {
-						shouldContinue = false;
-					}
-				}
+			if (this.settings.dataExportMode === "expandedRows" && args.element &&
+                args.element.attr("aria-expanded") === "false") {
+			    shouldContinue = false;
 			}
 
 			if (shouldContinue) {
+			    childGrid = this._gridType === "igHierarchicalGrid" ? $(args.element).next("[data-container='true']").find("table[data-childgrid='true']") : this._gridWidget;
 				for (prop in dataRow) {
 					if (dataRow[ prop ] !== null && dataRow.hasOwnProperty(prop) &&
                         typeof dataRow[ prop ] === "object" &&
@@ -981,12 +970,10 @@
 						}
 
 						if (responseDataKey !== undefined) {
-						    dataRowObj = childGrid.length > 0 ?
-                                childGrid.data().igGrid.options.dataSource[ responseDataKey ] : dataRowObj = dataRow[ prop ][ responseDataKey ];
+						    dataRowObj = childGrid.length > 0 && this._gridType === "igHierarchicalGrid" ? childGrid.data().igGrid.options.dataSource[ responseDataKey ] : dataRowObj = dataRow[ prop ][ responseDataKey ];
 						} else {
 						    // see hierworking.html !!! when three level data is here
-						    dataRowObj = childGrid.length > 0 ?
-                                childGrid.data().igGrid.options.dataSource : dataRowObj = dataRow[ prop ];
+						    dataRowObj = childGrid.length > 0 && this._gridType === "igHierarchicalGrid" ? childGrid.data().igGrid.options.dataSource : dataRowObj = dataRow[ prop ];
 						}
 
 						if (dataRowObj !== undefined) {
@@ -998,7 +985,7 @@
                                     dataRowObj[ i ][ childGrid.data().igGrid.options.primaryKey ] || dataRowObj[ i ][ "ig_pk" ] : i;
 								eventArgs = {
 								    rowId: rowId,
-								    element: childGrid.length > 0 ? childGrid.igGrid("rowById", rowId) : null,
+								    element: childGrid.length > 0 ? childGrid.data().igGrid.rowById(rowId) : null,
 								    xlRow: xlRow,
 								    grid: this._gridWidget
 								};
