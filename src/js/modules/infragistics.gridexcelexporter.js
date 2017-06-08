@@ -969,11 +969,11 @@
 							}
 						}
 
-						if (responseDataKey !== undefined) {
-						    dataRowObj = childGrid.length > 0 && this._gridType === "igHierarchicalGrid" ? childGrid.data().igGrid.options.dataSource[ responseDataKey ] : dataRowObj = dataRow[ prop ][ responseDataKey ];
+					    // H.A. 08.08.2017 - fix bug #226613: Expanded child rows do not get exported when load on demand is enabled
+						if (childGrid.length > 0 && this._gridType === "igHierarchicalGrid") {
+						    dataRowObj = childGrid.data().igGrid.dataSource.data();
 						} else {
-						    // see hierworking.html !!! when three level data is here
-						    dataRowObj = childGrid.length > 0 && this._gridType === "igHierarchicalGrid" ? childGrid.data().igGrid.options.dataSource : dataRowObj = dataRow[ prop ];
+						    dataRowObj = dataRow[ prop ][ responseDataKey ] ? dataRow[ prop ][ responseDataKey ] : dataRow[ prop ];
 						}
 
 						if (dataRowObj !== undefined) {

@@ -22,7 +22,6 @@
 
     <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
-    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
 
     <!--Debug scripts-->
     <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
@@ -1886,7 +1885,7 @@
             // ********
             // testId_19 = "Export Grid with events"
             // ********
-            $.ig.GridExcelExporter.exportGrid($("#grid13"),
+         /*   $.ig.GridExcelExporter.exportGrid($("#grid13"),
             {
                 fileName: "grid13"
             },
@@ -1931,7 +1930,7 @@
                 summaryExporting: function (sender, args) {
                     summaryExporting++;
                 },
-            });
+            }); */
 
             // *********
             // testId_22 = "Export treeGrid with flat data"
@@ -2011,6 +2010,7 @@
             },
             {
                 exportEnding: function (sender, args) {
+                    testId_28
                     StartTests(sender, args, testId_25);
                     return false;
                 }
@@ -2149,7 +2149,7 @@
             {
                 exportEnding: function (sender, args) {
                     StartTests(sender, args, testId_34);
-                    return false;
+                   // return false;
                 }
             }
             );
@@ -2284,7 +2284,7 @@
         function StartTests(sender, args, testId) {
             var xlColumns = sender._worksheet.columns(),
                 xlRows = sender._worksheet.rows(),
-                gridRows = sender._dataToExport,
+                gridRows = sender.dataToExport,
                 gridColumns = sender._columnsToExport;
             i;
 
@@ -2310,26 +2310,26 @@
                         VerifyRowsColumnsNumber(xlRows, xlColumns, gridRows, gridColumns);
                         equal(sender._worksheetTable.name(), "Table1", 'the default name of the worksheetTable must be "Table1"');
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(1), sender._dataToExport[i - 1]["UnitsInStock"], "UnitsInStock cellValue must be " + sender._dataToExport[i - 1]["UnitsInStock"]);
+                            equal(xlRows.item(i).getCellValue(1), sender.dataToExport[i - 1]["UnitsInStock"], "UnitsInStock cellValue must be " + sender.dataToExport[i - 1]["UnitsInStock"]);
                         }
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(3), sender._dataToExport[i - 1]["DateAdded"], "DateAdded cellValue must be " + sender._dataToExport[i - 1]["DateAdded"]);
+                            equal(xlRows.item(i).getCellValue(3), sender.dataToExport[i - 1]["DateAdded"], "DateAdded cellValue must be " + sender.dataToExport[i - 1]["DateAdded"]);
                         }
                         for (i = 1; i < xlRows.count() ; i++) {
                             equal(xlRows.item(i).getCellValue(4), sender._gridWidget.igGrid('getCellText', i, "uc1"), "UnboundCol cellValue must be " + sender._gridWidget.igGrid('getCellText', i, "uc1"));
                         }
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(5), sender._dataToExport[i - 1]["uc2"], "TotalValue cellValue must be " + sender._dataToExport[i - 1]["uc2"]);
+                            equal(xlRows.item(i).getCellValue(5), sender.dataToExport[i - 1]["uc2"], "TotalValue cellValue must be " + sender.dataToExport[i - 1]["uc2"]);
                         }
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(6), sender._grid.columnByKey("ObjectCol").formatter(sender._dataToExport[i - 1]["ObjectCol"]), "ObjectCol cellValue must be " + sender._grid.columnByKey("ObjectCol").formatter(sender._dataToExport[i - 1]["ObjectCol"]));
+                            equal(xlRows.item(i).getCellValue(6), sender._grid.columnByKey("ObjectCol").formatter(sender.dataToExport[i - 1]["ObjectCol"]), "ObjectCol cellValue must be " + sender._grid.columnByKey("ObjectCol").formatter(sender.dataToExport[i - 1]["ObjectCol"]));
                         }
 
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(7), sender._dataToExport[i - 1]["UnboundDate"], "TotalValue cellValue must be " + sender._dataToExport[i - 1]["UnboundDate"]);
+                            equal(xlRows.item(i).getCellValue(7), sender.dataToExport[i - 1]["UnboundDate"], "TotalValue cellValue must be " + sender.dataToExport[i - 1]["UnboundDate"]);
                         }
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(8), sender._grid.columnByKey("objectMapper").mapper(sender._dataToExport[i - 1]), "ObjectCol cellValue must be " + sender._grid.columnByKey("ObjectCol").formatter(sender._dataToExport[i - 1]));
+                            equal(xlRows.item(i).getCellValue(8), sender._grid.columnByKey("objectMapper").mapper(sender.dataToExport[i - 1]), "ObjectCol cellValue must be " + sender._grid.columnByKey("ObjectCol").formatter(sender.dataToExport[i - 1]));
                         }
                     });
                     break;
@@ -2399,10 +2399,10 @@
                     test(testId_12, function () {
                         VerifyRowsColumnsNumber(xlRows, xlColumns, gridRows, gridColumns);
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(3), sender._dataToExport[i - 1]["Warranty"], "Filtered value is: " + sender._dataToExport[i - 1]["Warranty"]);
+                            equal(xlRows.item(i).getCellValue(3), sender.dataToExport[i - 1]["Warranty"], "Filtered value is: " + sender.dataToExport[i - 1]["Warranty"]);
                         }
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(0), sender._dataToExport[i - 1]["ProductID"], "Filtered value is: " + sender._dataToExport[i - 1]["ProductID"]);
+                            equal(xlRows.item(i).getCellValue(0), sender.dataToExport[i - 1]["ProductID"], "Filtered value is: " + sender.dataToExport[i - 1]["ProductID"]);
                         }
                     });
                     break;
@@ -2410,13 +2410,13 @@
                     test(testId_13, function () {
                         VerifyRowsColumnsNumber(xlRows, xlColumns, gridRows, gridColumns);
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(0), sender._dataToExport[i - 1]["ProductID"], "Filtered value is: " + sender._dataToExport[i - 1]["ProductID"]);
+                            equal(xlRows.item(i).getCellValue(0), sender.dataToExport[i - 1]["ProductID"], "Filtered value is: " + sender.dataToExport[i - 1]["ProductID"]);
                         }
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(2), sender._dataToExport[i - 1]["ProductDescription"], "Filtered value is: " + sender._dataToExport[i - 1]["ProductID"]);
+                            equal(xlRows.item(i).getCellValue(2), sender.dataToExport[i - 1]["ProductDescription"], "Filtered value is: " + sender.dataToExport[i - 1]["ProductID"]);
                         }
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(3), sender._dataToExport[i - 1]["Warranty"], "Filtered value is: " + sender._dataToExport[i - 1]["Warranty"]);
+                            equal(xlRows.item(i).getCellValue(3), sender.dataToExport[i - 1]["Warranty"], "Filtered value is: " + sender.dataToExport[i - 1]["Warranty"]);
                         }
                     });
                     break;
@@ -2433,14 +2433,14 @@
                         }
                         VerifyRowsColumnsNumber(xlRows, xlColumns, gridRows, gridColumns, currentRowCount);
                         for (i = 1; i < xlRows.count() - currentRowCount ; i++) {
-                            equal(xlRows.item(i).getCellValue(0), sender._dataToExport[i - 1]["ProductID"], "Filtered value is: " + sender._dataToExport[i - 1]["ProductID"]);
+                            equal(xlRows.item(i).getCellValue(0), sender.dataToExport[i - 1]["ProductID"], "Filtered value is: " + sender.dataToExport[i - 1]["ProductID"]);
                         }
                         for (i = 1; i < xlRows.count() - currentRowCount ; i++) {
-                            equal(xlRows.item(i).getCellValue(2), sender._dataToExport[i - 1]["ProductDescription"], "Filtered value is: " + sender._dataToExport[i - 1]["ProductID"]);
+                            equal(xlRows.item(i).getCellValue(2), sender.dataToExport[i - 1]["ProductDescription"], "Filtered value is: " + sender.dataToExport[i - 1]["ProductID"]);
                         }
 
                         for (i = 1; i < xlRows.count() - currentRowCount ; i++) {
-                            equal(xlRows.item(i).getCellValue(6), sender._dataToExport[i - 1]["Warranty"], "Filtered value is: " + sender._dataToExport[i - 1]["Warranty"]);
+                            equal(xlRows.item(i).getCellValue(6), sender.dataToExport[i - 1]["Warranty"], "Filtered value is: " + sender.dataToExport[i - 1]["Warranty"]);
                         }
                     });
                     break;
@@ -2451,13 +2451,13 @@
                         var sortColumnSettings = sender._gridWidget.igGridSorting("option", "columnSettings");
                         equal(sender._worksheetTable.sortSettings().sortConditions().count(), currentSortCount, 'the number of sort conditions must be' + currentSortCount);
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(5), sender._dataToExport[i - 1]["Warranty"], "value is: " + sender._dataToExport[i - 1]["Warranty"]);
+                            equal(xlRows.item(i).getCellValue(5), sender.dataToExport[i - 1]["Warranty"], "value is: " + sender.dataToExport[i - 1]["Warranty"]);
                         }
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(0), sender._dataToExport[i - 1]["ProductID"], "value is: " + sender._dataToExport[i - 1]["ProductID"]);
+                            equal(xlRows.item(i).getCellValue(0), sender.dataToExport[i - 1]["ProductID"], "value is: " + sender.dataToExport[i - 1]["ProductID"]);
                         }
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(2), sender._dataToExport[i - 1]["ProductDescription"], "value is: " + sender._dataToExport[i - 1]["ProductID"]);
+                            equal(xlRows.item(i).getCellValue(2), sender.dataToExport[i - 1]["ProductDescription"], "value is: " + sender.dataToExport[i - 1]["ProductID"]);
                         }
                     });
                     break;
@@ -2549,7 +2549,7 @@
                     test(testId_26, function () {
                         VerifyRowsColumnsNumber(xlRows, xlColumns, gridRows, gridColumns);
                         for (i = 1; i < xlRows.count() ; i++) {
-                            equal(xlRows.item(i).getCellValue(gridColumns.length - 1), sender._dataToExport[i - 1]["kubunName"], "Value in unbound column is: " + sender._dataToExport[i - 1]["kubunName"]);
+                            equal(xlRows.item(i).getCellValue(gridColumns.length - 1), sender.dataToExport[i - 1]["kubunName"], "Value in unbound column is: " + sender.dataToExport[i - 1]["kubunName"]);
                         }
                     });
                     break;
@@ -2638,8 +2638,8 @@
                 case testId_36:
                     test(testId_36, function () {
                         equal(sender._worksheetTable.name(), "Table1", 'the default name of the worksheetTable must be "Table1"');
-                            equal(xlRows.item(1).getCellValue(0), sender._dataToExport[0]["Name"], "Name cellValue must be " + sender._dataToExport[0]["Name"]);
-                            equal(xlRows.item(1).getCellValue(1), sender._gridWidget.data().igGrid.columnByKey("Supplier").formatter(sender._dataToExport[0].Supplier), "ObjectCol cellValue must be " + sender._gridWidget.data().igGrid.columnByKey("Supplier").formatter(sender._dataToExport[0].Supplier));
+                            equal(xlRows.item(1).getCellValue(0), sender.dataToExport[0]["Name"], "Name cellValue must be " + sender.dataToExport[0]["Name"]);
+                            equal(xlRows.item(1).getCellValue(1), sender._gridWidget.data().igGrid.columnByKey("Supplier").formatter(sender.dataToExport[0].Supplier), "ObjectCol cellValue must be " + sender._gridWidget.data().igGrid.columnByKey("Supplier").formatter(sender.dataToExport[0].Supplier));
                             equal(xlRows.item(1).getCellValue(2), sender._gridWidget.igGrid('getCellText', "Food", "CategoryName"), "CategoryName cellValue must be " + sender._gridWidget.igGrid('getCellText', "Food", "CategoryName"));
                     });
                     break;
