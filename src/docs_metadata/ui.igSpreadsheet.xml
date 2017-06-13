@@ -53,7 +53,7 @@
         <p>igSpreadsheet コントロールでは、Infragistics JavaScript Excel Library でサポートされるデータ モデルによって表されるスプレッドシート データの表示ができます。データ モデルには、ワークブック、ワークシート、セル、数式などが含まれます。</p>
       ]]>
       </description>
-      <screenshot src="images/EN/igSpreadsheet.png" />
+      <screenshot src="images/igSpreadsheet.png" />
       <codeSamples>
 				<![CDATA[
 				<!DOCTYPE html>
