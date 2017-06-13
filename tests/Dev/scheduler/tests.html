@@ -51,13 +51,9 @@
     <!-- $.ig.DataSource -->
     <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.datasource.js"></script>
 
-    <!-- Test data -->
-    <script src="scheduler.js.sample.testdata.js"></script>
-
     <!-- scheduler, popover, editors, notifier, valifdator, combo, shared -->
     <script src="../../../Source/ClientUI/js/modules/infragistics.scheduler.core.js"></script>
     <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.scheduler.core-en.js"></script>
-    <!--<script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.js"></script>-->
     <script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.js"></script>
     <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-en.js"></script>
     <script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.js"></script>
@@ -75,6 +71,8 @@
     <script src="../../../Source/ClientUI/js/modules/infragistics.ui.combo.js"></script>
     <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.combo-en.js"></script>
 
+    <!-- Test data -->
+    <script src="testdata.js"></script>
 
     <!--The control source is instrumented and used by the Istnabul to generated code coverage.
     To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
@@ -98,6 +96,9 @@
 	</div>
 	<div id="testBedContainer" style="float:left;overflow:auto;padding:20px;position:absolute;width:1450px; height:100%">
         <div class="container">
+            <div id="schedulerInteract"></div>
+        </div>
+        <div class="container">
             <div id="scheduler"></div>
         </div>
         <div class="container">
@@ -111,6 +112,9 @@
         </div>
         <div class="container">
             <div id="noSelectedDate"></div>
+        </div>
+        <div class="container">
+            <div id="switchMonths"></div>
         </div>
     </div>
 	<script type="text/javascript">
@@ -142,16 +146,6 @@
 
             element.trigger(keyDown);
             element.trigger(keyUp);
-        }
-
-        function clickElement(element, ctrl, shift) {
-            var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
-
-            mouseUp.ctrlKey = mouseDown.ctrlKey = ctrl === true;
-            mouseUp.shiftKey = mouseDown.shiftKey = shift === true;
-            mouseDown.which = mouseUp.which = 1;
-            element.trigger(mouseDown);
-            element.trigger(mouseUp);
         }
 
         function typeInInput(key, element) {
@@ -187,305 +181,18 @@
         }
 
         monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-		//  Total number of appointments that will be generated
-		var appointmentCount = 100;
-
-		//  Total number of resources
-		var resourceCount = 100;
-
-		//  Number of months prior to the current one to span for appointments
-		var monthsToSpanInPast = 1;
-
-		//  Number of months following the current one to span for appointments
-		var monthsToSpanInFuture = 1;
-		avDaySel = 0;
 
 		$(function () {
 
 			function loadTestbeds() {
-				//  Generate test data
-			//	var today = $.ig.Date.prototype.today();
-			//	var firstOfThisMonth = $.ig.Date.prototype.fromValues(today.getFullYear(), $.ig.Date.prototype.getMonth(today), 1, 0, 0, 0, 0);
-			//	var min = $.ig.Date.prototype.addMonths(firstOfThisMonth, monthsToSpanInPast * -1);
-			//	var max = $.ig.Date.prototype.addMonths(firstOfThisMonth, monthsToSpanInFuture + 1);
 
-			//	var ds = $.ig.DataSourceFactory.prototype.create1(min, max, appointmentCount, resourceCount);
-				var appointments = new $.ig.DataSource({
-				    primaryKey: "id",
-				    dataSource: [
-                        {
-                            "resourceId": "grape",
-                            "id": "ID_1",
-                            "start": new Date("2017-04-08T11:00:00.000Z"),
-                            "end": new Date("2017-04-08T12:00:00.000Z"),
-                            "subject": "tusktorgjs",
-                            "location": null,
-                            "description":
-                                "tvwgonioibinroxormobyngccpcxbriueybijbbwnvjgfusawqorsnlutmlfrvroihdlxrpmfwxskgtkjxmklkxlrxoebptouuub"
-                        }, {
-                            "resourceId": "lime",
-                            "id": "ID_5",
-                            "start": new Date("2017-04-24T12:45:00.000Z"),
-                            "end": new Date("2017-04-24T14:45:00.000Z"),
-                            "subject": "bsjdpaxsbq",
-                            "location": null,
-                            "description":
-                                "bbdpwlceigmxaebveufvonhmsdfmltnrsfhxjkqkpxudqnwbibexfvtdqkytmautrveiqqiunhvjrsggxqfmaomfvbnsbwqgapgy"
-                        }, {
-                            "resourceId": "fuchsia",
-                            "id": "ID_8",
-                            "start": new Date("2017-04-30T11:00:00.000Z"),
-                            "end": new Date("2017-04-30T12:00:00.000Z"),
-                            "subject": "fuchsia",
-                            "location": null,
-                            "description":
-                                "coxhtrvlutcsxneqrdvsrkiinwinfbkmjeaxwbldxbpmhfoauxscdufuirhtlwsowgtkicmuvhdwyvgutuafuxbotimkgcwpfjlo"
-                        }, {
-                            "resourceId": "sunflower",
-                            "id": "ID_15",
-                            "start": new Date("2017-04-10T05:45:00.000Z"),
-                            "end": new Date("2017-04-10T06:15:00.000Z"),
-                            "subject": "ogljkqnlcd",
-                            "location": null,
-                            "description":
-                                "hjmgkjqhjlimtenhprufcshoycroiapifekbotokxjbrjmwbxbvqmrvqcimmsnrrsdweqadnqodnpcckpxbdonliodkjpdyxsxot"
-                        }, {
-                            "resourceId": "pumpkin",
-                            "id": "ID_16",
-                            "start": new Date("2017-04-03T12:45:00.000Z"),
-                            "end": new Date("2017-04-03T13:45:00.000Z"),
-                            "subject": "csgdsswfwi",
-                            "location": null,
-                            "description":
-                                "fcdrpuyesebxpssugpkmdhgqcindaqliqjablmbbgjnisilvgtvnwwpuvslsddgvjavrdqwirlpulhgejudpwbbllkpwwnxhygwi"
-                        }, {
-                            "resourceId": "teal",
-                            "id": "ID_17",
-                            "start": new Date("2017-04-14T07:45:00.000Z"),
-                            "end": new Date("2017-04-15T07:45:00.000Z"),
-                            "subject": "fxlrjbherw",
-                            "location": null,
-                            "description":
-                                "lmugicngukpsjiwrwvhggotguhovnhesqqgirpvojxgehpxgoxdrctjhgdmviituxfxwwkglbwkmpclfatvrpxdxmxadfxcyujif"
-                        }, {
-                            "resourceId": "leafy",
-                            "id": "ID_19",
-                            "start": new Date("2017-04-09T11:45:00.000Z"),
-                            "end": new Date("2017-04-10T11:45:00.000Z"),
-                            "subject": "lxnukfkwjf",
-                            "location": null,
-                            "description":
-                                "mqtcwdiluhnhvbsydtfmkpdbhvtiohvqsyrargrfahjdodhdwmoeilarcxhmyjqqbmddtijenygbffpcuuquqilfnkkvwwupucmm"
-                        }, {
-                            "resourceId": "indigo",
-                            "id": "ID_21",
-                            "start": new Date("2017-04-25T13:15:00.000Z"),
-                            "end": new Date("2017-04-27T13:15:00.000Z"),
-                            "subject": "fxyceiwyuf",
-                            "location": null,
-                            "description":
-                                "imdkkqfuyrgftxnvofntjvxlrnlywijkggxovqjtnbyqxuavwaqimdytbmbkrsncwyxwuwwrgugjwjmmtxtgyhlysjqfcfncvqce"
-                        }, {
-                            "resourceId": "skye",
-                            "id": "ID_27",
-                            "start": new Date("2017-04-19T09:45:00.000Z"),
-                            "end": new Date("2017-04-19T09:55:00.000Z"),
-                            "subject": "nqknxsbihk",
-                            "location": null,
-                            "description":
-                                "qokcmrrdhnmbfijsocwiafpwertkuhsoostqxpwipygardbwwlapfuwcxkummuwgfetxkhsrsgnbkrahxgpyfiwssdlxnncjjowg"
-                        }, {
-                            "resourceId": "strawberry",
-                            "id": "ID_29",
-                            "start": new Date("2017-04-04T08:00:00.000Z"),
-                            "end": new Date("2017-04-04T08:30:00.000Z"),
-                            "subject": "hqvplmdnmw",
-                            "location": null,
-                            "description":
-                                "todgwydkejcekwnsuotkhnmsivwtxsotbsduaeicorobgexjlhehcohvaisvmnpsmixvuippqjfudbjrdneyvfjomusykfsfvsct"
-                        }, {
-                            "resourceId": "chocolate",
-                            "id": "ID_33",
-                            "start": new Date("2017-04-02T06:45:00.000Z"),
-                            "end": new Date("2017-04-03T06:45:00.000Z"),
-                            "subject": "njljlwwvcc",
-                            "location": null,
-                            "description":
-                                "tjyytrfvojdebpiflpgyqvevwebmvduocxwtfhbogduhpmeflgpyuhshylfgxjyfdtvwdmpdgvqkqyiqppvhadeokgjxnmunwlrs"
-                        }, {
-                            "resourceId": "resource-12",
-                            "id": "ID_36",
-                            "start": new Date("2017-04-26T13:45:00.000Z"),
-                            "end": new Date("2017-04-26T21:45:00.000Z"),
-                            "subject": "gdvqgwlgmf",
-                            "location": null,
-                            "description":
-                                "xtpvkqmlqsgjlrhlgmmoujmbonnxwduvmjxltempeianwoqpsmbspegsyyubcelprepeqskxwirqnttpjltpxrummbuonrnrfmew"
-                        }
-				    ]
-				});
-
-				resources = [
-                    {
-                        id: "grape",
-                        displayName: "Grape",
-                        colorScheme: $.ig.scheduler.ScheduleResourceColorScheme.grape
-                    },
-                    {
-                        id: "lime",
-                        displayName: "Lime"
-                    },
-                    {
-                        id: "fuchsia",
-                        displayName: "Fuchsia"
-                    },
-                    {
-                        id: "sunflower",
-                        displayName: "Sunflower"
-                    },
-                    {
-                        id: "pumpkin",
-                        displayName: "Pumpkin"
-                    },
-                    {
-                        id: "teal",
-                        displayName: "Teal"
-                    },
-                    {
-                        id: "leafy",
-                        displayName: "Leafy"
-                    },
-                    {
-                        id: "indigo",
-                        displayName: "Indigo"
-                    },
-                    {
-                        id: "skye",
-                        displayName: "Skye"
-                    },
-                    {
-                        id: "strawberry",
-                        displayName: "Strawberry"
-                    },
-                    {
-                        id: "chocolate",
-                        displayName: "Chocolate"
-                    }
-				];
-
-				appointments.dataBind();
-				scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource();
-				scheduleListDataSource.resourceItemsSource(resources);
-				scheduleListDataSource.appointmentItemsSource(appointments);
-
-				ds2 = new $.ig.DataSource({
-				    primaryKey: "id",
-				    rowAdded: function () {
-				        console.log("added");
-				    },
-				    rowDeleted: function () {
-				        console.log("deleted");
-				    },
-				    rowUpdated: function () {
-				        console.log("update");
-				    },
-				    dataSource: [{
-				        "resourceId": "grape",
-				        "id": "ID_1",
-				        "start": new Date("2017-04-08T11:00:00.000Z"),
-				        "end": new Date("2017-04-08T12:00:00.000Z"),
-				        "subject": "tusktorgjs",
-				        "location": null,
-				        "description": "tvwgonioibinroxormobyngccpcxbriueybijbbwnvjgfusawqorsnlutmlfrvroihdlxrpmfwxskgtkjxmklkxlrxoebptouuub"
-				    }, {
-				        "resourceId": "lime",
-				        "id": "ID_5",
-				        "start": new Date("2017-04-24T12:45:00.000Z"),
-				        "end": new Date("2017-04-24T14:45:00.000Z"),
-				        "subject": "bsjdpaxsbq",
-				        "location": null,
-				        "description": "bbdpwlceigmxaebveufvonhmsdfmltnrsfhxjkqkpxudqnwbibexfvtdqkytmautrveiqqiunhvjrsggxqfmaomfvbnsbwqgapgy"
-				    }, {
-				        "resourceId": "fuchsia",
-				        "id": "ID_8",
-				        "start": new Date("2017-04-30T11:00:00.000Z"),
-				        "end": new Date("2017-04-30T12:00:00.000Z"),
-				        "subject": "fuchsia",
-				        "location": null,
-				        "description": "coxhtrvlutcsxneqrdvsrkiinwinfbkmjeaxwbldxbpmhfoauxscdufuirhtlwsowgtkicmuvhdwyvgutuafuxbotimkgcwpfjlo"
-				    }, {
-				        "resourceId": "sunflower",
-				        "id": "ID_15",
-				        "start": new Date("2017-04-10T05:45:00.000Z"),
-				        "end": new Date("2017-04-10T06:15:00.000Z"),
-				        "subject": "ogljkqnlcd",
-				        "location": null,
-				        "description": "hjmgkjqhjlimtenhprufcshoycroiapifekbotokxjbrjmwbxbvqmrvqcimmsnrrsdweqadnqodnpcckpxbdonliodkjpdyxsxot"
-				    }, {
-				        "resourceId": "pumpkin",
-				        "id": "ID_16",
-				        "start": new Date("2017-04-03T12:45:00.000Z"),
-				        "end": new Date("2017-04-03T13:45:00.000Z"),
-				        "subject": "csgdsswfwi",
-				        "location": null,
-				        "description": "fcdrpuyesebxpssugpkmdhgqcindaqliqjablmbbgjnisilvgtvnwwpuvslsddgvjavrdqwirlpulhgejudpwbbllkpwwnxhygwi"
-				    }, {
-				        "resourceId": "teal",
-				        "id": "ID_17",
-				        "start": new Date("2017-04-14T07:45:00.000Z"),
-				        "end": new Date("2017-04-15T07:45:00.000Z"),
-				        "subject": "fxlrjbherw",
-				        "location": null,
-				        "description": "lmugicngukpsjiwrwvhggotguhovnhesqqgirpvojxgehpxgoxdrctjhgdmviituxfxwwkglbwkmpclfatvrpxdxmxadfxcyujif"
-				    }, {
-				        "resourceId": "leafy",
-				        "id": "ID_19",
-				        "start": new Date("2017-04-09T11:45:00.000Z"),
-				        "end": new Date("2017-04-10T11:45:00.000Z"),
-				        "subject": "lxnukfkwjf",
-				        "location": null,
-				        "description": "mqtcwdiluhnhvbsydtfmkpdbhvtiohvqsyrargrfahjdodhdwmoeilarcxhmyjqqbmddtijenygbffpcuuquqilfnkkvwwupucmm"
-				    }, {
-				        "resourceId": "indigo",
-				        "id": "ID_21",
-				        "start": new Date("2017-04-25T13:15:00.000Z"),
-				        "end": new Date("2017-04-27T13:15:00.000Z"),
-				        "subject": "fxyceiwyuf",
-				        "location": null,
-				        "description": "imdkkqfuyrgftxnvofntjvxlrnlywijkggxovqjtnbyqxuavwaqimdytbmbkrsncwyxwuwwrgugjwjmmtxtgyhlysjqfcfncvqce"
-				    }, {
-				        "resourceId": "skye",
-				        "id": "ID_27",
-				        "start": new Date("2017-04-19T09:45:00.000Z"),
-				        "end": new Date("2017-04-19T09:55:00.000Z"),
-				        "subject": "nqknxsbihk",
-				        "location": null,
-				        "description": "qokcmrrdhnmbfijsocwiafpwertkuhsoostqxpwipygardbwwlapfuwcxkummuwgfetxkhsrsgnbkrahxgpyfiwssdlxnncjjowg"
-				    }, {
-				        "resourceId": "strawberry",
-				        "id": "ID_29",
-				        "start": new Date("2017-04-04T08:00:00.000Z"),
-				        "end": new Date("2017-04-04T08:30:00.000Z"),
-				        "subject": "hqvplmdnmw",
-				        "location": null,
-				        "description": "todgwydkejcekwnsuotkhnmsivwtxsotbsduaeicorobgexjlhehcohvaisvmnpsmixvuippqjfudbjrdneyvfjomusykfsfvsct"
-				    }, {
-				        "resourceId": "chocolate",
-				        "id": "ID_33",
-				        "start": new Date("2017-04-02T06:45:00.000Z"),
-				        "end": new Date("2017-04-03T06:45:00.000Z"),
-				        "subject": "njljlwwvcc",
-				        "location": null,
-				        "description": "tjyytrfvojdebpiflpgyqvevwebmvduocxwtfhbogduhpmeflgpyuhshylfgxjyfdtvwdmpdgvqkqyiqppvhadeokgjxnmunwlrs"
-				    }, {
-				        "resourceId": "resource-12",
-				        "id": "ID_36",
-				        "start": new Date("2017-04-26T13:45:00.000Z"),
-				        "end": new Date("2017-04-26T21:45:00.000Z"),
-				        "subject": "gdvqgwlgmf",
-				        "location": null,
-				        "description": "xtpvkqmlqsgjlrhlgmmoujmbonnxwduvmjxltempeianwoqpsmbspegsyyubcelprepeqskxwirqnttpjltpxrummbuonrnrfmew"
-				    }]
+				$("#schedulerInteract").igScheduler({
+				    height: "800px",
+				    width: "1400px",
+				    views: ["month", "agenda"],
+				    viewMode: "monthView",
+				    dataSource: scheduleListDataSource,
+				    selectedDate: new Date(2017, 3, 15),
 				});
 
 				$("#scheduler").igScheduler({
@@ -508,53 +215,6 @@
 						isWeekNumberVisible: true, //monthViewWeekNumberVisibility: "collapsed",
 						showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
 						showNextMonthDays: true //monthViewTrai
-					},
-					viewChanging: function () {
-					    
-					},
-					dayClicked: function () {
-					 //   dayClicked++;
-					},
-					appointmentDialogOpening: function (evt, ui) {
-					    //console.log("appointment dialog opening, is appointment new :" + ui.isAppointmentNew);
-					    //return false;
-					},
-					appointmentDialogOpened: function (evt, ui) {
-					    //console.log("appointment dialog opened, is appointment new :" + ui.isAppointmentNew);
-					},
-					appointmentDialogClosing: function (evt, ui) {
-					    //console.log("appointment dialog closing, is appointment new :" + ui.isAppointmentNew);
-					    //return false;
-					},
-					appointmentDialogClosed: function (evt, ui) {
-					    //console.log("appointment dialog closed, is appointment new :" + ui.isAppointmentNew);
-					},
-					appointmentCreating: function (evt, ui) {
-					    //console.log("appointment creating");
-					    //console.log(ui.appointment);
-					    //return false;
-					},
-					appointmentCreated: function (evt, ui) {
-					    //console.log("appointment created");
-					    //console.log(ui.appointment);
-					},
-					appointmentDeleting: function (evt, ui) {
-					    //console.log("appointment deleting");
-					    //console.log(ui.appointment);
-					    //return false;
-					},
-					appointmentDeleted: function (evt, ui) {
-					    //console.log("appointment deleted");
-					    //console.log(ui.appointmentId);
-					},
-					appointmentEditing: function (evt, ui) {
-					    //console.log("appointment editing");
-					    //console.log(ui.appointment);
-					    //console.log(ui.newAppointment);
-					},
-					appointmentEdited: function (evt, ui) {
-					    //console.log("appointment edited");
-					    //console.log(ui.appointment);
 					}
 				});
 
@@ -586,6 +246,15 @@
 				       avDaySel++;
 				    }
 				});
+
+				$("#switchMonths").igScheduler({
+				    height: "800px",
+				    width: "1400px",
+				    views: ["month", "agenda"],
+				    viewMode: "monthView",
+				    dataSource: scheduleListDataSource,
+				    selectedDate: new Date(2017, 3, 15),
+				});
 			}
 
 			initialized = false;
@@ -600,6 +269,48 @@
 					}
 				},
 				teardown: function () { }
+			});
+
+			var testId = 'Switch months';
+			test(testId, 182, function () {
+			    var $sched = $("#switchMonths");
+			    testRendering($sched.igScheduler("option", "viewMode"), true, $sched);
+			    var today = new Date(2017, 3, 15);
+			    var selectedDate = $sched.igScheduler("option", "selectedDate");
+			    $sched.data().igScheduler._options.$scheduler.igSchedulerCore("ensureMonthVisibleInMonthView", selectedDate);
+			    $sched.data().igScheduler._options.$scheduler.igSchedulerCore("ensureDayVisibleInMonthView", selectedDate);
+			    equal($sched.find(".date-range-button-text").text(), monthNames[selectedDate.getMonth()] + " " + selectedDate.getFullYear(), "Correct label is displayed:" + $sched.find(".date-range-button-text").text());
+			    equal($sched.igScheduler("option", "selectedDate").getDate(), today.getDate(), "Correct date is selected");
+			    equal($sched.igScheduler("option", "selectedDate").getMonth(), today.getMonth(), "Correct month is selected");
+
+			    for (var i = 1; i < 15; i++) {
+			        newDate = today;
+			        newDate.setMonth(today.getMonth() + i);
+			        $sched.data().igScheduler._selectDate(newDate);
+			        equal($sched.igScheduler("option", "selectedDate"), newDate, "Next month date is selected");
+			        equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate").getTime(), newDate.getTime(), "AgendaView MinDate is properly set");
+			        equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMaximumDate").getTime(), new $.ig.Date.prototype.addDays(newDate,
+                    $sched.data().igScheduler.options.agendaViewSettings.dateRangeInterval).getTime(), "AgendaView MinDate is properly set");
+
+			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Next month date is selected");
+			        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected day has the corrected css class applied");
+			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Correct label is displayed:" + $sched.find(".date-range-button-text").text());
+			    }
+			    testRendering($sched.igScheduler("option", "viewMode"), true, $sched);
+			    for (var i = 1; i < 12; i++) {
+			        newDate = new Date(2016, 10, 8);
+			        newDate.setMonth(newDate.getMonth() - i);
+			        $sched.data().igScheduler._selectDate(newDate);
+			        equal($sched.igScheduler("option", "selectedDate"), newDate, "Previous month date is selected");
+			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Previous month date is selected");
+			        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected day has the corrected css class applied");
+			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Correct label is displayed:" + $sched.find(".date-range-button-text").text());
+
+			        dayElement = $($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate));
+			        dayElement.click();
+
+			    }
+			    testRendering($sched.igScheduler("option", "viewMode"), true, $sched);
 			});
 
 			var testId = 'Init';
@@ -632,57 +343,48 @@
 			});
 
 			var testId = "Edit Appointments"
-			test(testId, 83, function () {
-			    var appId, app, appointmentPopover, options,
+			test(testId, 92, function () {
+			    var appId, appointmentPopover, options, appointment, args, event,
                     $sched = $("#scheduler"),
-			        selDate = $sched.igScheduler("option", "selectedDate"),
-			        startDay = new Date(selDate.getYear(), selDate.getMonth(), selDate.getDay(), 10, 30, 30),
-			        css = $sched.data().igScheduler.css;
+                    css = $sched.data().igScheduler.css,
+			        selDate = $sched.igScheduler("option", "selectedDate");
 
                 // create the appointment programatically
-			    var appointment = new Object();
+			    appointment = new Object();
 			    appointment.subject = "Musical performance";
-			    //appointment.description = "This is happening today !";
-			    //appointment.location = "Sofia";
+			    appointment.description = "This is happening today !";
+			    appointment.location = "Sofia";
 			    appointment.start = selDate;
 			    appointment.end = new Date(selDate.getTime() + 1);
 			    appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
 
 			    stop();
 			    setTimeout(function () {
-			        //var event = new MouseEvent("click", {
-			        //    bubbles: true,
-			        //    cancelable: true,
-			        //    target: $sched,
-			        //    currentTarget: $sched
-			        //});
-
-			        var event = jQuery.Event("mouseup");
+                    // create programatically the event and appointment that will be needed to simulate click
+			        event = jQuery.Event("mouseup");
 			        event.target = $sched;
 			        event.currentTarget = $sched;    
-			        //$(element).trigger(mouseEvent);
 
-			        app = $sched.data().igScheduler.getAppointmentById(appId);
-
-			        var args = {
+			        args = {
 			            clickedInDate: $sched.igScheduler("option", "selectedDate"),
 			            owner: $sched.data().igScheduler,
 			            allowSelection: true,
 			            viewMode: 0,
-			            appointment: app
+			            appointment: $sched.data().igScheduler.getAppointmentById(appId)
 			        }
+
                     // simulate clicking on the appointment
 			        $sched.data().igScheduler._onAppointmentClicked(event, args);
 			        options = $sched.data().igScheduler._options;
-			        appointmentPopover = options.$appointmentPopover;
 
+                    // actual test
 			        equal(options.preventDayClickedEvent, true, "preventDayClickedEvent option is set to true");
 			        equal(options.currentAppointment, args.appointment, "correct appointment is retrieved");
 			        equal(options.$appointmentPopoverSubject.text(), args.appointment.subject(), "correct subjext text is retrieved");
 			        equal(options.$appointmentPopoverFromTo.text(), $sched.data().igScheduler._formatDateToAMPM(args.appointment.start()) + " - " +
-                    $sched.data().igScheduler._formatDateToAMPM(args.appointment.end()), "correct subjext text is retrieved");
+                        $sched.data().igScheduler._formatDateToAMPM(args.appointment.end()), "correct subjext text is retrieved");
 			        start();
-			    }, 1000);
+			    }, 1500);
 
                 stop();
 			    setTimeout(function () {
@@ -692,9 +394,8 @@
                         appointmentPopoverDeleteButton = $sched.data().igScheduler._options.$appointmentPopoverDeleteButton,
                         appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
 
-
 			        equal(appointmentPopover.data().igPopover !== undefined, true, "appointment popover is initialed");
-			        equal(appointmentPopover.data().igPopover._visible, true, "appointment popover has shown");
+			     //   equal(appointmentPopover.data().igPopover._visible, true, "appointment popover has shown");
 			        equal(appointmentPopover.data().igPopover.options.headerTemplate.title, $.ig.SchedulerLocale.locale.appointmentPopoverTitle, "appointment popover has correct title");
 			        equal(appointmentPopoverContent.find("div").length, 3, "appointment popover content has three div children");
 			        equal(appointmentPopoverContent.find("div")[0].classList.contains(css.appointmentPopoverSubject), true, "correct css class applied");
@@ -706,18 +407,42 @@
 			        equal(appointmentPopoverOpenButton.data().igButton !== undefined, true, "Open button is initialized");
 			        equal(appointmentPopoverOpenButton.hasClass(css.appointmentPopoverOpenButton), true, "Open button has correct class applied");
 			        equal(appointmentPopoverOpenButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.appointmentPopoverOpenButtonLabel, "Open button has correct label text");
-                    
+
+                    // click the Open Appointment button
 			        appointmentPopoverOpenButton.click();
+
+                    // test the appointment dialog
 			        testRenderingAppointmentDialog($sched);
+
+                    // cancel the appointment dialog
+			        var appointmentDialogCancelButton = $sched.data().igScheduler._options.$appointmentDialogCancelButton;
+			        appId = $sched.data().igScheduler._options.currentAppointment.id();
+			        appointmentDialogCancelButton.click();
+			        app = $sched.data().igScheduler.getAppointmentById(appId);
+
+			        equal($sched.data().igScheduler._options.currentAppointment, app, "current appointment is null");
+			        equal(appointment.subject, app.subject(), "correct subject value");
+			        equal(appointment.location, app.location(), "correct location value");
+
+                    // close the appointment dialog
+			        $sched.data().igScheduler._onAppointmentClicked(event, args);
+			        appId = $sched.data().igScheduler._options.currentAppointment.id();
+			        app = $sched.data().igScheduler.getAppointmentById(appId);
+			        var appointmentDialog = $sched.data().igScheduler._options.$appointmentDialog;
+			        appointmentDialog.dialog("close");
+
+			        equal($sched.data().igScheduler._options.currentAppointment, app, "current appointment is null");
+			        equal(appointment.subject, app.subject(), "correct subject value");
+			        equal(appointment.location, app.location(), "correct location value");
+
+                    // edit the appointment dialog
 			        editAppointmentDialogFields($sched);
                     start();
-			    }, 2000)
-
-
+			    }, 3000)
 			});
 
 			var testId = 'Init in agenda view';
-			test(testId, 385, function () {
+			test(testId, 293, function () {
 			    var $sched = $("#agendaView"),
                     minDate = new Date($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate")),
                     dateRangeButton = $sched.data().igScheduler._options.$dateRangeButton,
@@ -734,9 +459,8 @@
 			        for (var i = 0; i < dates.length; i++) {
 			            dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
 			            date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
-			            console.log(dateEl);
 			            $(dateEl).click();
-			            equal(avDaySel, i + 1, "daySelected event fired");
+			          //  equal(avDaySel, i + 1, "daySelected event fired");
 			            equal($sched.igScheduler("option", "selectedDate").getDay(), date.getDay(), "selected date day is correct");
 			            equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
 			            equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
@@ -752,9 +476,8 @@
 			        for (var i = 0; i < dates.length; i++) {
 			            dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
 			            date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
-			            console.log(dateEl);
 			            $(dateEl).click();
-			            equal(avDaySel, i + 1, "daySelected event fired");
+			     //       equal(avDaySel, i + 1, "daySelected event fired");
 			            equal($sched.igScheduler("option", "selectedDate").getDay(), date.getDay(), "selected date day is correct");
 			            equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
 			            equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
@@ -770,9 +493,8 @@
 			        for (var i = 0; i < dates.length; i++) {
 			            dateEl = $("#ui-datepicker-div").find(".ui-datepicker-calendar td:not(.ui-state-disabled)")[i];
 			            date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
-			            console.log(dateEl);
 			            $(dateEl).click();
-			            equal(avDaySel, i + 1, "daySelected event fired");
+			         //   equal(avDaySel, i + 1, "daySelected event fired");
 			            equal($sched.igScheduler("option", "selectedDate").getDay(), date.getDay(), "selected date day is correct");
 			            equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
 			            equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
@@ -862,46 +584,6 @@
 
 			});
 
-			var testId = 'Switch months';
-			test(testId, 192, function () {
-			    var $sched = $("#scheduler");
-			    testRendering($sched.igScheduler("option", "viewMode"), true, $sched);
-			    var today = new Date(2017, 3, 15);
-			    var selectedDate = $sched.igScheduler("option", "selectedDate");
-			    equal($sched.find(".date-range-button-text").text(), monthNames[selectedDate.getMonth()] + " " + selectedDate.getFullYear(), "Correct label is displayed:" + $sched.find(".date-range-button-text").text());
-			    equal($sched.igScheduler("option", "selectedDate").getDate(), today.getDate(), "Correct date is selected");
-			    equal($sched.igScheduler("option", "selectedDate").getMonth(), today.getMonth(), "Correct month is selected");
-
-			    for (var i = 0; i < 15; i++) {
-			        newDate = today;
-			        newDate.setMonth(today.getMonth() + i);
-			        $sched.data().igScheduler._selectDate(newDate);
-			        equal($sched.igScheduler("option", "selectedDate"), newDate, "Next month date is selected");
-			        equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate").getTime(), newDate.getTime(), "AgendaView MinDate is properly set");
-			        equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMaximumDate").getTime(), new $.ig.Date.prototype.addDays(newDate,
-                    $sched.data().igScheduler.options.agendaViewSettings.dateRangeInterval).getTime(), "AgendaView MinDate is properly set");
-
-			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Next month date is selected");
-			        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected day has the corrected css class applied");
-			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Correct label is displayed:" + $sched.find(".date-range-button-text").text());
-			    }
-			    testRendering($sched.igScheduler("option", "viewMode"), true, $sched);
-			    for (var i = 0; i < 12; i++) {
-			        newDate = new Date(2016, 10, 8);
-			        newDate.setMonth(newDate.getMonth() - i);
-			        $sched.data().igScheduler._selectDate(newDate);
-			        equal($sched.igScheduler("option", "selectedDate"), newDate, "Previous month date is selected");
-			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Previous month date is selected");
-			        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected day has the corrected css class applied");
-			        equal($sched.find(".date-range-button-text").text(), monthNames[newDate.getMonth()] + " " + newDate.getFullYear(), "Correct label is displayed:" + $sched.find(".date-range-button-text").text());
-
-			        dayElement = $($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", newDate));
-			        dayElement.click();
-
-			    }
-			    testRendering($sched.igScheduler("option", "viewMode"), true, $sched);
-			});
-
 			var testId = 'Select today';
 			test(testId, 2, function () {
 			    var $sched = $("#noSelectedDate");
@@ -909,7 +591,6 @@
 			    equal($sched.igScheduler("option", "selectedDate").getDate(), today.getDate(), "Correct date is selected");
 			    equal($sched.igScheduler("option", "selectedDate").getMonth(), today.getMonth(), "Correct month is selected");
 			});
-
 
 			var testId = 'CRUD Operations programatically';
 			test(testId, 79, function () {
@@ -986,74 +667,66 @@
 
 			});
 
-			var testId = 'Rendering create appointment dialog';
-			test(testId, 70, function () {
-			    var $sched = $("#scheduler"), dayPopover,
+			var testId = 'Create appointment';
+			test(testId, 80, function () {
+			    var $sched = $("#schedulerInteract"), dayPopover,
                     dayPopoverContent,
                     dayPopoverCreateButton,
                     css;
 
 			    // when appointmentDialogSuppress is set to true
-			    //   $sched.igScheduler("option", "appointmentDialogSuppress", true);
+			    // $sched.igScheduler("option", "appointmentDialogSuppress", true);
 			    $sched.data().igScheduler.options.appointmentDialogSuppress = true;
 			    equal($sched.igScheduler("option", "appointmentDialogSuppress"), true, "appointmentDialogSuppress is enabled");
 			    $sched.data().igScheduler._onDayClicked(undefined, { clickedDate: $sched.igScheduler("option", "selectedDate") });
-
 			    dayPopover = $sched.data().igScheduler._options.$dayPopover;
-			    dayPopoverContent = $sched.data().igScheduler._options.$dayPopoverContent;
-			    dayPopoverCreateButton = $sched.data().igScheduler._options.$dayPopoverCreateButton;
-			    css = $sched.data().igScheduler.css;
 
 			    equal(dayPopover == undefined, true, "igPopover is not initialized");
-			//    dayPopover.data().igPopover.destroy();
 
 			    // when preventDayClickedEvent is set to true
 			    $sched.data().igScheduler.options.appointmentDialogSuppress = false;
 			    $sched.data().igScheduler._options.preventDayClickedEvent = true;
 			    $sched.data().igScheduler._onDayClicked(undefined, { clickedDate: $sched.igScheduler("option", "selectedDate") });
-
 			    dayPopover = $sched.data().igScheduler._options.$dayPopover;
-			    dayPopoverContent = $sched.data().igScheduler._options.$dayPopoverContent;
-			    dayPopoverCreateButton = $sched.data().igScheduler._options.$dayPopoverCreateButton;
-			    css = $sched.data().igScheduler.css;
 			    equal(dayPopover == undefined, true, "igPopover is not initialized");
+
 			    equal($sched.data().igScheduler._options.preventDayClickedEvent, false, "preventDayClickedEvent option is set to false");
-			//    dayPopover.data().igPopover.destroy();
 
-			    // month switch detection
-			    var selDate = $sched.igScheduler("option", "selectedDate");
-			    newMonthDate = new Date(selDate.getFullYear(), selDate.getMonth(), selDate.getDay());
-			    newMonthDate.setMonth(newMonthDate.getMonth() + 2);
-			    $sched.data().igScheduler._onDayClicked(undefined, { clickedDate: newMonthDate });
-			    dayPopover = $sched.data().igScheduler._options.$dayPopover;
-			    dayPopoverContent = $sched.data().igScheduler._options.$dayPopoverContent;
-			    dayPopoverCreateButton = $sched.data().igScheduler._options.$dayPopoverCreateButton;
-			    css = $sched.data().igScheduler.css;
-			    equal(dayPopover.data().igPopover._visible, false, "igPopover hidden");
-			    dayPopover.data().igPopover.destroy();
-			    $sched.data().igScheduler._options.$dayPopover = undefined;
+			    //// month switch detection
+			    //var selDate = $sched.igScheduler("option", "selectedDate");
+			    //newMonthDate = new Date(selDate.getFullYear(), selDate.getMonth(), selDate.getDay());
+			    //newMonthDate.setMonth(newMonthDate.getMonth() + 2);
+			    //$sched.data().igScheduler._onDayClicked(undefined, { clickedDate: newMonthDate });
+			    //dayPopover = $sched.data().igScheduler._options.$dayPopover;
+			    //dayPopoverContent = $sched.data().igScheduler._options.$dayPopoverContent;
+			    //dayPopoverCreateButton = $sched.data().igScheduler._options.$dayPopoverCreateButton;
+			    //css = $sched.data().igScheduler.css;
+			    //equal(dayPopover.data().igPopover._visible, false, "igPopover hidden");
+			    //dayPopover.data().igPopover.destroy();
+			    //$sched.data().igScheduler._options.$dayPopover = undefined;
+			    //// Bug fix 236770
 
-			    // Bug fix 236770
-
-
-                // regular
+			    // regular
+			    $sched.data().igScheduler.options.appointmentDialogSuppress = false;
+			    $sched.data().igScheduler._options.preventDayClickedEvent = false;
 			    $sched.data().igScheduler._onDayClicked(undefined, { clickedDate: $sched.igScheduler("option", "selectedDate") });
-			    dayPopover = $sched.data().igScheduler._options.$dayPopover;
-			    dayPopoverContent = $sched.data().igScheduler._options.$dayPopoverContent;
-			    dayPopoverCreateButton = $sched.data().igScheduler._options.$dayPopoverCreateButton;
-			    css = $sched.data().igScheduler.css;
 
-                // test create appointment dialog
-			    equal(dayPopover.data().igPopover !== undefined, true, "igPopover is initialized");
-			    equal(dayPopover.data().igPopover.options.contentTemplate.hasClass(css.dayPopoverContent), true, "igPopover template is there");
-			    equal(dayPopover.data().igPopover.options.headerTemplate.title, $.ig.SchedulerLocale.locale.dayPopoverTitle, "igPopover header teamplte title is correct");
+			    stop();
+			    setTimeout(function () {
+			        testRenderingCreateAppointmentPopover($sched);
+			        var dayPopoverCreateButton = $sched.data().igScheduler._options.$dayPopoverCreateButton;
+			        $(dayPopoverCreateButton).click();
+			        start();
+			    }, 1000);
 
-			    equal(dayPopoverCreateButton.data().igButton !== undefined, true, "igButton is initialized");
-			    equal(dayPopoverCreateButton.hasClass(css.dayPopoverCreateButton), true, "dayPopoverCreateButton class is applied to igButton");
-			    equal(dayPopoverCreateButton.data().igButton.options.labelText === $.ig.SchedulerLocale.locale.appointmentDialogCreateAppointmentButtonLabel, true, "igButton label text is correct");
-			    $(dayPopoverCreateButton).click();
+			    stop();
+			    setTimeout(function () {
+			        testRenderingAppointmentDialog($sched);
+			        fillOutNewAppointment($sched);
+			        start();
+			    }, 3000);
+			    
 
-			    testRenderingAppointmentDialog($sched);
 			});
 
 			//var testId = "Destroy";
@@ -1198,8 +871,23 @@
 			    equal(appointmentDialog.data().igValidator.options.fields[4].selector[0].id, appointmentDialogToTime[0].id, "igValidator field is correct");
 			}
 
-			function editAppointmentDialogFields(sched) {
-			    $sched = sched;
+			function testRenderingCreateAppointmentPopover($sched) {
+			    var dayPopover = $sched.data().igScheduler._options.$dayPopover,
+			    dayPopoverContent = $sched.data().igScheduler._options.$dayPopoverContent,
+			    dayPopoverCreateButton = $sched.data().igScheduler._options.$dayPopoverCreateButton,
+			    css = $sched.data().igScheduler.css;
+
+			    // test create appointment popover
+			    equal(dayPopover.data().igPopover !== undefined, true, "igPopover is initialized");
+			    equal(dayPopover.data().igPopover.options.contentTemplate.hasClass(css.dayPopoverContent), true, "igPopover template is there");
+			    equal(dayPopover.data().igPopover.options.headerTemplate.title, $.ig.SchedulerLocale.locale.dayPopoverTitle, "igPopover header teamplte title is correct");
+
+			    equal(dayPopoverCreateButton.data().igButton !== undefined, true, "igButton is initialized");
+			    equal(dayPopoverCreateButton.hasClass(css.dayPopoverCreateButton), true, "dayPopoverCreateButton class is applied to igButton");
+			    equal(dayPopoverCreateButton.data().igButton.options.labelText === $.ig.SchedulerLocale.locale.appointmentDialogCreateAppointmentButtonLabel, true, "igButton label text is correct");
+			}
+
+			function editAppointmentDialogFields($sched) {
 			    var css = $sched.data().igScheduler.css,
                     appointmentDialog = $sched.data().igScheduler._options.$appointmentDialog,
                     appointmentDialogSubject = $sched.data().igScheduler._options.$appointmentDialogSubject;
@@ -1245,13 +933,70 @@
 
 			    equal("After Party", app.subject(), "correct subject value");
 			    equal("London", app.location(), "correct location value");
-			    equal("lime", app.resourceId(), "correct start date");
-			    equal(validDate.getFullYear(), app.start().getFullYear(), "correct start date");
-			    equal(validDate.getMonth(), app.start().getMonth(), "correct start date");
-			    equal(validDate.getDay(), app.start().getDay(), "correct start date");
-			    equal(appointmentDialogToDate.igDatePicker("value").getFullYear, app.end().getFullYear(), "correct end date");
-			    equal(appointmentDialogToDate.igDatePicker("value").getMonth(), app.end().getMonth(), "correct start date");
-			    equal(appointmentDialogToDate.igDatePicker("value").getDay(), app.end().getDay(), "correct start date");
+			    equal("lime", app.resourceId(), "correct resource id");
+			    equal(validDate.getFullYear(), app.start().getFullYear(), "correct start date year");
+			    equal(validDate.getMonth(), app.start().getMonth(), "correct start date month");
+			    equal(validDate.getDay(), app.start().getDay(), "correct start date day");
+			    equal(appointmentDialogToDate.igDatePicker("value").getFullYear(), app.end().getFullYear(), "correct end date year");
+			    equal(appointmentDialogToDate.igDatePicker("value").getMonth(), app.end().getMonth(), "correct start date month ");
+			    equal(appointmentDialogToDate.igDatePicker("value").getDay(), app.end().getDay(), "correct start date day");
+			}
+
+			function fillOutNewAppointment($sched) {
+			    var css = $sched.data().igScheduler.css,
+                    appointmentDialog = $sched.data().igScheduler._options.$appointmentDialog,
+                    appointmentDialogSubject = $sched.data().igScheduler._options.$appointmentDialogSubject;
+
+			    appointmentDialogLocation = $sched.data().igScheduler._options.$appointmentDialogLocation,
+                appointmentDialogFromDate = $sched.data().igScheduler._options.$appointmentDialogFromDate,
+                appointmentDialogFromTime = $sched.data().igScheduler._options.$appointmentDialogFromTime,
+                appointmentDialogToDate = $sched.data().igScheduler._options.$appointmentDialogToDate,
+                appointmentDialogToTime = $sched.data().igScheduler._options.$appointmentDialogToTime,
+                appointmentDialogResourceCombo = $sched.data().igScheduler._options.$appointmentDialogResourceCombo,
+                appointmentDialogDescription = $sched.data().igScheduler._options.$appointmentDialogDescription,
+                appointmentDialogCreateButton = $sched.data().igScheduler._options.$appointmentDialogCreateButton,
+                appointmentDialogCancelButton = $sched.data().igScheduler._options.$appointmentDialogCancelButton,
+                appointmentDialogSaveButton = $sched.data().igScheduler._options.$appointmentDialogSaveButton;
+
+			    appointmentDialogSubject.igTextEditor("value", "After Party");
+			    appointmentDialogLocation.igTextEditor("value", "London");
+			    appointmentDialogDescription.igTextEditor("value", "After Party at the city hall");
+
+			    appointmentDialogResourceCombo.igCombo('openDropDown');
+			    emulateKeyBoard("down", false, false, false, appointmentDialogResourceCombo.igCombo("textInput"));
+			    emulateKeyBoard("down", false, false, false, appointmentDialogResourceCombo.igCombo("textInput"));
+			    appointmentDialogResourceCombo.igCombo('closeDropDown'); //causes validation
+
+			    // type invalid date
+			    var datePickerValue = appointmentDialogToDate.igDatePicker("value");
+			    var invalidDate = new Date(datePickerValue.getFullYear(), datePickerValue.getMonth() + 1, datePickerValue.getDay());
+			    appointmentDialogFromDate.igDatePicker("value", invalidDate);
+
+                // click Create
+			    appointmentDialogCreateButton.click();
+
+			    // type valid data
+			    var validDate = new Date(datePickerValue.getFullYear(), datePickerValue.getMonth() - 1, datePickerValue.getDay());
+			    appointmentDialogFromDate.igDatePicker("value", validDate);
+
+			    equal(appointmentDialogToTime.hasClass($.ui.igNotifier.prototype.css.errorState), false, "Input does not has error class applied");
+
+			    appointment = $sched.data().igScheduler._getAppointmentFromDialog();
+
+                // click create
+			    appointmentDialogCreateButton.click();
+
+			    equal($sched.data().igScheduler._options.currentAppointment, null, "current appointment is null");
+
+			    equal("After Party", appointment.subject, "correct subject value");
+			    equal("London", appointment.location, "correct location value");
+			    equal("lime", appointment.resourceId, "correct start date");
+			    equal(validDate.getFullYear(), appointment.start.getFullYear(), "correct start date");
+			    equal(validDate.getMonth(), appointment.start.getMonth(), "correct start date");
+			    equal(validDate.getDay(), appointment.start.getDay(), "correct start date");
+			    equal(appointmentDialogToDate.igDatePicker("value").getFullYear(), appointment.end.getFullYear(), "correct end date");
+			    equal(appointmentDialogToDate.igDatePicker("value").getMonth(), appointment.end.getMonth(), "correct start date");
+			    equal(appointmentDialogToDate.igDatePicker("value").getDay(), appointment.end.getDay(), "correct start date");
 			}
 		});
 
