@@ -254,7 +254,7 @@
 			});
 
 			var testId = 'Init in agenda view';
-			test(testId, 304, function () {
+			test(testId, 303, function () {
 			    var $sched = $("#agendaView"), today = new Date(),
                     minDate = new Date($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate")),
                     dateRangeButton = $sched.data().igScheduler._options.$dateRangeButton,
@@ -312,28 +312,40 @@
 			        }
 			        start();
 			    }, 1500);
-
-			    //for (var i = 0; i < 12; i++) {
-			    //    minDate = new Date(minDate.getFullYear(),
-			    //        minDate.getMonth(),setters
-			    //        minDate.getDate() + i * agendaRange);
-
-			    //    $sched.data().igScheduler._changeTimePeriod(i);
-			    //    equal($sched.igScheduler("option", "selectedDate"), minDate, "selected date is correct");
-			    //}
 			});
 
 			var testId = 'Switch months';
-			test(testId, 167, function () {
-			    var $sched = $("#switchMonths");
+			test(testId, 442, function () {
+			    var $sched = $("#switchMonths"),
+			        selectedDate = $sched.igScheduler("option", "selectedDate"),
+			        selectedDateNumber = selectedDate.getDate();
+
 			    ok($sched.data("igScheduler") !== undefined, "Scheduler is initialized");
 			    testRendering($sched.igScheduler("option", "viewMode"), true, $sched);
+			    testDateSelected($sched, selectedDate);
 
+                // change selected month programatically
 			    for (var i = 1; i < 13; i++) {
 			        newDate = new Date();
-			        newDate.setMonth(newDate.getMonth() + i);
+			        newDate.setMonth(newDate.getMonth() + 1);
 			        $sched.igScheduler("option", "selectedDate", newDate);
 			        testDateSelected($sched, newDate);
+			    }
+
+			    selectedDate = $sched.igScheduler("option", "selectedDate");
+			    selectedDateNumber = selectedDate.getDate();
+
+			    // change selected month through previous and next month buttons
+			    for (var i = 1; i < 13; i++) {
+			        $sched.data().igScheduler._options.$nextButton.click();
+			        selectedDate.setMonth(selectedDate.getMonth() + 1);
+			        testDateSelected($sched, selectedDate);
+			    }
+
+			    for (var i = 1; i < 13; i++) {
+			        $sched.data().igScheduler._options.$previousButton.click();
+			        selectedDate.setMonth(selectedDate.getMonth() - 1);
+			        testDateSelected($sched, selectedDate);
 			    }
 
 			    testRendering($sched.igScheduler("option", "viewMode"), true, $sched);
@@ -342,22 +354,8 @@
 			var testId = "Init in month view"
 			test(testId, 17, function () {
 			    var $sched = $("#monthView");
-
 			    ok($sched.data("igScheduler") !== undefined, "Scheduler is not initialized properly");
 			    testRendering($sched.igScheduler("option", "viewMode"), false, $sched);
-
-			    //var event = new MouseEvent("click", {
-			    //    bubbles: true,
-			    //    cancelable: true,
-			    //    view: window,
-			    //    target: $sched.data().igScheduler._options.$nextButton
-			    //});
-			    //for (var i = 0; i < 12; i++) {
-			    //    $sched.data().igScheduler._changeTimePeriod(i, event);
-			    //    selDate.setMonth(selDate.getMonth() + i);
-			    //    equal($sched.igScheduler("option", "selectedDate"), selDate, "selected date is correct");
-			    //}
-
 			});
 
 			var testId = "Edit Appointments"
@@ -491,7 +489,7 @@
 			});
 
 			var testId = 'Switch between views';
-			test(testId, 73, function () {
+			test(testId, 313, function () {
 			    var $sched = $("#scheduler"),
                     minDate = $sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate"),
 			        dateRangeButton = $sched.data().igScheduler._options.$dateRangeButton,
@@ -518,6 +516,21 @@
 			    equal(agendaViewButton.hasClass("ui-igscheduler-tabs-selected"), true, "proper class applied to agenda view button");
 			    equal($sched.data().igScheduler._options.$calendar.datepicker("option", "dateFormat"), $sched.data().igScheduler._options.agendaFormat, "proper date format in the datePicker");
 
+			    selectedDate = $sched.igScheduler("option", "selectedDate");
+			    $sched.igScheduler("option", "agendaViewSettings").dateRangeInterval = 1;
+			    // change selected month through previous and next month buttons
+			    for (var i = 1; i < 13; i++) {
+			        $sched.data().igScheduler._options.$nextButton.click();
+			        selectedDate.setDate(selectedDate.getDate() + 1);
+			        testDateSelected($sched, selectedDate);
+			    }
+
+			    for (var i = 1; i < 13; i++) {
+			        $sched.data().igScheduler._options.$previousButton.click();
+			        selectedDate.setDate(selectedDate.getDate() - 1);
+			        testDateSelected($sched, selectedDate);
+			    }
+
 			    $sched.igScheduler("option", "viewMode", "monthView");
 			    testRendering($sched.igScheduler("option", "viewMode"), true, $sched);
 			    equal($sched.data().igScheduler.options.viewMode, "monthView", "Month view is not current view");
@@ -528,7 +541,6 @@
 			    equal(monthViewButton.hasClass("ui-igscheduler-tabs-selected"), true, "proper class applied to month view button");
 			    equal(agendaViewButton.hasClass("ui-igscheduler-tabs-selected"), false, "proper class applied to agenda view button");
 			    equal($sched.data().igScheduler._options.$calendar.datepicker("option", "dateFormat"), $sched.data().igScheduler._options.monthFormat, "proper date format in the datePicker");
-
 			});
 
 			var testId = 'CRUD Operations programatically';
@@ -674,6 +686,7 @@
 			//	$sched.igScheduler("destroy");
 			//	equal($sched.html(), "", "Scheduler is not destroyed");
 		    //});
+
 			function testDateSelected($sched, date) {
 			    
                 // verify selectedDate
@@ -695,11 +708,18 @@
 			    // verify date range button text and the selected day element has proper css applied
 			    if ($sched.igScheduler("option", "viewMode") === "monthView") {
 			        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", date)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected date element has the corrected css class applied");
-			        equal($sched.find(".date-range-button-text").text(), monthNames[date.getMonth()] + " " + date.getFullYear(), "Correct label is displayed for the date range button" +
+			        equal($sched.find(".date-range-button-text").text(), monthNames[date.getMonth()] + " " + date.getFullYear(), "Correct label is displayed for the date range button " +
                         $sched.find(".date-range-button-text").text());
+			        if ($sched.find(".date-range-button-text").text() === "01 July 2017") {
+			            debugger;
+			        }
 			    } else {
-			        equal($sched.find(".date-range-button-text").text(), date.getDate() + " " + monthNames[date.getMonth()], "Correct label is displayed for the date range button" +
+			        var dateNum = date.getDate() < 10 ? "0" + date.getDate() : date.getDate();
+			        equal($sched.find(".date-range-button-text").text(), dateNum + " " + monthNames[date.getMonth()] + " " + date.getFullYear(), "Correct label is displayed for the date range button " +
                         $sched.find(".date-range-button-text").text());
+			        if ($sched.find(".date-range-button-text").text() === "01 July 2017") {
+			            debugger;
+			        }
                 }
 
 			}
