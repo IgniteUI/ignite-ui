@@ -1497,8 +1497,27 @@
             */
             this._updateGrid(false, true);
         },
+		_showLoadingIndicator: function () {
+			var container;
+			if (this.element.data(_igGrid)) {
+				container = this.grid().container();
+				if (!container.children("div[data-loading-indicator-container]").length) {
+					$("#" + this.grid().element.attr("id") + "_columns_overlay")
+						.css("display", "none");
+					$("#" + this.grid().element.attr("id") + "_measures_overlay")
+						.css("display", "none");
+					container.css("position", "relative");
+					/*  Create the block area.*/
+					$("<div class='" + this.css.blockArea + "' data-loading-indicator-container></div>")
+						.appendTo(container)
+					/*  Set the "excludeFromHeight" attribute.*/
+					/*  See infragistics.ui.grid.framework.js.*/
+						.data("efh", "1");
+				}
+			}
+		},
         _updateGrid: function (init, deferUpdateOverride) {
-            var dataSource = this._ds, container,
+            var dataSource = this._ds,
                 shouldUpdate = deferUpdateOverride || this.options.deferUpdate === false,
                 promise;
             if (!init && !shouldUpdate) {
@@ -1506,20 +1525,7 @@
             }
             /*  Show a progress indicator - that's the case when the grid has already been created*/
             /*  and we've started expanding/collapsing.*/
-            if (this.element.data(_igGrid)) {
-                container = this.grid().container();
-                $("#" + this.grid().element.attr("id") + "_columns_overlay")
-					.css("display", "none");
-                $("#" + this.grid().element.attr("id") + "_measures_overlay")
-					.css("display", "none");
-                container.css("position", "relative");
-                /*  Create the block area.*/
-                $("<div class='" + this.css.blockArea + "'></div>")
-                    .appendTo(container)
-                /*  Set the "excludeFromHeight" attribute.*/
-                /*  See infragistics.ui.grid.framework.js.*/
-                    .data("efh", "1");
-            }
+			this._showLoadingIndicator();
             if (init) {
                 promise = dataSource.initialize();
             } else {
@@ -2741,6 +2747,8 @@
 															memberIndex,
 															tupleIndex);
                 if (noCancel) {
+					/* M.H. 14 Jun 2017 Fix for bug 236860: Progress indicator is not shown when expanding row */
+					this._showLoadingIndicator();
 					setTimeout(function () {
 						$this._ds.expandTupleMember(axisName, tupleIndex, memberIndex);
 						/*  Set a flag for the toggle operation.*/
