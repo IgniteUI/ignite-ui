@@ -1196,9 +1196,8 @@
             } else if (viewMode === "agendaView") {
                 pattern = this._options.agendaFormat;
             }
-
-            $(".date-range-button-text").text($.datepicker.formatDate(pattern, date));
-
+            // 13.06.2017 H.A.fix bug #238355: igScheduler: setting appointmentDialogSuppress runtime is not possible
+            this._options.$dateRangeButtonTextContainer.text($.datepicker.formatDate(pattern, date));
         },
         _tabSwitcher: function (mode, event) {
             var currentSelectedView = this.options.viewMode,
