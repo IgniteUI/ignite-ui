@@ -63,6 +63,10 @@
     <span id="message"></span>
     <script type="text/javascript">
         $(function () {
+			var recurrence = new $.ig.scheduler.DateRecurrence();
+				recurrence.frequency($.ig.scheduler.DateRecurrenceFrequency.weekly);
+				recurrence.count(20);
+				
             var appointments = new $.ig.DataSource({
                     primaryKey: "id",
                     dataSource: [
@@ -81,6 +85,7 @@
                             "start": new Date("2017-04-24T12:45:00.000Z"),
                             "end": new Date("2017-04-24T14:45:00.000Z"),
                             "subject": "bsjdpaxsbq",
+							"recurrence": recurrence.toICalendarString(),
                             "location": null,
                             "description":
                                 "bbdpwlceigmxaebveufvonhmsdfmltnrsfhxjkqkpxudqnwbibexfvtdqkytmautrveiqqiunhvjrsggxqfmaomfvbnsbwqgapgy"
