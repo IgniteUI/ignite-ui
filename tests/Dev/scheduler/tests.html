@@ -274,7 +274,7 @@
 			            date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
 			            $(dateEl).click();
 			            // equal(avDaySel, i + 1, "daySelected event fired");
-			            equal($sched.igScheduler("option", "selectedDate").getDay(), date.getDay(), "selected date day is correct");
+			            equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
 			            equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
 			            equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
 			        }
@@ -290,7 +290,7 @@
 			            date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
 			            $(dateEl).click();
 			            // equal(avDaySel, i + 1, "daySelected event fired");
-			            equal($sched.igScheduler("option", "selectedDate").getDay(), date.getDay(), "selected date day is correct");
+			            equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
 			            equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
 			            equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
 			        }
@@ -306,7 +306,7 @@
 			            date = new Date(parseInt(dateEl.getAttribute("data-year")), parseInt(dateEl.getAttribute("data-month")), parseInt(dateEl.children[0].innerText));
 			            $(dateEl).click();
 			            // equal(avDaySel, i + 1, "daySelected event fired");
-			            equal($sched.igScheduler("option", "selectedDate").getDay(), date.getDay(), "selected date day is correct");
+			            equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
 			            equal($sched.igScheduler("option", "selectedDate").getYear(), date.getYear(), "selected date year is correct");
 			            equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
 			        }
@@ -324,7 +324,7 @@
 			});
 
 			var testId = 'Switch months';
-			test(testId, 179, function () {
+			test(testId, 167, function () {
 			    var $sched = $("#switchMonths");
 			    ok($sched.data("igScheduler") !== undefined, "Scheduler is initialized");
 			    testRendering($sched.igScheduler("option", "viewMode"), true, $sched);
@@ -536,8 +536,8 @@
                 var appId, app,
                     $sched = $("#scheduler");
                     today = new Date();
-                    startDay = new Date(today.getYear(), today.getMonth() + 3, today.getDay(), 10, 30, 30);
-                    endDay = new Date(today.getYear(), today.getMonth() + 3, today.getDay(), 16, 30, 30);
+                    startDay = new Date(today.getYear(), today.getMonth() + 3, today.getDate(), 10, 30, 30);
+                    endDay = new Date(today.getYear(), today.getMonth() + 3, today.getDate(), 16, 30, 30);
                     initialDataLength = $sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length;
 
 			    var appointment = new Object();
@@ -578,8 +578,8 @@
 			    }
 
 			    for (var i = 1; i < 5; i++) {
-			        startDay = new Date(today.getYear(), today.getMonth() + i, today.getDay() - i, 10, 30, 30);
-			        endDay = new Date(today.getYear(), today.getMonth() + i, today.getDay() - i, 16, 30, 30);
+			        startDay = new Date(today.getYear(), today.getMonth() + i, today.getDate() - i, 10, 30, 30);
+			        endDay = new Date(today.getYear(), today.getMonth() + i, today.getDate() - i, 16, 30, 30);
 			        appointment = {};
 			        appointment.subject = "event number " + i;
 			        appointment.location = "Sofia";
@@ -633,7 +633,7 @@
 
 			    //// month switch detection
 			    //var selDate = $sched.igScheduler("option", "selectedDate");
-			    //newMonthDate = new Date(selDate.getFullYear(), selDate.getMonth(), selDate.getDay());
+			    //newMonthDate = new Date(selDate.getFullYear(), selDate.getMonth(), selDate.getDate());
 			    //newMonthDate.setMonth(newMonthDate.getMonth() + 2);
 			    //$sched.data().igScheduler._onDayClicked(undefined, { clickedDate: newMonthDate });
 			    //dayPopover = $sched.data().igScheduler._options.$dayPopover;
@@ -679,26 +679,29 @@
                 // verify selectedDate
 			    equal($sched.igScheduler("option", "selectedDate").getFullYear(), date.getFullYear(), "selected date year is correct");
 			    equal($sched.igScheduler("option", "selectedDate").getMonth(), date.getMonth(), "selected date month is correct");
-			    equal($sched.igScheduler("option", "selectedDate").getDay(), date.getDay(), "selected date day is correct");
+			    equal($sched.igScheduler("option", "selectedDate").getDate(), date.getDate(), "selected date day is correct");
                 
                 // verify min and max dates
 			    equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate").getFullYear(), date.getFullYear(), "AgendaView MinDate year is properly set");
 			    equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate").getMonth(), date.getMonth(), "AgendaView MinDate monthy is properly set");
-			    equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate").getDay(), date.getDay(), "AgendaView MinDate day is properly set");
+			    equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate").getDate(), date.getDate(), "AgendaView MinDate day is properly set");
 			    equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMaximumDate").getFullYear(), new $.ig.Date.prototype.addDays(date,
                     $sched.data().igScheduler.options.agendaViewSettings.dateRangeInterval).getFullYear(), "AgendaView MinDate year is properly set");
 			    equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMaximumDate").getMonth(), new $.ig.Date.prototype.addDays(date,
                     $sched.data().igScheduler.options.agendaViewSettings.dateRangeInterval).getMonth(), "AgendaView MinDate month is properly set");
-			    equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMaximumDate").getDay(), new $.ig.Date.prototype.addDays(date,
-                    $sched.data().igScheduler.options.agendaViewSettings.dateRangeInterval).getDay(), "AgendaView MinDate day is properly set");
+			    equal($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMaximumDate").getDate(), new $.ig.Date.prototype.addDays(date,
+                    $sched.data().igScheduler.options.agendaViewSettings.dateRangeInterval).getDate(), "AgendaView MinDate day is properly set");
 
 			    // verify date range button text and the selected day element has proper css applied
 			    if ($sched.igScheduler("option", "viewMode") === "monthView") {
-			    	equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", date)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected date element has the corrected css class applied");
-			    }
-			    equal($sched.find(".date-range-button-text").text(), monthNames[date.getMonth()] + " " + date.getFullYear(), "Next month date is selected");
-			    equal($sched.find(".date-range-button-text").text(), monthNames[date.getMonth()] + " " + date.getFullYear(), "Correct label is displayed for the date range button" +
-                    $sched.find(".date-range-button-text").text());
+			        equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", date)).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected date element has the corrected css class applied");
+			        equal($sched.find(".date-range-button-text").text(), monthNames[date.getMonth()] + " " + date.getFullYear(), "Correct label is displayed for the date range button" +
+                        $sched.find(".date-range-button-text").text());
+			    } else {
+			        equal($sched.find(".date-range-button-text").text(), date.getDate() + " " + monthNames[date.getMonth()], "Correct label is displayed for the date range button" +
+                        $sched.find(".date-range-button-text").text());
+                }
+
 			}
 
 			function testRendering(currentView, bothViews, $sched) {
@@ -878,13 +881,13 @@
 
 			    // type invalid date
 			    var datePickerValue = appointmentDialogToDate.igDatePicker("value");
-			    var invalidDate = new Date(datePickerValue.getFullYear(), datePickerValue.getMonth() + 1, datePickerValue.getDay());
+			    var invalidDate = new Date(datePickerValue.getFullYear(), datePickerValue.getMonth() + 1, datePickerValue.getDate());
 			    appointmentDialogFromDate.igDatePicker("value", invalidDate);
 
 			    appointmentDialogSaveButton.click();
 
 			    // type valid data
-			    var validDate = new Date(datePickerValue.getFullYear(), datePickerValue.getMonth() - 1, datePickerValue.getDay());
+			    var validDate = new Date(datePickerValue.getFullYear(), datePickerValue.getMonth() - 1, datePickerValue.getDate());
 			    appointmentDialogFromDate.igDatePicker("value", validDate);
 
 			    equal(appointmentDialogToTime.hasClass($.ui.igNotifier.prototype.css.errorState), false, "Input does not has error class applied");
@@ -901,10 +904,10 @@
 			    equal("lime", app.resourceId(), "correct resource id");
 			    equal(validDate.getFullYear(), app.start().getFullYear(), "correct start date year");
 			    equal(validDate.getMonth(), app.start().getMonth(), "correct start date month");
-			    equal(validDate.getDay(), app.start().getDay(), "correct start date day");
+			    equal(validDate.getDate(), app.start().getDate(), "correct start date day");
 			    equal(appointmentDialogToDate.igDatePicker("value").getFullYear(), app.end().getFullYear(), "correct end date year");
 			    equal(appointmentDialogToDate.igDatePicker("value").getMonth(), app.end().getMonth(), "correct start date month ");
-			    equal(appointmentDialogToDate.igDatePicker("value").getDay(), app.end().getDay(), "correct start date day");
+			    equal(appointmentDialogToDate.igDatePicker("value").getDate(), app.end().getDate(), "correct start date day");
 			}
 
 			function fillOutNewAppointment($sched) {
@@ -934,14 +937,14 @@
 
 			    // type invalid date
 			    var datePickerValue = appointmentDialogToDate.igDatePicker("value");
-			    var invalidDate = new Date(datePickerValue.getFullYear(), datePickerValue.getMonth() + 1, datePickerValue.getDay());
+			    var invalidDate = new Date(datePickerValue.getFullYear(), datePickerValue.getMonth() + 1, datePickerValue.getDate());
 			    appointmentDialogFromDate.igDatePicker("value", invalidDate);
 
                 // click Create
 			    appointmentDialogCreateButton.click();
 
 			    // type valid data
-			    var validDate = new Date(datePickerValue.getFullYear(), datePickerValue.getMonth() - 1, datePickerValue.getDay());
+			    var validDate = new Date(datePickerValue.getFullYear(), datePickerValue.getMonth() - 1, datePickerValue.getDate());
 			    appointmentDialogFromDate.igDatePicker("value", validDate);
 
 			    equal(appointmentDialogToTime.hasClass($.ui.igNotifier.prototype.css.errorState), false, "Input does not has error class applied");
@@ -958,10 +961,10 @@
 			    equal("lime", appointment.resourceId, "correct start date");
 			    equal(validDate.getFullYear(), appointment.start.getFullYear(), "correct start date");
 			    equal(validDate.getMonth(), appointment.start.getMonth(), "correct start date");
-			    equal(validDate.getDay(), appointment.start.getDay(), "correct start date");
+			    equal(validDate.getDate(), appointment.start.getDate(), "correct start date");
 			    equal(appointmentDialogToDate.igDatePicker("value").getFullYear(), appointment.end.getFullYear(), "correct end date");
 			    equal(appointmentDialogToDate.igDatePicker("value").getMonth(), appointment.end.getMonth(), "correct start date");
-			    equal(appointmentDialogToDate.igDatePicker("value").getDay(), appointment.end.getDay(), "correct start date");
+			    equal(appointmentDialogToDate.igDatePicker("value").getDate(), appointment.end.getDate(), "correct start date");
 			}
 		});
 
