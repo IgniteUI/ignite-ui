@@ -399,7 +399,7 @@
 			        equal(options.$appointmentPopoverFromTo.text(), $sched.data().igScheduler._formatDateToAMPM(args.appointment.start()) + " - " +
                         $sched.data().igScheduler._formatDateToAMPM(args.appointment.end()), "correct subjext text is retrieved");
 			        start();
-			    }, 1000);
+			    }, 100);
 
                 stop();
                 setTimeout(function () {
@@ -437,7 +437,7 @@
                     equal(appointment.subject, app.subject(), "correct subject value");
                     equal(appointment.location, app.location(), "correct location value");
                     start();
-                }, 2000);
+                }, 1500);
 
 			    stop();
 			    setTimeout(function () {
@@ -450,19 +450,6 @@
 			        start();
 			    }, 3000);
 
-			    stop();
-			    setTimeout(function () {
-			        appointmentPopoverDeleteButton = $sched.data().igScheduler._options.$appointmentPopoverDeleteButton;
-			        // edit the appointment dialog
-			        $sched.data().igScheduler._onAppointmentClicked(event, args);
-			        // click the Open Appointment button
-			        appointmentPopoverDeleteButton.click();
-
-			        // TODO - test renderingDeleteAppointmentDialog
-			        // confirm deleting
-                    // cancel deleting
-			        start();
-			    }, 4000);
 			});
 
 			var testId = 'Setters';
@@ -766,6 +753,37 @@
 			            equal($sched.data().igScheduler._options.$dateRangeButton.hasClass("ui-igscheduler-navigator-date-range-button"), true, "ui-igscheduler-navigator-date-range-button class is applied");
 			        }
 			    }
+			}
+
+			function testRenderingDeleteAppointmentConfirmationDialog($sched) {
+			    var deleteAppointmentDialog = $sched.data().igScheduler._options.$deleteAppointmentDialog,
+                    deleteAppointmentDialogCancelButton = $sched.data().igScheduler._options.$deleteAppointmentDialogCancelButton,
+                    deleteAppointmentDialogDeleteButton = $sched.data().igScheduler._options.$deleteAppointmentDialogDeleteButton,
+                    css = $sched.data().igScheduler.css;
+
+			    // test delete appointment dialog
+			    equal(deleteAppointmentDialog.data().dialog !== undefined, true, "dialog is initialized");
+			    equal(deleteAppointmentDialog.data().dialog.options.title, $.ig.SchedulerLocale.locale.deleteAppointmentDialogTitle, "delete dialog title is correct");
+			    equal(deleteAppointmentDialog.data().dialog.options.closeText, $.ig.SchedulerLocale.locale.dialogCloseButtonText, "delete dialog close button text is correct");
+			    equal(deleteAppointmentDialog.data().dialog.options.position.at, $sched.data().igScheduler._getDialogPosition().at, "dialog is positioned properly");
+			    equal(deleteAppointmentDialog.data().dialog.options.position.my, $sched.data().igScheduler._getDialogPosition().my, "dialog is positioned properly");
+			    equal(deleteAppointmentDialog.data().dialog.options.width, $sched.data().igScheduler._getDialogWidth(), "dialog width is correct");
+
+                // test the delete appointment dialog children
+			    equal(deleteAppointmentDialog.children().length, 2, "Appointment dialog has two div children");
+			    equal(deleteAppointmentDialog.children()[0].classList.contains(css.deleteAppointmentDialogConfirmation), true, "Confirmation div has correct class applied");
+			    equal(deleteAppointmentDialog.children()[0].innerText, $.ig.SchedulerLocale.locale.deleteAppointmentDialogConfirmation, "Confirmation div has correct text content");
+			    equal(deleteAppointmentDialog.children()[1].classList.contains(css.deleteAppointmentDialogActions), true, "Confirmation actions div has correct class applied");
+
+                // test the cancel button
+			    equal(deleteAppointmentDialogCancelButton.hasClass(css.deleteAppointmentDialogCancelButton), true, "Cancel button has correct class applied");
+			    equal(deleteAppointmentDialogCancelButton.data().igButton !== undefined, true, "Delete button has igButton initialized on it.");
+			    equal(deleteAppointmentDialogCancelButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.deleteAppointmentDialogCancelButtonLabel, "Cancel button has correct labexl text.");
+
+                // test the delete button
+			    equal(deleteAppointmentDialogDeleteButton.hasClass(css.deleteAppointmentDialogDeleteButton), true, "Delete button has correct class applied");
+			    equal(deleteAppointmentDialogDeleteButton.data().igButton !== undefined, true, "Delete button has igButton initialized on it.");
+			    equal(deleteAppointmentDialogDeleteButton.data().igButton.options.labelText, $.ig.SchedulerLocale.locale.deleteAppointmentDialogDeleteButtonLabel, "Delete button has correct labexl text.");
 			}
 
 			function testRenderingAppointmentDialog($sched) {
