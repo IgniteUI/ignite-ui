@@ -359,7 +359,7 @@
 			});
 
 			var testId = "Edit Appointments"
-			test(testId, 104, function () {
+			test(testId, 112, function () {
 			    var appId, appointmentPopover, options, appointment, args, event,
                     $sched = $("#scheduler"),
 			        selDate = $sched.igScheduler("option", "selectedDate");
@@ -384,6 +384,34 @@
 			        equal(options.$appointmentPopoverSubject.text(), app.subject(), "correct subjext text is retrieved");
 			        equal(options.$appointmentPopoverFromTo.text(), $sched.data().igScheduler._formatDateToAMPM(app.start()) + " - " +
                         $sched.data().igScheduler._formatDateToAMPM(app.end()), "correct subjext text is retrieved");
+                    
+			        var selectedDate = $sched.igScheduler("option", "selectedDate");
+			        // verify selectedDate
+			        equal(selectedDate.getFullYear(), app.start().getFullYear(), "selected date year is correct");
+			        equal(selectedDate.getMonth(), app.start().getMonth(), "selected date month is correct");
+			        equal(selectedDate.getDate(), app.start().getDate(), "selected date day is correct");
+
+			        // verify date range button text and the selected day element has proper css applied
+			        if ($sched.igScheduler("option", "viewMode") === "monthView") {
+			            equal($($sched.data().igScheduler._options.$scheduler.igSchedulerCore("getElementForDay", app.start())).hasClass("ui-igscheduler-monthview-day-selected"), true, "Selected date element has the corrected css class applied");
+			            equal($sched.find(".date-range-button-text").text(), monthNames[app.start().getMonth()] + " " + app.start().getFullYear(), "Correct label is displayed for the date range button " +
+                            $sched.find(".date-range-button-text").text());
+			            if ($sched.find(".date-range-button-text").text() === "01 July 2017") {
+			                debugger;
+			            }
+			        } else {
+			            var dateNum = app.start().getDate() < 10 ? "0" + app.start().getDate() : app.start().getDate();
+			            equal($sched.find(".date-range-button-text").text(), dateNum + " " + monthNames[app.start().getMonth()] + " " + app.start().getFullYear(), "Correct label is displayed for the date range button " +
+                            $sched.find(".date-range-button-text").text());
+			            if ($sched.find(".date-range-button-text").text() === "01 July 2017") {
+			                debugger;
+			            }
+			        }
+
+			        equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getFullYear(), app.start().getFullYear(), "selected date year is correct");
+			        equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getMonth(), app.start().getMonth(), "selected date year is correct");
+			        equal($sched.data().igScheduler._options.$calendar.datepicker("getDate").getDate(), app.start().getDate(), "selected date year is correct");
+
 			        start();
 			    }, 100);
 
@@ -719,12 +747,14 @@
 			    }, 2000);
 			});
 
-			//var testId = "Destroy";
-			//test(testId, 1, function () {
-			//	var $sched = $("#scheduler");
-			//	$sched.igScheduler("destroy");
-			//	equal($sched.html(), "", "Scheduler is not destroyed");
-		    //});
+			var testId = "Destroy";
+			test(testId, 3, function () {
+				var $sched = $("#monthView");
+				$sched.igScheduler("destroy");
+				equal($sched.html(), "", "Scheduler is destroyed");
+				equal($sched.data().igScheduler, undefined, "Scheduler widget is undefined");
+				equal($._data("$sched[0]", "events"), undefined, "Scheduler widget is undefined");
+		    });
 
 			function testDateSelected($sched, date) {
 			    
@@ -1092,11 +1122,13 @@
 			        owner: $sched.data().igScheduler,
 			        allowSelection: true,
 			        viewMode: 0,
-			        appointment: appointment
+			        appointment: appointment,
+                    selectedAppointment: appointment
 			    }
 
 			    // simulate clicking on the appointment
 			    $sched.data().igScheduler._onAppointmentClicked(event, args);
+			    $sched.data().igScheduler._onAppointmentSelected(event, args);
 			}
 		});
 
