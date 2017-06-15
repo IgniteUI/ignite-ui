@@ -359,12 +359,12 @@
 			});
 
 			var testId = "Edit Appointments"
-			test(testId, 92, function () {
+			test(testId, 104, function () {
 			    var appId, appointmentPopover, options, appointment, args, event,
                     $sched = $("#scheduler"),
 			        selDate = $sched.igScheduler("option", "selectedDate");
 
-                // create the appointment programatically
+			    // create the appointment programatically
 			    appointment = new Object();
 			    appointment.subject = "Musical performance";
 			    appointment.description = "This is happening today !";
@@ -375,29 +375,15 @@
 
 			    stop();
 			    setTimeout(function () {
-                    // create programatically the event and appointment that will be needed to simulate click
-			        event = jQuery.Event("mouseup");
-			        event.target = $sched;
-			        event.currentTarget = $sched;    
-
-			        args = {
-			            clickedInDate: $sched.igScheduler("option", "selectedDate"),
-			            owner: $sched.data().igScheduler,
-			            allowSelection: true,
-			            viewMode: 0,
-			            appointment: $sched.data().igScheduler.getAppointmentById(appId)
-			        }
-
-                    // simulate clicking on the appointment
-			        $sched.data().igScheduler._onAppointmentClicked(event, args);
+			        clickOnAppointment($sched, appId);
 			        options = $sched.data().igScheduler._options;
-
+			        app = $sched.data().igScheduler.getAppointmentById(appId);
                     // actual test
 			        equal(options.preventDayClickedEvent, true, "preventDayClickedEvent option is set to true");
-			        equal(options.currentAppointment, args.appointment, "correct appointment is retrieved");
-			        equal(options.$appointmentPopoverSubject.text(), args.appointment.subject(), "correct subjext text is retrieved");
-			        equal(options.$appointmentPopoverFromTo.text(), $sched.data().igScheduler._formatDateToAMPM(args.appointment.start()) + " - " +
-                        $sched.data().igScheduler._formatDateToAMPM(args.appointment.end()), "correct subjext text is retrieved");
+			        equal(options.currentAppointment, app, "correct appointment is retrieved");
+			        equal(options.$appointmentPopoverSubject.text(), app.subject(), "correct subjext text is retrieved");
+			        equal(options.$appointmentPopoverFromTo.text(), $sched.data().igScheduler._formatDateToAMPM(app.start()) + " - " +
+                        $sched.data().igScheduler._formatDateToAMPM(app.end()), "correct subjext text is retrieved");
 			        start();
 			    }, 100);
 
@@ -427,9 +413,7 @@
                     equal(appointment.location, app.location(), "correct location value");
 
                     // close the appointment dialog
-                    $sched.data().igScheduler._onAppointmentClicked(event, args);
-                    appId = $sched.data().igScheduler._options.currentAppointment.id();
-                    app = $sched.data().igScheduler.getAppointmentById(appId);
+                    clickOnAppointment($sched, appId);
                     var appointmentDialog = $sched.data().igScheduler._options.$appointmentDialog;
                     appointmentDialog.dialog("close");
 
@@ -441,15 +425,15 @@
 
 			    stop();
 			    setTimeout(function () {
-			        appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
 			        // edit the appointment dialog
-			        $sched.data().igScheduler._onAppointmentClicked(event, args);
+			        clickOnAppointment($sched, appId);
+			        testRenderingEditAppointmentPopover($sched);
+			        appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
 			        // click the Open Appointment button
 			        appointmentPopoverOpenButton.click();
 			        editAppointmentDialogFields($sched);
 			        start();
 			    }, 3000);
-
 			});
 
 			var testId = 'Setters';
@@ -671,7 +655,69 @@
 			        start();
 			    }, 3000);
 			    
+                
+			});
 
+			var testId = 'Delete appointment';
+			test(testId, 57, function () {
+			    var $sched = $("#schedulerInteract"),
+                    appointment, appId, selDate;
+
+			    selDate = $sched.igScheduler("option", "selectedDate");
+
+			    // create the appointment programatically
+			    appointment = new Object();
+			    appointment.subject = "Musical performance";
+			    appointment.description = "This is happening today !";
+			    appointment.location = "Sofia";
+			    appointment.start = selDate;
+			    appointment.end = new Date(selDate.getTime() + 1);
+			    appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
+
+			    stop();
+			    setTimeout(function () {
+			        clickOnAppointment($sched, appId);
+			        start();
+			    }, 100);
+
+			    stop();
+			    setTimeout(function () {
+			        // test the appointment popover
+			        testRenderingEditAppointmentPopover($sched);
+
+			        // click the Open Appointment button
+			        appointmentPopoverDeleteButton = $sched.data().igScheduler._options.$appointmentPopoverDeleteButton;
+			        appointmentPopoverDeleteButton.click();
+
+			        // test rendering the confirmation delete dialog
+			        testRenderingDeleteAppointmentConfirmationDialog($sched);
+
+			        // cancel deleting
+			        deleteAppointmentDialogCancelButton = $sched.data().igScheduler._options.$deleteAppointmentDialogCancelButton;
+			        deleteAppointmentDialogCancelButton.click();
+			        equal($sched.data().igScheduler._options.currentAppointment, null, "Current appointment is null");
+                    clickOnAppointment($sched, appId);
+			        start();
+			    }, 1000);
+
+			    stop();
+			    setTimeout(function () {
+			        // test the appointment popover
+			        testRenderingEditAppointmentPopover($sched);
+
+			        // click the Open Appointment button
+			        appointmentPopoverDeleteButton = $sched.data().igScheduler._options.$appointmentPopoverDeleteButton;
+			        appointmentPopoverDeleteButton.click();
+
+			        // test rendering the confirmation delete dialog
+			        testRenderingDeleteAppointmentConfirmationDialog($sched);
+
+			        // confirm deleting
+			        deleteAppointmentDialogDeleteButton = $sched.data().igScheduler._options.$deleteAppointmentDialogDeleteButton;
+			        deleteAppointmentDialogDeleteButton.click();
+			        //equal($sched.data().igScheduler._options.currentAppointment, null, "Current appointment is null");
+			        start();
+			    }, 2000);
 			});
 
 			//var testId = "Destroy";
@@ -1033,6 +1079,25 @@
 			    equal(appointmentDialogToDate.igDatePicker("value").getFullYear(), appointment.end.getFullYear(), "correct end date");
 			    equal(appointmentDialogToDate.igDatePicker("value").getMonth(), appointment.end.getMonth(), "correct start date");
 			    equal(appointmentDialogToDate.igDatePicker("value").getDate(), appointment.end.getDate(), "correct start date");
+			}
+
+			function clickOnAppointment($sched, appId) {
+			    // create programatically the event and appointment that will be needed to simulate click
+			    event = jQuery.Event("mouseup");
+			    event.target = $sched;
+			    event.currentTarget = $sched;
+			    appointment = $sched.data().igScheduler.getAppointmentById(appId);
+
+			    args = {
+			        clickedInDate: appointment.start(),
+			        owner: $sched.data().igScheduler,
+			        allowSelection: true,
+			        viewMode: 0,
+			        appointment: appointment
+			    }
+
+			    // simulate clicking on the appointment
+			    $sched.data().igScheduler._onAppointmentClicked(event, args);
 			}
 		});
 
