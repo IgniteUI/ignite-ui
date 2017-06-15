@@ -621,19 +621,16 @@
 
 			    equal($sched.data().igScheduler._options.preventDayClickedEvent, false, "preventDayClickedEvent option is set to false");
 
-			    //// month switch detection
+			    // month switch detection
 			    //var selDate = $sched.igScheduler("option", "selectedDate");
 			    //newMonthDate = new Date(selDate.getFullYear(), selDate.getMonth(), selDate.getDate());
 			    //newMonthDate.setMonth(newMonthDate.getMonth() + 2);
 			    //$sched.data().igScheduler._onDayClicked(undefined, { clickedDate: newMonthDate });
 			    //dayPopover = $sched.data().igScheduler._options.$dayPopover;
-			    //dayPopoverContent = $sched.data().igScheduler._options.$dayPopoverContent;
-			    //dayPopoverCreateButton = $sched.data().igScheduler._options.$dayPopoverCreateButton;
-			    //css = $sched.data().igScheduler.css;
 			    //equal(dayPopover.data().igPopover._visible, false, "igPopover hidden");
 			    //dayPopover.data().igPopover.destroy();
 			    //$sched.data().igScheduler._options.$dayPopover = undefined;
-			    //// Bug fix 236770
+			    // Bug fix 236770
 
 			    // regular
 			    $sched.data().igScheduler.options.appointmentDialogSuppress = false;
@@ -659,7 +656,7 @@
 			});
 
 			var testId = 'Delete appointment';
-			test(testId, 57, function () {
+			test(testId, 59, function () {
 			    var $sched = $("#schedulerInteract"),
                     appointment, appId, selDate;
 
@@ -713,9 +710,11 @@
 			        testRenderingDeleteAppointmentConfirmationDialog($sched);
 
 			        // confirm deleting
+			        appointmentsLength = $sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length;
 			        deleteAppointmentDialogDeleteButton = $sched.data().igScheduler._options.$deleteAppointmentDialogDeleteButton;
 			        deleteAppointmentDialogDeleteButton.click();
-			        //equal($sched.data().igScheduler._options.currentAppointment, null, "Current appointment is null");
+			        equal($sched.data().igScheduler._options.currentAppointment, null, "Current appointment is null");
+			        equal($sched.data().igScheduler.options.dataSource.appointmentItemsSource().data().length, appointmentsLength - 1, "Corresnponding number of rows in the data");
 			        start();
 			    }, 2000);
 			});
