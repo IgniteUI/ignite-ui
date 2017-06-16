@@ -40,7 +40,7 @@
 	// it subscribes to grid events such as BodyRendering/BodyRendered, and has the grid instance (igGrid) injected into it
 	// for sorting the this.element[0] will be the TR hosting the <TH>s
 	$.widget("ui.igGridSorting", {
-        /* parentWidgetName="igGrid"*/
+		/* parentWidgetName="igGrid"*/
 		/* igGridSorting widget -  The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn't know about this
 			the sorting widget just attaches its functionality to the grid
 			it supports single and multiple column sorting, with predefined sorting settings specified on a per column basis
@@ -2217,21 +2217,24 @@
 					$thead = this.grid.headersTable().find("thead");
 				}
 				ths = $thead.find(">tr").first().find(">th").not("[data-skip=true]");
-					th = ths.eq(i);
-				}
-			this._clearSortStateByVisibleIndex(i, th);
+				th = ths.eq(i);
+			}
+
+			//this._clearSortStateByVisibleIndex(i, th);
+			this._clearSortStateByColKey(columnKey);
 		},
 		_clearSortStateByColKey: function (key, clearColumnSetting) {
 			if (key === undefined || key === null) {
 				return;
 			}
-			var hk = this.grid.id() + "_" + key, $cells, csInd, i, $tbl, $th, s;
+			var hk = this.grid.id() + "_" + key,
+				$cells, csInd, i, $tbl, $th, s,
+				cs = this.options.columnSettings;
 			for (i = 0; i < this.options.columnSettings.length; i++) {
-				if (this.options.columnSettings[ i ].columnKey === key) {
+				if (cs[ i ].columnKey === key) {
 					csInd = i;
 					/* M.H. 21 Sep 2016 Fix for bug 225848: When hiding sorted column and sort another column - sort indicator of hidden column is not removed(when showing it) in case of sorting mode is "single" */
-					if (this.options.mode === "single" &&
-							this.grid._detachedHeaderCells &&
+					if (this.grid._detachedHeaderCells &&
 							this.grid._detachedHeaderCells[ key ]) {
 						$th = this.grid._detachedHeaderCells[ key ][ 0 ];
 					}
