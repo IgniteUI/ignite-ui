@@ -102,7 +102,9 @@
             <div id="scheduler"></div>
         </div>
         <div class="container">
-            <div id="monthView"></div>
+            <div id="monthView">
+                <span id="initDom"> This is the initial DOM of the scheduler element. Will be restored on destroy.</span>
+            </div>
         </div>
         <div class="container">
             <div id="agendaView"></div>
@@ -496,7 +498,7 @@
 			});
 
 			var testId = 'Switch between views';
-			test(testId, 313, function () {
+			test(testId, 315, function () {
 			    var $sched = $("#scheduler"),
                     minDate = $sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate"),
 			        dateRangeButton = $sched.data().igScheduler._options.$dateRangeButton,
@@ -525,6 +527,7 @@
 
 			    selectedDate = $sched.igScheduler("option", "selectedDate");
 			    $sched.igScheduler("option", "agendaViewSettings").dateRangeInterval = 1;
+
 			    // change selected month through previous and next month buttons
 			    for (var i = 1; i < 13; i++) {
 			        $sched.data().igScheduler._options.$nextButton.click();
@@ -548,6 +551,15 @@
 			    equal(monthViewButton.hasClass("ui-igscheduler-tabs-selected"), true, "proper class applied to month view button");
 			    equal(agendaViewButton.hasClass("ui-igscheduler-tabs-selected"), false, "proper class applied to agenda view button");
 			    equal($sched.data().igScheduler._options.$calendar.datepicker("option", "dateFormat"), $sched.data().igScheduler._options.monthFormat, "proper date format in the datePicker");
+
+			    // swich through view buttons
+			    agendaViewButton = $sched.data().igScheduler._options.$agendaViewButton;
+			    monthViewButton = $sched.data().igScheduler._options.$monthViewButton;
+
+			    agendaViewButton.click();
+			    equal($sched.data().igScheduler.options.viewMode, "agendaView", "Agenda view is not current view");
+			    monthViewButton.click();
+			    equal($sched.data().igScheduler.options.viewMode, "monthView", "Month view is not current view");
 			});
 
 			var testId = 'CRUD Operations programatically';
@@ -749,11 +761,33 @@
 
 			var testId = "Destroy";
 			test(testId, 3, function () {
-				var $sched = $("#monthView");
-				$sched.igScheduler("destroy");
-				equal($sched.html(), "", "Scheduler is destroyed");
-				equal($sched.data().igScheduler, undefined, "Scheduler widget is undefined");
-				equal($._data("$sched[0]", "events"), undefined, "Scheduler widget is undefined");
+			    var $sched = $("#monthView");
+
+			    // create the appointment programatically
+			    appointment = new Object();
+			    appointment.subject = "Musical performance";
+			    appointment.description = "This is happening today !";
+			    appointment.location = "Sofia";
+			    appointment.start = $sched.igScheduler("option", "selectedDate");
+			    appointment.end = new Date($sched.igScheduler("option", "selectedDate").getTime() + 1);
+			    appId = $sched.data().igScheduler.createAppointment(appointment).row.id;
+
+			    stop();
+			    setTimeout(function () {
+			        clickOnAppointment($sched, appId);
+			        appointmentPopoverOpenButton = $sched.data().igScheduler._options.$appointmentPopoverOpenButton;
+			        appointmentPopoverOpenButton.click();
+			        start();
+			    }, 200);
+
+			    stop();
+			    setTimeout(function () {
+			        $sched.igScheduler("destroy");
+			        equal($sched.html(), "<span id=\"initDom\"> This is the initial DOM of the scheduler element. Will be restored on destroy.</span>", "Scheduler is destroyed");
+			        equal($sched.data().igScheduler, undefined, "Scheduler widget is undefined");
+			        equal($._data("$sched[0]", "events"), undefined, "Scheduler widget is undefined");
+			        start();
+			    }, 600);
 		    });
 
 			function testDateSelected($sched, date) {
