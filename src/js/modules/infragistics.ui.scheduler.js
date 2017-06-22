@@ -532,7 +532,9 @@
             /* Class applied to the combo item resource color element. */
             resourcesComboItemColor: "ui-igscheduler-resources-combo-item-color",
             /* Class applied to the combo item resource text element. */
-            resourcesComboItemDisplayText: "ui-igscheduler-resources-combo-item-text"
+            resourcesComboItemDisplayText: "ui-igscheduler-resources-combo-item-text",
+            /* Class applied to the combo resources element. */
+            recurrenceCheckbox: "ui-igscheduler-recurrence-checkbox"
         },
         events: {
             /* igWidget events go here */
@@ -1616,6 +1618,7 @@
 				        self._renderAppointmentDialogFromDateTime($appointmentDialogForm);
 				        self._renderAppointmentDialogToDateTime($appointmentDialogForm);
 				        self._renderAppointmentDialogResource($appointmentDialogForm);
+				        self._renderAppointmentDialogRecurrence($appointmentDialogForm);
 				        self._renderAppointmentDialogDescription($appointmentDialogForm);
 				        self._renderAppointmentDialogActions($appointmentDialogForm);
 				        self._initializeAppointmentDialogFieldsValidator($appointmentDialogForm);
@@ -1627,6 +1630,13 @@
 				            self._options.$appointmentDialog.igValidator("hide");
 				            self._options.$appointmentDialogResourceCombo
 								.igCombo("deselectAll");
+				            self._options.$appointmentDialogRecurrenceCheckbox
+				                .igCheckboxEditor("value", false);
+				            self._options.$appointmentDialogRecurrenceFrequencyCombo
+				                .igCombo("deselectAll");
+				            self._options.$appointmentDialogRecurrenceCountNumericEditor
+				                .igNumericEditor(1);
+				            self._options.$appointmentDialogRecurrenceOptions.hide();
 				        } else {
 				            return false;
 				        }
@@ -1814,6 +1824,93 @@
             }
 
             this._updateAppointmentDialogTitleColor(color);
+        },
+        _renderAppointmentDialogRecurrence: function(container) {
+            var $ownerContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+               $ownerLabel = $("<label></label>").text(
+                   "Recurring event"),
+                   self = this,
+                   checkboxOptions;
+
+            this._options.$appointmentDialogRecurrenceCheckbox = $("<div></div>")
+                    .addClass(this.css.recurrenceCheckbox);
+
+            checkboxOptions = {
+                checked: false,
+                valueChanged: function (evt, ui) {
+                    if (ui.newValue === true) {
+                        self._options.$appointmentDialogRecurrenceOptions.show();
+                    } else {
+                        self._options.$appointmentDialogRecurrenceOptions.hide();
+                        self._options.$appointmentDialogRecurrenceFrequencyCombo.igCombo("deselectAll");
+                        self._options.$appointmentDialogRecurrenceCountNumericEditor.igNumericEditor("value", 1);
+                    }
+                }
+            };
+
+            this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor(checkboxOptions);
+            container.append($ownerContainer.append($ownerLabel)
+				.append(this._options.$appointmentDialogRecurrenceCheckbox));
+
+            this._renderAppointmentDialogRecurrenceOptions(container);
+            this._options.$appointmentDialogRecurrenceOptions.hide();
+        },
+        _renderAppointmentDialogRecurrenceOptions: function (container) {
+            var $frequencyContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+                $countContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+                $frequencyLabel = $("<label></label>").text("Frequency"),
+                $countLabel = $("<label></label>").text("Count"),
+                recurrenceFrequencyComboOptions,
+                recurrenceCountNumberEditorOptions;
+
+            this._options.$appointmentDialogRecurrenceOptions = $("<div></div>").addClass(this.css.sideBySideGroup);
+
+            this._options.$appointmentDialogRecurrenceFrequencyCombo = $("<div></div>");
+
+            recurrenceFrequencyComboOptions = {
+                textKey: "displayName",
+                valueKey: "id",
+                dataSource: [
+                    {
+                        id: $.ig.scheduler.DateRecurrenceFrequency.daily,
+                        displayName: "Daily"
+                    },
+                    {
+                        id: $.ig.scheduler.DateRecurrenceFrequency.weekly,
+                        displayName: "Weekly"
+                    },
+                    {
+                        id: $.ig.scheduler.DateRecurrenceFrequency.monthly,
+                        displayName: "Monthly"
+                    },
+                    {
+                        id: $.ig.scheduler.DateRecurrenceFrequency.yearly,
+                        displayName: "Yearly"
+                    }
+                ]
+            };
+
+            this._options.$appointmentDialogRecurrenceCountNumericEditor = $("<div></div>");
+
+            recurrenceCountNumberEditorOptions = {
+                dataMode: "int",
+                minValue: 1,
+                value: 1,
+                buttonType: "spin"
+            }
+
+            this._options.$appointmentDialogRecurrenceFrequencyCombo.igCombo(recurrenceFrequencyComboOptions);
+            this._options.$appointmentDialogRecurrenceCountNumericEditor.igNumericEditor(recurrenceCountNumberEditorOptions);
+
+            this._options.$appointmentDialogRecurrenceOptions.append($frequencyContainer
+                .append($frequencyLabel)
+                .append(this._options.$appointmentDialogRecurrenceFrequencyCombo));
+
+            this._options.$appointmentDialogRecurrenceOptions.append($countContainer
+                .append($countLabel)
+                .append(this._options.$appointmentDialogRecurrenceCountNumericEditor));
+
+            container.append(this._options.$appointmentDialogRecurrenceOptions);
         },
         _renderAppointmentDialogDescription: function (container) {
             var $descriptionContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
@@ -2155,6 +2252,16 @@
                 resourceId: resourceId
             };
 
+            if (this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("value") === true) {
+                var recurrence = new $.ig.scheduler.DateRecurrence();
+                recurrence.frequency(this._options.$appointmentDialogRecurrenceFrequencyCombo.igCombo("value"));
+                recurrence.count(this._options.$appointmentDialogRecurrenceCountNumericEditor.igNumericEditor("value"));
+
+                appointment.recurrence = recurrence.toICalendarString();
+            } else {
+                appointment.recurrence = null;
+            }
+
             return appointment;
         },
 
@@ -2235,8 +2342,8 @@
 			$(".selector").%%WidgetName%%("createAppointment", {
 				// if not set a GUID is for the id is autogenerated
 				id: 1,
-				subject: "Some subject"
-				location: "Somewhere"
+				subject: "Some subject",
+				location: "Somewhere",
 				start: new Date(2017, 04, 05, 12, 30),
 				end: new Date(2017, 04, 05, 12, 30),
 				// if not set the stone is considered for default
@@ -2279,11 +2386,11 @@
             /* Deletes appointment from the appointment collection
 			```
 			$(".selector").%%WidgetName%%("editAppointment", appointment, {
-				subject: "Some subject"
-				location: "Somewhere"
+				subject: "Some subject",
+				location: "Somewhere",
 				start: new Date(2017, 04, 05, 12, 30),
 				end: new Date(2017, 04, 05, 12, 30),
-				resourceId: 4g,
+				resourceId: 4,
 				description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit."
 			});
 			```
@@ -2300,6 +2407,7 @@
             appointment.location(updateAppoinment.location);
             appointment.subject(updateAppoinment.subject);
             appointment.description(updateAppoinment.description);
+            appointment.recurrence(updateAppoinment.recurrence);
             appointment.resourceId(updateAppoinment.resourceId);
         },
         _onDayPopoverCreateButtonClicked: function () {
@@ -2652,6 +2760,9 @@
             this._options.$appointmentDialogCancelButton.igButton("destroy");
             this._options.$appointmentDialog.dialog("destroy");
             this._options.$appointmentDialogResourceCombo.igCombo("destroy");
+            this._options.$appointmentDialogRecurrenceFrequencyCombo.igCombo("destroy");
+            this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("destroy");
+            this._options.$appointmentDialogRecurrenceCountNumericEditor.igNumericEditor("destroy");
             this._options.$appointmentDialog.igValidator("destroy");
         },
         _storeResourcesColorsById: function () {
