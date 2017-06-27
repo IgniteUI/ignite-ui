@@ -99,7 +99,6 @@
   <dependencies>
     <dependency>jquery.js</dependency>
     <dependency>jquery-ui.js</dependency>
-    <dependency>Intl.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.util.jquery.js</dependency>
     <dependency>infragistics.ext_core.js</dependency>
@@ -278,18 +277,18 @@
     </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
-        <type name="string" type="string">
+        <choice name="string" type="string">
           <description>
             <en>The widget height can be set in pixels (px) and percentage (%).</en>
             <ja>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます。</ja>
           </description>
-        </type>
-        <type name="number" type="number">
+        </choice>
+        <choice name="number" type="number">
           <description>
             <en>The widget height can be set as a number.</en>
             <ja>ウィジェットの高さは数値として設定できます。</ja>
           </description>
-        </type>
+        </choice>
       </choices>
       <description>
         <en>The height of the spreadsheet. It can be set as a number in pixels, string (px) or percentage (%).</en>
@@ -478,8 +477,8 @@
     </option>
     <option name="validationInputMessagePosition" type="object" defValue="null">
       <description>
-        <en>Returns or sets the position of the screen tip used to display the input message for the data validation rule associated with the active cell.<![CDATA[<br/>]]>	The provided object should have numeric properties called x and y.</en>
-        <ja>アクティブ セルと関連付けられたデータ検証条件の入力メッセージの表示に使用される画面ヒントの位置を返すか、設定します。<![CDATA[<br/>]]>	提供されたオブジェクトは、x および y と呼ばれる数値プロパティを持っている必要があります。</ja>
+        <en>Returns or sets the position of the screen tip used to display the input message for the data validation rule associated with the active cell.<![CDATA[<br/>]]><![CDATA[<br/>]]>	The provided object should have numeric properties called x and y.</en>
+        <ja>アクティブ セルと関連付けられたデータ検証条件の入力メッセージの表示に使用される画面ヒントの位置を返すか、設定します。<![CDATA[<br/>]]><![CDATA[<br/>]]>	提供されたオブジェクトは、x および y と呼ばれる数値プロパティを持っている必要があります。</ja>
       </description>
       <codeSamples><![CDATA[ 
 		//Initialize
@@ -496,18 +495,18 @@
     </option>
     <option name="width" type="enumeration" defValue="null">
       <choices>
-        <type name="string" type="string">
+        <choice name="string" type="string">
           <description>
             <en>The widget width can be set in pixels (px) and percentage (%).</en>
             <ja>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</ja>
           </description>
-        </type>
-        <type name="number" type="number">
+        </choice>
+        <choice name="number" type="number">
           <description>
             <en>The widget width can be set as a number.</en>
             <ja>ウィジェット幅は数値として設定できます。</ja>
           </description>
-        </type>
+        </choice>
       </choices>
       <description>
         <en>The width of the spreadsheet. It can be set as a number in pixels, string (px) or percentage (%).</en>
@@ -1687,8 +1686,8 @@
     </method>
     <method name="getPanes">
       <description>
-        <en>Returns an array of the panes for the activeWorksheet.<![CDATA[<br/>]]>			    returnType="ig.spreadsheet.SpreadsheetPane[]".</en>
-        <ja>activeWorksheet のペインの配列を返します。<![CDATA[<br/>]]>			    returnType="ig.spreadsheet.SpreadsheetPane[]".</ja>
+        <en>Returns an array of the panes for the activeWorksheet.<![CDATA[<br/>]]><![CDATA[<br/>]]>			    returnType="ig.spreadsheet.SpreadsheetPane[]".</en>
+        <ja>activeWorksheet のペインの配列を返します。<![CDATA[<br/>]]><![CDATA[<br/>]]>			    returnType="ig.spreadsheet.SpreadsheetPane[]"</ja>
       </description>
       <codeSamples><![CDATA[ 
 				var panes = $(".selector").igSpreadsheet("getPanes");

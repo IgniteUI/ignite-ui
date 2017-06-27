@@ -1787,6 +1787,41 @@
 				$(".selector").igGridGroupBy("option", "modalDialogWidth", 300);
 			 ]]></codeSamples>
     </option>
+    <option name="pagingMode" type="enumeration" defValue="allRecords">
+      <choices>
+        <choice name="allRecords" type="string">
+          <description>
+            <en>All records are included in page processing - data records and group-by metadata records.</en>
+            <ja>All records are included in page processing - data records and group-by metadata records.</ja>
+          </description>
+        </choice>
+        <choice name="dataRecordsOnly" type="string">
+          <description>
+            <en>Only data records are included in page processing(metadata group-by records are ignored).</en>
+            <ja>Only data records are included in page processing(metadata group-by records are ignored).</ja>
+          </description>
+        </choice>
+      </choices>
+      <description>
+        <en>Specifies when paging is applied and there is at least one grouped column which records should be included in page processing.</en>
+        <ja>Specifies when paging is applied and there is at least one grouped column which records should be included in page processing.</ja>
+      </description>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "GroupBy",
+							pagingMode: "dataRecordsOnly"
+						}
+					]
+				});
+				//	Get
+				var opValue = $(".selector").igGridGroupBy("option", "pagingMode");
+			 ]]>
+      </codeSamples>
+    </option>
     <option name="persist" type="bool" defValue="true">
       <description>
         <en>Enables / disables GroupBy persistence between states. Checkout the <![CDATA[<a href="http://www.igniteui.com/help/iggrid-groupby-overview#groupBy-persistence" target="_blank">GroupBy Persistence</a>]]> topic for details.</en>

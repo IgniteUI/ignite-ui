@@ -899,7 +899,7 @@
     </option>
     <option name="spinWrapAround" type="bool" defValue="false">
       <description>
-        <en>Gets/Set the ability of the editor to automatically set value in the editor to the opposite side of the limit, when the spin action reaches minimum or maximum limit.<![CDATA[<br/>]]>				This applies to <![CDATA[<a href="ui.igNumericEditor%#options:minValue" target="_blank">minValue</a>]]> and <![CDATA[<a href="ui.igNumericEditor#options:maxValue" target="_blank">maxValue</a>]]> or cycling through list items if <![CDATA[<a href="ui.igNumericEditor#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> is enabled.</en>
+        <en>Gets/Set the ability of the editor to automatically set value in the editor to the opposite side of the limit, when the spin action reaches minimum or maximum limit.<![CDATA[<br/>]]>				This applies to <![CDATA[<a href="ui.ignumericeditor%#options:minValue" target="_blank">minValue</a>]]> and <![CDATA[<a href="ui.ignumericeditor#options:maxValue" target="_blank">maxValue</a>]]> or cycling through list items if <![CDATA[<a href="ui.ignumericeditor#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> is enabled.</en>
         <ja>エディターがホバー項目を開いたドロップダウン リストからその反対側へ自動的に変更する機能を取得または設定します。ドロップダウン リストがない場合、このオプションは効果がありません。 リストからその反対側へ自動的に変更する機能を取得または設定します。<![CDATA[<br/>]]>				これは <![CDATA[<a href="ui.igNumericEditor#options:minValue" target="_blank">minValue</a>]]> および <![CDATA[<a href="ui.igNumericEditor#options:maxValue" target="_blank">maxValue</a>]]> に適用し、<![CDATA[<a href="ui.igNumericEditor#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> が有効な場合にリスト項目の移動にも適用します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -1828,7 +1828,7 @@
     </method>
     <method name="selectListIndexDown" deprecated="true">
       <description>
-        <en>This method is deprecated in favor of <![CDATA[<a href="ui.igNumericEditor#options:spinDown" target="_blank">spinDown</a>]]>.</en>
+        <en>This method is deprecated in favor of <![CDATA[<a href="ui.ignumericeditor#options:spinDown" target="_blank">spinDown</a>]]>.</en>
         <ja>このメソッドは、<![CDATA[<a href="ui.igNumericEditor#options:spinDown" target="_blank">spinDown</a>]]> のために非推奨になりました。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -1837,7 +1837,7 @@
     </method>
     <method name="selectListIndexUp" deprecated="true">
       <description>
-        <en>This method is deprecated in favor of <![CDATA[<a href="ui.igNumericEditor#options:spinUp" target="_blank">spinUp</a>]]>.</en>
+        <en>This method is deprecated in favor of <![CDATA[<a href="ui.ignumericeditor#options:spinUp" target="_blank">spinUp</a>]]>.</en>
         <ja>このメソッドは、<![CDATA[<a href="ui.igNumericEditor#options:spinUp" target="_blank">spinUp</a>]]> のために非推奨になりました。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -1877,7 +1877,7 @@
     </method>
     <method name="spinDown">
       <description>
-        <en>Decrements value in editor according to the parameter selects the next item from the drop-down list if <![CDATA[<a href="ui.igNumericEditor#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> is enabled.</en>
+        <en>Decrements value in editor according to the parameter selects the next item from the drop-down list if <![CDATA[<a href="ui.ignumericeditor#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> is enabled.</en>
         <ja>パラメーターに基づいてエディターの値を減らすか、<![CDATA[<a href="ui.igNumericEditor#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> が有効な場合にドロップダウン リストから次の値を選択します。</ja>
       </description>
       <codeSamples><![CDATA[ 
@@ -1903,7 +1903,7 @@
     </method>
     <method name="spinUp">
       <description>
-        <en>Increments value in editor according to the parameter or selects the previous item from the drop-down list if <![CDATA[<a href="ui.igNumericEditor#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> is enabled.</en>
+        <en>Increments value in editor according to the parameter or selects the previous item from the drop-down list if <![CDATA[<a href="ui.ignumericeditor#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> is enabled.</en>
         <ja>パラメーターに基づいてエディターの値を増分するか、<![CDATA[<a href="ui.igNumericEditor#options:isLimitedToListValues" target="_blank">isLimitedToListValues</a>]]> が有効な場合にドロップダウン リストから前の値を選択します。</ja>
       </description>
       <codeSamples><![CDATA[ 
