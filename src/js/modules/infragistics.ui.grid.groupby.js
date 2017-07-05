@@ -1579,7 +1579,7 @@
 				$(".selector").igGrid({
 					features: [{
 						name: "GroupBy",
-						groupSummariesPosition: top
+						groupSummariesPosition: "top"
 					}]
 				});
 			```
