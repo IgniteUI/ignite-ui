@@ -798,7 +798,7 @@
                         colorInfo(new $.ig.excel.WorkbookColorInfo(this._headersForeColor));
 				}
 
-				this._exportCell(xlRow, gridColumn, columnIndex, args.headerText);
+				this._exportCell(xlRow, gridColumn, columnIndex, args.headerText, true);
 				this._handleEventCallback(this.callbacks.headerCellExported, args);
 			}
 
@@ -886,13 +886,13 @@
 						}
 
 						dataCell = dataRow[ gridColumn.key ];
-						this._exportCell(xlRow, gridColumn, columnIndex, dataCell, rowId, indent);
+						this._exportCell(xlRow, gridColumn, columnIndex, dataCell, false, rowId, indent);
 					}
 				} else {
 					subgridColumnsNumber = 0;
 					for (prop in dataRow) {
-						if (prop !== "__metadata" && prop !== "ig_pk") {
-							if (typeof (dataRow[ prop ]) === "object") {
+					    if (prop !== "__metadata" && prop !== "ig_pk") {
+					        if (typeof (dataRow[ prop ]) === "object") {
 								continue;
 							}
 							subgridColumnsNumber++;
@@ -900,7 +900,7 @@
                                 this._colsIndices.push(subgridColumnsNumber - 1);
                             }
 							dataCell = dataRow[ prop ];
-							this._exportCell(xlRow, gridColumn, subgridColumnsNumber - 1, dataCell, rowId, indent);
+							this._exportCell(xlRow, gridColumn, subgridColumnsNumber - 1, dataCell, false, rowId, indent);
 						}
 					}
 				}
@@ -918,24 +918,24 @@
 
 				    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
 					// exporting complex objects will call the formatter or mapper function if available
-					if (typeof gridColumn.formatter === "function") {
+					if ($.type(gridColumn.formatter) === "function") {
 						dataCell = gridColumn.formatter(dataCell);
 					}
 
 					// H.A. 03 June 2016 Fix #220186 - trying to export igHierarchicalGrid with unbound column results in an error
-					if (typeof gridColumn.mapper === "function") {
+					if ($.type(gridColumn.mapper) === "function") {
 						dataCell = gridColumn.mapper(dataRow);
 					}
 
 				    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
 					if (gridColumn.unbound && dataCell === undefined ||
-                        typeof dataCell === "object" &&
-                        !(dataCell instanceof Date)) {
+                        $.type(dataCell) === "object" &&
+                        $.type(dataCell) !== "date") {
                         // H.A. 09 May 2016 Fix #219038 - trying to export igHierarchicalGrid with unbound column results in an error
 					    dataCell = this._gridWidget.data("igGrid").getCellText(rowId, gridColumn.key);
 					}
 
-					this._exportCell(xlRow, gridColumn, columnIndex, dataCell, rowId, indent);
+					this._exportCell(xlRow, gridColumn, columnIndex, dataCell, false, rowId, indent);
 				}
 			}
 
@@ -960,8 +960,9 @@
 			    childGrid = this._gridType === "igHierarchicalGrid" ? $(args.element).next("[data-container='true']").find("table[data-childgrid='true']") : this._gridWidget;
 			    for (prop in dataRow) {
 			        // H.A. 10.07.2017 fix bug #239459 - igGridExcelExporter exports the same row twice
-					if (dataRow[ prop ] !== null && !(dataRow[ prop ] instanceof Date) && dataRow.hasOwnProperty(prop) &&
-                        typeof dataRow[ prop ] === "object" &&
+			        if (typeof dataRow[ prop ] === "object" &&
+                        $.type(dataRow[prop]) !== "date" &&
+                        dataRow.hasOwnProperty(prop) &&
                         prop !== "__metadata" && prop !== "ig_pk") {
 
 						for (y = 0; y < this._allColumnLayouts.length; y++) {
@@ -1191,9 +1192,13 @@
 			}
 		},
 
-		_exportCell: function (xlRow, gridColumn, columnIndex, cellValue, rowId, indent) {
+		_exportCell: function (xlRow, gridColumn, columnIndex, cellValue, isHeader, rowId, indent) {
 			var noCancel,
 				args = {};
+		    // H.A. 10.07.2017 fix bug #238473 - Child grids' cell values on a exported excel file are different from those on the browser when exporting igHierarchicalGrid.
+			if (!isHeader && gridColumn.dataType === "date" && $.type(cellValue) === "string") {
+			    cellValue = new Date(parseInt(cellValue.substr(6), 10));
+			}
 
 			// for hierarchical grid only args.CellValue will be available
 			if (gridColumn) {
