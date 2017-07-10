@@ -958,8 +958,9 @@
 
 			if (shouldContinue) {
 			    childGrid = this._gridType === "igHierarchicalGrid" ? $(args.element).next("[data-container='true']").find("table[data-childgrid='true']") : this._gridWidget;
-				for (prop in dataRow) {
-					if (dataRow[ prop ] !== null && dataRow.hasOwnProperty(prop) &&
+			    for (prop in dataRow) {
+			        // H.A. 10.07.2017 fix bug #239459 - igGridExcelExporter exports the same row twice
+					if (dataRow[ prop ] !== null && !(dataRow[ prop ] instanceof Date) && dataRow.hasOwnProperty(prop) &&
                         typeof dataRow[ prop ] === "object" &&
                         prop !== "__metadata" && prop !== "ig_pk") {
 
