@@ -395,7 +395,7 @@
 					break;
 			}
 		},
-		closeModalDialog: function (accepted, fromUI) {
+		closeModalDialog: function (accepted, e) {
 			var noCancel = true,
 				self = this,
 				modalDialog = this.element,
@@ -405,12 +405,12 @@
 			}
 			noCancel = this._trigger(
 				this.events.modalDialogClosing,
-				null,
+				e || null,
 				{
 					modalDialog: modalDialog,
 					owner: this,
 					accepted: !!accepted,
-					raiseEvents: fromUI
+					raiseEvents: !!e
 				});
 			if (noCancel) {
 				/* M.H. 29 June 2015 Fix for bug 186625: When a Feature Chooser is used
@@ -419,11 +419,11 @@
 				/* M.H. 21 March 2012 Fix for bug #105213 */
 				$("#" + this._id("_modaldialog_block")).fadeToggle(animationDuration);
 				modalDialog.fadeToggle(animationDuration, null, function () {
-					self._trigger(self.events.modalDialogClosed, null, {
+					self._trigger(self.events.modalDialogClosed, e || null, {
 						modalDialog: modalDialog,
 						owner: self,
 						accepted: !!accepted,
-						raiseEvents: fromUI
+						raiseEvents: !!e
 					});
 				});
 				self._modalDialogOpened = false;
@@ -530,7 +530,7 @@
 								{ modalDialog: modalDialog, owner: self }
 							);
 							if (noCancel) {
-								self.closeModalDialog(false, true);
+								self.closeModalDialog(false, e);
 								e.preventDefault();
 								e.stopPropagation();
 							}
@@ -545,7 +545,7 @@
 							};
 							self._trigger(self.events.buttonOKClick, e, arg);
 							if (arg.toClose) {
-								self.closeModalDialog(true, true);
+								self.closeModalDialog(true, e);
 								e.preventDefault();
 								e.stopPropagation();
 							}
@@ -565,7 +565,7 @@
 						keydown: function (e) {
 							var tabElems, first, last;
 							if (e.keyCode === $.ui.keyCode.ESCAPE) {
-								self.closeModalDialog(false, true);
+								self.closeModalDialog(false, e);
 								return;
 							}
 							if (e.keyCode === $.ui.keyCode.ENTER &&
@@ -573,7 +573,7 @@
 								for Hiding column closes when pressing Enter */
 								self.options.closeModalDialogOnEnter &&
 								!self.options.buttonApplyDisabled) {
-								self.closeModalDialog(true, true);
+								self.closeModalDialog(true, e);
 								return;
 							}
 							/* M.H. 15 Apr 2015 Fix for bug 192627: It is not possible to TAB between

@@ -2961,10 +2961,10 @@
 			}
 		},
 		/* event handlers for dialog elements - done, keydown */
-		_dialogCloseClick: function () {
+		_dialogCloseClick: function (evt) {
 			var dialog = $("#" + this.grid.id() + "_updating_dialog_container");
 			if (dialog && dialog.data()[ this.options.dialogWidget ]) {
-				dialog[ this.options.dialogWidget ]("closeModalDialog", false, true);
+				dialog[ this.options.dialogWidget ]("closeModalDialog", false, evt);
 			}
 		},
 		_dialogDone: function (evt, ui) {

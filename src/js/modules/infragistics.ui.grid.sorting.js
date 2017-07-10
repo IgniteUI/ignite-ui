@@ -3093,7 +3093,7 @@
 
 				$("<span></span>")
 					.bind("click.hiding", function (event) {
-						modalDialog[ self.options.dialogWidget ]("closeModalDialog", true);
+						modalDialog[ self.options.dialogWidget ]("closeModalDialog", true, event);
 						event.preventDefault();
 						event.stopPropagation();
 						return false;
@@ -3589,7 +3589,7 @@
 				});
 			}
 		},
-		_multiplesortingDialogButtonOKClick: function () {
+		_multiplesortingDialogButtonOKClick: function (e) {
 			var noCancel, modalDialog = $("#" + this.grid.element[ 0 ].id + "_multiplesorting_modalDialog");
 
 			noCancel = this._trigger(this.events.modalDialogButtonApplyClick, null,
@@ -3603,7 +3603,7 @@
 								._getSortingExpressionsManager()
 								.setFormattersForSortingExprs(this._tempExpr);
 				this.sortMultiple();
-				modalDialog[ this.options.dialogWidget ]("closeModalDialog");
+				modalDialog[ this.options.dialogWidget ]("closeModalDialog", null, e);
 			}
 		},
 		_insertColumnModalDialog: function ($ul, $li, pos) {

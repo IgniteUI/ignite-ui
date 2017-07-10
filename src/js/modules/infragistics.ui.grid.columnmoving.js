@@ -2721,7 +2721,7 @@
 			this._movingDialog[ this.options.dialogWidget ]("openModalDialog");
 		},
 		_closeMovingDialog: function (e) {
-			this._movingDialog[ this.options.dialogWidget ]("closeModalDialog");
+			this._movingDialog[ this.options.dialogWidget ]("closeModalDialog", null, e);
 			if (e) {
 				e.preventDefault();
 			}

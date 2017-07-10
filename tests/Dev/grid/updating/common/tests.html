@@ -1387,6 +1387,52 @@
 				grid.igGrid("destroy").remove();
 			});
 
+			//bug 236877
+			asyncTest("Test if the modal dialog sends original events.", 6, function () {
+				var grid = $("<table></table>").attr("id", "gridmd").appendTo(document.body);
+				grid.igGrid({
+					dataSource: [
+						{ "ID": 1, "Name": "John Smith", "Assigned": true, "ViewBudget": true },
+						{ "ID": 2, "Name": "Mary Johnson", "Assigned": true, "ViewBudget": false },
+						{ "ID": 3, "Name": "Bob Ferguson", "Assigned": false, "ViewBudget": false }
+					],
+					primaryKey: "ID",
+					columns: [
+						{ headerText: "ID", key: "ID", dataType: "number", readOnly: true },
+						{ headerText: "Name", key: "Name", dataType: "string" },
+						{ headerText: "Assigned", key: "Assigned", dataType: "bool" },
+						{ headerText: "View Budget", key: "ViewBudget", dataType: "bool" },
+					],
+					features: [
+						{
+							name: "Updating",
+							editMode: "dialog",
+							rowEditDialogBeforeClose: function (evt, ui) {
+								var oe = evt.originalEvent, oee = oe ? evt.originalEvent.originalEvent : null;
+								strictEqual(evt.type, "iggridupdatingroweditdialogbeforeclose", "The topmost event is correct.");
+								strictEqual(oe.type, "iggridmodaldialogmodaldialogclosing", "The wrapped event is correct.");
+								strictEqual(oee ? oee.type : null, "click", "The event wrapped by the wrapped event is correct.");
+							},
+							rowEditDialogAfterClose: function (evt, ui) {
+								var oe = evt.originalEvent, oee = oe ? evt.originalEvent.originalEvent : null;
+								strictEqual(evt.type, "iggridupdatingroweditdialogafterclose", "The topmost event is correct.");
+								strictEqual(oe.type, "iggridmodaldialogmodaldialogclosed", "The wrapped event is correct.");
+								strictEqual(oee ? oee.type : null, "click", "The event wrapped by the wrapped event is correct.");
+							}
+						}
+					]
+				});
+				grid.igGridUpdating("startEdit", 1, "Assigned");
+				setTimeout(function () {
+					// clicking the Cancel button should fire rowEditDialogBeforeClose/afterClose
+					$("#gridmd_updating_dialog_container_footer_buttoncancel").click();
+					setTimeout(function () {
+						start();
+						grid.igGrid("destroy").remove();
+					}, 250);
+				}, 250);
+			});
+
 			function emulateTab(ctrl, shift, element) {
 				var keyDown = jQuery.Event("keydown"), keyUp = jQuery.Event("keyup");
 				element = $(element);

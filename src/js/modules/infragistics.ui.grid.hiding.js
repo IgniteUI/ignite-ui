@@ -1474,7 +1474,7 @@
 			}
 		},
 		_featureChooserHide: function (event, columnKey) {
-			this._closeColumnChooser(true);
+			this._closeColumnChooser(event);
 			/* we can't show a column from here so isSelected doesn't matter */
 			this._hideColumnFromUI(columnKey);
 		},
@@ -1519,7 +1519,7 @@
 					function (event) {
 						/*L.A. 19 March 2012. Fixed bug 105173 Showing a hidden column makes the header"s hover state stay forever */
 						$(this).parent().mouseout();
-						self._closeColumnChooser(true);
+						self._closeColumnChooser(event);
 						if (isMultiColumnHeader) {
 							self._hideMultiColumnFromUI(th.attr("data-mch-id"));
 						} else {
@@ -1647,7 +1647,7 @@
 			this._renderHidingIcons();
 			this._renderColumnChooser();
 		},
-		_columnChooserButtonOKClick: function () {
+		_columnChooserButtonOKClick: function (e) {
 			var self = this, changedColumns = self._columnsToHide,
 				columnsToHide = [], columnsToShow = [], noCancel,
 				modalDialog = self.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog");
@@ -1700,7 +1700,7 @@
 				self._setHiddenMultipleColumns(columnsToShow, columnsToHide, true);
 				self.grid._rootContainer()
 					.find("#" + this.grid.id() + "_hiding_modalDialog")
-					[ this.options.dialogWidget ]("closeModalDialog", true);
+					[ this.options.dialogWidget ]("closeModalDialog", true, e);
 			}
 		},
 		isToRenderButtonReset: function () {
@@ -2019,7 +2019,7 @@
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 				$("<span></span>")
 					.bind("click.hiding", function (event) {
-						modalDialog[ self.options.dialogWidget ]("closeModalDialog", true);
+						modalDialog[ self.options.dialogWidget ]("closeModalDialog", true, event);
 						event.preventDefault();
 						event.stopPropagation();
 						return false;
@@ -2345,8 +2345,8 @@
 						mouseout: function (e) {
 							$(e.currentTarget).removeClass(self.css.hiddenColumnsDropDownItemHover);
 						},
-						mousedown: function () {
-							self._closeColumnChooser(true);
+						mousedown: function (e) {
+							self._closeColumnChooser(e);
 							self._showColumnFromUI(columnKey);
 							self._toggleDropDown(button, dropDown, true);
 						}
@@ -2421,9 +2421,9 @@
 			var modalDialog = this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog");
 			modalDialog[ this.options.dialogWidget ]("openModalDialog");
 		},
-		_closeColumnChooser: function () {
+		_closeColumnChooser: function (e) {
 			var modalDialog = this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog");
-			modalDialog[ this.options.dialogWidget ]("closeModalDialog");
+			modalDialog[ this.options.dialogWidget ]("closeModalDialog", null, e || null);
 		},
 		_columnChooserMove: function (e, ui) {
 			this._trigger(this.events.columnChooserMoving, null,

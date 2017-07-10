@@ -2360,7 +2360,7 @@
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 				$("<span></span>")
 					.bind("click.hiding", function (event) {
-						modalDialog[ o.dialogWidget ]("closeModalDialog", true);
+						modalDialog[ o.dialogWidget ]("closeModalDialog", true, event);
 						event.preventDefault();
 						event.stopPropagation();
 						return false;
@@ -2888,7 +2888,7 @@
 				}
 				e.preventDefault();
 				e.stopPropagation();
-				modalDialog[ this.options.dialogWidget ]("closeModalDialog");
+				modalDialog[ this.options.dialogWidget ]("closeModalDialog", null, e);
 			}
 		},
 		_clearSortingSettings: function (keys) {

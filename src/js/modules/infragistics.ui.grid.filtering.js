@@ -3956,7 +3956,7 @@
 		_closeFilterDialog: function (event) {
 			var dialog = this.grid._rootContainer()
 				.find("#" + this.grid.container().attr("id") + "_dialog");
-			dialog[ this.options.dialogWidget ]("closeModalDialog", false);
+			dialog[ this.options.dialogWidget ]("closeModalDialog", false, event);
 			event.preventDefault();
 		},
 		_filterDialogClosing: function (evt, ui) {
