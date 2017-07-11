@@ -1195,13 +1195,14 @@
 		_exportCell: function (xlRow, gridColumn, columnIndex, cellValue, isHeader, rowId, indent) {
 			var noCancel,
 				args = {};
-		    // H.A. 10.07.2017 fix bug #238473 - Child grids' cell values on a exported excel file are different from those on the browser when exporting igHierarchicalGrid.
-			if (!isHeader && gridColumn.dataType === "date" && $.type(cellValue) === "string") {
-			    cellValue = new Date(parseInt(cellValue.substr(6), 10));
-			}
 
 			// for hierarchical grid only args.CellValue will be available
 			if (gridColumn) {
+
+			    // H.A. 10.07.2017 fix bug #238473 - Child grids' cell values on a exported excel file are different from those on the browser when exporting igHierarchicalGrid.
+			    if (!isHeader && gridColumn.dataType === "date" && $.type(cellValue) === "string") {
+			        cellValue = new Date(parseInt(cellValue.substr(6), 10));
+			    }
 				args = {
 					columnKey: gridColumn.key,
 					columnIndex: columnIndex,
@@ -1653,8 +1654,8 @@
 			    colWidth = 0;
 			    column = this._columnsToExport[ i ];
 
-			    if ((this._getFeature("Hiding") && gridFeatureOptions.hiding === "none") ||
-					(column.fixed && !column.hidden)) {
+			    // H.A. 11.07.17 fix bug #238741 - gridFeatureOptions are not correctly applied when exporting an igGrid
+			    if (gridFeatureOptions.hiding === "none" || (column.fixed && !column.hidden)) {
 			        col = this._worksheet.columns().item(i);
 			        colWidth = column.width;
 
