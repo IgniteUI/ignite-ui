@@ -1004,7 +1004,7 @@
 			}
 		},
 
-		_handleColumnsFormatting(gridColumn, dataRow, rowId) {
+		_handleColumnsFormatting: function (gridColumn, dataRow, rowId) {
 		    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
 		    // exporting complex objects will call the formatter or mapper function if available
 		    var dataCell = dataRow[ gridColumn.key ];
