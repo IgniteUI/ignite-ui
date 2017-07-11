@@ -2918,8 +2918,62 @@
 				var dsData = $("#hGrid_235314").igHierarchicalGrid("option", "dataSource");
 				equal( data[0].Options.length, 1, "There should be 1 child data record stored in the data source.");
 			}, 400);
-		});
+			});
 
+			// bug 238872
+			test("Test calling hierarchical saveChanges shouldn't reverse the transaction log.", 2, function () {
+				var grid = $("<table></table>").attr("id", "hg_upd").appendTo(document.body);
+				$.ajaxSetup({
+					beforeSend: function (jqXHR, settings) {
+						var str = decodeURIComponent(settings.data), tr;
+						str = str.substring(str.indexOf("=") + 1);
+						tr = JSON.parse(str);
+						strictEqual(tr[0].type, "newrow", "The first transaction should be a newrow one.");
+						strictEqual(tr[1].type, "cell", "The second transaction should be a cell one.");
+					}
+				});
+				grid.igHierarchicalGrid({
+					width: "800px",
+					primaryKey: "ProductID",
+					dataSource: [
+						{ "ProductID": 1, "UnitsInStock": 762, "ProductDescription": "mvoaivcjcww", "Suppliers": [ { "SupplierID": 1, "ProductID": 1, "Capacity": 942 } ] }
+					],
+					autoCommit: true,
+					autoGenerateColumns: false,
+					autoGenerateLayouts: false,
+					updateUrl: "/someurl",
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Description", key: "ProductDescription", dataType: "string" }
+					],
+					features: [
+						{ name: "Updating" }
+					],
+					columnLayouts: [
+						{
+							key: "Suppliers",
+							width: "100%",
+							primaryKey: "SupplierID",
+							foreignKey: "ProductID",
+							autoCommit: true,
+							autoGenerateColumns: false,
+							autoGenerateLayouts: false,
+							columns: [
+								{ headerText: "SupplierID", key: "SupplierID", dataType: "number", width: "30%" },
+								{ key: "ProductID", hidden: true, dataType: "number" },
+								{ headerText: "Capacity", key: "Capacity", dataType: "number" }
+							]
+						}
+					]
+				});
+				grid.igGridUpdating("addRow", { "ProductID": 2, "UnitsInStock": 0, "ProductDescription": "a", "Suppliers": [] });
+				grid.igGridUpdating("setCellValue", 2, "UnitsInStock", 1000);
+				grid.igHierarchicalGrid("saveChanges");
+				//strictEqual()
+				grid.igHierarchicalGrid("destroy").remove();
+				$.ajaxSetup();
+			});
 		}
 
 		module("Basic HierarchicalGrid tests", {

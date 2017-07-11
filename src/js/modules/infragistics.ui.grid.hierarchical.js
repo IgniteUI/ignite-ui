@@ -4377,14 +4377,13 @@
 		_addToLog: function (elem, taLog, child) {
 			var grid = elem.data("igGrid"),
 				ds = grid ? grid.dataSource : null,
-				gridLog = ds ? ds._accumulatedTransactionLog : null,
-				i = gridLog ? gridLog.length : 0;
-			if (!i) {
+				gridLog = ds ? ds.allTransactions() : [], i;
+			if (!gridLog.length) {
 				return;
 			}
 			this._dsLog = this._dsLog || [];
 			this._dsLog.push(ds);
-			while (i-- > 0) {
+			for (i = 0; i < gridLog.length; i++) {
 				taLog.push($.extend(true, child ? { layoutKey: grid.options.key } : {}, gridLog[ i ]));
 			}
 		},
