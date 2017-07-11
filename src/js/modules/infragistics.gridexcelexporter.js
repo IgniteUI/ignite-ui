@@ -855,7 +855,7 @@
 		},
 
 		_exportDataSegmentRow: function (xlRow, dataRow, rowIndex, rowId, indent, dataRowProp) {
-			var gridColumn, columnLayout, dataCell, columnIndex, subgridColumnsNumber, y, prop,
+			var gridColumn, columnLayout, dataCell, columnIndex, chGrColNum, y, prop,
 				layoutColumns = [];
 
 			if (indent === undefined) {
@@ -885,22 +885,23 @@
 							this._colsIndices.push(columnIndex);
 						}
 
-						dataCell = dataRow[ gridColumn.key ];
+					    // H.A. 11.07.2017 fix bug #238477 - formatter option is not applied to child grids' cell values when exporting igHierarchicalGrid.
+						dataCell = this._handleColumnsFormatting(gridColumn, dataRow, rowId);
 						this._exportCell(xlRow, gridColumn, columnIndex, dataCell, false, rowId, indent);
 					}
 				} else {
-					subgridColumnsNumber = 0;
+					chGrColNum = 0;
 					for (prop in dataRow) {
 					    if (prop !== "__metadata" && prop !== "ig_pk") {
 					        if (typeof (dataRow[ prop ]) === "object") {
 								continue;
 							}
-							subgridColumnsNumber++;
-							if (this._colsIndices.indexOf(subgridColumnsNumber - 1) === -1) {
-                                this._colsIndices.push(subgridColumnsNumber - 1);
+							chGrColNum++;
+							if (this._colsIndices.indexOf(chGrColNum - 1) === -1) {
+                                this._colsIndices.push(chGrColNum - 1);
                             }
 							dataCell = dataRow[ prop ];
-							this._exportCell(xlRow, gridColumn, subgridColumnsNumber - 1, dataCell, false, rowId, indent);
+							this._exportCell(xlRow, gridColumn, chGrColNum - 1, dataCell, false, rowId, indent);
 						}
 					}
 				}
@@ -916,25 +917,9 @@
                             colorInfo(new $.ig.excel.WorkbookColorInfo(this._rowForeColor));
 					}
 
-				    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
-					// exporting complex objects will call the formatter or mapper function if available
-					if ($.type(gridColumn.formatter) === "function") {
-						dataCell = gridColumn.formatter(dataCell);
-					}
+				    // H.A. 11.07.2017 fix bug #238477 - formatter option is not applied to child grids' cell values when exporting igHierarchicalGrid.
 
-					// H.A. 03 June 2016 Fix #220186 - trying to export igHierarchicalGrid with unbound column results in an error
-					if ($.type(gridColumn.mapper) === "function") {
-						dataCell = gridColumn.mapper(dataRow);
-					}
-
-				    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
-					if (gridColumn.unbound && dataCell === undefined ||
-                        $.type(dataCell) === "object" &&
-                        $.type(dataCell) !== "date") {
-                        // H.A. 09 May 2016 Fix #219038 - trying to export igHierarchicalGrid with unbound column results in an error
-					    dataCell = this._gridWidget.data("igGrid").getCellText(rowId, gridColumn.key);
-					}
-
+					dataCell = this._handleColumnsFormatting(gridColumn, dataRow, rowId);
 					this._exportCell(xlRow, gridColumn, columnIndex, dataCell, false, rowId, indent);
 				}
 			}
@@ -957,11 +942,13 @@
 			}
 
 			if (shouldContinue) {
-			    childGrid = this._gridType === "igHierarchicalGrid" ? $(args.element).next("[data-container='true']").find("table[data-childgrid='true']") : this._gridWidget;
+			    childGrid = this._gridType === "igHierarchicalGrid" ?
+                    $(args.element).next("[data-container='true']").find("table[data-childgrid='true']") : this._gridWidget;
 			    for (prop in dataRow) {
 			        // H.A. 10.07.2017 fix bug #239459 - igGridExcelExporter exports the same row twice
-			        if (typeof dataRow[ prop ] === "object" &&
-                        $.type(dataRow[prop]) !== "date" &&
+			        if (dataRow[ prop ] &&
+                        typeof dataRow[ prop ] === "object" &&
+                        $.type(dataRow[ prop ]) !== "date" &&
                         dataRow.hasOwnProperty(prop) &&
                         prop !== "__metadata" && prop !== "ig_pk") {
 
@@ -983,8 +970,10 @@
 
 								xlRow = this._worksheet.rows(this._xlRowIndex);
 								xlRow.outlineLevel(indent);
-								rowId = childGrid.length > 0 ?
-                                    dataRowObj[ i ][ childGrid.data().igGrid.options.primaryKey ] || dataRowObj[ i ][ "ig_pk" ] : i;
+								rowId = childGrid.length > 0 && childGrid.data().igGrid.options.primaryKey ? dataRowObj[ i ][ childGrid.data().igGrid.options.primaryKey ] : dataRowObj[ i ][ "ig_pk" ];
+								if (!(rowId)) {
+								    rowId = i;
+								}
 								eventArgs = {
 								    rowId: rowId,
 								    element: childGrid.length > 0 ? childGrid.data().igGrid.rowById(rowId) : null,
@@ -1013,7 +1002,29 @@
 					}
 				}
 			}
+		},
 
+		_handleColumnsFormatting(gridColumn, dataRow, rowId) {
+		    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
+		    // exporting complex objects will call the formatter or mapper function if available
+		    var dataCell = dataRow[ gridColumn.key ];
+		    if ($.type(gridColumn.formatter) === "function") {
+		        dataCell = gridColumn.formatter(dataCell);
+		    }
+
+		    // H.A. 03 June 2016 Fix #220186 - trying to export igHierarchicalGrid with unbound column results in an error
+		    if ($.type(gridColumn.mapper) === "function") {
+		        dataCell = gridColumn.mapper(dataRow);
+		    }
+
+		    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
+		    if (gridColumn.unbound && dataCell === undefined ||
+                $.type(dataCell) === "object" &&
+                $.type(dataCell) !== "date") {
+		        // H.A. 09 May 2016 Fix #219038 - trying to export igHierarchicalGrid with unbound column results in an error
+		        dataCell = this._gridWidget.data("igGrid").getCellText(rowId, gridColumn.key);
+		    }
+		    return dataCell;
 		},
 
 		_getAllColumnLayouts: function (obj) {
