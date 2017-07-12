@@ -513,8 +513,8 @@
             appointmentDialogToTime: "ui-igscheduler-appointment-dialog-to-time",
             /* Class applied to the appointment dialog description editor. Default value is 'ui-igscheduler-appointment-dialog-description'. */
             appointmentDialogDescription: "ui-igscheduler-appointment-dialog-description",
-            /* Class applied to the appointment dialog create button. Default value is 'ui-igscheudler-appointment-dialog-create-button'. */
-            appointmentDialogCreateButton: "ui-igscheudler-appointment-dialog-create-button",
+            /* Class applied to the appointment dialog create button. Default value is 'ui-igscheduler-appointment-dialog-create-button'. */
+            appointmentDialogCreateButton: "ui-igscheduler-appointment-dialog-create-button",
             /* Class applied to the appointment dialog save button. Default value is 'ui-igscheduler-appointment-dialog-save-button'. */
             appointmentDialogSaveButton: "ui-igscheduler-appointment-dialog-save-button",
             /* Class applied to the appointment dialog cancel button. Default value is 'ui-igscheduler-appointment-dialog-cancel-button'. */

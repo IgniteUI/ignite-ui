@@ -256,7 +256,7 @@
 			});
 
 			var testId = 'Init in agenda view';
-			test(testId, 303, function () {
+			test(testId, 306, function () {
 			    var $sched = $("#agendaView"), today = new Date(),
                     minDate = new Date($sched.data().igScheduler._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate")),
                     dateRangeButton = $sched.data().igScheduler._options.$dateRangeButton,
@@ -467,9 +467,11 @@
 			});
 
 			var testId = 'Setters';
-			test(testId, 24, function () {
+			test(testId, 26, function () {
 			    var $sched = $("#scheduler");
 			    testRendering($sched.igScheduler("option", "viewMode"), true, $sched);
+
+                // selectedDate
 			    $sched.igScheduler("option", "selectedDate", new Date(2017, 4, 25));
 			    equal($sched.find(".date-range-button-text").text(), monthNames[$sched.igScheduler("option", "selectedDate").getMonth()] + " " + $sched.igScheduler("option", "selectedDate").getFullYear(), "Correct label is displayed");
 				date = $sched.igScheduler("option", "selectedDate");
@@ -477,24 +479,34 @@
 				equal(date.getMonth(), 4, "Month is not updated");
 				equal(date.getDate(), 25, "Date is not updated");
 
+			    // agendaViewSettings
 				agendaSettings = $sched.igScheduler("option", "agendaViewSettings");
 				agendaSettings.dateRangeInterval = 1;
 				$sched.igScheduler("option", "agendaViewSettings", agendaSettings);
 				equal($sched.igScheduler("option", "agendaViewSettings").dateRangeInterval, 1, "Option not updated");
 
+			    // monthViewSettings
+
 				monthSettings = $sched.igScheduler("option", "monthViewSettings");
 				monthSettings.isHorizontalSeparatorVisibile = false;
 				monthSettings.isVerticalSeparatorVisibile = false;
-				//monthSettings.isWeekdayVisisble = false;
-				//monthSettings.isWeekNumberVisible = false;
+			    monthSettings.isWeekdayVisisble = false;
+			    monthSettings.isWeekNumberVisible = false;
 				monthSettings.isPreviousMonthShown = false;
 				monthSettings.isNextMonthShown = false;
+
 				$sched.igScheduler("option", "monthViewSettings", monthSettings);
 				monthSettings = $sched.igScheduler("option", "monthViewSettings");
-				ok(!(monthSettings.isHorizontalSeparatorVisibile || monthSettings.isVerticalSeparatorVisibile || monthSettings.isPreviousMonthShown || monthSettings.isNextMonthShown), "Options not updated");
+				ok(!(monthSettings.isWeekdayVisisble || monthSettings.isWeekNumberVisible || monthSettings.isHorizontalSeparatorVisibile || monthSettings.isVerticalSeparatorVisibile || monthSettings.isPreviousMonthShown || monthSettings.isNextMonthShown), "Options not updated");
 
 				$sched.igScheduler("option", "width", 530);
 				equal($sched.igScheduler("option", "width"), 530, "Scheduler width is updated");
+
+				$sched.igScheduler("option", "appointmentDialogSuppress", true);
+				equal($sched.igScheduler("option", "appointmentDialogSuppress"), true, "appointmentDialogSuppress is updated");
+
+				$sched.igScheduler("option", "appointmentDialogSuppress", false);
+				equal($sched.igScheduler("option", "appointmentDialogSuppress"), false, "appointmentDialogSuppress is updated");
 			});
 
 			var testId = 'Switch between views';
@@ -916,9 +928,9 @@
 			    equal(appointmentDialog.data().dialog.options.position.my, $sched.data().igScheduler._getDialogPosition().my, "dialog is positioned properly");
 			    equal(appointmentDialog.data().dialog.options.width, $sched.data().igScheduler._getDialogWidth(), "dialog width is proper");
 			    equal(appointmentDialog.data().dialog.options.closeText, $.ig.SchedulerLocale.locale.dialogCloseButtonText, "Dialog close text is correct");
-			    ok(appointmentDialog.find("div.ui-igscheduler-side-by-side-group").length === 3, "Side groups are rendered");
-			    ok(appointmentDialog.find("div.ui-igscheduler-appointment-form-group").length === 9, "Form groups are renderes");
-			    ok(appointmentDialog.find("label").length === 6, "Labels are rendered");
+			    ok(appointmentDialog.find("div.ui-igscheduler-side-by-side-group").length === 4, "Side groups are rendered");
+			    ok(appointmentDialog.find("div.ui-igscheduler-appointment-form-group").length === 12, "Form groups are rendered");
+			    ok(appointmentDialog.find("label").length === 9, "Labels are rendered");
 
 			    // 1. test the subject field
 			    equal(appointmentDialog.find("label")[0].innerText, $.ig.SchedulerLocale.locale.appointmentDialogSubjectLabel, "Subject label text is correct");
@@ -964,7 +976,7 @@
 			    equal(appointmentDialogResourceCombo.data().igCombo.options.dataSource.data().length, $sched.data().igScheduler.options.dataSource.resourceItemsSource().length, "igCombo data source length is correct");
 
 			    // 5. Test the Description field
-			    equal(appointmentDialog.find("label")[5].innerText, $.ig.SchedulerLocale.locale.appointmentDialogDescriptionLabel, "Description label text is correct");
+			    equal(appointmentDialog.find("label")[8].innerText, $.ig.SchedulerLocale.locale.appointmentDialogDescriptionLabel, "Description label text is correct");
 			    equal(appointmentDialogDescription.hasClass(css.appointmentDialogDescription), true, "appointmentDialogResourceCombo has correct class applied");
 			    equal(appointmentDialogDescription.data().igTextEditor != undefined, true, "igCombo is initialized");
 
