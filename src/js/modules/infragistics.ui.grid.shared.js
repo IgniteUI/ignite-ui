@@ -391,6 +391,14 @@
 					this.element.empty();
 					this._renderModalDialog();
 					break;
+				case "buttonApplyTitle":
+					this.element.find("#" + this._id("footer_buttonok"))
+						.igButton("option", "title", value);
+					break;
+				case "buttonCancelTitle":
+					this.element.find("#" + this._id("footer_buttoncancel"))
+						.igButton("option", "title", value);
+					break;
 				default:
 					break;
 			}
