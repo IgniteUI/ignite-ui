@@ -2603,6 +2603,15 @@
                 case "monthViewSettings":
                     this._setMonthViewSettings(value);
                     break;
+
+                // H.A. 12 July 2017 fix bug #238123: Setting width on the igScheduler affects only the body element
+                case "width":
+                    this.element.css("width", value);
+                    break;
+                case "height":
+                    this.element.css("height", value);
+                    break;
+
                 // H.A. 11 July 2017 fix bug #238355: igScheduler: setting appointmentDialogSuppress runtime is not possible
                 case "appointmentDialogSuppress":
                     this.options.appointmentDialogSuppress = value;
