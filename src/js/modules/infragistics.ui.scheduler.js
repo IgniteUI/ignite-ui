@@ -2603,6 +2603,10 @@
                 case "monthViewSettings":
                     this._setMonthViewSettings(value);
                     break;
+                // H.A. 11 July 2017 fix bug #238355: igScheduler: setting appointmentDialogSuppress runtime is not possible
+                case "appointmentDialogSuppress":
+                    this.options.appointmentDialogSuppress = value;
+                    break;
                 default:
                     this._options.$scheduler.igSchedulerCore("option", key, value);
             }
