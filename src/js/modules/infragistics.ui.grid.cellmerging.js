@@ -491,7 +491,7 @@
 		_mergeNull: function (prevRec, curRec, columnKey) {
 			return curRec[ columnKey ] === null;
 		},
-		_mergeCells: function (key, evt) {
+		_mergeCells: function (key, raiseEvents) {
 			var cellAria = this.grid.id() + "_" + key,
 				dv = this.grid._getDataView(),
 				cells,			// all cells to be painted
@@ -503,6 +503,7 @@
 				noCancel,
 				prevRec,
 				curRec,
+				pkProp = this.grid.options.primaryKey,
 				sri = this.grid._startRowIndex || 0,
 				vrc = this.grid._virtualRowCount || dv.length;		// event cancelled
 			if (this.grid.hasFixedCols() && this.grid.isFixedColumn(key)) {
@@ -524,15 +525,15 @@
 						/* a new merged group is being created */
 						args = {
 							owner: this,
-							row: X,
-							rowIndex: Y,
-							rowId: X,
-							columnKey: "",
-							firstRecord: "",
-							record: xx
+							row: prevCell.parent(),
+							rowIndex: i - sri,
+							rowId: pkProp ? prevRec[ pkProp ] : null,
+							columnKey: key,
+							firstRecord:prevRec,
+							record: curRec
 						};
-						if (evt) {
-							noCancel = this._trigger(this.events.cellsMerging, evt, args);
+						if (raiseEvents) {
+							noCancel = this._trigger(this.events.cellsMerging, null, args);
 						}
 						/*	cancelling the event will result in moving to the next pair */
 						if (noCancel === false) {
@@ -558,8 +559,8 @@
 					if (merging) {
 						args.count = count;
 						args.record = prevRec;
-						if (evt) {
-							this._trigger(this.events.cellsMerged, evt, args);
+						if (raiseEvents) {
+							this._trigger(this.events.cellsMerged, null, args);
 						}
 						if (this.options.mergeType === "visual") {
 							cells.eq(i - 1).addClass(this.css.mergedCellsBottom);
