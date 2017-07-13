@@ -1,0 +1,152 @@
+﻿@{
+	Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+@section HeadContent
+{
+	<link rel="stylesheet" href="@Url.Content("~/Content/ThemeExporter.css")" />
+	<link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+	<link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet" />
+	<script src="@Url.Content("~/Scripts/bootstrap.min.js")"></script>
+
+	<script type="text/javascript" src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+	<script type="text/javascript" src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>
+
+}
+
+<div class="sample-page main-content">
+	<div class="page theme-exporter">
+		<div>
+			<div id="backButton">
+				<h1 id="headerText" class="pageTitle">@Model.HeaderUpload</h1>
+			</div>
+			<p>@Model.GetStartedByUpload</p>
+		</div>
+
+		<div>
+			<p class="bg-danger" id="errorMessage"></p>
+		</div>
+
+		<div class="clearfix">
+			<div id="igUpload1" class="upload-theme-button"></div>
+			@if (Model.FileExists)
+			{
+				<div class="dropdown clearfix" style="margin-top:40px;">
+					<button id="downloadPrecompiledButton" data-toggle="dropdown" type="button">
+						@Model.DownloadButtonLabel
+						<span class="caret"></span>
+					</button>
+					<ul class="dropdown-menu" style="float:right;width:100%" role="menu" aria-labelledby="downloadPrecompiledButton">
+						<li role="presentation"><a role="menuitem" tabindex="-1" href="@Url.Content("~/Theme/Download?fileLocation=")@Model.UploadedThemeDirectory/bootstrap/theme.zip">@Model.LessCssAndImages <span style="font-size:.65em;">- @Model.WholeTheme</span></a></li>
+						<li role="presentation"><a role="menuitem" tabindex="-1" href="@Url.Content("~/Theme/Download?fileLocation=")@Model.UploadedThemeDirectory/bootstrap/LESS.zip">@Model.JustLess</a></li>
+						<li role="presentation"><a role="menuitem" tabindex="-1" href="@Url.Content("~/Theme/Download?fileLocation=")@Model.UploadedThemeDirectory/finish/infragistics.theme.css">@Model.JustCss</a></li>
+					</ul>
+				</div>
+			}
+
+			<div id="igUpload2" class="upload-theme-button"></div>
+		</div>
+	</div>
+</div>
+
+<script>
+	$("#backButton").button().click(function () {
+		location.href = "@Url.Content("~/")";
+	});
+
+	function appendDownloadButton(evt, ui) {
+		var opts = $("#igUpload1").igUpload("option");
+		if (ui.errorType === "clientside") {
+			if (ui.errorCode == 2) {
+				$("#errorMessage").text("@Model.ErrorMessage @Model.BadFileExtensionErrorDetail");
+			} else {
+				$("#errorMessage").text("@Model.ErrorMessage");
+			}
+			$("#igUpload1").igUpload("destroy");
+			$("#igUpload1").igUpload(opts);
+			return;
+		}
+		if (ui.serverMessage == "") {
+			location.href = "@Url.Content("~/Theme/Error")";
+		}
+		else {
+			if ($(".dropdown").length != 0) {
+				$(".dropdown").remove();
+			}
+			$("#igUpload1").igUpload("destroy");
+			//$("#igUpload2").before("<div id='igUpload1_container'><div id='igUpload1'></div></div>");
+			$("#igUpload1").igUpload(opts);
+			//$("#igUpload1").parent().append("<a id='downloadButton'  style='margin-top:40px;'><strong>@Model.DownloadButtonLabel</strong></a>");
+			$("#igUpload1").parent().append("<div class='dropdown clearfix' style='margin-top:40px;'>" +
+						"<button id='downloadPrecompiledButton' data-toggle='dropdown' type='button'>" +
+						"@Model.DownloadButtonLabel" +
+							"<span class='caret'></span>" +
+						"</button>" +
+						"<ul class='dropdown-menu' style='float:right;width:100%' role='menu' aria-labelledby='downloadPrecompiledButton'>" +
+							"<li role='presentation'><a role='menuitem' tabindex='-1' href='@Url.Content("~/Theme/Download?fileLocation=")" + ui.serverMessage + "bootstrap/theme.zip'>@Model.LessCssAndImages <span style=\"font-size:.65em;\">- @Model.WholeTheme</span></a></li>" +
+							"<li role='presentation'><a role='menuitem' tabindex='-1' href='@Url.Content("~/Theme/Download?fileLocation=")" + ui.serverMessage + "bootstrap/LESS.zip'>@Model.JustLess</a></li>" +
+							"<li role='presentation'><a role='menuitem' tabindex='-1' href='@Url.Content("~/Theme/Download?fileLocation=")" + ui.serverMessage + "finish/infragistics.theme.css'>@Model.JustCss</a></li>" +
+						"</ul>" +
+					"</div>");
+			//$("#downloadButton")[0].href = "/theme/download?fileLocation=" + ui.serverMessage;
+		}
+	}
+
+	function redirectToCustomize(evt, ui) {
+		var opts = $("#igUpload2").igUpload("option");
+		if (ui.errorType === "clientside") {
+			if (ui.errorCode == 2) {
+				$("#errorMessage").text("@Model.ErrorMessage @Model.BadFileExtensionErrorDetail");
+			} else {
+				$("#errorMessage").text("@Model.ErrorMessage");
+			}
+			$("#igUpload2").igUpload("destroy");
+			$("#igUpload2").igUpload(opts);
+			return;
+		}
+		if (ui.serverMessage == "") {
+			var form = $("<form/>", {
+				action: '@Url.Action("Customize", "ThemeExporter")',
+				method: "POST"
+			});
+			form.append($('<input/>', {
+				type: 'hidden',
+				name: "fromPrecompiled",
+				value: false
+			}));
+			form.append($('<input/>', {
+				type: 'hidden',
+				name: "precompiledTheme",
+				value: ""
+			}));
+			form.appendTo('body').submit();
+		}
+	}
+
+	$(function () {
+		$("#igUpload1").igUpload({
+			controlId: "uploadMain",
+			allowedExtensions: ["less"],
+			autostartupload: true,
+			labelUploadButton: "<div><img src='../images/upload-n.png'><strong>@Model.ButtonUploadLabelTop</strong></div><div>@Model.ButtonUploadLabelBottom</div>",
+			progressUrl: "@Url.Content("~/IGUploadStatusHandler.ashx")",
+			onError: appendDownloadButton,
+			//removing add button
+			fileUploading: function (evt, ui) {
+				$(evt.target).find("#igUpload1_bb").remove();
+			}
+		});
+		$("#igUpload2").igUpload({
+			controlId: "uploadMain2",
+			allowedExtensions: ["less"],
+			autostartupload: true,
+			labelUploadButton: "<div><img src='../images/settings-n.png'><strong>@Model.ButtonUploadCustomizeLabelTop</strong></div><div>@Model.ButtonUploadCustomizeLabelBottom</div>",
+			progressUrl: "@Url.Content("~/IGUploadStatusHandler.ashx")",
+			onError: redirectToCustomize,
+			//removing add button
+			fileUploading: function (evt, ui) {
+				$(evt.target).find("#igUpload2_bb").remove();
+			}
+		});
+	});
+</script>
