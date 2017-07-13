@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Styling dynamic scrollbars</Title>
+    <ShortDescription>This sample demonstrates how to style the scrollbars so they can dynamically change their size as well.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igScroll styling" TopicName="igscroll-styling"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>動的なスクロールバーのスタイル設定</Title>
+    <ShortDescription>このサンプルは、スクロールバーにスタイルを設定し、動的にサイズ変更できるよう設定する方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igScroll のスタイル設定" TopicName="igscroll-styling"/>
+    </HelpTopics>
+	</LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/scroll/igScroll-Styling-Dynamic.html</OSSSampleUrl>
+  <Tags>Getting Started</Tags>
+</Sample>
+

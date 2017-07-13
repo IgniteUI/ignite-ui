@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+    <style type="text/css">
+        #updatedMessage
+        {
+            padding-top: 20px;
+        }
+
+        @media all and (max-width:360px) {
+            #gridProducts {
+                font-size: 14px;
+            }
+        }
+    </style>
+
+    <div id="gridProducts"></div>
+    <div id="updatedMessage"></div>
+
+    <script>
+
+        $(function () {
+
+            var northwindProductsJSON = [
+                { "ID": 0, "$$(Manufacturer)": "Dough Masters", "Name": "$$(Bread)", "Description": "$$(whole_bread)", "ReleaseDate": "1992-01-01T00:00:00.000Z", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "CategoryID": 0 },
+                { "ID": 1, "$$(Manufacturer)": "Smith Brothers", "Name": "$$(Milk)", "Description": "$$(low_milk)", "ReleaseDate": "1995-10-01T00:00:00.000Z", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "CategoryID": 1 },
+                { "ID": 2, "$$(Manufacturer)": "Healthy Drinks", "Name": "$$(vint_soda)", "Description": "$$(americana_variety)", "ReleaseDate": "2000-10-01T00:00:00.000Z", "DiscontinuedDate": null, "Rating": 3, "Price": "20.9", "CategoryID": 1 },
+                { "ID": 3, "$$(Manufacturer)": "Healthy Drinks", "Name": "$$(havina_cola)", "Description": "$$(original_cola)", "ReleaseDate": "2005-10-01T00:00:00.000Z", "DiscontinuedDate": "2006-10-01T00:00:00.000Z", "Rating": 3, "Price": "19.9", "CategoryID": 1 },
+                { "ID": 4, "$$(Manufacturer)": "Healthy Drinks", "Name": "$$(fruit_punch)", "Description": "$$(mango)", "ReleaseDate": "2003-01-05T00:00:00.000Z", "DiscontinuedDate": null, "Rating": 3, "Price": "22.99", "CategoryID": 1 },
+                { "ID": 5, "$$(Manufacturer)": "Healthy Drinks", "Name": "$$(cran_juice)", "Description": "$$(plastic_bottles)", "ReleaseDate": "2006-08-04T00:00:00.000Z", "DiscontinuedDate": null, "Rating": 3, "Price": "22.8", "CategoryID": 1 },
+                { "ID": 6, "$$(Manufacturer)": "Healthy Drinks", "Name": "$$(pink_lemonade)", "Description": "$$(cans)", "ReleaseDate": "2006-11-05T00:00:00.000Z", "DiscontinuedDate": null, "Rating": 3, "Price": "18.8", "CategoryID": 1 },
+                { "ID": 7, "$$(Manufacturer)": "Western Electronics", "Name": "$$(dvd_player)", "Description": "$$(upconversion)", "ReleaseDate": "2006-11-15T00:00:00.000Z", "DiscontinuedDate": null, "Rating": 3, "Price": "35.88", "CategoryID": 2 },
+                { "ID": 8, "$$(Manufacturer)": "Western Electronics", "Name": "$$(lcd_hdtv)", "Description": "$$(bluray)", "ReleaseDate": "2008-05-08T00:00:00.000Z", "DiscontinuedDate": null, "Rating": 3, "Price": "1088.8", "CategoryID": 2 }
+            ],
+
+            northWindCategoriesJSON = [
+                { "ID": 0, "Name": "$$(Food)" },
+                { "ID": 1, "Name": "$$(Beverages)" },
+                { "ID": 2, "Name": "$$(Electronics)" }
+            ];
+
+            //Formatting for igGrid cells to display igCombo text as opposed to igCombo value
+            function formatCategoryCombo(val) {
+                var i, category;
+                for (i = 0; i < northWindCategoriesJSON.length; i++) {
+                    category = northWindCategoriesJSON[i];
+                    if (category.ID == val) {
+                        val = category.Name;
+                    }
+                }
+
+                return val;
+            }
+
+            function showFeedback(elementID, message) {
+                var selector = '#' + elementID;
+                $(selector).stop(true, true).html(message)
+                    .fadeIn(500).delay(3000).fadeOut(500);
+            }
+
+            //Grid Initialization
+            $("#gridProducts").igGrid({
+                dataSource: northwindProductsJSON,
+                autoGenerateColumns: false,
+                primaryKey: "ID",
+                autoCommit: true,
+                width: "100%",
+                height: "360px",
+                columns: [
+                    { headerText: "", key: "ID", dataType: "number", hidden: true },
+                    { headerText: "$$(Manufacturer)", key: "Manufacturer", dataType: "string", width: "20%" },
+                    { headerText: "$$(Name)", key: "Name", dataType: "string", width: "20%" },
+                    { headerText: "$$(Description)", key: "Description", dataType: "string", width: "30%" },
+                    { headerText: "$$(Category)", key: "CategoryID", dataType: "number", width: "30%", formatter: formatCategoryCombo }
+                ],
+                features: [
+                    {
+                        name: 'Updating',
+                        columnSettings: [{
+                            //The combo is defined as an editor provider. Combo options are defined under 'editorOptions'.
+                            columnKey: "CategoryID",
+                            editorType: 'combo',
+                            required: true,
+                            editorOptions: {
+                                mode: "dropdown",
+                                dataSource: northWindCategoriesJSON,
+                                textKey: "Name",
+                                valueKey: "ID"
+                            }
+                        }],
+                        editRowEnded: function () {
+                            //To access the updated igGrid data
+                            northwindProductsJSON = $("#gridProducts").igGrid().data().igGrid.dataSourceObject();
+
+                            //Show feedback
+                            var message = "$$(update_message)";
+                            showFeedback("updatedMessage", message);
+                        }
+                    }
+                ]
+            });
+        });
+
+    </script>
+
+</body>
+</html>

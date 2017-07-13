@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Mashup Binding</Title>
+    <ShortDescription>
+      When using the igMashupDataSource you can define and combine different sources into one source. This sample demonstrates how to combine data in JavaScript Array and XML into one Mashup data source.
+    </ShortDescription>
+    <Description>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>マッシュアップ バインディング</Title>
+    <ShortDescription>
+      igMashupDataSource を使用するときに、さまざまなデータ ソースを定義して 1 つのデータ ソースに結合できます。このサンプルは JavaScript 配列および XML 形式のデータを 1 つのマッシュアップ データ ソースに結合する方法を紹介します。
+    </ShortDescription>
+    <Description>
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/data-source/mashup.html</OSSSampleUrl>
+  <Tags>Data Binding</Tags>
+  <ApiLinks>
+    <ApiLink Text="ig.MashupDataSource" LinkUrl="ig.mashupdatasource" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Split Button</Name>
+    <Description>
+      Split button gives users the chance to use custom events.
+    </Description>
+<ShortDescription>
+      Split button gives users the chance to use custom events.
+    </ShortDescription>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="changeShape" Value=" - Change shape" />
+      <LocalizedSampleString Key="changeColor" Value=" - Change color" />
+      <LocalizedSampleString Key="collapse" Value="Collapse" />
+      <LocalizedSampleString Key="expand" Value="Expand" />
+      <LocalizedSampleString Key="changeFontColor" Value=" - Change font color" />
+      <LocalizedSampleString Key="changeFont" Value=" - Change text alignment" />
+      <LocalizedSampleString Key="changeTextStyle" Value=" - Change text style" />
+      <LocalizedSampleString Key="changeBackColor" Value=" - Change background color" />
+    </LocalizedSampleStrings>
+    <PageKeywords>igSplitButton</PageKeywords>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>Split Button</Name>
+    <Description>
+      分割ボタンを使用してカスタム イベントを使用できます。
+    </Description>
+<ShortDescription>
+      分割ボタンを使用してカスタム イベントを使用できます。
+    </ShortDescription>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="changeShape" Value=" - 図形の変更" />
+      <LocalizedSampleString Key="changeColor" Value=" - 色の変更" />
+      <LocalizedSampleString Key="collapse" Value="縮小" />
+      <LocalizedSampleString Key="expand" Value="展開" />
+      <LocalizedSampleString Key="changeFontColor" Value=" - フォント色の変更" />
+      <LocalizedSampleString Key="changeFont" Value=" - テキスト配置の変更" />
+      <LocalizedSampleString Key="changeTextStyle" Value=" - テキスト スタイルの変更" />
+      <LocalizedSampleString Key="changeBackColor" Value=" - 背景色の変更" />
+    </LocalizedSampleStrings>
+    <PageKeywords>Split Button</PageKeywords>
+  </LocalizedContent>
+  <ClientApiUrl>ui.igsplitbutton</ClientApiUrl>
+  <IconImage>jquery-html-editor-logo.png</IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <TOC>
+    <Sample>typescript</Sample>
+  </TOC>
+</Component>

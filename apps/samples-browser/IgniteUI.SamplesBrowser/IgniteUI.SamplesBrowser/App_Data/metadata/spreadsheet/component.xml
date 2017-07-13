@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+	<LocalizedContent Language="en">
+		<Name>Spreadsheet</Name>
+		<SampleStrings>
+			<LocalizedSampleString Key="File_APIs_not_supported" Value="The File APIs are not fully supported in this browser."/>
+			<LocalizedSampleString Key="Acme,Inc." Value="Acme, Inc."/>
+			<LocalizedSampleString Key="Invoice#32039" Value="Invoice #32039"/>
+			<LocalizedSampleString Key="Date" Value="Date"/>
+			<LocalizedSampleString Key="Description" Value="Description"/>
+			<LocalizedSampleString Key="Qty" Value="Qty"/>
+			<LocalizedSampleString Key="Cost/Unit" Value="Cost/Unit"/>
+			<LocalizedSampleString Key="Total" Value="Total"/>
+			<LocalizedSampleString Key="GarageDoor" Value="Garage Door"/>
+			<LocalizedSampleString Key="Trim" Value="Trim"/>
+			<LocalizedSampleString Key="Install/Labor" Value="Install/Labor"/>
+			<LocalizedSampleString Key="GRANDTOTAL" Value="GRAND TOTAL"/>
+			<LocalizedSampleString Key="Download_file" Value="Download this"/>
+			<LocalizedSampleString Key="Sample_file" Value="sample  Excel file"/>
+			<LocalizedSampleString Key="Select_excel_file" Value="Click Choose File/Browse button below and pick the sample Excel file or another excel file."/>
+			<LocalizedSampleString Key="Invalid_file" Value="The format of the file you have selected is not supported. Please select a valid Excel file ('.xls, *.xlsx')."/>
+			<LocalizedSampleString Key="Corrupted_file" Value="The excel file is corrupted."/>
+			<LocalizedSampleString Key="Save_Workbook" Value="Save Workbook"/>
+			<LocalizedSampleString Key="Generate_Workbook" Value="Generate Workbook"/>
+			<LocalizedSampleString Key="Show" Value="Show"/>
+			<LocalizedSampleString Key="Zoom_Level" Value="Zoom Level"/>
+			<LocalizedSampleString Key="Sheet" Value="Sheet"/>
+			<LocalizedSampleString Key="Formatting" Value="Formatting"/>
+			<LocalizedSampleString Key="Delete" Value="Delete"/>
+			<LocalizedSampleString Key="Gridlines" Value="Gridlines"/>
+			<LocalizedSampleString Key="Headings" Value="Headings"/>
+			<LocalizedSampleString Key="Formula_bar" Value="Formula bar"/>
+			<LocalizedSampleString Key="Split" Value="Split"/>
+			<LocalizedSampleString Key="Delete_Sheet" Value="Delete Sheet"/>
+			<LocalizedSampleString Key="Delete_Content" Value="Delete Content"/>
+			<LocalizedSampleString Key="freeze_pane" Value="freeze pane"/>
+			<LocalizedSampleString Key="freeze_first_row" Value="freeze first row"/>
+			<LocalizedSampleString Key="freeze_first_column" Value="freeze first column"/>
+			<LocalizedSampleString Key="unfreeze_pane" Value="unfreeze pane"/>
+			<LocalizedSampleString Key="Choose_file" Value="Choose a file..."/>
+		</SampleStrings>
+		<Description>
+		</Description>
+		<ShortDescription>
+		</ShortDescription>
+		<PageKeywords>igSpreadsheet</PageKeywords>
+	</LocalizedContent>
+	<LocalizedContent Language="ja">
+		<Name>Spreadsheet</Name>
+		<SampleStrings>
+			<LocalizedSampleString Key="File_APIs_not_supported" Value="File API はこのブラウザーで完全にはサポートされていません。"/>
+			<LocalizedSampleString Key="Acme,Inc." Value="アクミ会社"/>
+			<LocalizedSampleString Key="Invoice#32039" Value="請求書 #32039"/>
+			<LocalizedSampleString Key="Date" Value="日付"/>
+			<LocalizedSampleString Key="Description" Value="説明"/>
+			<LocalizedSampleString Key="Qty" Value="数量"/>
+			<LocalizedSampleString Key="Cost/Unit" Value="原価/出荷単位"/>
+			<LocalizedSampleString Key="Total" Value="合計"/>
+			<LocalizedSampleString Key="GarageDoor" Value="ガレージ ドア"/>
+			<LocalizedSampleString Key="Trim" Value="トリム"/>
+			<LocalizedSampleString Key="Install/Labor" Value="インストール/就労"/>
+			<LocalizedSampleString Key="GRANDTOTAL" Value="合計"/>
+			<LocalizedSampleString Key="Download_file" Value="サンプル"/>
+			<LocalizedSampleString Key="Sample_file" Value="Excel ファイルのダウンロード"/>
+			<LocalizedSampleString Key="Select_excel_file" Value="[ファイルを選択]/[参照...] ボタンをクリックして、サンプル Excel ファイルを選択します。"/>
+			<LocalizedSampleString Key="Invalid_file" Value="選択のファイル形式がサポートされていません。有効な Excel ファイルを選択してください ('.xls, *.xlsx')。"/>
+			<LocalizedSampleString Key="Corrupted_file" Value="Excel ファイルは破損しています。"/>
+			<LocalizedSampleString Key="Save_Workbook" Value="ワークブックを保存"/>
+			<LocalizedSampleString Key="Generate_Workbook" Value="ワークブックを生成"/>
+      <LocalizedSampleString Key="Show" Value="表示"/>
+      <LocalizedSampleString Key="Zoom_Level" Value="ズーム レベル"/>
+      <LocalizedSampleString Key="Sheet" Value="シート"/>
+      <LocalizedSampleString Key="Formatting" Value="書式設定"/>
+      <LocalizedSampleString Key="Delete" Value="削除"/>
+      <LocalizedSampleString Key="Gridlines" Value="グリッド線"/>
+      <LocalizedSampleString Key="Headings" Value="見出し"/>
+      <LocalizedSampleString Key="Formula_bar" Value="数式バー"/>
+      <LocalizedSampleString Key="Split" Value="分割"/>
+      <LocalizedSampleString Key="Delete_Sheet" Value="シートを削除"/>
+      <LocalizedSampleString Key="Delete_Content" Value="コンテンツを削除"/>
+      <LocalizedSampleString Key="freeze_pane" Value="ペインを固定"/>
+      <LocalizedSampleString Key="freeze_first_row" Value="最初の行を固定"/>
+      <LocalizedSampleString Key="freeze_first_column" Value="最初の列を固定"/>
+      <LocalizedSampleString Key="unfreeze_pane" Value="ペイン固定を解除"/>
+      <LocalizedSampleString Key="Choose_file" Value="ファイルを選択..."/>
+		</SampleStrings>
+		<Description>
+		</Description>
+		<ShortDescription>
+		</ShortDescription>
+		<PageKeywords>igSpreadsheet</PageKeywords>
+	</LocalizedContent>
+	<ClientApiUrl></ClientApiUrl>
+	<HelpPageName></HelpPageName>
+	<ForumNumber>982</ForumNumber>
+	<IconImage></IconImage>
+	<ClientRuntime>jQueryUI</ClientRuntime>
+	<Status>New</Status>
+	<TOC>
+		<Sample>view-configuration</Sample>
+		<Sample>loading-data</Sample>
+		<Sample>create-view-save</Sample>	
+	</TOC>
+</Component>

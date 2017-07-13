@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Basic Use</Title>
+    <Description></Description>
+<ShortDescription>The sample demonstrates most of the available editor controls.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring" TopicName="configuring-igeditors-at-runtime" />
+			<HelpTopic Title="Configuring ASP.NET MVC Validation" TopicName="configuring-asp.net-mvc-validation" />
+			<HelpTopic Title="Configuring Knockout Support" TopicName="configuring-knockout-support-(editors)" />
+			<HelpTopic Title="How to localize the Editors" TopicName="localizing-igeditors" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>基本的な使用方法</Title>
+		<Description></Description>
+<ShortDescription>このサンプルは利用可能なほとんどのエディター コントロールを紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="構成" TopicName="configuring-igeditors-at-runtime" />
+			<HelpTopic Title="ASP.NET MVC 検証の構成" TopicName="configuring-asp.net-mvc-validation" />
+			<HelpTopic Title="Knockout サポートの構成" TopicName="configuring-knockout-support-(editors)" />
+			<HelpTopic Title="エディターをローカライズする方法" TopicName="localizing-igeditors" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/editors/basic-usage.html</OSSSampleUrl>
+  <Tags>Getting Started,Editing</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igTextEditor" LinkUrl="ui.igtexteditor" />
+    <ApiLink Text="ui.igNumericEditor" LinkUrl="ui.ignumericeditor" />
+    <ApiLink Text="ui.igPercentEditor" LinkUrl="ui.igpercenteditor" />
+    <ApiLink Text="ui.igCurrencyEditor" LinkUrl="ui.igcurrencyeditor" />
+    <ApiLink Text="ui.igMaskEditor" LinkUrl="ui.igmaskeditor" />
+    <ApiLink Text="ui.igDateEditor" LinkUrl="ui.igdateeditor" />
+    <ApiLink Text="ui.igDatePicker" LinkUrl="ui.igdatepicker" />
+    <ApiLink Text="ui.igCheckboxEditor" LinkUrl="ui.igcheckboxeditor" />
+  </ApiLinks>
+</Sample>
+

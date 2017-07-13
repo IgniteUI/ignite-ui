@@ -1,0 +1,798 @@
+.codeViewerSelectAll
+{
+	position              : absolute;
+	display               : inline-block;
+	left                  : 100%;
+	padding               : 5px;
+	top                   : 0;
+	margin-top            : 60px;
+	margin-left           : -170px;
+	width                 : 130px;
+	background-color      : #e0e0e0;
+	border                : 1px solid #c0c0c0;
+	color                 : #707070;
+	cursor                : pointer;
+	text-align            : center;
+	-moz-border-radius    : 4px;
+	-webkit-border-radius : 4px;
+	border-radius         : 4px;
+	opacity               : 0.4;
+	filter                : alpha(opacity=40);
+}
+
+.codeViewerSelectAll:hover
+{
+	opacity : 1;
+	filter  : alpha(opacity=100);
+}
+
+/* --- CODE VIEWER jQuery UI Tab Overrides --- */
+
+pre
+{
+	overflow : visible !important;
+}
+
+.igsb-tabs.ui-tabs
+{
+	padding   : 0;
+	font-size : 16px;
+}
+
+.igsb-tabs.ui-tabs .ui-tabs-nav
+{
+	background-color : rgba(40, 40, 40, 1);
+	border           : 0 none;
+	padding          : 0;
+	text-align       : left;
+	border-radius    : 0;
+}
+
+.igsb-tabs.ui-tabs .ui-tabs-nav li
+{
+	background          : transparent!important;
+	border-width        : 0;
+	border-color        : transparent!important;
+	border-bottom-width : 5px;
+	margin              : 0;
+	top                 : 0;
+	height              : 35px;
+	border-radius       : 0;
+	float               : left;
+}
+
+.igsb-tabs.ui-tabs .ui-tabs-nav .ui-tabs-anchor
+{
+	font-size   : 16px;
+	line-height : 40px;
+	padding     : 0 1em;
+}
+
+.igsb-tabs.ui-tabs .ui-tabs-nav li.ui-state-default a,
+.igsb-tabs.ui-tabs .ui-tabs-nav li.ui-state-hover a,
+.igsb-tabs.ui-tabs .ui-tabs-nav li.ui-state-active a
+{
+	color       : #fff;
+	text-shadow : none;
+}
+
+/* hover tab */
+.igsb-tabs.ui-tabs .ui-tabs-nav li.ui-state-hover
+{
+	border-bottom : 5px solid #666 !important;
+}
+
+/* active tab */
+.igsb-tabs.ui-tabs .ui-tabs-nav li.ui-state-active
+{
+    background:#222;
+	border-bottom  : 5px solid #09f !important;
+	padding-bottom : 0;
+}
+
+.ui-tabs-anchor:focus
+{
+	outline : none;
+}
+
+/* tab panel */
+.igsb-tabs.ui-tabs .ui-tabs-panel
+{
+	max-height   : 600px;
+	padding      : 20px;
+	overflow     : auto;
+	border-color : #d3d3d3;
+}
+
+.igsb-sep-code-viewer
+{
+	height : 350px;
+}
+
+.igsb-code-tray .code-viewer
+{
+	border : 1px solid lightgrey;
+}
+
+.ui-widget-content .code-viewer
+{
+	/* I.G. 17th Mar 2016 Bug 216168
+		prevent themes (esp. bootstrap) from overriding code view color */
+	color : #444;
+}
+
+#bottomSection .igsb-tabs .ui-tabs-nav
+{
+	height : 41px;
+}
+
+::selection
+{
+	background : rgba(0, 0, 0, 0.7); /* WebKit/Blink Browsers */
+	color      : #fff;
+}
+
+::-moz-selection
+{
+	background : rgba(0, 0, 0, 0.7); /* Gecko Browsers */
+	color      : #fff;
+}
+
+/* --- END CODE VIEWER jQuery UI Tab Overrides --- */
+
+.codeViewerButton
+{
+	display    : none;
+	background : #09f;
+	color      : #fff;
+	cursor     : pointer;
+	max-width  : 40%;
+	padding    : 10px 6px;
+	text-align : center;
+	margin     : 0 auto 30px;
+	border     : 1px solid transparent;
+}
+
+.codeViewerButton:hover
+{
+	border-color     : #09f;
+	background-color : transparent;
+	color            : #09f;
+}
+
+.codeViewerButton,
+.codeViewerPopupHideButton
+{
+	-webkit-transition : all 600ms;
+	transition         : all 600ms;
+}
+
+.codeViewerPopupHideButton
+{
+	display    : none;
+	background : #09f;
+	color      : #fff;
+	cursor     : pointer;
+	font-size  : 12px;
+	max-width  : 40%;
+	padding    : 4px;
+	text-align : center;
+	right      : -1px;
+	top        : -2px;
+	z-index    : 10;
+	position   : absolute;
+	border     : 1px solid transparent;
+}
+
+.codeViewerPopupHideButton:hover
+{
+	border-color     : #09f;
+	background-color : transparent;
+	color            : #09f;
+}
+
+.igw-codeViewerPopup .ui-accordion-header-icon
+{
+	display : none !important;
+}
+
+.igw-codeViewerPopup .ui-accordion-header
+{
+	padding-left : 0.5em !important;
+}
+
+.igw-codeViewerPopup .ui-accordion .ui-accordion-header,
+.igw-codeViewerPopup .ui-accordion .ui-state-active.ui-accordion-header
+{
+	margin           : 0;
+	border           : 0 none transparent;
+	padding          : 8px;
+	background-color : #ccc !important;
+	color            : #666;
+	border-radius    : 0;
+	font-weight      : bold;
+}
+
+.igw-codeViewerPopup .ui-accordion .ui-accordion-content
+{
+	background-color : #fff;
+}
+
+.igw-codeViewerPopup
+{
+	visibility : hidden;
+	position   : fixed;
+	padding    : 0;
+	z-index    : 1000010;
+	background : #ddd;
+	top        : 0;
+	left       : 0;
+	width      : 100%;
+	height     : 0;
+}
+
+.codeViewerPopupHideButton
+{
+	display : inline-block;
+	padding : 2px 15px 2px 15px;
+	margin  : 5px;
+}
+
+.copyright-notice
+{
+	position         : absolute;
+	bottom           : 0;
+	background-color : white;
+	padding          : 0.2em;
+}
+
+/*
+	Sample Browser styles START
+	Marin Popov 02.20.2017
+*/
+
+.clearfix:after
+{
+	content : "";
+	display : table;
+	clear   : both;
+}
+
+.igw-btn
+{
+	background         : #09f;
+	border             : 1px solid transparent;
+	border-radius      : 0;
+	margin-top         : -1px;
+	padding            : 12px 16px;
+	text-transform     : uppercase;
+	-webkit-transition : all 600ms;
+	transition         : all 600ms;
+}
+
+.igw-header-btn:hover
+{
+	background   : transparent;
+	border-color : #09f;
+}
+
+.zIndexOverSamples
+{
+	z-index  : 100004;
+	position : relative;
+}
+
+/* Samples browser fixed header Start */
+.igw-main-header
+{
+	transition    : all 225ms;
+	position      : fixed;
+	z-index       : 100003;
+	width         : 100%;
+	top           : 76px;
+	left          : 0;
+	right         : 0;
+	background    : rgba(40, 40, 40, 1);
+	border-bottom : 1px solid #666;
+	height        : 53px;
+	box-sizing    : border-box;
+}
+
+.headerIcon_click
+{
+	color : #fff;
+}
+
+.headerIcon_click:hover
+{
+	color : #09f;
+}
+
+/* Samples browser fixed header END */
+
+.learning-section
+{
+	display : table;
+	width   : 100%;
+}
+
+.learning-section > div
+{
+	display       : table-cell;
+	border-left   : 1px solid #ddd;
+	padding-left  : 50px;
+	padding-right : 50px;
+}
+
+.learning-section > div:first-of-type
+{
+	margin       : 0;
+	padding-left : 0;
+	border       : none;
+}
+
+.code-view-holder
+{
+	margin-bottom : 30px;
+}
+
+.igw-main-nav
+{
+	height   : 52px;
+	position : relative;
+}
+
+.igw-logo img
+{
+	vertical-align : middle;
+	height         : 30px;
+	border         : none;
+}
+
+.igw-main-logo,
+.special-for-controls
+{
+	float : left;
+}
+
+.igw-header-nav a:hover, .igw-header-nav a.active
+{
+	color : #09f;
+}
+
+.igw-search-button .ui-icon-search
+{
+	margin : 0 auto;
+	width  : 1.1em;
+}
+
+.igw-search-button:hover
+{
+	background : #e2e2e2;
+}
+
+.igw-search-button:focus
+{
+	outline : none;
+}
+
+.igw-search-button
+{
+	cursor           : pointer;
+	position         : absolute;
+	right            : 0;
+	top              : 0;
+	background-color : #ddd;
+	height           : 38px;
+	width            : 38px;
+	border-radius    : 0;
+	border           : none;
+	transition       : 0.1s;
+}
+
+.igw-header-nav li:last-of-type a
+{
+	padding-left : 14px;
+}
+
+.igw-header-nav li
+{
+	display : inline-block;
+}
+
+.igw-header-nav a
+{
+	color       : #fff;
+	font-size   : 12px;
+	font-weight : 500;
+	padding     : 7px 14px 6px 0;
+	margin-top  : 1px;
+	display     : block;
+	position    : relative;
+}
+
+.igw-header-nav li
+{
+	display     : inline;
+	color       : #fff;
+	float       : left;
+	line-height : 16px;
+}
+
+.igw-header-nav
+{
+	float           : left;
+	list-style-type : none;
+}
+
+.igw-nav-wrapper
+{
+	float  : right;
+	margin : 10px 0;
+}
+
+.special-for-controls
+{
+	font-size         : 18px;
+	font-weight       : 500;
+	padding-top       : 2px;
+	position          : absolute;
+	top               : 50%;
+	left              : 0;
+	-webkit-transform : translateY(-50%);
+	-ms-transform     : translateY(-50%);
+	transform         : translateY(-50%);
+	margin            : 0 !important;
+}
+
+.special-for-controls a
+{
+	color : #fff;
+}
+
+.special-for-controls span
+{
+	color       : #777;
+	font-weight : 500;
+}
+
+.igw-logo
+{
+	display      : none;
+	margin-right : 10px;
+}
+
+.igw-search-title
+{
+	margin        : 27px 0 0 0;
+	position      : relative;
+	border-bottom : 1px solid #ddd;
+}
+
+.relative
+{
+	position : relative;
+}
+
+
+.ui-footer
+{
+	z-index  : 100002 !important;
+	position : relative;
+}
+
+.link-level-2
+{
+	white-space   : nowrap;
+	overflow      : hidden;
+	text-overflow : ellipsis;
+	max-width     : 100%;
+	display       : block;
+}
+/*
+.link-level-2.js-active::after
+{
+	background : #09f;
+	opacity    : 1;
+}
+
+.link-level-2.js-active
+{
+    background : #fff;
+}
+
+*/
+
+
+
+
+
+
+.content-layer
+{
+	display : none;
+}
+
+/* Hamburger icons */
+
+.hamburger_icon
+{
+	display            : none;
+	width              : 24px;
+	height             : 23px;
+	position           : absolute;
+	z-index            : 3;
+	top                : 0;
+	left               : 280px;
+	-webkit-transform  : rotate(0deg);
+	-moz-transform     : rotate(0deg);
+	-o-transform       : rotate(0deg);
+	transform          : rotate(0deg);
+	-webkit-transition : .5s ease-in-out;
+	-moz-transition    : .5s ease-in-out;
+	-o-transition      : .5s ease-in-out;
+	transition         : .5s ease-in-out;
+	cursor             : pointer;
+	background         : #ddd;
+	padding            : 3px;
+}
+
+.hamburger_icon:hover span
+{
+	background : #333;
+}
+
+.hamburger_icon span
+{
+	display            : block;
+	position           : absolute;
+	height             : 3px;
+	width              : 100%;
+	background         : #666;
+	border-radius      : 9px;
+	opacity            : 1;
+	left               : 0;
+	-webkit-transform  : rotate(0deg);
+	-moz-transform     : rotate(0deg);
+	-o-transform       : rotate(0deg);
+	transform          : rotate(0deg);
+	-webkit-transition : .25s ease-in-out;
+	-moz-transition    : .25s ease-in-out;
+	-o-transition      : .25s ease-in-out;
+	transition         : .25s ease-in-out;
+}
+
+/* Icon 3 */
+
+.hamburger_icon span:nth-child(1)
+{
+	top : 0;
+}
+
+.hamburger_icon span:nth-child(2),
+.hamburger_icon span:nth-child(3)
+{
+	top : 12px;
+}
+
+.hamburger_icon span:nth-child(4)
+{
+	top : 16px;
+}
+
+.igw-menu-open .hamburger_icon span:nth-child(1)
+{
+	top   : 18px;
+	width : 0%;
+	left  : 50%;
+}
+
+.igw-menu-open .hamburger_icon span:nth-child(2)
+{
+	-webkit-transform : rotate(45deg);
+	-moz-transform    : rotate(45deg);
+	-o-transform      : rotate(45deg);
+	transform         : rotate(45deg);
+}
+
+.igw-menu-open .hamburger_icon span:nth-child(3)
+{
+	-webkit-transform : rotate(-45deg);
+	-moz-transform    : rotate(-45deg);
+	-o-transform      : rotate(-45deg);
+	transform         : rotate(-45deg);
+}
+
+.igw-menu-open .hamburger_icon span:nth-child(4)
+{
+	top   : 18px;
+	width : 0%;
+	left  : 50%;
+}
+
+.navbar
+{
+	z-index : 13 !important;
+}
+
+/*
+	Sample Browser styles END
+*/
+
+.search-results.sample-page
+{
+	padding-top : 30px;
+}
+
+.search-element em
+{
+	font-style  : normal;
+	font-weight : bold;
+}
+
+.search-element
+{
+	margin-bottom : 30px;
+}
+
+.search-tag
+{
+	background-color : #f5f5f5;
+	padding          : 5px 10px;
+	font-size        : small;
+	border-left      : 2px solid #ddd;
+	margin-right     : 5px;
+}
+
+#searchContainer h2
+{
+	font-size : 24px;
+	display   : inline-block;
+}
+
+.search-element h3
+{
+	font-weight : 400;
+	font-size   : 1.2rem;
+}
+
+.pagination
+{
+	display       : block;
+	margin        : 20px 0;
+	border-radius : 4px;
+	text-align    : center;
+	border-top    : 1px solid #ddd;
+	padding       : 20px 10px 10px 10px;
+	box-sizing    : border-box;
+}
+
+.pagination li:hover a
+{
+	background      : #ddd;
+	text-decoration : none;
+}
+
+.pagination li
+{
+	display : inline;
+}
+
+.pagination a,
+.pagination span
+{
+	padding    : 10px 12px 8px 12px;
+	cursor     : pointer;
+	background : #eee;
+	color      : #666;
+}
+
+.pagination .active span:hover
+{
+	background : #09f;
+}
+
+.pagination .active span
+{
+	background : #008ce9;
+	color      : #fff;
+}
+
+.pagination .disabled span
+{
+	background : #fff;
+	color      : #c3c3c3;
+	cursor     : default;
+}
+
+.previous-btn
+{
+	background   : url("../images/close-btn.png") center center no-repeat;
+	width        : 32px;
+	height       : 32px;
+	position     : absolute;
+	right         : 0;
+	top          : -5px;
+	cursor       : pointer;
+	display      : inline-block;
+}
+
+.igw-no-search-result
+{
+	display    : none;
+	background : #fff;
+	position   : absolute;
+	padding    : 10px;
+	top        : calc(100% - 10px);
+	left       : 10px;
+	width      : auto;
+	min-width  : 241px;
+	z-index    : 10;
+	box-shadow : 0 6px 15px #ccc;
+	transition : all 600ms;
+}
+
+.new-control {
+    color:#09f;
+    font-weight:bold;
+    margin-left:10px;
+    text-transform:uppercase;
+}
+
+
+
+.code-view-holder.igw-tabs
+{
+	list-style    : none;
+	padding       : 19px 0 19px 0;
+	border-bottom : 1px solid #ddd;
+	background    : #fff;
+	position      : relative;
+	box-sizing    : border-box;
+	display       : none;
+	height        : 79px;
+}
+
+.code-view-holder.igw-tabs.js-visible
+{
+	display : block;
+}
+
+
+.code-view-holder.igw-tabs .current
+{
+	position : relative;
+}
+
+.more-men .code-view-holder.igw-tabs .current:before
+{
+	display : none;
+}
+
+.code-view-holder.igw-tabs .current:before
+{
+	content    : "";
+	position   : absolute;
+	left       : 0;
+	right      : 30px;
+	margin     : 0 auto;
+	bottom     : -21px;
+	width      : calc(100% - 30px);
+	height     : 2px;
+	background : #09f;
+}
+
+.code-view-holder.igw-tabs .current:after
+{
+	content      : "";
+	position     : absolute;
+	left         : 0;
+	right        : 30px;
+	margin       : 0 auto;
+	bottom       : -19px;
+	width        : 0;
+	height       : 0;
+	border-style : solid;
+	border-width : 0 6px 7px 6px;
+	border-color : transparent transparent #09f transparent;
+}

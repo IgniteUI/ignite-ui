@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Binding Real-Time Data</title>
+
+	<!-- Ignite UI Required Combined CSS Files -->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+
+	<!-- Ignite UI Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.dv.js"></script>
+
+	<style type="text/css">
+		td {
+			vertical-align: top;
+		}
+
+		#chart {
+			position: relative;
+			float: left;
+			margin-right: 10px;
+		}
+
+		.selectionOptions {
+			clear: left;
+			padding-top: 10px;
+		}
+
+		.slider {
+			width: 200px;
+			height: 10px;
+			margin: 10px;
+		}
+
+		#chartFPS {
+			background-color: rgba(199, 199, 199, 0.3);
+			text-align: center;
+			height: 110px;
+			width: 110px;
+			margin-left: 52px;
+			position: absolute;
+			margin-top: 260px;
+		}
+
+		#refreshCount {
+			color: #444;
+			line-height: 100px;
+			font-size: 52px;
+		}
+
+		#refreshCountLabel {
+			color: #444;
+			font-size: 18px;
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+		}
+	</style>
+
+</head>
+<body>
+	<div id="chart"></div>
+	<div id="chartFPS">
+		<div id="refreshCount"></div>
+		<div id="refreshCountLabel">$$(RefreshesPerSecond)</div>
+	</div>
+
+	<div class="selectionOptions">
+
+		<table>
+			<tr>
+				<td>
+					$$(Chart_lbl_datapoints): <span id="volumeText">5000</span>
+				</td>
+				<td style="width: 10px; min-width: 10px;"></td>
+				<td>
+					$$(Chart_lbl_refreshTime): <span id="intervalText">10</span>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div id="volumeSlider" class="sliderBounds" style="margin: 10px 5px 5px 10px;"></div>
+				</td>
+				<td style="width: 10px; min-width: 10px;"></td>
+				<td>
+					<div id="intervalSlider" class="sliderBounds" style="margin: 10px 5px 5px 10px;"></div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<input type="button" id="addDataPoints" value="$$(AddDataPoints)" />
+				</td>
+				<td style="width: 10px; min-width: 10px;"></td>
+				<td>
+					<input type="button" id="startDataFeed" value="$$(StartDataFeed)" />
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<script type="text/javascript">
+		var lblCount = 30, timer = 40, interval, isAdding = false;
+
+		$(function () {
+
+			var currData = null,
+				doGeneration = null,
+				startTime = null,
+				doUpdate = null,
+				started = false,
+				intervalId = 0,
+				toggleFeed = null,
+				curr = 10,
+				i = 0,
+				refreshCount = 0;
+
+			doGeneration = function () {
+				var num = 5000, data = [];
+				num = parseInt($("#volumeText").text());
+
+				for (i = 0; i < num; i++) {
+					if (Math.random() > .5) {
+						curr += Math.random() * 2.0;
+					} else {
+						curr -= Math.random() * 2.0;
+					}
+					var val1 = Math.round(curr * 1000.0) / 1000.0;
+					data[i] = {
+						Label: i.toString(), Value: val1
+					};
+				}
+				currData = data;
+			};
+
+			doGeneration();
+			$("#chart").igDataChart({
+				width: "90%",
+				height: "400px",
+				horizontalZoomable: true,
+				verticalZoomable: true,
+				windowResponse: "immediate",
+				dataSource: currData,
+				pixelScalingRatio: 1.0,
+				axes: [{
+					name: "xAxis",
+					type: "categoryX",
+					label: "Label",
+					labelExtent: 30,
+				}, {
+					name: "yAxis",
+					type: "numericY",
+					labelExtent: 50,
+				}],
+				series: [{
+					name: "series1",
+					title: "$$(Chart_lbl_testSeries)",
+					type: "line",
+					xAxis: "xAxis",
+					yAxis: "yAxis",
+					valueMemberPath: "Value",
+					showTooltip: true,
+					isTransitionInEnabled: true,
+					isHighlightingEnabled: true
+				}],
+			});
+
+			$("#chart").bind("igdatachartrefreshcompleted", function () {
+				refreshCount++;
+			});
+
+			$("#addDataPoints").click(function () {
+				doGeneration();
+
+				$("#chart").igDataChart({
+					dataSource: currData
+				});
+			});
+			toggleFeed = function (changeButton) {
+				var updateTicks = 33;
+				updateTicks = parseInt($("#intervalText").text());
+				if (!started) {
+					started = true;
+					if (changeButton) {
+						$("#startDataFeed").igButton({ labelText: '$$(StopDataFeed)' });
+						$("#addDataPoints").attr("disabled", "disabled");
+					}
+					intervalId = window.setInterval(function () {
+						doUpdate();
+					}, updateTicks);
+				} else {
+					started = false;
+					if (changeButton) {
+						$("#startDataFeed").igButton({ labelText: '$$(StartDataFeed)' });
+						$("#addDataPoints").removeAttr("disabled");
+					}
+					window.clearInterval(intervalId);
+				}
+			};
+
+			$("#startDataFeed").click(function () {
+				toggleFeed(true);
+			});
+
+			$("#addDataPoints").igButton({ labelText: $("#addDataPoints").val() });
+			$("#startDataFeed").igButton({ labelText: $("#startDataFeed").val() });
+
+			$("#volumeSlider").slider({
+				slide: function (event, ui) {
+					$("#volumeText").text(ui.value.toString());
+				},
+				min: 100,
+				max: 50000,
+				value: 5000,
+				step: 100
+			});
+
+			$("#intervalSlider").slider({
+				slide: function (event, ui) {
+					$("#intervalText").text(ui.value.toString());
+					toggleFeed(false);
+					toggleFeed(false);
+				},
+				min: 10,
+				max: 1000,
+				value: 10,
+				step: 10
+			});
+
+			doUpdate = function () {
+				if (Math.random() > .5) {
+					curr += Math.random() * 2.0;
+				} else {
+					curr -= Math.random() * 2.0;
+				}
+				var newData = {
+					Label: i.toString(), Value: curr
+				};
+				i++;
+				currData.push(newData);
+				$("#chart").igDataChart("notifyInsertItem", currData, currData.length - 1, newData);
+				var oldItem = currData.shift();
+				$("#chart").igDataChart("notifyRemoveItem", currData, 0, oldItem);
+			};
+
+			window.setInterval(function () {
+				refreshesPerSecond = Math.round(refreshCount / 2);
+				refreshCount = 0;
+				var $fpsContainer = $("#refreshCount");
+				$fpsContainer.text(refreshesPerSecond);
+			}, 2000);
+
+
+		});
+
+	</script>
+
+</body>
+</html>

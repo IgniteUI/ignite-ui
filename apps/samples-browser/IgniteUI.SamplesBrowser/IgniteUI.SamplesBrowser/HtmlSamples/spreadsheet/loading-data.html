@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Import Data From Excel File</title>
+
+	<!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+
+	<!-- Ignite UI Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.loader.js" type="text/javascript"></script>
+
+	<style>
+        .ui-igspreadsheet .ui-menu-item {
+            white-space:nowrap;
+        }
+
+		#sampleContainer ol {
+			padding: 0px 0px 0px 15px;
+			margin: 0;
+		}
+
+         #sampleContainer ol li{
+			margin-bottom: 10px;
+		}
+
+        #sampleContainer ol li:last-of-type {
+			margin: 0;
+		}
+
+		#result {
+			display: none;
+			color: red;
+		}
+
+        .spreadsheet-sample-btn
+        {
+            position:relative;
+            max-width: 200px;
+            padding: 8px;
+            background: #fff;
+            color:#444;
+            text-align: center;
+            border-radius: 3px;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin:15px 15px 15px 0;
+            cursor:pointer;
+            border:1px solid #ccc;
+            overflow:hidden;
+        }
+
+        .spreadsheet-sample-btn:hover {
+            border-color:#09f;
+        }
+
+        #input {
+            top:0;
+            left:0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            overflow: hidden;
+            position: absolute;
+            z-index: 1;
+        }
+
+        .spreadsheet-sample-btn label {
+            cursor: pointer;
+            position:relative;
+        }
+
+	</style>
+</head>
+<body>
+
+	<div>
+		<ol>
+			<li>$$(Download_file) <a href="../../HtmlSamples/javascript-excel-library/report.xlsx" download>$$(Sample_file)</a></li>
+			<li>$$(Select_excel_file)</li>
+		</ol>
+        <div class="spreadsheet-sample-btn">
+            <input type="file" id="input" accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+            <span>
+                $$(Choose_file)
+            </span>
+        </div>
+		
+		<div id="result"></div>
+		<div id="spreadsheet"></div>
+	</div>
+	<script>
+		$.ig.loader({
+			scriptPath: "../../igniteui/js/",
+			cssPath: "../../igniteui/css/",
+			resources: "igSpreadsheet, igExcel.LoadSaveXlsx, igExcel.LoadSaveXls",
+			ready: function() {
+				$("#spreadsheet").igSpreadsheet({
+					height: "600",
+					width: "100%",
+					isFormulaBarVisible: true
+				});
+				//Check for Browser's - File API support
+				if (window.FileReader) {
+					$("#input").on("change", function () {
+						var excelFile,
+							fileReader = new FileReader();
+
+						$("#result").hide();
+
+						fileReader.onload = function (e) {
+							var buffer = new Uint8Array(fileReader.result);
+
+							$.ig.excel.Workbook.load(buffer, function () {
+								workbook = arguments[0];
+								setWorkbook();
+
+							}, function (error) {
+								$("#result").text("$$(Corrupted_file)");
+								$("#result").show(1000);
+							});
+						}
+
+						if (this.files.length > 0) {
+							excelFile = this.files[0];
+							if (excelFile.type === "application/vnd.ms-excel" || excelFile.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" || (excelFile.type === "" && (excelFile.name.endsWith("xls") || excelFile.name.endsWith("xlsx")))) {
+								fileReader.readAsArrayBuffer(excelFile);
+							} else {
+								$("#result").text("$$(Invalid_file)");
+								$("#result").show(1000);
+							}
+						}
+					})
+				} else {
+					$("#result").text("$$(File_APIs_not_supported)");
+					$("#result").show(1000);
+				}
+			}
+		});
+
+		function setWorkbook() {
+			if ($("#spreadsheet").igSpreadsheet !== undefined && workbook != null) {
+				//load specific workbook
+				$("#spreadsheet").igSpreadsheet("option", "workbook", workbook);
+			}
+		}
+	</script>
+</body>
+</html>

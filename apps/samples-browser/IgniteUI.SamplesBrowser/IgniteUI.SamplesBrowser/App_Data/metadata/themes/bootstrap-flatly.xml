@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Bootstrap Flatly</Title>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Using Ignite UI with Bootstrap" TopicName="using-ignite-ui-with-bootstrap"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Bootstrap Flatly</Title>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Bootstrap と Ignite UI の使用" TopicName="using-ignite-ui-with-bootstrap"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <Tags>Theming</Tags>
+</Sample>

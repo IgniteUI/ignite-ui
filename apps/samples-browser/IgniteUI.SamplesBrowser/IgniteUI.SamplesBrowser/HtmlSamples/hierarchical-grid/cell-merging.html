@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+  
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+</head>
+
+<body>
+    <br />
+  
+    <!-- Target element for the igHierarchicalGrid -->
+    <table id="grid1">
+    </table>
+ 
+    <!--Sample JSON Data-->
+    <script src="../../data-files/northwind.js"></script>
+
+    <script>
+
+        $(function () {
+            /*----------------- Instantiation -------------------------*/
+            createGrid();
+        });
+       
+
+        function createGrid() {
+            $( "#grid1" ).igHierarchicalGrid({
+                width: "100%",
+                autoCommit: true,
+                autoGenerateColumns: false,
+                dataSource: northwind,
+                responseDataKey: "results",
+                dataSourceType: "json",
+                autofitLastColumn: false,
+                columns: [
+                   { key: "EmployeeID", headerText: "$$(Northwind_Employees_EmployeeID)", dataType: "number", hidden:true },
+                   { key: "LastName", headerText: "$$(Northwind_Employees_FirstName)", dataType: "string", width: "15%" },
+                   { key: "FirstName", headerText: "$$(Northwind_Employees_LastName)", dataType: "string", width: "15%" },
+                   { key: "Title", headerText: "$$(Northwind_Employees_Title)", dataType: "string", width: "15%" },
+                   { key: "Address", headerText: "$$(Northwind_Employees_Address)", dataType: "string", width: "20%" },
+                   { key: "City", headerText: "$$(Northwind_Employees_City)", dataType: "string", width: "10%" },
+                   { key: "Region", headerText: "$$(Northwind_Employees_Region)", dataType: "string", width: "10%" },
+                   { key: "Country", headerText: "$$(Northwind_Employees_Country)", dataType: "string", width: "10%" }
+                ],
+                features: [
+                    {
+                        name: "Responsive",
+                        enableVerticalRendering: false,
+                        columnSettings: [
+                            {
+                                columnKey: "Title",
+                                classes: "ui-hidden-phone ui-hidden-tablet"
+                            },
+                            {
+                                columnKey: "Address",
+                                classes: "ui-hidden-phone"
+                            },
+                            {
+                                columnKey: "Region",
+                                classes: "ui-hidden-phone"
+                            }
+                        ]
+                    },
+                    {
+                        name: "CellMerging",
+                        inherit: true,
+                        initialState: "merged"
+                    },
+                    {
+                        name: "Sorting",
+                        type: "local",
+                        inherit: true,
+                        applySortedColumnCss: false
+                    }
+                ],
+                childrenDataProperty: "Orders",
+                autoGenerateLayouts: false,
+                columnLayouts: [
+                    {
+                        key: "Orders",
+                        autoCommit: true,
+                        responseDataKey: "results",
+                        autoGenerateColumns: false,
+                        autofitLastColumn: false,
+                        primaryKey: "OrderID",
+                        width: "100%",
+                        columns: [
+                            { key: "OrderID", headerText: "$$(Northwind_Orders_OrderID)", dataType: "number", width: "10%", hidden:true },
+                            { key: "Freight", headerText: "$$(Northwind_Orders_Freight)", dataType: "string", width: "15%" },
+                            { key: "ShipName", headerText: "$$(Northwind_Orders_ShipName)", dataType: "string", width: "20%" },
+                            { key: "ShipAddress", headerText: "$$(Northwind_Orders_ShipAddress)", dataType: "string", width: "25%" },
+                            { key: "ShipCity", headerText: "$$(Northwind_Orders_ShipCity)", dataType: "string", width: "20%" },
+                            { key: "ShipCountry", headerText: "$$(Northwind_Orders_ShipCountry)", dataType: "string", width: "20%" }
+                        ],
+                        features: [
+                            {
+                                name: "Responsive",
+                                enableVerticalRendering: false,
+                                columnSettings: [
+                                    {
+                                        columnKey: "ShipAddress",
+                                        classes: "ui-hidden-phone"
+                                    },
+                                    {
+                                        columnKey: "ShipCity",
+                                        classes: "ui-hidden-phone"
+                                    }
+                                ]
+                            },
+                            {
+                                name: "Paging",
+                                pageSize: 10
+                            },
+                            {
+                                name: "Sorting",
+                                type: "local",
+                                applySortedColumnCss: false,
+                                columnSettings: [
+                                    {
+                                        columnKey: "ShipCountry",
+                                        allowSorting: true,
+                                        currentSortDirection: "ascending"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            });
+        }
+    </script>
+</body>
+</html>

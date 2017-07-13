@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Animations</Title>
+    <Description>This sample demonstrates animated transitions between different sets of settings in the the igBulletGraph control.</Description>
+<ShortDescription>This sample demonstrates animated transitions between different sets of settings in the the igBulletGraph control.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>アニメーション</Title>
+    <Description>このサンプルでは、igBulletGraph コントロールの設定の間のアニメーション化されたトランジションを紹介します。</Description>
+<ShortDescription>このサンプルでは、igBulletGraph コントロールの設定の間のアニメーション化されたトランジションを紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Animation</Tags>
+  <ApiLinks>
+    <ApiLink Text="ranges" LinkUrl="ui.igbulletgraph#options:ranges" />
+    <ApiLink Text="transitionDuration" LinkUrl="ui.igbulletgraph#options:transitionDuration" />
+  </ApiLinks>
+</Sample>

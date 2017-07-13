@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Tree Grid</Name>
+    <SampleStrings>
+      <LocalizedSampleString Key="employeeID" Value="Employee ID"/>
+      <LocalizedSampleString Key="first_name" Value="First Name"/>
+      <LocalizedSampleString Key="last_name" Value="Last Name"/>
+      <LocalizedSampleString Key="title" Value="Title"/>
+      <LocalizedSampleString Key="reports_to" Value="Reports To"/>
+      <LocalizedSampleString Key="number" Value="Number"/>
+      <LocalizedSampleString Key="name" Value="Name"/>
+      <LocalizedSampleString Key="balance" Value="Balance"/>
+      <LocalizedSampleString Key="date_modified" Value="Date Modified"/>
+      <LocalizedSampleString Key="type" Value="Type"/>
+      <LocalizedSampleString Key="size" Value="Size in KB"/>
+      <LocalizedSampleString Key="picture" Value="Picture"/>
+      <LocalizedSampleString Key="hire_date" Value="Hire Date"/>
+      <LocalizedSampleString Key="position" Value="Position"/>
+      <LocalizedSampleString Key="annual_salary" Value="Annual Salary"/>
+      <LocalizedSampleString Key="edit_employee" Value="Edit Employee"/>
+      <LocalizedSampleString Key="save_employee" Value="Save Employee"/>
+      <LocalizedSampleString Key="choose_manager" Value="Choose manager..."/>
+      <LocalizedSampleString Key="organizational_chart" Value="Organizational Chart" />
+      <LocalizedSampleString Key="cancel" Value="Cancel" />
+      <LocalizedSampleString Key="flat_data_source" Value="Flat Data Source"/>
+      <LocalizedSampleString Key="hierarchical_data_source" Value="Hierarchical Data Source"/>
+      <LocalizedSampleString Key="paging_with_contextRowMode_parent" Value="Paging with contextRowMode: parent"/>
+      <LocalizedSampleString Key="paging_with_contextRowMode_breadcrumb" Value="Paging with contextRowMode: breadcrumb"/>
+      <LocalizedSampleString Key="id" Value="ID"/>
+      <LocalizedSampleString Key="tasks" Value="Tasks"/>
+      <LocalizedSampleString Key="start" Value="Start"/>
+      <LocalizedSampleString Key="finish" Value="Finish"/>
+      <LocalizedSampleString Key="duration" Value="Duration"/>
+      <LocalizedSampleString Key="progress" Value="Progress"/>
+      <LocalizedSampleString Key="Northwind_Employees_EmployeeID" Value="Employee ID"/>
+      <LocalizedSampleString Key="Northwind_Employees_FirstName" Value="First Name"/>
+      <LocalizedSampleString Key="Northwind_Employees_LastName" Value="Last Name"/>
+      <LocalizedSampleString Key="Northwind_Employees_Title" Value="Title"/>
+      <LocalizedSampleString Key="Northwind_Employees_Address" Value="Address"/>
+      <LocalizedSampleString Key="Northwind_Employees_City" Value="City"/>
+      <LocalizedSampleString Key="Northwind_Employees_Region" Value="Region"/>
+      <LocalizedSampleString Key="Northwind_Employees_Country" Value="Country"/>
+      <LocalizedSampleString Key="Northwind_Employees_Image" Value="Image"/>
+      <LocalizedSampleString Key="Northwind_Employees_Name" Value="Name"/>
+      <LocalizedSampleString Key="Northwind_Employees_Age" Value="Age"/>
+      <LocalizedSampleString Key="Northwind_Employees_Phone" Value="Phone"/>
+      <LocalizedSampleString Key="Northwind_Employees_Email" Value="Email"/>
+      <LocalizedSampleString Key="Northwind_Employees_PostalCode" Value="Postal Code"/>
+      <LocalizedSampleString Key="Northwind_Employees_BirthDate" Value="Birth Date"/>
+      <LocalizedSampleString Key="Northwind_Employees_Languages" Value="Languages"/>
+      <LocalizedSampleString Key="Northwind_Employees_Notes" Value="Notes"/>
+      <LocalizedSampleString Key="Employees_HireDate" Value="Hire Date"/>
+      <LocalizedSampleString Key="Export_FlatDS_Button" Value="Export Flat Data"/>
+      <LocalizedSampleString Key="Export_HierarchicalDS_Button" Value="Export Hierarchical Data"/>
+			<LocalizedSampleString Key="Updating_SaveChanges" Value="Save Changes"/>
+			<LocalizedSampleString Key="Updating_Undo" Value="Undo"/>
+			<LocalizedSampleString Key="Updating_Redo" Value="Redo"/>
+    </SampleStrings>
+    <ShortDescription>The igTreeGrid control represents data in a hierarchical grid view and it is designed to handle large amount of data.The main difference with igHierarchicalGrid control is that the igTreeGrid control has one columns collection for all the hierarchical layouts. </ShortDescription>
+    <Description>The igTreeGrid control represents data in a hierarchical grid view and it is designed to handle large amount of data.The main difference with igHierarchicalGrid control is that the igTreeGrid control has one columns collection for all the hierarchical layouts. </Description>
+    <PageKeywords>igTreeGrid</PageKeywords>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>Tree Grid</Name>
+    <SampleStrings>
+      <LocalizedSampleString Key="employeeID" Value="従業員 ID"/>
+      <LocalizedSampleString Key="first_name" Value="名前"/>
+      <LocalizedSampleString Key="last_name" Value="名字"/>
+      <LocalizedSampleString Key="title" Value="役職"/>
+      <LocalizedSampleString Key="reports_to" Value="上司"/>
+      <LocalizedSampleString Key="number" Value="番号"/>
+      <LocalizedSampleString Key="name" Value="名前"/>
+      <LocalizedSampleString Key="balance" Value="残高"/>
+      <LocalizedSampleString Key="date_modified" Value="変更日時"/>
+      <LocalizedSampleString Key="type" Value="タイプ"/>
+      <LocalizedSampleString Key="size" Value="サイズ (KB)"/>
+      <LocalizedSampleString Key="picture" Value="写真"/>
+      <LocalizedSampleString Key="hire_date" Value="雇用日"/>
+      <LocalizedSampleString Key="position" Value="位置"/>
+      <LocalizedSampleString Key="annual_salary" Value="給与"/>
+      <LocalizedSampleString Key="edit_employee" Value="社員を編集"/>
+      <LocalizedSampleString Key="save_employee" Value="社員を保存"/>
+      <LocalizedSampleString Key="choose_manager" Value="上司を選択"/>
+      <LocalizedSampleString Key="organizational_chart" Value="組織図" />
+      <LocalizedSampleString Key="flat_data_source" Value="フラット データ ソース"/>
+      <LocalizedSampleString Key="cancel" Value="キャンセル" />
+      <LocalizedSampleString Key="hierarchical_data_source" Value="階層データ ソース"/>
+      <LocalizedSampleString Key="paging_with_contextRowMode_parent" Value="contextRowMode: parent のページング機能"/>
+      <LocalizedSampleString Key="paging_with_contextRowMode_breadcrumb" Value="contextRowMode: breadcrumb のページング機能"/>
+      <LocalizedSampleString Key="id" Value="ID"/>
+      <LocalizedSampleString Key="tasks" Value="タスク"/>
+      <LocalizedSampleString Key="start" Value="開始日付"/>
+      <LocalizedSampleString Key="finish" Value="終了日付"/>
+      <LocalizedSampleString Key="duration" Value="期間"/>
+      <LocalizedSampleString Key="progress" Value="進行状況"/>
+      <LocalizedSampleString Key="Northwind_Employees_EmployeeID" Value="社員 ID"/>
+      <LocalizedSampleString Key="Northwind_Employees_FirstName" Value="名前"/>
+      <LocalizedSampleString Key="Northwind_Employees_LastName" Value="名字"/>
+      <LocalizedSampleString Key="Northwind_Employees_Title" Value="役職"/>
+      <LocalizedSampleString Key="Northwind_Employees_Address" Value="住所"/>
+      <LocalizedSampleString Key="Northwind_Employees_City" Value="市"/>
+      <LocalizedSampleString Key="Northwind_Employees_Region" Value="州"/>
+      <LocalizedSampleString Key="Northwind_Employees_Country" Value="国名"/>
+      <LocalizedSampleString Key="Northwind_Employees_Image" Value="画像"/>
+      <LocalizedSampleString Key="Northwind_Employees_Name" Value="名前"/>
+      <LocalizedSampleString Key="Northwind_Employees_Age" Value="年齢"/>
+      <LocalizedSampleString Key="Northwind_Employees_Phone" Value="電話"/>
+      <LocalizedSampleString Key="Northwind_Employees_Email" Value="メール"/>
+      <LocalizedSampleString Key="Northwind_Employees_PostalCode" Value="郵便番号"/>
+      <LocalizedSampleString Key="Northwind_Employees_BirthDate" Value="生年月日"/>
+      <LocalizedSampleString Key="Northwind_Employees_Languages" Value="言語"/>
+      <LocalizedSampleString Key="Northwind_Employees_Notes" Value="メモ"/>
+      <LocalizedSampleString Key="Employees_HireDate" Value="雇用日"/>
+      <LocalizedSampleString Key="Export_FlatDS_Button" Value="フラット データのエクスポート"/>
+      <LocalizedSampleString Key="Export_HierarchicalDS_Button" Value="階層データのエクスポート"/>
+			<LocalizedSampleString Key="Updating_SaveChanges" Value="変更の保存"/>
+			<LocalizedSampleString Key="Updating_Undo" Value="元に戻す"/>
+			<LocalizedSampleString Key="Updating_Redo" Value="やり直し"/>
+    </SampleStrings>
+    <ShortDescription>igTreeGrid コントロールはデータを階層グリッド ビューで表示し、データを大量に処理できます。igHierarchicalGrid コントロールと異なり、igTreeGrid コントロールですべての階層レイアウトは 1 つの列コレクションを使用します。 </ShortDescription>
+    <Description>igTreeGrid コントロールはデータを階層グリッド ビューで表示し、データを大量に処理できます。igHierarchicalGrid コントロールと異なり、igTreeGrid コントロールですべての階層レイアウトは 1 つの列コレクションを使用します。 </Description>
+    <PageKeywords>igTreeGrid</PageKeywords>
+  </LocalizedContent>
+  <ClientApiUrl>ui.igTreeGrid</ClientApiUrl>
+  <HelpPageName>igtreegrid-overview</HelpPageName>
+  <ForumNumber>499</ForumNumber>
+  <IconImage>jquery-treegrid-logo.png</IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <TOC>
+    <Sample>balance-sheet</Sample>
+    <Sample>load-on-demand</Sample>
+    <Sample>updating</Sample>
+    <Sample>remote-features</Sample>
+    <Sample>paging</Sample>
+    <Sample>export-to-excel</Sample>
+    <Sample>typescript</Sample>
+    <Sample>editing-knockout</Sample>
+    <Sample>angular</Sample>
+  </TOC>
+</Component>

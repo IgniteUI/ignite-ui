@@ -1,0 +1,88 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.31101.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{E875B0EE-F309-4EAD-BD0A-108C6C6610B4}"
+	ProjectSection(SolutionItems) = preProject
+		.nuget\NuGet.Config = .nuget\NuGet.Config
+		.nuget\NuGet.exe = .nuget\NuGet.exe
+		.nuget\NuGet.targets = .nuget\NuGet.targets
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.SamplesBrowser", "IgniteUI.SamplesBrowser\Infragistics.IgniteUI.SamplesBrowser.csproj", "{A62A2A2F-BBB8-4378-96B2-0D855F6F7944}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.SamplesBrowser.UnitTests", "IgniteUI.SamplesBrowser.Tests\Infragistics.IgniteUI.SamplesBrowser.UnitTests.csproj", "{D16830F6-EC62-450F-9546-0B2B2666B659}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.SamplesBrowser.Shared", "Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj", "{59A5008F-7FE3-4D28-A350-862E72F6FF90}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests", "Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests\Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests.csproj", "{8721DA68-16E5-4CF2-9C8B-130B16042925}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.IgniteUI.SamplesBrowser.Indexer", "Infragistics.IgniteUI.SamplesBrowser.Indexer\Infragistics.IgniteUI.SamplesBrowser.Indexer.csproj", "{CC2A2B29-9D53-4B18-A2A7-3E67E77356E2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{30D8D8CF-F30A-477E-9809-414F2AD20641}"
+	ProjectSection(SolutionItems) = preProject
+		lib\LinqToTwitter.dll = lib\LinqToTwitter.dll
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solr", "Solr", "{A1B087A8-A8A2-4985-B5CC-DBC6F47A806A}"
+	ProjectSection(SolutionItems) = preProject
+		lib\Solr\Microsoft.Practices.ServiceLocation.dll = lib\Solr\Microsoft.Practices.ServiceLocation.dll
+		lib\Solr\SolrNet.dll = lib\Solr\SolrNet.dll
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 6
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://tfs3.infragistics.local:8080/tfs/engineering
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = IgniteUI.SamplesBrowser\\Infragistics.IgniteUI.SamplesBrowser.csproj
+		SccProjectName1 = IgniteUI.SamplesBrowser
+		SccLocalPath1 = IgniteUI.SamplesBrowser
+		SccProjectUniqueName2 = Infragistics.IgniteUI.SamplesBrowser.Shared\\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj
+		SccProjectName2 = Infragistics.IgniteUI.SamplesBrowser.Shared
+		SccLocalPath2 = Infragistics.IgniteUI.SamplesBrowser.Shared
+		SccProjectUniqueName3 = IgniteUI.SamplesBrowser.Tests\\Infragistics.IgniteUI.SamplesBrowser.UnitTests.csproj
+		SccProjectName3 = IgniteUI.SamplesBrowser.Tests
+		SccLocalPath3 = IgniteUI.SamplesBrowser.Tests
+		SccProjectUniqueName4 = Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests\\Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests.csproj
+		SccProjectName4 = Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests
+		SccLocalPath4 = Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests
+		SccProjectUniqueName5 = Infragistics.IgniteUI.SamplesBrowser.Indexer\\Infragistics.IgniteUI.SamplesBrowser.Indexer.csproj
+		SccProjectName5 = Infragistics.IgniteUI.SamplesBrowser.Indexer
+		SccLocalPath5 = Infragistics.IgniteUI.SamplesBrowser.Indexer
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A62A2A2F-BBB8-4378-96B2-0D855F6F7944}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A62A2A2F-BBB8-4378-96B2-0D855F6F7944}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A62A2A2F-BBB8-4378-96B2-0D855F6F7944}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{A62A2A2F-BBB8-4378-96B2-0D855F6F7944}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{D16830F6-EC62-450F-9546-0B2B2666B659}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D16830F6-EC62-450F-9546-0B2B2666B659}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D16830F6-EC62-450F-9546-0B2B2666B659}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D16830F6-EC62-450F-9546-0B2B2666B659}.Release|Any CPU.Build.0 = Release|Any CPU
+		{59A5008F-7FE3-4D28-A350-862E72F6FF90}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{59A5008F-7FE3-4D28-A350-862E72F6FF90}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{59A5008F-7FE3-4D28-A350-862E72F6FF90}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{59A5008F-7FE3-4D28-A350-862E72F6FF90}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8721DA68-16E5-4CF2-9C8B-130B16042925}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8721DA68-16E5-4CF2-9C8B-130B16042925}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8721DA68-16E5-4CF2-9C8B-130B16042925}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8721DA68-16E5-4CF2-9C8B-130B16042925}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CC2A2B29-9D53-4B18-A2A7-3E67E77356E2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC2A2B29-9D53-4B18-A2A7-3E67E77356E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CC2A2B29-9D53-4B18-A2A7-3E67E77356E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CC2A2B29-9D53-4B18-A2A7-3E67E77356E2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A1B087A8-A8A2-4985-B5CC-DBC6F47A806A} = {30D8D8CF-F30A-477E-9809-414F2AD20641}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Bars and Columns</Title>
+    <Description>This sample shows Bar and Column Series of our jQuery Chart control.</Description>
+<ShortDescription>This sample shows Bar and Column Series of our jQuery Chart control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
+      <HelpTopic Title="Configurable Visual Elements (igDataChart)" TopicName="igdatachart-visual-elements" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>棒と柱</Title>
+    <Description>このサンプルでは、jQuery チャート コントロールの棒および柱状シリーズを紹介します。</Description>
+<ShortDescription>このサンプルでは、jQuery チャート コントロールの棒および柱状シリーズを紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
+      <HelpTopic Title="構成可能な視覚要素 (igDataChart)" TopicName="igdatachart-visual-elements" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Charting</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igDataChart#options:series.type" />
+  </ApiLinks>
+</Sample>

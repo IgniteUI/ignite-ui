@@ -1,0 +1,55 @@
+﻿@using Infragistics.Web.Mvc
+@using IgniteUI.SamplesBrowser.Models.Northwind
+@using System.Data
+@model Infragistics.Web.Mvc.TreeGridModel
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+<!-- Ignite UI Required Combined CSS Files -->
+   <link href="@Url.Content("~/igniteui/css/themes/infragistics/infragistics.theme.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/modules/infragistics.ui.treegrid.css")" rel="stylesheet" />
+
+    <script src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+   
+    
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+    <script src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>
+
+</head>
+<body>
+    @(Html.Infragistics().TreeGrid<IgniteUI.SamplesBrowser.Models.EmployeeData>()
+        .DataSourceUrl(Url.Action("GetTreeData"))
+        .Width("100%")
+        .Height("600px")
+        .ID("TreeGrid")
+        .AutoGenerateColumns(false)
+        .Columns(column =>
+        {
+            column.For(x => x.ID).HeaderText("ID").DataType("number").Width("25%");
+            column.For(x => x.FirstName).HeaderText("$$(Northwind_Employees_FirstName)").DataType("string").Width("10%");
+            column.For(x => x.LastName).HeaderText("$$(Northwind_Employees_LastName)").DataType("string").Width("10%");
+            column.For(x => x.Email).HeaderText("$$(Northwind_Employees_Email)").DataType("string").Width("25%");
+            column.For(x => x.Title).HeaderText("$$(Northwind_Employees_Title)").DataType("string").Width("20%");
+            column.For(x => x.HireDate).HeaderText("$$(Employees_HireDate)").DataType("date").Width("10%");
+
+        })
+        .PrimaryKey("ID")
+        .ChildDataKey("Employees")
+        .Features(features =>
+        {
+            features.Paging().Type(OpType.Remote).Mode(TreeGridPagingMode.RootLevelOnly).PageSize(3);
+            features.Filtering().Type(OpType.Remote).DisplayMode(TreeGridFilteringDisplayMode.ShowWithAncestors);
+            features.Sorting().Type(OpType.Remote);
+        })
+        .DataBind()
+        .Render()
+    )
+</body>
+</html>

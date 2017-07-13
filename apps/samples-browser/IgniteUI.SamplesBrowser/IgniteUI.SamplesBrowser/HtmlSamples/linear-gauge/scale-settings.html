@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!-- Used to style the API Viewer and Explorer UI -->
+    <link href="../../css/apiviewer.css" rel="stylesheet" type="text/css" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files --> 
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+   
+    <div style="min-height:50px" >
+        <h3>$$(NutritionTitle)</h3>
+    </div>
+    <br />
+    <div >
+        <div style="width:30%"   >
+            $$(NutritionFat)
+        </div>
+        <div style="width:70%" id="lineargauge1">
+        </div>
+    </div>
+    <br />
+    <div>
+        <div style="width:30%">
+           $$(NutritionCarbohydrates)
+        </div>
+        <div style="width:70%"  id="lineargauge2">
+        </div>
+    </div>
+    <br /> 
+    <div>
+        <div style="width:30%"  >
+            $$(NutritionProtein)
+        </div>
+        <div style="width:70%" id="lineargauge3">
+        </div>
+    </div>
+    <br />
+    $$(NutritionDescription)
+     
+
+    <script type="text/javascript">
+        $(function () {
+            var $linearGauge = $("#lineargauge1");
+
+            $linearGauge.igLinearGauge({
+                width: '100%',
+                height: '80px', 
+                ranges: [
+                    {
+                        brush: '#FDB881',
+                        name: 'bad',
+                        startValue: 0,
+                        endValue: 20
+                    },
+                    {
+                        brush: '#F18B36',
+                        name: 'acceptable',
+                        startValue: 20,
+                        endValue: 35
+                    },
+                    {
+                        brush: '#D2660D',
+                        name: 'good',
+                        startValue: 35,
+                        endValue: 100
+                    }
+                ], 
+                value: 40, 
+                needleStrokeThickness: 2,
+                formatLabel: function (evt, ui) {
+                    ui.label += "%";
+                }
+            });
+
+            var $linearGauge2 = $("#lineargauge2");
+
+            $linearGauge2.igLinearGauge({
+                width: '100%',
+                height: '80px', 
+                ranges: [
+                    {
+                        brush: '#ABD652',
+                        name: 'bad',
+                        startValue: 0,
+                        endValue: 45
+                    },
+                    {
+                        brush: '#739F19',
+                        name: 'acceptable',
+                        startValue: 45,
+                        endValue: 65
+                    },
+                    {
+                        brush: '#527211',
+                        name: 'good',
+                        startValue: 65,
+                        endValue: 100
+                    }
+                ], 
+                value: 35,
+                labelExtent: 0.76,
+                tickStartExtent: 0.5,
+                minorTickEndExtent: 0.54,
+                minorTickStartExtent: 0.65,
+                needleStrokeThickness: 2,
+                formatLabel: function (evt, ui) {
+                    ui.label += "%";
+                }
+            });
+
+
+          
+
+            var $linearGauge3 = $("#lineargauge3");
+
+            $linearGauge3.igLinearGauge({
+                width: '100%',
+                height: '80px', 
+                ranges: [
+                    { 
+                        name: 'bad',
+                        startValue: 0,
+                        endValue: 10
+                    },
+                    { 
+                        name: 'acceptable',
+                        startValue: 10,
+                        endValue: 35
+                    },
+                    { 
+                        name: 'good',
+                        startValue: 35,
+                        endValue: 100
+                    }
+                ], 
+                value: 25,
+                labelExtent: 0.76,
+                tickBrush: '#F79646',
+                minorTickBrush: '#F79646',
+                fontBrush: '#11719A',
+                ticksPreTerminal: 10, 
+                ticksPostInitial: 10, 
+                labelsPostInitial: 20, 
+                labelsPreTerminal: 20, 
+                formatLabel: function (evt, ui) {
+                    ui.label = ui.value + "%";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

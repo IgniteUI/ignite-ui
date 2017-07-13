@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8">
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <style>
+        h3 {
+            font-size:20px;
+            margin-bottom:20px;
+        }
+        .group-fields {
+            margin-bottom: 10px;
+        }
+        .group-fields label {
+            display: block;
+            line-height:18px;
+        }
+        .group-fields .inline {
+            display:inline;
+        }
+        .group-fields .ui-igcheckbox-normal {
+            margin-right: 5px;
+            float: left;
+        }
+        .group-fields .ui-igedit-container {
+            width: 250px;
+        }
+        @media screen and (min-width:360px) {
+            .group-fields .ui-igedit-container {
+                width: 300px;
+            }
+        }
+    </style>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+     </head>
+<body>
+    <h3>$$(ultimate)</h3>
+    <form>
+        <div class="group-fields">
+            <label for="firstName">$$(enter_first_name)</label>
+            <input id="firstName" />
+        </div>
+		<div class="group-fields">
+			<label for="lastName">$$(enter_last_name)</label>
+			<input id="lastName" />
+		</div>
+		<div class="group-fields">
+			<label for="email">$$(email)</label>
+			<input id="email" />
+		</div>
+        <div class="group-fields">
+            <label for="password">$$(textEd_enter_password)</label>
+            <input id="password" />
+        </div>
+        <div class="group-fields">
+            <label for="note">$$(note)</label>
+            <div id="note"></div>
+        </div>
+        <div class="group-fields">
+            <input id="readonly" />
+            <label for="readonly" id="lock" class="inline">$$(lock)</label>
+        </div>
+        <input id="btn" type="button" value="$$(clear)" />
+    </form>
+
+    <script>
+        $(function () {
+        	$("#firstName").igTextEditor({
+        		placeHolder: "$$(name_placeholder)",
+        	});
+        	$("#lastName").igTextEditor({
+        		placeHolder: "$$(family_placeholder)",
+        	});
+
+            $("#email").igTextEditor({
+            	placeHolder: "$$(john_email)",
+            	validatorOptions: {
+            		email: true
+            	}
+            });
+
+            $("#password").igTextEditor({
+            	textMode: "password",
+            	placeHolder: "$$(password_placeholder)"
+            });
+
+            $("#note").igTextEditor({
+                textMode: "multiline",
+                height: 100,
+                visibleItemsCount: 5
+            });
+
+            $('#readonly').igCheckboxEditor({
+                valueChanged: function (evt, ui) {
+                    if (ui.newState == true) {
+                        $("#note").igTextEditor("option", "readOnly", true);
+                    }
+                    else {
+                        $("#note").igTextEditor("option", "readOnly", false);
+                    }
+
+                }
+            });
+            $('#lock').igNotifier({
+                direction: "top",
+                showOn: "mouseenter",
+                state: "info",
+                showIcon: true,
+                messages: {
+                    info: "$$(info_message)"
+                }
+            });
+
+            $("#btn").click(function () {
+                $("#firstName").igTextEditor("option", "value", "");
+                $("#lastName").igTextEditor("option", "value", "");
+                $("#email").igTextEditor("option", "value", "");
+                $("#password").igTextEditor("option", "value", "");
+                $("#note").igTextEditor("option", "value", "");
+                $("#readonly").igCheckboxEditor("option", "checked", false);
+
+                $("#note").igTextEditor("option", "disabled", false);
+                $("#note").igTextEditor("option", "readOnly", false);
+            });
+        });
+    </script>
+
+</body>
+
+</html>

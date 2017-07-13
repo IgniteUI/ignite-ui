@@ -1,0 +1,36 @@
+﻿import { Component, NgModule } from '@angular/core';
+import { IgUploadComponent } from "igniteui-angular2";
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+
+@Component({
+selector: 'my-app',
+template: `<ig-upload id="upload1" (onError)="showAlert($event)" [(options)]='uploadOptions'></ig-upload>
+			<div id="error-message" style="color: #FF0000; font-weight: bold;"></div>`
+})
+
+export class AppComponent {
+    private uploadOptions: IgUpload;
+    constructor() {
+        this.uploadOptions = { 
+            mode: 'single',
+            autostartupload: true,
+            progressUrl: "../../IGUploadStatusHandler.ashx",
+            controlId: "serverID1"
+        }
+	}
+	showAlert($event) {
+		jQuery("#error-message").html($event.ui.errorMessage).stop(true, true).fadeIn(500).delay(3000).fadeOut(500);
+	}
+}
+
+@NgModule({
+    imports: [BrowserModule],
+    declarations: [AppComponent, IgUploadComponent],
+    bootstrap: [AppComponent]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);

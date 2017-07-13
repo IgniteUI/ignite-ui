@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>  
+  <LocalizedContent Language="en">
+    <Title>ADOMD.NET</Title>
+    <ShortDescription>This sample demonstrates using the ADOMD.NET remote provider with the igPivotGrid.</ShortDescription>
+    <Description>All requests are proxied through the server application to avoid cross-domain problems. In addition, the data is translated to JSON, reducing the size of the response. NOTE: This sample requires an internet connection to access the OLAP data.</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ADOMD.NET</Title>
+    <ShortDescription>このサンプルは、igPivotGrid コントロールで ADOMD.NET リモート データ プロバイダーを使用する方法を紹介します。</ShortDescription>
+    <Description>すべての要求は、クロス ドメインの問題を防止するためにサーバー アプリケーションを介してプロキシーされます。また、応答サイズを小さくするために、データが JSON に変換されます。注: このサンプルは、 OLAP データをアクセスするために、インターネット接続が必要です。</Description>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <MinSampleSize>Desktop</MinSampleSize>
+  <Tags>Data Binding</Tags>
+  <ApiLinks>
+    <ApiLink Text="ig.OlapXmlaDataSource" LinkUrl="ig.OlapXmlaDataSource" />
+  </ApiLinks>
+</Sample>

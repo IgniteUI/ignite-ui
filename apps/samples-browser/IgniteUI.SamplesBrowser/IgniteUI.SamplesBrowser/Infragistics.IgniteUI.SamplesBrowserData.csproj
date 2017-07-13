@@ -1,0 +1,467 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <!--<ProjectGuid>{A62A2A2F-BBB8-4378-96B2-0D855F6F7944}</ProjectGuid>
+    <ProjectTypeGuids>{E3E379DF-F4C6-4180-9B81-6769533ABE47};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>-->
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>IgniteUI.SamplesBrowser</RootNamespace>
+    <AssemblyName>Infragistics.IgniteUI.SamplesBrowserData</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <ProjectGuid>{A62A2A2F-BBB8-4378-96B2-0D855F6F7944}</ProjectGuid>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime">
+      <HintPath>..\packages\WebGrease.1.1.0\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper">
+      <HintPath>..\packages\AutoMapper.2.2.0\lib\net40\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=4.4.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.5.0.0\lib\net40\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="HtmlAgilityPack">
+      <HintPath>..\packages\HtmlAgilityPack.1.4.6\lib\Net40\HtmlAgilityPack.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics.Web.Mvc, Version=4.14.1.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\Windows\Microsoft.NET\assembly\GAC_MSIL\Infragistics.Web.Mvc\v4.0_3.14.1.1__7dd5c3163f2cd0cb\Infragistics.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics.Web.Mvc.Mobile, Version=3.14.1.1, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\Windows\Microsoft.NET\assembly\GAC_MSIL\Infragistics.Web.Mvc.Mobile\v4.0_3.14.1.1__7dd5c3163f2cd0cb\Infragistics.Web.Mvc.Mobile.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Data.Edm, Version=5.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Data.Edm.5.2.0-rc1\lib\net40\Microsoft.Data.Edm.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.OData, Version=5.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Data.OData.5.2.0-rc1\lib\net40\Microsoft.Data.OData.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Newtonsoft.Json.4.5.11\lib\net40\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Spatial, Version=5.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\System.Spatial.5.2.0-rc1\lib\net40\System.Spatial.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Http.OData">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.OData.0.3.0-rc\lib\net40\System.Web.Http.OData.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\System.Web.Optimization.1.0.0.1\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Net.Http.2.0.20710.0\lib\net40\System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.4.0.20710.0\lib\net40\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Net.Http.2.0.20710.0\lib\net40\System.Net.Http.WebRequest.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.4.0.20710.0\lib\net40\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.4.0.20710.0\lib\net40\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.4.0.40804.0\lib\net40\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.2.0.20710.0\lib\net40\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="WebGrease">
+      <HintPath>..\packages\WebGrease.1.1.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Application\Model\AppUrlHelper.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\Config.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\ExceptionText.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\FileSystemHelper.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\JsonpFormatter.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\Metadata\ComponentMetadata.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\Metadata\EntityMetadataBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\Metadata\HelpTopicMetadata.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\Metadata\IndexMetadata.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\Metadata\JsMetadata.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\Metadata\MetadataFactory.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\Metadata\SampleMetadata.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\Metadata\VideoMetadata.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\Metadata\XmlMetadataBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\Metadata\XmlSchema.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\NavItem.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\NavItemType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\NavItemWithImage.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\ResourcesStrings.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\Model\SampleStatus.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="App_GlobalResources\Main.ja.designer.cs">
+      <DependentUpon>Main.ja.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="App_GlobalResources\Main1.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Main.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Start\BundleConfig.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="App_Start\FilterConfig.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="App_Start\RouteConfig.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="App_Start\UploadConfig.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controllers\DataController.cs" />
+    <Content Include="App_Data\sampledata\en\sql10\NORTHWND_log.LDF">
+      <DependentUpon>NORTHWND.MDF</DependentUpon>
+    </Content>
+    <Content Include="App_Data\sampledata\ja\sql10\NORTHWND-JA_log.LDF">
+      <DependentUpon>NORTHWND-JA.mdf</DependentUpon>
+    </Content>
+    <Content Include="App_Data\sampledata\ja\sql11\NORTHWND-JA_log.ldf">
+      <DependentUpon>NORTHWND-JA.mdf</DependentUpon>
+    </Content>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Application\Data\Northwind\Entities\CategoryEntity.cs" />
+    <Compile Include="Application\Data\Northwind\Entities\CustomerEntity.cs" />
+    <Compile Include="Application\Data\Northwind\Entities\EmployeeEntity.cs" />
+    <Compile Include="Application\Data\Northwind\Entities\InvoiceEntity.cs" />
+    <Compile Include="Models\Northwind\Category.cs" />
+    <Compile Include="Models\Northwind\Customer.cs" />
+    <Compile Include="Application\Data\Northwind\Mapping\CategoryMap.cs" />
+    <Compile Include="Application\Data\Northwind\Mapping\CustomerMap.cs" />
+    <Compile Include="Application\Data\Northwind\Mapping\EmployeeMap.cs" />
+    <Compile Include="Application\Data\Northwind\Mapping\InvoiceMap.cs" />
+    <Compile Include="Application\Data\Northwind\Mapping\OrderMap.cs" />
+    <Compile Include="Application\Data\Northwind\Mapping\OrderDetailMap.cs" />
+    <Compile Include="Application\Data\Northwind\Mapping\ProductMap.cs" />
+    <Compile Include="Application\Data\Northwind\Mapping\RegionMap.cs" />
+    <Compile Include="Application\Data\Northwind\Mapping\ShipperMap.cs" />
+    <Compile Include="Application\Data\Northwind\Mapping\SupplierMap.cs" />
+    <Compile Include="Application\Data\Northwind\Mapping\TerritoryMap.cs" />
+    <Compile Include="Application\Data\Northwind\NorthwindContext.cs" />
+    <Compile Include="Models\Northwind\Invoice.cs" />
+    <Compile Include="Models\Northwind\Order.cs" />
+    <Compile Include="Models\Repositories\IncludeChildren.cs" />
+    <Compile Include="Models\Repositories\IRepository.cs" />
+    <Compile Include="Models\Northwind\Employee.cs" />
+    <Compile Include="Models\Northwind\Product.cs" />
+    <Compile Include="Application\Data\Northwind\Entities\OrderEntity.cs" />
+    <Compile Include="Application\Data\Northwind\Entities\OrderDetailEntity.cs" />
+    <Compile Include="Application\Data\Northwind\Entities\ProductEntity.cs" />
+    <Compile Include="Application\Data\Northwind\Entities\RegionEntity.cs" />
+    <Compile Include="Models\Repositories\QueryableExtensionMethods.cs" />
+    <Compile Include="Models\Repositories\Repository.cs" />
+    <Compile Include="Models\Repositories\ItemRepository.cs" />
+    <Compile Include="Application\Data\Northwind\Entities\ShipperEntity.cs" />
+    <Compile Include="Application\Data\Northwind\Entities\SupplierEntity.cs" />
+    <Compile Include="Application\Data\Northwind\Entities\TerritoryEntity.cs" />
+    <Compile Include="Models\Repositories\RepositoryMapping.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Content Include="App_Data\sampledata\en\sql11\NORTHWND_log.ldf">
+      <DependentUpon>NORTHWND.MDF</DependentUpon>
+    </Content>
+    <Content Include="App_Data\sampledata\ja\sql10\NORTHWND-JA.mdf" />
+    <Content Include="App_Data\sampledata\en\sql10\NORTHWND.MDF" />
+    <Content Include="App_Data\sampledata\en\sql11\NORTHWND.MDF" />
+    <Content Include="App_Data\sampledata\ja\sql11\NORTHWND-JA.mdf" />
+    <Content Include="App_GlobalResources\Main.ja.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Main.ja.designer.cs</LastGenOutput>
+    </Content>
+    <Content Include="Global.asax" />
+    <Content Include="images\background_gradient.png" />
+    <Content Include="images\blue_arrow_temp.png" />
+    <Content Include="images\ctp.png" />
+    <Content Include="images\footer_rocket.png" />
+    <Content Include="images\helpnav\api.png" />
+    <Content Include="images\helpnav\environments.png" />
+    <Content Include="images\helpnav\forums.png" />
+    <Content Include="images\helpnav\help.png" />
+    <Content Include="images\helpnav\support.png" />
+    <Content Include="images\helptopic.png" />
+    <Content Include="images\ig-logo.png" />
+    <Content Include="images\ig.png" />
+    <Content Include="images\igniteui-logo.png" />
+    <Content Include="images\marketing\app-samples\healthcare-icon.jpg" />
+    <Content Include="images\marketing\app-samples\infragistics_finance.png" />
+    <Content Include="images\marketing\app-samples\infragistics_healthcare.png" />
+    <Content Include="images\marketing\app-samples\mobile-samples.png" />
+    <Content Include="images\marketing\components\jquery-mobile-inputs.png" />
+    <Content Include="images\marketing\components\jquery-bar-chart-logo.png" />
+    <Content Include="images\marketing\components\jquery-combo-box-logo.png" />
+    <Content Include="images\marketing\components\jquery-data-source-logo.png" />
+    <Content Include="images\marketing\components\jquery-date-picker-logo.png" />
+    <Content Include="images\marketing\components\jquery-dialog-window-logo.png" />
+    <Content Include="images\marketing\components\jquery-editors-logo.png" />
+    <Content Include="images\marketing\components\jquery-file-upload-logo.png" />
+    <Content Include="images\marketing\components\jquery-grid-logo.png" />
+    <Content Include="images\marketing\components\jquery-hierarchical-grid-logo.png" />
+    <Content Include="images\marketing\components\jquery-html-editor-logo.png" />
+    <Content Include="images\marketing\components\jquery-infragistics-documents-logo.png" />
+    <Content Include="images\marketing\components\jquery-infragistics-excel-logo.png" />
+    <Content Include="images\marketing\components\jquery-infragistics-word-logo.png" />
+    <Content Include="images\marketing\components\jquery-map.png" />
+    <Content Include="images\marketing\components\jquery-mobile-layout.png" />
+    <Content Include="images\marketing\components\jquery-mobile-List-View.png" />
+    <Content Include="images\marketing\components\jquery-mobile-rating.png" />
+    <Content Include="images\marketing\components\jquery-rating-logo.png" />
+    <Content Include="images\marketing\components\jquery-script-loader.png" />
+    <Content Include="images\marketing\components\jquery-template-engine.png" />
+    <Content Include="images\marketing\components\jquery-tree-logo.png" />
+    <Content Include="images\marketing\components\jquery-video-player-logo.png" />
+    <Content Include="images\marketing\components\jquery-mobile-nav.png" />
+    <Content Include="images\marketing\components\jquery-olap-data-source.png" />
+    <Content Include="images\marketing\components\jquery-pie-chart-logo.png" />
+    <Content Include="images\marketing\jquery-header-image.png" />
+    <Content Include="images\new.png" />
+    <Content Include="images\placeholder.png" />
+    <Content Include="images\phones\android.png" />
+    <Content Include="images\phones\ios.png" />
+    <Content Include="images\phones\thumbnails\android.png" />
+    <Content Include="images\phones\thumbnails\androiddark.png" />
+    <Content Include="images\phones\thumbnails\androidlight.png" />
+    <Content Include="images\phones\thumbnails\androidlightdark.png" />
+    <Content Include="images\phones\thumbnails\ios.png" />
+    <Content Include="images\phones\thumbnails\iphone.png" />
+    <Content Include="images\phones\thumbnails\wp7.png" />
+    <Content Include="images\phones\thumbnails\wp7dark.png" />
+    <Content Include="images\phones\thumbnails\wp7light.png" />
+    <Content Include="images\phones\wp7.png" />
+    <Content Include="images\samples\colors\black.png" />
+    <Content Include="images\samples\colors\blue.png" />
+    <Content Include="images\samples\colors\brown.png" />
+    <Content Include="images\samples\colors\green.png" />
+    <Content Include="images\samples\colors\orange.png" />
+    <Content Include="images\samples\colors\purple.png" />
+    <Content Include="images\samples\colors\red.png" />
+    <Content Include="images\samples\colors\white.png" />
+    <Content Include="images\samples\colors\yellow.png" />
+    <Content Include="images\samples\content.png" />
+    <Content Include="images\favicon.ico" />
+    <Content Include="images\samples\maps\World.png" />
+    <Content Include="images\samples\mobile-toggleswitch\bluetooth-off.png" />
+    <Content Include="images\samples\mobile-toggleswitch\bluetooth-on.png" />
+    <Content Include="images\samples\mobile-toggleswitch\gps-disabled.png" />
+    <Content Include="images\samples\mobile-toggleswitch\gps-enabled.png" />
+    <Content Include="images\samples\mobile-toggleswitch\wireless-disabled.png" />
+    <Content Include="images\samples\mobile-toggleswitch\wireless-enabled.png" />
+    <Content Include="images\samples\nw\categories\1.png" />
+    <Content Include="images\samples\nw\categories\2.png" />
+    <Content Include="images\samples\nw\categories\3.png" />
+    <Content Include="images\samples\nw\categories\4.png" />
+    <Content Include="images\samples\nw\categories\5.png" />
+    <Content Include="images\samples\nw\categories\6.png" />
+    <Content Include="images\samples\nw\categories\7.png" />
+    <Content Include="images\samples\nw\categories\8.png" />
+    <Content Include="images\samples\nw\categories\9.png" />
+    <Content Include="images\samples\nw\employees\1.png" />
+    <Content Include="images\samples\nw\employees\2.png" />
+    <Content Include="images\samples\nw\employees\3.png" />
+    <Content Include="images\samples\nw\employees\4.png" />
+    <Content Include="images\samples\nw\employees\5.png" />
+    <Content Include="images\samples\nw\employees\6.png" />
+    <Content Include="images\samples\nw\employees\7.png" />
+    <Content Include="images\samples\nw\employees\8.png" />
+    <Content Include="images\samples\nw\employees\9.png" />
+    <Content Include="images\samples\rating\ig-rating-basket.png" />
+    <Content Include="images\samples\rating\ig-rating-ghost.png" />
+    <Content Include="images\samples\rating\ig-rating.png" />
+    <Content Include="images\samples\rating\resetRating.png" />
+    <Content Include="images\sprite.png" />
+    <Content Include="images\updated.png" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Main.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Main1.designer.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web.config.vs10">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web.config.vs11">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

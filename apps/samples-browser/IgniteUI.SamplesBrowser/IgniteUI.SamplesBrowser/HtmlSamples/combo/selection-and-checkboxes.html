@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+    <style>        
+        .combo-label {margin-bottom:.5em;}
+    </style>
+    <h3>$$(select_products)</h3>
+    <br />
+    <div class=".ui-widget-overlay"></div>
+    <h4 class="combo-label">$$(dropdown_focus)</h4>
+    <div id="singleSelectCombo"></div>
+
+    <h4 class="combo-label">$$(multiselection)</h4>
+    <div id="multiSelectCombo"></div>
+
+    <h4 class="combo-label">$$(multiselect_checkboxes)</h4>
+    <div id="checkboxSelectCombo"></div>
+
+    <script>
+
+        var colors = [
+            { Name: "$$(IgniteUI)" },
+            { Name: "$$(ASP)" },
+            { Name: "$$(WinForms)" },
+            { Name: "$$(WPF)" },
+            { Name: "$$(Android)" },
+            { Name: "$$(iOS)" },
+            { Name: "$$(SharePlus)" },
+            { Name: "$$(ReportPlus)" },
+            { Name: "$$(Indigo)" }
+        ];
+
+        $(function () {
+
+            $("#singleSelectCombo").igCombo({
+                width: 300,
+                dataSource: colors,
+                textKey: "Name",
+                valueKey: "Name",
+                dropDownOnFocus: true,
+                dropDownOrientation: "bottom"
+            });
+
+            $("#multiSelectCombo").igCombo({
+                width: 300,
+                dataSource: colors,
+                textKey: "Name",
+                valueKey: "Name",
+                multiSelection: {
+                    enabled: true
+                },
+                dropDownOrientation: "bottom"
+            });
+
+            $("#checkboxSelectCombo").igCombo({
+                width: 300,
+                dataSource: colors,
+                textKey: "Name",
+                valueKey: "Name",
+                multiSelection: {
+                    enabled: true,
+                    showCheckboxes: true
+                },
+                dropDownOrientation: "bottom"
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

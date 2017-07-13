@@ -1,0 +1,136 @@
+﻿import { Component, NgModule } from '@angular/core';
+import { IgComboComponent, IgNotifierComponent } from "igniteui-angular2";
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+declare var northwindProducts: any[];
+
+@Component({
+    selector: 'my-app',
+    template: `
+        <div class="title">$$(filtering_main_title)</div>
+
+        <h3 class="combo-label">$$(startsWith_filtering_label)</h3>
+        <ig-notifier [(widgetId)]="autoCompleteComboId"></ig-notifier>
+        <ig-combo [(options)]="autoCompleteComboOptions" [(widgetId)]="autoCompleteComboId"></ig-combo>
+
+        <h3 class="combo-label">$$(contains_filtering_label)</h3>
+        <ig-notifier [(widgetId)]="filterContainsComboId"></ig-notifier>
+        <ig-combo [(options)]="filterContainsComboOptions" [(widgetId)]="filterContainsComboId"></ig-combo>
+
+        <h3 class="combo-label">$$(casesensitive_label)</h3>
+        <ig-notifier [(widgetId)]="caseSensitiveComboId"></ig-notifier>
+        <ig-combo [(options)]="caseSensitiveComboOptions" [(widgetId)]="caseSensitiveComboId"></ig-combo>
+    `
+})
+export class AppComponent {
+    
+    private northwindProductsEN: any[] = [
+        { "ProductID": 1, "ProductName": "Chai" }, { "ProductID": 2, "ProductName": "Chang" }, { "ProductID": 3, "ProductName": "Aniseed Syrup"}, { "ProductID": 4, "ProductName": "Chef Anton\u0027s Cajun Seasoning" },
+        { "ProductID": 5, "ProductName": "Chef Anton\u0027s Gumbo Mix" }, { "ProductID": 6, "ProductName": "Grandma\u0027s Boysenberry Spread" }, { "ProductID": 7, "ProductName": "Uncle Bob\u0027s Organic Dried Pears" },
+        { "ProductID": 8, "ProductName": "Northwoods Cranberry Sauce" }, { "ProductID": 9, "ProductName": "Mishi Kobe Niku" }, { "ProductID": 10, "ProductName": "Ikura" }, { "ProductID": 11, "ProductName": "Queso Cabrales", "CategoryName": "Dairy Products" },
+        { "ProductID": 12, "ProductName": "Queso Manchego La Pastora" }, { "ProductID": 13, "ProductName": "Konbu" }, { "ProductID": 14, "ProductName": "Tofu" }, { "ProductID": 15, "ProductName": "Genen Shouyu" },
+        { "ProductID": 16, "ProductName": "Pavlova" }, { "ProductID": 17, "ProductName": "Alice Mutton" }, { "ProductID": 18, "ProductName": "Carnarvon Tigers" }, { "ProductID": 19, "ProductName": "Teatime Chocolate Biscuits" },
+        { "ProductID": 20, "ProductName": "Sir Rodney\u0027s Marmalade" }, { "ProductID": 21, "ProductName": "Sir Rodney\u0027s Scones" }, { "ProductID": 22, "ProductName": "Gustaf\u0027s Knäckebröd" }, { "ProductID": 23, "ProductName": "Tunnbröd" },
+        { "ProductID": 24, "ProductName": "Guaraná Fantástica" }, { "ProductID": 25, "ProductName": "NuNuCa Nuß-Nougat-Creme" }, { "ProductID": 26, "ProductName": "Gumbär Gummibärchen" }, { "ProductID": 27, "ProductName": "Schoggi Schokolade" },
+        { "ProductID": 28, "ProductName": "Rössle Sauerkraut" }, { "ProductID": 29, "ProductName": "Thüringer Rostbratwurst" }, { "ProductID": 30, "ProductName": "Nord-Ost Matjeshering" }
+    ];
+
+    private autoCompleteComboOptions: IgCombo;
+    private filterContainsComboOptions: IgCombo;
+    private caseSensitiveComboOptions: IgCombo;
+
+    private notifierOptionsAutoComplete: IgNotifier;
+    private notifierOptionsFilterContains: IgNotifier;
+    private notifierOptionsCaseSensitive: IgNotifier;
+    
+    private autoCompleteComboId: string = "autoCompleteCombo";
+    private filterContainsComboId: string = "filterContainsCombo";
+    private caseSensitiveComboId: string = "caseSensitiveCombo";
+
+
+    constructor() {
+        this.autoCompleteComboOptions = {
+            width: "270px",
+            textKey: "ProductName",
+            valueKey: "ProductID",
+            dataSource: northwindProducts,
+            filteringType: "local",
+            autoComplete: true,
+            placeHolder: "$$(PlaceHolderOverview)",
+            dropDownOrientation: "bottom"
+        };
+        
+        this.filterContainsComboOptions = {
+            width: "270px",
+            textKey: "ProductName",
+            valueKey: "ProductID",
+            dataSource: northwindProducts,
+            filteringType: "local",
+            filteringCondition: "contains",
+            highlightMatchesMode: "contains",
+            placeHolder: "$$(PlaceHolderOverview)",
+            dropDownOrientation: "bottom"
+        };
+
+        this.caseSensitiveComboOptions = {
+            width: "270px",
+            textKey: "ProductName",
+            valueKey: "ProductID",
+            dataSource: this.northwindProductsEN,
+            filteringType: "local",
+            autoSelectFirstMatch: true,
+            caseSensitive: true,
+            autoComplete: true,
+            placeHolder: "$$(PlaceHolderOverview)",
+            dropDownOrientation: "bottom"
+        };
+
+        this.notifierOptionsAutoComplete = {
+            showOn: "focus",
+            state: "success",
+            direction: "auto",
+            closeOnBlur: true,
+            showIcon: false,
+            mode: "popover",
+            messages: {
+                success: "$$(startsWith_filtering)"
+            }
+        };
+
+        this.notifierOptionsFilterContains = {
+            showOn: "focus",
+            state: "success",
+            direction: "auto",
+            showIcon: false,
+            closeOnBlur: true,
+            mode: "popover",
+            messages: {
+                success: "$$(contains_filtering)"
+            }
+        };
+
+        this.notifierOptionsCaseSensitive = {
+            showOn: "focus",
+            state: "success",
+            direction: "auto",
+            showIcon: false,
+            closeOnBlur: true,
+            mode: "popover",
+            messages: {
+                success: "$$(casesensitive)"
+            }
+        };
+    }
+}
+
+
+@NgModule({
+    bootstraps: [AppComponent],
+    declarations: [AppComponent, IgComboComponent, IgNotifierComponent],
+    imports: [BrowserModule]
+})
+export class AppModule { } 
+
+platformBrowserDynamic().bootstrapModule(AppModule);

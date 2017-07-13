@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Import Data From Excel</Title>
+    <Description>
+      The Excel file is read into Uint8Array object, which is then passed to the load method exposed by the Excel library. Once the worksheet is loaded into the Excel library object, we can read each cell value and build a JSON array that will be used as the igGrid data source. The data in the Excel file must start from the A1 cell. First-row values are used to build column definitions array for the igGrid, but you can also let the grid auto-generate the columns.
+    </Description>
+    <ShortDescription>
+      This sample shows how to populate igGrid from excel worksheet using the Ignite UI JavaScript Excel library.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Javascript Excel Library Overview" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="Using the JavaScript Excel Library" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Excel からデータをインポート</Title>
+    <Description>
+      Excel ファイルが Uint8Array オブジェクトに読み込まれ、このオブジェクトが Excel ライブラリに公開される load メソッドに渡されます。ワークシートが Excel ライブラリ オブジェクトに読み込まれた後、各セル値を読み込み、igGrid のデータ ソースとして使用される JSON 配列を作成します。Excel ファイルのデータは A1 セルから開始する必要があります。最初の行値は、igGrid の列定義配列を構築するために使用されます。ただし、グリッドで列を自動生成することもできます。
+    </Description>
+    <ShortDescription>
+      このサンプルでは、Ignite UI JavaScript Excel ライブラリを使用して Excel ワークシートから igGrid にデータを読み込む方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="JavaScript Excel ライブラリの概要" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの使用" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Grid Excel Exporter, Data Binding, Excel</Tags>
+</Sample>

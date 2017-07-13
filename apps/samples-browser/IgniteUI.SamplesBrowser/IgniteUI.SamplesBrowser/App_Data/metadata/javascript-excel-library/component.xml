@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Javascript Excel</Name>
+    <Description>The Infragistics Ignite UI JavaScript Excel library provides the same extensive Excel document object model found in our rich client
+    and server Excel engines right there in the browser (or any JS runtime, like Node)! Not only can you manipulate Excel docs like a pro, 
+    you can leverage the built-in powerful Excel formulas for all your number-crunching needs. This sample shows creating a simple table to export to Excel.</Description>    
+    <PageKeywords></PageKeywords>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="Export_Excel_Button" Value="Export to Excel (.xlsx)"/>
+      <LocalizedSampleString Key="ExportingWB" Value="Exporting to workbook..."/>
+      <LocalizedSampleString Key="SavingWB" Value="Saving workbook..."/>
+      <LocalizedSampleString Key="CreateFile" Value="Create File"/>
+      <LocalizedSampleString Key="ErrorExporting" Value="Error exporting: "/>
+      <LocalizedSampleString Key="Acme,Inc." Value="Acme, Inc."/>
+      <LocalizedSampleString Key="Invoice#32039" Value="Invoice #32039"/>
+      <LocalizedSampleString Key="Date" Value="Date"/>
+      <LocalizedSampleString Key="Description" Value="Description"/>
+      <LocalizedSampleString Key="Qty" Value="Qty"/>
+      <LocalizedSampleString Key="Cost/Unit" Value="Cost/Unit"/>
+      <LocalizedSampleString Key="Total" Value="Total"/>
+      <LocalizedSampleString Key="GarageDoor" Value="Garage Door"/>
+      <LocalizedSampleString Key="Trim" Value="Trim"/>
+      <LocalizedSampleString Key="Install/Labor" Value="Install/Labor"/>
+      <LocalizedSampleString Key="GRANDTOTAL" Value="GRAND TOTAL"/>
+      <LocalizedSampleString Key="Project/Client" Value="Project/Client"/>
+      <LocalizedSampleString Key="Status" Value="Status"/>
+      <LocalizedSampleString Key="EstDuration" Value="Est. Duration (Mos.)"/>
+      <LocalizedSampleString Key="BankofWinniwonka" Value="Bank of Winniwonka"/>
+      <LocalizedSampleString Key="InProgress" Value="In Progress"/>
+      <LocalizedSampleString Key="Arvalis,Inc." Value="Arvalis, Inc."/>
+      <LocalizedSampleString Key="Negotiation" Value="Negotiation"/>
+      <LocalizedSampleString Key="PanamoramicStudios" Value="Panamoramic Studios"/>
+      <LocalizedSampleString Key="Werkz.me" Value="Werkz.me"/>
+      <LocalizedSampleString Key="ChangeRequest" Value="Change Request"/>
+      <LocalizedSampleString Key="ID" Value="ID"/>
+      <LocalizedSampleString Key="Applicant" Value="Applicant"/>
+      <LocalizedSampleString Key="Comment" Value="Comment"/>
+      <LocalizedSampleString Key="JackBanner" Value="Jack Banner"/>
+      <LocalizedSampleString Key="Approved" Value="Approved"/>
+      <LocalizedSampleString Key="ArminBarrywater" Value="Armin Barrywater"/>
+      <LocalizedSampleString Key="InReview" Value="In Review"/>
+      <LocalizedSampleString Key="Underwriter" Value="Underwriter is out until next week."/>
+      <LocalizedSampleString Key="ShielaDonahue" Value="Shiela Donahue"/>
+      <LocalizedSampleString Key="PerryKane" Value="Perry Kane"/>
+      <LocalizedSampleString Key="OnHold" Value="On Hold"/>
+      <LocalizedSampleString Key="Waiting" Value="Waiting on paperwork from customer."/>
+      <LocalizedSampleString Key="XavierFannello" Value="Xavier Fannello"/>
+      <LocalizedSampleString Key="New" Value="New"/>
+      <LocalizedSampleString Key="GeorgiAngelchov" Value="Georgi Angelchov"/>
+      <LocalizedSampleString Key="ImeldaSanchez" Value="Imelda Sanchez"/>
+      <LocalizedSampleString Key="TableImage" Value="../../images/samples/client-side-excel-library/excel-table.png"/>
+      <LocalizedSampleString Key="FormattingImage" Value="../../images/samples/client-side-excel-library/excel-formatting.png"/>
+      <LocalizedSampleString Key="FormulasImage" Value="../../images/samples/client-side-excel-library/excel-formulas.png"/>
+      <LocalizedSampleString Key="Download_file" Value="Download this"/>
+      <LocalizedSampleString Key="Sample_file" Value="sample  Excel file"/>
+      <LocalizedSampleString Key="Select_excel_file" Value="Click Choose File/Browse button below and pick the sample Excel file or another excel file."/>
+      <LocalizedSampleString Key="Invalid_file" Value="The format of the file you have selected is not supported. Please select a valid Excel file ('.xls, *.xlsx')."/>
+      <LocalizedSampleString Key="Corrupted_file" Value="The excel file is corrupted."/>
+    </LocalizedSampleStrings>
+  </LocalizedContent>
+  
+  <LocalizedContent Language="ja">
+    <Name>Javascript Excel</Name>
+    <Description>
+      Infragistics Ignite UI JavaScript Excel ライブラリは、弊社サーバー側 Excel エンジンと同様の拡張可能な Excel 文書オブジェクト モデルをブラウザーまたは Node.js などの JS ランタイムで提供します。Excel 文書を作成して操作し、数式などの機能も使用できます。このサンプルでは、簡易な表を Excel へエクスポートする方法を紹介します。
+    </Description>
+<ShortDescription>
+      Infragistics Ignite UI JavaScript Excel ライブラリは、弊社サーバー側 Excel エンジンと同様の拡張可能な Excel 文書オブジェクト モデルをブラウザーまたは Node.js などの JS ランタイムで提供します。Excel 文書を作成して操作し、数式などの機能も使用できます。このサンプルでは、簡易な表を Excel へエクスポートする方法を紹介します。
+    </ShortDescription>
+    <PageKeywords></PageKeywords>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="Export_Excel_Button" Value="Excel へエクスポート (.xlsx)"/>
+      <LocalizedSampleString Key="ExportingWB" Value="ワークブックへエクスポートしています"/>
+      <LocalizedSampleString Key="SavingWB" Value="ワークブックを保存しています"/>
+      <LocalizedSampleString Key="CreateFile" Value="ファイルを作成"/>
+      <LocalizedSampleString Key="ErrorExporting" Value="エクスポート エラー: "/>
+      <LocalizedSampleString Key="Acme,Inc." Value="アクミ会社"/>
+      <LocalizedSampleString Key="Invoice#32039" Value="請求書 #32039"/>
+      <LocalizedSampleString Key="Date" Value="日付"/>
+      <LocalizedSampleString Key="Description" Value="説明"/>
+      <LocalizedSampleString Key="Qty" Value="数量"/>
+      <LocalizedSampleString Key="Cost/Unit" Value="原価/出荷単位"/>
+      <LocalizedSampleString Key="Total" Value="合計"/>
+      <LocalizedSampleString Key="GarageDoor" Value="ガレージ ドア"/>
+      <LocalizedSampleString Key="Trim" Value="トリム"/>
+      <LocalizedSampleString Key="Install/Labor" Value="インストール/就労"/>
+      <LocalizedSampleString Key="GRANDTOTAL" Value="合計"/>
+      <LocalizedSampleString Key="Project/Client" Value="プロジェクト/クライアント"/>
+      <LocalizedSampleString Key="Status" Value="状態"/>
+      <LocalizedSampleString Key="EstDuration" Value="予想期間 (月)"/>
+      <LocalizedSampleString Key="BankofWinniwonka" Value="インフラジスティックス銀行"/>
+      <LocalizedSampleString Key="InProgress" Value="処理中"/>
+      <LocalizedSampleString Key="Arvalis,Inc." Value="アルバリス社"/>
+      <LocalizedSampleString Key="Negotiation" Value="交渉"/>
+      <LocalizedSampleString Key="PanamoramicStudios" Value="パナモラミック スタジオ"/>
+      <LocalizedSampleString Key="Werkz.me" Value="Werkz.me"/>
+      <LocalizedSampleString Key="ChangeRequest" Value="変更要求"/>
+      <LocalizedSampleString Key="ID" Value="ID"/>
+      <LocalizedSampleString Key="Applicant" Value="応募者"/>
+      <LocalizedSampleString Key="Comment" Value="コメント"/>
+      <LocalizedSampleString Key="JackBanner" Value="ジャック バナー"/>
+      <LocalizedSampleString Key="Approved" Value="承認"/>
+      <LocalizedSampleString Key="ArminBarrywater" Value="アーミン バリウォーター"/>
+      <LocalizedSampleString Key="InReview" Value="レビュー"/>
+      <LocalizedSampleString Key="Underwriter" Value="保険業者が来週まで不在"/>
+      <LocalizedSampleString Key="ShielaDonahue" Value="シエラ ドナヒュー"/>
+      <LocalizedSampleString Key="PerryKane" Value="ペリー ケイン"/>
+      <LocalizedSampleString Key="OnHold" Value="保留中"/>
+      <LocalizedSampleString Key="Waiting" Value="顧客からの書類待ち"/>
+      <LocalizedSampleString Key="XavierFannello" Value="ハビエア ファネロー"/>
+      <LocalizedSampleString Key="New" Value="新規"/>
+      <LocalizedSampleString Key="GeorgiAngelchov" Value="ジョージ アンゲルチョブ"/>
+      <LocalizedSampleString Key="ImeldaSanchez" Value="イメルダ サンチェズ"/>
+      <LocalizedSampleString Key="TableImage" Value="../../images/samples/client-side-excel-library/excel-table-ja.png"/>
+      <LocalizedSampleString Key="FormattingImage" Value="../../images/samples/client-side-excel-library/excel-formatting-ja.png"/>
+      <LocalizedSampleString Key="FormulasImage" Value="../../images/samples/client-side-excel-library/excel-formulas-ja.png"/>
+      <LocalizedSampleString Key="Download_file" Value="サンプル"/>
+      <LocalizedSampleString Key="Sample_file" Value="Excel ファイルのダウンロード"/>
+      <LocalizedSampleString Key="Select_excel_file" Value="[ファイルを選択]/[参照...] ボタンをクリックして、サンプル Excel ファイルを選択します。"/>
+      <LocalizedSampleString Key="Invalid_file" Value="選択のファイル形式がサポートされていません。有効な Excel ファイルを選択してください ('.xls, *.xlsx')。"/>
+      <LocalizedSampleString Key="Corrupted_file" Value="Excel ファイルは破損しています。"/>
+    </LocalizedSampleStrings>
+  </LocalizedContent>
+  
+  <ClientApiUrl></ClientApiUrl>
+  <ForumNumber>556</ForumNumber>
+  <HelpPageName>javascript-excel-library</HelpPageName>
+  <IconImage></IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <TOC>
+    <Sample>excel-formatting</Sample>
+    <Sample>excel-formulas</Sample>
+    <Sample>excel-import-data</Sample>
+  </TOC>
+</Component>

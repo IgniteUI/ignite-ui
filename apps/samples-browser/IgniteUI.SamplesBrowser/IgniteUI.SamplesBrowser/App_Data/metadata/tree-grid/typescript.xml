@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <ShortDescription>
+      This sample demonstrates how to create and configure an igTreeGrid with row selection and local sorting features in TypeScript.
+    </ShortDescription>
+    <Description>
+      The data being used is hierarchical and is passed as an array of custom type HierarchicalTask that contains HierarchicalTasks in itself.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript</Title>
+    <ShortDescription>
+      このサンプルでは、行選択およびローカル並べ替え機能を持つ igTreeGrid を TypeScript で作成して構成する方法を紹介します。
+    </ShortDescription>
+    <Description>
+      使用されているデータは階層で、HierarchicalTasks を含む HierarchicalTask のカスタム型の配列として渡されます。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+
+  <!-- Excluding from jsFiddle because it cannot parse the TypeScript input. -->
+  <JsFiddle Exclude="true"></JsFiddle>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

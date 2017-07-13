@@ -1,0 +1,274 @@
+﻿<?Infragistics.Models format="xaml" version="16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                          Id="0ac552a4-3831-4b52-ad26-33a55743de3a">
+    <Page.Content>
+        <Content Width="1280" Height="3000" Background="White" Id="dc7a1a6b-6ebf-4f24-86e8-07b3a1721070">
+            <Layer Layout="Stretch" Id="53c19b37-e739-4da3-b710-c91c74b7bdd0" Panel.Layout="Stretch" />
+        </Content>
+    </Page.Content>
+    <Page.Scenes>
+        <Scene Title="Start" Created="12/11/2012 19:08:23" Id="d8697a47-de18-4489-bc30-6b62dd4e7704">
+            <KeyFrame Id="72b1423b-206f-4047-8eee-734bd88083a6">
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <ContainerBox Background="Black" Id="08b073db-6236-4eda-afca-38b28c1f5c6a" Panel.Bounds="0,0,1280{5,2147483647},70{5,2147483647}">
+                            <Container Layout="Stretch" ClipToContainer="True" Id="312c7c0d-0ba0-43c2-a714-6c1967d19113">
+                                <Image SourcePath="assets/logo.png" Id="5e693b3c-318d-4147-9cb5-deab3eb11a3d" Panel.Bounds="125,18,0*{5,2147483647},0*{5,2147483647}" />
+                            </Container>
+                        </ContainerBox>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <ContainerBox Background="#FFE2E2E2" Id="87fd3a95-8784-4b1a-b8fb-7f3520959915" Panel.Bounds="0,69,1280{5,2147483647},34{5,2147483647}">
+                            <Container Layout="Stretch" ClipToContainer="True" Id="b581246b-ecb5-4211-af09-2cc3872c1ed8">
+                                <Image SourcePath="assets/ignite-secondary-navigation-logo.png" Id="a4667b0f-795f-407d-b6d3-09997474a581" Panel.Bounds="125,7,0*{5,2147483647},0*{5,2147483647}">
+                                    <Image.Click>
+                                        <CommandNavigate Screen="/Main Page.screen" State="d8697a47-de18-4489-bc30-6b62dd4e7704" Created="01/02/2013 20:51:42" />
+                                    </Image.Click>
+                                </Image>
+                            </Container>
+                        </ContainerBox>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Image SourcePath="assets/jquery-grid-logo.png" Id="941e5830-f437-405b-b67d-1d9c330923c1" Panel.Bounds="129,119,42{5,2147483647},42{5,2147483647}">
+                            <Image.Click>
+                                <CommandNavigate Screen="/Component Page.screen" State="d8697a47-de18-4489-bc30-6b62dd4e7704" Created="01/02/2013 19:02:09" />
+                            </Image.Click>
+                        </Image>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Title Text="Grid" Foreground="#FF282828" FontSize="22" FontStyle="Normal" Id="564accfc-2462-401b-a3d2-92c2ee518f97" Panel.Bounds="183,125,0*{5,2147483647},0*{5,2147483647}">
+                            <Title.Click>
+                                <CommandNavigate Screen="/Component Page.screen" State="d8697a47-de18-4489-bc30-6b62dd4e7704" Created="01/02/2013 19:01:59" />
+                            </Title.Click>
+                        </Title>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <List Direction="Vertical" Id="50cb237f-f3c1-4c26-8fa1-247e55a39018" Panel.Bounds="129,242,161{5,2147483647},224{5,2147483647}">
+                            <List.Template>
+                                <Template Id="590522a1-3946-494e-9394-5c1b5fe2042d">
+                                    <Template.Content>
+                                        <ListItemContent Background="Transparent" Thickness="0" Padding="3" Id="c2799b41-919e-40ae-8468-7bdd762baaa7" Panel.Layout="Stretch">
+                                            <Container Layout="Stretch" ClipToContainer="True" Id="bd8acd6d-6d4f-44c2-a78d-ebfff3e5114b">
+                                                <Link Text="Sample Link" Foreground="#FF0066CC" FontSize="13" FontStyle="Normal|Underline" Id="993f7070-eb5b-408c-8e78-3cd1214520fa" Panel.Bounds="42,-2,0*{5,2147483647},0*{5,2147483647}" />
+                                                <Image SourcePath="assets/new.png" Id="14a8a297-ce21-4315-965d-8aefb2e3ea4e" Panel.Bounds="-3,1,0*{5,2147483647},0*{5,2147483647}" />
+                                            </Container>
+                                        </ListItemContent>
+                                    </Template.Content>
+                                </Template>
+                            </List.Template>
+                            <ListItem Id="5a91add1-3fb2-47c0-9b50-6f72e63a7fd4">
+                                <SharedPart Id="666b0a5e-94f5-4320-966c-007c2ea64c2c" />
+                            </ListItem>
+                            <ListItem Id="0dcdf002-b935-4dfe-abd1-ee4e6b616a98">
+                                <SharedPart Id="0dbd8741-c7ad-400c-ba9b-7c87e935ef58" />
+                            </ListItem>
+                            <ListItem Id="bae950f1-d7e0-4301-979b-229c5eeda1cd">
+                                <SharedPart Id="e3b65dd2-2ac9-4bea-bedb-79e8bf0a003e" />
+                            </ListItem>
+                            <ListItem Id="d3e33c69-2414-41c7-90dc-531c7f0e34bf">
+                                <SharedPart Id="d5328cc9-fd79-4740-9822-b46230145f05" />
+                            </ListItem>
+                            <ListItem Id="c1c7b8b7-1e66-49d7-ac65-97d613da5a60">
+                                <SharedPart Id="615e0ae0-45b7-4b4f-9a3d-d7a739d32837" />
+                            </ListItem>
+                            <ListItem Id="bcda21aa-a7c9-4b43-97ea-d7d248265192">
+                                <SharedPart Id="c8dcdbc1-2d8e-4382-8b0a-95468b375750" />
+                            </ListItem>
+                            <ListItem Id="e6b0edfd-52f0-4b7b-b857-d46ad35df1aa">
+                                <SharedPart Id="cdb6266f-c373-4740-a40b-2797781c5cbf" />
+                            </ListItem>
+                            <ListItem Id="e8b1486c-bfbb-47c7-a906-7a364ed36d5d">
+                                <SharedPart Id="0f2505ba-929c-4860-b74b-03b6c3a66210" />
+                            </ListItem>
+                            <ListItem Id="88c9bd9a-0cdc-47be-a260-80dfacf6ae17">
+                                <SharedPart Id="41026201-0cf5-464e-adf4-247d7b54230a" />
+                            </ListItem>
+                            <ListItem Id="6949c8e4-03c0-4684-b84d-4a0dfef2bc36">
+                                <SharedPart Id="2f3ce155-5f91-4408-b443-8bf489e97c6c" />
+                            </ListItem>
+                        </List>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Line Type="Line" Thickness="4" Background="Transparent" Id="ff9c5e1e-24cd-4c70-b783-76d1f4685876" Panel.Bounds="129,168,1029,640">
+                            <Line.StartPoint>
+                                <Point Id="acad136f-fe2d-450c-81a0-e3b7c706d34b" />
+                            </Line.StartPoint>
+                            <Line.Segments>
+                                <Segment Id="90a975ba-c661-4066-bb52-31cb6d56b4df">
+                                    <Segment.EndPoint>
+                                        <Point X="1029" Id="bfc31281-84b3-4c36-a7f5-7c609be81a35" />
+                                    </Segment.EndPoint>
+                                </Segment>
+                            </Line.Segments>
+                        </Line>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Rectangle Background="#FFC6C6C6" Id="217a0c2c-9c75-45d5-adc8-820418c1d450" Panel.Bounds="129,216,161{5,2147483647},30{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Label Text="New/Updated Samples" Foreground="#FF282828" FontSize="13" FontStyle="Normal|Bold" Id="7565249f-ae22-4ad8-8c2e-c6a801cb2da7" Panel.Bounds="133,222,5*{5,2147483647},5*{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <ContainerBox Background="#FFD8E5F0" Id="34736c2b-742b-49b9-be79-eef7084a01e0" Panel.Bounds="308,192,849{5,2147483647},550{5,2147483647}">
+                            <Container Layout="Stretch" ClipToContainer="True" Id="2b3f8af8-9faf-4783-ab71-149da8407386">
+                                <Label Text="Sample Content" Foreground="#FFC6C6C6" FontSize="72" FontStyle="Normal" Id="4174f970-acc9-4c72-b4e5-6851d0ff8332" Panel.Bounds="155,204,0*{5,2147483647},0*{5,2147483647}" />
+                            </Container>
+                        </ContainerBox>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Tabs TabBackground="#FF2CBDF9" Foreground="Black" FontStyle="" Id="9365c1e5-9ec4-4ca6-84f4-d076e248c67c" Panel.Bounds="308,786,849{5,2147483647},806{5,2147483647}">
+                            <TabItem Header="HTML Code" IsSelected="True" Id="5ce0975d-a148-4d3e-909b-9ace2c7091ee">
+                                <Container Layout="Stretch" ClipToContainer="True" Id="7614bf3f-432d-40e1-b97d-376df701603e">
+                                    <Label Text="&lt;!DOCTYPE html&gt;&#xD;&lt;html&gt;&#xD;&lt;head&gt;&#xD;    &lt;title&gt;&lt;/title&gt;&#xD;    &lt;script src=&quot;../../js/modernizr.min.js&quot;&gt;&lt;/script&gt;&#xD;    &lt;script src=&quot;../../js/jquery.min.js&quot;&gt;&lt;/script&gt;&#xD;    &lt;script src=&quot;../../js/jquery-ui.min.js&quot;&gt;&lt;/script&gt;&#xD;    &lt;script src=&quot;http://localhost/ig_ui/js/infragistics.loader.js&quot;&gt;&lt;/script&gt;&#xD;&lt;/head&gt;&#xD;&lt;body&gt;&#xD;    &lt;style&gt;&#xD;        #sparkline {&#xD;            background-color: rgb(235, 235, 235)&#xD;        }&#xD;&#xD;    &lt;/style&gt;&#xD;&#xD;    &lt;!-- Target element for the igSparkline --&gt;&#xD;    &lt;div id=&quot;sparkline&quot;&gt;&lt;/div&gt;&#xD;    &#xD;    &lt;!-- File supplying the northwindInvoices object for the igSparkline data source --&gt;&#xD;    &lt;script src=&quot;../../data-files/nw-invoices.js&quot;&gt;&lt;/script&gt;&#xD;&#xD;    &lt;script&gt;&#xD;        // The ig.loader is used to load required Ignite UI JavaScript &#xD;        // and CSS resources. It accepts a configuration object that specifies&#xD;        // default paths and the components to load into the page.&#xD;        $.ig.loader({&#xD;            scriptPath: 'http://localhost/ig_ui/js/',&#xD;            cssPath: 'http://localhost/ig_ui/css/',&#xD;&#xD;            //string representing which component resources are required&#xD;            resources: &quot;igSparkline&quot; &#xD;        });&#xD;&#xD;        //The ig.loader accepts a function that is called after &#xD;        //all resources are loaded and document.ready has fired.&#xD;        $.ig.loader(function () {&#xD;&#xD;            $(&quot;#sparkline&quot;).igSparkline({&#xD;                dataSource: northwindInvoices,&#xD;                height: &quot;100px&quot;,&#xD;                width: &quot;300px&quot;,&#xD;                valueMemberPath: 'ExtendedPrice',&#xD;                labelMemberPath: 'OrderDate',&#xD;                brush: &quot;rgb(73, 73, 73)&quot;,&#xD;                trendLineBrush: &quot;rgb(173, 255, 47)&quot;,&#xD;                trendLineType: &quot;simpleAverage&quot;&#xD;            });&#xD;&#xD;        });&#xD;    &lt;/script&gt;       &#xD;&#xD;&lt;/body&gt;&#xD;&lt;/html&gt;&#xD;" Foreground="#FF282828" FontSize="13" FontStyle="Normal" Id="68dc7e0a-f960-4533-b0fa-cdee87fa8fd0" Panel.Bounds="18,18,811{5,2147483647},0*{5,2147483647}" />
+                                </Container>
+                            </TabItem>
+                            <TabItem Header="More Info" Id="da01315b-fb89-4f16-a032-aaef261cc21b">
+                                <Container Layout="Stretch" ClipToContainer="True" Id="3152fb83-43c5-4282-937c-1d56e7a2fa10">
+                                    <Label Text="Description" Foreground="#FF282828" FontSize="22" FontStyle="Normal|Bold" Id="1a553b8a-c6d8-4776-9813-56eda458a40b" Panel.Bounds="11,14,5*{5,2147483647},5*{5,2147483647}" />
+                                    <Label Text="The ListView supports load-on-demand scenarios in two ways. First, child data can be requested on demand for multi-level layouts using the LoadChildrenOnDemand option. Second, lists can be configured by level to load their own items on demand. On the parent level, this sample demonstrates loading children on demand. When the child level of data is loaded, a portion of the data is loaded and pressing the 'Load more items' buttom loads more of the data. On the server, this sample shows how the request parameters are parsed to manually retrieve the desired items as well as how to configure the JSON response to contain the appropriate schema for the ListView." Foreground="#FF282828" FontSize="13" FontStyle="Normal" Id="6c4f8e2a-506d-48ae-b56d-751d2b670051" Panel.Bounds="11,49,826{5,2147483647},5*{5,2147483647}" />
+                                </Container>
+                            </TabItem>
+                        </Tabs>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Rectangle Background="#FFC6C6C6" Id="80805839-ca9a-44a4-a70c-d3ab800c9ac3" Panel.Bounds="129,465,161{5,2147483647},30{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Label Text="All Samples" Foreground="#FF282828" FontSize="13" FontStyle="Normal|Bold" Id="16e0abe8-c49a-4905-b2e2-11a51ae4794c" Panel.Bounds="133,471,0*,0*" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <TextBox Text="Search" Border="Black" Foreground="#FF282828" FontSize="13" FontStyle="Normal|Italic" Opacity="0.6" Tooltip="Search" Id="79715f02-45fd-4a20-929f-f2b09707686a" Panel.Bounds="129,192,161{5,2147483647},0*{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Group GroupName="Group" Id="ff362c60-4dfa-4904-bce1-54f165674d8b" Panel.Bounds="975,130,0*,0*">
+                            <Group.Click>
+                                <CommandNext SceneId="dede381b-f502-4c6b-8206-91c74e20179e" AutoRevertEvent="Click" Created="01/02/2013 18:12:41" />
+                            </Group.Click>
+                            <Rectangle Background="#FF2CBDF9" Id="41e6178a-9cc9-43c5-b39e-3f764fd1e761" Panel.Bounds="0,0,181{5,2147483647},34{5,2147483647}" />
+                            <Label Text="More Samples | " Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="4812f5ed-4ae1-4d5d-9434-77e97a20406e" Panel.Bounds="10,6,138{5,2147483647},0*{5,2147483647}" />
+                            <Triangle Type="Triangle" Thickness="1" IsClosed="True" RotationAngle="178.828275018916" Background="White" Id="1bba95db-ffa4-446e-a762-a23e1be0c603" Panel.Bounds="144,9,21,19">
+                                <Triangle.StartPoint>
+                                    <Point X="21" Y="29" Id="3c4a536f-8960-4ba0-ad55-5edd185ba4e6" />
+                                </Triangle.StartPoint>
+                                <Triangle.Segments>
+                                    <Segment Id="bf7c91d6-ed23-4efd-a4c8-b8421c68997b">
+                                        <Segment.EndPoint>
+                                            <Point Id="87a6408d-9b36-4079-97d6-6e05484ec580" />
+                                        </Segment.EndPoint>
+                                    </Segment>
+                                    <Segment Id="58aa8319-7d8e-44fb-94ef-5d79284ccc67">
+                                        <Segment.EndPoint>
+                                            <Point X="41" Id="dee1949a-87bb-455e-8609-ea180aabf27c" />
+                                        </Segment.EndPoint>
+                                    </Segment>
+                                    <Segment Id="ba7d2e9f-425f-45a7-a043-994ea0ee1b80">
+                                        <Segment.EndPoint>
+                                            <Point X="21" Y="29" Id="f680d6e6-cc90-4cdd-9eb6-626ca498f808" />
+                                        </Segment.EndPoint>
+                                    </Segment>
+                                </Triangle.Segments>
+                            </Triangle>
+                        </Group>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Before="ff362c60-4dfa-4904-bce1-54f165674d8b" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <ContainerBox Background="#FF4281D0" IsVisible="False" Id="fffcffef-024b-40a7-bcd4-8c3be8c848e5" Panel.Bounds="242,163,924{5,2147483647},540{5,2147483647}">
+                            <Container Layout="Stretch" ClipToContainer="True" Id="7537cc25-504d-4d74-b5be-5110e37aab51" Panel.Bounds="0,0,922*,538*">
+                                <Label Text="GRIDS" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="7b79c316-3a33-4571-a042-9c7b8ea26797" Panel.Bounds="32,169,49*,22*" />
+                                <Label Text="Grid" Foreground="White" FontSize="12" FontStyle="Normal" Id="70484d68-d9b4-4181-8842-794ecc03774d" Panel.Bounds="36,189,25*,17*" />
+                                <Label Text="Hieararchical Grid" Foreground="White" FontSize="12" FontStyle="Normal" Id="d1f44fe6-084d-49d7-9e79-7395a7b7cded" Panel.Bounds="36,203,101*,17*" />
+                                <Label Text="OLAP Pivot Grid" Foreground="White" FontSize="12" FontStyle="Normal" Id="93ab403e-8361-4175-b3b2-165c2464e7b4" Panel.Bounds="36,218,89*,17*" />
+                                <Label Text="INTERACTIONS" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="dbe18b8c-9d0c-4ac2-beaf-c00e451db772" Panel.Bounds="172,166,118*,22*" />
+                                <Label Text="Dialog Window" Foreground="White" FontSize="12" FontStyle="Normal" Id="9f906e22-702c-42d7-82b6-bfc2500f4298" Panel.Bounds="176,186,84*,17*" />
+                                <Label Text="File Upload" Foreground="White" FontSize="12" FontStyle="Normal" Id="44153f5b-21ad-4a0b-af64-7a898aeba63f" Panel.Bounds="176,200,63*,17*" />
+                                <Label Text="Rating" Foreground="White" FontSize="12" FontStyle="Normal" Id="54dd5aaa-cbc4-4c30-96df-3cddd810ab36" Panel.Bounds="176,215,36*,17*" />
+                                <Label Text="Video Player" Foreground="White" FontSize="12" FontStyle="Normal" Id="c6463c1b-4e8b-49ec-983f-18a1e946fe60" Panel.Bounds="176,231,70*,17*" />
+                                <Label Text="LISTS" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="27e370b0-c8ed-4bf8-a830-08a2cba8ffa4" Panel.Bounds="350,169,42*,22*" />
+                                <Label Text="Combo Box" Foreground="White" FontSize="12" FontStyle="Normal" Id="39dc9377-0ff0-4f35-ab90-c634a97b1893" Panel.Bounds="354,189,66*,17*" />
+                                <Label Text="MENUS" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="778bcda2-ec1b-41e0-817d-a42556b47c89" Panel.Bounds="509,167,58*,22*" />
+                                <Label Text="Tree" Foreground="White" FontSize="12" FontStyle="Normal" Id="47b29368-fd20-45b8-afd3-05f03f7ba07e" Panel.Bounds="513,187,26*,17*" />
+                                <Label Text="CHARTS" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="b7e22d2e-ae1a-4b98-8753-ec57dea30eb6" Panel.Bounds="32,26,63*,22*" />
+                                <Label Text="Chart" Foreground="White" FontSize="12" FontStyle="Normal" Id="a8d764d5-9584-475e-b0ea-6ac524434c96" Panel.Bounds="36,46,31*,17*" />
+                                <Label Text="EDITORS" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="6dd48116-3deb-4e79-80fa-df855daa9c77" Panel.Bounds="172,26,68*,22*" />
+                                <Label Text="Date Picker" Foreground="White" FontSize="12" FontStyle="Normal" Id="754061d8-993d-43d4-8302-715b60c7614f" Panel.Bounds="176,46,64*,17*" />
+                                <Label Text="Editors" Foreground="White" FontSize="12" FontStyle="Normal" Id="95f74107-ba6e-4b2d-8df2-ea401f5e43bb" Panel.Bounds="176,60,40*,17*" />
+                                <Label Text="HTML Editor" Foreground="White" FontSize="12" FontStyle="Normal" Id="ccdc5136-d924-4f3f-b407-f307cc9bd256" Panel.Bounds="176,75,70*,17*" />
+                                <Label Text="FRAMEWORKS" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="0caff596-9ce8-4815-bffc-8f3d9df7288d" Panel.Bounds="350,29,113*,22*" />
+                                <Label Text="Data Source" Foreground="White" FontSize="12" FontStyle="Normal" Id="edf40029-749f-45da-8b9e-b2f181fd98e8" Panel.Bounds="354,49,68*,17*" />
+                                <Label Text="Infragistics Documents" Foreground="White" FontSize="12" FontStyle="Normal" Id="1b6665ca-736b-4aea-829d-22a15f3283e8" Panel.Bounds="354,65,128*,17*" />
+                                <Label Text="Infragistics Excel" Foreground="White" FontSize="12" FontStyle="Normal" Id="42e9ec30-d3bd-4f52-9748-5ac5ea9a292c" Panel.Bounds="354,79,92*,17*" />
+                                <Label Text="Infragistics Loader" Foreground="White" FontSize="12" FontStyle="Normal" Id="e1f0984d-17df-471c-9d18-10c57dc653d2" Panel.Bounds="354,95,103*,17*" />
+                                <Label Text="Infragistics Word" Foreground="White" FontSize="12" FontStyle="Normal" Id="ef94fe9d-8009-4b7b-947d-d1b80da6351f" Panel.Bounds="354,111,95*,17*" />
+                                <Label Text="Templating Engine" Foreground="White" FontSize="12" FontStyle="Normal" Id="ed20265e-e2e2-44fa-a9f1-c9ce626db8a0" Panel.Bounds="509,46,104*,17*" />
+                                <ContainerBox Background="#FF236D8C" Id="02f17559-8c9e-4004-a117-15755856700e" Panel.Bounds="650,0,274{5,2147483647},134{5,2147483647}">
+                                    <Container Layout="Stretch" ClipToContainer="True" Id="4adc3ad6-4b07-4204-a3fb-f943333f8f73" Panel.Bounds="0,0,272*,132*">
+                                        <Label Text="APPLICATION SAMPLES" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="30ca9afc-c42d-488b-b15f-5d721acd99b4" Panel.Bounds="14,25,183*,22*" />
+                                        <Label Text="Personal Finance" Foreground="White" FontSize="12" FontStyle="Normal" Id="8dfea891-3659-41a7-ace8-ab4ba567d7ba" Panel.Bounds="21,46,96*,17*" />
+                                        <Label Text="Healthcare Dashboard" Foreground="White" FontSize="12" FontStyle="Normal" Id="b4235eec-ce70-434c-ad87-63d7bf9dfec7" Panel.Bounds="21,60,127*,17*" />
+                                    </Container>
+                                </ContainerBox>
+                                <Label Text="EDITORS" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="c1b71d12-805d-42ee-a86d-1b6eab863330" Panel.Bounds="665,167,68*,22*" />
+                                <Label Text="Date Picker" Foreground="White" FontSize="12" FontStyle="Normal" Id="c8bcd0d5-1202-4938-932c-345f70e0f8da" Panel.Bounds="669,187,64*,17*" />
+                                <Label Text="Editors" Foreground="White" FontSize="12" FontStyle="Normal" Id="d9294d72-0798-4b88-9abf-9560383057b6" Panel.Bounds="669,201,40*,17*" />
+                                <Label Text="HTML Editor" Foreground="White" FontSize="12" FontStyle="Normal" Id="e49f1709-57a3-41e5-9b4b-8f0d1924dff4" Panel.Bounds="669,216,70*,17*" />
+                                <Label Text="MOBILE" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="d7aa797c-52bc-4e81-bfe7-c8b6aed08fe8" Panel.Bounds="32,299,62*,22*" />
+                                <Label Text="Mobile List View" Foreground="White" FontSize="12" FontStyle="Normal" Id="8d8dfb38-4e89-44be-82ca-31847da29837" Panel.Bounds="36,319,90*,17*" />
+                                <Label Text="Mobile Rating" Foreground="White" FontSize="12" FontStyle="Normal" Id="73cd8710-e141-4314-91c4-386b15e5c2f5" Panel.Bounds="36,333,77*,17*" />
+                                <Label Text="MOBILE INPUT" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="9d5b06c5-043f-4e13-9748-324074877299" Panel.Bounds="169,299,116*,22*" />
+                                <Label Text="Mobile Button" Foreground="White" FontSize="12" FontStyle="Normal" Id="916d663c-f161-4159-a943-9a0d04028157" Panel.Bounds="173,319,80*,17*" />
+                                <Label Text="Mobile Checkbox" Foreground="White" FontSize="12" FontStyle="Normal" Id="23059f71-0f4c-4c87-a49b-91d70331b781" Panel.Bounds="173,333,96*,17*" />
+                                <Label Text="Mobile Checkbox Group" Foreground="White" FontSize="12" FontStyle="Normal" Id="a715b151-d3ad-4534-a016-5e72533aecb6" Panel.Bounds="173,348,135*,17*" />
+                                <Label Text="Mobile RadioButton Group&#xD;Mobile SelectMenu" Foreground="White" FontSize="12" FontStyle="Normal" Id="aad43047-5db0-4ff0-94f5-da72847526cf" Panel.Bounds="173,362,151*,33*" />
+                                <Label Text="Mobile Slider&#xD;Mobile TextBox&#xD;Mobile ToggleSwitch" Foreground="White" FontSize="12" FontStyle="Normal" Id="48ee77a5-a574-41fd-bab7-c3452c128d83" Panel.Bounds="354,320,115*,50*" />
+                                <Label Text="MOBILE LAYOUT" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="6fb4c398-3df6-4815-852e-ad2770abac46" Panel.Bounds="509,296,131*,22*" />
+                                <Label Text="Mobile Collapsible&#xD;Mobile Collapsible Set&#xD;Mobile Page&#xD;Mobile PageContent&#xD;Mobile PageFooter" Foreground="White" FontSize="12" FontStyle="Normal" Id="71e85e10-ce89-4675-8667-b4a985557762" Panel.Bounds="513,319,123*,82*" />
+                                <Label Text="Mobile PageHeader&#xD;Mobile Popup" Foreground="White" FontSize="12" FontStyle="Normal" Id="f7086260-2adc-4ae8-8aa8-92375047b0db" Panel.Bounds="669,320,110*,33*" />
+                                <Label Text="MOBILE NAVIGATION" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="17908c0d-ca60-4b1f-b7cd-c7f2158ff0fc" Panel.Bounds="32,442,169*,22*" />
+                                <Label Text="Mobile Link&#xD;Mobile NavBar" Foreground="White" FontSize="12" FontStyle="Normal" Id="d8a66d82-e0d8-44e6-aa69-0fbd264584f7" Panel.Bounds="36,465,83*,33*" />
+                            </Container>
+                        </ContainerBox>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Title Text="- JSON Binding" Foreground="#FF282828" FontSize="22" FontStyle="Normal" Id="91aade48-7dc0-48fc-997d-9ee94d57a2e0" Panel.Bounds="230,125,0*,0*" />
+                    </Add.Item>
+                </Add>
+                <Set Property="Content.Height" Value="3000" Target="dc7a1a6b-6ebf-4f24-86e8-07b3a1721070" />
+            </KeyFrame>
+        </Scene>
+        <Scene Title="Tapped/Clicked Group" StateGroup="d8697a47-de18-4489-bc30-6b62dd4e7704" ParentScene="d8697a47-de18-4489-bc30-6b62dd4e7704" Created="01/02/2013 18:12:41" Id="dede381b-f502-4c6b-8206-91c74e20179e">
+            <KeyFrame Id="2c9a7972-3283-4779-a6d2-39cdabe46be5">
+                <Set Property="Control.IsVisible" Value="True" Target="fffcffef-024b-40a7-bcd4-8c3be8c848e5" />
+                <Set Property="ContainerBox.Background" Value="#FF2CBDF9" Target="fffcffef-024b-40a7-bcd4-8c3be8c848e5" />
+            </KeyFrame>
+        </Scene>
+    </Page.Scenes>
+</Page>

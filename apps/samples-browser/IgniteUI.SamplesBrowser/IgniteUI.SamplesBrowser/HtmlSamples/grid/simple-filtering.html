@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+
+	<!-- Ignite UI Required Combined CSS Files -->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+
+<!-- Ignite UI Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+</head>
+<body>
+	<!-- Target element for the Simple Filtering igGrid -->
+	<label>$$(filtering_switch_mode)</label>
+	<br />
+	<input type="text" id="filterType" />
+	<table id="gridSimpleFiltering"></table>
+	<br />
+
+	 <!--Sample JSON Data-->
+	<script src="../../data-files/employee-data-allDatatypes.js"></script>
+
+	<script>
+		$(function () {
+			var f = true, ds, schema;
+
+			schema = new $.ig.DataSchema("array", {
+				fields: [
+					{ name: "FirstName", type: "string" },
+					{ name: "LastName", type: "string" },
+					{
+						name: "RegistererDate", type: "date", formatter: function (value, record) {
+							return value.toLocaleDateString();
+						}
+					},
+					{ name: "Country", type: "string" },
+					{ name: "Age", type: "number" },
+					{ name: "IsActive", type: "bool" }
+				],
+			});
+			ds = new $.ig.DataSource({
+				dataSource: employees,
+				schema: schema,
+				filtering: {
+					type: "local"
+				}
+			}).dataBind();
+
+			$("#filterType").igCombo({
+				mode: "dropdown",
+				textKey: "text",
+				valueKey: "value",
+				dataSource: [
+					{ value: "Simple Filtering", text: "$$(filtering_simple_filtering)" },
+					{ value: "Search By Text", text: "$$(filtering_search_by_text)" }
+				],
+				initialSelectedItems : [
+					{ value: "Simple Filtering" }
+				],
+				selectionChanged: function (evt, args) {
+					f = args.items[0].data.value === "Simple Filtering";
+					createSimpleFilteringGrid(f, ds);
+				}
+			});
+			$(document).delegate("#gridSimpleFiltering", "igcontrolcreated", function (evt, args) {
+				if (!f) {
+					createSearchField(args.owner, ds);
+				}
+			});
+			createSimpleFilteringGrid(f, ds);
+		});
+		function createSearchField(grid, ds) {
+			var upperPager = grid.container().find(".ui-iggrid-pagesizedropdowncontainerabove"),
+				field = $('<input id="filterByText" />');
+
+			upperPager.prepend(field);
+			field.igTextEditor({
+				placeHolder: "$$(filtering_search_label)",
+				height: "22px",
+				textChanged: function (evt, args) {
+					ds.filterByText(args.text);
+					$(grid.element).igGrid("option", "dataSource", ds.dataView());
+				}
+			});
+		}
+		function createSimpleFilteringGrid(f, ds) {
+			var features = [
+					{
+						name: "Paging",
+						type: "local",
+						pageSize: 10
+					}
+			];
+
+			if (f) {
+				features.push({
+					name: "Filtering",
+					type: "local",
+					mode: "simple",
+					filterDialogContainment: "window",
+					columnSettings: [
+						{
+							columnKey: "FirstName",
+							condition: "startsWith"
+						},
+						{
+							columnKey: "LastName",
+							condition: "equals"
+						},
+						{
+							columnKey: "Country",
+							condition: "equals"
+						},
+						{
+							columnKey: "Age",
+							condition: "greaterThan"
+						}
+					]
+				});
+			}
+			if ($("#filterByText").length && $("#searchField").data("igTextEditor")) {
+				$("#filterByText").igTextEditor("destroy");
+				$("#filterByText").remove();
+				$("#searchLabel").remove();
+			}
+			if ($("#gridSimpleFiltering").data("igGrid")) {
+				$("#gridSimpleFiltering").igGrid("destroy");
+			}
+			$("#gridSimpleFiltering").igGrid({
+				autoGenerateColumns: false,
+				height: "400px",
+				columns: [
+					{ headerText: "$$(table_lbl_firstName)", key: "FirstName", dataType: "string" },
+					{ headerText: "$$(table_lbl_lastName)", key: "LastName", dataType: "string" },
+					{ headerText: "$$(table_lbl_register_date)", key: "RegistererDate", dataType: "date" },
+					{ headerText: "$$(table_lbl_country)", key: "Country", dataType: "string" },
+					{ headerText: "$$(table_lbl_age)", key: "Age", dataType: "number" },
+					{ headerText: "$$(table_lbl_isActive)", key: "IsActive", dataType: "bool" }
+				],
+				dataSource: ds.dataView(),
+				responseDataKey: "results",
+				features: features
+			});
+		}
+	</script>
+</body>
+</html>

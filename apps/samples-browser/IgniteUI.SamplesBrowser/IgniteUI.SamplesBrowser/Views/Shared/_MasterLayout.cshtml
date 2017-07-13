@@ -1,0 +1,128 @@
+﻿@using IgniteUI.SamplesBrowser.Application.Model
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.Enums
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.HtmlHelperExtensions
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
+@model ViewModelBase
+
+@{
+    string controllerName = ViewContext.RouteData.Values["controller"].ToString().ToLower();
+}
+
+<!DOCTYPE html>
+<!--[if lte IE 8]>
+<html class="OldIE no-js">
+<![endif]-->
+<html class="no-js">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta charset='utf-8'>
+    <meta http-equiv="x-ua-compatible" content="IE=Edge">
+    <title>@Html.Raw(Model.PageTitle)</title>
+    <meta name="description" content="@Model.PageDescription" />
+    <meta name="keywords" content="@Model.PageKeywords" />
+    <link rel="shortcut icon" type="image/ico" href="@Model.Url.SamplesBrowserContent("~/images/favicon.ico", UrlScheme.Schemeless)" />
+    <link href="@Model.Url.SamplesBrowserContent(Model.ThemeCssUrl, UrlScheme.Schemeless)" rel="stylesheet" id="themeCssUrl"/>
+
+    <link href="@Model.Url.SamplesBrowserContent("~/igniteui/css/structure/infragistics.css", UrlScheme.Schemeless)" rel="stylesheet" />
+
+   <link href="@Model.Url.SamplesBrowserContent("~/css/all.css", UrlScheme.Schemeless)" rel="stylesheet" />
+
+    @*
+        <link href="@Model.Url.SamplesBrowserContent("~/css/prettify.css", UrlScheme.Schemeless)" rel="stylesheet" />
+        <link href="@Model.Url.SamplesBrowserContent("~/css/apiviewer.css", UrlScheme.Schemeless)" rel="stylesheet" />
+        <link href="@Model.Url.SamplesBrowserContent("~/css/sb-sample.css", UrlScheme.Schemeless)" rel="stylesheet"/>
+        <link href="@Model.Url.SamplesBrowserContent("~/css/sb-responsive.css", UrlScheme.Schemeless)" rel="stylesheet" id="responsiveCSS"/>
+    *@
+    <!--[if lte IE 7]>
+        <link href="@Model.Url.SamplesBrowserContent("~/css/sb-legacy.css", UrlScheme.Schemeless)" rel="stylesheet" />
+        <script src="@Model.Url.SamplesBrowserContent("~/js/json2.js", UrlScheme.Schemeless)"></script>
+    <![endif]-->
+
+    <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/all.js", UrlScheme.Schemeless)"></script>
+    @*
+        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/modernizr.min.js", UrlScheme.Schemeless)"></script>
+        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/jquery.min.js", UrlScheme.Schemeless)"></script>
+        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/jquery-ui.min.js", UrlScheme.Schemeless)"></script>
+
+        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/prettify.js", UrlScheme.Schemeless)"></script>
+        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/apiviewer.js", UrlScheme.Schemeless)"></script>
+        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/sb.js", UrlScheme.Schemeless)"></script>
+
+        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/qr/qrcode.js", UrlScheme.Schemeless)"></script>
+        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/qr/jquery.qrcode.js", UrlScheme.Schemeless)"></script>
+        <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/jquery.history.js", UrlScheme.Schemeless)" id="historyJS"></script>
+    *@
+
+    <script type="text/javascript">
+        var MyAppUrlSettings = {
+            SampleContentURL: '@Url.Action("Sample", "Home")',
+            hostname: '@Model.Url.SamplesBrowserContent("~/")'
+        }
+
+		function handleErrorCSS(elem, newUrl) {
+			if (elem.sheet.cssRules && !elem.sheet.cssRules.length) {
+				elem.href = newUrl;
+			}
+		}
+    </script>
+    @RenderSection("HeadContent", false)
+    @Html.Partial("_GA", Model)
+
+    <!-- New font -->
+    <script src="https://use.typekit.net/hgp6gkf.js"></script>
+    <script>try { Typekit.load({ async: true }); } catch (e) { }</script>
+</head>
+<body class="sticky-header">
+
+    <div class="wrapper zIndexOverSamples">
+        @Html.Partial("_Header")
+    </div>
+
+    <div id="wrapperDiv">
+        <div id="sampleBrowserContainer" class="sbContainer igw-wrapper clearfix">
+            @{
+				ViewBag.SamplesBrowserRoot = Model.Url.Config.ApplicationSampleUrlRoot;
+                ViewBag.HelpDocUrl = Model.Url.Config.HelpDocUrl;
+                ViewBag.MainApiUrl = Model.Url.Config.MainApiUrl;
+            }
+            @Html.Partial("_HeaderSecondary", Model.GetType().Name)
+
+            @if (controllerName != "themeexporter" && controllerName != "scriptcombiner")
+            {
+
+                <div id="searchContainer" class="searchContainer igw-mainContainer sb-layout" style="display:none;">
+                    <div class="tabs-fixed-top-placeholder">
+                        <div class="tabs-fixed-top">
+                            <div class="igw-search-title">
+                                <span unselectable="on" class="previous-btn" style="display: inline-block;"></span>
+                                <h2 class="pageTitle">@Resources.Main.SearchResults</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="loaderCss" style="display: none; position: absolute; height: 250px; background: url(../images/loading.gif) 50% 50% no-repeat;"></div>
+                    <div class="search-results sample-page">
+                        <!-- Search results go here -->
+                        @*@Html.Partial("_Search")*@
+                    </div>
+                </div>
+                <div id="contentLayer" class="content-layer">
+                    <div class="hamburger_icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                @Html.Partial("_HamburgerMenu", Model)
+            }
+            <div id="mainContainer" class="igw-mainContainer sb-layout">
+                @*@Html.Partial("_TopMenu", Model)*@
+                <div class="tempContainer"></div>
+                @RenderBody()
+            </div>
+        </div>
+        @Html.Partial("_Footer")
+    </div>
+</body>
+</html>

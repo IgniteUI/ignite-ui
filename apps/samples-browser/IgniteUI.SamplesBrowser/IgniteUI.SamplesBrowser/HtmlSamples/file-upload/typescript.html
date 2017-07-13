@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <style type="text/css">
+        .container-info, .error-info {
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .error-info {
+            color: #FF0000;
+        }
+    </style>
+</head>
+<body>
+    <div id="igUpload"></div>
+    <div class="container-info">
+        <label>
+            $$(avg_speed):
+            <span id="speed">0</span>
+            $$(kbs)
+        </label>
+    </div>
+    <div class="container-info">
+        <label>
+            $$(uploaded_files):
+            <span id="uploadedFiles">0</span>
+        </label>
+    </div>
+    <div class="container-info">
+        <label>
+            $$(Uploaded):
+            <span id="uploaded">0</span>
+            $$(KB)
+        </label>
+    </div>
+    <div class="container-info">
+        <label>
+            $$(to_upload):
+            <span id="toUpload">0</span>
+            $$(KB)
+        </label>
+    </div>
+    <div class="container-info">
+        <label>
+            $$(time_elapsed):
+            <span id="timeElapsed">0</span>
+            $$(sec)
+        </label>
+    </div>
+    <div class="container-info">
+        <label>
+            $$(time_left):
+            <span id="timeLeft">0</span>
+            $$(sec)
+        </label>
+    </div>
+    <div id="error" class="error-info">
+        $$(cannot_upload)
+    </div>
+    <input type="hidden" id="hdnStartTimer" value="false" /> 
+
+    <script src="../../TypeScriptSamples/file-upload/typescript.js"></script>
+</body>
+</html>

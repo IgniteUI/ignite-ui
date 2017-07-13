@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8">
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <style>
+        h3 {
+            font-size:20px;
+            margin-bottom:20px;
+        }
+        .group-fields {
+            margin-bottom: 10px;
+        }
+        .group-fields .inline {
+            display:inline;
+        }
+        .group-fields .ui-igcheckbox-normal {
+            margin-right: 5px;
+            float: left;
+        }
+        .submit-form {
+            float: left;
+            width: 400px;
+            min-width: 400px;
+        }
+		.submit-container
+        {
+            top: 0px;
+            right: 0px;
+            min-width: 400px;
+            float: right;
+            font-size: 18px;
+        }
+
+			.submit-container h3 {
+				display: none;
+			}
+
+            .submit-container p
+            {
+                font-size: 16px;
+            }
+				.submit-container p.result {
+					margin-top: 10px;
+					margin-bottom: 10px;
+				}
+				.submit-container span.result-name {
+					font-weight: bold;
+					text-transform: capitalize;
+				}
+
+		.clear {
+			clear: both;
+		}
+    </style>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    
+</head>
+<body>
+	<form id="form1" class="submit-form">
+		<div id="editors">
+			<h3>$$(ig_professional)</h3>
+			<div class="group-fields">
+				<div id="suite"></div>
+				<label for="suite" class="inline">$$(component_suit)</label>
+			</div>
+			<div class="group-fields">
+				<div id="icon"></div>
+				<label for="icon" class="inline">$$(icon_pack)</label>
+			</div>
+			<div class="group-fields">
+				<div id="indigo"></div>
+				<label for="indigo" class="inline">$$(indigo_studio)</label>
+			</div>
+			<input type="submit" id="order" value="$$(order_now)"/>
+		</div>
+	</form>
+	<div class="submit-container">
+		<h3>$$(textEd_submited_values)</h3>
+		<div class="submit-container">
+			<p id="results"></p>
+		</div>
+	</div>
+	<div class="clear"></div>
+
+    <script>
+        $(function () {
+        	$("#suite").igCheckboxEditor({
+        		inputName: "suite",
+                checked: true,
+                readOnly: true,
+				value: "suite"
+            });
+        	$("#icon").igCheckboxEditor({
+        		inputName: "icon",
+                checked: false,
+            });
+        	$("#indigo").igCheckboxEditor({
+        		inputName: "indigo",
+        		checked: true,
+                disabled: true
+        	});
+
+        	$("#form1").submit(function (event) {
+        		var submittedValues = $("#form1").serializeArray();
+
+        		$("#results").empty();
+
+        		$(".submit-container h3").show();
+        		for (var i = 0 ; i < submittedValues.length; i++) {
+        			$("#results").append("<p class='result'><span class='result-name'>" + submittedValues[i].name.replace(/([A-Z])/g, ' $1') + ":</span>  " + submittedValues[i].value + "</p>");
+        		}
+
+        		return false;
+        	});
+        });
+    </script>
+</body>
+</html>

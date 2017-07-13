@@ -1,0 +1,90 @@
+﻿import { Component, NgModule, AfterViewInit } from '@angular/core';
+import { IgMapComponent } from "igniteui-angular2";
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+
+@Component({
+    selector: 'my-app',
+    template: `
+        <script id="tooltipTemplate" type="text/x-jquery-tmpl">
+            <table>
+                <tr>
+                    <th class="tooltipHeading" colspan="2">${item.Name}, ${item.Country}</th>
+                </tr>
+                <tr>
+                    <td>$${Latitude}:</td>
+                    <td>${item.Latitute}</td>
+                </tr>
+                <tr>
+                    <td>$${Longitude}:</td>
+                    <td>${item.Longitude}</td>
+                </tr>
+            </table>
+        </script>
+        
+        
+        <ig-map widgetId="map" [(options)]="mapOptions"></ig-map>
+    `
+})
+export class AppComponent implements AfterViewInit {
+    
+    public data = [
+        { Name: "Warsaw", Country: "Poland", Latitude: 52.21, Longitude: 21 },
+        { Name: "London", Country: "England", Latitude: 51.50, Longitude: 0.12 },
+        { Name: "Berlin", Country: "Germany", Latitude: 52.50, Longitude: 13.33 },
+        { Name: "Moscow", Country: "Russia", Latitude: 55.75, Longitude: 37.51 },
+        { Name: "Sydney", Country: "Australia", Latitude: -33.83, Longitude: 151.2 },
+        { Name: "Tokyo", Country: "Japan", Latitude: 35.6895, Longitude: 139.6917 },
+        { Name: "Seoul", Country: "South Korea", Latitude: 37.5665, Longitude: 126.9780 },
+        { Name: "Delhi", Country: "India", Latitude: 28.6353, Longitude: 77.2250 },
+        { Name: "Mumbai", Country: "India", Latitude: 19.0177, Longitude: 72.8562 },
+        { Name: "Manila", Country: "Philippines", Latitude: 14.6010, Longitude: 120.9762 },
+        { Name: "Shanghai", Country: "China", Latitude: 31.2244, Longitude: 121.4759 },
+        { Name: "Mexico City", Country: "Mexico", Latitude: 19.4270, Longitude: -99.1276 },
+        { Name: "New York", Country: "United States", Latitude: 40.7561, Longitude: -73.9870 },
+        { Name: "Sao Paulo", Country: "Brasil", Latitude: -23.5489, Longitude: -46.6388 },
+        { Name: "Los Angeles", Country: "United States", Latitude: 34.0522, Longitude: -118.2434 },
+        { Name: "Sofia", Country: "Bulgaria", Latitude: 42.697845, Longitude: 23.321925 }
+    ];
+
+    public mapOptions: any;
+
+    constructor() {
+        this.mapOptions = {
+            width: "700px",
+            height: "500px",
+            windowRect: { left: 0.1, top: 0.1, height: 0.7, width: 0.7 },
+            backgroundContent: {
+                type: "openStreet"
+            },
+            series: [{
+                type: "geographicSymbol",
+                name: "worldCities",
+                dataSource: this.data,
+                latitudeMemberPath: "Latitude",
+                longitudeMemberPath: "Longitude",
+                markerType: "automatic",
+                markerCollisionAvoidance: "fade",
+                markerOutline: "#b51c1c",
+                markerBrush: "#b51c1c",
+                showTooltip: true,
+                tooltipTemplate: "tooltipTemplate"
+            }]
+        };
+    }
+
+    public ngAfterViewInit() {
+        jQuery("#map").find(".ui-widget-content")append("<span class='copyright-notice'><a href='https://www.openstreetmap.org/copyright'>$$(OpenStreetMapCopyright)</a></span>")
+    }
+}
+
+@NgModule({
+    bootstraps: [AppComponent],
+    declarations: [AppComponent, IgMapComponent],
+    imports: [BrowserModule]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);

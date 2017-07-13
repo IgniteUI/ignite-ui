@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Text Editor</Title>
+    <Description></Description>
+<ShortDescription>This sample shows basic options of the igTextEditor.</ShortDescription>
+    <HelpTopics>
+
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>テキスト エディター</Title>
+    <Description></Description>
+<ShortDescription>このサンプルは igTextEditor の基本オプションを紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/editors/text-editor.html</OSSSampleUrl>
+  <Tags>Formatting</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igTextEditor" LinkUrl="ui.igtexteditor" />
+    <ApiLink Text="textMode" LinkUrl="ui.igtexteditor#options:textMode" />
+    <ApiLink Text="placeHolder" LinkUrl="ui.igtexteditor#options:placeHolder" />
+  </ApiLinks>
+</Sample>

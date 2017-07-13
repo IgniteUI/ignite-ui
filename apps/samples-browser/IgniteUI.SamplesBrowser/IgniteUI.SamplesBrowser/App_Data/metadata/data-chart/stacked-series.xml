@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Stacked Series</Title>
+    <Description>This sample shows stacked series of the igDataChart control.</Description>
+<ShortDescription>This sample shows stacked series of the igDataChart control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>積層型シリーズ</Title>
+    <Description>このサンプルでは、igDataChart コントロールの積層型シリーズを紹介します。</Description>
+<ShortDescription>このサンプルでは、igDataChart コントロールの積層型シリーズを紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igDataChart#options:series.type" />
+  </ApiLinks>
+</Sample>

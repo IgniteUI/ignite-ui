@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Configure Items</Title>
+    <Description>This sample demonstrates how to configure igRadialMenu items’ position and span.</Description>
+<ShortDescription>This sample demonstrates how to configure igRadialMenu items’ position and span.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring the Tick Marks (igRadialGauge)" TopicName="igradialgauge-configuring-tick-marks" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>項目の構成</Title>
+    <Description>このサンプルでは、igRadialMenu 項目の位置およびスパンを構成する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、igRadialMenu 項目の位置およびスパンを構成する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="目盛りの構成 (igRadialGauge)" TopicName="igradialgauge-configuring-tick-marks" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="isOpen" LinkUrl="ui.igradialmenu#options:isOpen" />
+    <ApiLink Text="minWedgeCount" LinkUrl="ui.igradialmenu#options:minWedgeCount" />
+    <ApiLink Text="rotationInDegrees" LinkUrl="ui.igradialmenu#options:rotationInDegrees" />
+    <ApiLink Text="itemOption" LinkUrl="ui.igradialmenu#methods:itemOption" />
+  </ApiLinks>
+</Sample>

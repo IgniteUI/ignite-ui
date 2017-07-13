@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Load on Demand</Title>
+    <ShortDescription>
+      <![CDATA[
+      This sample demonstrates how to use the load on demand functionality of igHierarchicalGrid.
+      ]]>
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      Load on demand functionality enables the hierarchical grid to request the data for the child layouts from the server as the user interacts with the grid (expands a layout). This approach significantly reduces the data being transferred between the browser and the server.<br/>
+      The grid in this sample is configured in the controller which is mandatory for load on demand scenario. When you expand a row the data for the child layout will be requested with an AJAX call from the server.
+      ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Load-on-Demand (igHierarchicalGrid)" TopicName="ighierarchicalgrid-load-on-demand"/>     
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ロード オン デマンド</Title>
+    <ShortDescription>
+      <![CDATA[
+      このサンプルでは、igHierarchicalGrid のロードオンデマンド機能の使用方法を紹介します。
+      ]]>
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      ロードオンデマンド機能により、階層グリッドは、ユーザーがグリッドとインタラクションする (レイアウトを展開する) 際に、子レイアウトのデータをサーバーから要求することができます。この方法は、ブラウザーとサーバーの間に送信されるデータの量を減らします。<br/>
+      このサンプルのグリッドは ASP.NET MVC コントローラーで構成されていますが、ロードオンデマンドの場合は必須です。行を展開すると、子レイアウトのデータがサーバーから AJAX 呼び出しで要求されます。
+      ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igHierarchicalGrid ロードオンデマンド" TopicName="ighierarchicalgrid-load-on-demand"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Lazy Loading</Tags>
+</Sample>
+

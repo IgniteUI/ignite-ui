@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>XML Binding</Title>
+    <Description></Description>
+    <ShortDescription>
+      This sample demonstrates how to data bind the igTree to an XML data.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Data Binding igTree" TopicName="igtree-data-binding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>XML のバインド</Title>
+    <Description></Description>
+    <ShortDescription>
+      このサンプルでは、igTree を XML データにバインドする方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="データ バインディング igTree" TopicName="igtree-data-binding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/tree/xml-binding.html</OSSSampleUrl>
+  <Tags>Data Binding,XML</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.igtree#options:dataSource" />
+    <ApiLink Text="dataSourceType" LinkUrl="ui.igtree#options:dataSourceType" />
+    <ApiLink Text="bindings" LinkUrl="ui.igtree#options:bindings" />
+    <ApiLink Text="bindings.textKey" LinkUrl="ui.igtree#options:bindings.textKey" />
+    <ApiLink Text="bindings.childDataProperty" LinkUrl="ui.igtree#options:bindings.childDataProperty" />
+    <ApiLink Text="ig.DataSource " LinkUrl="ig.datasource" />
+    <ApiLink Text="ig.DataSchema " LinkUrl="ig.dataschema" />
+  </ApiLinks>
+</Sample>

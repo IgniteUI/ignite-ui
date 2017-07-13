@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+    <p>$$(select_precision)</p>
+    <div id="rating"></div>
+
+    <table>
+        <tr>
+            <td>$$(current_val)</td>
+            <td>
+                <div id="currValue" style="width:70%"></div>
+            </td>
+        </tr>
+        <tr>
+            <td>$$(percent_val):</td>
+            <td>
+                <input id="chkPercent" type="checkbox" checked />
+            </td>
+        </tr>
+        <tr>
+            <td>$$(Precision):</td>
+            <td>
+                <div class="comboContainer">
+                    <select id="selectPrecision">
+                        <option value="exact">$$(Exact)</option>
+                        <option value="half">$$(Half)</option>
+                        <option value="whole" selected="selected">$$(whole)</option>
+                    </select>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <script src="../../TypeScriptSamples/rating/typescript.js"></script>
+</body>
+</html>

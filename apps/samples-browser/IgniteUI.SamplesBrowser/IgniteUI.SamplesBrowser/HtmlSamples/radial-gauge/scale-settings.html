@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+
+<body>
+    <style type="text/css">
+    	.sliderBounds {
+    	   width: 95px;
+    	   margin: 6px 3px 6px 6px;
+			display: inline-block;
+    	}
+    	.optionContainer {
+    	   width: 154px;
+    	   margin: 2px;
+			padding: 2px;
+			display: inline-block;
+			border: 1px solid #e0e0e0;
+			-moz-border-radius: 4px;
+			-webkit-border-radius: 4px;
+			border-radius: 4px;
+    	}
+    	.selectBounds {
+    	   width: 120px;
+    	}
+    </style>
+
+    <!-- Target element for the igRadialGauge -->
+    <div id="radialgauge"></div>
+
+    <div>
+        <fieldset id="gaugeOptions">
+            <legend>$$(Options)</legend>
+				<div class="optionContainer">
+               $$(StartExtent)
+					<br />
+               <div id="scaleStartExtentSlider" class="sliderBounds"></div>
+               <label id="startExtentLabel">0.57</label>
+				</div>
+				<div class="optionContainer">
+               $$(EndExtent)
+					<br />
+               <div id="scaleEndExtentSlider" class="sliderBounds"></div>
+               <label id="endExtentLabel">0.57</label>
+				</div>
+				<div class="optionContainer">
+               $$(ScaleOversweep)
+					<br />
+               <div id="scaleOversweepSlider" class="sliderBounds"></div>
+               <label id="scaleOversweepLabel">3</label>
+				</div>
+				<div class="optionContainer">
+               $$(SweepDirection)
+					<br />
+               <select id="scaleOversweepDropdown" class="selectBounds">
+                  <option value="clockwise" selected="selected">clockwise</option>
+                  <option value="counterclockwise">counterclockwise</option>
+               </select>
+				</div>
+				<div class="optionContainer">
+               $$(ScaleBrush)
+					<br />
+               <select id="scaleBrushDropdown" class="selectBounds">
+                  <option value="red">$$(ColorRed)</option>
+                  <option value="yellow">$$(ColorYellow)</option>
+                  <option value="green">$$(ColorGreen)</option>
+                  <option value="blue">$$(ColorBlue)</option>
+                  <option value="#45ADD6" selected="selected">$$(ColorLightBlue)</option>
+                  <option value="black">$$(ColorBlack)</option>
+               </select>
+				</div>
+				<div class="optionContainer">
+               $$(TransitionDuration)
+					<br />
+               <div id="transitionDurationSlider" class="sliderBounds"></div>
+               <label id="transitionDurationLabel">2</label>
+				</div>
+        </fieldset>
+    </div>
+
+    <script>
+
+        $(function () {
+            $("#radialgauge").igRadialGauge({
+                height: "350px",
+                width: "100%",
+                transitionDuration: "1500"
+            });
+
+
+            // Scale Start Extent
+            $("#scaleStartExtentSlider").slider({
+                min: 0,
+                max: 1,
+                step: 0.01,
+                value: 0.5,
+                slide: function (event, ui) {
+                    $("#radialgauge").igRadialGauge("option", "scaleStartExtent", ui.value);
+                    $("#startExtentLabel").text(ui.value);
+                }
+            });
+
+            // Scale End Extent
+            $("#scaleEndExtentSlider").slider({
+                min: 0,
+                max: 1,
+                step: 0.01,
+                value: 0.57,
+                slide: function (event, ui) {
+                    $("#radialgauge").igRadialGauge("option", "scaleEndExtent", ui.value);
+                    $("#endExtentLabel").text(ui.value);
+                }
+            });
+
+            // Scale Oversweep
+            $("#scaleOversweepSlider").slider({
+                min: 0,
+                max: 100,
+                value: 3,
+                slide: function (event, ui) {
+                    $("#radialgauge").igRadialGauge("option", "scaleOversweep", ui.value);
+                    $("#scaleOversweepLabel").text(ui.value);
+                }
+            });
+
+            // Sweep Direction
+            $("#scaleOversweepDropdown").on({
+                change: function (e) {
+                    var sweepDir = $(this).val();
+                    $("#radialgauge").igRadialGauge("option", "scaleSweepDirection", sweepDir);
+                }
+            });
+
+            // Scale Brush
+            $("#scaleBrushDropdown").on({
+                change: function (e) {
+                    var scaleColor = $(this).val();
+                    $("#radialgauge").igRadialGauge("option", "scaleBrush", scaleColor);
+                }
+            });
+
+            // Transiton Duration Slider
+            $("#transitionDurationSlider").slider({
+                min: 0,
+                max: 5,
+                step: 0.01,
+                value: 2,
+                slide: function (event, ui) {
+                    $("#radialgauge").igRadialGauge("option", "transitionDuration", ui.value * 1000);
+                    $("#transitionDurationLabel").text(ui.value);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

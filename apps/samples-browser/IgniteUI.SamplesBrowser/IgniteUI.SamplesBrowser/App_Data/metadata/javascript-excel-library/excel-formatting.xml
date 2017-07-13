@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Excel Formatting</Title>
+    <Description>
+      This sample shows a custom header for an Excel table. You can use the Excel library in browsers and in other JavaScript runtimes such as Node.js.
+    </Description>
+    <ShortDescription>
+      This sample shows how to create an Excel worksheet with custom formatting using the Infragistics Ignite UI JavaScript Excel library.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Javascript Excel Library Overview" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="Using the JavaScript Excel Library" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Excel の書式設定</Title>
+    <Description>
+      Excel のテーブルでカスタム ヘッダーを表示しています。Excel ライブラリをブラウザー、あるいは Node.js などの JavaScript ランタイムでも使用できます。
+    </Description>
+    <ShortDescription>
+      このサンプルでは、Infragistics Ignite UI JavaScript Excel ライブラリを使用してカスタム書式設定を持つ Excel ワークシートを作成する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="JavaScript Excel ライブラリの概要" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの使用" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Exporting, Excel</Tags>
+</Sample>

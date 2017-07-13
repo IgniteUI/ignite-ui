@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Financial Indicators</Title>
+    <Description>
+      Financial indicators are exposed as separate chart series types and they complement the financial chart series. Financial indicators provide additional information about stocks prices and trends.</Description>
+    <ShortDescription>
+      This sample shows the variety of financial indicators that are supported by the chart control.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
+      <HelpTopic Title="Configurable Visual Elements (igDataChart)" TopicName="igdatachart-visual-elements" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>財務指標</Title>
+    <Description>財務指標は別のチャート シリーズ タイプとして公開され、ファイナンシャル チャート シリーズで使用できます。財務指標は株価およびトレンドについての情報を提供します。</Description>
+    <ShortDescription>このサンプルでは、チャート コントロールの財務指標を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
+      <HelpTopic Title="構成可能な視覚要素 (igDataChart)" TopicName="igdatachart-visual-elements" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igDataChart#options:series.type" />
+    <ApiLink Text="series.closeMemberPath" LinkUrl="ui.igDataChart#options:series.closeMemberPath" />
+    <ApiLink Text="series.highMemberPath" LinkUrl="ui.igDataChart#options:series.highMemberPath" />
+    <ApiLink Text="series.lowMemberPath" LinkUrl="ui.igDataChart#options:series.lowMemberPath" />
+    <ApiLink Text="series.openMemberPath" LinkUrl="ui.igDataChart#options:series.openMemberPath" />    
+    <ApiLink Text="series.volumeMemberPath" LinkUrl="ui.igDataChart#options:series.volumeMemberPath" />
+  </ApiLinks>
+</Sample>

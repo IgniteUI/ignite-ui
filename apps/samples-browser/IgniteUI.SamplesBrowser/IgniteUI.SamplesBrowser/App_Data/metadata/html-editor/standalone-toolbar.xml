@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Standalone Toolbar</Title>
+    <Description>When a text is selected a toolbar is shown below it. The toolbar options are Bold, Italic and Underline.</Description>
+<ShortDescription>This sample demonstrates how the igHtmlEditor control works with standalone toolbar. </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>スタンドアロン ツールバー</Title>
+    <Description>テキストを選択すると、そのテキストの下にツールバーが表示されます。ツールバーのオプションは太字、斜体、および下線です。</Description>
+<ShortDescription>このサンプルでは、igHtmlEditor コントロールをスタンドアロン ツールバーと動作させる方法を紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/html-editor/standalone-toolbar.html</OSSSampleUrl>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>Extending</Tags>
+  <ApiLinks>
+    <ApiLink Text="executeAction" LinkUrl="ui.igHtmlEditor#methods:executeAction" />
+    <ApiLink Text="actionExecuting" LinkUrl="ui.igHtmlEditor#events:actionExecuting" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+
+    <!-- Target element for the igLinearGauge -->
+    <div id="lineargauge" ></div>
+
+    <script>
+
+        $(function () {
+            $("#lineargauge").igLinearGauge({
+                height: "100px",
+                width: "100%",
+                minimumValue: 0,
+                maximumValue: 10, 
+                value: 1,
+                needleBrush: "white",
+                needleOutline: "#2582a9",
+                isNeedleDraggingEnabled: true,
+                ranges: [
+                   {
+                       name: 'first',
+                       startValue: 0,
+                       endValue: 3, 
+                   },
+                   {
+                       name: 'second',
+                       startValue: 3,
+                       endValue: 7, 
+                   },
+                   {
+                       name: 'third',
+                       startValue: 7,
+                       endValue: 10, 
+                   }
+                ], 
+            });
+        });
+
+    </script>
+</body>
+</html>

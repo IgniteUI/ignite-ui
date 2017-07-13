@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Currency Editor</Title>
+    <Description></Description>
+<ShortDescription>This sample shows different configurations for the currency editor.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igcurrencyeditor-igcurrencyeditor-overview" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>通貨エディター</Title>
+    <Description></Description>
+<ShortDescription>このサンプルは通貨エディターの構成を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igcurrencyeditor-igcurrencyeditor-overview" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/editors/currency-editor.html</OSSSampleUrl>
+  <Tags>Formatting</Tags>
+  <ApiLinks>
+    <ApiLink Text="value" LinkUrl="ui.igcurrencyeditor#options:value" />
+    <ApiLink Text="negativePattern" LinkUrl="ui.igcurrencyeditor#options:negativePattern" />
+    <ApiLink Text="positivePattern" LinkUrl="ui.igcurrencyeditor#options:positivePattern" />
+  </ApiLinks>
+</Sample>

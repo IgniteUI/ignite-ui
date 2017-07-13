@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>QR Settings</Title>
+    <Description>This sample demonstrates configuring the QR-code-specific settings.</Description>
+    <ShortDescription>This sample demonstrates configuring the QR-code-specific settings.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring the QR-Code-Specific Settings (igQRCodeBarcode)" TopicName="igqrcodebarcode-configuring-the-qr-code-specific-settings"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>QR 設定</Title>
+    <Description>このサンプルでは、QR Code の設定を構成する方法を紹介します。</Description>
+    <ShortDescription>このサンプルでは、QR Code の設定を構成する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="QR コード固有の設定の構成 (igQRCodeBarcode)" TopicName="igqrcodebarcode-configuring-the-qr-code-specific-settings"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="data" LinkUrl="ui.igqrcodebarcode#options:data" />
+    <ApiLink Text="eciNumber" LinkUrl="ui.igqrcodebarcode#options:eciNumber" />
+    <ApiLink Text="errorCorrectionLevel" LinkUrl="ui.igqrcodebarcode#options:errorCorrectionLevel" />
+    <ApiLink Text="sizeVersion" LinkUrl="ui.igqrcodebarcode#options:sizeVersion" />
+    <ApiLink Text="encodingMode" LinkUrl="ui.igqrcodebarcode#options:encodingMode" />
+    <ApiLink Text="eciHeaderDisplayMode" LinkUrl="ui.igqrcodebarcode#options:eciHeaderDisplayMode" />
+  </ApiLinks>
+</Sample>

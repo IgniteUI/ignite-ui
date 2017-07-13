@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Basic Use</Title>
+		<Description>
+			These are the basic initialization scenarios of the popover control in JavaScript. To see the popover control in action, click on the Infragistics logo or focus on any of the input fields.
+		</Description>
+		<ShortDescription>This sample demonstrates a popover on a single target element and on multiple target elements.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Adding igPopover" TopicName="adding-igpopover"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>基本使用</Title>
+		<Description>
+      これは JavaScript でポップオーバー コントロールの基本初期化シナリオです。ポップオーバー コントロールを表示するには、Infragistics ロゴの上にホバーするか、入力フィールドをフォーカスします。
+    </Description>
+		<ShortDescription>このサンプルでは、単一の要素のポップオーバー、および複数のターゲット要素のポップオーバーを紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igPopover の追加" TopicName="adding-igpopover"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/popover/basic-popover</OSSSampleUrl>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Getting Started</Tags>
+  <ApiLinks>
+    <ApiLink Text="direction" LinkUrl="ui.igpopover#options:direction" />
+    <ApiLink Text="position" LinkUrl="ui.igpopover#options:position" />
+    <ApiLink Text="closeOnBlur" LinkUrl="ui.igpopover#options:closeOnBlur" />
+    <ApiLink Text="animationDuration" LinkUrl="ui.igpopover#options:animationDuration" />
+    <ApiLink Text="maxHeight" LinkUrl="ui.igpopover#options:maxHeight" />
+    <ApiLink Text="maxWidth" LinkUrl="ui.igpopover#options:maxWidth" />
+    <ApiLink Text="contentTemplate" LinkUrl="ui.igpopover#options:contentTemplate" />
+    <ApiLink Text="headerTemplate" LinkUrl="ui.igpopover#options:headerTemplate" />
+    <ApiLink Text="showOn" LinkUrl="ui.igpopover#options:showOn" />
+  </ApiLinks>
+</Sample>
+

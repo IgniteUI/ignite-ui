@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Excel Exporting</Title>
+    <ShortDescription>
+      This sample shows how easy it is to export the Infragistics Ignite UI data grid to Excel with sorting, filtering, hiding, and summaries enabled.
+    </ShortDescription>
+    <Description>
+      You have several options when exporting grid features; consult the API docs for details.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGridExcelExporter Overview" TopicName="iggridexcelexporter-overview"/>
+      <HelpTopic Title="JavaScript Excel Library Overview" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="Using the JavaScript Excel Library" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>機能とグリッドを Excel へエクスポート</Title>
+    <ShortDescription>
+      このサンプルでは、並べ替え、フィルター、非表示、集計機能が有効な Ignite UI グリッドを Excel にエクスポートする方法を紹介します。
+    </ShortDescription>
+    <Description>
+      グリッド機能のエクスポートで複数のオプションがあります。詳細については、API ヘルプをご参照ください。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGridExcelExporter の概要" TopicName="iggridexcelexporter-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの概要" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの使用" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="igGridExcelExporter" LinkUrl="ig.gridexcelexporter" />
+  </ApiLinks>
+  <Tags>Exporting</Tags>
+</Sample>

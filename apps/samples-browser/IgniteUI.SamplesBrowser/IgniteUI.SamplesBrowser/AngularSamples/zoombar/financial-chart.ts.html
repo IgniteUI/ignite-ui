@@ -1,0 +1,224 @@
+﻿import { Component, NgModule, ViewChild } from '@angular/core';
+import { IgDataChartComponent, IgZoombarComponent, IgPopoverComponent } from "igniteui-angular2";
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+@Component({
+	selector: 'my-app',
+	template: `<ig-data-chart [(options)]="chartOpts" #chart (refreshCompleted)="chartRefreshCompleted($event)" [widgetId]='"chart"'></ig-data-chart>
+                <ig-zoombar [(options)]="zoombarOpts" (windowResized)="zoombarWindowResized($event)" [widgetId]='"zoom"' #zoom></ig-zoombar>
+				<div id="buttonset" class="buttonset" #buttonset>
+					<input type="radio" id="day" name="radio" /><label for="day">$$(Zoombar_Custom_Button_Day)</label>
+					<input type="radio" id="week" name="radio" /><label for="week">$$(Zoombar_Custom_Button_Week)</label>
+					<input type="radio" id="month" name="radio" /><label for="month">$$(Zoombar_Custom_Button_Month)</label>
+				</div>
+				<div id="date">
+				</div>
+                <ig-popover widgetId="popoverLeft" #popoverLeft [options]="popOpts1"></ig-popover>
+                <ig-popover widgetId="popoverRight" #popoverRight [options]="popOpts2"></ig-popover>`
+})
+export class AppComponent implements ngAfterViewInit{
+	private data: any;
+	private chartOpts: any;
+	private zoombarOpts: any;
+	private popOpts1: any;
+	private popOpts2: any;
+	private zoomParams: object = {};
+	private popoverTimeout: number = 0;
+
+	private $lastSelectedButton;
+	private $currentlyDragged;
+	private $lastTarget;
+
+	@ViewChild("buttonset") buttonset: ElementRef;
+	@ViewChild("chart") chart: IgDataChartComponent;
+	@ViewChild("zoom") zoombar: IgZoombarComponent;
+	@ViewChild("popoverLeft") popoverLeft: IgPopoverComponent;
+	@ViewChild("popoverRight") popoverRight: IgPopoverComponent;
+
+	ngAfterViewInit() {
+		var self = this;
+		this.$chart = jQuery("#chart");
+		this.$zoombar = jQuery(this.zoombar.nativeElement);
+		
+		jQuery(this.buttonset.nativeElement).buttonset()
+			.click(function (evt) {
+				self.onClick(evt.target.id);
+			}).mouseup(function (evt) {
+				var label = evt.target;
+				label = (label.nodeName !== "LABEL") ? label.parentNode : label;
+				self.onClick(label.htmlFor, label);
+			});
+	}
+	onClick(button, label) {
+		var newWidth,
+			activeCss = "ui-state-active",
+			viewport = this.chart.option("gridAreaRect"),
+			leftMostValue = this.chart.unscaleValue("xAxis", viewport.left);
+		if (button === "day") {
+			newWidth = 24 * 60 * 60 * 1000;
+		} else if (button === "week") {
+			newWidth = 7 * 24 * 60 * 60 * 1000;
+		} else if (button === "month") {
+			newWidth = 30 * 24 * 60 * 60 * 1000;
+		}
+		// do not process same selected button twice
+		if (!newWidth || this.$lastSelectedButton === button)
+			return;
+		this.$lastSelectedButton = button;
+		newWidth = this.chart.scaleValue("xAxis", new Date(leftMostValue + newWidth));
+		this.zoombar.zoom(this.zoomParams.left * 100, (newWidth * this.zoomParams.width / viewport.width) * 100);
+		// verify/fix appearance of active button
+		if (label) {
+			setTimeout(function () {
+				// condition when mouse-click of buttonset failed
+				if (label.className.indexOf(activeCss) < 0) {
+					var old = jQuery("#buttonset").find("." + activeCss);
+					old.removeClass(activeCss).removeClass("ui-state-focus");
+					label.className += " " + activeCss;
+				}
+			}, 40);
+		}
+	}
+	zoombarWindowResized($event) {
+		var target = jQuery($event.event.originalEvent.target),
+			handle = target.hasClass("ui-igzoombar-window-handle") ?
+				target : this.$lastTarget,
+			self = this,
+			container = handle ? handle.igPopover("container").parent().parent() : null;
+		if (target.hasClass("ui-igzoombar-window-handle")) {
+			this.$lastTarget = target;
+		}
+		if (this.$currentlyDragged && handle[0] !== this.$currentlyDragged[0]) {
+			this.$currentlyDragged.igPopover("hide");
+		}
+		// show the popover if it's not already visible
+		if (container && !container.is(":visible")) {
+			handle.igPopover("show");
+		}
+		if (handle) {
+			// update popovers position
+			handle.igPopover("setCoordinates", {
+				top: handle.offset().top - container.outerHeight(),
+				left: handle.offset().left - container.outerWidth() / 2 + 5
+			});
+			this.$currentlyDragged = handle;
+			if (this.popoverTimeout > 0) {
+				clearTimeout(this.popoverTimeout);
+			}
+			this.popoverTimeout = setTimeout(function () {
+				popoverLeft.igPopover("hide");
+				popoverRight.igPopover("hide");
+				self.popoverTimeout = 0;
+			}, 2000);
+			// finally reset the buttonset
+			jQuery("#buttonset input").removeAttr("checked");
+			jQuery("#buttonset").buttonset("refresh");
+		}
+	}
+	constructor() {
+		this.buttonset
+		this.popOpts1 = {
+			direction: "top",
+			showOn: "focus"
+        }
+		this.popOpts2 = {
+           direction: "top",
+			showOn: "focus"
+        }
+		this.chartOpts = {
+			width: "100%",
+				height: "300px",
+				axes: [
+					{
+						name: "xAxis",
+						type: "categoryDateTimeX",
+						dataSource: financialData1,
+						dateTimeMemberPath: "Date",
+						labelVisibility: "visible"
+					},
+					{
+						name: "yAxis",
+						type: "numericY"
+					}
+				],
+				series: [
+					{
+						name: "series1",
+						dataSource: financialData1,
+						title: "$$(Chart_lbl_priceSeries)",
+						type: "financial",
+						isTransitionInEnabled: true,
+						displayType: "ohlc",
+						xAxis: "xAxis",
+						yAxis: "yAxis",
+						openMemberPath: "Open",
+						highMemberPath: "High",
+						lowMemberPath: "Low",
+						showTooltip: true,
+						tooltipTemplate: "tooltipTemplate",
+						closeMemberPath: "Close",
+						thickness: 2,
+						trendLineBrush: "rgba(68, 172, 214, .8)",
+						trendLineThickness: 5,
+						trendLineType: "exponentialAverage",
+						negativeBrush: "rgba(198, 45, 54, .8)"
+					},
+					{
+						name: "series2",
+						dataSource: financialData2,
+						title: "$$(Chart_lbl_priceSeries)",
+						type: "financial",
+						isTransitionInEnabled: true,
+						xAxis: "xAxis",
+						yAxis: "yAxis",
+						openMemberPath: "Open",
+						highMemberPath: "High",
+						lowMemberPath: "Low",
+						closeMemberPath: "Close",
+						thickness: 2,
+						showTooltip: true,
+						tooltipTemplate: "tooltipTemplate",
+						trendLineBrush: "rgba(73, 73, 73, .8)",
+						trendLineThickness: 5,
+						trendLineType: "exponentialAverage",
+						negativeBrush: "rgba(198, 45, 54, .8)",
+						displayType: "ohlc"
+					}
+				],
+				horizontalZoomable: true,
+				verticalZoomable: false,
+				windowResponse: "immediate"
+		};
+
+		this.zoombarOpts = {
+			target: "#chart",
+			zoomWindowMinWidth: 1.2,
+		};
+	}
+	chartRefreshCompleted ($event) {
+		var viewport = this.chart.option("gridAreaRect"),
+			leftMostValue = this.chart.unscaleValue("xAxis", viewport.left),
+			rightMostValue = this.chart.unscaleValue("xAxis", viewport.left + viewport.width);
+		// get the dates corresponding to the values
+		leftMostValue = new Date(leftMostValue);
+		rightMostValue = new Date(rightMostValue);
+		// set the dates to the popover
+		this.popoverLeft.setContent(jQuery.ig.formatter(leftMostValue, "date", "date"));
+		this.popoverRight.setContent(jQuery.ig.formatter(rightMostValue, "date", "date"));
+		this.zoomParams = {
+			left: $event.ui.chart.actualWindowRect ? $event.ui.chart.actualWindowRect.left : 0.35,
+			width: $event.ui.chart.actualWindowRect ? $event.ui.chart.actualWindowRect.width : 0.30
+		}
+	}
+}
+
+@NgModule({
+	imports:      [ BrowserModule ],
+	declarations: [ AppComponent, IgDataChartComponent, IgZoombarComponent, IgPopoverComponent ],
+	bootstrap:    [ AppComponent ]
+})
+export class AppModule {}
+
+platformBrowserDynamic().bootstrapModule(AppModule);

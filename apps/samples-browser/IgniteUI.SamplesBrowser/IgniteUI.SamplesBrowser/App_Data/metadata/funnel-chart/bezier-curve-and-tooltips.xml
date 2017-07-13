@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Bezier Curve</Title>
+    <Description>
+      This sample demonstrates how to make the appearance of a funnel chart more appealing by using Bezier curves to shape it.
+    </Description>
+    <ShortDescription>
+      The chart also displays tooltips when the mouse is hovered over each of the slices.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igfunnelchart-overview" />
+      <HelpTopic Title="Configuring" TopicName="igfunnelchart-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ベジエ曲線</Title>
+    <Description>
+      このサンプルでは、チャート図形でベジエ曲線を使用し、ファンネル チャートの外観を変更します。
+    </Description>
+    <ShortDescription>
+      また、チャートはマウスがファンネル チャートのスライス上をホバーしたときにツールチップを表示します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igfunnelchart-overview" />
+      <HelpTopic Title="構成" TopicName="igfunnelchart-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+</Sample>

@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <!-- 1. Load libraries -->
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <!-- ReactJS library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react-dom.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.16/browser.js"></script>
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+    <!-- Ignite UI ReactJS Files -->
+    <script src="https://unpkg.com/igniteui-react@1.0.1/igniteui-react.js"></script>
+</head>
+<body>
+    <div id="app">
+        <script type="text/babel">
+
+            let App = React.createClass({
+
+                render: function() {
+
+                    let data = [
+                        { Budget: 30, Department: "$$(Chart_lbl_administration)" },
+                        { Budget: 50, Department: "$$(Chart_lbl_sales)" },
+                        { Budget: 60, Department: "$$(Chart_lbl_it)" },
+                        { Budget: 50, Department: "$$(Chart_lbl_marketing)" },
+                        { Budget: 100, Department: "$$(Chart_lbl_development)" },
+                        { Budget: 20, Department: "$$(Chart_lbl_support)" }
+                    ];
+
+                    let normalChartOptions = {
+                        width: "100%",
+                        height: "450px",
+                        dataSource: data,
+                        valueMemberPath: "Budget",
+                        innerLabelMemberPath: "Budget",
+                        innerLabelVisibility: "visible",
+                        outerLabelMemberPath: "Department",
+                        outerLabelVisibility: "visible"
+                    },
+
+                    let weightedOptions = {
+                        width: "100%",
+                        height: "450px",
+                        leftMargin: 20,
+                        dataSource: data,
+                        valueMemberPath: "Budget",
+                        innerLabelMemberPath: "Budget",
+                        innerLabelVisibility: "visible",
+                        outerLabelMemberPath: "Department",
+                        outerLabelVisibility: "visible",
+                        funnelSliceDisplay: "weighted"
+                    },
+
+                    let invertedChartOptions = {
+                        width: "100%",
+                        height: "450px",
+                        leftMargin: 20,
+                        dataSource: data,
+                        valueMemberPath: "Budget",
+                        innerLabelMemberPath: "Budget",
+                        innerLabelVisibility: "visible",
+                        isInverted: true
+                    }
+
+                    return (
+                        <div class="chartContainer chartContainer3">
+                            <h4>$$(Normal_Funnel)</h4>
+                            <IgFunnelChart id="chartNormal" options={normalChartOptions} />
+                        </div>
+                        <div class="chartContainer chartContainer3">
+                            <h4>$$(Weighted_Slices)</h4>
+                            <IgFunnelChart id="chartWeighted" options={weightedChartOptions} />
+                        </div>
+                        <div class="chartContainer chartContainer3">
+                            <h4>$$(Inverted_Funnel)</h4>
+                            <IgFunnelChart id="chartInverted" options={invertedChartOptions} />
+                        </div>
+                    );
+                }
+            });
+
+            ReactDOM.render(
+                <App />,
+                document.getElementById("app")
+            );
+        </script>
+    </div>
+</body>
+</html>

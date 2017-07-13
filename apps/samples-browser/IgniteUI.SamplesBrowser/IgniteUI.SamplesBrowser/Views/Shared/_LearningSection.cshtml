@@ -1,0 +1,37 @@
+﻿@using Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
+@model SampleViewModel
+<aside id="learning" class="clearfix learning-section">
+    @if (Model.HasApiLinks)
+    {
+        <div>
+            <h3>@Resources.Main.Api_Reference</h3>
+            <ul>
+                @foreach (var item in Model.ApiLinks)
+                {
+                    <li class="contents-list-control"><a href="@item.Url" target="_blank">@item.LinkText</a></li>
+                }
+            </ul>
+        </div>
+    }
+    @if (Model.HasHelpTopics)
+    {
+        <div>
+            <h3>@Resources.Main.Help_Topics</h3>
+            <ul>
+                @foreach (var item in Model.HelpTopics)
+                {
+                    <li class="contents-list-control"><a href="@item.Url" target="_blank">@item.Title</a></li>
+                }
+            </ul>
+        </div>
+    }
+    @if (Model.HasForumLinks)
+    {
+        <div>
+            <h3>@Resources.Main.Community</h3>
+            <ul>
+                <li class="contents-list-control"><a href="@Model.ForumLink.Url" target="_blank">@Model.ForumLink.LinkText</a></li>
+            </ul>
+        </div>
+    }
+</aside>

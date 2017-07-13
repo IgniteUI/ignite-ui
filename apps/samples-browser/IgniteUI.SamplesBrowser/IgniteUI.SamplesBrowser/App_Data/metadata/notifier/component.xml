@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component> 
+  <LocalizedContent Language="en">
+    <Name>Notifier</Name>
+    <Description>
+      Shows Notifier widget functionality.
+    </Description>
+<ShortDescription>
+      Shows Notifier widget functionality.
+    </ShortDescription>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="focus_me" Value="focus me" />
+      <LocalizedSampleString Key="info_msg" Value="Information message." />
+      <LocalizedSampleString Key="success_msg" Value="Success message." />
+      <LocalizedSampleString Key="warning_msg" Value="Warning message." />
+      <LocalizedSampleString Key="error_msg" Value="Error message." />
+      <LocalizedSampleString Key="success" Value="success" />
+      <LocalizedSampleString Key="info" Value="info" />
+      <LocalizedSampleString Key="warning" Value="warning" />
+      <LocalizedSampleString Key="error" Value="error" />
+      <LocalizedSampleString Key="auto" Value="auto" />
+      <LocalizedSampleString Key="popover" Value="popover" />
+      <LocalizedSampleString Key="inline" Value="inline" />
+      <LocalizedSampleString Key="show" Value="show" />
+      <LocalizedSampleString Key="hide" Value="hide" />
+      <LocalizedSampleString Key="Info_messages" Value="Information messages" />
+      <LocalizedSampleString Key="Success_messages" Value="Check out my messages" />
+      <LocalizedSampleString Key="Warning_messages" Value="Warning messages" />
+      <LocalizedSampleString Key="Error_messages" Value="Error messages" />
+      <LocalizedSampleString Key="mode" Value="Message mode:" />
+      <LocalizedSampleString Key="state" Value="Message state:" />
+      <LocalizedSampleString Key="direction" Value="Popover direction:" />
+      <LocalizedSampleString Key="inline_states" Value="Inline States: " />
+      <LocalizedSampleString Key="auto_warnings" Value="Auto warnings: " />
+      <LocalizedSampleString Key="max_val_warnings" Value="Max value warnings:" />
+      <LocalizedSampleString Key="paste_long_text" Value="Paste long text below:" />
+      <LocalizedSampleString Key="enter_val" Value="Enter value different from 1 and 2 in the editor:" />
+      <LocalizedSampleString Key="enter_val_between" Value="Enter value between 0 and 2:" />
+      <LocalizedSampleString Key="spin_over_msgs" Value="Spin-over messages:" />
+      <LocalizedSampleString Key="spinWrapAround_enabled" Value=" Option spinWrapAround is enabled, minValue = 0 and maxValue = 2:" />
+      <LocalizedSampleString Key="spinWrapAround_disabled" Value="Option spinWrapAround is disabled, minValue = 0 and maxValue = 2:" />
+      <LocalizedSampleString Key="top" Value="top" />
+      <LocalizedSampleString Key="left" Value="left" />
+      <LocalizedSampleString Key="right" Value="right" />
+      <LocalizedSampleString Key="bottom" Value="bottom" />
+    </LocalizedSampleStrings>
+    <PageKeywords>Notifier</PageKeywords>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>Notifier</Name>
+    <Description>
+      Notifier ウィジェットの機能を紹介します。
+    </Description>
+<ShortDescription>
+      Notifier ウィジェットの機能を紹介します。
+    </ShortDescription>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="focus_me" Value="この要素をフォーカスします" />
+      <LocalizedSampleString Key="info_msg" Value="情報メッセージ。" />
+      <LocalizedSampleString Key="success_msg" Value="成功メッセージ。" />
+      <LocalizedSampleString Key="warning_msg" Value="警告メッセージ。" />
+      <LocalizedSampleString Key="error_msg" Value="エラー メッセージ。" />
+      <LocalizedSampleString Key="success" Value="成功" />
+      <LocalizedSampleString Key="info" Value="情報" />
+      <LocalizedSampleString Key="warning" Value="警告" />
+      <LocalizedSampleString Key="error" Value="エラー" />
+      <LocalizedSampleString Key="auto" Value="自動" />
+      <LocalizedSampleString Key="popover" Value="ポップオーバー" />
+      <LocalizedSampleString Key="inline" Value="インライン" />
+      <LocalizedSampleString Key="show" Value="表示" />
+      <LocalizedSampleString Key="hide" Value="非表示" />
+      <LocalizedSampleString Key="Info_messages" Value="情報メッセージ" />
+      <LocalizedSampleString Key="Success_messages" Value="メッセージを参照してください" />
+      <LocalizedSampleString Key="Warning_messages" Value="警告メッセージ" />
+      <LocalizedSampleString Key="Error_messages" Value="エラー メッセージ" />
+      <LocalizedSampleString Key="mode" Value="メッセージ モード:" />
+      <LocalizedSampleString Key="state" Value="メッセージ状態:" />
+      <LocalizedSampleString Key="direction" Value="ポップオーバー方向:" />
+      <LocalizedSampleString Key="inline_states" Value="インライン状態: " />
+      <LocalizedSampleString Key="auto_warnings" Value="自動警告: " />
+      <LocalizedSampleString Key="max_val_warnings" Value="最大値の警告:" />
+      <LocalizedSampleString Key="paste_long_text" Value="長いテキストを以下に貼り付けます:" />
+      <LocalizedSampleString Key="enter_val" Value="1 または 2 以外の値をエディターに入力:" />
+      <LocalizedSampleString Key="enter_val_between" Value="0 ～ 2 までの値を入力:" />
+      <LocalizedSampleString Key="spin_over_msgs" Value="スピン オーバー メッセージ:" />
+      <LocalizedSampleString Key="spinWrapAround_enabled" Value="spinWrapAround オプションが有効で、minValue = 0 および maxValue = 2:" />
+      <LocalizedSampleString Key="spinWrapAround_disabled" Value="spinWrapAround オプションが無効で、minValue = 0 および maxValue = 2:" />
+      <LocalizedSampleString Key="top" Value="上" />
+      <LocalizedSampleString Key="left" Value="左" />
+      <LocalizedSampleString Key="right" Value="右" />
+      <LocalizedSampleString Key="bottom" Value="下" />
+    </LocalizedSampleStrings>
+    <PageKeywords>Notifier</PageKeywords>
+  </LocalizedContent>
+  <ClientApiUrl>ui.ignotifier</ClientApiUrl>
+  <HelpPageName>ignotifier-overview</HelpPageName>
+  <ForumNumber></ForumNumber>
+  <IconImage>jquery-bar-chart-logo.png</IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <IsFeatureComponent>True</IsFeatureComponent>
+  <Status>Updated</Status>
+  <TOC>
+    <Sample>inline-messages</Sample>   
+  </TOC>
+</Component>

@@ -1,0 +1,176 @@
+
+import { Component, NgModule, OnInit } from '@angular/core';
+import { HttpModule, Http } from '@angular/http';
+import { IgDataChartComponent, IgLayoutManagerComponent } from "igniteui-angular2";
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+import { Observable } from 'rxjs/Observable';
+import 'rxjs/add/observable/forkJoin';
+import 'rxjs/add/operator/map';
+
+declare var jQuery: any;
+
+@Component({
+    selector: 'my-app',
+    template: `
+        <div id="layout-wrapper">
+            <ig-layout-manager widgetId="layout" [(options)]="layoutConfig">
+                <div>
+                    <div class="box">
+                        <div class="box-title">$$(last_run_speed)</div>
+                        <ig-data-chart widgetID="speedLineChart" class="chartElement" [(options)]="speedChartConfig"></ig-data-chart>
+                    </div>
+                </div>
+                <div>
+                    <div class="box">
+                        <div class="box-title">$$(total_distance_last_week)</div>
+                        <div class="box-body-big-text">$$(49_km)</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="box">
+                        <div class="box-title">$$(total_cal_last_week)</div>
+                        <div class="box-body-big-text">$$(3675_cal)</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="box">
+                        <div class="box-title">$$(total_distance_last_month)</div>
+                        <ig-data-chart widgetId="totalKmBarChart" class="chartElement" [(options)]="totalKmChartConfig"></ig-data-chart>
+                    </div>
+                </div>
+            </ig-layout-manager>
+        </div>
+    `
+})
+export class AppComponent implements OnInit {
+    
+    private lastMonthRunUrl: string = "/data-files/last-month-run-km.js";
+    private runningSpeedUrl: string = "/data-files/running-speed.js";
+    
+    public runningSpeedData: any[] = [];
+    public lastMonthKmRun: any[] = [];
+
+    public layoutConfig = {
+        layoutMode: "grid",
+        width: "100%",
+        height: "500px",
+        gridLayout: {
+            cols: 3,
+            rows: 3
+        },
+        items: [
+            {
+                rowSpan: 2,
+                colSpan: 2,
+                colIndex: 0,
+                rowIndex: 0
+            },
+            {
+                rowSpan: 1,
+                colSpan: 1,
+                rowIndex: 0,
+                colIndex: 2
+            },
+            {
+                rowSpan: 1,
+                colSpan: 1,
+                rowIndex: 1,
+                colIndex: 2
+            },
+            {
+                rowSpan: 1,
+                colSpan: 3,
+                colIndex: 0,
+                rowIndex: 2
+            }
+        ]
+    };
+
+    public speedChartConfig = {
+        width: "100%",
+        height: "283px",
+        dataSource: this.runningSpeedData,
+        axes: [
+            {
+                name: "kmAxis",
+                type: "categoryX",
+                label: "km"
+            },
+            {
+                name: "averageSpeedAxis",
+                type: "numericY",
+                minimumValue: 8,
+                maximumValue: 15,
+                title: "$$(speed_km_h)",
+            }
+        ],
+        series: [
+            {
+                name: "speed",
+                type: "spline",
+                title: "speed",
+                xAxis: "kmAxis",
+                yAxis: "averageSpeedAxis",
+                valueMemberPath: "speedPerHour",
+                isTransitionInEnabled: true,
+                isHighlightingEnabled: true,
+                brush: "#f60",
+                thickness: 3
+            }
+        ]
+    };
+
+    public totalKmChartConfig = {
+        width: "100%",
+        height: "117px",
+        dataSource: this.lastMonthKmRun,
+        outlines: ["rgba(0,0,0,0)"],
+        axes: [{
+            name: "monthDayAxis",
+            type: "categoryX",
+            label: "monthDay",
+            interval: 1
+        },
+        {
+            name: "kmRunAxis",
+            type: "numericY",
+            title: "$$(km)"
+        }],
+        series: [{
+            name: "lastMonth",
+            type: "column",
+            isHighlightingEnabled: true,
+            isTransitionInEnabled: true,
+            xAxis: "monthDayAxis",
+            yAxis: "kmRunAxis",
+            valueMemberPath: "kmRun",
+            brush: "#f60",
+            thickness: 0,
+            radius: 0
+        }]
+    };
+    
+    constructor(private http: Http) {}
+    
+    public ngOnInit() {
+        
+        let getLastMonth = this.http.get(this.lastMonthRunUrl).map(res => res.json());
+        let getRunningSpeed = this.http.get(this.runningSpeedUrl).map(res => res.json());
+        
+        Observable.forkJoin([getLastMonth, getRunningSpeed]).subscribe(res => {
+            this.lastMonthKmRun = res[0];
+            this.runningSpeedData = res[1];
+        });
+    }
+}
+
+@NgModule({
+    bootstraps: [AppComponent],
+    declarations: [AppComponent, IgDataChartComponent, IgLayoutManagerComponent],
+    imports: [BrowserModule, HttpModule]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);
+    

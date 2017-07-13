@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    
+    <script src="../../igniteui/js/infragistics.loader.js"></script>
+    
+    <script src="../../data-files/scheduler-data.js"></script>
+</head>
+<body>
+    <div id="scheduler"></div>
+    <script>
+        $.ig.loader({
+            scriptPath: "../../igniteui/js/",
+            cssPath: "../../igniteui/css/",
+            resources: "igScheduler",
+            ready: function () {
+                var scheduleListDataSource = new $.ig.scheduler.ScheduleListDataSource(),
+                    appointmentsDS = new $.ig.DataSource({
+                        primaryKey: "id",
+                        dataSource: appointments
+                    });
+
+                appointmentsDS.dataBind();
+
+                scheduleListDataSource.resourceItemsSource(resources);
+                scheduleListDataSource.appointmentItemsSource(appointmentsDS);
+
+                $("#scheduler").igScheduler({
+                    height: "650px",
+                    width: "760px",
+                    monthViewSettings: {
+                        isAgendaVisible: true
+                    },
+                    selectedDate: today,
+                    dataSource: scheduleListDataSource
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

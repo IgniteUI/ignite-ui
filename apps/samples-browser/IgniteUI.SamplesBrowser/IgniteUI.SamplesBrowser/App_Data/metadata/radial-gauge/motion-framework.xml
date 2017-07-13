@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Animations</Title>
+    <Description>You can control the speed of the animations by setting the 'transitionDuration' option.</Description>
+    <ShortDescription>This sample demonstrates animated transitions between configuration states of igRadialGauge control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igRadialGauge" TopicName="igradialgauge" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>アニメーション</Title>
+    <Description>'transistionDuration' オプションを設定してアニメーションのスピードを制御できます。</Description>
+    <ShortDescription>このサンプルでは、igRadialGauge コントロールの構成状態のアニメーション化されたトランジションを紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igRadialGauge" TopicName="igradialgauge" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime> 
+  <Status></Status>
+  <Tags>Animation</Tags>
+  <ApiLinks>
+    <ApiLink Text="transitionDuration" LinkUrl="ui.igradialgauge#options:transitionDuration" />
+  </ApiLinks>
+</Sample>

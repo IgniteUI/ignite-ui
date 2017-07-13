@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Layouts</Title>
+    <Description>
+      This sample demonstrates how the different options can change the layout of the pie chart control.
+    </Description>
+    <ShortDescription>
+      This sample demonstrates how the different options can change the layout of the pie chart control.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igpiechart-overview" />
+      <HelpTopic Title="Adding Pie Chart" TopicName="igpiechart-adding" />
+      <HelpTopic Title="Styling Themes" TopicName="igpiechart-styling-themes" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>レイアウト</Title>
+    <Description>
+      このサンプルでは、円チャート コントロールのレイアウトを変更するオプションを紹介します。
+    </Description>
+    <ShortDescription>
+      このサンプルでは、円チャート コントロールのレイアウトを変更するオプションを紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igpiechart-overview" />
+      <HelpTopic Title="円チャートの追加" TopicName="igpiechart-adding" />
+      <HelpTopic Title="テーマのスタイル設定" TopicName="igpiechart-styling-themes" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="radiusFactor" LinkUrl="ui.igPieChart#options:radiusFactor" />
+    <ApiLink Text="labelsPosition" LinkUrl="ui.igPieChart#options:labelsPosition" />
+    <ApiLink Text="leaderLineType" LinkUrl="ui.igPieChart#options:leaderLineType" />
+    <ApiLink Text="labelExtent" LinkUrl="ui.igPieChart#options:labelExtent" />
+    <ApiLink Text="legend" LinkUrl="ui.igPieChart#options:legend" />
+  </ApiLinks>
+</Sample>

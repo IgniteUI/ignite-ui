@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">barcode/basic-configuration</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Description>
+      <![CDATA[
+      As with all Ignite UI controls, you can use the igQRBarcode ASP.NET MVC helper in your ASP.NET MVC views. You can customize the following:
+      <ul>
+        <li><a href="~/barcode/configuring-the-qr-code-specific-settings">Encoding</a></li>
+        <li><a href="~/barcode/qr-barcode-dimensions">Size</a></li>
+        <li><a href="~/barcode/configuring-colors">Color</a></li>
+      </ul>
+      See the complete list of samples in the menu.
+     ]]>
+    </Description>
+    <ShortDescription>
+      The igQRBarcode control is a HTML5, canvas-based control. It renders QR (Quick Response) Codes representing alphanumeric data such as a URL.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Description>
+      <![CDATA[
+      すべての Ignite UI コントロールと同じように、igQRBarcode ASP.NET MVC ヘルパー を ASP.NET MVC ビューで使用できます。以下の機能をカスタマイズできます:
+      <ul>
+        <li><a href="~/barcode/configuring-the-qr-code-specific-settings">エンコード</a></li>
+        <li><a href="~/barcode/qr-barcode-dimensions">サイズ</a></li>
+        <li><a href="~/barcode/configuring-colors">色</a></li>
+      </ul>
+      サンプルをすべて表示するには、メニューを参照してください。
+     ]]>
+    </Description>
+    <ShortDescription>
+      igQRBarcode コントロールは HTML5 キャンバス ベース コントロールです。URL などの文字/数字データを表す QR (Quick Response) コードを描画します。
+    </ShortDescription>
+  </LocalizedContent>
+</Sample>

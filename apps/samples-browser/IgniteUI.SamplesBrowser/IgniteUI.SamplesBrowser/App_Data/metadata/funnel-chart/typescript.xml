@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+      The sample shows how to enable slice selection functionality for the funnel charts and how to handle the slice selected event.
+    </Description>
+    <ShortDescription>
+      This sample demonstrates how to create Funnel Chart with and without weighted slices in TypeScript.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript との連携</Title>
+    <Description>
+      ファンネル チャートのスライス選択機能を有効にし、スライスの選択イベントを処理する方法を紹介します。
+    </Description>
+    <ShortDescription>
+      このサンプルでは、TypeScript でウェイト スライス可能なファンネル チャートを作成する方法を紹介します。
+    </ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+
+  <!-- Excluding from jsFiddle because it cannot parse the TypeScript input. -->
+  <JsFiddle Exclude="true"></JsFiddle>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

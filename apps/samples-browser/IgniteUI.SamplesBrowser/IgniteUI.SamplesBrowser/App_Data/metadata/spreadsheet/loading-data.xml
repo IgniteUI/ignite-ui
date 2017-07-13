@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+	<LocalizedContent Language="en">
+		<Title>Import Data From Excel File</Title>
+		<Description>Using File API, the Excel file is read into Uint8Array object, which is then passed to the load method exposed by the Excel library. Once the workbook is obtained and igSpreadsheet control is initilized, the workbook is set to be displayed via the control's options.</Description>
+		<ShortDescription>This sample demonstrates how to load an Excel file and display it via igSpreadsheet control.</ShortDescription>
+		<HelpTopics>
+			<HelpTopic Title="igSpreadsheet Overview" TopicName="igspreadsheet-overview" />
+			<HelpTopic Title="Adding igSpreadsheet" TopicName="adding-igspreadsheet" />
+			<HelpTopic Title="Configuring igSpreadsheet" TopicName="configuring-igspreadsheet" />
+		</HelpTopics>
+	</LocalizedContent>
+	<LocalizedContent Language="ja">
+		<Title>Excel ファイルからデータをインポート</Title>
+		<Description>File API を使用して、Excel ファイルが Uint8Array オブジェクトに読み込まれ、このオブジェクトが Excel ライブラリに公開される load メソッドに渡されます。ワークブックが取得され、igSpreadsheet コントロールが初期化された後、ワークブックはコントロールのオプションによって表示されます。</Description>
+		<ShortDescription>このサンプルでは、igSpreadsheet コントロールで Excel ファイルを読み込んで表示する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igSpreadsheet の概要" TopicName="igspreadsheet-overview" />
+      <HelpTopic Title="igSpreadsheet の追加" TopicName="adding-igspreadsheet" />
+      <HelpTopic Title="igSpreadsheet の構成" TopicName="configuring-igspreadsheet" />
+    </HelpTopics>
+	</LocalizedContent>
+	<ServerRuntime>File</ServerRuntime>
+	<Status></Status>
+	<IsOSS>False</IsOSS>
+	<OSSSampleUrl></OSSSampleUrl>
+	<Tags></Tags>
+	<ApiLinks>
+	</ApiLinks>
+</Sample>

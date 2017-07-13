@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Contour Series</Title>
+    <Description>Hundreds of thousands of points showing precipitation measurements from many of weather stations in USA are displayed in the sample.</Description>
+    <ShortDescription>This sample demonstrates how to bind pre-triangulated files (.ITF) to the igMap control and configure a geographic contour line series. </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="overview-igmap" />
+      <HelpTopic Title="Creating Different Kinds of Maps" TopicName="igmap-creating-different-kinds-maps" />
+      <HelpTopic Title="Contour Line Series" TopicName="igmap-configuring-geographic-contour-line-series" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>等高線シリーズ</Title>
+    <Description>米国の気象観測所による降水量のデータを数千のポイントを使用して表示します。</Description>
+    <ShortDescription>このサンプルでは、三角形分割ファイル (.ITF) をマップ コントロールにバインドし、地理等高線シリーズを構成する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="overview-igmap" />
+      <HelpTopic Title="マップ種類の作成" TopicName="igmap-creating-different-kinds-maps" />
+      <HelpTopic Title="等高線シリーズ" TopicName="igmap-configuring-geographic-contour-line-series" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>Hosted</ServerRuntime>  
+  <Status></Status>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <ExcludeFromZip>True</ExcludeFromZip>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igMap#options:series.type" />
+    <ApiLink Text="series.fillScale" LinkUrl="ui.igMap#options:series.fillScale" />
+    <ApiLink Text="series.triangleVertexMemberPath1" LinkUrl="ui.igMap#options:series.triangleVertexMemberPath1" />
+    <ApiLink Text="series.triangleVertexMemberPath2" LinkUrl="ui.igMap#options:series.triangleVertexMemberPath2" />
+    <ApiLink Text="series.triangleVertexMemberPath3" LinkUrl="ui.igMap#options:series.triangleVertexMemberPath3" />
+    <ApiLink Text="series.longitudeMemberPath" LinkUrl="ui.igMap#options:series.longitudeMemberPath" />
+    <ApiLink Text="series.latitudeMemberPath" LinkUrl="ui.igMap#options:series.latitudeMemberPath" />
+    <ApiLink Text="series.triangulationDataSource" LinkUrl="ui.igMap#options:series.triangulationDataSource" />
+  </ApiLinks>
+</Sample>

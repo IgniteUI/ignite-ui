@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Category Chart Tooltips</title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+
+    <style type="text/css">
+        .chart {
+            position: relative;
+            float: left;
+        }
+    </style>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+</head>
+<body>
+    <script id="tooltipTemplate" type="text/x-jquery-tmpl">
+        <div id="tooltip" class="ui-widget-content ui-corner-all">
+            <div style="margin:10px;color:#7446B9">
+                <span id="tooltipValue">$$(CategoryChartTooltips_Population): ${item.Pop2025}</span>
+            </div>
+        </div>
+    </script>
+
+    <div id="chart" class="chart" style="width:800px;height:400px"></div>
+
+    <script type="text/javascript">
+        var data = [
+                 { "CountryName": "India", "Pop2025": 1396 },
+                 { "CountryName": "China", "Pop2025": 1394 },
+                 { "CountryName": "United States", "Pop2025": 351 },
+                 { "CountryName": "Indonesia", "Pop2025": 277 },
+                 { "CountryName": "Brazil", "Pop2025": 218 }
+        ];
+
+        $(function () {
+            $("#chart").igCategoryChart({
+                title: "$$(CategoryChartTooltips_PopulationPerCountry)",
+                subtitle: "$$(CategoryChartTooltips_PopulationProjection)",
+                xAxisTitle: "$$(AxisIntervals_XAxisTitle)",
+                yAxisTitle: "$$(AxisIntervals_YAxisTitle)",
+                dataSource: data,
+                chartType: "column",
+                tooltipTemplate: "tooltipTemplate"
+            });
+        });
+    </script>
+</body>
+</html>

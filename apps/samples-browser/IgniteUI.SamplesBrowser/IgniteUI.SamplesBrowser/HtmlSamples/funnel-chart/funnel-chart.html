@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+    <link href="../../css/charts/chart-samples.css" type="text/css" rel="stylesheet" />
+    <script type="text/javascript">
+        var data = [
+            { Budget: 30, Department: "$$(Chart_lbl_administration)" },
+            { Budget: 50, Department: "$$(Chart_lbl_sales)" },
+            { Budget: 60, Department: "$$(Chart_lbl_it)" },
+            { Budget: 50, Department: "$$(Chart_lbl_marketing)" },
+            { Budget: 100, Department: "$$(Chart_lbl_development)" },
+            { Budget: 20, Department: "$$(Chart_lbl_support)" }
+        ];
+
+        $(function () {
+            //  Create a basic funnel chart
+            $("#chartNormal").igFunnelChart({
+                width: "100%",  //"325px",
+                height: "450px",
+                dataSource: data,
+                valueMemberPath: "Budget",
+                innerLabelMemberPath: "Budget",
+                innerLabelVisibility: "visible",
+                outerLabelMemberPath: "Department",
+                outerLabelVisibility: "visible"
+            });
+
+            //  Create a funnel chart with weighted size slices
+            $("#chartWeighted").igFunnelChart({
+                width: "100%",  //"325px",
+                height: "450px",
+                leftMargin: 20,
+                dataSource: data,
+                valueMemberPath: "Budget",
+                innerLabelMemberPath: "Budget",
+                innerLabelVisibility: "visible",
+                outerLabelMemberPath: "Department",
+                outerLabelVisibility: "visible",
+                funnelSliceDisplay: "weighted"
+            });
+
+            //  Create an inverted funnel chart
+            $("#chartInverted").igFunnelChart({
+                width: "100%",  //"325px",
+                height: "450px",
+                leftMargin: 20,
+                dataSource: data,
+                valueMemberPath: "Budget",
+                innerLabelMemberPath: "Budget",
+                innerLabelVisibility: "visible",
+                isInverted: true
+            });
+        });
+    </script>
+
+    <div class="sampleContent">
+        <div class="chartContainer chartContainer3">
+            <h4>$$(Normal_Funnel)</h4>
+            <div id="chartNormal"></div>
+        </div>
+        <div class="chartContainer chartContainer3">
+            <h4>$$(Weighted_Slices)</h4>
+            <div id="chartWeighted"></div>
+        </div>
+        <div class="chartContainer chartContainer3">
+            <h4>$$(Inverted_Funnel)</h4>
+            <div id="chartInverted"></div>
+        </div>
+    </div>
+</body>
+</html>

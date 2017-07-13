@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<MovedLinks>
+<Link OldUrl="grid/multi-row-layout-inline-editing" NewUrl="grid/multi-row-layout-editing" IsHelpLink="false"></Link>
+<Link OldUrl="grid/column-hiding" NewUrl="grid/column-management" IsHelpLink="false"></Link>
+<Link OldUrl="grid/column-resizing" NewUrl="grid/column-management" IsHelpLink="false"></Link>
+<Link OldUrl="grid/column-moving" NewUrl="grid/column-management" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/chart-title" NewUrl="data-chart/overview" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/chart-elements" NewUrl="data-chart/overview" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/chart-fill-gradients" NewUrl="data-chart/overview" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/motion-framework" NewUrl="data-chart/overview" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/drop-shadows" NewUrl="data-chart/overview" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/transition-animation-financial" NewUrl="data-chart/overview" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/series-highlighting" NewUrl="data-chart/overview" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/series-highlighting-financial" NewUrl="data-chart/overview" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/custom-series-highlighting" NewUrl="data-chart/overview" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/numeric-xaxis-intervals" NewUrl="data-chart/overview" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/category-xaxis-intervals" NewUrl="data-chart/overview" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/composite-chart" NewUrl="help/igdatachart-series-types" IsHelpLink="true"></Link>
+<Link OldUrl="data-chart/chart-navigation" NewUrl="igdatachart-configuring-navigation-features" IsHelpLink="true"></Link>
+<Link OldUrl="data-chart/category-highlight-layer" NewUrl="data-chart/multiple-layers" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/category-item-highlight-layer" NewUrl="data-chart/multiple-layers" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/category-tooltip-layer" NewUrl="data-chart/multiple-layers" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/item-tooltip-layer" NewUrl="data-chart/multiple-layers" IsHelpLink="false"></Link>
+<Link OldUrl="data-chart/crosshair-layer" NewUrl="data-chart/multiple-layers" IsHelpLink="false"></Link>
+<Link OldUrl="editors/date-picker-new" NewUrl="editors/date-picker-overview" IsHelpLink="false"></Link>
+<Link OldUrl="grid/xml-binding" NewUrl="help/iggrid-binding-iggrid-to-xml" IsHelpLink="true"></Link>
+<Link OldUrl="grid/append-rows-on-demand" NewUrl="help/append-rows-on-demand-overview" IsHelpLink="true"></Link>
+<Link OldUrl="editors/date-and-time-formats" NewUrl="editors/date-editor" IsHelpLink="false"></Link>
+<Link OldUrl="editors/bind-editors-with-ko" NewUrl="help/configuring-knockout-support-(editors)" IsHelpLink="true"></Link>
+<Link OldUrl="grid/html-binding" NewUrl="help/iggrid-binding-to-html-table-data" IsHelpLink="true"></Link>
+<Link OldUrl="grid/multi-row-layout" NewUrl="help/iggrid-multirowlayout" IsHelpLink="true"></Link>
+<Link OldUrl="grid/jsrender-integration" NewUrl="help/iggrid-jsrender-integration" IsHelpLink="true"></Link>
+<Link OldUrl="grid/auto-generate-columns" NewUrl="help/iggrid-columns-and-layout#autoGenerateColumns" IsHelpLink="true"></Link>
+<Link OldUrl="grid/editing-custom-editor-provider" NewUrl="grid/customize-updating" IsHelpLink="false"></Link>
+<Link OldUrl="grid/custom-modal-dialog" NewUrl="grid/customize-updating" IsHelpLink="false"></Link>
+<Link OldUrl="grid/grid-layout" NewUrl="help/iggrid-columns-and-layout#width-height" IsHelpLink="true"></Link>
+<Link OldUrl="grid/configure-text-alignment" NewUrl="help/iggrid-columns-and-layout#cell-text-alignment" IsHelpLink="true"></Link>
+<Link OldUrl="grid/column-format-function" NewUrl="help/iggrid-columns-and-layout#column-formatting" IsHelpLink="true"></Link>
+<Link OldUrl="grid/editing-api-events" NewUrl="help/iggrid-updating#api" IsHelpLink="true"></Link>
+<Link OldUrl="pie-chart/xml-binding" NewUrl="help/igpiechart-databinding" IsHelpLink="true"></Link>
+<Link OldUrl="funnel-chart/xml-binding" NewUrl="help/igfunnelchart-binding-to-data" IsHelpLink="true"></Link>
+<Link OldUrl="sparkline/bind-to-remote-data" NewUrl="help/igsparkline-binding-to-data" IsHelpLink="true"></Link>
+<Link OldUrl="editors/text-editor-mvc" NewUrl="help/igtexteditor-overview" IsHelpLink="true"></Link>
+<Link OldUrl="editors/numeric-editor-mvc" NewUrl="help/ignumericeditor-overview" IsHelpLink="true"></Link>
+<Link OldUrl="editors/mask-editor-mvc" NewUrl="help/igmaskeditor--overview" IsHelpLink="true"></Link>
+<Link OldUrl="editors/date-editor-mvc" NewUrl="help/igdateeditor-overview" IsHelpLink="true"></Link>
+<Link OldUrl="html-editor/api-and-events" NewUrl="html-editor/overview" IsHelpLink="false"></Link>
+<Link OldUrl="html-editor/angular" NewUrl="html-editor/overview" IsHelpLink="false"></Link>
+<Link OldUrl="html-editor/typescript" NewUrl="html-editor/overview" IsHelpLink="false"></Link>
+<Link OldUrl="combo/angular" NewUrl="combo/overview" IsHelpLink="false"></Link>
+<Link OldUrl="combo/typescript" NewUrl="combo/overview" IsHelpLink="false"></Link>
+<Link OldUrl="hierarchical-grid/json-binding" NewUrl="help/ighierarchicalgrid-initializing" IsHelpLink="true"></Link>
+<Link OldUrl="layout-manager/border-layout" NewUrl="help/iglayoutmanager-adding#js-steps" IsHelpLink="true"></Link>
+<Link OldUrl="tile-manager/angular" NewUrl="tile-manager/overview" IsHelpLink="false"></Link>
+<Link OldUrl="tile-manager/typescript" NewUrl="tile-manager/overview" IsHelpLink="false"></Link>
+<Link OldUrl="hierarchical-grid/selection" NewUrl="hierarchical-grid/selection-rowselectors" IsHelpLink="false"></Link>
+<Link OldUrl="hierarchical-grid/row-selectors" NewUrl="hierarchical-grid/selection-rowselectors" IsHelpLink="false"></Link>
+	<Link OldUrl="grid/json-binding" NewUrl="help/iggrid-binding-to-javascript-array-and-json-array" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/xml-binding" NewUrl="help/iggrid-binding-iggrid-to-xml" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/datatable-binding" NewUrl="help/iggrid-binding-to-datatable" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/bind-grid-with-ko" NewUrl="help/iggrid-configuring-knockout-support" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/bind-web-api" NewUrl="help/iggrid-binding-to-webapi" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/typescript" NewUrl="help/typescript-samples" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/angular" NewUrl="grid/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="grid/feature-chooser" NewUrl="help/iggrid-feature-chooser" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/feature-persistence" NewUrl="grid/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="grid/history" NewUrl="grid/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="grid/cell-merging" NewUrl="help/iggrid-cellmerging-overview" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/unbound-column" NewUrl="help/iggrid-unboundcolumns-overview" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/row-selectors" NewUrl="help/iggrid-configuring-row-selectors" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/aspnet-mvc-helper" NewUrl="grid/summaries-remote" IsHelpLink="false"></Link>
+	<Link OldUrl="grid/advanced-filtering" NewUrl="help/iggrid-filtering" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/custom-conditions-filtering" NewUrl="help/iggrid-filtering#customCond" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/sorting-remote" NewUrl="help/iggrid-sorting-overview" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/sorting-local" NewUrl="help/iggrid-sorting-overview" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/paging" NewUrl="help/iggrid-paging" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/grouping-api" NewUrl="help/iggrid-groupby-overview#api-usage" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/grouping-customization" NewUrl="help/iggrid-groupby-overview#api-usage" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/summaries" NewUrl="grid/summaries-remote" IsHelpLink="false"></Link>
+	<Link OldUrl="grid/summaries-custom" NewUrl="grid/summaries-remote" IsHelpLink="false"></Link>
+	<Link OldUrl="grid/tooltips" NewUrl="help/iggrid-tooltips-overview" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/multi-column-headers" NewUrl="help/iggrid-multicolumnheaders-multicolumnheaders" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/handling-complex-objects" NewUrl="help/iggrid-columns-and-layout#defining-mapper" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/manual-remote-features-handling" NewUrl="help/handling-remote-features-manually" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/responsive-web-design-mode" NewUrl="help/iggrid-responsive-web-design-mode-creating-custom-profile" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/responsive-vertical-rendering" NewUrl="help/iggrid-responsive-web-design-mode-configuring-vertical-column-rendering" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/twitter-bootstrap" NewUrl="help/iggrid-responsive-web-design-mode-configuring-bootstrap-support" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/responsive-single-column-template" NewUrl="help/iggrid-responsive-web-design-mode-configuring-single-column-template" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/row-edit-dialog" NewUrl="help/iggrid-updating-roweditdialog" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/checkbox-column" NewUrl="help/iggrid-columns-and-layout#checkboxes" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/column-template" NewUrl="help/creating-a-basic-column-template-in-the-iggrid" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/column-formats" NewUrl="help/iggrid-columns-and-layout#column-formatting" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/grid-api-events" NewUrl="help/iggrid-overview" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/virtualization-fixed" NewUrl="help/iggrid-enabling-and-configuring-virtualization#fixed-row" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/virtualization-continuous" NewUrl="help/iggrid-enabling-and-configuring-virtualization#continuous" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/rest-editing" NewUrl="help/iggrid-rest-updating" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/paste-from-excel" NewUrl="help/implementing-paste-from-excel" IsHelpLink="true"></Link>
+	<Link OldUrl="hierarchical-grid/xml-binding" NewUrl="help/ighierarchicalgrid-binding-to-local-data#xml" IsHelpLink="true"></Link>
+	<Link OldUrl="hierarchical-grid/dataset-binding" NewUrl="help/ighierarchicalgrid-binding-to-dataset" IsHelpLink="true"></Link>
+	<Link OldUrl="hierarchical-grid/bind-hgrid-with-ko" NewUrl="help/ighierarchicalgrid-configuring-knockout-support" IsHelpLink="true"></Link>
+	<Link OldUrl="tree-grid/json-binding" NewUrl="help/igtreegrid-overview#flat-data" IsHelpLink="true"></Link>	
+	<Link OldUrl="tree-grid/file-explorer" NewUrl="help/igtreegrid-overview#hierarchical-data" IsHelpLink="true"></Link>
+	<Link OldUrl="tree-grid/aspnet-mvc-helper" NewUrl="help/igtreegrid-overview#mvc-treegrid" IsHelpLink="true"></Link>
+	<Link OldUrl="pivot-grid/custom-drag-drop-validation" NewUrl="help/igpivotgrid-configuration#custom-move-validation" IsHelpLink="true"></Link>
+	<Link OldUrl="pivot-grid/drag-drop-custom-elements" NewUrl="help/igpivotgrid-configuration#custom-drag-drop" IsHelpLink="true"></Link>
+	<Link OldUrl="pivot-grid/expand-members" NewUrl="help/igpivotgrid-configuration#expand" IsHelpLink="true"></Link>
+	<Link OldUrl="pivot-grid/expand-members" NewUrl="help/igpivotgrid-overview" IsHelpLink="true"></Link>
+	<Link OldUrl="pivot-view/typescript" NewUrl="help/typescript-samples#pivot_view_sample" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/export-basic-grid" NewUrl="help/iggridexcelexporter-overview" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/export-client-events" NewUrl="help/iggridexcelexporter-configuring" IsHelpLink="true"></Link>
+	<Link OldUrl="grid/export-grid-loading-indicator" NewUrl="help/iggridexcelexporter-configuring" IsHelpLink="true"></Link>
+</MovedLinks>

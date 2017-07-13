@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Border Layout from HTML markup</Title>
+    <ShortDescription>This sample demonstrates initializing the Layout Manager control's Border layout from the HTML markup by assigning "center"/"left"/"right"/"header"/"footer" CSS classes.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Adding igLayoutManager" TopicName="iglayoutmanager-adding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>境界線のレイアウト - HTML マークアップ</Title>
+    <ShortDescription>このサンプルでは、「center」/「left」/「right」/「header」/「footer」 CSS クラスを割り当てると、マークアップで境界線のレイアウトを初期化する方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igLayoutManager の追加" TopicName="iglayoutmanager-adding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/layout-manager/border-layout-markup.html</OSSSampleUrl>
+  <IsResponsive>True</IsResponsive>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="layoutMode" LinkUrl="ui.iglayoutmanager#options:layoutMode" />
+    <ApiLink Text="borderLayout" LinkUrl="ui.iglayoutmanager#options:borderLayout" />
+  </ApiLinks>
+</Sample>
+

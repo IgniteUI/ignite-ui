@@ -1,0 +1,21 @@
+﻿import { Component, NgModule } from '@angular/core';
+import { IgRatingComponent } from "igniteui-angular2";
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+
+@Component({
+    selector: 'my-app',
+    template: `<ig-rating widgetId="rating"></ig-rating>`
+
+export class AppComponent {}
+
+@NgModule({
+    bootstraps: [AppComponent],
+    declarations: [AppComponent, IgRatingComponent],
+    imports: [BrowserModule]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);

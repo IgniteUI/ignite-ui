@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+
+	<!-- Ignite UI Required Combined CSS Files -->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+
+	<!-- Ignite UI Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+
+	<script id="colTmpl" type="text/template">
+		{{if ${ContactTitle} === "Sales Representative" }}
+			<div class='blueCell'>${ContactTitle}</div>
+		{{elseif ${ContactTitle} === "Owner"}} 
+			<div class='redCell'>${ContactTitle}</div>
+		{{else}}
+			<div class='greenCell'>${ContactTitle}</div>
+		{{/if}}
+	</script>
+	<script id="colTmpl1" type="text/template">
+		{{if ${ContactTitle} === "Sales Representative" }}
+		<div class='blueCell'>${Phone}</div>
+		{{elseif ${ContactTitle} === "Owner"}}
+		<div class='redCell'>${Phone}</div>
+		{{else}}
+		<div class='greenCell'>${Phone}</div>
+		{{/if}}
+	</script>
+</head>
+<body>
+	<table id="grid1"></table>
+	<script src="../../data-files/nw-customers.js"></script>
+	<script>
+		function colorizeColumn(cellClass, color) {
+			$("." + cellClass + "Cell").css("color", color);
+		}
+		$(function () {
+			$("#grid1").igGrid({
+				width: "100%",
+				height: "500px",
+				autoGenerateColumns: false,
+				dataSource: nwCustomers,
+				responseDataKey: "results",
+				rowsRendered: function(evt, ui) {
+					colorizeColumn("blue", "#0234d7");
+					colorizeColumn("green", "#0e9d5f");
+					colorizeColumn("red", "#ff6a00");
+				},
+				columns: [
+					{
+						headerText: "$$(Northwind_Customers_CompanyInformation)",
+						group: [
+							{
+								headerText: "$$(Northwind_Customers_CompanyName)",
+								key: "CompanyName",
+								dataType: "string",
+								width: "150px"
+							},
+							{
+								headerText: "$$(Northwind_Customers_ContactName)",
+								key: "ContactName",
+								dataType: "string",
+								width: "150px",
+								groupOptions: {
+									hidden: "parentcollapsed"
+								}
+							},
+							{
+								headerText: "$$(Northwind_Customers_ContactTitle)",
+								key: "ContactTitle",
+								dataType: "string",
+								width: "200px",
+								template: $( "#colTmpl" ).html(),
+								groupOptions: {
+									hidden: "parentcollapsed"
+								}
+							}
+						],
+						groupOptions: {
+							expanded: true,
+							allowGroupCollapsing: true
+						}
+					},
+					{
+						headerText: "$$(Northwind_Customers_AddressInformation)",
+						group: [
+							{
+								headerText: "$$(Northwind_Customers_LocalAddress)",
+								group: [
+									{
+										headerText: "$$(Northwind_Customers_Address)",
+										key: "Address",
+										dataType: "string",
+										width: "150px"
+									},
+									{
+										headerText: "$$(Northwind_Customers_City)",
+										key: "City",
+										dataType: "string",
+										width: "100px",
+										groupOptions: {
+											hidden: "parentcollapsed"
+										}
+									}
+								],
+								groupOptions: {
+									expanded: true,
+									allowGroupCollapsing: true,
+									hidden: "parentcollapsed"
+								}
+							},
+							{
+								headerText: "$$(Northwind_Customers_PostalCode)",
+								key: "PostalCode",
+								dataType: "string",
+								width: "100px",
+								groupOptions: {
+									hidden: "parentcollapsed"
+								}
+							},
+							{
+								headerText: "$$(GridHeader_FullAddress)",
+								width: "200px",
+								key: "FullAddress",
+								dataType: "string",
+								unbound: true,
+								formula: function (data, grid) {
+									return data["Address"] + ", " + data["City"];
+								},
+								groupOptions: {
+									hidden: "parentexpanded"
+								}
+							}
+						],
+						groupOptions: {
+							expanded: true,
+							allowGroupCollapsing: true
+						}
+					},
+					{
+						headerText: "$$(Northwind_Customers_PhoneInformation)",
+						group: [
+							{ headerText: "$$(Northwind_Customers_Phone)", key: "Phone", dataType: "string", width: "150px", template: $("#colTmpl1").html() },
+							{
+								headerText: "$$(Northwind_Customers_Fax)",
+								key: "Fax",
+								dataType: "string",
+								width: "150px",
+								groupOptions: {
+									hidden: "parentcollapsed"
+								}
+							}
+						],
+						groupOptions: {
+							expanded: true,
+							allowGroupCollapsing: true
+						}
+					}
+				],
+				features: [
+					{
+						name: 'MultiColumnHeaders'
+					},
+					{
+						name: 'Responsive',
+						enableVerticalRendering: false,
+						columnSettings: [
+							{
+								columnKey: 'CustomerID',
+								classes: 'ui-hidden-phone ui-hidden-tablet'
+							}
+						]
+					},
+					{
+						name: "ColumnMoving"
+					},
+					{
+						name: "Sorting"
+					}
+				]
+			});
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <!-- 1. Load libraries -->
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <!-- ReactJS library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react-dom.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.16/browser.js"></script>
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../data-files/nw-products.js"></script>
+    <!-- Ignite UI ReactJS Files -->
+    <script src="https://unpkg.com/igniteui-react@1.0.1/igniteui-react.js"></script>
+</head>
+<body>
+    <div id="app">
+        <script type="text/babel">
+
+            var northwindProductsEN = [
+                { "ProductID": 1, "ProductName": "Chai" }, { "ProductID": 2, "ProductName": "Chang" }, { "ProductID": 3, "ProductName": "Aniseed Syrup"}, { "ProductID": 4, "ProductName": "Chef Anton\u0027s Cajun Seasoning" },
+                { "ProductID": 5, "ProductName": "Chef Anton\u0027s Gumbo Mix" }, { "ProductID": 6, "ProductName": "Grandma\u0027s Boysenberry Spread" }, { "ProductID": 7, "ProductName": "Uncle Bob\u0027s Organic Dried Pears" },
+                { "ProductID": 8, "ProductName": "Northwoods Cranberry Sauce" }, { "ProductID": 9, "ProductName": "Mishi Kobe Niku" }, { "ProductID": 10, "ProductName": "Ikura" }, { "ProductID": 11, "ProductName": "Queso Cabrales", "CategoryName": "Dairy Products" },
+                { "ProductID": 12, "ProductName": "Queso Manchego La Pastora" }, { "ProductID": 13, "ProductName": "Konbu" }, { "ProductID": 14, "ProductName": "Tofu" }, { "ProductID": 15, "ProductName": "Genen Shouyu" },
+                { "ProductID": 16, "ProductName": "Pavlova" }, { "ProductID": 17, "ProductName": "Alice Mutton" }, { "ProductID": 18, "ProductName": "Carnarvon Tigers" }, { "ProductID": 19, "ProductName": "Teatime Chocolate Biscuits" },
+                { "ProductID": 20, "ProductName": "Sir Rodney\u0027s Marmalade" }, { "ProductID": 21, "ProductName": "Sir Rodney\u0027s Scones" }, { "ProductID": 22, "ProductName": "Gustaf\u0027s Knäckebröd" }, { "ProductID": 23, "ProductName": "Tunnbröd" },
+                { "ProductID": 24, "ProductName": "Guaraná Fantástica" }, { "ProductID": 25, "ProductName": "NuNuCa Nuß-Nougat-Creme" }, { "ProductID": 26, "ProductName": "Gumbär Gummibärchen" }, { "ProductID": 27, "ProductName": "Schoggi Schokolade" },
+                { "ProductID": 28, "ProductName": "Rössle Sauerkraut" }, { "ProductID": 29, "ProductName": "Thüringer Rostbratwurst" }, { "ProductID": 30, "ProductName": "Nord-Ost Matjeshering" }
+            ];
+
+            var App = React.createClass({
+
+                render: function() {
+
+                    var autoCompleteCombo = {
+                        combo: {
+                            width: "270px",
+                            textKey: "ProductName",
+                            valueKey: "ProductID",
+                            dataSource: northwindProducts,
+                            filteringType: "local",
+                            autoComplete: true,
+                            placeHolder: "$$(PlaceHolderOverview)",
+                            dropDownOrientation: "bottom"
+                        },
+                        notifier: {
+                            showOn: "focus",
+                            state: "success",
+                            direction: "auto",
+                            closeOnBlur: true,
+                            showIcon: false,
+                            mode: "popover",
+                            messages: {
+                                success: "$$(startsWith_filtering)"
+                            }
+                        }
+                    };
+
+                    var filterContainsCombo = {
+                        combo: {
+                            width: "270px",
+                            textKey: "ProductName",
+                            valueKey: "ProductID",
+                            dataSource: northwindProducts,
+                            filteringType: "local",
+                            filteringCondition: "contains",
+                            highlightMatchesMode: "contains",
+                            placeHolder: "$$(PlaceHolderOverview)",
+                            dropDownOrientation: "bottom"
+                        },
+                        notifier: {
+                            showOn: "focus",
+                            state: "success",
+                            direction: "auto",
+                            showIcon: false,
+                            closeOnBlur: true,
+                            mode: "popover",
+                            messages: {
+                                success: "$$(contains_filtering)"
+                            }
+                        }
+                    };
+                    
+                    var caseSensitiveCombo = {
+                        combo: {
+                            width: "270px",
+                            textKey: "ProductName",
+                            valueKey: "ProductID",
+                            dataSource: northwindProductsEN,
+                            filteringType: "local",
+                            autoSelectFirstMatch: true,
+                            caseSensitive: true,
+                            autoComplete: true,
+                            placeHolder: "$$(PlaceHolderOverview)",
+                            dropDownOrientation: "bottom"
+                        },
+                        notifier: {
+                            showOn: "focus",
+                            state: "success",
+                            direction: "auto",
+                            showIcon: false,
+                            closeOnBlur: true,
+                            mode: "popover",
+                            messages: {
+                                success: "$$(casesensitive)"
+                            }
+                        }
+                    };
+
+                    return (
+                        <div class="title">$$(filtering_main_title)</div>
+
+                        <h3 class="combo-label">$$(startsWith_filtering_label)</h3>
+                        <IgNotifier id="autoCompleteCombo" options={autoCompleteCombo.notifier} />
+                        <IgCombo id="autoCompleteCombo" options={autoCompleteCombo.combo} />
+                        
+                        <h3 class="combo-label">$$(contains_filtering_label)</h3>
+                        <IgNotifier id="filterContainsCombo" options={filterContainsCombo.notifier} />
+                        <IgCombo id="filterContainsCombo" options={filterContainsCombo.combo} />
+                        
+                        <h3 class="combo-label">$$(casesensitive_label)</h3>
+                        <IgNotifier id="caseSensitiveCombo" options={caseSensitiveCombo.notifier} />
+                        <IgCombo id="caseSensitiveCombo" options={caseSensitiveCombo.combo} />
+                    );
+                }
+            });
+
+            ReactDOM.render(
+                <App />,
+                document.getElementById("app")
+            );
+        </script>
+    </div>
+</body>
+</html>

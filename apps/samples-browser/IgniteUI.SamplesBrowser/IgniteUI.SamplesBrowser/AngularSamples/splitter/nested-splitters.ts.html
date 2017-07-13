@@ -1,0 +1,225 @@
+﻿import { Component, NgModule } from '@angular/core';
+import { IgMapComponent, IgSplitterComponent, IgGridComponent, IgTreeComponent } from "igniteui-angular2";
+import { Countries } from "./../data/countries-and-cities";
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+declare var northwindProducts: any[];
+
+@Component({
+    selector: 'my-app',
+    template: `
+        <ig-splitter widgetId="splitter" [(options)]="splitterOptions" (expanded)="expanded($event)">
+            <div>
+                <ig-tree widgetId="tree" [(options)]="treeOptions"
+                         (rendered)="treeRendered($event)"
+                         (selectionChanged)="treeSelectionChanged($event)">
+                </ig-tree>
+            </div>
+            <ig-splitter widgetId="detailSplitter" [(options)]="detailSplitterOptions">
+                <div>
+                    <ig-map widgetId="map" [(options)]="mapOptions"></ig-map>
+                </div>
+                <div>
+                    <ig-grid widgetId="grid" [(options)]="gridOptions"></ig-grid>
+                </div>
+            </ig-splitter>
+        </ig-splitter>
+    `
+})
+export class AppComponent {
+    private treeRendered: any;
+    private treeSelectionChanged: any;
+	private rowSelectionChanged: any;
+    private expanded: any;
+
+	private continentsWithCountriesAndCitiesCoordinates: any;
+
+	private splitterOptions: IgSplitter;
+	private mapOptions: IgMap;
+	private gridOptions: IgGrid;
+	private treeOptions: IgTree;
+	private detailSplitterOptions: IgSplitter;
+
+    @ViewChild("grid") grid: IgGridComponent;
+    @ViewChild("map") map: IgMapComponent;
+    @ViewChild("tree") tree: IgTreeComponent;
+    @ViewChild("splitter") splitter: IgSplitterComponent;
+    @ViewChild("detailSplitter") detailSplitter: IgSplitterComponent;
+
+    private northwindProductsEN: any[] = [
+        { "ProductID": 1, "ProductName": "Chai" }, { "ProductID": 2, "ProductName": "Chang" }, { "ProductID": 3, "ProductName": "Aniseed Syrup"}, { "ProductID": 4, "ProductName": "Chef Anton\u0027s Cajun Seasoning" },
+        { "ProductID": 5, "ProductName": "Chef Anton\u0027s Gumbo Mix" }, { "ProductID": 6, "ProductName": "Grandma\u0027s Boysenberry Spread" }, { "ProductID": 7, "ProductName": "Uncle Bob\u0027s Organic Dried Pears" },
+        { "ProductID": 8, "ProductName": "Northwoods Cranberry Sauce" }, { "ProductID": 9, "ProductName": "Mishi Kobe Niku" }, { "ProductID": 10, "ProductName": "Ikura" }, { "ProductID": 11, "ProductName": "Queso Cabrales", "CategoryName": "Dairy Products" },
+        { "ProductID": 12, "ProductName": "Queso Manchego La Pastora" }, { "ProductID": 13, "ProductName": "Konbu" }, { "ProductID": 14, "ProductName": "Tofu" }, { "ProductID": 15, "ProductName": "Genen Shouyu" },
+        { "ProductID": 16, "ProductName": "Pavlova" }, { "ProductID": 17, "ProductName": "Alice Mutton" }, { "ProductID": 18, "ProductName": "Carnarvon Tigers" }, { "ProductID": 19, "ProductName": "Teatime Chocolate Biscuits" },
+        { "ProductID": 20, "ProductName": "Sir Rodney\u0027s Marmalade" }, { "ProductID": 21, "ProductName": "Sir Rodney\u0027s Scones" }, { "ProductID": 22, "ProductName": "Gustaf\u0027s Knäckebröd" }, { "ProductID": 23, "ProductName": "Tunnbröd" },
+        { "ProductID": 24, "ProductName": "Guaraná Fantástica" }, { "ProductID": 25, "ProductName": "NuNuCa Nuß-Nougat-Creme" }, { "ProductID": 26, "ProductName": "Gumbär Gummibärchen" }, { "ProductID": 27, "ProductName": "Schoggi Schokolade" },
+        { "ProductID": 28, "ProductName": "Rössle Sauerkraut" }, { "ProductID": 29, "ProductName": "Thüringer Rostbratwurst" }, { "ProductID": 30, "ProductName": "Nord-Ost Matjeshering" }
+    ];
+
+	constructor() {
+		this.continentsWithCountriesAndCitiesCoordinates  = Countries.getContinentsWithCountriesAndCitiesCoordinates();
+
+        this.treeRendered = function(evt) {
+                let unitedStatesNodeElement = evt.ui.owner.nodeByPath("0_0");
+                let unitedStatesNode = evt.ui.owner.nodeFromElement(unitedStatesNodeElement);
+
+                this.initMap();
+                this.initCitiesGrid(unitedStatesNode.data.Cities);
+
+                evt.ui.owner.expandToNode(unitedStatesNodeElement);
+                evt.ui.owner.select(unitedStatesNodeElement);
+        }
+
+        this.treeSelectionChanged = function (evt) {
+                var node = evt.ui.selectedNodes[0];
+                this.zoomMapTo(node.data.Latitude, node.data.Longitude, 23);
+
+                this.grid.igGrid.dataSourceObject(node.data.Cities);
+                this.grid.dataBind();
+
+                this.detailSplitter.expandAt(1);
+        }
+
+        this.expanded = function (evt) {
+            $("#grid_headers").css("width", "100%");
+            this.grid.widget().css("width", "100%");
+        }
+
+        this.splitterOptions = {
+                height: 700,
+                panels: [
+                    { size: 200, min: 100, max: 250 },
+                    { collapsible: true }
+                ]
+        };
+
+        this.detailSplitterOptions = {
+                orientation: "horizontal",
+                panels: [
+                    { size: 500, collapsible: true },
+                    { size: 200, collapsible: true }
+                ]
+        };
+
+        this.gridOptions = {
+            width: "100%",
+            height: "99%",
+            dataSource: this.northwindProductsEN,
+            defaultColumnWidth: "25%",
+            features: [{
+                name: "Selection",
+                mode: "row",
+                rowSelectionChanged: function (ui, args) {
+                    let selectedCity = this.grid.dataSource.dataView()[args.row.index];
+                    this.zoomMapTo(selectedCity.Latitude, selectedCity.Longitude, 0.5);
+                }
+            }]
+        };
+
+        this.mapOptions = {
+            width: "100%",
+            height: "100%",
+            crosshairVisibility: "visible",
+            overviewPlusDetailPaneVisibility: "visible",
+            overviewPlusDetailPaneBackgroundImageUri: "https://www.igniteui.com/images/samples/splitter/world.png",
+            panModifier: "control",
+            backgroundContent: {
+                type: "openStreet"
+            },
+            windowResponse: "immediate",
+            windowRect: {
+                left: 0.27,
+                top: 0.20,
+                height: 0.45,
+                width: 0.45
+            }
+        }
+
+        this.treeOptions = {
+            dataSource: this.continentsWithCountriesAndCitiesCoordinates,
+            dataSourceType: "json",
+            bindings: {
+                textKey: "Text",
+                valueKey: "Text",
+                childDataProperty: "Countries"
+            }
+        };
+	}
+
+    initMap() {
+        let map = $("#map").igMap({
+            width: "100%",
+            height: "100%",
+            crosshairVisibility: "visible",
+            overviewPlusDetailPaneVisibility: "visible",
+            overviewPlusDetailPaneBackgroundImageUri: "https://www.igniteui.com/images/samples/splitter/world.png",
+            panModifier: "control",
+            backgroundContent: {
+                type: "openStreet"
+            },
+            windowResponse: "immediate",
+            windowRect: {
+                left: 0.27,
+                top: 0.20,
+                height: 0.45,
+                width: 0.45
+            }
+        });
+        $("#map").find(".ui-widget-content").append("<span class='copyright-notice'><a href='https://www.openstreetmap.org/copyright'>© OpenStreetMap contributors</a></span>");
+        return map;
+    }
+
+    initCitiesGrid(dataSource) {
+        let grid = $("#grid").igGrid({
+            width: "100%",
+            height: "99%",
+            dataSource: dataSource,
+            defaultColumnWidth: "25%",
+            features: [{
+                name: "Selection",
+                mode: "row",
+                rowSelectionChanged: function (ui, args) {
+                    let selectedCity =this.grid.dataSource.dataView()[args.row.index];
+                    this.zoomMapTo(selectedCity.Latitude, selectedCity.Longitude, 0.5);
+                }
+            }]
+        });
+
+        return grid;
+    }
+
+    zoomMapTo(latitude, longitude, radius) {
+        let geographic = this.geographichFromCentered({
+            latitude: latitude,
+            longitude: longitude,
+            radius: radius
+        });
+
+        let zoom = this.map.zoomToGeographic(geographic);
+    }
+
+    //  Calculates the geographich coordinates of a square around a central point and radius
+    geographichFromCentered(centered) {
+        let geographic = {
+            left: centered.longitude - centered.radius,
+            top: centered.latitude - centered.radius,
+            width: centered.radius * 2,
+            height: centered.radius * 2
+        };
+
+        return geographic;
+    }
+}
+
+
+@NgModule({
+    bootstraps: [AppComponent],
+    declarations: [AppComponent, IgGridComponent, IgMapComponent, IgSplitterComponent, IgTreeComponent],
+    imports: [BrowserModule]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);

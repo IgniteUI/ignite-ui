@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Live Updates</Title>
+    <ShortDescription>This sample demonstrates how to bind and update real-time data in the igGrid.</ShortDescription>
+    <Description>The sample uses the SignalR library to generate data in the grid and update it in real time.</Description>
+    <HelpTopics>
+      <HelpTopic Title="igGrid/igDataSource Architecture Overview" TopicName="iggrid-igdatasource-architecture-overview"/>
+      <HelpTopic Title="Binding igGrid to a JavaScript array and JSON array (igGrid)" TopicName="iggrid-binding-to-javascript-array-and-json-array"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ライブ更新</Title>
+    <ShortDescription>このサンプルは、igGrid でリアルタイム データにバインドして更新する方法を紹介します。</ShortDescription>
+    <Description>サンプルは SignalR library を使用してグリッドのデータを生成し、リアルタイムで更新します。</Description>
+    <HelpTopics>
+      <HelpTopic Title="igGrid/igDataSource アーキテクチャの概要" TopicName="iggrid-igdatasource-architecture-overview"/>
+      <HelpTopic Title="igGrid を JavaScript 配列および JSON 配列にバインディング (igGrid)" TopicName="iggrid-binding-to-javascript-array-and-json-array"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.iggrid#options:dataSource" />
+  </ApiLinks>
+  <Tags>JSON,Data Binding</Tags>
+</Sample>

@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <style>
+        #tree {
+            overflow: hidden;
+        }
+        @media all and (max-width: 480px) {
+            #splitter {
+                font-size: 16px;
+            }
+        }
+    </style>
+
+    <script src="../../data-files/continents-with-countries-and-cities.js" type="text/javascript"></script>
+</head>
+<body>
+    
+    <div id="splitter">
+        <div style="overflow: auto">
+            <ul id="tree"></ul>
+        </div>
+        <div><p>$$(hint)</p></div>
+    </div>
+    <style>
+        p { padding: 10px; }
+    </style>
+    
+    <script>
+
+        $(function () {
+            $("#splitter").igSplitter({ height: "300px", panels: [{ size: 160, min: 100, max: 250 }] });
+            $("#tree").igTree({
+                dataSource: continentsWithCountries,
+                dataSourceType: "json",
+                bindings: {
+                    textKey: "Text",
+                    valueKey: "Text",
+                    childDataProperty: "Countries"
+                }
+            });
+            $("#tree").on("igtreeselectionchanged", function (sender, eventArgs) {
+                var node = eventArgs.selectedNodes[0];
+                if (node.data.Description) {
+                    $("#splitter").igSplitter("secondPanel").html($("<p></p>").text(node.data.Description));
+                } else {
+                    $("#splitter").igSplitter("secondPanel").html($("<p></p>").text("$$(notFound)"));
+                }
+            });
+        });
+
+        
+    </script>
+</body>
+</html>

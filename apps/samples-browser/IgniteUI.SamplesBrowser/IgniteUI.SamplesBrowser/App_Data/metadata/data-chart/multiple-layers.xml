@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Layers</Title>
+    <Description>
+      This sample displays the Category Tooltip Layer, the Crosshair layer, and the Category Highlight Layer.
+    </Description>
+    <ShortDescription>
+      This sample demonstrates how multiple layers interact within the igChart control.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>レイヤー</Title>
+    <Description>
+      このサンプルでは、カテゴリ ツールチップ レイヤー、十字線レイヤー、およびカテゴリ強調表示レイヤーを表示します。
+    </Description>
+    <ShortDescription>
+      このサンプルは igDataChart コントロールでインタラクティブな複数レイヤーを使用する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igDataChart#options:series.type" />
+  </ApiLinks>
+</Sample>

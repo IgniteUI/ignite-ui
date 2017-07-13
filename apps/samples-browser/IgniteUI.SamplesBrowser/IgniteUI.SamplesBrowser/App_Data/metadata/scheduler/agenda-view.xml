@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">scheduler/agenda-view</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Title>Agenda view</Title>
+    <ShortDescription>
+      Тhe igScheduler can be configured in agenda view mode only.
+    </ShortDescription>
+    <Description>
+      The days displayed in the agend view start from the selected day and the amount can be controlled.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>予定一覧ビュー</Title>
+    <ShortDescription>
+      igScheduler が予定一覧ビュー モードでのみ構成できます。
+    </ShortDescription>
+    <Description>
+      予定一覧ビューで表示される日は選択した日から開始し、日数を設定できます。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+</Sample>

@@ -1,0 +1,73 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <!-- 1. Load libraries -->
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <!-- ReactJS library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react-dom.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.16/browser.js"></script>
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+    <!-- Ignite UI ReactJS Files -->
+    <script src="https://unpkg.com/igniteui-react@1.0.1/igniteui-react.js"></script>
+    <style>
+        #chart {
+            position: relative;
+            float: left;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <script type="text/babel">
+
+            let App = React.createClass({
+                
+                render: function() {
+
+                    let data = [
+                        { "CountryName": "$$(China)", "Pop1990": 1141, "Pop2008": 1333, "Pop2025": 1458 },
+                        { "CountryName": "$$(India)", "Pop1990": 849, "Pop2008": 1140, "Pop2025": 1398 },
+                        { "CountryName": "$$(UnitedStates)", "Pop1990": 250, "Pop2008": 304, "Pop2025": 352 },
+                        { "CountryName": "$$(Indonesia)", "Pop1990": 178, "Pop2008": 228, "Pop2025": 273 },
+                        { "CountryName": "$$(Brazil)", "Pop1990": 150, "Pop2008": 192, "Pop2025": 223 }
+                    ];
+
+                    let chartConfig = {
+                        width: "435px",
+                        height: "435px",
+                        dataSource: data, //JSON data defined above
+                        dataValue: "Pop2008",
+                        dataLabel: "CountryName",
+                        labelsPosition: "bestFit"
+                    };
+                    
+                    return (
+                        <IgPieChart id="chart" options={chartConfig} />
+                    );
+                }
+
+            });
+
+
+            ReactDOM.render(
+                <App />,
+                document.getElementById('app')
+            );
+        </script>
+    </div>
+</body>
+</html>
+    

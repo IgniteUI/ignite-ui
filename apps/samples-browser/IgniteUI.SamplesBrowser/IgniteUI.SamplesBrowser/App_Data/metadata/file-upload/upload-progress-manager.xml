@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Progress Manager</Title>
+    <Description></Description>
+		<ShortDescription>This sample demonstrates how to save file information on the server and access it when needed by using the UploadProgressManager on the server.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Saving Files as Stream (igUpload)" TopicName="igupload-saving-files-as-stream"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>進行状況マネージャー</Title>
+    <Description></Description>
+		<ShortDescription>このサンプルでは、サーバーで UploadProgressManager を使用すると、サーバーでファイル情報を保存し、その情報へアクセスする方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="ファイルをストリームとして保存 (igUpload)" TopicName="igupload-saving-files-as-stream"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <Tags>Application Scenarios</Tags>
+</Sample>
+

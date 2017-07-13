@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Drag and Drop</Title>
+    <Description>
+      <![CDATA[
+      The HTML editor widget can be used with <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API" target="_blank">HTML Drag and Drop API</a> and <a href="https://www.w3.org/TR/file-upload/" target="_blank">File API</a> specification in order to easily represent file object
+      in the web application or the widget itself, as well programmatically selct them and access their data.
+      <br />In HTML5, <b><i>drag and drop</i></b> is part of the standard, and any element could be draggable, event external files from the desktop.
+      <br>Note: You can upload only images with a size smaller than 1 MB.
+      ]]>
+    </Description>
+    <ShortDescription>
+      The sample demonstrates how to insert image files from your desktop (or any other file directory) into the HTML editor by using igUpload widget.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Adding igHtmlEditor" TopicName="ightmleditor-adding-ightmleditor"/>
+      <HelpTopic Title="igUpload Overview" TopicName="igupload-overview" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ドラッグ アンド ドロップ</Title>
+    <Description>
+      <![CDATA[
+      HTML エディター ウィジェットで <a href="https://developer.mozilla.org/ja-JP/docs/Web/API/HTML_Drag_and_Drop_API" target="_blank">HTML Drag and Drop API</a> および <a href="https://www.w3.org/TR/file-upload/" target="_blank">File API</a> 仕様を使用し、Web アプリケーションまたはウィジェットでファイル オブジェクトを表し、ファイルを選択してデータにアクセスできます。
+      
+      <br />HTML5 では、ドラッグ アンド ドロップは規格の一部です。デスクトップにあるファイルなどの任意の要素をドラッグできます。
+      <br>注: 1 MB 以下の画像のみアップロードできます。
+      ]]>
+    </Description>
+    <ShortDescription>
+      このサンプルは、igUpload ウィジェットを使って画像ファイルをコンピューターから HTML エディターに挿入する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igHtmlEditor の追加" TopicName="ightmleditor-adding-ightmleditor"/>
+      <HelpTopic Title="igUpload の概要" TopicName="igupload-overview" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/html-editor/drag-and-drop-upload.html</OSSSampleUrl>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <Tags>Getting Started</Tags>
+  <ApiLinks>
+    <ApiLink Text="value" LinkUrl="ui.igHtmlEditor#options:value" />  
+    <ApiLink Text="setContent" LinkUrl="ui.igHtmlEditor#methods:setContent" />  
+    <ApiLink Text="getContent" LinkUrl="ui.igHtmlEditor#methods:getContent" /> 
+  </ApiLinks>
+</Sample>
+

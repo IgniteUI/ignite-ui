@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <style>
+        #configureGridCF {
+            width: 100%;
+            overflow: hidden;
+            margin-top: 20px;
+            background-color: #f3f3f3;
+        }
+
+        #fixingDirectionGridLabel {
+            margin: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        
+        .settingsRS p {
+            width:100%;
+            overflow:hidden;
+            margin-bottom:5px;
+        }
+        .ui-checkbox-container {
+            float:left;
+            margin-right:5px;
+            margin-top: 0.5em;
+        }
+        .ui-igcheckbox-normal-on {
+            top: auto;
+            left: auto;
+            margin-left: 1px;
+            margin-top: 1px;
+        }
+        .delete-button
+        {
+            width: 100%;
+            font-size: 1em;
+            border: solid 1px #777;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #444;
+        }
+        .delete-button:hover
+        {
+            background-color: #d0edfa;
+        }
+    </style>
+</head>
+<body>
+
+    <table id="grid"></table>
+
+    <div id="configureGridCF">
+        <h3 id="fixingDirectionGridLabel">$$(ColumnFixing_ConfigureDirection)</h3>
+        <div class="settingsRS">
+            <fieldset id="cfOptions" class="explorer">
+                <p>
+                    <input id="fixingDirectionRight">
+                    <label for="multipleSelectionCheck">$$(ColumnFixing_LeftDirection)</label>
+                </p>
+            </fieldset>
+        </div>
+    </div>
+
+    <script src="../../data-files/nw-customers-with-orders-big.js"></script>
+
+    <script>
+        $(function () {
+            $("#grid").igGrid({
+                columns: [
+                    { headerText: "", key: "ID", dataType: "string", width: "100px", template: "<input type='button' onclick='deleteRow(\"${ID}\")' value='Delete row' class='delete-button'/>" },
+                    { headerText: "$$(Northwind_Customers_CompanyName)", key: "CompanyName", dataType: "string", width: "250px" },
+                    { headerText: "$$(Northwind_Customers_ContactName)", key: "ContactName", dataType: "string", width: "200px" },
+                    { headerText: "$$(Northwind_Customers_ContactTitle)", key: "ContactTitle", dataType: "string", width: "200px" },
+                    { headerText: "$$(Northwind_Customers_Address)", key: "Address", dataType: "string", width: "200px" },
+                    { headerText: "$$(Northwind_Customers_City)", key: "City", dataType: "string", width: "150px" },
+                    { headerText: "$$(Northwind_Customers_Country)", key: "Country", dataType: "string", width: "150px" }
+                ],
+                autoGenerateColumns: false,
+                dataSource: nwCustomersWithOrders,
+                width: "100%",
+                height: "400px",
+                primaryKey: "ID",
+                features: [
+                    {
+                        name: "ColumnFixing",
+                        fixingDirection: "left",
+                        columnSettings: [
+                            {
+                                columnKey: "CompanyName",
+                                isFixed: true,
+                                allowFixing: false
+                            },
+                            {
+                                columnKey: "ContactName",
+                                isFixed: true
+                            },
+                            {
+                                columnKey: "ContactTitle",
+                                allowFixing: false
+                            }
+                        ]
+                    },
+                    {
+                        name: "Sorting",
+                        columnSettings : [
+                            {
+                                columnKey: "ID",
+                                allowSorting: false
+                            }
+                        ]
+                    },
+                    {
+                        name: "Filtering",
+                        columnSettings: [
+                            {
+                                columnKey: "ID",
+                                allowFiltering: false
+                            }
+                        ]
+                    }
+                ]
+            });
+
+            $("#fixingDirectionRight").igCheckboxEditor({
+                checked: true,
+                valueChanged: function (evt, args) {
+                    var fd = !args.newValue ? "right" : "left";
+                    var grid = $("#grid"),
+                        cols = grid.igGrid("option", "columns"),
+                        fixedCols = [], i;
+                    for (i = 0; i < cols.length; i++) {
+                        // store all fixed columns
+                        if (grid.igGrid("isFixedColumn", cols[i].key)) {
+                            fixedCols.push(cols[i]);
+                        }
+                    }
+                    grid.igGridColumnFixing("unfixAllColumns");
+                    grid.igGridColumnFixing("option", "fixingDirection", fd);
+
+                    for (i = 0; i < fixedCols.length; i++) {
+                        // fix the stored columns using the new direction
+                        grid.igGridColumnFixing("fixColumn", fixedCols[i].key);
+                    }
+                }
+            });
+
+        });
+
+         function deleteRow(rowId) {
+            var grid = $("#grid").data("igGrid");
+            grid.dataSource.deleteRow(rowId);
+            grid.commit();
+        }
+    </script>
+</body>
+</html>

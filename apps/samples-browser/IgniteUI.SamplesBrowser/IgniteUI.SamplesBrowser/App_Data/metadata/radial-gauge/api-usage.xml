@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>API Usage</Title>
+    <Description>You can change the value of the needle at runtime and obtain the current value of the needle by clicking the corresponding buttons.</Description>
+    <ShortDescription>The buttons and api-viewer showcase some of igRadialGauge's needle methods.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igRadialGauge" TopicName="igradialgauge" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>API の使用</Title>
+    <Description>ボタンをクリックすると、ランタイムで針の値を変更するか、針の現在値を取得できます。</Description>
+    <ShortDescription>ボタンおよび API ビューアーは igRadialGauge の針のメソッドを紹介します</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igRadialGauge" TopicName="igradialgauge" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>API,Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="value" LinkUrl="ui.igradialgauge#options:value" />
+  </ApiLinks>
+</Sample>

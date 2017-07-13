@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+</head>
+<body>
+    <div>
+        <!-- Target element for the igHtmlEditor -->
+        <div id="htmlEditor"></div>
+
+        <div style="position:absolute; left:300px; top:90px; z-index:1; visibility:hidden">
+            <!-- Target element for the igRadialMenu -->
+            <div id="radialMenu"></div>
+        </div>
+    </div>
+
+    <fieldset>
+        <legend>$$(lblOptions)</legend>
+        <table>
+            <tr>
+                <td>$$(lblMinimumWedgeCount)</td>
+                <td><div id="minWedgeSlider" style="width:100px"></div></td>
+                <td><label id="labMinWedgeSlider">8</label></td>
+            </tr>
+            <tr>
+                <td>$$(lblStartAngleOfWedges)</td>
+                <td><div id="startAngleSlider" style="width:100px"></div></td>
+                <td><label id="labStartAngleSlider">-90</label></td>
+            </tr>
+            <tr>
+                <td>$$(lblWedgeIndex)</td>
+                <td><input id="inWedgeIndex" /></td>
+                <td><input type="button" value="$$(btnSet)" onclick="setWedgeIndex(document.getElementById('inWedgeIndex').value);" /></td>
+            </tr>
+            <tr>
+                <td>$$(lblWedgeSpan)</td>
+                <td><input id="inWedgeSpan" /></td>
+                <td><input type="button" value="$$(btnSet)" onclick="setWedgeSpan(document.getElementById('inWedgeSpan').value);" /></td>
+            </tr>
+        </table>
+    </fieldset>
+
+    <script>
+        var lastCliked = null;
+
+        function setWedgeIndex(_index) {
+            if (lastCliked == null) return;
+            if (isNaN(_index)) {
+                alert("$$(errIntegerValue)");
+                return;
+            }
+            $("#radialMenu").igRadialMenu("itemOption", lastCliked, "wedgeIndex", _index);
+        }
+
+        function setWedgeSpan(_span) {
+            if (lastCliked == null) return;
+            if (isNaN(_span) || _span < -1) {
+                alert("$$(errIntegerValue1More)");
+                return;
+            }
+            $("#radialMenu").igRadialMenu("itemOption", lastCliked, "wedgeSpan", _span);
+        }
+
+        $(function () {
+            function toggleBold() {
+                $("#htmlEditor").igHtmlEditor("executeAction", "bold");
+                var cbElement = document.getElementById("cbCloseOnClick");
+                if (cbElement && cbElement.checked) {
+                    $("#radialMenu").igRadialMenu("option", "isOpen", false);
+                }
+            }
+
+            function toggleItalic() {
+                $("#htmlEditor").igHtmlEditor("executeAction", "italic");
+                var cbElement = document.getElementById("cbCloseOnClick");
+                if (cbElement && cbElement.checked) {
+                    $("#radialMenu").igRadialMenu("option", "isOpen", false);
+                }
+            }
+
+            // create the html editor
+            $("#htmlEditor").igHtmlEditor({
+                width: "98%",
+                height: "450px"
+            });
+
+            $("#htmlEditor").igHtmlEditor("setContent", "$$(ContentText)", "html");
+
+            // create the radial menu
+            $("#radialMenu").igRadialMenu({
+                width: "300px",
+                height: "300px",
+                items:
+                [
+                    {
+                        name: "button1",
+                        header: "$$(btnBold)",
+                        iconUri: "../../images/samples/radial-menu/Bold.png",
+                        click: function (evt, ui) {
+                            lastCliked = evt.item.name;
+                            toggleBold();
+                        }
+                    },
+                    {
+                        name: "button2",
+                        header: "$$(btnItalic)",
+                        iconUri: "../../images/samples/radial-menu/Italic.png",
+                        click: function (evt, ui) {
+                            lastCliked = evt.item.name;
+                            toggleItalic();
+                        }
+                    }
+                ]
+            });
+
+            // create slider for the radial menu minimum wedges
+            $("#minWedgeSlider").slider({
+                min: 1,
+                max: 16,
+                value: 8,
+                step: 1,
+                slide: function (evt, ui) {
+                    $("#radialMenu").igRadialMenu("option", "minWedgeCount", ui.value);
+                    $("#labMinWedgeSlider").text(ui.value);
+                }
+            });
+
+            // create slider for the radial menu start angle of wedges
+            $("#startAngleSlider").slider({
+                min: -180,
+                max: 180,
+                value: -90,
+                step: 1,
+                slide: function (evt, ui) {
+                    $("#radialMenu").igRadialMenu("option", "rotationInDegrees", ui.value);
+                    $("#labStartAngleSlider").text(ui.value);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

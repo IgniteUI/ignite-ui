@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <Description></Description>
+<ShortDescription>This sample demonstrates how to configure the basic properties of the igRating control using the ASP.NET MVC helper..</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC ヘルパー</Title>
+    <Description></Description>
+<ShortDescription>このサンプルでは、ASP.NET MVC ヘルパー を使用して igRating コントロールのベーシックなプロパティを設定する方法を紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

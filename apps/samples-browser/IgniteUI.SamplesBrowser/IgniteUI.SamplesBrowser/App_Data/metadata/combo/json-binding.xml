@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>JSON Binding</Title>
+    <Description>The combo easily binds to a JavaScript array or JSON data. This sample contains a basic example of client-side binding.</Description>
+<ShortDescription>The combo easily binds to a JavaScript array or JSON data. This sample contains a basic example of client-side binding.</ShortDescription>
+    <PageKeywords>igCombo</PageKeywords>
+    <HelpTopics>
+      <HelpTopic Title="Binding to Data" TopicName="igcombo-data-binding" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>JSON のバインド</Title>
+    <Description>コンボは JavaScript 配列または JSON データにバインドできます。このサンプルはクライアント側のバインドの例を紹介します。</Description>
+<ShortDescription>コンボは JavaScript 配列または JSON データにバインドできます。このサンプルはクライアント側のバインドの例を紹介します。</ShortDescription>
+    <PageKeywords>igCombo</PageKeywords>
+    <HelpTopics>
+      <HelpTopic Title="データ バインド" TopicName="igcombo-data-binding" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/combo/json-binding.html</OSSSampleUrl>
+  <Tags>Data Binding,JSON</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.igcombo#options:dataSource" />
+    <ApiLink Text="valueKey" LinkUrl="ui.igcombo#options:valueKey" />
+    <ApiLink Text="textKey" LinkUrl="ui.igcombo#options:textKey" />
+  </ApiLinks>
+</Sample>

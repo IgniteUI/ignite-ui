@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Column Fixing</Title>
+    <ShortDescription>
+      This sample demonstrates igGrid Column Fixing feature.
+    </ShortDescription>
+    <Description>
+      In this example, the Company Name and Contact Name columns are configured as fixed columns at the left. Columns also can be fixed to the right of the grid with the "fixingDirection" option.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Column Fixing Overview (igGrid)" TopicName="iggrid-columnfixing-overview"/>
+      <HelpTopic Title="Enabling Column Fixing (igGrid)" TopicName="iggrid-columnfixing-enabling"/>
+      <HelpTopic Title="Configuring Column Fixing (igGrid)" TopicName="iggrid-columnfixing-configuring"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>列の固定</Title>
+    <ShortDescription>
+      このサンプルでは、igGrid の列固定機能を紹介します。
+    </ShortDescription>
+    <Description>
+      この例では、会社名と連絡先列が左側に固定列として構成されます。列は fixingDirection オプションでグリッドの右に固定できます。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="列固定の概要 (igGrid)" TopicName="iggrid-columnfixing-overview"/>
+      <HelpTopic Title="列固定の有効化 (igGrid)" TopicName="iggrid-columnfixing-enabling"/>
+      <HelpTopic Title="列固定の構成 (igGrid)" TopicName="iggrid-columnfixing-configuring"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridColumnFixing" LinkUrl="ui.iggridcolumnfixing" />
+  </ApiLinks>
+  <Tags>Column Fixing</Tags>
+</Sample>
+

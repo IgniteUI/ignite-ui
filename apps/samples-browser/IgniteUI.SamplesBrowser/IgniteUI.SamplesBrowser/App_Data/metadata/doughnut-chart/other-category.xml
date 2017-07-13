@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Visual Settings</Title>
+    <Description>This sample shows how to configure the "others" category of a doughnut chart.</Description>
+<ShortDescription>This sample shows how to configure the "others" category of a doughnut chart.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>視覚設定</Title>
+    <Description>このサンプルでは、JSON データにバインドされたドーナツ型チャートに「その他」カテゴリのオプションを構成する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、JSON データにバインドされたドーナツ型チャートに「その他」カテゴリのオプションを構成する方法を紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.othersCategoryText" LinkUrl="ui.igdoughnutchart#options:series.othersCategoryText" />
+    <ApiLink Text="series.othersCategoryThreshold" LinkUrl="ui.igdoughnutchart#options:series.othersCategoryThreshold" />
+    <ApiLink Text="series.othersCategoryType" LinkUrl="ui.igdoughnutchart#options:series.othersCategoryType" />
+  </ApiLinks>
+</Sample>

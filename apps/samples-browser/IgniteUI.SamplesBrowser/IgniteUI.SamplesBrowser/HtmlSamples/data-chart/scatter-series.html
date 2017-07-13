@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Scatter Series</title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <style type="text/css">
+        h4 {
+            width: 100%;
+            text-align: center;
+        }
+
+        .chart {
+            position: relative;
+            float: left;
+            margin-right: 10px;
+        }
+    </style>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+
+    <script type="text/javascript" src="../../data-files/us-fao-gross-production.js"></script>
+
+    <div class="chartContainer">
+        <div class="chart">
+            <h4>$$(Chart_sel_scatter)</h4>
+            <div id="chartScatter"></div>
+        </div>
+        <div class="chart">
+            <h4>$$(Chart_sel_scatterLine)</h4>
+            <div id="chartScatterLine"></div>
+        </div>
+        <div class="chart">
+            <h4>$$(Chart_sel_scatterSpline)</h4>
+            <div id="chartScatterSpline"></div>
+        </div>
+        <div class="chart">
+            <h4>$$(Chart_sel_bubble)</h4>
+            <div id="chartBubble"></div>
+        </div>
+
+    </div>
+
+    <div class="UNdata-attribution">
+    $$(Chart_lbl_faoDataFrom):<br />
+    <a href="http://data.un.org/" target="_blank">UNdata</a>
+    </div>
+
+    <script type="text/javascript">
+
+        $(function () {
+            function createScatterChart(selector, seriesType, dataSource) {
+                $(selector).igDataChart({
+                    width: "400px",
+                    height: "400px",
+                    dataSource: dataSource,
+                    title: "$$(Chart_title_us_fao)",
+                    subtitle: "$$(Chart_subtitle_us_fao)",
+                    axes: [{
+                        name: "xAxis",
+                        type: "numericX",
+                        interval: 10,
+                        title: "$$(XAxis_title_us_fao)",
+                    }, {
+                        name: "yAxis",
+                        type: "numericY",
+                        title: "$$(YAxis_title_us_fao)",
+                        maximumValue: 200000,
+                        formatLabel: function (val) {
+                            var bVal = (val / 1000),
+                            rounded = Math.round(bVal * 100) / 100;
+                            return "$"+ rounded;
+                        }
+                    }],
+                    series: [{
+                        name: "scatter",
+                        type: seriesType,
+                        xAxis: "xAxis",
+                        yAxis: "yAxis",
+                        xMemberPath: "Year",
+                        yMemberPath: "Value",
+                        markerType: "circle"
+                    }],
+                    horizontalZoomable: true,
+                    verticalZoomable: true,
+                    windowResponse: "immediate"
+                });
+            }
+
+            function createBubbleChart(selector, dataSource) {
+                $(selector).igDataChart({
+                    width: "400px",
+                    height: "400px",
+                    dataSource: dataSource,
+                    title: "$$(Chart_title_us_fao)",
+                    subtitle: "$$(Chart_subtitle_us_fao)",
+                    axes: [{
+                        name: "xAxis",
+                        type: "numericX",
+                        interval: 10,
+                        title: "$$(XAxis_title_us_fao)",
+                    }, {
+                        name: "yAxis",
+                        type: "numericY",
+                        title: "$$(YAxis_title_us_fao)",
+                        maximumValue: 200000,
+                        formatLabel: function (val) {
+                            var bVal = (val / 1000),
+                            rounded = Math.round(bVal * 100) / 100;
+                            return "$" + rounded;
+                        }
+                    }],
+                    series: [{
+                        name: "bubble",
+                        type: "bubble",
+                        xAxis: "xAxis",
+                        yAxis: "yAxis",
+                        xMemberPath: "Year",
+                        yMemberPath: "Value",
+                        radiusMemberPath: "Population",
+                        fillMemberPath: "Population",
+                        labelMemberPath: "Population",
+                        markerType: "circle",
+                        radiusScale: {
+                            minimumValue: 2,
+                            maximumValue: 12,
+                            isLogarithmic: true
+                        },
+                        fillScale: {
+                            type: "value",
+                            brushes: ["red", "orange", "yellow"],
+                            minimumValue: 150,
+                            maximumValue: 400
+                        }
+                    }],
+                    horizontalZoomable: true,
+                    verticalZoomable: true,
+                    windowResponse: "immediate"
+                });
+            }
+
+            var dataSource = agriculturalData;
+            createScatterChart("#chartScatter", "scatter", dataSource);
+            createScatterChart("#chartScatterLine", "scatterLine", dataSource);
+            createBubbleChart("#chartBubble", dataSource);
+            createScatterChart("#chartScatterSpline", "scatterSpline", dataSource);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+﻿﻿<!doctype html>
+<html lang="en" class="no-js">
+
+<head>
+    <title>IgniteUI Samples</title>
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <!-- Ignite UI data file required for this sample -->
+    <script src="../../data-files/northwindProducts.js" type="text/javascript"></script>
+
+    <script id="colTmpl" type="text/template">
+        $ ${UnitPrice} 
+        {{if parseInt(${UnitPrice}) >= parseInt(${DeltaPrice}) }} 
+        <img width='10' height='15' src= '../../images/samples/templating-engine/colTemplateWithConditionalCell/arrowUp.gif' />
+        {{else}}
+        <img width='10' height='15' src= '../../images/samples/templating-engine/colTemplateWithConditionalCell/arrowDown.gif' />
+        {{/if}}
+    </script>
+
+</head>
+<body>
+    <script type="text/javascript">
+        $(function () {
+            var headerTextValues = ["$$(ProductName)", "$$(UnitPrice)", "$$(UnitsInStock)", "$$(UnitsOnOrder)"];
+            $('#resultGrid').igGrid({
+                dataSource: northwindProducts,
+                responseDataKey: "results",
+                dataSourceType: "json",
+                width: "100%",
+                autoGenerateColumns: false,
+                columns: [
+                    { headerText: headerTextValues[0], key: "ProductName", width: 300 },
+                    { headerText: headerTextValues[1], key: "UnitPrice", type: 'number', width: 150, template: $( "#colTmpl" ).html() },
+                    { headerText: headerTextValues[2], key: "UnitsInStock", width: 125 },
+                    { headerText: headerTextValues[3], key: "UnitsOnOrder", width: 125 },
+                    { headerText: " ", key: "DeltaPrice", hidden: true }
+                ],
+                dataBinding: function (evt, ui) {
+                    var ds = ui.owner.options.dataSource.results;
+                    $.each(ds, function (index, el) {
+                        if (Math.random() > 0.5) {
+                            el["DeltaPrice"] = parseFloat(el.UnitPrice) + 2.00;
+                        } else {
+                            el["DeltaPrice"] = parseFloat(el.UnitPrice) - 2.00;
+                        }
+                    });
+                },
+                features: [
+                    {
+                        name: "Paging",
+                        type: "local",
+                        pageSize: 8
+                    }
+                ]
+            });
+        });
+    </script>
+
+    <table id="resultGrid"></table>
+</body>
+</html>

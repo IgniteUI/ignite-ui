@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Radial Series</title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+    <script type="text/javascript" src="../../data-files/temperature.js"></script>
+
+    <script type="text/javascript">
+
+        $(function () {
+            function createChart(selector, seriesType, data, hasLegend) {
+                $(selector).igDataChart({
+                    width: "400px",
+                    height: "400px",
+                    dataSource: data,
+                    legend: hasLegend ? { element: "radialLegend" } : null,
+                    title: "$$(Chart_title_temperature)",
+                    subtitle: "$$(Chart_subtitle_temperature)",
+                    axes: [{
+                        name: "angleAxis",
+                        type: "categoryAngle",
+                        label: "Time",
+                        startAngleOffset: -90,
+                        interval: 1
+                    }, {
+                        name: "radiusAxis",
+                        type: "numericRadius",
+                        innerRadiusExtentScale: .1,
+                        maximumValue: 95,
+                        minimumValue: 75,
+                        interval: 5,
+                        radiusExtentScale: .6
+                    }],
+                    series: [{
+                        name: "series1",
+                        title: '$$(Chart_lbl_philadelphia)',
+                        type: seriesType,
+                        angleAxis: "angleAxis",
+                        valueAxis: "radiusAxis",
+                        valueMemberPath: "PhiladelphiaTemp",
+                        markerType: "circle"
+                    }, {
+                        name: "series2",
+                        title: '$$(Chart_lbl_nyc)',
+                        type: seriesType,
+                        angleAxis: "angleAxis",
+                        valueAxis: "radiusAxis",
+                        valueMemberPath: "NewYorkCityTemp",
+                        markerType: "circle"
+                    }],
+                    horizontalZoomable: true,
+                    verticalZoomable: true,
+                    windowResponse: "immediate"
+                });
+            }
+
+            createChart("#chartRadialLine", "radialLine", data, false);
+            createChart("#chartRadialColumn", "radialColumn", data, false);
+            createChart("#chartRadialPie", "radialPie", data, false);
+            createChart("#chartRadialArea", "radialArea", data, true);
+        });
+    </script>
+
+    <style type="text/css">
+        h2
+        {
+            width: 100%;
+            text-align: center;
+        }
+        
+        .chart
+        {
+            position: relative;
+            float: left;
+            margin-right: 10px;
+        }
+    </style>
+
+    <div class="chartContainer">
+        <div class="chart">
+            <h2>$$(Radial_Line)</h2>
+            <div id="chartRadialLine"></div>
+        </div>
+        <div class="chart">
+            <h2>$$(Radial_Column)</h2>
+            <div id="chartRadialColumn"></div>
+        </div>
+        <div class="chart">
+            <h2>$$(Radial_Pie)</h2>
+            <div id="chartRadialPie"></div>
+        </div>
+        <div class="chart">
+            <h2>$$(Radial_Area)</h2>
+            <div id="chartRadialArea"></div>
+        </div>
+       
+    </div>
+    <table>
+        <tr>
+            <td id="radialLegend"></td>
+        </tr>
+        <tr><td>$$(Chart_lbl_weatherDataFrom):<br />
+        <a href="http://www.noaa.gov/" target="_blank">NOAA</a></td></tr>
+    </table>
+    
+</body>
+</html>

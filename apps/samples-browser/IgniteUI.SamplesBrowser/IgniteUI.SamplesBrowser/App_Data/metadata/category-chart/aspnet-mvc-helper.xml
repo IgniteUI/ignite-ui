@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <Description>This is a basic example showing the category chart created with the ASP.NET MVC helper.</Description>
+<ShortDescription>This is a basic example showing the category chart created with the ASP.NET MVC helper.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Adding igCategoryChart" TopicName="igcategorychart-adding" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+    <Description>このサンプルは、ASP.NET MVC ヘルパーによって作成されたカテゴリ チャートを表示します。</Description>
+<ShortDescription>このサンプルは、ASP.NET MVC ヘルパーによって作成されたカテゴリ チャートを表示します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igCategoryChart の追加" TopicName="igcategorychart-adding" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status>New</Status>
+  <Tags>ASP.NET</Tags>
+</Sample>
+

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Load on Demand</Title>
+    <Description>
+      Load-on-demand ensures that only data requested by the user is loaded into the control.
+    </Description>
+    <ShortDescription>
+      This sample demonstrates the load-on-demand capabilities of the tree control by configuring the ASP.NET MVC helper.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="TreeModel Class Members" TopicName="infragistics.web.mvc~infragistics.web.mvc.treemodel_members"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ロードオンデマンド</Title>
+    <Description>
+      ロードオンデマンドを使用すると、要求されたデータのみをコントロールに読み込みます。
+    </Description>
+    <ShortDescription>
+      このサンプルは、ASP.NET MVC ヘルパーを構成してツリー コントロールのロードオンデマンド機能を示します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="TreeModel クラス メンバー" TopicName="infragistics.web.mvc~infragistics.web.mvc.treemodel_members"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>Lazy Loading</Tags>
+</Sample>

@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Selection</Title>
+    <Description>There are three selection modes available: single, multiple and manual.  Single selection allows you to select only one slice and this is the default.  Multiple select allows multiple slices to be selected at once.  Manual mode is a mode added to support previous users who relied on the sliceClick event in order to programmatically select slices.</Description>
+    <ShortDescription>This sample demonstrates how to use the built in slice selection feature.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igpiechart-overview" />
+      <HelpTopic Title="Adding Pie Chart" TopicName="igpiechart-adding" />
+      <HelpTopic Title="Data Binding" TopicName="igpiechart-databinding" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>選択</Title>
+    <Description>この機能は、3 つの選択モード (シングル、マルチ、マニュアル) が使用できます。1 選択につきデフォルトで 1 スライスのみ選択、あるいは複数選択で複数のスライスを一度に選択できます。 マニュアル モードは、sliceClick イベントに依存する以前のユーザーをサポートしプログラム的にスライスを選択できます。
+    </Description>
+    <ShortDescription>
+      このサンプルでは、定義済みのスライス選択機能を使用する方法をご紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igpiechart-overview" />
+      <HelpTopic Title="円チャートの追加" TopicName="igpiechart-adding" />
+      <HelpTopic Title="データ バインディング" TopicName="igpiechart-databinding" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Selection</Tags>
+  <ApiLinks>
+    <ApiLink Text="selectionMode" LinkUrl="ui.igPieChart#options:selectionMode" />
+    <ApiLink Text="selectedItem" LinkUrl="ui.igPieChart#options:selectedItem" />
+    <ApiLink Text="selectedItems" LinkUrl="ui.igPieChart#options:selectedItems" />
+    <ApiLink Text="selectedItemChanging" LinkUrl="ui.igPieChart#options:selectedItemChanging" />
+    <ApiLink Text="selectedItemChanged" LinkUrl="ui.igPieChart#options:selectedItemChanged" />
+    <ApiLink Text="selectedItemsChanging" LinkUrl="ui.igPieChart#options:selectedItemsChanging" />
+    <ApiLink Text="selectedItemsChanged" LinkUrl="ui.igPieChart#options:selectedItemsChanged" />
+  </ApiLinks>
+</Sample>
+

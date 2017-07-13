@@ -1,0 +1,140 @@
+﻿@using Infragistics.IgniteUI.SamplesBrowser.Shared.Enums
+
+@{
+	string path = System.Configuration.ConfigurationSettings.AppSettings["NavigationAssetsPath"];
+}
+
+<link href="@path/assets/modern/css/layout.css" onload="handleErrorCSS(this, '@Model.Url.SamplesBrowserContent("~/css/layout.css", UrlScheme.Schemeless)')" type="text/css" rel="stylesheet" />
+<link href="@path/assets/modern/css/animate-custom.css" onload="handleErrorCSS(this, '@Model.Url.SamplesBrowserContent("~/css/animate-custom.css", UrlScheme.Schemeless)')" type="text/css" rel="stylesheet" />
+<link href="@path/assets/modern/css/fontello.css" onload="handleErrorCSS(this, '@Model.Url.SamplesBrowserContent("~/css/fontello.css", UrlScheme.Schemeless)')" type="text/css" rel="stylesheet" />
+
+<link href="@path/css/footer.css" onload="handleErrorCSS(this, '@Model.Url.SamplesBrowserContent("~/css/footer.css", UrlScheme.Schemeless)')" type="text/css" rel="stylesheet" />
+<link href="@path/css/navigation.css" onload="handleErrorCSS(this, '@Model.Url.SamplesBrowserContent("~/css/navigation.css", UrlScheme.Schemeless)')" type="text/css" rel="stylesheet" />
+
+<script src="@path/assets/modern/scripts/plugins.nav.js" type="text/javascript"></script>
+<script src="@path/assets/modern/scripts/navigation.js" type="text/javascript"></script>
+
+@if (!Model.Url.Config.IsLocalInstall)
+{
+<script>
+	$(function () {
+		$.ajax({
+			url: '@path/navigation-ignite',
+			xhrFields: {
+				withCredentials: true
+			},
+			type: 'get'
+		}).done(function (data) {
+			//Replace the header with a universal one
+			var nav = $(data);
+			var header = nav.find('#header')[0].outerHTML;
+			var logOutLink;
+
+			$('#header').replaceWith(header);
+			igNavigation.init();
+
+			logOutLink = $("#logOutLink")
+			if (logOutLink.length !== 0) {
+				// Removing query string. It might contain bad ReturnUrl.
+				var newLink = logOutLink.attr("href").split("?")[0];
+				logOutLink.attr("href", newLink);
+			}
+		});
+	});
+</script>
+}
+
+<header id="header" class="globalnav">
+	<div class="sticky-wrapper" style="height: 77px;">
+		<section id="header-wrap" class="globalnav__container stuck no-transparent top-animate" data-default-height="175" data-sticky-height="175">
+			<!-- CSE Container -->
+			<div class="globalnav__search">
+				<div class="globalnav__search-container globalnav__wrapper">
+					<div class="gcse-searchbox-only" data-resultsurl="https://www.infragistics.com/search-results" data-newwindow="false"></div>
+				</div>
+			</div>
+			<!-- Primary Nav -->
+			<section class="globalnav__primary clearfix">
+				<div class="globalnav__wrapper">
+					<!-- My Account -->
+					<div class="globalnav__section clearfix">
+						<nav class="globalnav__menu-container">
+							<ul class="navigation navigation--xs navigation--hpad-0">
+								<li class="navigation__text deemphasize" style="width: auto;">US Sales: 1-800-231-8588</li>
+								<li><a href="http://www.infragistics.com/about-us/contact-us">Global Contacts</a></li>
+								<li class="navigation__account">
+									<a href="https://www.infragistics.com/login.aspx?ReturnUrl=%2fmy-account%2fkeys-and-downloads" id="signInLink">My Account</a>
+								</li>
+							</ul>
+						</nav>
+					</div>
+					<!-- <br /><br /><br /> --> <!-- Brand -->
+					<div class="globalnav__brand"><a href="http://www.infragistics.com"> <img class="globalnav__logo" src="//www.infragistics.com/media/441501/horz_logo.png" alt="Infragistics"> <img class="globalnav__logo_abbr" src="//www.infragistics.com/media/441663/infragistics-logo-small-no-text.jpg" alt="Infragistics"> </a></div>
+					<!-- Mobile Menu Toggle -->
+					<div class="globalnav__mobile-menu"><a href="#" class="globalnav__menu-toggle"> <span>Menu</span> </a></div>
+					<!-- Global Search Toggle -->
+					<div class="globalnav__search-toggle">
+						<div class="globalnav__search-close"><i> </i></div>
+					</div>
+					<!-- Menu -->
+					<nav class="globalnav__menu-container" style="margin-right: 40px;">
+						<ul class="navigation navigation--navbar navigation--hpad-0 sf-menu sf-js-enabled sf-arrows">
+							<li class="navigation__mobile-link">
+								<a href="#" class="navigation__sub-menu sf-with-ul">My Account</a>
+								<ul class="sub-menu clearfix" style="display: none;"><li><a href="https://www.infragistics.com/login.aspx?ReturnUrl=%2fmy-account%2fkeys-and-downloads" id="signInLink">Sign In/Register</a></li></ul>
+							</li>
+							<li>
+								<a href="http://www.infragistics.com/products/ultimate" title="For Developers" class="navigation__sub-menu sf-with-ul">Developers</a>
+								<ul class="navigation_sub-menu-featured" style="display: none;">
+									<li><a href="//staging.infragistics.local/products/ultimate" title="Infragistics Ultimate" class="navigation__callout-link"> <span class="navigation__callout-title">Infragistics Ultimate</span> <span class="deemphasize">The complete toolkit for building high performing web, mobile, and desktop apps</span> </a></li>
+									<li><a href="//staging.infragistics.local/products/ignite-ui" title="IgniteUI: Javascript / HTML 5">Ignite UI <span class="deemphasize">Javascript / HTML5 and ASP.NET MVC components and productivity tools</span></a></li>
+									<li><a href="http://www.infragistics.com/products/xamarin" title="Xamarin">Xamarin&nbsp;<span class="deemphasize">Cross-platform mobile controls and productivity tools</span></a></li>
+									<li><a href="http://www.infragistics.com/products/windows-forms" title="Windows Forms">Windows Forms <span class="deemphasize">Desktop controls</span></a></li>
+									<li><a href="http://www.infragistics.com/products/wpf" title="WPF">WPF <span class="deemphasize">Desktop controls</span></a></li>
+									<li><a href="http://www.infragistics.com/products/aspnet" title="ASP.NET">ASP.NET <span class="deemphasize">Web controls</span></a></li>
+									<li><a href="http://www.infragistics.com/products/universal-windows-platform" title="Universal Windows Platform">UWP <span class="deemphasize">Mobile controls</span></a></li>
+									<li><a href="http://www.infragistics.com/products/reportplus-embedded" title="ReportPlus Embedded">ReportPlus Embedded SDK <span class="deemphasize">Deliver embedded reports and dashboards in your apps</span></a></li>
+									<li>
+										<a href="http://www.infragistics.com/products/all" class="navigation__feature-link">
+											All Products<span class="navigation__feature-icon">
+												<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+													<path d="M256 480h224v-224h-224v224zM544 256v224h224v-224h-224zM544 768h224v-224h-224v224zM256 768h224v-224h-224v224z"></path>
+												</svg>
+											</span>
+										</a>
+									</li>
+								</ul>
+							</li>
+							<li>
+								<a href="http://www.infragistics.com/products/indigo-studio" title="UX" class="sf-with-ul">UX</a>
+								<ul style="display: none;">
+									<li><a href="http://www.infragistics.com/products/indigo-studio" title="Indigo Studio">Indigo Studio <span class="deemphasize">Collaborative prototyping and remote usability testing for UX &amp; usability professionals</span></a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="http://www.infragisitcs.com/business-teams" title="For Business Teams" class="navigation__sub-menu sf-with-ul">Business Teams</a>
+								<ul style="display: none;">
+									<li class="navigation__mobile-link"><a href="http://www.infragisitcs.com/business-teams" title="For Business Teams">For Business Teams</a></li>
+									<li><a href="http://www.infragistics.com/enterprise-solutions/enterprise-mobility/shareplus" title="SharePlus">SharePlus <span class="deemphasize">Mobile workspaces with business processes, collaboration, and data visualization for teams</span></a></li>
+									<li><a href="http://www.infragistics.com/enterprise-solutions/enterprise-mobility/reportplus" title="ReportPlus">ReportPlus <span class="deemphasize">Exceptional analytics on any device</span></a></li>
+								</ul>
+							</li>
+							<li><a href="http://www.infragistics.com/consulting" title="Consulting">Consulting</a></li>
+							<li><a href="http://www.infragistics.com/support" title="Learn and Support">Learn &amp; Support</a></li>
+							<li><a href="http://www.infragistics.com/downloads" title="Free Trials">Free Trials</a></li>
+							<li>
+								<a href="http://www.infragistics.com/how-to-buy/product-pricing" title="Purchase and Renew" class="navigation__sub-menu sf-with-ul">Purchase &amp; Renew</a>
+								<ul style="display: none;">
+									<li><a href="http://www.infragistics.com/how-to-buy/product-pricing" title="Pricing">Product Pricing / Buy Online</a></li>
+									<li><a href="http://www.infragistics.com/how-to-buy/renewal" title="Renew Existing License">Renew Existing License</a></li>
+									<li><a href="http://www.infragistics.com/about-us/contact-us" title="Contact Us">Contact Us</a></li>
+								</ul>
+							</li>
+						</ul>
+					</nav>
+					<div class="globalnav__overlay">&nbsp;</div>
+				</div>
+			</section>
+		</section>
+	</div>
+</header>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>CategoryChart Axis Labels</title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="http://dev.igniteui.local/16-2/IgniteUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="http://dev.igniteui.local/16-2/IgniteUI/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!--CSS file specific for chart styling -->
+    <link href="http://dev.igniteui.local/16-2/IgniteUI/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+
+    <style type="text/css">
+        .chart {
+            position: relative;
+            float: left;
+            margin-right: 10px;
+        }
+
+        .slider {
+            width: 100px;
+            margin: 0px 3px -1px 6px;
+            padding-right: 3px;
+            display: inline-block;
+            float: right;
+        }
+
+        .optionsPane {
+            position: relative;
+            float: initial;
+            width: 350px;
+            margin: 6px 3px 6px 6px;
+            display: inline-block;
+            padding-top: 18px;
+        }
+
+        .selector {
+            float: right;
+        }
+
+        .optionContainer {
+            float: left;
+            position: relative;
+            width: 265px;
+            margin: 2px;
+            padding: 2px;
+            display: inline-block;
+            border: 1px solid #e0e0e0;
+            -moz-border-radius: 4px;
+            -webkit-border-radius: 4px;
+            border-radius: 4px;
+        }
+
+        .labels2 {
+            padding-left: 7px;
+            padding-right: 7px;
+            width: 15px;
+        }
+    </style>
+
+    <script src="http://ajax.aspnetcdn.com/ajax/modernizr/modernizr-2.8.3.js"></script>
+    <script src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <script src="http://code.jquery.com/ui/1.11.1/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="http://dev.igniteui.local/16-2/IgniteUI/js/infragistics.core.js"></script>
+    <script src="http://dev.igniteui.local/16-2/IgniteUI/js/infragistics.dv.js"></script>
+    <script src="http://dev.igniteui.local/16-2/IgniteUI/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+
+    <script type="text/javascript" src="http://dev.igniteui.local/16-2/data-files/us-fao-gross-production.js"></script>
+
+    <div id="chart" class="chart" style="width:600px;height:400px"></div>
+
+    <div class="optionsPane">
+        <div><b>Axis Label Options:</b></div>
+
+        <div class="optionContainer">
+            <div><b>X-Axis Label Options:</b></div>
+            <div>
+                <div>
+                    <label id="XAxisLabelAngleLbl">XAxisLabelAngle:</label>
+                    <div id="XAxisLabelAngleSlider" class="slider"></div>
+                    <label id="XAxisLabelAngleValueLbl" class="labels2">0</label>
+                </div>
+
+                <div>
+                    <label id="XAxisLabelFontSizeLbl">XAxisLabelFontSize:</label>
+                    <div id="XAxisLabelFontSizeSlider" class="slider"></div>
+                    <label id="XAxisLabelFontSizeValueLbl" class="labels2">10</label>
+                </div>
+
+                <div>
+                    <label id="XAxisLabelMarginLbl">XAxisLabelMargin:</label>
+                    <div id="XAxisLabelMarginSlider" class="slider"></div>
+                    <label id="XAxisLabelMarginValueLbl" class="labels2">5</label>
+                </div>
+
+                <div>
+                    <label id="ForegroundLbl" class="labels">Foreground:</label>
+
+                    <select class="selector" id="XAxisLabelColorPicker">
+                        <option value="lightgray">lightgray</option>
+                        <option value="blue">blue</option>
+                        <option value="red">red</option>
+                        <option value="green">green</option>
+                        <option value="orange">orange</option>
+                        <option value="cyan">cyan</option>
+                        <option value="yellow">yellow</option>
+                        <option value="violet">violet</option>
+                        <option value="black">black</option>
+                        <option value="indigo">indigo</option>
+                        <option value="rgba(0,0,0,0)">transparent</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="optionContainer">
+            <div><b>Y-Axis Label Options:</b></div>
+            <div>
+                <div>
+                    <label id="YAxisLabelAngleLbl">YAxisLabelAngle:</label>
+                    <div id="YAxisLabelAngleSlider" class="slider"></div>
+                    <label id="YAxisLabelAngleValueLbl" class="labels2">90</label>
+                </div>
+
+                <div>
+                    <label id="YxisLabelFontSizeLbl">YAxisLabelFontSize:</label>
+                    <div id="YAxisLabelFontSizeSlider" class="slider"></div>
+                    <label id="YAxisLabelFontSizeValueLbl" class="labels2">10</label>
+                </div>
+
+                <div>
+                    <label id="YAxisLabelMarginLbl">YAxisLabelMargin:</label>
+                    <div id="YAxisLabelMarginSlider" class="slider"></div>
+                    <label id="YAxisLabelMarginValueLbl" class="labels2">5</label>
+                </div>
+
+                <div>
+                    <label id="ForegroundLbl" class="labels">Foreground:</label>
+
+                    <select class="selector" id="YAxisLabelColorPicker">
+                        <option value="lightgray">lightgray</option>
+                        <option value="blue">blue</option>
+                        <option value="red">red</option>
+                        <option value="green">green</option>
+                        <option value="orange">orange</option>
+                        <option value="cyan">cyan</option>
+                        <option value="yellow">yellow</option>
+                        <option value="violet">violet</option>
+                        <option value="black">black</option>
+                        <option value="indigo">indigo</option>
+                        <option value="rgba(0,0,0,0)">transparent</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script type="text/javascript">
+
+        var transparentBrush = "rgba(0,0,0,0)";
+        var brush;
+
+        var data = [
+                 { "CountryName": "China", "Pop1995": 1216, "Pop2005": 1297, "Pop2015": 1361, "Pop2025": 1394 },
+                 { "CountryName": "India", "Pop1995": 920, "Pop2005": 1090, "Pop2015": 1251, "Pop2025": 1396 },
+                 { "CountryName": "United States", "Pop1995": 266, "Pop2005": 295, "Pop2015": 322, "Pop2025": 351 },
+                 { "CountryName": "Indonesia", "Pop1995": 197, "Pop2005": 229, "Pop2015": 256, "Pop2025": 277 },
+                 { "CountryName": "Brazil", "Pop1995": 161, "Pop2005": 186, "Pop2015": 204, "Pop2025": 218 }
+        ];
+
+        $(function () {
+            $("#chart").igCategoryChart({
+                title: "Population per Country",
+                subTitle: "A comparison of population in 1995 and 2005",
+                xAxisTitle: "Country",
+                yAxisTitle: "Millions of People",
+                dataSource: data,
+                chartType: "auto",
+            });
+        });
+
+        $("#XAxisLabelColorPicker").change(function (e) {
+            var xbrush = $(this).val();
+            $("#chart").igCategoryChart("option", "xAxisLabelTextColor", xbrush);
+        });
+
+        $("#XAxisLabelAngleSlider").slider({
+            min: 0,
+            max: 180,
+            value: 0,
+            slide: function (e, ui) {
+                $("#chart").igCategoryChart("option", "xAxisLabelAngle", ui.value);
+                $("#XAxisLabelAngleValueLbl").text(ui.value);
+            }
+        });
+
+        $("#XAxisLabelFontSizeSlider").slider({
+            min: 0,
+            max: 15,
+            value: 10,
+            slide: function (e, ui) {
+                var size = ui.value + "pt";
+                var style = "Verdona";
+                $("#chart").igCategoryChart("option", "xAxisLabelTextStyle", size + " " + style);
+                $("#XAxisLabelFontSizeValueLbl").text(ui.value + "pt");
+            }
+        });
+
+        $("#XAxisLabelMarginSlider").slider({
+            min: 0,
+            max: 25,
+            value: 5,
+            slide: function (e, ui) {
+                $("#chart").igCategoryChart("option", "xAxisLabelTopMargin", ui.value);
+                $("#chart").igCategoryChart("option", "xAxisLabelBottomMargin", ui.value);
+                $("#XAxisLabelMarginValueLbl").text(ui.value);
+            }
+        });
+
+        $("#YAxisLabelColorPicker").change(function (e) {
+            var xbrush = $(this).val();
+            $("#chart").igCategoryChart("option", "yAxisLabelTextColor", xbrush);
+        });
+
+        $("#YAxisLabelAngleSlider").slider({
+            min: 0,
+            max: 180,
+            value: 90,
+            slide: function (e, ui) {
+                $("#chart").igCategoryChart("option", "yAxisLabelAngle", ui.value);
+                $("#YAxisLabelAngleValueLbl").text(ui.value);
+            }
+        });
+
+        $("#YAxisLabelFontSizeSlider").slider({
+            min: 0,
+            max: 15,
+            value: 10,
+            slide: function (e, ui) {
+                var size = ui.value + "pt";
+                var style = "Verdona";
+                $("#chart").igCategoryChart("option", "yAxisLabelTextStyle", size + " " + style);
+                $("#YAxisLabelFontSizeValueLbl").text(ui.value + "pt");
+            }
+        });
+
+        $("#YAxisLabelMarginSlider").slider({
+            min: 0,
+            max: 25,
+            value: 5,
+            slide: function (e, ui) {
+                $("#chart").igCategoryChart("option", "yAxisLabelLeftMargin", ui.value);
+                $("#chart").igCategoryChart("option", "yAxisLabelRightMargin", ui.value);
+                $("#YAxisLabelMarginValueLbl").text(ui.value);
+            }
+        });
+    </script>
+</body>
+</html>

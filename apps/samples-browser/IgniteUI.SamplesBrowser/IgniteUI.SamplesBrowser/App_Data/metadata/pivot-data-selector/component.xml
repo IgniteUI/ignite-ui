@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Pivot Data Selector</Name>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="Address" Value="Address"/>
+      <LocalizedSampleString Key="AllCustomers" Value="All Customers"/>
+      <LocalizedSampleString Key="AllLocations" Value="All Locations"/>
+      <LocalizedSampleString Key="AllPeriods" Value="All Periods"/>
+      <LocalizedSampleString Key="AllProducts" Value="All Products"/>
+      <LocalizedSampleString Key="AllSalespeople" Value="All Salespeople"/>
+      <LocalizedSampleString Key="AllSellers" Value="All Sellers"/>
+      <LocalizedSampleString Key="AllShippers" Value="All Shippers"/>
+      <LocalizedSampleString Key="Category" Value="Category"/>
+      <LocalizedSampleString Key="City" Value="City"/>
+      <LocalizedSampleString Key="Country" Value="Country"/>
+      <LocalizedSampleString Key="CustomerName" Value="Customer Name"/>
+      <LocalizedSampleString Key="Customers" Value="Customers"/>
+      <LocalizedSampleString Key="Date" Value="Date"/>
+      <LocalizedSampleString Key="Dates" Value="Dates"/>
+      <LocalizedSampleString Key="Day" Value="Day"/>
+      <LocalizedSampleString Key="Discount" Value="Discount"/>
+      <LocalizedSampleString Key="Freight" Value="Freight"/>
+      <LocalizedSampleString Key="Invoices" Value="Invoices"/>
+      <LocalizedSampleString Key="Location" Value="Location"/>
+      <LocalizedSampleString Key="Measures" Value="Measures"/>
+      <LocalizedSampleString Key="Month" Value="Month"/>
+      <LocalizedSampleString Key="OrderDate" Value="Order Date"/>
+      <LocalizedSampleString Key="Product" Value="Product"/>
+      <LocalizedSampleString Key="Products" Value="Products"/>
+      <LocalizedSampleString Key="Q {0}" Value="Q {0}"/>
+      <LocalizedSampleString Key="Quantity" Value="Quantity"/>
+      <LocalizedSampleString Key="Quarter" Value="Quarter"/>
+      <LocalizedSampleString Key="RequiredDate" Value="Required Date"/>
+      <LocalizedSampleString Key="Sales" Value="Sales"/>
+      <LocalizedSampleString Key="Salespeople" Value="Salespeople"/>
+      <LocalizedSampleString Key="Salesperson" Value="Salesperson"/>
+      <LocalizedSampleString Key="SaleValue" Value="Sale Value"/>
+      <LocalizedSampleString Key="Seller" Value="Seller"/>
+      <LocalizedSampleString Key="ShipperName" Value="Shipper Name"/>
+      <LocalizedSampleString Key="ShippedDate" Value="Shipped Date"/>
+      <LocalizedSampleString Key="Shippers" Value="Shippers"/>
+      <LocalizedSampleString Key="UnitPrice" Value="Unit Price"/>
+      <LocalizedSampleString Key="UnitsSold" Value="Units Sold"/>
+      <LocalizedSampleString Key="Year" Value="Year"/>
+			<LocalizedSampleString Key="RevenuePerUnitsSold" Value="Revenue Per Units Sold"/>
+    </LocalizedSampleStrings>
+    <Description>
+      The Pivot Data Selector is an interactive jQuery-based UI control that enables users to select data slices, typically, when data is being visualized in a Pivot Grid. All of the UI features that you would expect to be used to interact with an actual XMLA or Flat data source are wrapped up in this controls, including drop-downs, metadata tree, deferred update checkbox, and more.
+    </Description>
+<ShortDescription>
+      The Pivot Data Selector is an interactive jQuery-based UI control that enables users to select data slices, typically, when data is being visualized in a Pivot Grid. All of the UI features that you would expect to be used to interact with an actual XMLA or Flat data source are wrapped up in this controls, including drop-downs, metadata tree, deferred update checkbox, and more.
+    </ShortDescription>
+    <PageKeywords>igPivotDataSelector</PageKeywords>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>Pivot Data Selector</Name>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="Address" Value="住所"/>
+      <LocalizedSampleString Key="AllCustomers" Value="すべての顧客"/>
+      <LocalizedSampleString Key="AllLocations" Value="すべての場所"/>
+      <LocalizedSampleString Key="AllPeriods" Value="すべての期間"/>
+      <LocalizedSampleString Key="AllProducts" Value="すべての製品"/>
+      <LocalizedSampleString Key="AllSalespeople" Value="すべての営業担当者"/>
+      <LocalizedSampleString Key="AllSellers" Value="すべての販売員"/>
+      <LocalizedSampleString Key="AllShippers" Value="すべての出荷者"/>
+      <LocalizedSampleString Key="Category" Value="カテゴリ"/>
+      <LocalizedSampleString Key="City" Value="市"/>
+      <LocalizedSampleString Key="Country" Value="国"/>
+      <LocalizedSampleString Key="CustomerName" Value="顧客名"/>
+      <LocalizedSampleString Key="Customers" Value="顧客"/>
+      <LocalizedSampleString Key="Date" Value="日付"/>
+      <LocalizedSampleString Key="Dates" Value="日付"/>
+      <LocalizedSampleString Key="Day" Value="日"/>
+      <LocalizedSampleString Key="Discount" Value="割引"/>
+      <LocalizedSampleString Key="Freight" Value="発送"/>
+      <LocalizedSampleString Key="Invoices" Value="請求書"/>
+      <LocalizedSampleString Key="Location" Value="位置"/>
+      <LocalizedSampleString Key="Measures" Value="メジャー"/>
+      <LocalizedSampleString Key="Month" Value="月"/>
+      <LocalizedSampleString Key="OrderDate" Value="注文日"/>
+      <LocalizedSampleString Key="Product" Value="製品"/>
+      <LocalizedSampleString Key="Products" Value="製品"/>
+      <LocalizedSampleString Key="Q {0}" Value="Q {0}"/>
+      <LocalizedSampleString Key="Quantity" Value="数量"/>
+      <LocalizedSampleString Key="Quarter" Value="四半期"/>
+      <LocalizedSampleString Key="RequiredDate" Value="配達日"/>
+      <LocalizedSampleString Key="Sales" Value="セールス"/>
+      <LocalizedSampleString Key="Salespeople" Value="営業担当者"/>
+      <LocalizedSampleString Key="Salesperson" Value="営業担当者"/>
+      <LocalizedSampleString Key="SaleValue" Value="販売値"/>
+      <LocalizedSampleString Key="Seller" Value="販売員"/>
+      <LocalizedSampleString Key="ShipperName" Value="出荷名"/>
+      <LocalizedSampleString Key="ShippedDate" Value="出荷日"/>
+      <LocalizedSampleString Key="Shippers" Value="出荷者"/>
+      <LocalizedSampleString Key="UnitPrice" Value="単価"/>
+      <LocalizedSampleString Key="UnitsSold" Value="販売単位数"/>
+      <LocalizedSampleString Key="Year" Value="年"/>
+			<LocalizedSampleString Key="RevenuePerUnitsSold" Value="販売単位ごとの売上"/>
+    </LocalizedSampleStrings>
+    <Description>
+      ピボット データ セレクターは、データがピボット グリッドに視覚化されているときに、データ スライスを選択するための jQuery UI コントロールです。XMLA またはフラット データ ソースを操作するために、ドロップダウン、メタデータ ツリー、遅延更新チェックボックスなどの UI 機能を提供します。
+    </Description>
+<ShortDescription>
+      ピボット データ セレクターは、データがピボット グリッドに視覚化されているときに、データ スライスを選択するための jQuery UI コントロールです。XMLA またはフラット データ ソースを操作するために、ドロップダウン、メタデータ ツリー、遅延更新チェックボックスなどの UI 機能を提供します。
+    </ShortDescription>
+    <PageKeywords>igPivotDataSelector</PageKeywords>
+  </LocalizedContent>
+  <ClientApiUrl>ui.igPivotDataSelector</ClientApiUrl>
+  <HelpPageName>igpivotdataselector</HelpPageName>
+  <ForumNumber>683</ForumNumber>
+  <IconImage>jquery-olap-data-source.png</IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <TOC>
+    <Sample>using-the-asp-net-mvc-helper-with-flat-data-source</Sample>
+    <Sample>using-the-asp-net-mvc-helper-with-xmla-data-source</Sample>
+    <Sample>typescript</Sample>
+  </TOC>
+</Component>

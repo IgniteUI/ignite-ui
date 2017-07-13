@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <style type="text/css">
+        #player1 {
+            z-index: 1000;
+        }
+
+        .relatedVideosBanner {
+            width: 80px;
+            height: 80px;
+        }
+    </style>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+
+    <div id="player1"></div>
+
+    <script>
+        $(function () {
+            $("#player1").igVideoPlayer({
+                sources: [
+                    "https://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_1.h264.mp4",
+                    "https://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_1.webmvp8.webm",
+                    "https://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_1.theora.ogv"
+                ],
+                width: 720,
+                height: 560,
+                posterUrl: "../../images/samples/video-player/quince-intro-1.png",
+                fullscreen: false,
+                browserControls: false,
+                autohide: true,
+                autoplay: false,
+                showSeekTime: true,
+                title: "Quince $$(pres) $$(p1)",
+                relatedVideos: [{
+                    imageUrl: "../../images/samples/video-player/quince-intro-2.png",
+                    title: "Quince $$(pres) $$(p1)",
+                    css: "relatedVideosBanner",
+                    sources: [
+                        "https://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+                        "https://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+                        "https://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+                    ]
+                }]
+            });
+        });
+    </script>
+</body>
+</html>

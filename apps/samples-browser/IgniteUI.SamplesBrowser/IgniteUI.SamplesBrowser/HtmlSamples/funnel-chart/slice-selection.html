@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js" type="text/javascript"></script>
+    <script src="../../js/jquery.min.js" type="text/javascript"></script>
+    <script src="../../js/jquery-ui.min.js" type="text/javascript"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+    <link href="../../css/charts/chart-samples.css" type="text/css" rel="stylesheet" />
+
+    <style type="text/css">
+        /*
+            Redefine the styles from infragistics.theme.css that configure the appearance of
+            selected and unselected slices.
+        */
+
+        .ui-funnel-slice-selected {
+            opacity: 1;
+        }
+
+        .ui-funnel-slice-unselected {
+            opacity: 0.4;
+            border: 1px solid black;
+        }
+    </style>
+
+    <div class="sampleContent">
+        <h3>$$(slice_selection_title)</h3><br />
+        <div class="chartContainer">
+            <h4>$$(Selection_Default_Styles)</h4>
+            <div id="chart"></div>
+        </div>
+        <div class="chartContainer">
+            <h4>$$(Selection_Custom_Styles)</h4>
+            <div id="chartCustom"></div>
+        </div>
+        <div>
+            <div style="float: left; padding-top: 7px; border-bottom: 1px solid #d0d0d0; width: 100%;">
+            </div>
+            <div style="float: left; padding-top: 20px;">
+                <h4 style="float: left;">$$(Selected_Slices):&nbsp;</h4>
+            </div>
+            <div style="float: left; padding-top: 8px;">
+                <table id="selectedSlicesGrid"></table>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        var data = [
+            { Budget: 30, Department: "$$(Chart_lbl_administration)" },
+            { Budget: 50, Department: "$$(Chart_lbl_sales)" },
+            { Budget: 60, Department: "$$(Chart_lbl_it)" },
+            { Budget: 50, Department: "$$(Chart_lbl_marketing)" },
+            { Budget: 100, Department: "$$(Chart_lbl_development)" },
+            { Budget: 20, Department: "$$(Chart_lbl_support)" }
+        ];
+        var selectedSlices = [];
+
+        $(function () {
+            //  Create a funnel chart with slice selection allowed and an event handler for
+            //  the sliceClicked event. The styles for selected and unselected slices from
+            //  infragistics.theme.css file are used and redefined in the <style> node of the page.
+            $("#chart").igFunnelChart({
+                width: "100%",
+                height: "500px",
+                dataSource: data,
+                valueMemberPath: "Budget",
+                innerLabelMemberPath: "Budget",
+                innerLabelVisibility: "visible",
+                outerLabelMemberPath: "Department",
+                outerLabelVisibility: "visible",
+                allowSliceSelection: true,
+                useUnselectedStyle: true,
+                sliceClicked: function (evt, ui) {
+                    if (ui.selected) {
+                        selectedSlices.push(ui.item);
+                    }
+                    else {
+                        selectedSlices.removeItem(ui.item);
+                    }
+                    $("#selectedSlicesGrid").igGrid("dataBind");
+                }
+            });
+
+            //  Create a funnel chart with slice selection allowed and custom styles for selected and
+            //  unselected slices defined in the selectedSliceStyle & unselectedSliceStyle options.
+            $("#chartCustom").igFunnelChart({
+                width: "100%",
+                height: "500px",
+                dataSource: data,
+                valueMemberPath: "Budget",
+                innerLabelMemberPath: "Budget",
+                innerLabelVisibility: "visible",
+                outerLabelMemberPath: "Department",
+                outerLabelVisibility: "visible",
+                allowSliceSelection: true,
+                useUnselectedStyle: true,
+                selectedSliceStyle: {
+                    fill: "lightblue",
+                    stroke: "black"
+                },
+                unselectedSliceStyle: {
+                    fill: "lightgrey",
+                    stroke: "grey"
+                }
+            });
+
+            //  Instantiate the selected slices grid
+            $("#selectedSlicesGrid").igGrid({
+                dataSource: selectedSlices,
+                columns: [
+                    { key: "Department", headerText: "$$(Department)", width: "130px" },
+                    { key: "Budget", headerText: "$$(Budget)", width: "70px" }
+                ]
+            });
+        });
+    </script>
+
+</body>
+</html>

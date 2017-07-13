@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Styling</Title>
+    <Description>This sample demonstrates how to change the look and feel of igFunnelChart control.</Description>
+<ShortDescription>This sample demonstrates how to change the look and feel of igFunnelChart control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Styling" TopicName="igfunnelchart-styling" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>スタイル設定</Title>
+    <Description>このサンプルでは、igFunnelChart コントロールのルック アンド フィールを変更する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、igFunnelChart コントロールのルック アンド フィールを変更する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="スタイル設定" TopicName="igfunnelchart-styling" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Styling</Tags>
+  <ApiLinks>
+    <ApiLink Text="brushes" LinkUrl="ui.igfunnelchart#options:brushes" />
+    <ApiLink Text="outlines" LinkUrl="ui.igfunnelchart#options:outlines" />
+    <ApiLink Text="outlineThickness" LinkUrl="ui.igfunnelchart#options:outlineThickness" />
+  </ApiLinks>
+</Sample>

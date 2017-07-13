@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Sorting</Title>
+    <ShortDescription>This sample demonstrates how to enable sorting in the igPivotGrid and how to apply sorting for specific levels upon initialization.</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>並べ替え</Title>
+    <ShortDescription>このサンプルでは、igPivotGrid の並べ替えを有効にし、初期化で特定のレベルに並べ替えを適用する方法を紹介します。</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <Tags>Sorting</Tags>
+  <ApiLinks>
+    <ApiLink Text="allowHeaderColumnsSorting" LinkUrl="ui.igPivotGrid#options:allowHeaderColumnsSorting" />
+    <ApiLink Text="allowHeaderRowsSorting" LinkUrl="ui.igPivotGrid#options:allowHeaderRowsSorting" />
+    <ApiLink Text="levelSortDirections" LinkUrl="ui.igPivotGrid#options:levelSortDirections" />
+  </ApiLinks>
+</Sample>

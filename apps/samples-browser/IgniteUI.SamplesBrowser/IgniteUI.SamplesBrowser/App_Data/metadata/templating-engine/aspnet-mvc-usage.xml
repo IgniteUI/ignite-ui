@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <Description></Description>
+    <ShortDescription>
+      When using ASP.NET MVC helpers, you can use the Infragistics Templating Engine in ASP.NET MVC views, the same way you would use it in JavaScript.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+    <Description></Description>
+    <ShortDescription>
+      ASP.NET MVC ヘルパーを使用すると、ASP.NET MVC ビューに Infragistics テンプレート エンジンを使用できます。JavaScript との使用方法は同じです。
+    </ShortDescription>
+  </LocalizedContent>
+  <RedirectToSample CopyTargetTitleAndDescription="none">pie-chart/aspnet-mvc-helper</RedirectToSample>
+  <ServerRuntime></ServerRuntime>
+  <Status></Status>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">popover/basic-popover</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Description></Description>
+		<ShortDescription>The igPopover control displays contextual information over elements in a user interface in response to mouse and/or touch interactions. See the complete list of samples in the menu.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Description></Description>
+		<ShortDescription>igPopover コントロールは、マウスまたはタッチ操作でユーザー インターフェイスの要素の上にコンテキスト情報を表示します。サンプルをすべて表示するには、メニューを参照してください。</ShortDescription>
+  </LocalizedContent>
+</Sample>

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Create Excel Worksheet</Title>
+    <Description>
+      Our Excel library also provides the option of selecting from a variety of different export formats, as well as styling options for the exported spreadsheet.    
+    </Description>
+<ShortDescription>
+      You can export our jQuery Grid’s data to a Microsoft Excel® spreadsheet. 
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Using the Infragistics Excel Engine" TopicName="excelengine-using-the-infragistics-excel-engine"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Excel ワークシートの作成</Title>
+    <Description>
+      Excel ライブラリは、多数のエクスポート形式やスプレッドシートのスタイル オプションを提供します。
+    </Description>
+<ShortDescription>
+      Microsoft Excel® スプレッドシートを jQuery グリッド データへエクスポートします。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Infragistics Excel Engine の使用" TopicName="excelengine-using-the-infragistics-excel-engine"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Exporting</Tags>
+</Sample>

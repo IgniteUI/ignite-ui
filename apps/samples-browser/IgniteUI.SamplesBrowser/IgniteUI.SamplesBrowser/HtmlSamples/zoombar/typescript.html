@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <style type="text/css">
+        .buttonset {
+            position: absolute;
+            top: 0px;
+            left: 50px;
+            z-index: 10000;
+        }
+
+            .buttonset > label {
+                width: 60px;
+                height: 26px;
+                margin-right: -4px !important;
+            }
+
+        .tooltip {
+            font-weight: bold;
+        }
+    </style>
+
+    <script id="tooltipTemplate" type="text/x-jquery-tmpl">
+        <span class="tooltip">${item.DateString}</span>
+        <br />
+        <span class="tooltip">$$(Zoombar_Chart_Tooltip_Open):&nbsp;</span>
+        <span>${item.Open}</span>
+        <br />
+        <span class="tooltip">$$(Zoombar_Chart_Tooltip_Low):&nbsp;</span>
+        <span>${item.Low}</span>
+        <br />
+        <span class="tooltip">$$(Zoombar_Chart_Tooltip_High):&nbsp;</span>
+        <span>${item.High}</span>
+        <br />
+        <span class="tooltip">$$(Zoombar_Chart_Tooltip_Close):&nbsp;</span>
+        <span>${item.Close}</span>
+        <br />
+    </script>
+</head>
+<body>
+    <div id="chartTypeScript"></div>
+    <div id="zoombar"></div>
+    <script src="../../data-files/financial-data-random.js"></script>
+    <script src="../../TypeScriptSamples/zoombar/typescript.js"></script>
+</body>
+</html>

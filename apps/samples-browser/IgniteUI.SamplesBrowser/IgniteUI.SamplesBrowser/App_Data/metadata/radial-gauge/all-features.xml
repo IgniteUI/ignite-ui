@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>All Features</Title>
+    <Description>This sample demonstrates setting all the properties of igRadialGauge control.</Description>
+<ShortDescription>This sample demonstrates setting all the properties of igRadialGauge control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igRadialGauge" TopicName="igradialgauge" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>すべての機能</Title>
+    <Description>このサンプルは igRadialGauge コントロールのすべてのプロパティの設定を紹介します。</Description>
+<ShortDescription>このサンプルは igRadialGauge コントロールのすべてのプロパティの設定を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igRadialGauge" TopicName="igradialgauge" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+</Sample>

@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+</head>
+<body>
+    <div>
+        <!-- Target element for the igHtmlEditor -->
+        <div id="htmlEditor"></div>
+
+        <div style="position:absolute; left:300px; top:90px; z-index:1; visibility:hidden">
+            <!-- Target element for the igRadialMenu -->
+            <div id="radialMenu"></div>
+        </div>
+    </div>
+
+    <fieldset>
+        <legend>$$(lblOptions)</legend>
+        <table>
+            <tr>
+                <td>$$(lblRadialMenuWidth)</td>
+                <td><label id="labSliderWidth">300</label></td>
+            </tr>
+            <tr>
+                <td colspan="2"><div id="sliderWidth" style="width:100px"></div></td>
+            </tr>
+            <tr><td>&nbsp;</td></tr>
+            <tr>
+                <td>$$(lblRadialMenuHeight)</td>
+                <td><label id="labSliderHeight">300</label></td>
+            </tr>
+            <tr>
+                <td colspan="2"><div id="sliderHeight" style="width:100px"></div></td>
+            </tr>
+            <tr><td>&nbsp;</td></tr>
+            <tr>
+               <td colspan="2"><input type="checkbox" id="cbCloseOnClick" checked="" /> $$(lblCloseOnSelect)</td>
+            </tr>
+        </table>
+    </fieldset>
+
+    <script>
+        $(function() {
+            function toggleBold() {
+                $("#htmlEditor").igHtmlEditor("executeAction", "bold");
+                var cbElement = document.getElementById("cbCloseOnClick");
+                if (cbElement && cbElement.checked) {
+                    $("#radialMenu").igRadialMenu("option", "isOpen", false);
+                }
+            }
+
+            function toggleItalic() {
+                $("#htmlEditor").igHtmlEditor("executeAction", "italic");
+                var cbElement = document.getElementById("cbCloseOnClick");
+                if (cbElement && cbElement.checked) {
+                    $("#radialMenu").igRadialMenu("option", "isOpen", false);
+                }
+            }
+
+            // create the html editor
+            $("#htmlEditor").igHtmlEditor({
+                width: "98%",
+                height: "450px"
+            });
+
+            $("#htmlEditor").igHtmlEditor("setContent", "$$(ContentText)", "html");
+
+            // create the radial menu
+            $("#radialMenu").igRadialMenu({
+                width: "300px",
+                height: "300px",
+                items:
+                [
+                    {
+                        name: "button1",
+                        header: "$$(btnBold)",
+                        iconUri: "../../images/samples/radial-menu/Bold.png",
+                        click: function () { toggleBold(); }
+                    },
+                    {
+                        name: "button2",
+                        header: "$$(btnItalic)",
+                        iconUri: "../../images/samples/radial-menu/Italic.png",
+                        click: function () { toggleItalic(); }
+                    },
+                ]
+            });
+
+            // create slider for the horizontal radial menu sizing
+            $("#sliderWidth").slider({
+                min: 100,
+                max: 500,
+                value: 300,
+                step: 1,
+                slide: function (evt, ui) {
+                    $("#radialMenu").igRadialMenu("option", "width", ui.value);
+                    $("#labSliderWidth").text(ui.value);
+                }
+            });
+
+            // create slider for the vertical radial menu sizing
+            $("#sliderHeight").slider({
+                min: 100,
+                max: 500,
+                value: 300,
+                step: 1,
+                slide: function (evt, ui) {
+                    $("#radialMenu").igRadialMenu("option", "height", ui.value);
+                    $("#labSliderHeight").text(ui.value);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

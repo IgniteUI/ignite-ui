@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+</head>
+<body>
+
+    <my-app>Loading...</my-app>
+
+    <!-- 1. Load libraries -->
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <!-- IE required polyfills, in this exact order -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/es6-shim/0.35.0/es6-shim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.19.20/system-polyfills.js"></script>
+    <script src="https://unpkg.com/angular2/es6/dev/src/testing/shims_for_IE.js"></script>
+
+    <script src="https://unpkg.com/zone.js@0.6.23?main=browser"></script>
+    <script src="https://unpkg.com/typescript@2.0.2/lib/typescript.js"></script>
+    <script src="https://unpkg.com/reflect-metadata@0.1.3"></script>
+    <script src="https://unpkg.com/systemjs@0.19.27/dist/system.src.js"></script>
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script>
+        System.config( {
+            paths: {
+                'npm:': 'https://unpkg.com/'
+            },
+            map: {
+                '@angular/core': 'npm:@angular/core/bundles/core.umd.js',
+                '@angular/common': 'npm:@angular/common/bundles/common.umd.js',
+                '@angular/compiler': 'npm:@angular/compiler/bundles/compiler.umd.js',
+                '@angular/platform-browser': 'npm:@angular/platform-browser/bundles/platform-browser.umd.js',
+                '@angular/platform-browser-dynamic': 'npm:@angular/platform-browser-dynamic/bundles/platform-browser-dynamic.umd.js',
+                '@angular/http': 'npm:@angular/http/bundles/http.umd.js',
+                '@angular/router': 'npm:@angular/router/bundles/router.umd.js',
+                '@angular/forms': 'npm:@angular/forms/bundles/forms.umd.js',
+                'igniteui-angular2': 'npm:igniteui-angular2',
+                'rxjs': 'npm:rxjs'
+            },
+            // packages tells the System loader how to load when no filename and/or no extension
+            packages: {
+                rxjs: {
+                    defaultExtension: 'js'
+                },
+                'igniteui-angular2': {
+                    main: './index.js',
+                    defaultExtension: 'js'
+                }
+            },
+            transpiler: 'typescript',
+            typescriptOptions: { emitDecoratorMetadata: true }
+        } );
+
+        System.import( 'json-binding.ts' ).then( null, console.error.bind( console ) );
+    </script>
+</body>
+</html>

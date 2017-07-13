@@ -1,0 +1,179 @@
+.homepage .helpNavTitle {
+    font-weight: 600;
+    font-size: 18px;
+    text-transform: uppercase;
+    color: #333333;
+}
+
+.homeControlsList {
+    width: 1100px;
+}
+
+.homepage .container .logo, .homepage .container .one-half .logo {max-width: 200px;}
+
+/*********************************************************************
+            ICONS
+*********************************************************************/
+
+.icon-shortcode .font-icon {
+    display: inline-block !important;
+    text-align: center;
+    margin-right: 10px;
+    font-family: "be-themes";
+    margin-bottom: 10px;
+    transition: 0.3s linear all !important;
+    -webkit-transition: 0.3s linear all !important;
+    -moz-transition: 0.3s linear all !important;
+    -ms-transition: 0.3s linear all !important;
+    -o-transition: 0.3s linear all !important;
+}
+.font-icon.small {
+    font-size: 13px;
+}
+.font-icon.medium {
+    font-size: 24px;
+}
+.font-icon.large {
+    font-size: 42px;
+}
+.font-icon.small {
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+}
+.font-icon.medium {
+    height: 70px;
+    line-height: 70px;
+    width: 70px;
+}
+.font-icon.large {
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+}
+.font-icon.small.plain {
+    font-size: 30px;
+}
+.font-icon.medium.plain {
+    font-size: 35px;
+}
+.font-icon.large.plain {
+    font-size: 50px;  
+}
+.font-icon.large.plain,
+.font-icon.medium.plain,
+.font-icon.small.plain {
+    width: 1.5em ;
+    height: 1em;
+    line-height: 1em;
+}
+.circle {
+    border-radius: 50%;
+    -moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+}
+
+.icon-shortcode.block-center, .icon-shortcode.block-center, .icon-shortcode.block-right {
+    display: block;
+    margin-bottom: 30px;
+}
+.icon-shortcode.block-left {
+    text-align: left;
+}
+.icon-shortcode.block-center {
+    text-align: center;
+}
+.icon-shortcode.block-right {
+    text-align: right;
+}
+
+/*********************************************************************
+            TITLE WITH ICON 
+*********************************************************************/
+
+.title-icon {
+    display: inline-block;
+    text-align: center;
+    float: left;
+    margin-right: 30px;
+    position: relative;
+}
+.title-icon.align-right {
+	float: right;
+	margin-left: 30px;
+	margin-right: 0px;
+}
+.title-icon.circled {
+    border: 1px solid;
+    border-radius: 50px;
+    -moz-border-radius: 50px;
+    -webkit-border-radius: 50px;
+}
+.title-icon.small {
+    font-size: 21px;
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+    margin-right: 20px;
+}
+.title-icon.medium {
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    font-size: 28px;
+}
+.title-icon.medium.plain {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    font-size: 28px;
+}
+
+.title-with-icon {
+    padding-left: 80px;
+    margin-bottom: 50px;
+}
+.title-with-icon.small.plain {
+    padding-left: 50px;
+}
+.title-icon.small.circled {
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+}
+.title-with-icon.small {
+    padding-left: 70px;
+}
+.title-with-icon.small.align-right {
+    padding-right: 70px;
+}
+.title-icon.small.align-right {
+    margin-left: 20px;
+    margin-right: 0;
+}
+.title-with-icon.medium {
+    padding-left: 100px;
+}
+.title-with-icon.medium.plain {
+    padding-left: 60px;
+}
+
+.title-with-icon.align-right {
+    padding-right: 80px;
+}
+.title-with-icon.small.plain.align-right {
+    padding-right: 50px;
+}
+.title-with-icon.medium.align-right {
+    padding-right: 100px;
+}
+.title-with-icon.medium.plain.align-right {
+    padding-right: 60px;
+}
+.title-with-icon.align-right,
+.title-with-icon.small.plain.align-right,
+.title-with-icon.medium.align-right,
+.title-with-icon.medium.plain.align-right {
+	padding-left: 0px;
+	text-align: right;
+}

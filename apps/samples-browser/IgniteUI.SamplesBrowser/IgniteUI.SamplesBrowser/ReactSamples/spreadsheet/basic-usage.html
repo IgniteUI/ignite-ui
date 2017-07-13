@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Ignite UI Required Combined CSS Files -->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+	<link href="../../css/structure/modules/infragistics.ui.spreadsheet.css" rel="stylesheet" />
+	<!-- 1. Load libraries -->
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+	<!-- ReactJS library -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react-dom.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.16/browser.js"></script>
+	<!-- Ignite UI Required Combined JavaScript Files -->
+
+
+	<!-- util -->
+	<script src="../../js/modules/infragistics.util.js"></script>
+
+	<!-- ext -->
+	<script src="../../js/modules/infragistics.ext_core.js"></script>
+	<script src="../../js/modules/infragistics.ext_text.js"></script>
+	<script src="../../js/modules/infragistics.ext_collections.js"></script>
+	<script src="../../js/modules/infragistics.ext_io.js"></script>
+	<script src="../../js/modules/infragistics.ext_ui.js"></script>
+	<script src="../../js/modules/infragistics.ext_collectionsextended.js"></script>
+	<script src="../../js/modules/infragistics.ext_threading.js"></script>
+	<script src="../../js/modules/infragistics.ext_web.js"></script>
+
+	<!-- xml -->
+	<script src="../../js/modules/infragistics.xml.js"></script>
+
+	<!-- documents.core -->
+	<script src="../../js/modules/infragistics.documents.core_core.js"></script>
+	<script src="../../js/modules/infragistics.documents.core_openxml.js"></script>
+
+	<!-- excel -->
+	<script src="../../js/modules/infragistics.excel_core.js"></script>
+	<script src="../../js/modules/infragistics.excel_functions.js"></script>
+	<script src="../../js/modules/infragistics.excel_serialization_biff8.js"></script>
+	<script src="../../js/modules/infragistics.excel_serialization_openxml.js"></script>
+	<!-- undo -->
+	<script src="../../js/modules/infragistics.undo.js"></script>
+
+	<!-- dv -->
+	<script src="../../js/modules/infragistics.dv_core.js"></script>
+	<script src="../../js/modules/infragistics.dv_jquerydom.js"></script>
+
+	<!-- spreadsheet -->
+	<script src="../../js/modules/infragistics.spreadsheet.js"></script>
+	<script src="../../js/modules/infragistics.ui.spreadsheet.js"></script>
+	<script src="../../js/modules/infragistics.datasource.js"></script>
+	<script src="../../js/modules/infragistics.templating.js"></script>
+	<script src="../../js/modules/infragistics.ui.combo.js"></script>
+
+	<!-- Ignite UI ReactJS Files -->
+	<script src="https://unpkg.com/igniteui-react@1.1.0/igniteui-react.js"></script>
+	<script src="https://unpkg.com/igniteui-react@1.1.0/ui/igSpreadsheet.js"></script>
+</head>
+<body>
+	<div id="app">
+		<script type="text/babel">
+			var App= React.createClass({
+				render: function() {
+					var spreadsheet = {
+						width: "75%",
+						height: "600"
+					};
+						return (
+							<IgSpreadsheet id="spreadsheet" width={spreadsheet.width} height={spreadsheet.height} />
+						)
+					}
+				});
+				ReactDOM.render(
+				<App />,
+				document.getElementById("app")
+				);
+
+				fetch('../../data-files/statistic.xlsx', {
+					method: 'GET'
+				})
+				.then((response) => response.arrayBuffer())
+				.then((response) => {
+					$.ig.excel.Workbook.load(new Uint8Array(response), function () {
+						var workbook = arguments[0];
+						$("#spreadsheet").igSpreadsheet("option", "workbook", workbook);
+				}, function () {
+					console.log("fail");
+				})
+			})
+		</script>
+</div>
+</body>
+</html>

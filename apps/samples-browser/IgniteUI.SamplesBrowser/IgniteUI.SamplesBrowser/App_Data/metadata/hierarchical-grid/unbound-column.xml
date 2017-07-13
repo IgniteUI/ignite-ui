@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Unbound Columns</Title>
+		<ShortDescription>
+			<![CDATA[
+        The sample demonstrates how to configure unbound columns in igHierarchicalGrid.
+				]]>
+		</ShortDescription>
+    <Description>
+        <![CDATA[
+        The column "In USA" in the root layout is using dataBound client event to set unbound values. The column "Freight Expense" in the child layout is using formula to calculate its values.
+        ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Unbound Columns Overview (igGrid)" TopicName="iggrid-unboundcolumns-overview"/>
+      <HelpTopic Title="Setting a Column as Unbound (igGrid)" TopicName="iggrid-unboundcolumns-setting-column-as-unbound"/>
+      <HelpTopic Title="Populating Unbound Columns Overview (igGrid)" TopicName="iggrid-unboundcolumns-populating-with-data-overview"/>
+      <HelpTopic Title="Rendering Calculated Values (Unbound Columns, igGrid)" TopicName="iggrid-unboundcolumns-rendering-calculated-values"/>
+      <HelpTopic Title="Optimizing Performance (Unbound Columns, igGrid)" TopicName="iggrid-unboundcolumns-optimize-performance"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>非バインド列</Title>
+		<ShortDescription>
+			<![CDATA[
+        このサンプルでは、igHierarchicalGrid で非バインド列を構成する方法を紹介します。
+				]]>
+		</ShortDescription>
+		<Description>
+			<![CDATA[
+        ルート レイアウトの列 「In USA」は dataBound クライアント イベントを使用して非バインド値を設定します。子レイアウトの列 「Freight Expense」は、値の計算に数式を使用します。
+        ]]>
+		</Description>
+    <HelpTopics>
+      <HelpTopic Title="非バインド列の概要" TopicName="iggrid-unboundcolumns-overview"/>
+      <HelpTopic Title="列を非バインドとして設定" TopicName="iggrid-unboundcolumns-setting-column-as-unbound"/>
+      <HelpTopic Title="非バインド列へのデータの設定の概要" TopicName="iggrid-unboundcolumns-populating-with-data-overview"/>
+      <HelpTopic Title="計算値のレンダリング" TopicName="iggrid-unboundcolumns-rendering-calculated-values"/>
+      <HelpTopic Title="パフォーマンスの最適化" TopicName="iggrid-unboundcolumns-optimize-performance"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Unbound Column</Tags>
+  <ApiLinks>
+    <ApiLink Text="columns.unbound" LinkUrl="ui.iggrid#options:columns.unbound" />
+    <ApiLink Text="columns.unboundValues" LinkUrl="ui.iggrid#options:columns.unboundValues" />
+  </ApiLinks>
+</Sample>

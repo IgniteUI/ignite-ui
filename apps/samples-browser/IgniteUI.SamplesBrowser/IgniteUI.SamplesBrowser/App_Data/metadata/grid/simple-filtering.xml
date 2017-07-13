@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Filtering</Title>
+    <ShortDescription>
+      <![CDATA[
+      This sample demonstrates the simple filtering mode of the igGrid Filtering feature.
+      ]]>
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      By default, simple filtering mode is inline, which means that all filters are rendered for every column header, below the respective column header cell.
+      ]]>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>フィルタリング</Title>
+    <ShortDescription>
+      <![CDATA[
+      このサンプルは、igGrid フィルター機能の簡易フィルター モードを紹介します。
+      ]]>
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      デフォルトで簡易フィルタリング モードは、すべてのフィルターが列ヘッダーごとにヘッダー セルの下にインラインで描画されます。
+      ]]>
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridFiltering" LinkUrl="ui.igGridFiltering" />
+    <ApiLink Text="columnSettings" LinkUrl="ui.igGridFiltering#options:columnSettings" />
+  </ApiLinks>
+  <Tags>simple Filtering</Tags>
+</Sample>

@@ -1,0 +1,95 @@
+﻿import { Component, NgModule } from '@angular/core';
+import { IgGridComponent } from "igniteui-angular2";
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+
+
+declare var jQuery: any;
+declare var northwindProducts: Array<any>;
+@Component({
+    selector: 'my-app',
+    template: "<ig-grid [(options)]='gridOptions' [(widgetId)]='id'></ig-grid>"
+})
+export class AppComponent {
+    private gridOptions: IgGrid;
+    private id: string;
+
+    constructor() {
+        this.id = 'grid1';
+        this.gridOptions = {
+            primaryKey: "ProductID",
+            width: '100%',
+            columns: [
+                { headerText: "$$(Northwind_Products_ProductID)", key: "ProductID", dataType: "number", width: "15%", hidden: true },
+                { headerText: "$$(Northwind_Products_Image)", key: "ImageUrl", dataType: "string", width: "15%", template: "<img style=\"height:50px;\" src=\"${ImageUrl}\"/>" },
+                { headerText: "$$(Northwind_Products_ProductName)", key: "ProductName", dataType: "string", width: "25%" },
+                { headerText: "$$(Northwind_Products_Category)", key: "CategoryName", dataType: "string", width: "25%" },
+                { headerText: "$$(Northwind_Products_UnitsInStock)", key: "InStock", dataType: "number", width: "35%" }
+            ],
+            autofitLastColumn: false,
+            autoGenerateColumns: false,
+            dataSource: northwindProducts,
+            responseDataKey: "results",
+            autoCommit: true,
+            features: [
+                {
+                    name: "Sorting",
+                    sortingDialogContainment: "window"
+                },
+                {
+                    name: "Filtering",
+                    type: "local",
+                    columnSettings: [
+                        {
+                            columnKey: "ImageUrl",
+                            allowFiltering: false
+                        },
+                        {
+                            columnKey: "InStock",
+                            condition: "greaterThan"
+                        }
+                    ]
+                },
+                {
+                    name: "GroupBy",
+                    columnSettings: [
+                        {
+                            columnKey: "CategoryName",
+                            isGroupBy: true
+                        }
+                    ]
+                },
+                {
+                    name: "Selection"
+                },
+                {
+                    name: "Paging",
+                    pageSize: 10
+                },
+                {
+                    name: "Resizing"
+                },
+                {
+                    name: "Updating",
+                    editMode: "dialog",
+                    enableAddRow: false,
+                    columnSettings: [
+                        {
+                            columnKey: "ImageUrl",
+                            readOnly: false
+                        }
+                    ]
+                }
+            ]
+        };
+    }
+}
+
+@NgModule({
+    imports: [BrowserModule],
+    declarations: [AppComponent, IgGridComponent],
+    bootstrap: [AppComponent]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);

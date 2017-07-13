@@ -1,0 +1,153 @@
+﻿@using Infragistics.Web.Mvc
+@using IgniteUI.SamplesBrowser.Models.Northwind
+@using System.Data
+@model Infragistics.Web.Mvc.TreeGridModel
+
+<!DOCTYPE html>
+
+<html>
+<head>
+	<title></title>
+	<!-- Ignite UI Required Combined CSS Files -->
+	<link href="@Url.Content("~/igniteui/css/themes/infragistics/infragistics.theme.css")" rel="stylesheet" />
+	<link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+	<link href="@Url.Content("~/igniteui/css/structure/modules/infragistics.ui.treegrid.css")" rel="stylesheet" />
+
+	<script src="@Url.Content("~/js/modernizr.min.js")"></script>
+	<script src="@Url.Content("~/js/jquery.min.js")"></script>
+	<script src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+
+	<!-- Ignite UI Required Combined JavaScript Files -->
+	<script src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+	<script src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>
+
+	<!-- Used to add modal loading indicator for igTreeGrid -->
+	<script src="@Url.Content("~/js/grid-modal-loading-inicator.js")"></script>
+	<style type="text/css">
+		input.button-style {
+			margin-top: 10px;
+		}
+	</style>
+</head>
+<body>
+	@(Html.Infragistics().TreeGrid<IgniteUI.SamplesBrowser.Models.EmployeeData>()
+		.DataSourceUrl(Url.Action("GetTreeGridData"))
+		.Width("100%")
+		.Height("600px")
+		.ID("TreeGrid")
+		.AutoGenerateColumns(false)
+		.UpdateUrl(Url.Action("EmployeeSaveData"))
+		.Columns(column =>
+		{
+			column.For(x => x.ID).HeaderText("ID").DataType("number").Width("25%");
+			column.For(x => x.FirstName).HeaderText("$$(Northwind_Employees_FirstName)").DataType("string").Width("15%");
+			column.For(x => x.LastName).HeaderText("$$(Northwind_Employees_LastName)").DataType("string").Width("15%");
+			column.For(x => x.Title).HeaderText("$$(Northwind_Employees_Title)").DataType("string").Width("25%");
+			column.For(x => x.HireDate).HeaderText("$$(Employees_HireDate)").DataType("date").Width("20%");
+		})
+		.PrimaryKey("ID")
+		.ChildDataKey("Employees")
+		.Features(features =>
+		{
+			features.Updating().ColumnSettings(cs => {
+				cs.ColumnSetting().ColumnKey("HireDate").Required(true);
+			});
+		})
+		.DataBind()
+		.Render()
+	)
+	<input type="button" id="saveChanges" class="button-style" value="$$(Updating_SaveChanges)" />
+	<input type="button" id="undo" class="button-style" value="$$(Updating_Undo)" />
+	<input type="button" id="redo" class="button-style" value="$$(Updating_Redo)" />
+	<script>
+		var updates, customersLookup = [], loadingIndicator;
+		$(function () {
+			var grid = $("#TreeGrid");
+			$("#saveChanges").igButton({ labelText: $("#saveChanges").val(), disabled: true });
+			$("#undo").igButton({ labelText: $("#undo").val(), disabled: true });
+			$("#redo").igButton({ labelText: $("#redo").val(), disabled: true });
+
+			loadingIndicator = new GridModalLoadingIndicator(grid);
+
+			grid.on("igtreegriddatabinding", function (e, args) {
+				loadingIndicator.show();
+			});
+
+			grid.on("igtreegriddatabound", function (e, args) {
+				loadingIndicator.hide();
+			});
+
+			grid.on("igtreegridupdatingrowdeleted", function (e, args) {
+				$("#undo").igButton("option", "disabled", false);
+				$("#saveChanges").igButton("option", "disabled", false);
+			});
+
+			grid.on("igtreegridupdatingrowadded", function (e, args) {
+				$("#undo").igButton("option", "disabled", false);
+				$("#saveChanges").igButton("option", "disabled", false);
+			});
+			grid.on("igtreegridupdatingeditrowended", function (e, args) {
+				if (args.update) {
+					$("#undo").igButton("option", "disabled", false);
+					$("#saveChanges").igButton("option", "disabled", false);
+				}
+			});
+			$("#undo").on('igbuttonclick',
+                function (e, args) {
+                	updates = $.extend({}, grid.data('igTreeGrid').pendingTransactions());
+                	$.each(updates, function (index, transaction) {
+                		grid.igTreeGrid("rollback", transaction.rowId, true);
+                	});
+
+                	$("#redo").igButton("option", "disabled", false);
+                	$("#undo").igButton("disable");
+                	$("#saveChanges").igButton("disable");
+
+                	return false;
+                }
+            );
+
+			$("#redo").on('igbuttonclick',
+                function (e) {
+                	$.each(updates, function (index, transaction) {
+                		switch (transaction.type) {
+                			case "row":
+                				grid.igTreeGridUpdating('updateRow', transaction.rowId, transaction.row, null, false);
+                				break;
+                			case "newrow":
+                				grid.igTreeGridUpdating('addRow', transaction.row, false);
+                				break;
+                			case "deleterow":
+                				grid.igTreeGridUpdating('deleteRow', transaction.rowId, false);
+                				break;
+                		}
+
+                	});
+                	$(this).igButton("disable");
+                	$("#undo").igButton("option", "disabled", false);
+                	$("#saveChanges").igButton("option", "disabled", false);
+                }
+            );
+
+			$("#saveChanges").on('igbuttonclick',
+                function (e) {
+                	grid.igTreeGrid("saveChanges", function saveSuccess() {
+                		loadingIndicator.hide();
+                	});
+                	loadingIndicator.show();
+                	$("#undo").igButton("disable");
+                	$(this).igButton("disable");
+                	return false;
+                }
+            );
+			grid.on("igtreegridupdatingdatadirty", function (event, ui) {
+				grid.igTreeGrid("commit");
+				//saving local changes to the datasource when sorting
+				return false;
+			});
+		});
+	</script>
+
+</body>
+</html>

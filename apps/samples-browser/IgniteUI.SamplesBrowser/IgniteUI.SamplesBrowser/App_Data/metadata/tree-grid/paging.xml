@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Paging</Title>
+    <ShortDescription>
+      The sample demonstrates igTreeGrid contextRowMode option with two of the three possible modes.
+    </ShortDescription>
+    <Description>
+      The three possible modes for igTreeGrid contextRowMode option are "none," "parent," and "breadcrumb." These modes allow rendering of a context row below the grid headers that contains information about the parent(s) of the first row in the page.
+      The top grid shows contextRowMode option set to "parent," which will render a representation of the immediate parent row. The bottom grid shows contextRowMode option set to "breadcrumb," which will render a breadcrumb trail representing the full path through all ancestors of the first row. By default the option is set to "none," in which case no context row is rendered.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="" TopicName=""/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ページング</Title>
+    <ShortDescription>
+      このサンプルは、igTreeGrid の contextRowMode オプションと利用可能な 3 つのオプションのうち 2 つのオプションを使用します。
+    </ShortDescription>
+    <Description>
+      igTreeGrid contextRowMode の 3 つのモードは、none、parent、breadcrumb です。これらのモードは、グリッド ヘッダーの下にページの最初の行の親についての情報を含むコンテキスト行の描画を許可します。
+      一番上のグリッドは contextRowMode オプションが parent に設定されています。直接上の親行を描画します。一番下のグリッドは contextRowMode オプションが breadcrumb に設定されています。最初の行のすべての先祖のフル パスを表すブレッドクラム トレイルを描画します。デフォルトで、このオプションは「none」に設定されています。この場合、コンテキスト行は描画されません。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="" TopicName=""/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Paging</Tags>
+  <ApiLinks>
+    <ApiLink Text="contextRowMode" LinkUrl="ui.igtreegrid#options:contextRowMode" />
+    <ApiLink Text="mode" LinkUrl="ui.igtreegrid#options:mode" />
+  </ApiLinks>
+</Sample>
+

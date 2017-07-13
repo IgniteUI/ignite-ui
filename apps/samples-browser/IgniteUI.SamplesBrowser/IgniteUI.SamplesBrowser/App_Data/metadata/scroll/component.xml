@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+	<LocalizedContent Language="en">
+		<Name>Scroll</Name>
+		<Description>
+			The igScroll allows enabling custom scrollbars with fluid scrolling functionality for desktop, hybrid and mobile environments.
+			It allows you to create a consistent scrolling experience across all scrolling containers on all devices.
+		</Description>
+		<LocalizedSampleStrings>
+			<LocalizedSampleString Key="Orig_text" Value="Original text"/>
+			<LocalizedSampleString Key="Mod_text" Value="Modified text"/>
+			<LocalizedSampleString Key="NumRecs" Value="Number of records: "/>
+			<LocalizedSampleString Key="NumCols" Value="Number of columns: "/>
+			<LocalizedSampleString Key="scrMobile" Value="Scroll behavior options - mobile"/>
+			<LocalizedSampleString Key="inertiaDuration" Value="Change inertia duration:"/>
+			<LocalizedSampleString Key="inertiaStep" Value="Change inertia step:"/>
+			<LocalizedSampleString Key="swipeX" Value="Change horizontal swipe tolerance when scrolling vertically:"/>
+			<LocalizedSampleString Key="scrDesktop" Value="Scroll behavior options - desktop"/>
+			<LocalizedSampleString Key="smooth" Value="Enable smooth scrolling"/>
+			<LocalizedSampleString Key="smoothAnimation" Value="Change smoothing animation duration:"/>
+			<LocalizedSampleString Key="smoothStep" Value="Change smoothing step:"/>
+			<LocalizedSampleString Key="wheelStep" Value="Change wheel step:"/>
+			<LocalizedSampleString Key="arrowStep" Value="Change scrollbar arrow step:"/>
+			<LocalizedSampleString Key="trackAreaStep" Value="Change track area scroll step:"/>
+			<LocalizedSampleString Key="visualizationOpts" Value="Scroll visualization options"/>
+			<LocalizedSampleString Key="displayAllways" Value="Always display scrollbars"/>
+			<LocalizedSampleString Key="scrBarType" Value="Change scrollbar type"/>
+			<LocalizedSampleString Key="scrPosOpts" Value="Scroll position options"/>
+			<LocalizedSampleString Key="topPosition" Value="Set scroll top position to:"/>
+			<LocalizedSampleString Key="apply" Value="Apply"/>
+			<LocalizedSampleString Key="leftPosition" Value="	Set scroll left position to:"/>
+		</LocalizedSampleStrings>
+		<PageKeywords>igScroll</PageKeywords>
+	</LocalizedContent>
+	
+	<LocalizedContent Language="ja">
+		<Name>Scroll</Name>
+		<Description>
+      igScroll はデスクトップ、ハイブリッド、およびモバイル環境でカスタム スクロールバーを有効にできます。
+      すべてのデバイスですべてのスクロール コンテナーの間に一貫性があるスクロール エクスペリエンスを作成できます。
+    </Description>
+		<LocalizedSampleStrings>
+			<LocalizedSampleString Key="Orig_text" Value="元のテキスト"/>
+			<LocalizedSampleString Key="Mod_text" Value="変更されたテキスト"/>
+			<LocalizedSampleString Key="NumRecs" Value="レコードの数: "/>
+			<LocalizedSampleString Key="NumCols" Value="列の数: "/>
+			<LocalizedSampleString Key="scrMobile" Value="スクロール動作のオプション - モバイル"/>
+			<LocalizedSampleString Key="inertiaDuration" Value="慣性の期間を変更:"/>
+			<LocalizedSampleString Key="inertiaStep" Value="慣性のステップを変更:"/>
+			<LocalizedSampleString Key="swipeX" Value="垂直方法にスクロールする水平スワイプ許容値を変更:"/>
+			<LocalizedSampleString Key="scrDesktop" Value="スクロール動作のオプション - デスクトップ"/>
+			<LocalizedSampleString Key="smooth" Value="スムーズ スクロールを有効"/>
+			<LocalizedSampleString Key="smoothAnimation" Value="スムージング アニメーション期間を変更:"/>
+			<LocalizedSampleString Key="smoothStep" Value="スムーズイングのステップを変更:"/>
+			<LocalizedSampleString Key="wheelStep" Value="ホイールのステップを変更:"/>
+			<LocalizedSampleString Key="arrowStep" Value="スクロールバーの矢印ステップを変更:"/>
+			<LocalizedSampleString Key="trackAreaStep" Value="トラック領域のスクロール ステップを変更:"/>
+			<LocalizedSampleString Key="visualizationOpts" Value="スクロールの視覚化オプション"/>
+			<LocalizedSampleString Key="displayAllways" Value="常にスクロールバーを表示"/>
+			<LocalizedSampleString Key="scrBarType" Value="スクロールバー タイプを変更"/>
+			<LocalizedSampleString Key="scrPosOpts" Value="スクロール位置のオプション"/>
+			<LocalizedSampleString Key="topPosition" Value="スクロールの上位置を次の値に設定:"/>
+			<LocalizedSampleString Key="apply" Value="適用"/>
+			<LocalizedSampleString Key="leftPosition" Value="	スクロールの左位置を次の値に設定:"/>
+		</LocalizedSampleStrings>
+		<PageKeywords>igScroll</PageKeywords>
+	</LocalizedContent>
+	<ClientApiUrl>ui.igscroll</ClientApiUrl>
+	<HelpPageName>igscroll-overview</HelpPageName>
+	<ForumNumber></ForumNumber>
+	<IconImage>jquery-scroll-logo.png</IconImage>
+	<ClientRuntime>jQueryUI</ClientRuntime>
+	<TOC>
+		<Sample>scrolling-multiple-containers</Sample>
+		<Sample>configuration-options</Sample>
+    <Sample>styling-static</Sample>
+    <Sample>styling-dynamic</Sample>
+	</TOC>
+</Component>

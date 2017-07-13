@@ -1,0 +1,358 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/bootstrap4/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+    <style type="text/css">
+        .flex {
+            display: -webkit-box; 
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: -webkit-flex; 
+            display: flex;
+            -webkit-flex-wrap: wrap; /* Safari 6.1+ */
+            flex-wrap: wrap;
+        }
+
+        .ui-tabs .ui-tabs-panel{
+            margin-top: auto;
+        }
+
+        .sampleContainer p {
+            line-height:28px;
+        }
+
+        .sampleContainer .ui-igcombo-wrapper {
+            width:100%;
+        }
+
+        igsb-sample-desc  {
+            font-size: 16px;
+        }
+
+        .themeButtonContainer {
+            margin-bottom:30px;
+        }
+
+        section {
+            margin-bottom:30px;
+        }
+
+        .sampleContainer .pageTitle {
+            font-size:20px;
+            margin-bottom:10px;
+        }
+
+        .igEditors input {
+            width:100%;
+            margin-bottom:15px;
+            padding:5px;
+            box-sizing:border-box;
+        }
+
+        .igEditors > div:last-of-type input {
+            padding:0;
+            height:29px;
+        }
+
+        .igEditors label {
+            display:block;
+            margin-bottom:5px
+        }
+
+        .igEditors > div {
+            min-width:32%;
+            margin:5px;
+        }
+       
+        .text-rigth {
+            text-align:right;
+        }
+
+        .three-col > div {
+            padding: 10px;
+            min-width: 32.1%;
+            background: #f9f9f9;
+            margin:5px;
+            box-sizing: border-box;
+           
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <div class="igsb-sample-desc">
+            <p>$$(Bootstrap4_Default_Theme_Name) $$(Bootstrap_Theme_Description)</p>
+        </div>
+    </section>
+
+    <section>
+        <h1 class="pageTitle">igGrid</h1>
+        <table id="grid"></table>
+    </section>
+
+
+    <section>
+        <h1 class="pageTitle">igEditors</h1>
+        <div class="igEditors flex">
+            <div>
+                <label for="textEditor">Text</label>
+                <input id="textEditor" value="John" />
+            </div>
+
+            <div>
+                <label for="dateEditor">Date</label>
+                <input id="dateEditor" value="$$(Theme_Editors_Date)" />
+            </div>
+
+            <div>
+                <label for="maskEditor">Mask</label>
+                <input id="maskEditor" value="mask edit" />
+            </div>
+
+            <div>
+                <label for="currencyEditor">Currency</label>
+                <input class="text-rigth" id="currencyEditor" value="42" />
+            </div>
+
+            <div>
+                <label for="numericEditor">Numeric</label>
+                <input class="text-rigth" id="numericEditor" value="42" />
+            </div>
+
+            <div>
+                <label for="percentEditor">Percent</label>
+                <input class="text-rigth" id="percentEditor" value="0.42" />
+            </div>
+
+            <div>
+                <label for="datePicker">Date Picker</label>
+                <input id="datePicker" type="date" />
+            </div>
+        </div>
+
+    </section>
+
+    <section class="three-col flex">
+        <div>
+            <h1 class="pageTitle">igCombo</h1>
+            <div id="combo"></div>
+        </div>
+
+        <div>
+            <h1 class="pageTitle">igTree</h1>
+            <ul id="tree"></ul>
+        </div>
+
+        <div>
+            <h1 class="pageTitle">igDialog</h1>
+            <input type="button" id="openDialog" />
+            <div id="dialog">
+                <img style="width: 200px" src="../../images/samples/dialog-window/content.jpg" />
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h1 class="pageTitle">igDataChart</h1>
+
+        <div id="chart"></div>
+
+    </section>
+
+    <section>
+        <h1 class="pageTitle">jQuery UI Tabs</h1>
+        <div id="tabs">
+            <ul>
+                <li><a href="#tabs-1">Lorem ipsum</a></li>
+                <li><a href="#tabs-2">Nunc lacinia</a></li>
+                <li><a href="#tabs-3">Praesent tristique</a></li>
+            </ul>
+            <div id="tabs-1">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eget porta urna. Ut gravida mi at ligula commodo feugiat vehicula lacus tincidunt. Proin lobortis magna sed lacus malesuada commodo fermentum felis auctor. Sed quis nulla quis tellus facilisis malesuada. Mauris aliquam neque consequat mi blandit in luctus magna rutrum. Fusce sit amet ipsum magna. Vivamus porttitor arcu vitae eros molestie et sagittis dolor cursus. Quisque ultrices feugiat risus, vitae molestie felis interdum ac. Suspendisse pellentesque magna nec est commodo porttitor.</p>
+            </div>
+            <div id="tabs-2">
+                <p>Nunc lacinia ligula a nisl porta sed facilisis mauris facilisis. Sed a ante turpis, eget semper odio. Curabitur facilisis faucibus iaculis. Ut fermentum pretium ultrices. Etiam sem dui, adipiscing sed tempus et, adipiscing eget erat. Vestibulum nec eros magna.</p>
+            </div>
+            <div id="tabs-3">
+                <p>Praesent tristique arcu eget ligula pulvinar mollis. Maecenas at elit at justo posuere gravida id eu enim. Duis imperdiet lectus nec augue sollicitudin hendrerit. Suspendisse consectetur, lorem nec eleifend rutrum, eros metus sodales libero, et rutrum diam augue et lectus. Integer sed est vitae risus dignissim condimentum ullamcorper at massa. Donec a orci nisl, eget ullamcorper augue. Quisque sagittis fringilla tortor. Vivamus ligula velit, aliquam ut pellentesque quis, fringilla sit amet tortor.</p>
+                <p>Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed convallis risus sit amet lorem facilisis posuere. Cras malesuada lobortis sodales. Praesent aliquam elementum tortor nec sollicitudin. Phasellus sed erat lectus, elementum adipiscing odio.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h1 class="pageTitle">jQuery UI Datepicker</h1>
+        <div id="datepickerui"></div>
+    </section>
+
+    <script src="../../data-files/adventureworks.min.js"></script>
+    <script>
+        $(function () {
+            //igGrid
+            $("#grid").igGrid({
+                autoGenerateColumns: false,
+                width: "100%",
+                primaryKey: "ProductID",
+                columns: [
+                    { headerText: "$$(AdventureWorks_Products_ProductID)", key: "ProductID", dataType: "string", width: "0%", hidden: true },
+                    { headerText: "$$(AdventureWorks_Products_Name)", key: "Name", dataType: "string", width: "40%" },
+                    { headerText: "$$(AdventureWorks_Products_ProductNumber)", key: "ProductNumber", dataType: "string", width: "20%" },
+                    { headerText: "$$(AdventureWorks_Products_ListPrice)", key: "ListPrice", dataType: "number", width: "20%" },
+                    { headerText: "$$(AdventureWorks_Products_StandardCost)", key: "StandardCost", dataType: "number", width: "20%" }
+                ],
+                dataSource: adventureWorks,
+                features: [
+                    {
+                        name: "Paging",
+                        type: "local",
+                        pageSize: 10
+                    },
+                    {
+                        name: "Sorting",
+                        type: "local"
+                    },
+                    {
+                        name: "Filtering",
+                        type: "local"
+                    },
+                    {
+                        name: "Updating",
+                        dataDirty: function (evt, ui) {
+                            ui.owner.grid.commit();
+                            return false;
+                        }
+                    },
+                    {
+                        name: "Summaries"
+                    }
+                ]
+            });
+
+            //igEditors
+            $("#textEditor").igTextEditor;
+            $("#dateEditor").igDateEditor;
+            $("#maskEditor").igMaskEditor;
+            $("#currencyEditor").igCurrencyEditor;
+            $("#numericEditor").igNumericEditor;
+            $("#percentEditor").igPercentEditor;
+            $("#datePicker").igDatePicker;
+
+            //igCombo
+            $("#combo").igCombo({
+                dataSource: [
+                      { "ID": 1, "Name": "John Smith", "Age": 45 },
+                      { "ID": 2, "Name": "Mary Johnson", "Age": 32 },
+                      { "ID": 3, "Name": "Bob Ferguson", "Age": 27 }
+                ],
+                valueKey: "ID",
+                textKey: "Name",
+                text: "John Smith"
+            });
+
+            //igTree
+            $("#tree").igTree({
+                dataSource: [
+                {
+                    "ID": 1, "RegionName": "$$(Data_NorthAmerica)", "Countries":
+                    [
+                        { "ID": 1, "CountryName": "$$(Data_UnitedStates)" },
+                        { "ID": 2, "CountryName": "$$(Data_Canada)" },
+                        { "ID": 3, "CountryName": "$$(Data_Mexico)" }
+                    ]
+                },
+                {
+                    "ID": 2, "RegionName": "$$(Data_SouthAmerica)", "Countries":
+                    [
+                        { "ID": 4, "CountryName": "$$(Data_Brazil)" },
+                        { "ID": 5, "CountryName": "$$(Data_Uruguay)" }
+                    ]
+                },
+                {
+                    "ID": 3, "RegionName": "$$(Data_Europe)", "Countries":
+                    [
+                        { "ID": 6, "CountryName": "$$(Data_UnitedKingdom)" },
+                        { "ID": 7, "CountryName": "$$(Data_Germany)" },
+                        { "ID": 8, "CountryName": "$$(Data_Bulgaria)" }
+                    ]
+                }
+                ],
+                bindings: {
+                    textKey: "RegionName",
+                    valueKey: "ID",
+                    childDataProperty: "Countries",
+                    bindings: {
+                        textKey: "CountryName",
+                        valueKey: "ID"
+                    }
+                }
+            });
+
+            //igDialog
+            $("#dialog").igDialog({ height: 250, state: "closed" });
+            $("#openDialog").igButton({
+                labelText: "$$(Label_Open_Dialog)", click: function () {
+                    $("#dialog").igDialog("open");
+                }
+            });
+
+            //igDataChart
+            $("#chart").igDataChart({
+                width: "100%",
+                title: "$$(Chart_title_countries_pop)",
+                subtitle: "$$(Chart_subtitle_countries_pop)",
+                dataSource: [
+                { "CountryName": "China", "Pop1995": 1216, "Pop2005": 1297, "Pop2015": 1361, "Pop2025": 1394 },
+                { "CountryName": "India", "Pop1995": 920, "Pop2005": 1090, "Pop2015": 1251, "Pop2025": 1396 },
+                { "CountryName": "United States", "Pop1995": 266, "Pop2005": 295, "Pop2015": 322, "Pop2025": 351 },
+                { "CountryName": "Indonesia", "Pop1995": 197, "Pop2005": 229, "Pop2015": 256, "Pop2025": 277 },
+                { "CountryName": "Brazil", "Pop1995": 161, "Pop2005": 186, "Pop2015": 204, "Pop2025": 218 }
+                ],
+                axes: [
+                    {
+                        name: "NameAxis",
+                        type: "categoryX",
+                        title: "$$(CategoryAxis_title_countries_pop)",
+                        label: "CountryName"
+                    },
+                    {
+                        name: "PopulationAxis",
+                        type: "numericY",
+                        minimumValue: 0,
+                        title: "$$(NumericAxis_title_countries_pop)",
+                    }
+                ],
+                series: [
+                    {
+                        name: "2015Population",
+                        type: "column",
+                        isHighlightingEnabled: true,
+                        isTransitionInEnabled: true,
+                        xAxis: "NameAxis",
+                        yAxis: "PopulationAxis",
+                        valueMemberPath: "Pop2015"
+                    }
+                ]
+            });
+
+            // jQuery UI controls
+            $("#tabs").tabs();
+            $("#datepickerui").datepicker();
+        });
+    </script>
+
+</body>
+</html>

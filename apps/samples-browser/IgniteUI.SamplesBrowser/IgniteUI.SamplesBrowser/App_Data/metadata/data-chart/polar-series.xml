@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Polar Series</Title>
+    <Description>This sample demonstrates how to use various Polar Series in the chart control.</Description>
+<ShortDescription>This sample demonstrates how to use various Polar Series in the chart control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>極座標シリーズ</Title>
+    <Description>このサンプルでは、チャート コントロールでさまざまな極座標シリーズを使用する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、チャート コントロールでさまざまな極座標シリーズを使用する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igDataChart#options:series.type" />
+  </ApiLinks>
+</Sample>

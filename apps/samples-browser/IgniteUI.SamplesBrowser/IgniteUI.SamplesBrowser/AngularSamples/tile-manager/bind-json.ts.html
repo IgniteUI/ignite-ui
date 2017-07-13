@@ -1,0 +1,71 @@
+﻿import { Component, NgModule } from '@angular/core';
+import { IgTileManagerComponent } from "igniteui-angular2";
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+declare var northwindProducts: any[];
+
+@Component({
+    selector: 'my-app',
+    template: `
+        <ig-tile-manager widgetId="dashboard" [(options)]="options">
+        </ig-tile-manager>
+        <script id="maximized-state" type="text/template">
+            <div class="item-inner-container" style="background-image: url(${picture});
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='${picture}',sizingMethod='scale');">
+                <div class="max-title-and-ingredients-container">
+                    <h3>${name}</h3>
+                    <ul class="ingredients">
+                        {{each ${ingredients} }}
+                        <li>${ingredients.description}</li>
+                        {{/each}}
+                    </ul>
+                </div>
+            </div>
+        </script>
+        <script id="minimized-state" type="text/template">
+            <div class="item-inner-container" style="background-image: url(${picture});
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='${picture}',sizingMethod='scale');">
+                <div class="minimized-title-container">
+                    <div class="minimized-title">
+                        ${name}
+                    </div>
+                </div>
+            </div>
+        </script>
+    `
+})
+export class AppComponent {
+    private options: IgTileManager;
+
+    constructor() {
+		this.options = {
+                width: "100%",
+                height: "500px",
+                marginLeft: 10,
+                marginTop: 10,
+                dataSource: recipes,
+                items: [
+                    { rowIndex: 0, colIndex: 0, rowSpan: 1, colSpan: 1 },
+                    { rowIndex: 0, colIndex: 1, rowSpan: 2, colSpan: 2 },
+                    { rowIndex: 1, colIndex: 0, rowSpan: 1, colSpan: 1 },
+                    { rowIndex: 2, colIndex: 0, rowSpan: 1, colSpan: 1 },
+                    { rowIndex: 2, colIndex: 1, rowSpan: 1, colSpan: 1 },
+                    { rowIndex: 2, colIndex: 2, rowSpan: 1, colSpan: 1 }
+                ],
+                maximizedTileIndex: 1,
+                maximizedState: $("#maximized-state").html(),
+                minimizedState: $("#minimized-state").html()
+		};
+    }
+}
+
+@NgModule({
+    bootstraps: [AppComponent],
+    declarations: [AppComponent, IgTileManagerComponent],
+    imports: [BrowserModule]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);

@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">scheduler/subject-indicators</RedirectToSample>
+  <LocalizedContent Language="en">
+    <ShortDescription>
+      The igScheduler control provides a common scheduling solution for presenting and managing time periods and the associated activities.
+    </ShortDescription>
+    <Description>
+      This sample demonstrates how to instantiate the igScheduler with a Month View and appointments subjects. You can navigate between time periods and create, edit and delete scheduled activities.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <ShortDescription>
+      igScheduler コントロールは、時間範囲および関連アクティビティを表示し、管理するスケジュール ソリューションを提供します。
+    </ShortDescription>
+    <Description>
+      このサンプルは、igScheduler を月ビューおよび予定件名とともに初期化する方法を紹介します。時間間隔の間で移動し、アクティビティを作成、編集、または削除できます。
+    </Description>
+  </LocalizedContent>
+</Sample>

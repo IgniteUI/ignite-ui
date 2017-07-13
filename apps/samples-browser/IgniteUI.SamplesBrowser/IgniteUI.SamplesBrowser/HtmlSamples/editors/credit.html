@@ -1,0 +1,356 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8">
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+    <style>
+        #container {
+            width: 100%;
+            min-width: 900px;
+            max-width: 900px;
+            display: inline-block;
+            background-image: url("http://s1.postimg.org/ip7nzwz2n/logo.jpg");
+            background-size: 100%;
+            background-repeat: no-repeat;
+            background-position: right bottom;
+        }
+
+        #igCheckboxEditorsContainer {
+            top: 0px;
+            left: 0px;
+            height: 500px;
+            width: 450px;
+            padding-top: 15px;
+            float: left;
+        }
+
+        #ValuesContainer {
+            top: 0px;
+            right: 0px;
+            height: 500px;
+            width: 100%;
+            padding-top: 15px;
+            float: right;
+            font-size: 18px;
+        }
+
+            #ValuesContainer.p {
+                font-size: 16px;
+            }
+            @media only screen and (max-width:780px){
+                #igCheckboxEditorsContainer
+                {
+                    float: none;
+                    height: auto;
+                }
+                #valuesContainer{
+                    margin-top: 20px;
+                }
+                 #container{
+                     background-image:none;
+                 }
+            }
+    </style>
+
+    <p>$$(credit_init)</p>
+    <div id="container">
+        <div id="igCheckboxEditorsContainer">
+            <form id="form" action="javascript:console.log('$$(Submit)');">
+                <table>
+                    <tr>
+                        <td>
+                            <div class="divHeight"><div id="firstName"></div></div>
+                        </td>
+                        <td>
+                            $$(credit_first_name)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="divHeight"><div id="lastName"></div></div>
+                        </td>
+                        <td>
+                            $$(credit_last_name)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="divHeight"><div id="creditAmount"></div></div>
+                        </td>
+                        <td>
+                            $$(credit_amount)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="divHeight"><div id="currency"></div></div>
+                        </td>
+                        <td>
+                            $$(credit_currency)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="divHeight"><div id="interestRate"></div></div>
+                        </td>
+                        <td>
+                            $$(credit_interest_rate)
+                        </td>
+                    </tr>
+                     <tr>
+                        <td>
+                            <div class="divHeight"><div id="startDateOfCredit"></div></div>
+                        </td>
+                        <td>
+                            $$(credit_start_date)
+                        </td>
+                    </tr> 
+                    <tr>
+                        <td>
+                            <div class="divHeight"><div id="term"></div> </div>
+                        </td>
+                        <td>
+                            $$(credit_term)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="divHeight"><div id="salaryInBank"></div><label> $$(credit_is_salary)</label></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="divHeight"><div id="pin"></div> </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="divHeight"><input id="btnReset" type="button" value="$$(reset)" /> <input id="btnEnable" type="button" value="$$(enable)" disabled/> <input type="submit" id="submitBtn" value="$$(Submit)" /></div>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+
+        <div id="valuesContainer">
+            <h3>$$(credit_details):</h3>
+            <br>
+            <table class="creditTable">
+                <tr>
+                    <td>
+                        $$(your_credit):          
+                    </td>
+                    <td>
+            <div class="divHeight">
+                            <div id="resultCredit"></div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        $$(credit_will_return)                     
+                    </td>
+                    <td>
+                        <div class="divHeight">
+                            <div id="returnValue"></div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        $$(credit_monthly_payment)
+                    </td>
+                    <td>
+                        <div class="divHeight">
+                            <div id="monthlyPaymentValue"></div>
+            </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <script>
+		$(function () {
+			var listData = ["EUR", "USD", "GBP"];
+
+			$('#firstName').igTextEditor({
+			});
+
+			$('#lastName').igTextEditor({
+				toUpper: true
+			});
+
+			$('#creditAmount').igNumericEditor({
+				placeHolder: "$$(example_one)",
+				value: 1000,
+				minValue: 500,
+				maxValue: 10000
+			});
+
+			$('#currency').igTextEditor({
+				buttonType: "dropdown",
+				listItems: listData,
+				visibleItemsCount: 2,
+				value: "EUR"
+			});
+
+			$('#interestRate').igPercentEditor({
+				placeHolder: "$$(credit_interest_rate)",
+				displayFactor: 1,
+				value: "8.70%",
+				minValue: 6.70,
+				maxValue: 16
+			});
+
+			$('#startDateOfCredit').igDatePicker({
+				placeHolder: "$$(example_two)" + $$(placeholderDate1) + "/" + $$(placeholderDate2) + "/" + $$(placeholderDate3),
+				minValue: new Date(2015, 5, 1),
+				maxValue: new Date(2020, 11, 31),
+				value: new Date(),
+				locale: "$$(lang)",
+				regional: "$$(lang)"
+			});
+
+			$('#term').igNumericEditor({
+				placeHolder: '$$(credit_term_months)',
+				value: 24,
+				minValue: 6,
+				maxValue: 120,
+				buttonType: "spin",
+				spinDelta: 6
+			});
+
+			$('#salaryInBank').igCheckboxEditor({
+				checked: function () { $('#pin').show(); },
+				unchecked: function () { $('#pin').hide(); }
+
+			});
+
+			$('#pin').igMaskEditor({
+				placeHolder: '$$(credit_pin_placeHolder)',
+				inputMask: 'LL-000'
+			});
+
+			$("#resultCredit").igCurrencyEditor({
+				readOnly: true,
+				width: 150
+			});
+
+			$("#returnValue").igCurrencyEditor({
+				readOnly: true,
+				width: 150
+			});
+
+			$("#monthlyPaymentValue").igCurrencyEditor({
+				readOnly: true,
+				width: 150
+			});
+
+			$("#form").submit(function (event) {
+
+				//Calculate the total amount of the credit
+				var sumToGive = $('#creditAmount').igNumericEditor("option", "value");
+				var loanPeriod = $('#term').igNumericEditor("option", "value");
+				var salaryIsInBank = $('#salaryInBank').igCheckboxEditor("option", "checked");
+				var selectedInterestRate = $('#interestRate').igPercentEditor("option", "value");
+				if (salaryIsInBank) {
+					selectedInterestRate -= 1;
+				}
+				var monthlyPaymentNoInterestRate = sumToGive / loanPeriod;
+				var interestRate = parseFloat(selectedInterestRate) / 100.0;
+				var monthlyInterestRate = monthlyPaymentNoInterestRate * interestRate;
+				var monthlyPaymentInterestRate = monthlyPaymentNoInterestRate + monthlyInterestRate;
+
+				var sumToReceive = monthlyPaymentInterestRate * loanPeriod;
+				var bankDividend = sumToReceive - sumToGive;
+
+				//$("#results").append(getResult(sumToGive));
+				getResult(sumToGive, sumToReceive, monthlyPaymentInterestRate);
+
+			});
+
+			$("#btnReset").click(function () {
+				$("#firstName").igTextEditor("value", "");
+				$("#lastName").igTextEditor("value", "");
+				$("#creditAmount").igNumericEditor("value", 1000);
+				$("#currency").igTextEditor("value", "EUR");
+				$('#interestRate').igPercentEditor("value", "8.70%");
+				$('#startDateOfCredit').igDatePicker("value", new Date());
+				$('#term').igNumericEditor("value", 24);
+				$('#salaryInBank').igCheckboxEditor("option", "checked", false);
+				$('#pin').igMaskEditor("value", "");
+				disableEditors(false);
+			});
+
+			$("#btnEnable").click(function () {
+				disableEditors(false);
+			});
+
+			function getResult(creditAmound, getSumToReceive, getMonthlyPaymentInterestRate) {
+				var currencySymbol;
+				var selectedCurrency = $('#currency').igTextEditor("option", "value");
+				var customerName = $('#lastName').igTextEditor("option", "value");
+				var returnAmount = Math.round(getSumToReceive).toFixed(2);
+				var monthlyPayment = Math.round(getMonthlyPaymentInterestRate).toFixed(2);
+				$(".info").remove();
+
+				switch (selectedCurrency) {
+					case "EUR":
+						currencySymbol = "€";
+						break;
+					case "USD":
+						currencySymbol = "$";
+						break;
+					case "GBP":
+						currencySymbol = "£";
+						break;
+					default:
+						currencySymbol = "€";
+				}
+				$("#resultCredit").igCurrencyEditor("option", "currencySymbol", currencySymbol);
+				$("#resultCredit").igCurrencyEditor("option", "value", creditAmound);
+
+				$("#returnValue").igCurrencyEditor("option", "currencySymbol", currencySymbol);
+				$("#returnValue").igCurrencyEditor("option", "value", returnAmount);
+
+				$("#monthlyPaymentValue").igCurrencyEditor("option", "currencySymbol", currencySymbol);
+				$("#monthlyPaymentValue").igCurrencyEditor("option", "value", monthlyPayment);
+
+				var output = "<p class=\"info\">" + "$$(Credit_Dear_Madam)" + customerName + "$$(Credit_Dear_Madam_end)" + "</p>";
+				$(".creditTable").before(output);
+				$("#valuesContainer").show();
+				disableEditors(true);
+			}
+
+			function disableEditors(disable) {
+				var allEditors = $("#form .ui-igedit-container");
+				for (i = 0; i < allEditors.length; i++) {
+					var widgetType = Object.keys(allEditors.eq(i).data())[0];
+					allEditors.eq(i)[widgetType.toString()]('option', 'disabled', disable);
+				}
+				$("#btnEnable").prop('disabled', !disable);
+			}
+
+			(function doOnLoad() {
+				$("#pin").hide();
+				$("#valuesContainer").hide();
+			}());
+		});
+    </script>
+
+</body>
+</html>

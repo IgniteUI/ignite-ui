@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+</head>
+<body>
+    <div>
+        <!-- Target element for the igHtmlEditor -->
+        <div id="htmlEditor"></div>
+
+        <div style="position:absolute; left:300px; top:90px; z-index:1; visibility:hidden">
+            <!-- Target element for the igRadialMenu -->
+            <div id="radialMenu"></div>
+        </div>
+    </div>
+    
+    <script>
+        $(function () {
+            function setFontSize(_size) {
+                if (_size == null) return;
+                $("#htmlEditor").igHtmlEditor("executeAction", "fontsize", _size);
+            }
+
+            function setFontFamily(_font) {
+                if (_font == null) return;
+                $("#htmlEditor").igHtmlEditor("executeAction", "fontname", _font);
+            }
+
+            // create the html editor
+            $("#htmlEditor").igHtmlEditor({
+                width: "98%",
+                height: "450px"
+            });
+
+            $("#htmlEditor").igHtmlEditor("setContent", "$$(ContentText)", "html");
+
+            // create the radial menu
+            $("#radialMenu").igRadialMenu({
+                width: "300px",
+                height: "300px",
+                minWedgeCount: 1,
+                items:
+                [
+                    {
+                        type: "numericitem",
+                        header: "$$(btnFontSize)",
+                        iconUri: "../../images/samples/radial-menu/Size.png",
+                        value: "8",
+                        items:
+                        [
+                            {
+                                name: "gauge1",
+                                type: "numericgauge",
+                                ticks: "10,12,18,24,36",
+                                value: 12,
+                                smallIncrement: 2,
+                                valueChanged: function (evt, ui) {
+                                    if (evt.newValue == 10) setFontSize(2);
+                                    else if (evt.newValue == 12) setFontSize(3);
+                                    else if (evt.newValue == 18) setFontSize(5);
+                                    else if (evt.newValue == 24) setFontSize(6);
+                                    else if (evt.newValue == 36) setFontSize(7);
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        type: "list",
+                        header: "$$(btnFont)",
+                        iconUri: "../../images/samples/radial-menu/Font.png",
+                        items:
+                        [
+                            {
+                                header: "Arial",
+                                name: "Arial",
+                                click: function (evt, ui) { setFontFamily(evt.item.name); }
+                            },
+                            {
+                                header: "Calibri",
+                                name: "Calibri",
+                                click: function (evt, ui) { setFontFamily(evt.item.name); }
+                            },
+                            {
+                                header: "Comic Sans",
+                                name: "Comic Sans MS",
+                                click: function (evt, ui) { setFontFamily(evt.item.name); }
+                            },
+                            {
+                                header: "Consolas",
+                                name: "Consolas",
+                                click: function (evt, ui) { setFontFamily(evt.item.name); }
+                            },
+                            {
+                                header: "Courier New",
+                                name: "Courier New",
+                                click: function (evt, ui) { setFontFamily(evt.item.name); }
+                            },
+                            {
+                                header: "Segoe",
+                                name: "Segoe UI",
+                                click: function (evt, ui) { setFontFamily(evt.item.name); }
+                            },
+                            {
+                                header: "Tahoma",
+                                name: "Tahoma",
+                                click: function (evt, ui) { setFontFamily(evt.item.name); }
+                            },
+                            {
+                                header: "Times",
+                                name: "Times New Roman",
+                                click: function (evt, ui) { setFontFamily(evt.item.name); }
+                            },
+                            {
+                                header: "Verdana",
+                                name: "Verdana",
+                                click: function (evt, ui) { setFontFamily(evt.item.name); }
+                            }
+                        ]
+                    },
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

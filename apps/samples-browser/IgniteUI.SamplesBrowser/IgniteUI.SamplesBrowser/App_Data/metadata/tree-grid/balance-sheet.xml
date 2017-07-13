@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Balance Sheet</Title>
+    <ShortDescription>This sample demonstrates how to use the igTreeGrid (bound to a hierarchical data source) to present an interactive balance sheet.</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>貸借対照表</Title>
+    <ShortDescription>このサンプルでは、階層データ ソースにバインドされた igTreeGrid を使用してインタラクティブな貸借対照表を作成する方法を紹介します。</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Balance Sheet</Tags>
+  <ApiLinks>
+    <ApiLink Text="childDataKey" LinkUrl="ui.igtreegrid#options:childDataKey" />
+    <ApiLink Text="initialExpandDepth" LinkUrl="ui.igtreegrid#options:initialExpandDepth" />
+    <ApiLink Text="toggleRow" LinkUrl="ui.igtreegrid#methods:toggleRow" />
+  </ApiLinks>
+</Sample>

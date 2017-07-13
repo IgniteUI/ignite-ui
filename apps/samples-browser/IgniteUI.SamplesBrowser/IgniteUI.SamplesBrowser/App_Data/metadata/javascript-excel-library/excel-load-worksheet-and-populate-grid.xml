@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Populate igGrid from Excel worksheet</Title>
+    <Description>
+      This sample shows how to populate igGrid from excel worksheet using the Ignite UI JavaScript Excel library. The excel file is read into Uint8Array object and then this object is passed to the load method exposed by the excel library. Once we have the worksheet loaded into the excel library object we can read each cell value and build a json array that will be used as the igGrid data source.
+	  It is required that the data in the excel file start from A1 cell. First row values are used to build column defitinitons array for the igGrid, but one can leave the grid auto generate the  columns as well.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Javascript Excel Library Overview" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="Using the JavaScript Excel Library" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Excel ワークシートから igGrid にデータを読み込む</Title>
+    <Description>
+      このサンプルでは、Ignite UI JavaScript Excel ライブラリを使用して Excel ワークシートから igGrid にデータを読み込む方法を紹介します。Excel ファイルが Uint8Array オブジェクトに読み込まれ、このオブジェクトが Excel ライブラリに公開される load メソッドに渡されます。ワークシートが Excel ライブラリ オブジェクトに読み込まれた後、各セル値を読み込み、igGrid のデータ ソースとして使用される JSON 配列を作成します。Excel ファイルのデータは A1 セルから開始してください。最初の行の値は igGrid の列定義を形成しますが、グリッドで列を自動生成することもできます。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="JavaScript Excel ライブラリの概要" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの使用" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Excel, Data Binding</Tags>
+</Sample>

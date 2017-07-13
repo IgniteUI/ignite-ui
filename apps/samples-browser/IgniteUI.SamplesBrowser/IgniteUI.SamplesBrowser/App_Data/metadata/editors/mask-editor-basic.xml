@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Mask Editor</Title>
+    <Description></Description>
+<ShortDescription>This sample demonstrates the basic use of the igMaskEditor.</ShortDescription>
+    <HelpTopics>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>マスク エディターの基本サンプル</Title>
+    <Description></Description>
+<ShortDescription>このサンプルは igMaskEditor の基本使用を紹介します。半角英数入力の場合、小文字への変換が可能です。</ShortDescription>
+    <HelpTopics>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/editors/mask-editor-basic.html</OSSSampleUrl>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Editing</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igMaskEditor" LinkUrl="ui.igmaskeditor" />
+    <ApiLink Text="inputMask" LinkUrl="ui.igmaskeditor#options:inputMask" />
+    <ApiLink Text="dataMode" LinkUrl="ui.igmaskeditor#options:dataMode" />
+  </ApiLinks>
+</Sample>

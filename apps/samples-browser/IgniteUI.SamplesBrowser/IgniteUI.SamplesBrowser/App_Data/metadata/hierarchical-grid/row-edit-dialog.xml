@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Edit Dialog</Title>
+		<ShortDescription>
+			<![CDATA[
+        This sample demonstrates the row edit dialog functionality of the Updating feature in the igHierarchicalGrid.
+        ]]>
+		</ShortDescription>
+    <Description>
+        <![CDATA[
+        To edit a row, click or tap on the row to pop up a separate dialog window.
+        ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Feature Inheritance (igHierarchicalGrid)" TopicName="ighierarchicalgrid-feature-inheritance"/>
+      <HelpTopic Title="Row Edit Dialog Overview (igGrid)" TopicName="iggrid-updating-roweditdialog"/>
+      <HelpTopic Title="Configuring the Row Edit Dialog (igGrid)" TopicName="iggrid-updating-roweditdialog-configuring"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>編集ダイアログ</Title>
+		<ShortDescription>
+			<![CDATA[
+        このサンプルでは、igHierarchicalGrid の更新機能の行編集ダイアログ機能を紹介します。
+        ]]>
+		</ShortDescription>
+		<Description>
+			<![CDATA[
+        行の編集は、行をタップしてダイアログ ウィンドウをポップアップします。
+        ]]>
+		</Description>
+    <HelpTopics>
+      <HelpTopic Title="igHierarchicalGrid 機能の継承" TopicName="ighierarchicalgrid-feature-inheritance"/>
+      <HelpTopic Title="行編集ダイアログの概要 (igGrid)" TopicName="iggrid-updating-roweditdialog"/>
+      <HelpTopic Title="行編集ダイアログの構成 (igGrid)" TopicName="iggrid-updating-roweditdialog-configuring"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Editing,Templating</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridUpdating" LinkUrl="ui.iggridupdating_hg" />
+    <ApiLink Text="editMode" LinkUrl="ui.iggridupdating_hg#options:editMode" />
+    <ApiLink Text="rowEditDialogOptions" LinkUrl="ui.iggridupdating_hg#options:rowEditDialogOptions" />
+  </ApiLinks>
+</Sample>

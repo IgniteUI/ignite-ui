@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Themes</Name>
+    <Description>
+    </Description>
+<ShortDescription>
+    </ShortDescription>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="AdventureWorks_Products_ProductID" Value="Product ID"/>
+      <LocalizedSampleString Key="AdventureWorks_Products_Name" Value="Product Name"/>
+      <LocalizedSampleString Key="AdventureWorks_Products_ProductNumber" Value="Product Number"/>
+      <LocalizedSampleString Key="AdventureWorks_Products_ListPrice" Value="List Price"/>
+      <LocalizedSampleString Key="AdventureWorks_Products_StandardCost" Value="Standard Cost"/>
+      <LocalizedSampleString Key="Data_NorthAmerica" Value="North America" />
+      <LocalizedSampleString Key="Data_UnitedStates" Value="United States" />
+      <LocalizedSampleString Key="Data_Canada" Value="Canada" />
+      <LocalizedSampleString Key="Data_Mexico" Value="Mexico" />
+      <LocalizedSampleString Key="Data_SouthAmerica" Value="South America" />
+      <LocalizedSampleString Key="Data_Brazil" Value="Brazil" />
+      <LocalizedSampleString Key="Data_Uruguay" Value="Uruguay" />
+      <LocalizedSampleString Key="Data_Europe" Value="Europe" />
+      <LocalizedSampleString Key="Data_UnitedKingdom" Value="United Kingdom" />
+      <LocalizedSampleString Key="Data_Germany" Value="Germany" />
+      <LocalizedSampleString Key="Data_Bulgaria" Value="Bulgaria" />
+      <LocalizedSampleString Key="Label_Open_Dialog" Value="Open Dialog" />
+      <LocalizedSampleString Key="Chart_title_countries_pop" Value="Population per Country" />
+      <LocalizedSampleString Key="Chart_subtitle_countries_pop" Value="Five largest projected populations for 2015" />
+      <LocalizedSampleString Key="CategoryAxis_title_countries_pop" Value="Country" />
+      <LocalizedSampleString Key="NumericAxis_title_countries_pop" Value="Millions of People" />
+      <LocalizedSampleString Key="Bootstrap_Default_Theme_Name" Value="This is the Ignite UI Bootstrap default theme. " />
+      <LocalizedSampleString Key="Bootstrap4_Default_Theme_Name" Value="This is the Ignite UI Bootstrap 4 default theme. " />
+      <LocalizedSampleString Key="Bootstrap_Theme_Description" Value="You can use this independently of Bootstrap for Ignite UI, but it is based on this Bootstrap theme so that you can use it along with other Bootstrap-themed elements." />
+      <LocalizedSampleString Key="Bootstrap4_Theme_Description" Value="You can use this independently of Bootstrap for Ignite UI, but it is based on this Bootstrap 4 theme so that you can use it along with other Bootstrap-themed elements." />
+      <LocalizedSampleString Key="Bootstrap_Theme_Generator_Description" Value="You can also generate your own Bootstrap-based themes for Ignite UI using our Ignite UI Bootstrap Theme Generator!" />
+      <LocalizedSampleString Key="Generate_Own_Theme_Button" Value="Generate Your Own Custom Bootstrap Theme" />
+      <LocalizedSampleString Key="Bootstrap_Superhero_Theme_Name" Value="This is the Ignite UI Bootstrap Superhero theme. " />
+      <LocalizedSampleString Key="Bootstrap_Flatly_Theme_Name" Value="This is the Ignite UI Bootstrap Flatly theme. " />
+      <LocalizedSampleString Key="Bootstrap_Yeti_Theme_Name" Value="This is the Ignite UI Bootstrap Yeti theme. " />
+      <LocalizedSampleString Key="Bootstrap_Theme_Generator_Url" Value="http://www.igniteui.com/bootstrap-theme-generator" />
+      <LocalizedSampleString Key="Theme_Editors_Date" Value="07/07/2012"/>
+    </LocalizedSampleStrings>
+    <PageKeywords></PageKeywords>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>Themes</Name>
+    <Description>
+    </Description>
+<ShortDescription>
+    </ShortDescription>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="AdventureWorks_Products_ProductID" Value="製品 ID"/>
+      <LocalizedSampleString Key="AdventureWorks_Products_Name" Value="製品名"/>
+      <LocalizedSampleString Key="AdventureWorks_Products_ProductNumber" Value="製品番号"/>
+      <LocalizedSampleString Key="AdventureWorks_Products_ListPrice" Value="価格"/>
+      <LocalizedSampleString Key="AdventureWorks_Products_StandardCost" Value="標準の原価"/>
+      <LocalizedSampleString Key="Data_NorthAmerica" Value="北アメリカ" />
+      <LocalizedSampleString Key="Data_UnitedStates" Value="米国" />
+      <LocalizedSampleString Key="Data_Canada" Value="カナダ" />
+      <LocalizedSampleString Key="Data_Mexico" Value="メキシコ" />
+      <LocalizedSampleString Key="Data_SouthAmerica" Value="南アメリカ" />
+      <LocalizedSampleString Key="Data_Brazil" Value="ブラジル" />
+      <LocalizedSampleString Key="Data_Uruguay" Value="ウルグアイ" />
+      <LocalizedSampleString Key="Data_Europe" Value="ヨーロッパ" />
+      <LocalizedSampleString Key="Data_UnitedKingdom" Value="イギリス" />
+      <LocalizedSampleString Key="Data_Germany" Value="ドイツ" />
+      <LocalizedSampleString Key="Data_Bulgaria" Value="ブルガリア" />
+      <LocalizedSampleString Key="Label_Open_Dialog" Value="ダイアログを開く" />
+      <LocalizedSampleString Key="Chart_title_countries_pop" Value="国別人口" />
+      <LocalizedSampleString Key="Chart_subtitle_countries_pop" Value="2015 年推計人口トップ 5" />
+      <LocalizedSampleString Key="CategoryAxis_title_countries_pop" Value="国" />
+      <LocalizedSampleString Key="NumericAxis_title_countries_pop" Value="予期人口 (百万人単位)" />
+      <LocalizedSampleString Key="Bootstrap_Default_Theme_Name" Value="これは Ignite UI Bootstrap のデフォルト テーマです。" />
+      <LocalizedSampleString Key="Bootstrap4_Default_Theme_Name" Value="これは Ignite UI Bootstrap 4 のデフォルト テーマです。" />
+      <LocalizedSampleString Key="Bootstrap_Theme_Description" Value="このテーマは Ignite UI に依存せずに使用できますが、Bootstrap テーマに基づいているため、その他の Bootstrap テーマを持つ要素と共に使用できます。" />
+      <LocalizedSampleString Key="Bootstrap4_Theme_Description" Value="このテーマは Ignite UI に依存せずに使用できますが、Bootstrap 4 テーマに基づいているため、その他の Bootstrap テーマを持つ要素と共に使用できます。" />
+      <LocalizedSampleString Key="Bootstrap_Theme_Generator_Description" Value="また、Ignite UI Bootstrap テーマ ジェネレーターを使用すると、Ignite UI のカスタム Bootstrap に基づくテーマを生成できます。" />
+      <LocalizedSampleString Key="Generate_Own_Theme_Button" Value="カスタム Bootstrap テーマを生成する" />
+      <LocalizedSampleString Key="Bootstrap_Superhero_Theme_Name" Value="これは Ignite UI Bootstrap の Superhero テーマです。 " />
+      <LocalizedSampleString Key="Bootstrap_Flatly_Theme_Name" Value="これは Ignite UI Bootstrap の Flatly テーマです。 " />
+      <LocalizedSampleString Key="Bootstrap_Yeti_Theme_Name" Value="これは Ignite UI Bootstrap の Yeti テーマです。" />
+      <LocalizedSampleString Key="Bootstrap_Theme_Generator_Url" Value="http://jp.igniteui.com/bootstrap-theme-generator" />
+      <LocalizedSampleString Key="Theme_Editors_Date" Value="2012/07/07"/>
+    </LocalizedSampleStrings>
+    <PageKeywords></PageKeywords>
+  </LocalizedContent>
+  <IconImage>jquery-theming-logo.png</IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <TOC>
+    <Sample>ios</Sample>
+    <Sample>bootstrap-default</Sample>
+    <Sample>bootstrap4-default</Sample>
+    <Sample>bootstrap-superhero</Sample>
+    <Sample>bootstrap-flatly</Sample>
+    <Sample>bootstrap-yeti</Sample>
+  </TOC>
+  <HelpPageName>deployment-guide-styling-and-theming</HelpPageName>
+</Component>

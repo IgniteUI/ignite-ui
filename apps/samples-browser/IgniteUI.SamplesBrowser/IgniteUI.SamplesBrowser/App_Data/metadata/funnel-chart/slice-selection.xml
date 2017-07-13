@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Selection</Title>
+    <Description>This sample demonstrates how to enable slice selection functionality and how to handle the slice selected event.</Description>
+<ShortDescription>This sample demonstrates how to enable slice selection functionality and how to handle the slice selected event.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igfunnelchart-overview" />
+      <HelpTopic Title="Configuring" TopicName="igfunnelchart-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>選択</Title>
+    <Description>このサンプルでは、スライスの選択機能を有効にし、sliceSelected イベントを処理する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、スライスの選択機能を有効にし、sliceSelected イベントを処理する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igfunnelchart-overview" />
+      <HelpTopic Title="構成" TopicName="igfunnelchart-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Selection</Tags>
+  <ApiLinks>
+    <ApiLink Text="allowSliceSelection" LinkUrl="ui.igfunnelchart#options:allowSliceSelection" />
+    <ApiLink Text="unselectedSliceStyle" LinkUrl="ui.igfunnelchart#options:unselectedSliceStyle" />
+    <ApiLink Text="sliceClicked" LinkUrl="ui.igfunnelchart#events:sliceClicked" />
+  </ApiLinks>
+</Sample>
