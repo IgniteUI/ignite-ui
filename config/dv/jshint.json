@@ -1,0 +1,18 @@
+{
+	"config": [
+		"<%= config.modulesDir%>/infragistics.dvcommonwidget.js",
+		"<%= config.modulesDir%>/infragistics.ui.chart.js",
+		"<%= config.modulesDir%>/infragistics.ui.basechart.js",
+		"<%= config.modulesDir%>/infragistics.ui.chart.template.js",
+		"<%= config.modulesDir%>/infragistics.ui.chartlegend.js",
+		"<%= config.modulesDir%>/infragistics.ui.map.js",
+		"<%= config.modulesDir%>/infragistics.ui.map.template.js",
+		"<%= config.modulesDir%>/infragistics.ui.dv*.js",
+		"<%= config.modulesDir%>/infragistics.dataSource.js",
+		"<%= config.modulesDir%>/infragistics.templating.js",
+		"<%= config.modulesDir%>/infragistics.ui.zoombar.js",
+		"<%= config.modulesDir%>/infragistics.ui.shared.js",
+		"<%= config.modulesDir%>/infragistics.util.js",
+		"<%= config.extensionsDir%>/infragistics.ui.datachart.knockout-extensions.js"
+	]
+}

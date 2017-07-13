@@ -1,0 +1,5 @@
+{
+	"config": [
+		"<%= config.excelTestsDir %>/infragistics.excel.unitTests.qunit*.html"
+	]
+}

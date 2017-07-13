@@ -1,0 +1,9 @@
+{
+  "config": [
+    "<%= config.excelFilesDir%>/infragistics.documents.core.js",
+    "<%= config.excelFilesDir%>/infragistics.excel.js",
+    "<%= config.modulesDir%>/infragistics.gridexcelexporter*.js",
+    "<%= config.modulesDir%>/infragistics.ui.grid*.js",
+    "<%= config.modulesDir%>/infragistics.ui.treegrid*.js"
+  ]
+}

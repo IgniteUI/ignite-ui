@@ -1,0 +1,5 @@
+{
+	"config": [
+		"<%= config.excelFilesDir%>/infragistics.documents.core.js"
+	]
+}

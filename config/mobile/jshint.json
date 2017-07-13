@@ -1,0 +1,7 @@
+{
+	"config": [
+		"<%= config.modulesDir%>/infragistics.datasource.js",
+		"<%= config.mobileScripts%>",
+		"!<%= config.mobileScriptsDir %>/i18n/**/*.js"
+	]
+}

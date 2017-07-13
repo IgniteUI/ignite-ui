@@ -1,0 +1,33 @@
+{
+  "name": "IgniteUI",
+  "version": "0.1.0",
+  "ignore": [
+    "**/.*",
+    "*.md",
+    ".jshintrc",
+    "bower.json",
+    "Gruntfile.js",
+    "IgniteUI.ps1",
+    "package.json"
+  ],
+	"dependencies": {
+		"jquery": "3.1.1",
+		"jquery-ui": "^1.12.0",
+		"angularjs": "~1.4.8",
+		"knockout": "^3.4.0",
+		"knockout.mapping": "^2.0.1",
+		"modernizr": "~2.8.3",
+		"qunit": "^1.23.0",
+		"jquery-tmpl": "*",
+		"jquery-mockjax": "^2.2.0",
+		"JSON-js": "*",
+		"jsrender": "1.0.0-beta",
+		"simulate": "*",
+		"moment": "*",
+		"xmldom": "^0.1.16"
+	},
+  "devDependencies": {},
+  "resolutions": {
+    "jquery": "^3.1.0"
+  }
+}
