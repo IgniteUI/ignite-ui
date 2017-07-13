@@ -1,0 +1,134 @@
+ {
+  "authors": [ "Infragistics" ],
+  "dependencies": {
+    "Microsoft.AspNetCore.Mvc": "1.0.0",
+    "Microsoft.AspNetCore.Razor.Tools": {
+      "version": "1.0.0-preview2-final",
+      "type": "build"
+    },
+    "Microsoft.CSharp": "4.0.1",
+    "Microsoft.AspNetCore.Mvc.TagHelpers": "1.0.0",
+    "Microsoft.AspNetCore.Http.Extensions": "1.0.0",
+    "Newtonsoft.Json": "9.0.1",   
+    "System.Runtime": "4.1.0",
+    "System.Threading.Tasks": "4.0.11",
+    "System.Threading.Tasks.Dataflow": "4.6.0",
+    "System.Threading.Tasks.Parallel": "4.0.1",
+    "System.Threading.Timer": "4.0.1",
+    "Microsoft.AspNetCore.Http.Abstractions": "1.0.0",
+    "System.IO": "4.1.0",
+    "System.Collections.NonGeneric": "4.0.1",
+    "Microsoft.AspNetCore.Mvc.Abstractions": "1.0.0",
+    "System.Collections": "4.0.11",
+    "System.IO.FileSystem": "4.0.1",
+    "System.Reflection.Emit": "4.0.1",
+    "System.Runtime.Serialization.Primitives": "4.1.1",
+    "System.Text.Encoding.Extensions": "4.0.11",
+    "System.Linq": "4.1.0",
+    "System.Linq.Queryable": "4.0.1",
+    "System.Reflection.Extensions": "4.0.1",
+    "System.Reflection": "4.1.0",
+    "System.Reflection.TypeExtensions": "4.1.0",
+    "System.Reflection.Primitives": "4.0.1",
+    "System.Reflection.Metadata": "1.3.0",
+    "System.Reflection.Emit.ILGeneration": "4.0.1",
+    "System.Data.Common": "4.1.0",
+    //"System.Threading.ExecutionContext": "4.0.0-beta-22416",
+    "System.ComponentModel.EventBasedAsync": "4.0.11",
+    "System.Diagnostics.TraceSource": {
+      "version": "4.0.0"
+    }
+  },  
+  "description": "Infragistics.Web.Mvc Class Library",
+  "resources": "Compiler\\Resources\\**\\*.cs",
+  "tools": {
+    "Microsoft.AspNetCore.Razor.Tools": {
+      "version": "1.0.0-preview1-final",
+      "imports": "portable-net45+win8+dnxcore50"
+    },
+    "Microsoft.AspNetCore.Server.IISIntegration.Tools": {
+      "version": "1.0.0-preview1-final",
+      "imports": "portable-net45+win8+dnxcore50"
+    },
+    "Microsoft.Extensions.SecretManager.Tools": {
+      "version": "1.0.0-preview1-final",
+      "imports": "portable-net45+win8+dnxcore50"
+    },
+    "Microsoft.VisualStudio.Web.CodeGeneration.Tools": {
+      "version": "1.0.0-preview1-final",
+      "imports": [
+        "portable-net45+win8+dnxcore50",
+        "portable-net45+win8"
+      ]
+    }
+  },
+  "frameworks": {
+    "netcoreapp1.0": {
+      "imports": [
+        "dotnet5.6",
+        "portable-net45+win8"
+      ],
+      "dependencies": {
+        "System.Net.Http": "4.0.0"
+      }
+    },
+    "net46": {
+      "dependencies": {
+        "System.Net.Http": "4.0.0"
+      }
+    }
+  },
+  "packOptions": {
+    "tags": [ "" ],
+    "projectUrl": "",
+    "files": {
+      "mappings": {
+        "lib/net46/ja/Infragistics.Web.Mvc.XML": "..\\..\\..\\..\\ProductGuidance\\Documentation\\API\\JP\\MVC6\\Infragistics.Web.Mvc.XML",
+        "lib/netcoreapp1.0/ja/Infragistics.Web.Mvc.XML": ""
+        }
+      }
+  }, 
+  "version": "6.17.1.1",
+  "buildOptions": {
+    "keyFile": "../../../../../Utils/IGStrongName.key",
+    "delaySign": true,
+    "compile": [
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/Enums.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/FileUploadingEventArgs.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/FileWriter.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/RequestProcessor.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/SafeDictionary.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadBaseEventArgs.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadCancellableBaseEventArgs.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadFinishedEventArgs.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadFinishingEventArgs.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadInfo.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadModule.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadProgressManager.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadSettings.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadStartingEventArgs.cs",
+      "../../../../../../XPlatform/2017.1/Source/Web/FileUpload.Dnx/UploadStatusHandler.cs"
+    ],
+    "xmlDoc": true
+  },
+  "configurations": {
+    "Debug": {
+      "define": [ "MVC5", "MVC", "CLR5", "DNX451", "DNX" ],
+      "buildOptions": {
+        "define": [ "MVC5", "MVC", "CLR5", "DNX451", "DNX" ]
+      }
+    },
+    "Release": {
+      "buildOptions": {
+        "define": [ "MVC5", "MVC", "CLR5", "DNX" ],
+        "optimize": true
+      }
+    },
+    "Trial": {
+      "buildOptions": {
+        "define": [ "MVC5", "MVC", "CLR5", "TRIAL", "DNX" ],
+        "optimize": true
+      }
+    }
+  }
+}

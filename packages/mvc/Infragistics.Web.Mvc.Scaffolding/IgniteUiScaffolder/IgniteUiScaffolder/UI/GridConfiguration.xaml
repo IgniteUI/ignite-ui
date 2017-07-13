@@ -1,0 +1,402 @@
+﻿<UserControl x:Class="IgniteUiScaffolder.UI.GridConfiguration"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:igPrim="http://schemas.infragistics.com/xaml/primitives"
+             xmlns:gridModel="clr-namespace:IgniteUiScaffolder.Models.Grid"
+             xmlns:converters="clr-namespace:IgniteUiScaffolder.Converters"
+             xmlns:localization="clr-namespace:IgniteUiScaffolder.Localization"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" VerticalAlignment="Stretch">
+        <Grid VerticalAlignment="Stretch" SnapsToDevicePixels="True">
+            <Grid.Resources>
+                <igPrim:BoolToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+                <converters:RadioConverter x:Key="RadioConverter" />
+                <Style TargetType="RadioButton">
+                    <Setter Property="Margin" Value="0,3,0,3" />
+                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    <Setter Property="Grid.ColumnSpan" Value="2" />
+                </Style>
+                <Style x:Key="RadioButtonContainerStyle" TargetType="StackPanel">
+                    <Setter Property="Grid.Column" Value="0" />
+                    <Setter Property="Margin" Value="29,31,10,19" />
+                    <Setter Property="VerticalAlignment" Value="Top" />
+                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    <Setter Property="Grid.ColumnSpan" Value="2" />
+                </Style>
+                <Style x:Key="CheckBoxStyle" TargetType="CheckBox">
+                    <Setter Property="Margin" Value="10,12,10,12" />
+                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    <Setter Property="VerticalAlignment" Value="Top" />
+                    <Setter Property="Grid.ColumnSpan" Value="2" />
+                </Style>
+                <Style x:Key="CheckBoxWithOptionsStyle" TargetType="CheckBox" BasedOn="{StaticResource CheckBoxStyle}">
+                    
+                </Style>
+                <Style x:Key="BorderSeparatorStyle" TargetType="Border">
+                    <Setter Property="BorderBrush" Value="#ffd6dbe9" />
+                    <Setter Property="BorderThickness" Value="0,1,0,0" />
+                    <Setter Property="Grid.Column" Value="0" />
+                    <Setter Property="Grid.ColumnSpan" Value="2" />
+                    <Setter Property="BorderThickness" Value="0,1,0,0" />
+                    <Setter Property="VerticalAlignment" Value="Bottom" />
+                    <Setter Property="Margin" Value="10,0,10,0" />
+                </Style>
+                <Style TargetType="Rectangle" x:Key="HasMoreItems">
+                    <Setter Property="Width" Value="4" />
+                    <Setter Property="VerticalAlignment" Value="Stretch" />
+                    <Setter Property="Margin" Value="0,0,10,1" />
+                    <Setter Property="HorizontalAlignment" Value="Right" />
+                    <Setter Property="Fill" Value="#ffe8ebf3" />
+                    <Setter Property="Grid.Column" Value="1" />
+                </Style>
+            </Grid.Resources>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <!-- Borders between rows -->
+            <Border Grid.Row="0" Style="{StaticResource BorderSeparatorStyle}" VerticalAlignment="Top" />
+            <Border Grid.Row="0" Style="{StaticResource BorderSeparatorStyle}" />
+            <Border Grid.Row="1" Style="{StaticResource BorderSeparatorStyle}" />
+            <Border Grid.Row="2" Style="{StaticResource BorderSeparatorStyle}" />
+            <Border Grid.Row="3" Style="{StaticResource BorderSeparatorStyle}" />
+            <Border Grid.Row="4" Style="{StaticResource BorderSeparatorStyle}" />
+            <Border Grid.Row="5" Style="{StaticResource BorderSeparatorStyle}" />
+            <Border Grid.Row="6" Style="{StaticResource BorderSeparatorStyle}" />
+            <Border Grid.Row="7" Style="{StaticResource BorderSeparatorStyle}" />
+            <Border Grid.Row="8" Style="{StaticResource BorderSeparatorStyle}" />
+            <Border Grid.Row="9" Style="{StaticResource BorderSeparatorStyle}" />
+            <Border Grid.Row="10" Style="{StaticResource BorderSeparatorStyle}" />
+            <Border Grid.Row="11" Style="{StaticResource BorderSeparatorStyle}" />
+            <Border Grid.Row="14" Style="{StaticResource BorderSeparatorStyle}" />
+
+            <!-- ColumnMoving -->
+            <CheckBox Name="ColumnMovingCheckBox" Grid.Column="0" Grid.Row="0" 
+                      IsChecked="{Binding Path=GridModel.ColumnMoving.IsEnabled}"
+                      Content="{x:Static localization:Grid.ColumnMovingCheckBox_Content}" Style="{StaticResource CheckBoxWithOptionsStyle}" />
+            <Rectangle Grid.Row="0" Style="{StaticResource HasMoreItems}" />
+            <StackPanel Grid.Row="0" Visibility="{Binding Path=IsChecked, 
+                                         ElementName=ColumnMovingCheckBox, 
+                                   Converter={StaticResource BooleanToVisibilityConverter}}" Style="{StaticResource RadioButtonContainerStyle}">
+                <RadioButton GroupName="ColumnMovingMode" 
+                         Content="{x:Static localization:Grid.ColumnMovingMode_Immediate}">
+                    <RadioButton.IsChecked>
+                        <Binding Path="GridModel.ColumnMoving.Mode" 
+                                 Converter="{StaticResource RadioConverter}">
+                            <Binding.ConverterParameter>
+                                <gridModel:MovingMode>Immediate</gridModel:MovingMode>
+                            </Binding.ConverterParameter>
+                        </Binding>
+                    </RadioButton.IsChecked>
+                </RadioButton>
+                <RadioButton GroupName="ColumnMovingMode" 
+                         Content="{x:Static localization:Grid.ColumnMovingMode_Deferred}">
+                    <RadioButton.IsChecked>
+                        <Binding Path="GridModel.ColumnMoving.Mode" 
+                                 Converter="{StaticResource RadioConverter}">
+                            <Binding.ConverterParameter>
+                                <gridModel:MovingMode>Deferred</gridModel:MovingMode>
+                            </Binding.ConverterParameter>
+                        </Binding>
+                    </RadioButton.IsChecked>
+                </RadioButton>
+            </StackPanel>
+            <!-- end ColumnMoving -->
+
+            <!-- ColumnHiding -->
+            <CheckBox Grid.Column="0" Grid.Row="1" 
+                      IsChecked="{Binding Path=GridModel.Hiding.IsEnabled}"
+                      Content="{x:Static localization:Grid.ColumnHidingCheckBox_Content}" Style="{StaticResource CheckBoxStyle}">
+            </CheckBox>
+            <!-- end ColumnHiding -->
+
+            <!-- ColumnFixing -->
+            <CheckBox Grid.Column="0" Grid.Row="2" Name="ColumnFixingCheckBox"
+                      IsChecked="{Binding Path=GridModel.ColumnFixing.IsEnabled}"
+                      Content="{x:Static localization:Grid.ColumnFixingCheckBox_Content}" Style="{StaticResource CheckBoxStyle}">
+            </CheckBox>
+            <!-- end ColumnFixing -->
+
+            <!-- CellMerging -->
+            <CheckBox Grid.Column="0" Grid.Row="3" Name="CellMergingCheckBox"
+                      IsChecked="{Binding Path=GridModel.CellMerging.IsEnabled}"
+                      Content="{x:Static localization:Grid.CellMergingCheckBox_Content}" Style="{StaticResource CheckBoxStyle}">
+            </CheckBox>
+            <!-- end CellMerging -->
+
+            <!-- Filtering -->
+            <CheckBox Grid.Column="0" Grid.Row="4"
+                  IsChecked="{Binding Path=GridModel.Filtering.IsEnabled}" 
+                  Name="FilteringCheckBox"
+                      Content="{x:Static localization:Grid.FilteringCheckBox_Content}" Style="{StaticResource CheckBoxWithOptionsStyle}">
+            </CheckBox>
+            <Rectangle Grid.Row="4" Style="{StaticResource HasMoreItems}" />
+            <StackPanel Grid.Row="4" Visibility="{Binding Path=IsChecked, 
+                                         ElementName=FilteringCheckBox, 
+                                   Converter={StaticResource BooleanToVisibilityConverter}}" Style="{StaticResource RadioButtonContainerStyle}">
+                <RadioButton GroupName="FilterMode" 
+                         Content="{x:Static localization:Grid.FilteringMode_Simple}">
+                    <RadioButton.IsChecked>
+                        <Binding Path="GridModel.Filtering.Mode" 
+                             Converter="{StaticResource RadioConverter}">
+                            <Binding.ConverterParameter>
+                                <gridModel:FilterMode>Simple</gridModel:FilterMode>
+                            </Binding.ConverterParameter>
+                        </Binding>
+                    </RadioButton.IsChecked>
+                </RadioButton>
+                <RadioButton GroupName="FilterMode"
+                             Content="{x:Static localization:Grid.FilteringMode_Advanced}">
+                    <RadioButton.IsChecked>
+                        <Binding Path="GridModel.Filtering.Mode" 
+                             Converter="{StaticResource RadioConverter}">
+                            <Binding.ConverterParameter>
+                                <gridModel:FilterMode>Advanced</gridModel:FilterMode>
+                            </Binding.ConverterParameter>
+                        </Binding>
+                    </RadioButton.IsChecked>
+                </RadioButton>
+            </StackPanel>
+            <!-- end Filtering -->
+
+            <!-- Grouping -->
+            <CheckBox Grid.Column="0" Grid.Row="5" 
+                      IsChecked="{Binding Path=GridModel.GroupBy.IsEnabled}"
+                      Content="{x:Static localization:Grid.GroupingCheckBox_Content}" Style="{StaticResource CheckBoxStyle}">
+            </CheckBox>
+            <!-- end Grouping -->
+
+            <!-- AppendRowsOnDemand -->
+                <CheckBox  Name="AppendRowsOnDemandCheckBox" Grid.Column="0" Grid.Row="6"
+                           IsChecked="{Binding Path=GridModel.AppendRowsOnDemand.IsEnabled}"
+                           Content="{x:Static localization:Grid.AppendRowsOnDemandCheckBox_Content}" Style="{StaticResource CheckBoxWithOptionsStyle}">
+            </CheckBox>
+            <Rectangle Grid.Row="6" Style="{StaticResource HasMoreItems}" />
+
+            <StackPanel Grid.Row="6" Visibility="{Binding Path=IsChecked, 
+                                         ElementName=AppendRowsOnDemandCheckBox, 
+                                   Converter={StaticResource BooleanToVisibilityConverter}}" Style="{StaticResource RadioButtonContainerStyle}">
+                <RadioButton GroupName="AppendRowsOnDemandLoadTrigger" 
+                         Content="{x:Static localization:Grid.AppendRowsOnDemand_LoadTrigger_Auto}">
+                    <RadioButton.IsChecked>
+                        <Binding Path="GridModel.AppendRowsOnDemand.LoadTrigger" 
+                             Converter="{StaticResource RadioConverter}">
+                            <Binding.ConverterParameter>
+                                <gridModel:LoadTrigger>Auto</gridModel:LoadTrigger>
+                            </Binding.ConverterParameter>
+                        </Binding>
+                    </RadioButton.IsChecked>
+                </RadioButton>
+                <RadioButton GroupName="AppendRowsOnDemandLoadTrigger" 
+                         Content="{x:Static localization:Grid.AppendRowsOnDemand_LoadTrigger_Button}">
+                    <RadioButton.IsChecked >
+                        <Binding Path="GridModel.Filtering.LoadTrigger" 
+                             Converter="{StaticResource RadioConverter}">
+                            <Binding.ConverterParameter>
+                                <gridModel:LoadTrigger>Button</gridModel:LoadTrigger>
+                            </Binding.ConverterParameter>
+                        </Binding>
+                    </RadioButton.IsChecked>
+                </RadioButton>
+                <StackPanel Orientation="Vertical" Margin="0,5,0,0">
+                    <Label Content="{x:Static localization:Grid.AppendRowsOnDemandChunckSize_Label}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="-3,0,0,0"/>
+                    <TextBox Text="{Binding Path=GridModel.AppendRowsOnDemand.ChunkSize}" Width="150" HorizontalAlignment="Left" Height="23"></TextBox>
+                </StackPanel>
+            </StackPanel>
+            <!-- end AppendRowsOnDemand -->
+
+            <!-- Paging -->
+            <CheckBox Grid.Column="0" Grid.Row="7" 
+                      IsChecked="{Binding Path=GridModel.Paging.IsEnabled}"
+                      Name="PagingCheckBox"
+                      Content="{x:Static localization:Grid.PagingCheckBox_Content}" Style="{StaticResource CheckBoxWithOptionsStyle}">
+            </CheckBox>
+            <Rectangle Grid.Row="7" Style="{StaticResource HasMoreItems}" />
+            <StackPanel Grid.Row="7" Visibility="{Binding Path=IsChecked, 
+                                         ElementName=PagingCheckBox, 
+                                   Converter={StaticResource BooleanToVisibilityConverter}}" Style="{StaticResource RadioButtonContainerStyle}">
+                <StackPanel Grid.Column="1" Grid.Row="7" Grid.RowSpan="2" Orientation="Vertical">
+                    <Label Content="{x:Static localization:Grid.Paging_PageSize_Label}" Margin="-3,0,0,0" />
+                    <TextBox Text="{Binding Path=GridModel.Paging.PageSize}" Width="150" HorizontalAlignment="Left" Height="23"></TextBox>
+                </StackPanel>
+            </StackPanel>
+            <!-- end  Paging  -->
+
+            <!-- Resizing -->
+            <CheckBox Grid.Column="0" Grid.Row="8" 
+                      IsChecked="{Binding Path=GridModel.Responsive.IsEnabled}"
+                      Content="{x:Static localization:Grid.ResponsiveCheckBox_Label}" Style="{StaticResource CheckBoxStyle}">
+            </CheckBox>
+            <!-- end Resizing -->
+
+            <!-- Resizing -->
+            <CheckBox Grid.Column="0" Grid.Row="9" 
+                      IsChecked="{Binding Path=GridModel.Resizing.IsEnabled}"
+                      Content="{x:Static localization:Grid.ResizingCheckBox_Label}" Style="{StaticResource CheckBoxStyle}">
+            </CheckBox>
+            <!-- end Resizing -->
+
+            <!-- Selection -->
+            <CheckBox Grid.Column="0" Grid.Row="10" Name="SelectionCheckBox" 
+                      IsChecked="{Binding Path=GridModel.Selection.IsEnabled}"
+                      Content="{x:Static localization:Grid.SelectionCheckBox_Label}" Style="{StaticResource CheckBoxWithOptionsStyle}" />
+            <Rectangle Grid.Row="10" Style="{StaticResource HasMoreItems}" />
+            <StackPanel Grid.Row="10" 
+                        Visibility="{Binding Path=IsChecked, 
+                                             ElementName=SelectionCheckBox, 
+                                   Converter={StaticResource BooleanToVisibilityConverter}}" Style="{StaticResource RadioButtonContainerStyle}">
+                <StackPanel>
+                    <RadioButton GroupName="SelectionMode" 
+                         Content="{x:Static localization:Grid.Selection_Mode_Row}">
+                        <RadioButton.IsChecked>
+                            <Binding Path="GridModel.Selection.Mode" 
+                                     Converter="{StaticResource RadioConverter}">
+                                <Binding.ConverterParameter>
+                                    <gridModel:SelectionMode>Row</gridModel:SelectionMode>
+                                </Binding.ConverterParameter>
+                            </Binding>
+                        </RadioButton.IsChecked>
+                    </RadioButton>
+                    <RadioButton GroupName="SelectionMode" 
+                         Content="{x:Static localization:Grid.Selection_Mode_Cell}">
+                        <RadioButton.IsChecked>
+                            <Binding Path="GridModel.Selection.Mode" 
+                                     Converter="{StaticResource RadioConverter}">
+                                <Binding.ConverterParameter>
+                                    <gridModel:SelectionMode>Cell</gridModel:SelectionMode>
+                                </Binding.ConverterParameter>
+                            </Binding>
+                        </RadioButton.IsChecked>
+                    </RadioButton>
+                </StackPanel>
+            </StackPanel>
+            <!-- end Selection -->
+
+            <!-- Sorting -->
+            <CheckBox Grid.Column="0" Grid.Row="11" Name="SortingCheckBox" 
+                      IsChecked="{Binding Path=GridModel.Sorting.IsEnabled}" 
+                      Content="{x:Static localization:Grid.SortingCheckBox_Label}" Style="{StaticResource CheckBoxWithOptionsStyle}" />
+            <Rectangle Grid.Row="11" Style="{StaticResource HasMoreItems}" />
+            <StackPanel Grid.Row="11" Visibility="{Binding Path=IsChecked, 
+                                         ElementName=SortingCheckBox, 
+                                   Converter={StaticResource BooleanToVisibilityConverter}}" Style="{StaticResource RadioButtonContainerStyle}">
+                <!--<Label FontWeight="Bold" Content="{x:Static localization:Grid.Sorting_Mode_Label}" />-->
+                <RadioButton GroupName="SortingMode" 
+                         Content="{x:Static localization:Grid.Sorting_Mode_Single}">
+                    <RadioButton.IsChecked>
+                        <Binding Path="GridModel.Sorting.Mode" 
+                                 Converter="{StaticResource RadioConverter}">
+                            <Binding.ConverterParameter>
+                                <gridModel:SortingMode>Single</gridModel:SortingMode>
+                            </Binding.ConverterParameter>
+                        </Binding>
+                    </RadioButton.IsChecked>
+                </RadioButton>
+                <RadioButton GroupName="SortingMode" 
+                         Content="{x:Static localization:Grid.Sorting_Mode_Multiple}">
+                    <RadioButton.IsChecked>
+                        <Binding Path="GridModel.Sorting.Mode" 
+                                 Converter="{StaticResource RadioConverter}">
+                            <Binding.ConverterParameter>
+                                <gridModel:SortingMode>Multiple</gridModel:SortingMode>
+                            </Binding.ConverterParameter>
+                        </Binding>
+                    </RadioButton.IsChecked>
+                </RadioButton>
+            </StackPanel>
+            <!-- end Sorting -->
+
+            <!-- Updating -->
+                <CheckBox Grid.Column="0" Grid.Row="12" Name="UpdatingCheckBox"
+                          IsChecked="{Binding Path=GridModel.Updating.IsEnabled}"
+                          Content="{x:Static localization:Grid.UpdatingCheckBox_Label}" Style="{StaticResource CheckBoxWithOptionsStyle}" />
+            <Rectangle Grid.Row="12" Style="{StaticResource HasMoreItems}" />
+            <StackPanel Grid.Column="0" Grid.Row="12" Visibility="{Binding Path=IsChecked, 
+                                         ElementName=UpdatingCheckBox, 
+                                   Converter={StaticResource BooleanToVisibilityConverter}}" Style="{StaticResource RadioButtonContainerStyle}">
+                <!--<Label FontWeight="Bold" Content="{x:Static localization:Grid.Updating_EditMode_Label}" />-->
+                <RadioButton GroupName="UpdatingEditMode" 
+                         Content="{x:Static localization:Grid.Updating_Edit_Mode_Cell}">
+                    <RadioButton.IsChecked>
+                        <Binding Path="GridModel.Updating.EditMode" 
+                                 Converter="{StaticResource RadioConverter}">
+                            <Binding.ConverterParameter>
+                                <gridModel:GridEditMode>Cell</gridModel:GridEditMode>
+                            </Binding.ConverterParameter>
+                        </Binding>
+                    </RadioButton.IsChecked>
+                </RadioButton>
+                <RadioButton GroupName="UpdatingEditMode" 
+                         Content="{x:Static localization:Grid.Updating_Edit_Mode_Row}">
+                    <RadioButton.IsChecked>
+                        <Binding Path="GridModel.Updating.EditMode" 
+                                 Converter="{StaticResource RadioConverter}">
+                            <Binding.ConverterParameter>
+                                <gridModel:GridEditMode>Row</gridModel:GridEditMode>
+                            </Binding.ConverterParameter>
+                        </Binding>
+                    </RadioButton.IsChecked>
+                </RadioButton>
+                <RadioButton GroupName="UpdatingEditMode" 
+                             Content="{x:Static localization:Grid.Updating_EditMode_Dialog}">
+                    <RadioButton.IsChecked>
+                        <Binding Path="GridModel.Updating.EditMode" 
+                                 Converter="{StaticResource RadioConverter}">
+                            <Binding.ConverterParameter>
+                                <gridModel:GridEditMode>Dialog</gridModel:GridEditMode>
+                            </Binding.ConverterParameter>
+                        </Binding>
+                    </RadioButton.IsChecked>
+                </RadioButton>
+                <RadioButton GroupName="UpdatingEditMode" 
+                         Content="{x:Static localization:Grid.Updating_EditMode_None}">
+                    <RadioButton.IsChecked>
+                        <Binding Path="GridModel.Updating.EditMode" 
+                                 Converter="{StaticResource RadioConverter}">
+                            <Binding.ConverterParameter>
+                                <gridModel:GridEditMode>None</gridModel:GridEditMode>
+                            </Binding.ConverterParameter>
+                        </Binding>
+                    </RadioButton.IsChecked>
+                </RadioButton>
+            </StackPanel>
+            
+            <CheckBox Grid.Column="0" Grid.Row="13" Visibility="{Binding Path=IsChecked, 
+                                                 ElementName=UpdatingCheckBox, 
+                                   Converter={StaticResource BooleanToVisibilityConverter}}" IsChecked="{Binding Path=GridModel.Updating.EnableAddRow}" 
+                              Content="{x:Static localization:Grid.Updating_EnableAddRow_Checkbox}" Style="{StaticResource CheckBoxStyle}" Margin="10,0,10,12" />
+            <Rectangle Grid.Row="13" Style="{StaticResource HasMoreItems}" Visibility="{Binding Path=IsChecked, 
+                                                 ElementName=UpdatingCheckBox, 
+                                   Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0,-1,10,0" />
+            <CheckBox Grid.Column="0" Grid.Row="14" Visibility="{Binding Path=IsChecked, 
+                                                 ElementName=UpdatingCheckBox, 
+                                   Converter={StaticResource BooleanToVisibilityConverter}}" IsChecked="{Binding Path=GridModel.Updating.EnableDeleteRow}"
+                              Content="{x:Static localization:Grid.Updating_EnableDeleteRow_Label}" Style="{StaticResource CheckBoxStyle}" Margin="10,0,10,12" />
+            <Rectangle Grid.Row="14" Style="{StaticResource HasMoreItems}" Visibility="{Binding Path=IsChecked, 
+                                                 ElementName=UpdatingCheckBox, 
+                                   Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0,-1,10,1" />
+            <!-- Updating -->
+        </Grid>
+    </ScrollViewer>
+</UserControl>

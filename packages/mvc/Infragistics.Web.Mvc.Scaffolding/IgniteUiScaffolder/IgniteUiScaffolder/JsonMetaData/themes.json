@@ -1,0 +1,81 @@
+﻿[{
+	"id": "bootstrap",
+	"displayName": "Bootstrap Default",
+	"stylesheets": [
+		"/css/themes/bootstrap/infragistics.theme.css",
+		"/css/structure/infragistics.css"
+	],
+	"imgPath": "/css/images/bootstrap-default-palette.png",
+	"bootstrapCompatible": true,
+	"isDefault": false
+}, {
+	"id": "flatly",
+	"displayName": "Bootstrap Flatly",
+	"stylesheets": [
+		"/css/themes/flatly/infragistics.theme.css",
+		"/css/structure/infragistics.css"
+	],
+	"imgPath": "/css/images/bootstrap-flatly-palette.png",
+	"bootstrapCompatible": true,
+	"isDefault": false
+}, {
+	"id": "infragistics",
+	"displayName": "Infragistics Default",
+	"stylesheets": [
+		"/css/themes/infragistics/infragistics.theme.css",
+		"/css/structure/infragistics.css"
+	],
+	"imgPath": "/css/images/infragistics-default-palette.png",
+	"bootstrapCompatible": false,
+	"isDefault": true
+}, {
+	"id": "infragistics2012",
+	"displayName": "Infragistics 2012",
+	"stylesheets": [
+		"/css/themes/infragistics2012/infragistics.theme.css",
+		"/css/structure/infragistics.css"
+	],
+	"imgPath": "/css/images/infragistics-2012-palette.png",
+	"bootstrapCompatible": false,
+	"isDefault": false
+}, {
+	"id": "ios",
+	"displayName": "Infragistics iOS",
+	"stylesheets": [
+		"/css/themes/ios/infragistics.theme.css",
+		"/css/structure/infragistics.css"
+	],
+	"imgPath": "/css/images/infragistics-ios-palette.png",
+	"bootstrapCompatible": false,
+	"isDefault": false
+}, {
+	"id": "metro",
+	"displayName": "Infragistics Metro",
+	"stylesheets": [
+		"/css/themes/metro/infragistics.theme.css",
+		"/css/structure/infragistics.css"
+	],
+	"imgPath": "/css/images/infragistics-metro-palette.png",
+	"bootstrapCompatible": false,
+	"isDefault": false
+}, {
+	"id": "superhero",
+	"displayName": "Bootstrap Superhero",
+	"stylesheets": [
+		"/css/themes/superhero/infragistics.theme.css",
+		"/css/structure/infragistics.css"
+	],
+	"imgPath": "/css/images/bootstrap-superhero-palette.png",
+	"bootstrapCompatible": true,
+	"isDefault": false
+}, {
+	"id": "yeti",
+	"displayName": "Bootstrap Yeti",
+	"stylesheets": [
+		"/css/themes/yeti/infragistics.theme.css",
+		"/css/structure/infragistics.css"
+	],
+	"imgPath": "/css/images/bootstrap-yeti-palette.png",
+	"bootstrapCompatible": true,
+	"isDefault": false
+}]

@@ -1,0 +1,5 @@
+﻿<Window x:Class="WPFPageSwitch.PageSwitcher"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="WPF Page Switch" Height="377" Width="600" ResizeMode="NoResize">
+</Window>

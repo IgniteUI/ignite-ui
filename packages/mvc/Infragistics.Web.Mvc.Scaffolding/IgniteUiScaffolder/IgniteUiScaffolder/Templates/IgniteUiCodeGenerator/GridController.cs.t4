@@ -1,0 +1,53 @@
+﻿<#@ template language="C#" HostSpecific="True" #>
+<#@ output extension="cs" #>
+<#@ include file="Imports.include.t4" #>
+<#@ parameter type="System.String" name="ModelType" #>
+<#@ parameter type="System.String" name="ControllerName" #>
+<#@ parameter type="System.String" name="Namespace" #>
+<#@ parameter type="System.String" name="EntitiesName" #>
+<#@ parameter type="System.String" name="DataContext" #>
+<#@ parameter type="System.Collections.Generic.List<EnvDTE.CodeProperty>" name="ModelProperties" #>
+<#@ parameter type="System.Boolean" name="IsUpdatingEnabled" #>
+<#@ parameter type="System.Boolean" name="EnableDeleteRow" #>
+<#@ parameter type="System.Boolean" name="EnableAddRow" #>
+<#@ parameter type="System.Boolean" name="EnableEditing" #>
+<#@ include file="ModelMetadataFunctions.cs.include.t4" #>
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Data.Entity;
+using System.Web;
+using System.Web.Mvc;
+
+using Infragistics.Web.Mvc;
+
+namespace <#= Namespace #>.Controllers
+{
+    public class <#= ControllerName #> : Controller
+    {
+        private <#= DataContext #> db = new <#= DataContext #>();
+
+        public ActionResult <#= ViewName #>()
+        {   <# // D.G. 14 July Bug #221938 3. Don't call AsQuerable() on model entities in the controller. They are already querable. #>
+            var model = db.<#= EntitiesName #>;
+
+            return View(model);
+        }
+<# 
+    if(IsUpdatingEnabled)
+    {
+ #>        
+        public ActionResult <#= EntitiesName #>SaveData()
+        {
+            GridModel gridModel = new GridModel();
+            List<Transaction<<#= ModelType #>>> transactions = gridModel.LoadTransactions<<#= ModelType #>>(HttpContext.Request.Form["ig_transactions"]);
+            
+            // For more refer to: 
+            // * http://www.igniteui.com/help/iggrid-updating
+            // * http://www.igniteui.com/grid/basic-editing
+            // * http://help.infragistics.com/jQuery/2015.1/ui.igGridUpdating
+            throw new NotImplementedException();
+        }
+<# } #>
+    }
+}

@@ -1,0 +1,1331 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{CC4FD06A-BB83-4BEE-B096-77E2BE83194F}</ProjectGuid>
+    <ProjectTypeGuids>{E3E379DF-F4C6-4180-9B81-6769533ABE47};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Infragistics.Web.Mvc</RootNamespace>
+    <AssemblyName>Infragistics.Web.Mvc</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;CLR4;MVC</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Infragistics.Web.Mvc.XML</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;CLR4;MVC;RELEASE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Infragistics.Web.Mvc.XML</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Trial|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;CLR4;MVC;TRIAL</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Infragistics.Web.Mvc.XML</DocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.4.5.11\lib\net40\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.Deployment.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\Enums.cs">
+      <Link>FileUploadModule\Enums.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\FileUploadingEventArgs.cs">
+      <Link>FileUploadModule\FileUploadingEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\FileWriter.cs">
+      <Link>FileUploadModule\FileWriter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\RequestProcessor.cs">
+      <Link>FileUploadModule\RequestProcessor.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\SafeDictionary.cs">
+      <Link>FileUploadModule\SafeDictionary.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadBaseEventArgs.cs">
+      <Link>FileUploadModule\UploadBaseEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadCancellableBaseEventArgs.cs">
+      <Link>FileUploadModule\UploadCancellableBaseEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadFinishedEventArgs.cs">
+      <Link>FileUploadModule\UploadFinishedEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadFinishingEventArgs.cs">
+      <Link>FileUploadModule\UploadFinishingEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadInfo.cs">
+      <Link>FileUploadModule\UploadInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadModule.cs">
+      <Link>FileUploadModule\UploadModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadProgressManager.cs">
+      <Link>FileUploadModule\UploadProgressManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadSettings.cs">
+      <Link>FileUploadModule\UploadSettings.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadStartingEventArgs.cs">
+      <Link>FileUploadModule\UploadStartingEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Web\FileUpload\UploadStatusHandler.cs">
+      <Link>FileUploadModule\UploadStatusHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Cube.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\Cube.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Database.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\Database.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Dimension.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\Dimension.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Enums.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\Enums.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Hierarchy.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\Hierarchy.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\ICoreOlapElement.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\ICoreOlapElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Kpi.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\Kpi.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Level.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\Level.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Measure.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\Measure.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\MeasureGroup.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\MeasureGroup.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\MeasureGroupDimension.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\MeasureGroupDimension.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Member.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\Member.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\Data\Result.cs">
+      <Link>Olap\Base\DataProvider\Core\Data\Result.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\IConnection.cs">
+      <Link>Olap\Base\DataProvider\Core\IConnection.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\DataProvider\Core\IDataProvider.cs">
+      <Link>Olap\Base\DataProvider\Core\IDataProvider.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Base\Framework\KeyValueItem.cs">
+      <Link>Olap\Base\KeyValueItem.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\DataProvider.cs">
+      <Link>Olap\Base\DataProvider\Core\DataProvider.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Catalog.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Catalog.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Column.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Column.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\ProviderType.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\ProviderType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Table.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Constants\Table.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\DbSchema.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\DbSchema.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Catalog.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Catalog.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Column.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Column.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\ProviderType.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\ProviderType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Table.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\DbSchema\Restrictions\Table.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Cube.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Cube.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Dimension.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Dimension.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Hierarchy.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Hierarchy.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Kpi.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Kpi.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Level.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Level.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Measure.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Measure.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroup.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroup.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroupDimension.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\MeasureGroupDimension.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Member.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Constants\Member.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\OlapSchema.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\OlapSchema.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Cube.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Cube.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Dimension.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Dimension.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Hierarchy.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Hierarchy.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Kpi.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Kpi.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Level.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Level.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Measure.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Measure.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroup.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroup.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroupDimension.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\MeasureGroupDimension.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Member.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Data\OlapSchema\Restrictions\Member.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\IXmlaConnection.cs">
+      <Link>Olap\Base\DataProvider\Core\IXmlaConnection.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\ArraySerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\ArraySerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\AxisXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\AxisXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\CubeXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\CubeXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\DatabaseXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\DatabaseXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\DimensionXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\DimensionXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\ErrorXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\ErrorXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\HierarchyXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\HierarchyXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\IXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\IXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\KpiXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\KpiXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\LevelXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\LevelXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupDimensionXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupDimensionXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\MeasureGroupXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\MeasureXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\MeasureXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\MemberXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\MemberXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\ResultXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\ResultXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\SerializerUtils.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\SerializerUtils.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\XmlaConstants.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\XmlaConstants.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\Core\Serializer\XmlaSoapFaultXmlTypeSerializer.cs">
+      <Link>Olap\Xmla\DataProvider\Core\Serializer\XmlaSoapFaultXmlTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\DiscoverResponseResult.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\DiscoverResponseResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\Enums.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\Enums.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\Error.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\Error.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\EventArgs.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\EventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\ExecuteResponseResult.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\ExecuteResponseResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\FaultDetail.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\FaultDetail.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\IXmlaMethodResult.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\IXmlaMethodResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\IXmlaSoapMethod.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\IXmlaSoapMethod.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaNamespace.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaNamespace.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaNetworkCredential.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaNetworkCredential.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaCompression.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaCompression.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaPropertiesCollection.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaPropertiesCollection.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaProperty.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaProperty.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapFault.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapFault.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMessageBuilder.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMessageBuilder.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethod.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMethod.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethodDiscover.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMethodDiscover.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethodExecute.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMethodExecute.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapMethodResult.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapMethodResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\WebClent\XmlaSoapWebClient.cs">
+      <Link>Olap\Xmla\DataProvider\WebClient\XmlaSoapWebClient.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IAxisFilterElement.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IAxisFilterElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxis.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxis.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxisProvider.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxAxisProvider.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxCollectionElement.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxCollectionElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxElement.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExpression.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExpression.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExtendedFilterInfo.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxExtendedFilterInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxFilterInfo.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxFilterInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxItemElement.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxItemElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxQuery.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxQuery.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxSet.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\Definitions\IMdxSet.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxis.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxis.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxisFilterElement.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxAxisFilterElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxCalculatedMembersCache.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxCalculatedMembersCache.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxChildrenCollectionElement.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxChildrenCollectionElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxConstantElement.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxConstantElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElement.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementCollectionElement.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementCollectionElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementType.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxElementType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxLevelMembersElement.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxLevelMembersElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxQueryBuilder.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxQueryBuilder.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSet.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSet.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSettings.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSettings.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSingleElement.cs">
+      <Link>Olap\Xmla\DataProvider\XmlaCommand\Expression\MdxSingleElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\IRemoteXmlaRequestSerializer.cs">
+      <Link>Olap\Xmla\DataSource\Remote\IRemoteXmlaRequestSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\IRemoteXmlaResponseSerializer.cs">
+      <Link>Olap\Xmla\DataSource\Remote\IRemoteXmlaResponseSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonRemoteXmlaRequestSerializer.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonRemoteXmlaRequestSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonRemoteXmlaResponseSerializer.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonRemoteXmlaResponseSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\ArrayJsonSerializer.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\ArrayJsonSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\AxisJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\AxisJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\AxisMemberJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\AxisMemberJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\CatalogJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\CatalogJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\CellJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\CellJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\CubeJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\CubeJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\DimensionJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\DimensionJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\HierarchyJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\HierarchyJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\IJsonTypeSerializer.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\IJsonTypeSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\JsonSerializerUtils.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\JsonSerializerUtils.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\JsonTypeSeriazlierBase.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\JsonTypeSeriazlierBase.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\KpiJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\KpiJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\LevelJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\LevelJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupDimensionJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupDimensionJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureGroupJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\MeasureJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\MemberJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\MemberJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\RemoteXmlaRequestJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\RemoteXmlaRequestJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\ResultJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\ResultJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\JsonSerializers\TupleJsonTypeSeriazlier.cs">
+      <Link>Olap\Xmla\DataSource\Remote\JsonSerializers\TupleJsonTypeSeriazlier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\RemoteXmlaDataProvder.cs">
+      <Link>Olap\Xmla\DataSource\Remote\RemoteXmlaDataProvder.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\RemoteXmlaRequest.cs">
+      <Link>Olap\Xmla\DataSource\Remote\RemoteXmlaRequest.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\Remote\RemoteXmlaRequestType.cs">
+      <Link>Olap\Xmla\DataSource\Remote\RemoteXmlaRequestType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\..\XPlatform\2017.1\Source\Olap\Xmla\DataSource\XmlaConnection.cs">
+      <Link>Olap\Xmla\DataSource\XmlaConnection.cs</Link>
+    </Compile>
+    <Compile Include="AssemblyVersion.cs" />
+    <Compile Include="Barcode\BarcodeEnums.cs" />
+    <Compile Include="Barcode\BarcodeEvents.cs" />
+    <Compile Include="Barcode\BarcodeExtensions.cs" />
+    <Compile Include="Barcode\Generated\**" />
+    <Compile Include="Barcode\QRCodeBarcode.cs" />
+    <Compile Include="Barcode\QRCodeBarcodeRenderer.cs" />
+    <Compile Include="Barcode\XamBarcode.cs" />
+    <Compile Include="Barcode\XamBarcodeModel.cs" />
+    <Compile Include="BulletGraph\BulletGraph.cs" />
+    <Compile Include="BulletGraph\BulletGraphClientEvents.cs" />
+    <Compile Include="CategoryChart\CategoryChart.cs" />
+    <Compile Include="CategoryChart\CategoryChartEnums.cs" />
+    <Compile Include="CategoryChart\CategoryChartModel.cs" />
+    <Compile Include="CategoryChart\CategoryChartRenderer.cs" />
+    <Compile Include="CategoryChart\Generated\**" />
+    <Compile Include="CategoryChart\CategoryChartExtensions.cs" />
+    <Compile Include="Chart\Brush\Brush.cs" />
+    <Compile Include="Chart\Brush\BrushModel.cs" />
+    <Compile Include="Chart\Brush\BrushType.cs" />
+    <Compile Include="Chart\Brush\ColorStop.cs" />
+    <Compile Include="Chart\Brush\ColorStopModel.cs" />
+    <Compile Include="Chart\Brush\ColorStopsBuilder.cs" />
+    <Compile Include="Chart\CategorySeriesMarkerCollisionAvoidance.cs" />
+    <Compile Include="Chart\ChartHitTestMode.cs" />
+    <Compile Include="Chart\ConsolidatedItemHitTestBehavior.cs" />
+    <Compile Include="Chart\ConsolidatedItemsPosition.cs" />
+    <Compile Include="Chart\LegendBase.cs" />
+    <Compile Include="Chart\LegendBaseModel.cs" />
+    <Compile Include="Chart\SeriesHitTestMode.cs" />
+    <Compile Include="Chart\SliceSelectionMode.cs" />
+    <Compile Include="Chart\ViewerSurfaceUsage.cs" />
+    <Compile Include="Chart\Generated\**" />
+    <Compile Include="Combo\ComboClientEvents.cs" />
+    <Compile Include="Combo\ComboDataSourceActionAttribute.cs" />
+    <Compile Include="Combo\ComboEnums.cs" />
+    <Compile Include="Combo\ComboExtensions.cs" />
+    <Compile Include="Combo\ComboGrouping.cs" />
+    <Compile Include="Combo\ComboGroupingWrapper.cs" />
+    <Compile Include="Combo\ComboInitialSelectedItemsSettingsBuilder.cs" />
+    <Compile Include="Combo\ComboJsonResult.cs" />
+    <Compile Include="Combo\ComboLoadOnDemandSettings.cs" />
+    <Compile Include="Combo\ComboLoadOnDemandSettingsWrapper.cs" />
+    <Compile Include="Combo\ComboModel.cs" />
+    <Compile Include="Combo\ComboMultiSelectionSettings.cs" />
+    <Compile Include="Combo\ComboMultiSelectionSettingsBuilder.cs" />
+    <Compile Include="Combo\ComboMultiSelectionSettingsWrapper.cs" />
+    <Compile Include="Combo\ComboRenderer.cs" />
+    <Compile Include="Combo\ComboWrapper.cs" />
+    <Compile Include="Combo\ComboInitialSelectedItemsSettings.cs" />
+    <Compile Include="Combo\ComboInitialSelectedItemsSettingsWrapper.cs" />
+    <Compile Include="Editors\Base\BaseEditorModel.cs" />
+    <Compile Include="Editors\Base\BaseEditorRenderer.cs" />
+    <Compile Include="Editors\Base\BaseEditorWrapper.cs" />
+    <Compile Include="Editors\CheckBoxEditorModel.cs" />
+    <Compile Include="Editors\CheckboxEditorWrapper.cs" />
+    <Compile Include="Editors\DatePickerOptionsModel.cs" />
+    <Compile Include="Editors\DatePickerOptionsWrapper.cs" />
+    <Compile Include="Editors\EditorLocaleOptions.cs" />
+    <Compile Include="Editors\EditorLocaleOptionsWrapper.cs" />
+    <Compile Include="Framework\BrushJsonModel.cs" />
+    <Compile Include="Grid\BaseGridWrapper.cs" />
+    <Compile Include="Grid\ColumnMoving\BaseGridColumnMovingWrapper.cs" />
+    <Compile Include="Grid\Filtering\BaseGridFilteringWrapper.cs" />
+    <Compile Include="Grid\Filtering\ColumnFilteringLabels.cs" />
+    <Compile Include="Grid\Filtering\ColumnFilteringLabelsBuilder.cs" />
+    <Compile Include="Grid\Filtering\DefaultFilterExpression.cs" />
+    <Compile Include="Grid\Filtering\DefaultFilterExpressionBuilder.cs" />
+    <Compile Include="Grid\Filtering\DefaultFilterExpressionWrapper.cs" />
+    <Compile Include="Grid\Filtering\FilteringCustomCondition.cs" />
+    <Compile Include="Grid\Filtering\FilteringCustomConditions.cs" />
+    <Compile Include="Grid\Filtering\FilteringCustomConditionsWrapper.cs" />
+    <Compile Include="Grid\Filtering\FilteringCustomConditionWrapper.cs" />
+    <Compile Include="Grid\GridWrapper.cs" />
+    <Compile Include="Grid\HierarchicalGridClientEvents.cs" />
+    <Compile Include="Grid\AppendRowsOnDemand\GridAppendRowsOnDemand.cs" />
+    <Compile Include="Grid\AppendRowsOnDemand\GridAppendRowsOnDemandClientEvents.cs" />
+    <Compile Include="Grid\AppendRowsOnDemand\GridAppendRowsOnDemandWrapper.cs" />
+    <Compile Include="Grid\MultiColumnHeaders\GridMultiColumnHeadersClientEvents.cs" />
+    <Compile Include="Grid\MultiColumnHeaders\GroupOptions\GroupOptionsBuilder.cs" />
+    <Compile Include="Grid\MultiColumnHeaders\GroupOptions\GroupOptionsWrapper.cs" />
+    <Compile Include="Grid\MultiColumnHeaders\GroupOptions\GroupOptionsModel.cs" />
+    <Compile Include="Grid\Paging\BaseGridPagingWrapper.cs" />
+    <Compile Include="Grid\Resizing\BaseGridResizingWrapper.cs" />
+    <Compile Include="Grid\RowSelectors\BaseGridRowSelectorsWrapper.cs" />
+    <Compile Include="Grid\ScrollSettings.cs" />
+    <Compile Include="Grid\ScrollSettingsWrapper.cs" />
+    <Compile Include="Grid\Selection\BaseGridSelectionWrapper.cs" />
+    <Compile Include="Grid\Sorting\BaseGridSortingWrapper.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingCheckBoxEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Updating\BaseGridUpdatingWrapper.cs" />
+    <Compile Include="Grid\Updating\RowEditDialogOptions.cs" />
+    <Compile Include="Grid\Updating\RowEditDialogOptionsWrapper.cs" />
+    <Compile Include="LinearGauge\LinearGaugeClientEvents.cs" />
+    <Compile Include="LinearGauge\LinearGaugeExtensions.cs" />
+    <Compile Include="LinearGauge\LinearGaugeRenderer.cs" />
+    <Compile Include="LinearGraph\LinearGraphEnums.cs" />
+    <Compile Include="BulletGraph\BulletGraphExtensions.cs" />
+    <Compile Include="BulletGraph\BulletGraphModel.cs" />
+    <Compile Include="LinearGauge\LinearGaugeModel.cs" />
+    <Compile Include="LinearGauge\LinearGauge.cs" />
+    <Compile Include="LinearGraph\LinearGraphRange.cs" />
+    <Compile Include="LinearGraph\LinearGraphRangeModel.cs" />
+    <Compile Include="LinearGraph\LinearGraphRangesBuilder.cs" />
+    <Compile Include="BulletGraph\BulletGraphRenderer.cs" />
+    <Compile Include="Chart\AnchoredCategorySeries.cs" />
+    <Compile Include="Chart\AnchoredRadialSeries.cs" />
+    <Compile Include="Chart\AxesBuilder.cs" />
+    <Compile Include="Chart\Axis.cs" />
+    <Compile Include="Chart\AxisModel.cs" />
+    <Compile Include="Chart\BubbleSeries.cs" />
+    <Compile Include="Chart\BubbleSeriesModel.cs" />
+    <Compile Include="Chart\CanvasRectModel.cs" />
+    <Compile Include="Chart\Stacked100AreaSeriesModel.cs" />
+    <Compile Include="Chart\Stacked100BarSeriesModel.cs" />
+    <Compile Include="Chart\Stacked100ColumnSeriesModel.cs" />
+    <Compile Include="Chart\Stacked100LineSeriesModel.cs" />
+    <Compile Include="Chart\Stacked100SplineAreaSeriesModel.cs" />
+    <Compile Include="Chart\Stacked100SplineSeriesModel.cs" />
+    <Compile Include="Chart\StackedAreaSeries.cs" />
+    <Compile Include="Chart\StackedBarSeries.cs" />
+    <Compile Include="Chart\StackedColumnSeries.cs" />
+    <Compile Include="Chart\StackedFragmentSeriesBuilder.cs" />
+    <Compile Include="Chart\StackedLineSeries.cs" />
+    <Compile Include="Chart\StackedSeriesBase.cs" />
+    <Compile Include="Chart\StackedSeriesBaseModel.cs" />
+    <Compile Include="Chart\CategoryXAxisModel.cs" />
+    <Compile Include="Chart\ChartExtensions.cs" />
+    <Compile Include="Chart\DataChart.cs" />
+    <Compile Include="Chart\DataChartEnums.cs" />
+    <Compile Include="Chart\DataChartModel.cs" />
+    <Compile Include="Chart\DataChartRenderer.cs" />
+    <Compile Include="Chart\FillScale\CustomPaletteBrushScale.cs" />
+    <Compile Include="Chart\FillScale\CustomPaletteBrushScaleModel.cs" />
+    <Compile Include="Chart\FillScale\FillScale.cs" />
+    <Compile Include="Chart\FillScale\FillScaleBaseModel.cs" />
+    <Compile Include="Chart\FillScale\FillScaleBuilder.cs" />
+    <Compile Include="Chart\FillScale\ValueBrushScale.cs" />
+    <Compile Include="Chart\FillScale\ValueBrushScaleModel.cs" />
+    <Compile Include="Chart\FinancialSeries.cs" />
+    <Compile Include="Chart\Legend.cs" />
+    <Compile Include="Chart\LegendClientEvents.cs" />
+    <Compile Include="Chart\LegendModel.cs" />
+    <Compile Include="Chart\MarkerSeries.cs" />
+    <Compile Include="Chart\MarkerSeriesModel.cs" />
+    <Compile Include="Chart\NumericYAxisModel.cs" />
+    <Compile Include="Chart\PieChart.cs" />
+    <Compile Include="Chart\PieChartBase.cs" />
+    <Compile Include="Chart\PieChartBaseModel.cs" />
+    <Compile Include="Chart\PieChartModel.cs" />
+    <Compile Include="Chart\PieChartRenderer.cs" />
+    <Compile Include="Chart\PointModel.cs" />
+    <Compile Include="Chart\PolarBase.cs" />
+    <Compile Include="Chart\RangeCategorySeries.cs" />
+    <Compile Include="Chart\ScatterBase.cs" />
+    <Compile Include="Chart\Series.cs" />
+    <Compile Include="Chart\SeriesBuilder.cs" />
+    <Compile Include="Chart\SeriesModel.cs" />
+    <Compile Include="Chart\SeriesViewer.cs" />
+    <Compile Include="Chart\SeriesViewerModel.cs" />
+    <Compile Include="Chart\SizeScale\SizeScale.cs" />
+    <Compile Include="Chart\SizeScale\SizeScaleModel.cs" />
+    <Compile Include="Chart\StackedFragmentSeries.cs" />
+    <Compile Include="Chart\StackedFragmentSeriesModel.cs" />
+    <Compile Include="Chart\StackedSplineAreaSeries.cs" />
+    <Compile Include="Chart\StackedSplineSeries.cs" />
+    <Compile Include="Dialog\DialogClientEvents.cs" />
+    <Compile Include="Dialog\DialogEnums.cs" />
+    <Compile Include="Dialog\DialogExtensions.cs" />
+    <Compile Include="Dialog\DialogModel.cs" />
+    <Compile Include="Dialog\DialogRenderer.cs" />
+    <Compile Include="Dialog\DialogWrapper.cs" />
+    <Compile Include="DoughnutChart\DoughnutChart.cs" />
+    <Compile Include="DoughnutChart\DoughnutChartClientEvents.cs" />
+    <Compile Include="DoughnutChart\DoughnutChartExtensions.cs" />
+    <Compile Include="DoughnutChart\DoughnutChartModel.cs" />
+    <Compile Include="DoughnutChart\DoughnutChartRenderer.cs" />
+    <Compile Include="DoughnutChart\Generated\**" />
+    <Compile Include="DoughnutChart\HierarchicalRingSeries.cs" />
+    <Compile Include="DoughnutChart\HierarchicalRingSeriesModel.cs" />
+    <Compile Include="DoughnutChart\RingSeries.cs" />
+    <Compile Include="DoughnutChart\RingSeriesBase.cs" />
+    <Compile Include="DoughnutChart\RingSeriesBaseModel.cs" />
+    <Compile Include="DoughnutChart\RingSeriesBuilder.cs" />
+    <Compile Include="DoughnutChart\RingSeriesModel.cs" />
+    <Compile Include="Editors\EditorClientEvents.cs" />
+    <Compile Include="Editors\CurrencyEditorModel.cs" />
+    <Compile Include="Editors\CurrencyEditorWrapper.cs" />
+    <Compile Include="Editors\DatePickerModel.cs" />
+    <Compile Include="Editors\DatePickerWrapper.cs" />
+    <Compile Include="Editors\DateTimeEditorModel.cs" />
+    <Compile Include="Editors\DateTimeEditorWrapper.cs" />
+    <Compile Include="Editors\EditorEnums.cs" />
+    <Compile Include="Editors\EditorExtensions.cs" />
+    <Compile Include="Editors\EditorModelHelper.cs" />
+    <Compile Include="Editors\EditorRenderer.cs" />
+    <Compile Include="Editors\IEditorModel.cs" />
+    <Compile Include="Editors\INumericEditorModel.cs" />
+    <Compile Include="Editors\MaskEditorModel.cs" />
+    <Compile Include="Editors\MaskEditorWrapper.cs" />
+    <Compile Include="Editors\NumericEditorModel.cs" />
+    <Compile Include="Editors\NumericEditorWrapper.cs" />
+    <Compile Include="Editors\PercentEditorModel.cs" />
+    <Compile Include="Editors\PercentEditorWrapper.cs" />
+    <Compile Include="Editors\TextEditorModel.cs" />
+    <Compile Include="Editors\TextEditorWrapper.cs" />
+    <Compile Include="Framework\ChartModelBase.cs" />
+    <Compile Include="Framework\DataSourceActionAttribute.cs" />
+    <Compile Include="Framework\Enumerations.cs" />
+    <Compile Include="Framework\ModelWidgetBase.cs" />
+    <Compile Include="Framework\IModel.cs" />
+    <Compile Include="Framework\JsonModel.cs" />
+    <Compile Include="Framework\ModelBase.cs" />
+    <Compile Include="Framework\RendererBase.cs" />
+    <Compile Include="FunnelChart\FunnelChart.cs" />
+    <Compile Include="FunnelChart\FunnelChartClientEvents.cs" />
+    <Compile Include="FunnelChart\FunnelChartEnums.cs" />
+    <Compile Include="FunnelChart\FunnelChartExtensions.cs" />
+    <Compile Include="FunnelChart\FunnelChartModel.cs" />
+    <Compile Include="FunnelChart\FunnelChartRenderer.cs" />
+    <Compile Include="FunnelChart\Generated\**" />
+    <Compile Include="Gauge\RadialGaugeExtensions.cs" />
+    <Compile Include="Gauge\RadialGauge.cs" />
+    <Compile Include="Gauge\RadialGaugeClientEvents.cs" />
+    <Compile Include="Gauge\RadialGaugeEnums.cs" />
+    <Compile Include="Gauge\RadialGaugeModel.cs" />
+    <Compile Include="Gauge\RadialGaugeRenderer.cs" />
+    <Compile Include="Gauge\Generated\**" />
+    <Compile Include="Gauge\Range.cs" />
+    <Compile Include="Gauge\RangeModel.cs" />
+    <Compile Include="Gauge\RangesBuilder.cs" />
+    <Compile Include="Grid\CellMerging\GridCellMergingClientEvents.cs" />
+    <Compile Include="Grid\ColumnFixing\ColumnFixingClientEvents.cs" />
+    <Compile Include="Grid\ColumnFixing\ColumnFixingSetting.cs" />
+    <Compile Include="Grid\ColumnFixing\ColumnFixingSettingBuilder.cs" />
+    <Compile Include="Grid\ColumnFixing\ColumnFixingSettingWrapper.cs" />
+    <Compile Include="Grid\ColumnFixing\GridColumnFixing.cs" />
+    <Compile Include="Grid\ColumnFixing\GridColumnFixingWrapper.cs" />
+    <Compile Include="Grid\ColumnMoving\ColumnMovingSetting.cs" />
+    <Compile Include="Grid\ColumnMoving\ColumnMovingSettingBuilder.cs" />
+    <Compile Include="Grid\ColumnMoving\ColumnMovingSettingWrapper.cs" />
+    <Compile Include="Grid\ColumnMoving\GridColumnMoving.cs" />
+    <Compile Include="Grid\ColumnMoving\GridColumnMovingClientEvents.cs" />
+    <Compile Include="Grid\ColumnMoving\GridColumnMovingWrapper.cs" />
+    <Compile Include="Grid\Filtering\GridFilteringClientEvents.cs" />
+    <Compile Include="Grid\GridClientEvents.cs" />
+    <Compile Include="Grid\GroupBy\GridGroupByClientEvents.cs" />
+    <Compile Include="Grid\Hiding\GridHidingClientEvents.cs" />
+    <Compile Include="Grid\MultiColumnHeaders\GridMultiColumnHeaders.cs" />
+    <Compile Include="Grid\MultiColumnHeaders\GridMultiColumnHeadersWrapper.cs" />
+    <Compile Include="Grid\ColumnSetting.cs" />
+    <Compile Include="Grid\Expression.cs" />
+    <Compile Include="Grid\Filtering\ColumnFilteringSetting.cs" />
+    <Compile Include="Grid\Filtering\ColumnFilteringSettingBuilder.cs" />
+    <Compile Include="Grid\Filtering\ColumnFilteringSettingWrapper.cs" />
+    <Compile Include="Grid\Filtering\FilterExpression.cs" />
+    <Compile Include="Grid\Filtering\FilteringExtensions.cs" />
+    <Compile Include="Grid\Filtering\GridFiltering.cs" />
+    <Compile Include="Grid\Filtering\GridFilteringWrapper.cs" />
+    <Compile Include="Grid\GridColumn.cs" />
+    <Compile Include="Grid\GridColumnBuilder.cs" />
+    <Compile Include="Grid\GridColumnLayout.cs" />
+    <Compile Include="Grid\GridColumnLayoutBuilder.cs" />
+    <Compile Include="Grid\GridColumnLayoutModel.cs" />
+    <Compile Include="Grid\GridColumnWrapper.cs" />
+    <Compile Include="Grid\GridDataSourceActionAttribute.cs" />
+    <Compile Include="Grid\GridEnums.cs" />
+    <Compile Include="Grid\GridExtensions.cs" />
+    <Compile Include="Grid\GridFeature.cs" />
+    <Compile Include="Grid\GridFeatureBuilder.cs" />
+    <Compile Include="Grid\GridInheritableFeature.cs" />
+    <Compile Include="Grid\GridModel.cs" />
+    <Compile Include="Grid\GridRenderer.cs" />
+    <Compile Include="Grid\GroupBy\GridGroupBy.cs" />
+    <Compile Include="Grid\GroupBy\GridGroupByWrapper.cs" />
+    <Compile Include="Grid\GroupBy\GroupByColumnSetting.cs" />
+    <Compile Include="Grid\GroupBy\GroupByColumnSettingBuilder.cs" />
+    <Compile Include="Grid\GroupBy\GroupByColumnSettingWrapper.cs" />
+    <Compile Include="Grid\GroupBy\GroupBySummariesBuilder.cs" />
+    <Compile Include="Grid\GroupBy\GroupBySummary.cs" />
+    <Compile Include="Grid\GroupBy\GroupBySummarySettings.cs" />
+    <Compile Include="Grid\GroupBy\GroupBySummaryWrapper.cs" />
+    <Compile Include="Grid\GroupBy\GroupByGroupSummaries.cs" />
+    <Compile Include="Grid\GroupBy\GroupByGroupSummariesBuilder.cs" />
+    <Compile Include="Grid\GroupBy\GroupByGroupSummary.cs" />
+    <Compile Include="Grid\GroupBy\GroupByGroupSummaryWrapper.cs" />
+    <Compile Include="Grid\Hiding\ColumnHidingSetting.cs" />
+    <Compile Include="Grid\Hiding\ColumnHidingSettingBuilder.cs" />
+    <Compile Include="Grid\Hiding\ColumnHidingSettingWrapper.cs" />
+    <Compile Include="Grid\Hiding\GridHiding.cs" />
+    <Compile Include="Grid\Hiding\GridHidingWrapper.cs" />
+    <Compile Include="Grid\IGridColumnLayoutModel.cs" />
+    <Compile Include="Grid\IGridModel.cs" />
+    <Compile Include="Grid\IRecordCountProvider.cs" />
+    <Compile Include="Grid\CellMerging\GridCellMerging.cs" />
+    <Compile Include="Grid\CellMerging\GridCellMergingWrapper.cs" />
+    <Compile Include="Grid\Paging\GridPaging.cs" />
+    <Compile Include="Grid\Paging\GridPagingClientEvents.cs" />
+    <Compile Include="Grid\Paging\GridPagingWrapper.cs" />
+    <Compile Include="Grid\Paging\PagingExtensions.cs" />
+    <Compile Include="Grid\Resizing\ColumnResizingSetting.cs" />
+    <Compile Include="Grid\Resizing\ColumnResizingSettingBuilder.cs" />
+    <Compile Include="Grid\Resizing\ColumnResizingSettingWrapper.cs" />
+    <Compile Include="Grid\Resizing\GridResizing.cs" />
+    <Compile Include="Grid\Resizing\GridResizingClientEvents.cs" />
+    <Compile Include="Grid\Resizing\GridResizingWrapper.cs" />
+    <Compile Include="Grid\Responsive\ColumnWidths.cs" />
+    <Compile Include="Grid\Responsive\ColumnWidthsWrapper.cs" />
+    <Compile Include="Grid\Responsive\GridResponsive.cs" />
+    <Compile Include="Grid\Responsive\GridResponsiveClientEvents.cs" />
+    <Compile Include="Grid\Responsive\GridResponsiveWrapper.cs" />
+    <Compile Include="Grid\Responsive\ResponsiveColumnConfiguration.cs" />
+    <Compile Include="Grid\Responsive\ResponsiveColumnConfigurationWrapper.cs" />
+    <Compile Include="Grid\Responsive\ResponsiveColumnSetting.cs" />
+    <Compile Include="Grid\Responsive\ResponsiveColumnSettingBuilder.cs" />
+    <Compile Include="Grid\Responsive\ResponsiveColumnSettingWrapper.cs" />
+    <Compile Include="Grid\Responsive\ResponsiveMode.cs" />
+    <Compile Include="Grid\Responsive\ResponsiveModeWrapper.cs" />
+    <Compile Include="Grid\Responsive\ResponsiveSetting.cs" />
+    <Compile Include="Grid\Responsive\ResponsiveSettingWrapper.cs" />
+    <Compile Include="Grid\RestSetting.cs" />
+    <Compile Include="Grid\RestSettingBuilder.cs" />
+    <Compile Include="Grid\RestSettingWrapper.cs" />
+    <Compile Include="Grid\RestVerbSetting.cs" />
+    <Compile Include="Grid\RestVerbSettingBuilder.cs" />
+    <Compile Include="Grid\RestVerbSettingWrapper.cs" />
+    <Compile Include="Grid\RowSelectors\GridRowSelectors.cs" />
+    <Compile Include="Grid\RowSelectors\GridRowSelectorsClientEvents.cs" />
+    <Compile Include="Grid\RowSelectors\GridRowSelectorsWrapper.cs" />
+    <Compile Include="Grid\Selection\GridSelection.cs" />
+    <Compile Include="Grid\Selection\GridSelectionClientEvents.cs" />
+    <Compile Include="Grid\Selection\GridSelectionWrapper.cs" />
+    <Compile Include="Grid\Sorting\ColumnSortingSetting.cs" />
+    <Compile Include="Grid\Sorting\ColumnSortingSettingBuilder.cs" />
+    <Compile Include="Grid\Sorting\ColumnSortingSettingWrapper.cs" />
+    <Compile Include="Grid\Sorting\GridSorting.cs" />
+    <Compile Include="Grid\Sorting\GridSortingClientEvents.cs" />
+    <Compile Include="Grid\Sorting\GridSortingWrapper.cs" />
+    <Compile Include="Grid\Sorting\SortExpression.cs" />
+    <Compile Include="Grid\Sorting\SortingExtensions.cs" />
+    <Compile Include="Grid\Summaries\ColumnSummariesSetting.cs" />
+    <Compile Include="Grid\Summaries\ColumnSummariesSettingBuilder.cs" />
+    <Compile Include="Grid\Summaries\ColumnSummariesSettingWrapper.cs" />
+    <Compile Include="Grid\Summaries\GridSummaries.cs" />
+    <Compile Include="Grid\Summaries\GridSummariesClientEvents.cs" />
+    <Compile Include="Grid\Summaries\GridSummariesWrapper.cs" />
+    <Compile Include="Grid\Summaries\SummaryOperand.cs" />
+    <Compile Include="Grid\Summaries\SummaryOperandBuilder.cs" />
+    <Compile Include="Grid\Summaries\SummaryOperandWrapper.cs" />
+    <Compile Include="Grid\SummaryUtils.cs" />
+    <Compile Include="Grid\Tooltips\ColumnTooltipsSetting.cs" />
+    <Compile Include="Grid\Tooltips\ColumnTooltipsSettingBuilder.cs" />
+    <Compile Include="Grid\Tooltips\ColumnTooltipsSettingWrapper.cs" />
+    <Compile Include="Grid\Tooltips\GridTooltips.cs" />
+    <Compile Include="Grid\Tooltips\GridTooltipsClientEvents.cs" />
+    <Compile Include="Grid\Tooltips\GridTooltipsWrapper.cs" />
+    <Compile Include="Grid\UnboundColumn.cs" />
+    <Compile Include="Grid\UnboundColumnWrapper.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingComboEditorOptions.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingComboEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingDateEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingMaskEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingNumericEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingRatingEditorOptions.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingRatingEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingSetting.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingSettingBuilder.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingSettingWrapper.cs" />
+    <Compile Include="Grid\Updating\ColumnUpdatingTextEditorOptionsWrapper.cs" />
+    <Compile Include="Grid\Updating\GridUpdating.cs" />
+    <Compile Include="Grid\Updating\GridUpdatingClientEvents.cs" />
+    <Compile Include="Grid\Updating\GridUpdatingWrapper.cs" />
+    <Compile Include="Grid\Updating\Transaction.cs" />
+    <Compile Include="Grid\WrappedGridResponse.cs" />
+    <Compile Include="HtmlEditor\CustomToolbarBuilder.cs" />
+    <Compile Include="HtmlEditor\CustomToolbarModel.cs" />
+    <Compile Include="HtmlEditor\CustomToolbarWrapper.cs" />
+    <Compile Include="HtmlEditor\HtmlEditorClientEvents.cs" />
+    <Compile Include="HtmlEditor\HtmlEditorEnums.cs" />
+    <Compile Include="HtmlEditor\HtmlEditorExtensions.cs" />
+    <Compile Include="HtmlEditor\HtmlEditorFontFormats.cs" />
+    <Compile Include="HtmlEditor\HtmlEditorFontNames.cs" />
+    <Compile Include="HtmlEditor\HtmlEditorFontSizes.cs" />
+    <Compile Include="HtmlEditor\HtmlEditorModel.cs" />
+    <Compile Include="HtmlEditor\HtmlEditorRenderer.cs" />
+    <Compile Include="HtmlEditor\HtmlEditorWrapper.cs" />
+    <Compile Include="HtmlEditor\ICustomProperty.cs" />
+    <Compile Include="HtmlEditor\IToolbarItem.cs" />
+    <Compile Include="HtmlEditor\IToolbarModel.cs" />
+    <Compile Include="HtmlEditor\ToolbarBuilder.cs" />
+    <Compile Include="HtmlEditor\ToolbarCopyPasteModel.cs" />
+    <Compile Include="HtmlEditor\ToolbarCopyPasteWrapper.cs" />
+    <Compile Include="HtmlEditor\ToolbarCustomItemBuilder.cs" />
+    <Compile Include="HtmlEditor\ToolbarCustomItemModel.cs" />
+    <Compile Include="HtmlEditor\ToolbarCustomItemPropertiesBuilder.cs" />
+    <Compile Include="HtmlEditor\ToolbarCustomItemPropertiesModel.cs" />
+    <Compile Include="HtmlEditor\ToolbarCustomItemPropertiesWrapper.cs" />
+    <Compile Include="HtmlEditor\ToolbarCustomItemWrapper.cs" />
+    <Compile Include="HtmlEditor\ToolbarFormattingModel.cs" />
+    <Compile Include="HtmlEditor\ToolbarFormattingWrapper.cs" />
+    <Compile Include="HtmlEditor\ToolbarInsertObjectModel.cs" />
+    <Compile Include="HtmlEditor\ToolbarInsertObjectWrapper.cs" />
+    <Compile Include="HtmlEditor\ToolbarTextModel.cs" />
+    <Compile Include="HtmlEditor\ToolbarTextWrapper.cs" />
+    <Compile Include="HtmlHelperExtensions.cs" />
+    <Compile Include="InfragisticsSuite.cs" />
+    <Compile Include="LayoutManager\BorderLayoutModel.cs" />
+    <Compile Include="LayoutManager\BorderLayoutWrapper.cs" />
+    <Compile Include="LayoutManager\LayoutManagerClientEvents.cs" />
+    <Compile Include="LayoutManager\LayoutManagerExtensions.cs" />
+    <Compile Include="LayoutManager\LayoutManagerModel.cs" />
+    <Compile Include="LayoutManager\LayoutManagerRenderer.cs" />
+    <Compile Include="LayoutManager\LayoutManagerWrapper.cs" />
+    <Compile Include="Loader\LoaderExtensions.cs" />
+    <Compile Include="Loader\LoaderModel.cs" />
+    <Compile Include="Loader\LoaderRenderer.cs" />
+    <Compile Include="Loader\LoaderWrapper.cs" />
+    <Compile Include="Map\BackgroundContent.cs" />
+    <Compile Include="Map\BackgroundContentBuilder.cs" />
+    <Compile Include="Map\BackgroundContentModel.cs" />
+    <Compile Include="Map\ColorScale\ColorScale.cs" />
+    <Compile Include="Map\ColorScale\ColorScaleBaseModel.cs" />
+    <Compile Include="Map\ColorScale\ColorScaleBuilder.cs" />
+    <Compile Include="Map\ColorScale\CustomPalette.cs" />
+    <Compile Include="Map\ColorScale\CustomPaletteModel.cs" />
+    <Compile Include="Map\Generated\**" />
+    <Compile Include="Map\Imagery\BingMaps.cs" />
+    <Compile Include="Map\Imagery\BingMapsModel.cs" />
+    <Compile Include="Map\Imagery\CloudMadeMaps.cs" />
+    <Compile Include="Map\Imagery\CloudMadeMapsModel.cs" />
+    <Compile Include="Map\Imagery\OpenStreetMaps.cs" />
+    <Compile Include="Map\Imagery\OpenStreetMapsModel.cs" />
+    <Compile Include="Map\Map.cs" />
+    <Compile Include="Map\MapEnums.cs" />
+    <Compile Include="Map\MapExtensions.cs" />
+    <Compile Include="Map\MapModel.cs" />
+    <Compile Include="Map\MapRenderer.cs" />
+    <Compile Include="Map\MapSeriesBuilder.cs" />
+    <Compile Include="Map\Series\GeographicContourLineSeries.cs" />
+    <Compile Include="Map\Series\GeographicContourLineSeriesModel.cs" />
+    <Compile Include="Map\Series\GeographicScatterAreaSeries.cs" />
+    <Compile Include="Map\Series\GeographicScatterAreaSeriesModel.cs" />
+    <Compile Include="Map\Series\GeographicShapeSeriesBase.cs" />
+    <Compile Include="Map\Series\GeographicShapeSeriesBaseModel.cs" />
+    <Compile Include="Map\Series\GeographicSymbolSeries.cs" />
+    <Compile Include="Map\Series\GeographicSymbolSeriesModel.cs" />
+    <Compile Include="Map\Series\GeographicXYTriangulatingSeries.cs" />
+    <Compile Include="Map\Series\GeographicXYTriangulatingSeriesModel.cs" />
+    <Compile Include="Map\ValueResolver\ContourValueResolver.cs" />
+    <Compile Include="Map\ValueResolver\ContourValueResolverModel.cs" />
+    <Compile Include="Map\ValueResolver\ContourValueResolverBuilder.cs" />
+    <Compile Include="Map\ValueResolver\LinearContourValueResolver.cs" />
+    <Compile Include="Map\ValueResolver\LinearContourValueResolverModel.cs" />
+    <Compile Include="Notifier\NotifierClientEvents.cs" />
+    <Compile Include="Notifier\NotifierEnums.cs" />
+    <Compile Include="Notifier\NotifierExtensions.cs" />
+    <Compile Include="Notifier\NotifierModel.cs" />
+    <Compile Include="Notifier\NotifierRenderer.cs" />
+    <Compile Include="Notifier\NotifierWrappers.cs" />
+    <Compile Include="Olap\XmlaDataSourceActionAttribute.cs" />
+    <Compile Include="Olap\XmlaDataSourceModel.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\DataSourceOptions.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\DataSourceOptionsWrapper.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\FlatDataOptions.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\FlatDataOptionsWrapper.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\CubeMetadata.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\CubeMetadataWrapper.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\DimensionMetadata.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\DimensionMetadataBuilder.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\DimensionMetadataWrapper.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\FlatDataSourceMetadata.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\FlatDataSourceMetadataWrapper.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\HierarchyMetadata.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\HierarchyMetadataBuilder.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\HierarchyMetadataWrapper.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\LevelMetadata.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\LevelMetadataBuilder.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\LevelMetadataWrapper.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\MeasureMetadata.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\MeasureMetadataBuilder.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\MeasureMetadataWrapper.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\MeasuresDimensionMetadata.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\FlatDataOptions\Metadata\MeasuresDimensionMetadataWrapper.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\XmlaOptions\MdxSettings.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\XmlaOptions\MdxSettingsWrapper.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\XmlaOptions\XmlaOptions.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\XmlaOptions\XmlaOptionsWrapper.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\XmlaOptions\XmlaRequestOptions.cs" />
+    <Compile Include="PivotGrid\DataSourceOptions\XmlaOptions\XmlaRequestOptionsWrapper.cs" />
+    <Compile Include="PivotGrid\OlapDataSource\OlapDataSourceExtensions.cs" />
+    <Compile Include="PivotGrid\OlapDataSource\OlapDataSourceModel.cs" />
+    <Compile Include="PivotGrid\OlapDataSource\OlapDataSourceRenderer.cs" />
+    <Compile Include="PivotGrid\OlapDataSource\OlapDataSourceWrapper.cs" />
+    <Compile Include="PivotGrid\PivotDataSelector\PivotDataSelectorClientEvents.cs" />
+    <Compile Include="PivotGrid\PivotDataSelector\PivotDataSelectorExtensions.cs" />
+    <Compile Include="PivotGrid\PivotDataSelector\PivotDataSelectorModel.cs" />
+    <Compile Include="PivotGrid\PivotDataSelector\PivotDataSelectorRenderer.cs" />
+    <Compile Include="PivotGrid\PivotDataSelector\PivotDataSelectorWrapper.cs" />
+    <Compile Include="PivotGrid\PivotDataSelector\PivotDragAndDropSettings.cs" />
+    <Compile Include="PivotGrid\PivotDataSelector\PivotDragAndDropSettingsWrapper.cs" />
+    <Compile Include="PivotGrid\PivotGrid\GridOptions.cs" />
+    <Compile Include="PivotGrid\PivotGrid\GridOptionsFeatureBuilder.cs" />
+    <Compile Include="PivotGrid\PivotGrid\GridOptionsWrapper.cs" />
+    <Compile Include="PivotGrid\PivotGrid\LevelSortDirection.cs" />
+    <Compile Include="PivotGrid\PivotGrid\LevelSortDirectionBuilder.cs" />
+    <Compile Include="PivotGrid\PivotGrid\LevelSortDirectionWrapper.cs" />
+    <Compile Include="PivotGrid\PivotGrid\PivotGridClientEvents.cs" />
+    <Compile Include="PivotGrid\PivotGrid\PivotGridEnums.cs" />
+    <Compile Include="PivotGrid\PivotGrid\PivotGridExtensions.cs" />
+    <Compile Include="PivotGrid\PivotGrid\PivotGridModel.cs" />
+    <Compile Include="PivotGrid\PivotGrid\PivotGridRenderer.cs" />
+    <Compile Include="PivotGrid\PivotGrid\PivotGridWrapper.cs" />
+    <Compile Include="PivotGrid\PivotView\DataSelectorPanelSettings.cs" />
+    <Compile Include="PivotGrid\PivotView\DataSelectorPanelSettingsWrapper.cs" />
+    <Compile Include="PivotGrid\PivotView\PivotGridPanelSettings.cs" />
+    <Compile Include="PivotGrid\PivotView\PivotGridPanelSettingsWrapper.cs" />
+    <Compile Include="PivotGrid\PivotView\PivotPanelSettingsBase.cs" />
+    <Compile Include="PivotGrid\PivotView\PivotPanelSettingsBaseWrapper.cs" />
+    <Compile Include="PivotGrid\PivotView\PivotViewExtensions.cs" />
+    <Compile Include="PivotGrid\PivotView\PivotViewModel.cs" />
+    <Compile Include="PivotGrid\PivotView\PivotViewRenderer.cs" />
+    <Compile Include="PivotGrid\PivotView\PivotViewWrapper.cs" />
+    <Compile Include="Popover\HeaderTemplate.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Popover\HeaderTemplateWrapper.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Popover\PopoverClientEvents.cs" />
+    <Compile Include="Popover\PopoverEnums.cs" />
+    <Compile Include="Popover\PopoverExtensions.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Popover\PopoverModel.cs" />
+    <Compile Include="Popover\PopoverRenderer.cs" />
+    <Compile Include="Popover\PopoverWrapper.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RadialMenu\Generated\**" />
+    <Compile Include="RadialMenu\RadialMenu.cs" />
+    <Compile Include="RadialMenu\RadialMenuClientEvents.cs" />
+    <Compile Include="RadialMenu\RadialMenuColorItemModel.cs" />
+    <Compile Include="RadialMenu\RadialMenuColorItemBase.cs" />
+    <Compile Include="RadialMenu\RadialMenuColorItemBaseModel.cs" />
+    <Compile Include="RadialMenu\RadialMenuColorWell.cs" />
+    <Compile Include="RadialMenu\RadialMenuEnums.cs" />
+    <Compile Include="RadialMenu\RadialMenuExtensions.cs" />
+    <Compile Include="RadialMenu\RadialMenuItem.cs" />
+    <Compile Include="RadialMenu\RadialMenuItemBase.cs" />
+    <Compile Include="RadialMenu\RadialMenuItemBaseModel.cs" />
+    <Compile Include="RadialMenu\RadialMenuItemBuilder.cs" />
+    <Compile Include="RadialMenu\RadialMenuItemModel.cs" />
+    <Compile Include="RadialMenu\RadialMenuModel.cs" />
+    <Compile Include="RadialMenu\RadialMenuNumericGauge.cs" />
+    <Compile Include="RadialMenu\RadialMenuNumericGaugeModel.cs" />
+    <Compile Include="RadialMenu\RadialMenuNumericItem.cs" />
+    <Compile Include="RadialMenu\RadialMenuNumericItemModel.cs" />
+    <Compile Include="RadialMenu\RadialMenuRenderer.cs" />
+    <Compile Include="Rating\RatingClientEvents.cs" />
+    <Compile Include="Rating\RatingEnums.cs" />
+    <Compile Include="Rating\RatingExtensions.cs" />
+    <Compile Include="Rating\RatingModel.cs" />
+    <Compile Include="Rating\RatingRenderer.cs" />
+    <Compile Include="Rating\RatingVoteCSS.cs" />
+    <Compile Include="Rating\RatingVoteCSSBuilder.cs" />
+    <Compile Include="Rating\RatingVoteCSSListHelperModel.cs" />
+    <Compile Include="Rating\RatingVoteCSSWrapper.cs" />
+    <Compile Include="Rating\RatingWrapper.cs" />
+    <Compile Include="Sparkline\SparklineClientEvents.cs" />
+    <Compile Include="Sparkline\Generated\**" />
+    <Compile Include="Sparkline\SparklineExtensions.cs" />
+    <Compile Include="Sparkline\SparklineRenderer.cs" />
+    <Compile Include="Sparkline\Sparkline.cs" />
+    <Compile Include="Sparkline\SparklineEnums.cs" />
+    <Compile Include="Sparkline\SparklineModel.cs" />
+    <Compile Include="Resources\CommonStrings.Designer.cs" />
+    <Compile Include="Resources\GridStrings.Designer.cs" />
+    <Compile Include="Resources\ValidatorStrings.Designer.cs" />
+    <Compile Include="Splitter\SplitterClientEvents.cs" />
+    <Compile Include="Splitter\SplitterEnums.cs" />
+    <Compile Include="Splitter\SplitterExtensions.cs" />
+    <Compile Include="Splitter\SplitterModel.cs" />
+    <Compile Include="Splitter\SplitterPanelSettings.cs" />
+    <Compile Include="Splitter\SplitterPanelSettingsBuilder.cs" />
+    <Compile Include="Splitter\SplitterPanelSettingsWrapper.cs" />
+    <Compile Include="Splitter\SplitterRenderer.cs" />
+    <Compile Include="Splitter\SplitterWrapper.cs" />
+    <Compile Include="LayoutManager\GridLayoutModel.cs" />
+    <Compile Include="LayoutManager\GridLayoutWrapper.cs" />
+    <Compile Include="TileManager\LayoutConfiguration.cs" />
+    <Compile Include="LayoutManager\LayoutConfigurationItem.cs" />
+    <Compile Include="LayoutManager\LayoutConfigurationItemBuilder.cs" />
+    <Compile Include="LayoutManager\LayoutConfigurationItemWrapper.cs" />
+    <Compile Include="TileManager\LayoutConfigurationWrapper.cs" />
+    <Compile Include="TileManager\TileManagerClientEvents.cs" />
+    <Compile Include="TileManager\TileManagerExtensions.cs" />
+    <Compile Include="TileManager\TileManagerModel.cs" />
+    <Compile Include="TileManager\TileManagerRenderer.cs" />
+    <Compile Include="TileManager\TileManagerSplitterOptions.cs" />
+    <Compile Include="TileManager\TileManagerSplitterOptionsEvents.cs" />
+    <Compile Include="TileManager\TileManagerSplitterOptionsWrapper.cs" />
+    <Compile Include="TileManager\TileManagerWrapper.cs" />
+    <Compile Include="TreeGrid\ColumnMoving\TreeGridColumnMoving.cs" />
+    <Compile Include="TreeGrid\ColumnMoving\TreeGridColumnMovingWrapper.cs" />
+    <Compile Include="TreeGrid\Filtering\TreeGridFiltering.cs" />
+    <Compile Include="TreeGrid\Filtering\TreeGridFilteringWrapper.cs" />
+    <Compile Include="TreeGrid\ITreeGridModel.cs" />
+    <Compile Include="TreeGrid\Paging\TreeGridPaging.cs" />
+    <Compile Include="TreeGrid\Paging\TreeGridPagingWrapper.cs" />
+    <Compile Include="TreeGrid\Resizing\TreeGridResizing.cs" />
+    <Compile Include="TreeGrid\Resizing\TreeGridResizingWrapper.cs" />
+    <Compile Include="TreeGrid\RowSelectors\TreeGridRowSelectors.cs" />
+    <Compile Include="TreeGrid\RowSelectors\TreeGridRowSelectorsWrapper.cs" />
+    <Compile Include="TreeGrid\Selection\TreeGridSelection.cs" />
+    <Compile Include="TreeGrid\Selection\TreeGridSelectionWrapper.cs" />
+    <Compile Include="TreeGrid\Sorting\TreeGridSorting.cs" />
+    <Compile Include="TreeGrid\Sorting\TreeGridSortingWrapper.cs" />
+    <Compile Include="TreeGrid\TreeGridClientEvents.cs" />
+    <Compile Include="TreeGrid\TreeGridDataSourceActionAttribute.cs" />
+    <Compile Include="TreeGrid\TreeGridDataSourceSettings.cs" />
+    <Compile Include="TreeGrid\TreeGridDataSourceSettingsBuilder.cs" />
+    <Compile Include="TreeGrid\TreeGridDataSourceSettingsWrapper.cs" />
+    <Compile Include="TreeGrid\TreeGridEnums.cs" />
+    <Compile Include="TreeGrid\TreeGridExtensions.cs" />
+    <Compile Include="TreeGrid\TreeGridFeatureBuilder.cs" />
+    <Compile Include="TreeGrid\TreeGridModel.cs" />
+    <Compile Include="TreeGrid\TreeGridRenderer.cs" />
+    <Compile Include="TreeGrid\TreeGridWrapper.cs" />
+    <Compile Include="TreeGrid\Updating\TreeGridUpdating.cs" />
+    <Compile Include="TreeGrid\Updating\TreeGridUpdatingWrapper.cs" />
+    <Compile Include="Tree\TreeBindings.cs" />
+    <Compile Include="Tree\TreeBindingsWrapper.cs" />
+    <Compile Include="Tree\TreeClientEvents.cs" />
+    <Compile Include="Tree\TreeDragAndDropSettings.cs" />
+    <Compile Include="Tree\TreeDragAndDropSettingsWrapper.cs" />
+    <Compile Include="Tree\TreeDragCursorPosition.cs" />
+    <Compile Include="Tree\TreeDragCursorPositionWrapper.cs" />
+    <Compile Include="Tree\TreeEnums.cs" />
+    <Compile Include="Tree\TreeExtensions.cs" />
+    <Compile Include="Tree\TreeModel.cs" />
+    <Compile Include="Tree\TreeRenderer.cs" />
+    <Compile Include="Tree\TreeWrapper.cs" />
+    <Compile Include="Upload\UploadClientEvents.cs" />
+    <Compile Include="Upload\UploadEnums.cs" />
+    <Compile Include="Upload\UploadExtensionIcon.cs" />
+    <Compile Include="Upload\UploadExtensionIconBuilder.cs" />
+    <Compile Include="Upload\UploadExtensionIconWrapper.cs" />
+    <Compile Include="Upload\UploadExtensions.cs" />
+    <Compile Include="Upload\UploadModel.cs" />
+    <Compile Include="Upload\UploadRenderer.cs" />
+    <Compile Include="Upload\UploadWrapper.cs" />
+    <Compile Include="Util\AssemblyRef.cs" />
+    <Compile Include="Util\ConvertUtils.cs" />
+    <Compile Include="Util\DateExtensions.cs" />
+    <Compile Include="Util\DataAnnotationsExtensions.cs" />
+    <Compile Include="Util\DataUtils.cs" />
+    <Compile Include="Util\HelperExtensions.cs" />
+    <Compile Include="Util\LargeJsonResult.cs" />
+    <Compile Include="Util\OrderedDictionary.cs" />
+    <Compile Include="Util\ScriptFile.cs" />
+    <Compile Include="Util\SR.cs" />
+    <Compile Include="Util\StringExtensions.cs" />
+    <Compile Include="Validator\ValidatorRules.cs" />
+    <Compile Include="Validator\ValidatorFieldBuilder.cs" />
+    <Compile Include="Validator\ValidatorFieldWrapper.cs" />
+    <Compile Include="Validator\ValidatorExtensions.cs" />
+    <Compile Include="Validator\ValidatorModels.cs" />
+    <Compile Include="Validator\ValidatorRenderer.cs" />
+    <Compile Include="Validator\ValidatorWrappers.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerAdMessageOptions.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerAdMessageOptionsWrapper.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerBanner.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerBannerBuilder.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerBannerWrapper.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerBookmark.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerBookmarkBuilder.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerBookmarkWrapper.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerClientEvents.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerCommercialOptions.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerCommercialOptionsWrapper.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerEmbeddedCommercial.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerEmbeddedCommercialBuilder.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerEmbeddedCommercialWrapper.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerEnums.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerExtensions.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerLinkedCommercial.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerLinkedCommercialBuilder.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerLinkedCommercialWrapper.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerModel.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerRelatedVideo.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerRelatedVideoBuilder.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerRelatedVideoWrapper.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerRenderer.cs" />
+    <Compile Include="VideoPlayer\VideoPlayerWrapper.cs" />
+    <Compile Include="Zoombar\ZoombarClientEvents.cs" />
+    <Compile Include="Zoombar\ZoombarEnums.cs" />
+    <Compile Include="Zoombar\ZoombarExtensions.cs" />
+    <Compile Include="Zoombar\ZoombarModel.cs" />
+    <Compile Include="Zoombar\ZoombarRenderer.cs" />
+    <Compile Include="Zoombar\ZoombarWrapper.cs" />
+    <Compile Include="Zoombar\ZoomWindow.cs" />
+    <Compile Include="Zoombar\ZoomWindowWrapper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\CommonStrings.ja.resx" />
+    <EmbeddedResource Include="Resources\CommonStrings.resx" />
+    <EmbeddedResource Include="Resources\GridStrings.ja.resx" />
+    <EmbeddedResource Include="Resources\GridStrings.resx" />
+    <EmbeddedResource Include="Resources\ValidatorStrings.ja.resx" />
+    <EmbeddedResource Include="Resources\ValidatorStrings.resx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="web.config" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <DelaySign>true</DelaySign>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>../../../Utils/IGStrongName.key</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>44316</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:44233/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <PropertyGroup>
+    <PostBuildEvent>if $(ConfigurationName) == Debug (
+$(ProjectDir)\..\..\..\Utils\InstallIntoGAC4.bat $(TargetName) $(TargetPath)
+) ELSE (
+echo Skipped running PostBuildEvent as it's configured for Debug configuration only!
+)</PostBuildEvent>
+  </PropertyGroup>
+</Project>

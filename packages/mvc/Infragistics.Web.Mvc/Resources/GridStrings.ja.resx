@@ -1,0 +1,261 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DateColumn_ButDateFilterConditionInvalid" xml:space="preserve">
+    <value>日付列で無効なフィルター条件が指定されました。</value>
+  </data>
+  <data name="GridGroupBy_Not_Supported_RemotePaging_With_PagingMode_AllRecords" xml:space="preserve">
+    <value>PagingMode set to GroupByPagingMode.AllRecords is not supported when GroupBy is remote</value>
+  </data>
+  <data name="Grid_AmbiguousConstructorInvocation" xml:space="preserve">
+    <value>'{0}' コンストラクターの呼び出しがあいまいです。</value>
+  </data>
+  <data name="Grid_AmbiguousIndexerInvocation" xml:space="preserve">
+    <value>型 '{0}' のインデクサーの呼び出しがあいまいです。</value>
+  </data>
+  <data name="Grid_AmbiguousMethodInvocation" xml:space="preserve">
+    <value>型 '{1}' のメソッド '{0}' の呼び出しがあいまいです。</value>
+  </data>
+  <data name="Grid_ArgsIncompatibleWithLambda" xml:space="preserve">
+    <value>ラムダ式と互換性のない引数リストです。</value>
+  </data>
+  <data name="Grid_BothTypesConvertToOther" xml:space="preserve">
+    <value>'{0}' 型と '{1}' 型は相互に変換できます。</value>
+  </data>
+  <data name="Grid_CannotConvertValue" xml:space="preserve">
+    <value>'{0}' 型の値は '{1}' 型に変換できません。</value>
+  </data>
+  <data name="Grid_CannotIndexMultiDimArray" xml:space="preserve">
+    <value>多次元配列のインデックス化はサポートされません。</value>
+  </data>
+  <data name="Grid_CloseBracketOrCommaExpected" xml:space="preserve">
+    <value>']' または ',' が必要です。</value>
+  </data>
+  <data name="Grid_CloseParenOrCommaExpected" xml:space="preserve">
+    <value>')' または ',' が必要です。</value>
+  </data>
+  <data name="Grid_CloseParenOrOperatorExpected" xml:space="preserve">
+    <value>')' または演算子が必要です。</value>
+  </data>
+  <data name="Grid_ColonExpected" xml:space="preserve">
+    <value>'.' が必要です。</value>
+  </data>
+  <data name="Grid_DigitExpected" xml:space="preserve">
+    <value>数字が必要です。</value>
+  </data>
+  <data name="Grid_DotOrOpenParenExpected" xml:space="preserve">
+    <value>'.' または '(' が必要です。</value>
+  </data>
+  <data name="Grid_DuplicateIdentifier" xml:space="preserve">
+    <value>識別子 '{0}' は 2 回以上定義されました。</value>
+  </data>
+  <data name="Grid_ExpressionExpected" xml:space="preserve">
+    <value>式が必要です。</value>
+  </data>
+  <data name="Grid_ExpressionTypeMismatch" xml:space="preserve">
+    <value>'{0}' 型の式が必要です。</value>
+  </data>
+  <data name="Grid_FirstExprMustBeBool" xml:space="preserve">
+    <value>最初の式は 'Boolean' 型である必要があります。</value>
+  </data>
+  <data name="Grid_IdentifierExpected" xml:space="preserve">
+    <value>識別子が必要です。</value>
+  </data>
+  <data name="Grid_IifRequiresThreeArgs" xml:space="preserve">
+    <value>関数「iff」は、3 つのパラメーターが必要です。</value>
+  </data>
+  <data name="Grid_IncompatibleOperand" xml:space="preserve">
+    <value>演算子 '{0}' はオペランド '{1}' 型と互換性がありません。</value>
+  </data>
+  <data name="Grid_IncompatibleOperands" xml:space="preserve">
+    <value>演算子 '{0}' はオペランド '{1}' 型および '{2}' 型と互換性がありません。</value>
+  </data>
+  <data name="Grid_InvalidCharacter" xml:space="preserve">
+    <value>構文エラー '{0}'。</value>
+  </data>
+  <data name="Grid_InvalidCharacterLiteral" xml:space="preserve">
+    <value>文字リテラルは 1 文字のみ含むことができます。</value>
+  </data>
+  <data name="Grid_InvalidIndex" xml:space="preserve">
+    <value>配列インデックスは整数式である必要があります。</value>
+  </data>
+  <data name="Grid_InvalidIntegerLiteral" xml:space="preserve">
+    <value>無効な整数リテラル '{0}'。</value>
+  </data>
+  <data name="Grid_InvalidRealLiteral" xml:space="preserve">
+    <value>無効なリアル リテラル '{0}'。</value>
+  </data>
+  <data name="Grid_MethodIsVoid" xml:space="preserve">
+    <value>'{1}' 型のメソッド '{0}' は値を返しません。</value>
+  </data>
+  <data name="Grid_MethodsAreInaccessible" xml:space="preserve">
+    <value>'{0}' 型のメソッドにアクセスできません。</value>
+  </data>
+  <data name="Grid_MissingAsClause" xml:space="preserve">
+    <value>式に「as」句が必要です。</value>
+  </data>
+  <data name="Grid_MustImplementIQueryable" xml:space="preserve">
+    <value>データ ソースは IQueryable を実装する必要があります。</value>
+  </data>
+  <data name="Grid_NeitherTypeConvertsToOther" xml:space="preserve">
+    <value>'{0}' 型と '{1}' 型は相互変換できません。</value>
+  </data>
+  <data name="Grid_NoApplicableAggregate" xml:space="preserve">
+    <value>有効な集計メソッド '{0}' は存在しません。</value>
+  </data>
+  <data name="Grid_NoApplicableIndexer" xml:space="preserve">
+    <value>'{0}' 型に使用可能なインデクサーが存在しません。</value>
+  </data>
+  <data name="Grid_NoApplicableMethod" xml:space="preserve">
+    <value>'{1}' 型に使用可能なメソッド '{0}' が存在しません。</value>
+  </data>
+  <data name="Grid_NoColumnNamed" xml:space="preserve">
+    <value>グリッド モデルには、次の列を含む必要があります:</value>
+  </data>
+  <data name="Grid_NoItInScope" xml:space="preserve">
+    <value>「it」はスコープにありません。</value>
+  </data>
+  <data name="Grid_NoMatchingConstructor" xml:space="preserve">
+    <value>'{0}' 型に一致するコンストラクターがありません。</value>
+  </data>
+  <data name="Grid_OpenParenExpected" xml:space="preserve">
+    <value>'(' が必要です。</value>
+  </data>
+  <data name="Grid_ParseExceptionFormat" xml:space="preserve">
+    <value>{0} (インデックス {1})</value>
+  </data>
+  <data name="Grid_SyntaxError" xml:space="preserve">
+    <value>構文エラー。</value>
+  </data>
+  <data name="Grid_TypeHasNoNullableForm" xml:space="preserve">
+    <value>'{0}' 型に null を使用できる形式がありません。</value>
+  </data>
+  <data name="Grid_UnknownIdentifier" xml:space="preserve">
+    <value>不明な識別子 '{0}'。</value>
+  </data>
+  <data name="Grid_UnknownPropertyOrField" xml:space="preserve">
+    <value>'{1}' 型にプロパティまたはフィールド '{0}' は存在しません。</value>
+  </data>
+  <data name="Grid_UnterminatedStringLiteral" xml:space="preserve">
+    <value>終了していない文字列リテラルがあります。</value>
+  </data>
+  <data name="LINQ_Expressions_Not_Supported_For_DataTable_Or_DataSet" xml:space="preserve">
+    <value>LINQ expressions used internally by the Filtering, Sorting, and Grouping features don’t work with DataTables or DataSets. As a result when the DataSource type is DataTable or DataSet the Filtering, GroupBy and Sorting features can be only Local type and setting initially grouped columns via the GroupBy ColumnSettings option is not supported (even when the Type is Local, since the data is pre-sorted by the MVC wrapper).</value>
+  </data>
+</root>
