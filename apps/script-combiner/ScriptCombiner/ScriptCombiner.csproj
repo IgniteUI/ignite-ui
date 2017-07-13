@@ -1,0 +1,489 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{20B31429-E3B3-4D8C-9678-450EFE993539}</ProjectGuid>
+    <ProjectTypeGuids>{E53F8FEA-EAE0-44A6-8774-FFD645390401};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Infragistics.ScriptCombiner</RootNamespace>
+    <AssemblyName>Infragistics.ScriptCombiner</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <SccProjectName>%24/NetAdvantage/DEV/jQuery/2017.1/Source/ScriptCombiner</SccProjectName>
+    <SccLocalPath>.</SccLocalPath>
+    <SccAuxPath>http://tfs.infragistics.local:8080/tfs/engineering</SccAuxPath>
+    <SccProvider>{4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}</SccProvider>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">.\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Elmah">
+      <HintPath>packages\elmah.corelibrary.1.2.2\lib\Elmah.dll</HintPath>
+    </Reference>
+    <Reference Include="Elmah.Mvc">
+      <HintPath>packages\Elmah.MVC.2.1.1\lib\net40\Elmah.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Ionic.Zip">
+      <HintPath>packages\Zip\Ionic.Zip.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Newtonsoft.Json.5.0.6\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebApi.Client.4.0.20710.0\lib\net40\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebApi.Core.4.0.20710.0\lib\net40\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebApi.WebHost.4.0.20710.0\lib\net40\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.AspNet.Mvc.4.0.40804.0\lib\net40\System.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Razor.2.0.20710.0\lib\net40\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main.Designer.cs">
+      <Link>Content\Main.Designer.cs</Link>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Main.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Content\Strings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Strings.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Content\Strings.ja.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Strings.ja.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\FileListController.cs" />
+    <Compile Include="Controllers\LicensedVersionsController.cs" />
+    <Compile Include="Controllers\ScriptCombinerController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppUrlHelper.cs" />
+    <Compile Include="Models\CdnCode.cs" />
+    <Compile Include="Models\CdnCodeGenerator.cs" />
+    <Compile Include="Models\Config.cs" />
+    <Compile Include="Models\FileSystem.cs" />
+    <Compile Include="Models\FileUtils.cs" />
+    <Compile Include="Models\JsonAuthentication.cs" />
+    <Compile Include="Models\ProductVersion.cs" />
+    <Compile Include="Models\ModelUtils.cs" />
+    <Compile Include="Models\ResourceStrings.cs" />
+    <Compile Include="Models\ScriptCombinerModel.cs" />
+    <Compile Include="Models\Utils.cs" />
+    <Compile Include="Models\ObjectFactory.cs" />
+    <Compile Include="Models\Widget.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service References\CustomerService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <!--<Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_Data\metadata\*">     
+      <Link>App_Data\metadata\</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>     
+    </Content>-->
+    <Content Include="Content\fontello.css" />
+    <Content Include="Content\Fonts\web-fonts\be-themes.svg" />
+    <Content Include="Content\Fonts\web-fonts\icon2.svg" />
+    <Content Include="Content\sp-redesign.css" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\jquery-1.4.4.min.js" />
+    <Content Include="Properties\DataSources\System.Data.DataSet.datasource" />
+    <!--<Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HamburgerMenu.cshtml">
+      <Link>Views\Shared\_HamburgerMenu.cshtml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_MasterLayout.cshtml">
+      <Link>Views\Shared\_MasterLayout.cshtml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>-->
+    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HamburgerMenu.cshtml">
+      <Link>Views\Shared\_HamburgerMenu.cshtml</Link>
+    </Content>
+    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_MasterLayout.cshtml">
+      <Link>Views\Shared\_MasterLayout.cshtml</Link>
+    </Content>
+    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_CodeViewer.cshtml">
+      <Link>Views\Shared\_CodeViewer.cshtml</Link>
+    </Content>
+    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_GA.cshtml">
+      <Link>Views\Shared\_GA.cshtml</Link>
+    </Content>
+    <Content Include="Content\Fonts\OpenSans-Bold.ttf" />
+    <Content Include="Content\Fonts\OpenSans-BoldItalic.ttf" />
+    <Content Include="Content\Fonts\OpenSans-ExtraBold.ttf" />
+    <Content Include="Content\Fonts\OpenSans-ExtraBoldItalic.ttf" />
+    <Content Include="Content\Fonts\OpenSans-Italic.ttf" />
+    <Content Include="Content\Fonts\OpenSans-Light.ttf" />
+    <Content Include="Content\Fonts\OpenSans-LightItalic.ttf" />
+    <Content Include="Content\Fonts\OpenSans-Regular.ttf" />
+    <Content Include="Content\Fonts\OpenSans-Semibold.ttf" />
+    <Content Include="Content\Fonts\OpenSans-SemiboldItalic.ttf" />
+    <Content Include="Content\Fonts\web-fonts\be-themes.eot" />
+    <Content Include="Content\Fonts\web-fonts\be-themes.ttf" />
+    <Content Include="Content\Fonts\web-fonts\be-themes.woff" />
+    <Content Include="Content\Fonts\web-fonts\icon2.eot" />
+    <Content Include="Content\Fonts\web-fonts\icon2.ttf" />
+    <Content Include="Content\Fonts\web-fonts\icon2.woff" />
+    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Footer.cshtml">
+      <Link>Views\Shared\_Footer.cshtml</Link>
+    </Content>
+    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Header.cshtml">
+      <Link>Views\Shared\_Header.cshtml</Link>
+    </Content>
+    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_TopMenu.cshtml">
+      <Link>Views\Shared\_TopMenu.cshtml</Link>
+    </Content>
+    <Content Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HeaderSecondary.cshtml">
+      <Link>Views\Shared\_HeaderSecondary.cshtml</Link>
+    </Content>
+    <None Include="Service References\CustomerService\CustomerService.disco" />
+    <None Include="Service References\CustomerService\configuration91.svcinfo" />
+    <None Include="Service References\CustomerService\configuration.svcinfo" />
+    <Content Include="Scripts\jquery.cookie.js" />
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.Country.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.CustomerEligibleProductReleases.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.GetContractsByProductReleaseFamilyResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.GetCountriesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.GetEligibleProductReleasesForDownloadResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.GetIconPacksForUserResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.GetRegisteredProductReleaseFamiliesByFamilyResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.ProductReleaseFamily.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.RegisterKeyResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.TrackDownloadActivityByProductReleaseFamilyAndTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.TrackDownloadActivityByProductVersionAndTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.TrackDownloadActivityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\CustomerService\CustomerService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.Account.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.CheckEligibilityAndTrackDownloadActivityByCustomerDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.CheckEligibilityAndTrackDownloadActivityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.ContractCustomerRole.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.Customer.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.DownloadActivity.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.GetContractCustomerRoleByCustomerIDResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.GetCustomerByIDResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.GetCustomerByUsernameResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.GetParentAccountByCustomerIDResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.GetPartnerAccountAnalyticsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.GetPartnerAccountsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.GetProhibitedEmailDomainsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CustomerService\Infragistics.ScriptCombiner.CustomerService.ValidateUserResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\CustomerService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Content\ScriptCombiner.css" />
+    <Content Include="Scripts\ScriptCombiner.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\ScriptCombiner\ScriptCombiner.cshtml" />
+    <Content Include="Views\Web.config" />
+    <None Include="Service References\CustomerService\CustomerService.wsdl" />
+    <Content Include="packages.config" />
+    <None Include="Service References\CustomerService\CustomerService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CustomerService\CustomerService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CustomerService\CustomerService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CustomerService\CustomerService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CustomerService\CustomerService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CustomerService\CustomerService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CustomerService\CustomerService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CustomerService\CustomerService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CustomerService\CustomerService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\metadata\" />
+    <Folder Include="Resources\Release\13.2\css\structure\images\" />
+    <Folder Include="Resources\Release\13.2\css\structure\modules\" />
+    <Folder Include="Resources\Release\13.2\css\themes\infragistics\images\" />
+    <Folder Include="Resources\Release\13.2\css\themes\metro\images\" />
+    <Folder Include="Resources\Release\13.2\js\modules\i18n\regional\" />
+    <Folder Include="Resources\Release\13.2\mobile\css\structure\images\" />
+    <Folder Include="Resources\Release\13.2\mobile\css\structure\modules\" />
+    <Folder Include="Resources\Release\13.2\mobile\css\themes\android\holodark\" />
+    <Folder Include="Resources\Release\13.2\mobile\css\themes\android\hololightdark\" />
+    <Folder Include="Resources\Release\13.2\mobile\css\themes\android\hololight\" />
+    <Folder Include="Resources\Release\13.2\mobile\css\themes\ios\" />
+    <Folder Include="Resources\Release\13.2\mobile\css\themes\windowsphone\dark\" />
+    <Folder Include="Resources\Release\13.2\mobile\css\themes\windowsphone\light\" />
+    <Folder Include="Resources\Release\13.2\mobile\js\modules\i18n\" />
+    <Folder Include="Resources\Trial\13.2\css\structure\images\" />
+    <Folder Include="Resources\Trial\13.2\css\structure\modules\" />
+    <Folder Include="Resources\Trial\13.2\css\themes\infragistics\images\" />
+    <Folder Include="Resources\Trial\13.2\css\themes\metro\images\" />
+    <Folder Include="Resources\Trial\13.2\js\modules\i18n\regional\" />
+    <Folder Include="Resources\Trial\13.2\mobile\css\structure\images\" />
+    <Folder Include="Resources\Trial\13.2\mobile\css\structure\modules\" />
+    <Folder Include="Resources\Trial\13.2\mobile\css\themes\android\holodark\" />
+    <Folder Include="Resources\Trial\13.2\mobile\css\themes\android\hololightdark\" />
+    <Folder Include="Resources\Trial\13.2\mobile\css\themes\android\hololight\" />
+    <Folder Include="Resources\Trial\13.2\mobile\css\themes\ios\" />
+    <Folder Include="Resources\Trial\13.2\mobile\css\themes\windowsphone\dark\" />
+    <Folder Include="Resources\Trial\13.2\mobile\css\themes\windowsphone\light\" />
+    <Folder Include="Resources\Trial\13.2\mobile\js\modules\i18n\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main.ja.resx">
+      <Link>Content\Main.ja.resx</Link>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Main.ja.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Resources</CustomToolNamespace>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_GlobalResources\Main.resx">
+      <Link>Content\Main.resx</Link>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Main.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Resources</CustomToolNamespace>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Content\Strings.ja.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.ja.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="OctopusScriptCombiner_EN.nuspec" />
+    <None Include="OctopusScriptCombiner_JP.nuspec" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CustomerService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Content\Strings.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Samples\IgniteUI.SamplesBrowser\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj">
+      <Project>{59a5008f-7fe3-4d28-a350-862e72f6ff90}</Project>
+      <Name>Infragistics.IgniteUI.SamplesBrowser.Shared</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>6380</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:4149/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets. -->
+  <Target Name="BeforeBuild">
+    <ItemGroup>
+      <MetadataFiles Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\App_Data\metadata\**\*.xml" />
+    </ItemGroup>
+    <Copy SourceFiles="@(MetadataFiles)" DestinationFiles="@(MetadataFiles->'$(MSBuildProjectDirectory)\App_Data\metadata\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <ItemGroup>
+      <SharedViews Include="..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_GA.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HamburgerMenu.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_MasterLayout.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_CodeViewer.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_TopMenu.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Header.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_Footer.cshtml;&#xD;&#xA;                   ..\..\Samples\IgniteUI.SamplesBrowser\IgniteUI.SamplesBrowser\Views\Shared\_HeaderSecondary.cshtml" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SharedViews)" DestinationFiles="@(SharedViews->'$(MSBuildProjectDirectory)\Views\Shared\%(Filename)%(Extension)')" />
+  </Target>
+  <!--<Target Name="AfterBuild">
+  </Target> -->
+</Project>

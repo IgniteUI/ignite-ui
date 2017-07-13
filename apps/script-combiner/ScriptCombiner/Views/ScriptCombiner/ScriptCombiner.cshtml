@@ -1,0 +1,241 @@
+﻿@model Infragistics.ScriptCombiner.Models.ScriptCombinerModel
+@using Infragistics.ScriptCombiner.Models
+@using Infragistics.ScriptCombiner.Content
+
+@{
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+@section HeadContent
+    {
+<link rel="stylesheet" href="@Url.Content("~/Content/ScriptCombiner.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/sp-redesign.css")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/fontello.css")" />
+}
+<div class="main-content">
+<div class="page script-combiner">
+<p class="cdnDownloads">
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formDownload" }))
+    {
+        @Html.HiddenFor(m => m.UserValue)
+        @Html.HiddenFor(m => m.UserVersion)
+        @Html.HiddenFor(m => m.IsTrial)
+        @Html.HiddenFor(m => m.IsMobile)
+        @Html.HiddenFor(m => m.UserNameValue)
+        //@Html.HiddenFor(m => m.CurrentTrialCDNs)
+        @Html.HiddenFor(m => m.AuthSerializedCdnCode)
+        @*<input type="submit" id="submitForm" style="display: none;" />*@
+        string selected, propName;
+        Dictionary<string, string> dictionary;
+
+
+        <div class="pageHeader">
+            <h2 class="pageTitle" id="downloadCustomBuild">@(Model.IsMobile ? Strings.TitleForMobile : Strings.TitleForDesktop)</h2>
+            <p>@Html.Raw(Strings.CustomDownloadMessage)</p>
+        </div>
+
+
+        <div unselectable="on" class="sign-in-message clearfix">
+            <div id="signInContent" class="trialContainer">
+                <div id="signInForm">
+                    <div id="signInFields">
+                        <p>@Strings.SignInMessage</p>
+                        <p>
+                            <label for="username">@Strings.SignInUsername</label>
+                            <input type="text" id="username" />
+                        </p>
+                        <p>
+                            <label for="password">@Strings.SignInPassword</label>
+                            <input type="password" id="password" />
+                            <span id="tryPassAgain">@Strings.SignInFail</span>
+                        </p>
+                        <p id="signInButtons">
+                            <button id="signInButton">@Strings.SignInButton</button>
+                            <a href="#" id="signInCancel">@Strings.SignInCancel</a>
+                        </p>
+                        <p><a target="_blank" href="@(Strings.SignInIGLinkUrl + HttpUtility.UrlEncode(Context.ApplicationInstance.Context.Request.Url.AbsoluteUri))">@Strings.SignInIGLinkLabel</a></p>
+                    </div>
+                    <div id="signInProgress" class="hideThingy">
+                        <div class="progressIndicator"></div>
+                        <div class="signingInLabel">@Strings.SigningIn</div>
+                    </div>
+                    <div id="signInError" class="hideThingy">
+                        <div class="signInErrorIndicator"></div>
+                        <div class="signInErrorMessage">@Strings.SignInError</div>
+                    </div>
+                    <div id="signInSuccess" class="hideThingy">
+                        <div class="signInSuccessIndicator"></div>
+                        <div class="signInSuccessMessage">@Strings.SignInSuccess</div>
+                    </div>
+                </div>
+				<label unselectable="on" for="trialLink" class="signin-instructions">@Html.Raw(Strings.InvalidUserLabel)</label>
+				<a id="trialLink" href="#">@Strings.InvalidUserLoginLinkText</a>
+            </div>
+            <div id="signedInContent" class="trialContainer hideThingy">
+                <div class="signedIn">@Html.Raw(string.Format(Strings.SignedInAs, Strings.SignInUsername)) (<a href="#" id="signOutLink" class="signOut">@Strings.SignOut</a>)</div>
+            </div>
+        </div>
+
+
+
+        <div class="filterWrap clearfix">
+            <div class="igw-wrapper">
+                <ul class="widget-options-list">
+                    <li class="listContainer">
+                        <div class="buttonContainer">
+                            <a href="#" id="selectAll" class="igw-btn igw-btn-all">@Strings.SelectAllLabel</a>
+                            <a href="#" id="reset" class="igw-btn igw-btn-reset">@Strings.ResetLabel</a>
+                        </div>
+                    </li>
+                </ul>
+                <span id="submit" class="customDownloadButton">
+                    <span class="icon-download slideInDown"></span>
+                    @Strings.DownloadLabel
+			    </span>
+                <ul class="widget-options-list list-filter">
+                    <li unselectable="on" class="listContainer">
+                        <label unselectable="on" class="selectorLbl" for="locale">@Strings.LocaleLabel&nbsp;</label>
+                        <select id="locale" name="locale">
+                            @{
+                            propName = Model.Locale;
+                            dictionary = Model.Locales;
+                            foreach (string key in dictionary.Keys)
+                            {
+                            selected = key.Equals(propName) ? "selected=\"selected\"" : "";
+                            <option value="@key" @selected>@dictionary[key]</option>
+                            }
+                            }
+                        </select>
+                    </li>
+                    <li unselectable="on" class="listContainer">
+                        <label unselectable="on" class="selectorLbl" for="theme">@Strings.ThemeLabel&nbsp;</label>
+                        <select id="theme" name="theme">
+                            @{
+                            propName = Model.Theme;
+                            dictionary = Model.Themes;
+                            foreach (string key in dictionary.Keys)
+                            {
+                            selected = key.Equals(propName) ? "selected=\"selected\"" : "";
+                            <option value="@key" @selected>@dictionary[key]</option>
+                            }
+                            }
+                        </select>
+                    </li>
+                    <li unselectable="on" class="listContainer">
+                        <input type="hidden" id="currentTrialVersion" value="@(Model.CurrentTrialVersion.Description + "|" + Model.CurrentTrialVersion.VersionNumber)" />
+                        <label unselectable="on" class="selectorLbl" for="version">@Strings.SelectVersion&nbsp;</label>
+                        <select id="version" name="version">
+                            <option value="@Model.CurrentTrialVersion.VersionNumber" selected>@Model.CurrentTrialVersion.Description</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+
+        Dictionary<string, Dictionary<string, Widget>> groups = Model.Groups;
+        foreach (string groupKey in groups.Keys)
+        {
+         <div class="clearfix groupHolder">
+            <div class="igw-groupHeader">
+                <h3>@groupKey</h3>
+                <a href="#" unselectable="on" class="js-selectAllPerGroup" sellbl="@Strings.SelectAllChildWidgetsLabel" unsellbl="@Strings.UnselectAllChildWidgetsLabel">@Strings.SelectAllChildWidgetsLabel</a>
+            </div>
+            <div class="igw-groupContent js-parentGroup">
+            @{
+                SortedList<string, Widget> children;
+                Dictionary<string, Widget> widgets = groups[groupKey];
+
+                foreach (string key in widgets.Keys)
+                {
+                    Widget widget = widgets[key];
+
+                    if (widget == null || widget.Hidden)
+                    {
+                        continue;
+                    }
+                    string check = widget.Checked ? " CHECKED" : "";
+                    <div class="controlWrap clearfix">
+                        <div class="checkLabelText">
+                            <input id="@key" type="checkbox" @check value="@widget.Checked" class="widget @widget.Index" dp_ids="@widget.GetDependencyIDs()" />
+                            <label unselectable="on" class="widgetLbl" for="@key">@widget.Label</label>
+                        </div>
+                        <div class="checkDescText">
+                            @{
+								if(!widget.Description.IsEmpty())
+								{
+									@widget.Description;
+								}
+							}
+                        </div>
+                    </div>
+                    children = widget.Children;
+
+
+                    if (children == null || children.Count < 1)
+                    {
+                        continue;
+                    }
+
+                    <div class="childWidgetsContainer">
+                        <div>
+                            <a href="#" unselectable="on" class="selectAllChildren" sellbl="@Strings.SelectAllChildWidgetsLabel" unsellbl="@Strings.UnselectAllChildWidgetsLabel">@Strings.SelectAllChildWidgetsLabel</a>
+                        </div>
+                        @foreach (string childKey in children.Keys)
+                        {
+                            widget = children[childKey];
+                            string name = widget.Name;
+                            check = widget.Checked ? " CHECKED" : "";
+                            <div unselectable="on" class="controlWrap clearfix">
+                                <div class="checkLabelText ">
+                                    <input id="@name" type="checkbox" @check value="@widget.Checked" class="widget @widget.Index" dp_ids="@widget.GetDependencyIDs()"/>
+                                    <label unselectable="on" class="widgetLbl" for="@name">@widget.Label</label>
+                                </div>
+                                <div class="checkDescText">
+                                    @{
+										if(!widget.Description.IsEmpty())
+										{
+											@widget.Description;
+										}
+									}
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            }
+            </div>
+        </div>
+        }
+
+    <span>
+        @Strings.ListOfFilesPropmpt
+    </span>
+    <div class="jq-ui-tabs igsb-tabs ui-tabs ui-widget ui-widget-content ui-corner-all">
+        <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+            <li class="ui-state-default ui-corner-top"><a href="#scriptsList">@Resources.Main.HTML</a></li>
+            <li class="ui-state-default ui-corner-top"><a href="#aspnetList">@Resources.Main.ASPNET_Code</a></li>
+        </ul>
+        <div id="scriptsList" class="code-viewer" style="display:none">
+            <pre class="prettyprint lang-html">
+                
+            </pre>
+        </div>
+        <div id="aspnetList" class="code-viewer" style="display:none">
+            <pre class="prettyprint lang-cs">
+                
+            </pre>
+        </div>
+    </div>
+                                }
+</div>
+<a id="back-to-top" href="javascript:void(0)">
+	<i class="font-icon icon-up-open-big"></i>
+</a>
+</div>
+<div id="scAppData" class="script-combiner-hidden"
+    data-app-root = "@Url.Content("~/")">
+</div>
+<script src="@Url.Content("~/Scripts/jquery.cookie.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/ScriptCombiner.js")" type="text/javascript"></script>
+</div>
