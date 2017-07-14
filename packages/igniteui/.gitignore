@@ -192,6 +192,7 @@ ClientBin/
 *.pfx
 *.publishsettings
 node_modules/
+bower_components/
 orleans.codegen.cs
 
 # Since there are multiple workflows, uncomment next line to ignore bower_components
@@ -251,3 +252,11 @@ paket-files/
 # JetBrains Rider
 .idea/
 *.sln.iml
+
+# Test output
+tests/coverageReport
+tests/coverageReportJSON
+jscs/
+jshint/
+instrumentedFiles/
+Tests/err
