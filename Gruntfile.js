@@ -281,7 +281,7 @@ module.exports = function (grunt) {
 			}
 		},
 		clean: {
-			all: ["bower_components", "tests", "jshint", "jscs", "temp", "Source"],
+			all: ["bower_components", "jshint", "jscs", "temp", "Source"],
 			results: ["tests", "jshint", "jscs", "Source"],
 			jshint: ["jshint"],
 			jscs: ["jscs"],
@@ -445,7 +445,7 @@ module.exports = function (grunt) {
 	});
 	grunt.task.registerTask("test", "A sample task to run dev tests and coverage for a single control or for all of them.", function(control) {
 		var controlFeature, matches, path = "";
-		grunt.task.run("clean:tests");
+		//grunt.task.run("clean:tests");
 		if(!!control) {
 			matches = control.split("-");
 			if (matches.length > 1) {
