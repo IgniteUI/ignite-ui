@@ -33,7 +33,6 @@
 	}
 }
 (function ($) {
-    var _aNull = function (val) { return val === null || val === undefined; };
 	/*
 		igGridCellMerging widget.
 		The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn't know about this.
@@ -44,14 +43,14 @@
 	"use strict";
 	$.widget("ui.igGridCellMerging", {
 		css: {
-		    /* Classes applied to the top cell of a visually merged group */
+			/* Classes applied to the top cell of a visually merged group */
 			mergedCellsTop: "ui-iggrid-mergedcellstop",
-		    /* Classes applied to the bottom cell of a visually merged group */
+			/* Classes applied to the bottom cell of a visually merged group */
 			mergedCellsBottom: "ui-iggrid-mergedcellsbottom",
 			/* Classes applied to every cell of a visually merged group */
 			mergedCell: "ui-iggrid-mergedcell",
-            /* Classes applied to every cell of a physically merged group*/
-            physicalMergedCell: "ui-iggrid-physicalmergedcell"
+			/* Classes applied to every cell of a physically merged group*/
+			physicallyMergedCell: "ui-iggrid-physicalmergedcell"
 		},
 		options: {
 			/* type="regular|merged" controls the initial state
@@ -72,26 +71,26 @@
 			regular type="string" the grid won't be initialized with cells merged
 			merged type="string" the grid will be initialized with cells merged
 			*/
-		    initialState: "regular",
-		    /* type="visual|physical" Defines the type of merging.
-            ```
-                //Initialize
-                $(".selector").igGrid({
-                    features : [
-                        {
-                            name : "CellMerging",
-                            mergeType: "physical"
-                        }
-                    ]
-                });
+			initialState: "regular",
+			/* type="visual|physical" Defines the type of merging.
+			```
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "CellMerging",
+							mergeType: "physical"
+						}
+					]
+				});
 
-                //Get
-                var state = $(".selector").igGridCellMerging("option", "initialState");
-            ```
-            visual type="string" the grid cells will be merged only visually
-            physical type="string" the grid cell will be merged physically throughout rowspan
-            */
-		    mergeType: "visual",
+				//Get
+				var state = $(".selector").igGridCellMerging("option", "initialState");
+			```
+			visual type="string" the grid cells will be merged only visually
+			physical type="string" the grid cell will be merged physically throughout rowspan
+			*/
+			mergeType: "visual",
 			/* type="bool" Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. */
 			inherit: false
 		},
@@ -223,10 +222,11 @@
 			if (this.options.initialState === "merged" &&
 				this._sortingRequested === false &&
 				!this._notInitial) {
-			    for (j = 0; j < this.grid._visibleColumns().length; j++) {
-			        if (this.grid.options.virtualizationMode === "fixed" && this.options.mergeType === "physical") {
-			            this._unmergeCells(this.grid._visibleColumns()[j].key);
-			        }
+				for (j = 0; j < this.grid._visibleColumns().length; j++) {
+					if (this.grid.options.virtualizationMode === "fixed" &&
+						this.options.mergeType === "physical") {
+						this._unmergeCells(this.grid._visibleColumns()[ j ].key);
+					}
 					this._mergeCells(this.grid._visibleColumns()[ j ].key);
 				}
 			} else {
@@ -258,8 +258,8 @@
 		},
 		_mergeCells: function (key) {
 		    var cellAria = this.grid.id() + "_" + key,
-                cells,			// all cells to be painted
-                startCell,
+				cells,			// all cells to be painted
+				startCell,
 				prvCell,		// the cell from the previous pass
 				curCell,		// the cell from the current pass
 				prvCellTxt,		// the text of the prvCell
@@ -272,7 +272,7 @@
 				args,			// event arguments
 				cval,			// current repeating value
 				noCancel;		// event cancelled
-		    if (hasFixedCols && this.grid.isFixedColumn(key)) {
+			if (hasFixedCols && this.grid.isFixedColumn(key)) {
 				// M.H. 23 Aug 2013 Fix for bug #150006: When row selectors are enabled and you sort a fixed column the cell merging is applied to the wrong column.
 				cells = this.grid.container()
 					.find("#" + this.grid.id() + "_fixed tbody tr>td[aria-describedby=\'" + cellAria + "\']");
@@ -291,41 +291,41 @@
 				if (prvCellTxt === curCellTxt &&
 					prvCellTxt !== cval &&
 					!curCell.attr("gbsummarycell")) {
-				    /* a new merged group is being created */
-				    if (str === false) {
-				        args = this._getEventArgsForCell(prvCell);
-				        noCancel = this._trigger(this.events.cellsMerging, this, args);
-				        /*	canceling the event cause the whole group to not be grouped */
-				        if (noCancel !== true) {
-				            cval = prvCellTxt;
-				            prvCell = curCell;
-				            continue;
-				        }
-				    }
-				    /* clearing cancelled values */
-				    cval = null;
-				    str = true;
-				    if (first === true) {
-				        if (this.options.mergeType === "visual" && !cells.eq(i - 1)[0].fictive) {
-				            cells.eq(i - 1).addClass(this.css.mergedCellsTop);
-				        } else if (this.options.mergeType === "physical" && cells.eq(i - 1)[0].fictive) {
-                            /* The previous cell is fictive so we can make that start cell of the merged group when physical and apply rowspan, go to the next one */
-				            str = false;
-				            prvCell = curCell;
-				            continue;
-				        }
+					/* a new merged group is being created */
+					if (str === false) {
+						args = this._getEventArgsForCell(prvCell);
+						noCancel = this._trigger(this.events.cellsMerging, this, args);
+						/*	canceling the event cause the whole group to not be grouped */
+						if (noCancel !== true) {
+							cval = prvCellTxt;
+							prvCell = curCell;
+							continue;
+						}
+					}
+					/* clearing cancelled values */
+					cval = null;
+					str = true;
+					if (first === true) {
+						if (this.options.mergeType === "visual" && !cells.eq(i - 1)[ 0 ].fictive) {
+							cells.eq(i - 1).addClass(this.css.mergedCellsTop);
+						} else if (this.options.mergeType === "physical" && cells.eq(i - 1)[ 0 ].fictive) {
+							/* The previous cell is fictive so we can make that start cell of the merged group when physical and apply rowspan, go to the next one */
+							str = false;
+							prvCell = curCell;
+							continue;
+						}
 
-				        startCell = prvCell;
-				        first = false;
-				        count++;
-				    }
-				    if (this.options.mergeType === "visual") {
-				        if (!curCell[ 0 ].fictive) {
-				            curCell.addClass(this.css.mergedCell);
-				        }
-				    } else if (this.options.mergeType === "physical") {
-				        curCell.css("display", "none");
-				    }
+						startCell = prvCell;
+						first = false;
+						count++;
+					}
+					if (this.options.mergeType === "visual") {
+						if (!curCell[ 0 ].fictive) {
+							curCell.addClass(this.css.mergedCell);
+						}
+					} else if (this.options.mergeType === "physical") {
+						curCell.css("display", "none");
+					}
 					count++;
 				} else {
 					/* if we had a merged cells group before add the merged
@@ -334,12 +334,12 @@
 						args.count = count;
 						this._trigger(this.events.cellsMerged, this, args);
 						if (this.options.mergeType === "visual") {
-						    /* this will never be fictive so we don't need to check */
-						    cells.eq(i - 1).addClass(this.css.mergedCellsBottom);
+							/* this will never be fictive so we don't need to check */
+							cells.eq(i - 1).addClass(this.css.mergedCellsBottom);
 						} else if (this.options.mergeType === "physical") {
-						    /* Set the rowspan for the first cell in the merged group for physical merging */
-						    startCell.attr("rowspan", count);
-						    startCell.addClass(this.css.physicalMergedCell);
+							/* Set the rowspan for the first cell in the merged group for physical merging */
+							startCell.attr("rowspan", count);
+							startCell.addClass(this.css.physicallyMergedCell);
 						}
 						count = 0;
 						str = false;
@@ -351,12 +351,12 @@
 			if (str === true) {
 				args.count = count;
 				this._trigger(this.events.cellsMerged, this, args);
-				if (this.options.mergeType === "visual" && !cells.eq(cells.length - 1)[0].fictive) {
+				if (this.options.mergeType === "visual" && !cells.eq(cells.length - 1)[ 0 ].fictive) {
 				    cells.eq(cells.length - 1).addClass(this.css.mergedCellsBottom);
 				} else if (this.options.mergeType === "physical") {
-                    /* Set the rowspan for the first cell in the merged group for physical merging */
-				    startCell.attr("rowspan", count);
-				    startCell.addClass(this.css.physicalMergedCell);
+					/* Set the rowspan for the first cell in the merged group for physical merging */
+					startCell.attr("rowspan", count);
+					startCell.addClass(this.css.physicallyMergedCell);
 				}
 			}
 		},
@@ -446,12 +446,12 @@
 		    }
 		    for (i = 0; i < cells.length; i++) {
 		        if (isPhysical) {
-		            $(cells[i])
+		            $(cells[ i ])
 						.removeAttr("rowspan")
-                        .removeClass(self.css.physicalMergedCell)
+                        .removeClass(self.css.physicallyMergedCell)
 						.css("display", "");
 		        } else {
-		            $(cells[i])
+		            $(cells[ i ])
 						.removeClass(self.css.mergedCellsTop)
 						.removeClass(self.css.mergedCell)
 						.removeClass(self.css.mergedCellsBottom);
