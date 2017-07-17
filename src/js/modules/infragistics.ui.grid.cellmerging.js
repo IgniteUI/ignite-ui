@@ -53,25 +53,6 @@
 			physicallyMergedCell: "ui-iggrid-physicalmergedcell"
 		},
 		options: {
-			/* type="regular|merged" controls the initial state
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features : [
-						{
-							name : "CellMerging",
-							initialState: "merged"
-						}
-					]
-				});
-
-				//Get
-				var state = $(".selector").igGridCellMerging("option", "initialState");
-			```
-			regular type="string" the grid won't be initialized with cells merged
-			merged type="string" the grid will be initialized with cells merged
-			*/
-			initialState: "regular",
 			/* type="visual|physical" Defines the type of merging.
 			```
 				//Initialize
@@ -85,12 +66,89 @@
 				});
 
 				//Get
-				var state = $(".selector").igGridCellMerging("option", "initialState");
+				var mergeType = $(".selector").igGridCellMerging("option", "mergeType");
 			```
 			visual type="string" the grid cells will be merged only visually
 			physical type="string" the grid cell will be merged physically throughout rowspan
 			*/
 			mergeType: "visual",
+			/* type="sorting|always|never" Defines when merging should be applied.
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features : [
+							{
+								name : "CellMerging",
+								mergeOn: "always"
+							}
+						]
+					});
+
+					//Get
+					var mergeOn = $(".selector").igGridCellMerging("option", "mergeOn");
+				```
+				sorting type="string" Only sorted columns will have merging applied
+				always type="string" Merging will be applied to all columns always
+				never type="string" No merging will be applied
+			*/
+			mergeOn: "sorting",
+			/* type="array" A list of column settings that specifies hiding options on a per column basis.
+			```
+				//Initialize
+				$(".selector").%%ParentWidgetName%%({
+					features : [
+						{
+							name : "Hiding",
+							columnSettings: [
+								{ columnKey: "ProductID", mergeOn: "always" }
+							]
+						}
+					]
+				});
+				//Get
+				var columnSettings = $(".selector").%%WidgetName%%("option", "columnSettings");
+			```
+			*/
+			columnSettings: [
+				{
+					/* type="string" Column key. this is a required property in every column setting if columnIndex is not set.
+					```
+						//Initialize
+						$(".selector").%%ParentWidgetName%%({
+							features: [
+								{
+									name: "Hiding",
+									columnSettings: [
+										{ columnKey: "ProductID", mergeOn: "always" }
+									]
+								}
+							]
+						});
+					```
+					*/
+					columnKey: null,
+					/* type="sorting|always|never" Defines when merging should be applied.
+						```
+							//Initialize
+							$(".selector").igGrid({
+								features : [
+									{
+										name : "CellMerging",
+										mergeOn: "always"
+									}
+								]
+							});
+
+							//Get
+							var mergeOn = $(".selector").igGridCellMerging("option", "mergeOn");
+						```
+						sorting type="string"
+						always type="string"
+						never type="string"
+					*/
+					mergeOn: "sorting"
+				}
+			],
 			/* type="bool" Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. */
 			inherit: false
 		},
@@ -199,16 +257,29 @@
 			this._sortingRequested = false;
 			this._v = false;
 		},
-		destroy: function () {
-			/*
-			```
-				$(".selector").igGridCellMerging("destroy");
-			```
-			*/
-			this._unmergeCells();
-			this._unregisterEvents();
-			$.Widget.prototype.destroy.call(this);
-			return this;
+		_initColumnSettings: function () {
+			/* Take the configured columns settings, and for the rest use the default settings while ordering the as well */
+			var i, defaultSettings,
+				columns = this.grid.options.columns,
+				columnSettings = this.options.columnSettings;
+			this._columnSettings = [];
+
+			/* Initialize the default settings */
+			for (i = 0; i < columns.length; i++) {
+				this._columnSettings[ columns[ i ].key ] = {
+					mergeOn: this.options.mergeOn ? this.options.mergeOn : "sorting"
+				};
+			}
+
+			/* Merge the columSettings with the default ones */
+			for (i = 0; i < columnSettings.length; i++) {
+				if (!columnSettings[ i ].columnKey) { continue; }
+
+				defaultSettings = this._columnSettings[ columnSettings[ i ].columnKey ];
+				this._columnSettings[ columnSettings[ i ].columnKey ] =
+					$.extend(defaultSettings, columnSettings[ i ]);
+				/* The columnKey would be in two places if columnSettings for col are set, but that's the side effect of using object for easy access of settings */
+			}
 		},
 		_gridSorting: function () {
 			this._sortingRequested = true;
@@ -217,33 +288,32 @@
 			this._sortingRequested = false;
 			this._notInitial = true;
 		},
+		/* Return oject with keys the columns that are sorted */
+		_getSortedColumns: function () {
+			var i,
+				sExp = this.grid.dataSource.settings.sorting.expressions,
+				sortedColumns = {};
+			for (i = 0; i < sExp.length; i++) {
+				sortedColumns[ sExp[ i ].fieldName ] = true;
+			}
+			return sortedColumns;
+		},
 		_gridRendered: function () {
-			var key, index, sExp = this.grid.dataSource.settings.sorting.expressions, i, j;
-			if (this.options.initialState === "merged" &&
-				this._sortingRequested === false &&
-				!this._notInitial) {
-				for (j = 0; j < this.grid._visibleColumns().length; j++) {
-					if (this.grid.options.virtualizationMode === "fixed" &&
-						this.options.mergeType === "physical") {
-						this._unmergeCells(this.grid._visibleColumns()[ j ].key);
-					}
-					this._mergeCells(this.grid._visibleColumns()[ j ].key);
-				}
-			} else {
-				for (i = 0; i < sExp.length; i++) {
-					key = sExp[ i ].fieldName;
-					for (j = 0; j < this.grid._visibleColumns().length; j++) {
-						if (this.grid._visibleColumns()[ j ].key === key) {
-							index = j;
-							break;
-						}
-					}
-					if (typeof (this.grid._startColIndex) === "number") {
-						index -= this.grid._startColIndex;
-					}
-					if (index !== null && index !== undefined && key) {
-					    this._mergeCells(key);
-					}
+			var key, index, i, j, colSetting,
+				visibleColumns = this.grid._visibleColumns(),
+				sortedColumns = this._getSortedColumns();
+
+			if (this.options.mergeType === "physical" &&
+				this.grid.options.virtualizationMode === "fixed") {
+					this._unmergeCells();
+			}
+
+			for (i = 0; i < visibleColumns.length; i++) {
+				colSetting = this._columnSettings[ visibleColumns[ i ].key ];
+				if (colSetting.mergeOn === "never") { continue; }
+				if (colSetting.mergeOn === "always" ||
+					(colSetting.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ])) {
+					this._mergeCells(visibleColumns[ i ].key);
 				}
 			}
 		},
@@ -257,9 +327,9 @@
 			this._gridRendered();
 		},
 		_mergeCells: function (key) {
-		    var cellAria = this.grid.id() + "_" + key,
+			var cellAria = this.grid.id() + "_" + key,
 				cells,			// all cells to be painted
-				startCell,
+				startCell,		// the cell at the start of a merge group
 				prvCell,		// the cell from the previous pass
 				curCell,		// the cell from the current pass
 				prvCellTxt,		// the text of the prvCell
@@ -352,7 +422,7 @@
 				args.count = count;
 				this._trigger(this.events.cellsMerged, this, args);
 				if (this.options.mergeType === "visual" && !cells.eq(cells.length - 1)[ 0 ].fictive) {
-				    cells.eq(cells.length - 1).addClass(this.css.mergedCellsBottom);
+					cells.eq(cells.length - 1).addClass(this.css.mergedCellsBottom);
 				} else if (this.options.mergeType === "physical") {
 					/* Set the rowspan for the first cell in the merged group for physical merging */
 					startCell.attr("rowspan", count);
@@ -432,31 +502,31 @@
 				.index(row) + (this.grid._startRowIndex || 0);
 		},
 		_unmergeCells: function (columnKey) {
-		    var dataRows = this.grid.element
+			var dataRows = this.grid.element
 				.children("tbody")
 				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])"),
 				cells, i, isPhysical = this.options.mergeType === "physical",
 				sel = columnKey ? "td[aria-describedby='" + this.grid.id() + "_" + columnKey + "']" : "td",
 				self = this;
-		    cells = dataRows.children(sel);
-		    if (isPhysical) {
-		        cells = cells.filter("td[rowspan], td:hidden");
-		    } else {
-		        cells = cells.filter("td." + self.css.mergedCellsTop + ", td." + self.css.mergedCell);
-		    }
-		    for (i = 0; i < cells.length; i++) {
-		        if (isPhysical) {
-		            $(cells[ i ])
+			cells = dataRows.children(sel);
+			if (isPhysical) {
+				cells = cells.filter("td[rowspan], td:hidden");
+			} else {
+				cells = cells.filter("td." + self.css.mergedCellsTop + ", td." + self.css.mergedCell);
+			}
+			for (i = 0; i < cells.length; i++) {
+				if (isPhysical) {
+					$(cells[ i ])
 						.removeAttr("rowspan")
-                        .removeClass(self.css.physicallyMergedCell)
+						.removeClass(self.css.physicallyMergedCell)
 						.css("display", "");
-		        } else {
-		            $(cells[ i ])
+				} else {
+					$(cells[ i ])
 						.removeClass(self.css.mergedCellsTop)
 						.removeClass(self.css.mergedCell)
 						.removeClass(self.css.mergedCellsBottom);
-		        }
-		    }
+				}
+			}
 		},
 		_createHandlers: function () {
 			this._sortingInitiatedHandler = $.proxy(this._gridSorting, this);
@@ -490,6 +560,18 @@
 			this._createHandlers();
 			this._unregisterEvents();
 			this._registerEvents();
+			this._initColumnSettings();
+		},
+		destroy: function () {
+			/*
+			```
+				$(".selector").igGridCellMerging("destroy");
+			```
+			*/
+			this._unmergeCells();
+			this._unregisterEvents();
+			$.Widget.prototype.destroy.call(this);
+			return this;
 		}
 	});
 	$.extend($.ui.igGridCellMerging, { version: "<build_number>" });

@@ -27,7 +27,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script> 
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
@@ -59,7 +59,7 @@
 		namedData[7] = { "ProductID": "8", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": "$ 1000", "DateAdded": new Date(), "Country": "France", "Brand": "Bavaria Tech" };
 		namedData[8] = { "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$ 1000", "DateAdded": new Date(), "Country": "Greece", "Brand": "Bavaria Tech" };
 		namedData[9] = { "ProductID": "10", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$ 1000", "DateAdded": new Date(), "Country": "Portugal", "Brand": "Fishy" };
-        namedData[10] = { "ProductID": "11", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000" , "DateAdded": new Date(), "Country": "Russia", "Brand": "Dumbpad" };
+		namedData[10] = { "ProductID": "11", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000" , "DateAdded": new Date(), "Country": "Russia", "Brand": "Dumbpad" };
 		namedData[11] = { "ProductID": "12", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "DateAdded": new Date(), "Country": "Russia", "Brand": "KurgerBing" };
 		namedData[12] = { "ProductID": "13", "UnitsInStock": "4356", "ProductDescription": "Beer", "UnitPrice": "$ 500", "DateAdded": new Date(), "Country": "Russia", "Brand": "Heineckola" };
 		namedData[13] = { "ProductID": "14", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": "$ 1000", "DateAdded": new Date(), "Country": "Ukraine", "Brand": "Huiwei" };
@@ -127,7 +127,7 @@
 						},
 						{
 							name: "CellMerging",
-							initialState: "merged"
+							mergeOn: "always",
 						},
 						{
 							name: "Sorting",
@@ -177,7 +177,7 @@
 						},
 						{
 							name: "CellMerging",
-							initialState: "merged"
+							mergeOn: "sorting"
 						},
 						{
 							name: "Sorting",
@@ -239,7 +239,7 @@
 						},
 						{
 							name: "CellMerging",
-							initialState: "merged"
+							mergeOn: "sorting",
 						},
 						{
 							name: "Sorting",
@@ -337,13 +337,13 @@
 						features: [
 						{
 							name: 'CellMerging',
-							initialState: 'regular'
+							mergeOn: "sorting"
 						}]
 					}],
 					features: [
 					{
 						name: 'CellMerging',
-						initialState: "regular"
+						mergeOn: "sorting"
 					},
 					{
 						name: 'Sorting',
@@ -410,13 +410,13 @@
 						features: [
 						{
 							name: 'CellMerging',
-							initialState: 'regular'
+							mergeOn: "sorting"
 						}]
 					}],
 					features: [
 					{
 						name: 'CellMerging',
-						initialState: "regular"
+						mergeOn: "sorting"
 					},
 					{
 						name: 'Sorting',
@@ -466,7 +466,7 @@
 						},
 						{
 							name: "CellMerging",
-							initialState: "merged"
+							mergeOn: "always"
 						},
 						{
 							name: "Sorting",
@@ -515,13 +515,13 @@
 						features: [
 						{
 							name: 'CellMerging',
-							initialState: 'regular'
+							mergeOn: "sorting"
 						}]
 					}],
 					features: [
 					{
 						name: 'CellMerging',
-						initialState: "regular"
+						mergeOn: "sorting"
 					},
 					{
 						name: 'Sorting',
@@ -626,7 +626,7 @@
 					features: [,
 						{
 							name: "CellMerging",
-							initialState: "merged",
+							mergeOn: "always",
 							mergeType: "physical"
 						}
 					],
@@ -672,7 +672,7 @@
 					features: [,
 						{
 							name: "CellMerging",
-							initialState: "merged",
+							mergeOn: "always",
 							mergeType: "physical"
 						}
 					],
@@ -740,7 +740,7 @@
 					features: [,
 						{
 							name: "CellMerging",
-							initialState: "merged",
+							mergeOn: "always",
 							mergeType: "physical"
 						}
 					]
@@ -828,7 +828,7 @@
 					features: [,
 						{
 							name: "CellMerging",
-							initialState: "merged",
+							mergeOn: "always",
 							mergeType: "physical"
 						}
 					],
@@ -898,7 +898,7 @@
 					features: [,
 						{
 							name: "CellMerging",
-							initialState: "merged",
+							mergeOn: "always",
 							mergeType: "physical"
 						}
 					],
