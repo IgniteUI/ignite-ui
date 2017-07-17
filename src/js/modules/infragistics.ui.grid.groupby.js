@@ -4125,11 +4125,11 @@
 					}
 
 					/* Apply template */
-					tr += "<p style='margin: 0'>" +
+					tr += "<div style='margin: 0'>" +
 								colSetting[ 0 ].groupSummaries[ summIndex ].summaryTemplate
 									.replace("{label}", summLabel)
 									.replace("{value}", summValue) +
-							"</p>";
+							"</div>";
 				}
 				tr += "</td>";
 			}
