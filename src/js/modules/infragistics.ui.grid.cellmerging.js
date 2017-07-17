@@ -43,12 +43,14 @@
 	"use strict";
 	$.widget("ui.igGridCellMerging", {
 		css: {
-			/* Classes applied to the top cell of a merged group */
+			/* Classes applied to the top cell of a visually merged group */
 			mergedCellsTop: "ui-iggrid-mergedcellstop",
-			/* Classes applied to the bottom cell of a merged group */
+			/* Classes applied to the bottom cell of a visually merged group */
 			mergedCellsBottom: "ui-iggrid-mergedcellsbottom",
-			/* Classes applied to every cell of a merged group */
-			mergedCell: "ui-iggrid-mergedcell"
+			/* Classes applied to every cell of a visually merged group */
+			mergedCell: "ui-iggrid-mergedcell",
+			/* Classes applied to every cell of a physically merged group*/
+			physicallyMergedCell: "ui-iggrid-physicalmergedcell"
 		},
 		options: {
 			/* type="regular|merged" controls the initial state
@@ -70,6 +72,25 @@
 			merged type="string" the grid will be initialized with cells merged
 			*/
 			initialState: "regular",
+			/* type="visual|physical" Defines the type of merging.
+			```
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "CellMerging",
+							mergeType: "physical"
+						}
+					]
+				});
+
+				//Get
+				var state = $(".selector").igGridCellMerging("option", "initialState");
+			```
+			visual type="string" the grid cells will be merged only visually
+			physical type="string" the grid cell will be merged physically throughout rowspan
+			*/
+			mergeType: "visual",
 			/* type="bool" Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. */
 			inherit: false
 		},
@@ -184,7 +205,7 @@
 				$(".selector").igGridCellMerging("destroy");
 			```
 			*/
-			this._removePaint();
+			this._unmergeCells();
 			this._unregisterEvents();
 			$.Widget.prototype.destroy.call(this);
 			return this;
@@ -202,7 +223,11 @@
 				this._sortingRequested === false &&
 				!this._notInitial) {
 				for (j = 0; j < this.grid._visibleColumns().length; j++) {
-					this._paintMergedCells(j, this.grid._visibleColumns()[ j ].key);
+					if (this.grid.options.virtualizationMode === "fixed" &&
+						this.options.mergeType === "physical") {
+						this._unmergeCells(this.grid._visibleColumns()[ j ].key);
+					}
+					this._mergeCells(this.grid._visibleColumns()[ j ].key);
 				}
 			} else {
 				for (i = 0; i < sExp.length; i++) {
@@ -217,7 +242,7 @@
 						index -= this.grid._startColIndex;
 					}
 					if (index !== null && index !== undefined && key) {
-						this._paintMergedCells(index, key);
+					    this._mergeCells(key);
 					}
 				}
 			}
@@ -231,8 +256,10 @@
 		_columnsCollectionModified: function () {
 			this._gridRendered();
 		},
-		_paintMergedCells: function (index, key) {
-			var cells,			// all cells to be painted
+		_mergeCells: function (key) {
+		    var cellAria = this.grid.id() + "_" + key,
+				cells,			// all cells to be painted
+				startCell,
 				prvCell,		// the cell from the previous pass
 				curCell,		// the cell from the current pass
 				prvCellTxt,		// the text of the prvCell
@@ -245,26 +272,13 @@
 				args,			// event arguments
 				cval,			// current repeating value
 				noCancel;		// event cancelled
-			if (hasFixedCols) {
-				// M.H. 28 Feb 2014 Fix for bug #165654: When fixed column is hidden cell merging is applied to the wrong column.
-				if (key) {
-					index = this.grid.getVisibleIndexByKey(key, true) + 1;// include non-data columns(if row selectors are enabled)
-				} else {
-					index = (index + 1 + this._getSystemFixedColumnsCount());
-				}
-				if (this.grid.isFixedColumn(key)) {
-					// M.H. 23 Aug 2013 Fix for bug #150006: When row selectors are enabled and you sort a fixed column the cell merging is applied to the wrong column.
-					cells = this.grid.container()
-						.find("#" + this.grid.id() + "_fixed tbody tr>td:nth-child(" + index + ")");
-				} else {
-					cells = this.grid.container()
-						.find("#" + this.grid.id() + " tbody tr>td:nth-child(" + index + ")");
-				}
+			if (hasFixedCols && this.grid.isFixedColumn(key)) {
+				// M.H. 23 Aug 2013 Fix for bug #150006: When row selectors are enabled and you sort a fixed column the cell merging is applied to the wrong column.
+				cells = this.grid.container()
+					.find("#" + this.grid.id() + "_fixed tbody tr>td[aria-describedby=\'" + cellAria + "\']");
 			} else {
 				cells = this.grid.container()
-					.find("#" + this.grid.id() + " tbody tr>td:nth-child(" +
-					(index + 1 + this._getSystemColumnsCount()) +
-					")");
+					.find("#" + this.grid.id() + " tbody tr>td[aria-describedby=\'" + cellAria + "\']");
 			}
 			/* the function will add fictive cells to the start and end of the cell array
 			representing the data of the cell above and below the visible arrea of a hierarchical grid */
@@ -292,14 +306,25 @@
 					cval = null;
 					str = true;
 					if (first === true) {
-						if (!cells.eq(i - 1)[ 0 ].fictive) {
+						if (this.options.mergeType === "visual" && !cells.eq(i - 1)[ 0 ].fictive) {
 							cells.eq(i - 1).addClass(this.css.mergedCellsTop);
+						} else if (this.options.mergeType === "physical" && cells.eq(i - 1)[ 0 ].fictive) {
+							/* The previous cell is fictive so we can make that start cell of the merged group when physical and apply rowspan, go to the next one */
+							str = false;
+							prvCell = curCell;
+							continue;
 						}
+
+						startCell = prvCell;
 						first = false;
 						count++;
 					}
-					if (!curCell[ 0 ].fictive) {
-						curCell.addClass(this.css.mergedCell);
+					if (this.options.mergeType === "visual") {
+						if (!curCell[ 0 ].fictive) {
+							curCell.addClass(this.css.mergedCell);
+						}
+					} else if (this.options.mergeType === "physical") {
+						curCell.css("display", "none");
 					}
 					count++;
 				} else {
@@ -307,10 +332,16 @@
 					cells bottom class and throw merged event */
 					if (str === true) {
 						args.count = count;
-						count = 0;
 						this._trigger(this.events.cellsMerged, this, args);
-						/* this will never be fictive so we don't need to check */
-						cells.eq(i - 1).addClass(this.css.mergedCellsBottom);
+						if (this.options.mergeType === "visual") {
+							/* this will never be fictive so we don't need to check */
+							cells.eq(i - 1).addClass(this.css.mergedCellsBottom);
+						} else if (this.options.mergeType === "physical") {
+							/* Set the rowspan for the first cell in the merged group for physical merging */
+							startCell.attr("rowspan", count);
+							startCell.addClass(this.css.physicallyMergedCell);
+						}
+						count = 0;
 						str = false;
 					}
 					first = true;
@@ -320,8 +351,12 @@
 			if (str === true) {
 				args.count = count;
 				this._trigger(this.events.cellsMerged, this, args);
-				if (!cells.eq(cells.length - 1)[ 0 ].fictive) {
-					cells.eq(cells.length - 1).addClass(this.css.mergedCellsBottom);
+				if (this.options.mergeType === "visual" && !cells.eq(cells.length - 1)[ 0 ].fictive) {
+				    cells.eq(cells.length - 1).addClass(this.css.mergedCellsBottom);
+				} else if (this.options.mergeType === "physical") {
+					/* Set the rowspan for the first cell in the merged group for physical merging */
+					startCell.attr("rowspan", count);
+					startCell.addClass(this.css.physicallyMergedCell);
 				}
 			}
 		},
@@ -396,18 +431,32 @@
 				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])")
 				.index(row) + (this.grid._startRowIndex || 0);
 		},
-		_removePaint: function () {
-			var dataRows = this.grid.element
+		_unmergeCells: function (columnKey) {
+		    var dataRows = this.grid.element
 				.children("tbody")
 				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])"),
-				cells, i;
-			cells = dataRows.children("td." + this.css.mergedCellsTop + ",td." + this.css.mergedCell);
-			for (i = 0; i < cells.length; i++) {
-				$(cells[ i ])
-					.removeClass(this.css.mergedCellsTop)
-					.removeClass(this.css.mergedCell)
-					.removeClass(this.css.mergedCellsBottom);
-			}
+				cells, i, isPhysical = this.options.mergeType === "physical",
+				sel = columnKey ? "td[aria-describedby='" + this.grid.id() + "_" + columnKey + "']" : "td",
+				self = this;
+		    cells = dataRows.children(sel);
+		    if (isPhysical) {
+		        cells = cells.filter("td[rowspan], td:hidden");
+		    } else {
+		        cells = cells.filter("td." + self.css.mergedCellsTop + ", td." + self.css.mergedCell);
+		    }
+		    for (i = 0; i < cells.length; i++) {
+		        if (isPhysical) {
+		            $(cells[ i ])
+						.removeAttr("rowspan")
+                        .removeClass(self.css.physicallyMergedCell)
+						.css("display", "");
+		        } else {
+		            $(cells[ i ])
+						.removeClass(self.css.mergedCellsTop)
+						.removeClass(self.css.mergedCell)
+						.removeClass(self.css.mergedCellsBottom);
+		        }
+		    }
 		},
 		_createHandlers: function () {
 			this._sortingInitiatedHandler = $.proxy(this._gridSorting, this);
