@@ -861,6 +861,9 @@
     <Compile Include="Grid\IRecordCountProvider.cs" />
     <Compile Include="Grid\CellMerging\GridCellMerging.cs" />
     <Compile Include="Grid\CellMerging\GridCellMergingWrapper.cs" />
+	<Compile Include="Grid\CellMerging\CellMergingColumnSetting.cs" />
+    <Compile Include="Grid\CellMerging\CellMergingColumnSettingBuilder.cs" />
+    <Compile Include="Grid\CellMerging\CellMergingColumnSettingWrapper.cs" />
     <Compile Include="Grid\Paging\GridPaging.cs" />
     <Compile Include="Grid\Paging\GridPagingClientEvents.cs" />
     <Compile Include="Grid\Paging\GridPagingWrapper.cs" />

@@ -1,5 +1,6 @@
 ﻿#region
 using System;
+using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 
@@ -7,66 +8,91 @@ using System.Linq;
 
 namespace Infragistics.Web.Mvc
 {
-    #region GridCellMerging
-    /// <summary>
-    /// class defining grid cellmerging options
-    /// </summary>
-    public class GridCellMerging : GridInheritableFeature
-    {
-        #region Constructor
-        /// <summary>
-        /// initialization with default values for GridCellMerging 
-        /// </summary>
-        public GridCellMerging()
-        {
-            SetString("name", "CellMerging");
-        }
-        #endregion // Constructor
+	#region GridCellMerging
+	/// <summary>
+	/// class defining grid cellmerging options
+	/// </summary>
+	public class GridCellMerging : GridInheritableFeature
+	{
+		#region Constructor
+		/// <summary>
+		/// initialization with default values for GridCellMerging 
+		/// </summary>
+		public GridCellMerging()
+		{
+			SetString("name", "CellMerging");
+		}
+		#endregion // Constructor
 
-        #region Name
-        /// <summary>
-        /// Feature name
-        /// </summary>
-        public override string Name
-        {
-            get
-            {
-                return GetString("name");
-            }
-        }
-        #endregion
+		#region Name
+		/// <summary>
+		/// Feature name
+		/// </summary>
+		public override string Name
+		{
+			get
+			{
+				return GetString("name");
+			}
+		}
+		#endregion
 
-        #region Public Properties
-        /// <summary>
-        /// Controls the initial grid merged state. 
-        /// </summary>
-        public CellMergingInitialState? InitialState
-        {
-            get
-            {
-                return GetString("initialState") == null ?
-                null : (CellMergingInitialState?)Enum.Parse(typeof(CellMergingInitialState), GetString("initialState"), true);
-            }
-            set
-            {
-                SetString("initialState", value == null ? null : value.ToString().ToLower());
-            }
-        }
-        #endregion // Public Properties
+		#region Public Properties
+		/// <summary>
+		/// Defines the type of merging.
+		/// </summary>
+		public CellMergingMergeType? MergeType
+		{
+			get
+			{
+				return GetString("mergeType") == null ?
+				null : (CellMergingMergeType?)Enum.Parse(typeof(CellMergingMergeType), GetString("mergeType"), true);
+			}
+			set
+			{
+				SetString("mergeType", value == null ? null : value.ToString().ToLower());
+			}
+		}
 
-        #region TransformDataSource
-        /// <summary>
-        /// cellmerging don't do changes on the data source 
-        /// </summary>
-        /// <param name="queryString"></param>
-        /// <param name="grid"></param>
-        /// <param name="queryable"></param>
-        public override void TransformDataSource(NameValueCollection queryString, IGridModel grid, out IQueryable queryable)
-        {
-            // N/A
-            queryable = grid.DataSource as IQueryable;
-        }
-        #endregion // TransformDataSource
-    }
-    #endregion //GridCellMerging
+		/// <summary>
+		/// Defines when merging should be applied.
+		/// </summary>
+		public CellMergingMergeOn? MergeOn
+		{
+			get
+			{
+				return GetString("mergeOn") == null ?
+				null : (CellMergingMergeOn?)Enum.Parse(typeof(CellMergingMergeOn), GetString("mergeOn"), true);
+			}
+			set
+			{
+				SetString("mergeOn", value == null ? null : value.ToString().ToLower());
+			}
+		}
+
+		/// <summary>
+		/// list of column settings 
+		/// </summary>
+		public List<CellMergingColumnSetting> ColumnSettings
+		{
+			get { return GetIEnumerable<List<CellMergingColumnSetting>>("columnSettings"); }
+			set { SetIEnumerable("columnSettings", value); }
+		}
+		#endregion // Public Properties
+
+		#region TransformDataSource
+		/// <summary>
+		/// cellmerging don't do changes on the data source 
+		/// </summary>
+		/// <param name="queryString"></param>
+		/// <param name="grid"></param>
+		/// <param name="queryable"></param>
+		public override void TransformDataSource(NameValueCollection queryString, IGridModel grid, out IQueryable queryable)
+		{
+			// N/A
+			queryable = grid.DataSource as IQueryable;
+		}
+		#endregion // TransformDataSource
+	}
+	#endregion //GridCellMerging
 }

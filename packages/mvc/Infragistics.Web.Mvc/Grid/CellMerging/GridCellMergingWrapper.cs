@@ -1,4 +1,5 @@
 ﻿#region usings
+using System;
 using System.Collections.Generic;
 #endregion //usings
 
@@ -12,19 +13,43 @@ namespace Infragistics.Web.Mvc
     {
         #region Members
         private GridCellMerging m = new GridCellMerging();
-        #endregion //Members
+		#endregion //Members
 
-        #region Chained Methods
-        /// <summary>
-        /// <see cref="GridCellMerging.InitialState"/>
-        /// </summary>
-        /// <param name="initialState"></param>
-        /// <returns></returns>
-        public GridCellMergingWrapper InitialState(CellMergingInitialState? initialState)
-        {
-            m.InitialState = initialState;
-            return this;
-        }
+		#region Chained Methods
+		/// <summary>
+		/// <see cref="GridCellMerging.MergeType"/>
+		/// </summary>
+		/// <param name="mergeType"></param>
+		/// <returns></returns>
+		public GridCellMergingWrapper MergeType(CellMergingMergeType? mergeType)
+		{
+			m.MergeType = mergeType;
+			return this;
+		}
+
+		/// <summary>
+		/// <see cref="GridCellMerging.MergeOn"/>
+		/// </summary>
+		/// <param name="mergeOn"></param>
+		/// <returns></returns>
+		public GridCellMergingWrapper MergeOn(CellMergingMergeOn? mergeOn)
+		{
+			m.MergeOn = mergeOn;
+			return this;
+		}
+
+		/// <summary>
+		/// sorting column settings 
+		/// </summary>
+		/// <param name="builder"></param>
+		/// <returns></returns>
+		public GridCellMergingWrapper ColumnSettings(Action<CellMergingColumnSettingBuilder<CellMergingColumnSetting>> builder)
+		{
+			var b = new CellMergingColumnSettingBuilder<CellMergingColumnSetting>();
+			builder(b);
+			m.ColumnSettings = b.Settings;
+			return this;
+		}
 
 		/// <summary>
 		/// <see cref="Infragistics.Web.Mvc.ModelWidgetBase.ClientEvents"/>
