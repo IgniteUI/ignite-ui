@@ -451,20 +451,41 @@ namespace Infragistics.Web.Mvc
 	}
 	#endregion //GroupAreaVisibility
 
-	#region CellMergingInitialState
+	#region CellMergingMergeType
 	/// <summary>
-	/// visibility options for tooltips
+	/// option for type of merging applied
 	/// </summary>
-	public enum CellMergingInitialState
+	public enum CellMergingMergeType
 	{
 		/// <summary>
-		/// no merging is applied when grid is initialized
+		/// The grid cells will be merged only visually
 		/// </summary>
-		Regular,
+		Visual,
 		/// <summary>
-		/// merging is applied to all grid columns during initialization
+		/// The grid cell will be merged physically throughout rowspan
 		/// </summary>
-		Merged
+		Physical
+	}
+	#endregion
+
+	#region CellMergingMergeOn
+	/// <summary>
+	/// option for when merging should be applied
+	/// </summary>
+	public enum CellMergingMergeOn
+	{
+		/// <summary>
+		/// Only sorted columns will have merging applied
+		/// </summary>
+		Sorting,
+		/// <summary>
+		/// Merging will be applied to all columns always
+		/// </summary>
+		Always,
+		/// <summary>
+		/// No merging will be applied
+		/// </summary>
+		Never
 	}
 	#endregion
 
