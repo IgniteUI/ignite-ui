@@ -34,7 +34,7 @@
 (function ($) {
 	/* Grid selection jQuery UI widget */
 	"use strict";
-	$.widget("ui.igGridSelection", {
+	$.widget("ui.igGridSelection", $.ui.igWidget, {
 	    /* parentWidgetName="igGrid"*/
 		css: {
 			/* classes applied to a cell once it's selected */
@@ -580,7 +580,7 @@
 			$.Widget.prototype._setOption.apply(this, arguments);
 			/* throw an error for the options that cannot be changed after the widget has been created */
 			if (key === "mode") {
-				throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 			}
 			if (key === "multipleSelection") {
 				this._selection.settings.multipleSelection = value;
