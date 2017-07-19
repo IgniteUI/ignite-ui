@@ -1,5 +1,5 @@
 ﻿/*!@license
-* Infragistics.Web.ClientUI Pivot Data Selector localization resources <build_number>
+* Infragistics.Web.ClientUI Pivot Data Selector localization rdeourcde <build_number>
 *
 * Copyright (c) 2011-<year> Infragistics Inc.
 *
@@ -16,26 +16,27 @@
 	}
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.PivotDataSelector = $.ig.PivotDataSelector || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.de = $.ig.locale.de || {};
 
-    if (!$.ig.PivotDataSelector) {
-        $.ig.PivotDataSelector = {};
-
-        $.extend($.ig.PivotDataSelector, {
-            locale: {
-                invalidBaseElement: " wird nicht als Basiselement unterstützt. Stattdessen DIV verwenden.",
+    $.ig.locale.de.PivotDataSelector = {
+                invalidBaseElement: " wird nicht als Basiselement unterstützt. Stattddesen DIV verwenden.",
                 catalog: "Katalog",
                 cube: "Cube",
                 measureGroup: "Measuregruppe",
                 measureGroupAll: "(Alle)",
                 rows: "Zeilen",
                 columns: "Spalten",
-                measures: "Measures",
+                measurde: "Measurde",
                 filters: "Filter",
                 deferUpdate: "Aktualisierung verzögern",
                 updateLayout: "Layout aktualisieren",
                 selectAll: "Alle auswählen"
-            }
-        });
-    }
-}));// REMOVE_FROM_COMBINED_FILES
+     }
+ 
+    $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.de.PivotDataSelector;
+	return $.ig.locale.de.PivotDataSelector;
+}));// REMOVE_FROM_COMBINED_FILde

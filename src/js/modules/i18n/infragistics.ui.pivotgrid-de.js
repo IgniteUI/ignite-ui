@@ -16,13 +16,13 @@
 	}
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.PivotGrid = $.ig.PivotGrid || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.de = $.ig.locale.de || {};
 
-    if (!$.ig.PivotGrid) {
-        $.ig.PivotGrid = {};
-
-        $.extend($.ig.PivotGrid, {
-            locale: {
+    $.ig.locale.de.PivotGrid = {
                 filtersHeader: "Filterfelder hier ablegen",
                 measuresHeader: "Datenfelder hierher ziehen",
                 rowsHeader: "Zeilenfelder hierher ziehen",
@@ -32,7 +32,8 @@
                 disabledRowsHeader: "Zeilenfelder",
                 disabledColumnsHeader: "Spaltenfelder",
                 noSuchAxis: "Keine solche Achse"
-            }
-        });
-    }
+     }
+ 
+    $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.de.PivotGrid;
+	return $.ig.locale.de.PivotGrid;
 }));// REMOVE_FROM_COMBINED_FILES

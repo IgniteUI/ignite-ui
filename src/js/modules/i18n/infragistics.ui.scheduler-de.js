@@ -15,11 +15,13 @@
     }
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.de = $.ig.locale.de || {};
 
-    if (!$.ig.SchedulerLocale) {
-        $.ig.SchedulerLocale = {
-        	locale: {
+    $.ig.locale.de.SchedulerLocale = {
         		tag: "de-DE", // DO NOT TRANSLATE
         		agenda: "Terminübersicht",
         		month: "Monat",
@@ -50,7 +52,8 @@
                 appointmentDialogResourceLabel: "Ressource",
                 invalidIntervalErrorMessage: "Das von Ihnen eingegebene Ende liegt vor dem Beginn.",
                 dialogCloseButtonText: "Schließen"
-        	}
-        };
-    }
+     }
+ 
+    $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.de.SchedulerLocale;
+	return $.ig.locale.de.SchedulerLocale;
 }));// REMOVE_FROM_COMBINED_FILES

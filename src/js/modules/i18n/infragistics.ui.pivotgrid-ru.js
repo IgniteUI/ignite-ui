@@ -16,13 +16,13 @@
 	}
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.PivotGrid = $.ig.PivotGrid || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.ru = $.ig.locale.ru || {};
 
-    if (!$.ig.PivotGrid) {
-        $.ig.PivotGrid = {};
-
-        $.extend($.ig.PivotGrid, {
-            locale: {
+    $.ig.locale.ru.PivotGrid = {
                 filtersHeader: "Перенесите поля для фильтрования сюда",
                 measuresHeader: "Перенесите данные сюда",
                 rowsHeader: "Перенесите поля для рядов сюда",
@@ -32,7 +32,8 @@
                 disabledRowsHeader: "Поля для рядов",
                 disabledColumnsHeader: "Поля для колонок",
                 noSuchAxis: "Ось не существует"
-            }
-        });
-    }
+     }
+ 
+    $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.ru.PivotGrid;
+	return $.ig.locale.ru.PivotGrid;
 }));// REMOVE_FROM_COMBINED_FILES

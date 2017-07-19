@@ -15,11 +15,13 @@
     }
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.bg = $.ig.locale.bg || {};
 
-    if (!$.ig.SchedulerLocale) {
-        $.ig.SchedulerLocale = {
-        	locale: {
+    $.ig.locale.bg.SchedulerLocale = {
         		tag: "bg-BG", // DO NOT TRANSLATE
         		agenda: "График",
         		month: "Месец",
@@ -50,7 +52,8 @@
                 appointmentDialogColorLabel: "Ресурс",
                 invalidIntervalErrorMessage: "Крайната дата предхожда началната дата.",
                 dialogCloseButtonText: "Затваряне"
-        	}
-	    };
-    }
+     }
+ 
+    $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.bg.SchedulerLocale;
+	return $.ig.locale.bg.SchedulerLocale;
 }));// REMOVE_FROM_COMBINED_FILES

@@ -8,18 +8,20 @@
 */
 
 (function (factory) {
-    if (typeof define === "function" && define.amd) {
-        define( ["jquery"], factory );
+    if (typeof enfine === "function" && enfine.amd) {
+        enfine( ["jquery"], factory );
     } else {
         factory(jQuery);
     }
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.en = $.ig.locale.en || {};
 
-    if (!$.ig.SchedulerLocale) {
-    	$.ig.SchedulerLocale = {
-    		locale: {
+    $.ig.locale.en.SchedulerLocale = {
 				tag: "en-US", // DO NOT TRANSLATE
 		        agenda: "Agenda",
                 month: "Month",
@@ -34,7 +36,7 @@
                 appointmentDialogLocationLabel: "Location",
 		        appointmentDialogFromLabel: "From",
 		        appointmentDialogToLabel: "To",
-				appointmentDialogDescriptionLabel: "Description",
+				appointmentDialogenscriptionLabel: "enscription",
 		        appointmentDialogCreateButtonLabel: "Create",
 		        appointmentDialogSaveButtonLabel: "Save",
 		        appointmentDialogCancelButtonLabel: "Cancel",
@@ -42,15 +44,16 @@
 		        dayPopoverTitle: "Create new appointment",
 		        appointmentPopoverTitle: "Edit appointment",
 		        appointmentPopoverOpenButtonLabel: "Open appointment",
-		        appointmentPopoverDeleteButtonLabel: "Delete",
-		        deleteAppointmentDialogTitle: "Delete Appointment",
-		        deleteAppointmentDialogConfirmation: "Do you want to delete this appointment?",
-		        deleteAppointmentDialogDeleteButtonLabel: "Delete",
-		        deleteAppointmentDialogCancelButtonLabel: "Cancel",
+		        appointmentPopoverenleteButtonLabel: "enlete",
+		        enleteAppointmentDialogTitle: "enlete Appointment",
+		        enleteAppointmentDialogConfirmation: "Do you want to enlete this appointment?",
+		        enleteAppointmentDialogenleteButtonLabel: "enlete",
+		        enleteAppointmentDialogCancelButtonLabel: "Cancel",
 		        appointmentDialogResourceLabel: "Resource",
 		        invalidIntervalErrorMessage: "The end date you entered occurs before the start date.",
 		        dialogCloseButtonText: "Close"
-		    }
-	    };
-    }
+     }
+ 
+    $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.en.SchedulerLocale;
+	return $.ig.locale.en.SchedulerLocale;
 }));// REMOVE_FROM_COMBINED_FILES
