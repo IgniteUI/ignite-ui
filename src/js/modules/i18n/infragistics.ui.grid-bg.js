@@ -16,52 +16,48 @@
 	}
 }
 (function ($) {
-$.ig = $.ig || {};
-
-if (!$.ig.Grid) {
-    $.ig.Grid = {};
-
-    $.extend($.ig.Grid, {
-
-        locale: {
-            noSuchWidget: "{featureName} не е разпознато. Уверете се, че съществува такава функция, и че е правилно изписана.",
-            autoGenerateColumnsNoRecords: "autoGenerateColumns е включено, но няма записи в източника на данни. Заредете източник на данни със записи за да може да бъдат определени колоните.",
-            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
-            optionChangeNotScrollingGrid: "{optionName} не може да бъде променяно след инициализация защото първоначално в мрежата не е възможно скролиране и има необходимост от пълно повторно рендиране. Тази опция трябва да бъде настроена по време на инициализацията.",
-            widthChangeFromPixelsToPercentagesNotSupported: "Опцията width на мрежата на може да бъде сменяна динамично от пиксели в проценти.",
-            widthChangeFromPercentagesToPixelsNotSupported: "Опцията width на мрежата на може да бъде сменяна динамично от проценти в пиксели.",
-            noPrimaryKeyDefined: "Няма дефиниран primaryKey за мрежата. primaryKey трябва да бъде дефиниран за да може да бъдат използвани функционалности като GridEditing.",
-            indexOutOfRange: "Индексът на ред, който сте въвели, е извън големината на колекцията. Индексът на ред трябва да бъде в границите между {0} и {max}.",
-            noSuchColumnDefined: "Зададеният ключ за колоната не е валиден. Трябва да бъде подаден ключ, който съвпада с ключа на една от дефинираните колони на мрежата.",
-            columnIndexOutOfRange: "Индексът на колоната, който сте въвели, е извън големината на колекцията. Индексът на колона трябва да бъде в границите между {0} и {max}.",
-            recordNotFound: "Записът с id {id} не може да бъде намерен в колекцията от данни: Проверете ключа използван за търсенето и го променете ако е необходимо.",
-            columnNotFound: "Не е намерена колона с ключ {key}. Проверете ключа използван за търсенето и го променете ако е необходимо.",
-            colPrefix: "Колона ",
-            columnVirtualizationRequiresWidth: "Виртуализация и columnVirtualization изискват ширината на мрежата или колоните ѝ да бъде настроена. Задайте стойност за ширината на мрежата, defaultColumnWidth или ширината на всяка колона.",
-            virtualizationRequiresHeight: "Виртуализацията изисква височината на мрежата да бъде настроена. Трябва да бъде подадена стойност за височината на мрежата.",
-            colVirtualizationDenied: 'columnVirtualization изисква различна настройка на virtualizationMode. virtualizationMode трябва да бъде зададен като "fixed".',
-            noColumnsButAutoGenerateTrue: "autoGenerateColumns не е включено и няма колони, които да са дефинирани за мрежата. Включете autoGenerateColumns или задайте колони ръчно.",
-            noPrimaryKey: "igHierarchicalGrid изисква primaryKey да бъде дефиниран. Опцията primaryKey на мрежата трябва да бъде настроена.",
-            //templatingEnabledButNoTemplate: "You have jQueryTemplating set to true, but there is no rowTemplate defined.",
-            expandTooltip: "Отвори реда",
-            collapseTooltip: "Затвори реда",
-            featureChooserTooltip: "Избор на функции",
-            movingNotAllowedOrIncompatible: "Зададената колона не може да бъде премахната. Уверете се, че такава колона съществува, и че крайната ѝ позиция няма да наруши оформлението на колоните.",
-            allColumnsHiddenOnInitialization: "Всички колони не могат да бъдат скрити по време на инициализация. Поне една колона трябва да бъде настроена като видима.",
-            columnVirtualizationNotSupportedWithPercentageWidth: "Виртуализацията изисква конфигурация за ширината на колоната различна от '*'. Ширината на колоната трябва да бъде зададена като число в пиксели.",
-            mixedWidthsNotSupported: "ColumnVirtualization изисква различна настройка на ширината на мрежата. Ширината на колоната трябва да бъде зададена като число в пиксели.",
-            virtualizationNotSupportedWithAutoSizeCols: "Ширината на всички колони трябва да бъде зададена по един и същи начин. Задайте ширините на колоните като проценти или като числов пиксели.",
-            multiRowLayoutColumnError: "Колона с ключ: {key1} не може да бъде добавена към multi-row-layout защото мястото ѝ в оформлението вече е заето от колона с ключ: {key2}.",
-            multiRowLayoutNotComplete: "multi-row-layout не е завършен. Дефинирането на колона създава оформление, което има празни интервали и не може да бъде рендирано правилно.",
-            multiRowLayoutMixedWidths: "В Multi-Row Layout не се поддържат смесени ширини (проценти и пиксели). Задайте всички ширини на колоните или в пиксели, или в проценти.",
-            scrollableGridAreaNotVisible: "Фиксираните горен колонтитул и долен колонтитул са по-големи от наличната височина на мрежата. Зоната, която може да се превърта, не е видима. Задайте по-голяма височина на мрежата."
-        }
-    });
+	$.ig = $.ig || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.bg = $.ig.locale.bg || {};
+	
+	$.ig.Grid = $.ig.Grid || {};
+	$.ig.locale.bg.Grid = {
+        noSuchWidget: "{featureName} не е разпознато. Уверете се, че съществува такава функция, и че е правилно изписана.",
+        autoGenerateColumnsNoRecords: "autoGenerateColumns е включено, но няма записи в източника на данни. Заредете източник на данни със записи за да може да бъдат определени колоните.",
+        optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
+        optionChangeNotScrollingGrid: "{optionName} не може да бъде променяно след инициализация защото първоначално в мрежата не е възможно скролиране и има необходимост от пълно повторно рендиране. Тази опция трябва да бъде настроена по време на инициализацията.",
+        widthChangeFromPixelsToPercentagesNotSupported: "Опцията width на мрежата на може да бъде сменяна динамично от пиксели в проценти.",
+        widthChangeFromPercentagesToPixelsNotSupported: "Опцията width на мрежата на може да бъде сменяна динамично от проценти в пиксели.",
+        noPrimaryKeyDefined: "Няма дефиниран primaryKey за мрежата. primaryKey трябва да бъде дефиниран за да може да бъдат използвани функционалности като GridEditing.",
+        indexOutOfRange: "Индексът на ред, който сте въвели, е извън големината на колекцията. Индексът на ред трябва да бъде в границите между {0} и {max}.",
+        noSuchColumnDefined: "Зададеният ключ за колоната не е валиден. Трябва да бъде подаден ключ, който съвпада с ключа на една от дефинираните колони на мрежата.",
+        columnIndexOutOfRange: "Индексът на колоната, който сте въвели, е извън големината на колекцията. Индексът на колона трябва да бъде в границите между {0} и {max}.",
+        recordNotFound: "Записът с id {id} не може да бъде намерен в колекцията от данни: Проверете ключа използван за търсенето и го променете ако е необходимо.",
+        columnNotFound: "Не е намерена колона с ключ {key}. Проверете ключа използван за търсенето и го променете ако е необходимо.",
+        colPrefix: "Колона ",
+        columnVirtualizationRequiresWidth: "Виртуализация и columnVirtualization изискват ширината на мрежата или колоните ѝ да бъде настроена. Задайте стойност за ширината на мрежата, defaultColumnWidth или ширината на всяка колона.",
+        virtualizationRequiresHeight: "Виртуализацията изисква височината на мрежата да бъде настроена. Трябва да бъде подадена стойност за височината на мрежата.",
+        colVirtualizationDenied: 'columnVirtualization изисква различна настройка на virtualizationMode. virtualizationMode трябва да бъде зададен като "fixed".',
+        noColumnsButAutoGenerateTrue: "autoGenerateColumns не е включено и няма колони, които да са дефинирани за мрежата. Включете autoGenerateColumns или задайте колони ръчно.",
+        noPrimaryKey: "igHierarchicalGrid изисква primaryKey да бъде дефиниран. Опцията primaryKey на мрежата трябва да бъде настроена.",
+        //templatingEnabledButNoTemplate: "You have jQueryTemplating set to true, but there is no rowTemplate defined.",
+        expandTooltip: "Отвори реда",
+        collapseTooltip: "Затвори реда",
+        featureChooserTooltip: "Избор на функции",
+        movingNotAllowedOrIncompatible: "Зададената колона не може да бъде премахната. Уверете се, че такава колона съществува, и че крайната ѝ позиция няма да наруши оформлението на колоните.",
+        allColumnsHiddenOnInitialization: "Всички колони не могат да бъдат скрити по време на инициализация. Поне една колона трябва да бъде настроена като видима.",
+        columnVirtualizationNotSupportedWithPercentageWidth: "Виртуализацията изисква конфигурация за ширината на колоната различна от '*'. Ширината на колоната трябва да бъде зададена като число в пиксели.",
+        mixedWidthsNotSupported: "ColumnVirtualization изисква различна настройка на ширината на мрежата. Ширината на колоната трябва да бъде зададена като число в пиксели.",
+        virtualizationNotSupportedWithAutoSizeCols: "Ширината на всички колони трябва да бъде зададена по един и същи начин. Задайте ширините на колоните като проценти или като числов пиксели.",
+        multiRowLayoutColumnError: "Колона с ключ: {key1} не може да бъде добавена към multi-row-layout защото мястото ѝ в оформлението вече е заето от колона с ключ: {key2}.",
+        multiRowLayoutNotComplete: "multi-row-layout не е завършен. Дефинирането на колона създава оформление, което има празни интервали и не може да бъде рендирано правилно.",
+        multiRowLayoutMixedWidths: "В Multi-Row Layout не се поддържат смесени ширини (проценти и пиксели). Задайте всички ширини на колоните или в пиксели, или в проценти.",
+        scrollableGridAreaNotVisible: "Фиксираните горен колонтитул и долен колонтитул са по-големи от наличната височина на мрежата. Зоната, която може да се превърта, не е видима. Задайте по-голяма височина на мрежата."
+    };
 
     $.ig.GridFiltering = $.ig.GridFiltering || {};
 
-    $.extend($.ig.GridFiltering, {
-        locale: {
+    $.ig.locale.bg.GridFiltering = {
             startsWithNullText: "Започва с...",
             endsWithNullText: "Завършва на...",
             containsNullText: "Съдържа...",
@@ -133,13 +129,11 @@ if (!$.ig.Grid) {
             conditionListLengthCannotBeZero: "Масивът conditionList в columnSettings е празен. Трябва да бъде подаден подходящ масив за conditionList.",
             conditionNotValidForColumnType: "Условието '{0}' не е подходящо за конкретната конфигурация. Трябва да бъде заменено с условие подходящо за колона тип {1}.",
             defaultConditionContainsInvalidCondition: "defaultExpression за колона '{0}' съдържа условие, което не е позволено. Трябва да бъде заменено с условие подходящо за колона тип {0}."
-        }
-    });
+    };
 
     $.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
-    $.extend($.ig.GridGroupBy, {
-        locale: {
+    $.ig.locale.bg.GridGroupBy = {
             emptyGroupByAreaContent: "Издърпайте колона до тук или {0} за да групирате",
             emptyGroupByAreaContentSelectColumns: "изберете колони",
             emptyGroupByAreaContentSelectColumnsCaption: "изберете колони",
@@ -160,13 +154,11 @@ if (!$.ig.Grid) {
             fixedVirualizationNotSupported: 'GroupBy изисква още една виртуализационна настройка. virtualizationMode трябва да бъде зададен като "continuous".',
             summaryRowTitle: 'Групиране на сумарния ред',
             summaryIconTitle: "Обобщение за {0}: {1}"
-        }
-    });
+    };
 
     $.ig.GridHiding = $.ig.GridHiding || {};
 
-    $.extend($.ig.GridHiding, {
-        locale: {
+    $.ig.locale.bg.GridHiding = {
             columnChooserDisplayText: "Избиране на колони",
             hiddenColumnIndicatorTooltipText: "Скрита колона/колони",
             columnHideText: "Скрий",
@@ -181,23 +173,18 @@ if (!$.ig.Grid) {
             columnChooserResetButtonLabel: "върни към начално състояние",
             columnChooserButtonApplyText: 'Приложи',
             columnChooserButtonCancelText: 'Отказ'
-        }
-    });
+    };
 
-        $.ig.GridResizing = $.ig.GridResizing || {};
+    $.ig.GridResizing = $.ig.GridResizing || {};
 
-        $.extend($.ig.GridResizing, {
-            locale: {
-                noSuchVisibleColumn: "Не съществува видима колона със зададения ключ. Методът showColumn() трябва да бъде използван върху колоната преди да се опитате да промените размерите ѝ.",
-                resizingAndFixedVirtualizationNotSupported: 'Оразмеряването на колоните изисква различни настройки на виртуализация. Използвайте rowVirtualization или настройте virtualizationMode на "continuous".'
-            }
-        });
+    $.ig.locale.bg.GridResizing = {
+            noSuchVisibleColumn: "Не съществува видима колона със зададения ключ. Методът showColumn() трябва да бъде използван върху колоната преди да се опитате да промените размерите ѝ.",
+            resizingAndFixedVirtualizationNotSupported: 'Оразмеряването на колоните изисква различни настройки на виртуализация. Използвайте rowVirtualization или настройте virtualizationMode на "continuous".'
+    };
 
     $.ig.GridPaging = $.ig.GridPaging || {};
 
-    $.extend($.ig.GridPaging, {
-
-        locale: {
+    $.ig.locale.bg.GridPaging = {
             pageSizeDropDownLabel: "Покажи ",
             pageSizeDropDownTrailingLabel: "записи",
             //pageSizeDropDownTemplate: "Show ${dropdown} records",
@@ -216,24 +203,19 @@ if (!$.ig.Grid) {
             firstPageTooltip: "Първа страница",
             lastPageTooltip: "Последна Страница",
             pageTooltipFormat: "страница ${index}",
-                pagerRecordsLabelTemplate: "${startRecord} - ${endRecord} от ${recordCount} записа",
-                invalidPageIndex: "Зададеният индекс на страница е невалиден. Задайте индекс на страница, който е по-голя или равен на 0 или по-малък от общия брой страници."
-        }
-    });
+            pagerRecordsLabelTemplate: "${startRecord} - ${endRecord} от ${recordCount} записа",
+            invalidPageIndex: "Зададеният индекс на страница е невалиден. Задайте индекс на страница, който е по-голя или равен на 0 или по-малък от общия брой страници."
+    };
 
     $.ig.GridSelection = $.ig.GridSelection || {};
 
-    $.extend($.ig.GridSelection, {
-        locale: {
-            persistenceImpossible: "Избора на състояние изисква различна конфигурация. Опцията primaryKey на мрежата трябва да бъде настроена."
-        }
-    });
+    $.ig.locale.bg.GridSelection = {
+         persistenceImpossible: "Избора на състояние изисква различна конфигурация. Опцията primaryKey на мрежата трябва да бъде настроена."
+    };
 
     $.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
-    $.extend($.ig.GridRowSelectors, {
-
-        locale: {
+    $.ig.locale.bg.GridRowSelectors = {
             selectionNotLoaded: "igGridSelection не е бил инициализиран. Селектирането трябва да бъде включено за мрежата.",
             columnVirtualizationEnabled: 'RowSelectors изисква различна настройка на виртуализацията. Използвайте rowVirtualization и настройте virtualizationMode на "continuous".',
             selectedRecordsText: "Вие избрахте ${checked} записи.",
@@ -241,14 +223,12 @@ if (!$.ig.Grid) {
             selectAllText: "Избор на всички ${totalRecordsCount} записи",
             deselectAllText: "Отмаркиране на всички ${totalRecordsCount} записи",
             requireSelectionWithCheckboxes: "Необходима е селекция когато квадратчетата за отметка са включени."
-        }
-    });
+    };
 
     $.ig.GridSorting = $.ig.GridSorting || {};
 
-    $.extend($.ig.GridSorting, {
-        locale: {
-            sortedColumnTooltipFormat: 'сортирано ${direction}',
+    $.ig.locale.bg.GridSorting = {
+            sortedColumnTooltip: 'сортирано ${direction}',
             unsortedColumnTooltip: 'Сортиране на колона',
             ascending: 'възходящ ред',
             descending: 'низходящ ред',
@@ -265,13 +245,11 @@ if (!$.ig.Grid) {
             featureChooserSortAsc: 'Сортиране във възходящ ред',
             featureChooserSortDesc: 'Сортиране във низходящ ред'
             //modalDialogButtonSlideCaption: "Click to show/hide sorted columns"
-        }
-    });
+    };
 
     $.ig.GridSummaries = $.ig.GridSummaries || {};
 
-    $.extend($.ig.GridSummaries, {
-        locale: {
+    $.ig.locale.bg.GridSummaries = {
             featureChooserText: "Скрий обобщение",
             featureChooserTextHide: "Покажи обобщение",
             dialogButtonOKText: 'OK',
@@ -287,13 +265,11 @@ if (!$.ig.Grid) {
             defaultSummaryRowDisplayLabelCustom: '',
             calculateSummaryColumnKeyNotSpecified: "Липсва ключа на колоната. Трябва да бъде подаден ключ на колона за да се изчислят обобщените стойности.",
             featureChooserNotReferenced: "Липсва референция към FeatureChooser. Реферирайте infragistics.ui.grid.featurechooser.js във Вашия проект или един от комбинираните скриптови файлове."
-        }
-    });
+    };
 
     $.ig.GridUpdating = $.ig.GridUpdating || {};
 
-    $.extend($.ig.GridUpdating, {
-        locale: {
+    $.ig.locale.bg.GridUpdating = {
             doneLabel: 'Готово',
             doneTooltip: 'Излез и запази промените',
             cancelLabel: 'Отказ',
@@ -326,13 +302,11 @@ if (!$.ig.Grid) {
             addChildTooltip: 'Добави нов подред',
             multiRowGridNotSupportedWithCurrentEditMode: "Когато мрежата има включен multi-row-layout се поддържа единствено режим на редактиране на диалози.",
             virtualizationNotSupportedWithoutAutoCommit: " Не е поддържано активирането на Ъпдейтване и виртуализация докато autoCommit е настроено на false. Моля настройте опцията rautoCommit на мрежата на true."
-        }
-    });
+    };
 
     $.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
-    $.extend($.ig.ColumnMoving, {
-        locale: {
+    $.ig.locale.bg.ColumnMoving = {
             movingDialogButtonApplyText: 'Приложи',
             movingDialogButtonCancelText: 'Отказ',
             movingDialogCaptionButtonDesc: 'Премести надолу',
@@ -349,13 +323,11 @@ if (!$.ig.Grid) {
             movingToolTipMove: 'Премести',
             featureChooserSubmenuText: 'Премести',
             columnVirtualizationEnabled: "Преместването на колони изисква различни настройки на виртуализация. Използвайте rowVirtualization или настройте virtualizationMode на 'continuous'."
-        }
-    });
+    };
 
     $.ig.ColumnFixing = $.ig.ColumnFixing || {};
 
-    $.extend($.ig.ColumnFixing, {
-        locale: {
+    $.ig.locale.bg.ColumnFixing = {
             headerFixButtonText: 'Фиксирай колоната',
             headerUnfixButtonText: 'Освободи колоната',
             featureChooserTextFixedColumn: 'Фиксирай колоната',
@@ -386,40 +358,49 @@ if (!$.ig.Grid) {
                 unfixingRefused: 'В момента не е възможно освобождаването на тази колона. Методът showColumn() трябва първо да бъде използван върху някоя скрита, фиксирана колоната.',
                 targetNotFound: 'Не е намерена целевата колона с ключ {key}. Проверете ключа използван за тъсенете и го променете ако е необходимо.'
             }
-        }
-    });
+    };
 
     $.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
-    $.extend($.ig.GridAppendRowsOnDemand, {
-        locale: {
+    $.ig.locale.bg.GridAppendRowsOnDemand = {
             loadMoreDataButtonText: 'Зареди още данни',
             appendRowsOnDemandRequiresHeight: 'AppendRowsOnDemand изисква различна конфигурация. Височината на мрежата трябва да бъде зададена.',
             groupByNotSupported: 'AppendRowsOnDemand изисква различна конфигурация. GroupBy трябва да бъде изключено.',
             pagingNotSupported: 'AppendRowsOnDemand изисква различна конфигурация. Paging трябва да бъде изключено.',
             cellMergingNotSupported: 'AppendRowsOnDemand изисква различна конфигурация. CellMerging трябва да бъде изключено.',
             virtualizationNotSupported: 'AppendRowsOnDemand изисква различна конфигурация. Virtualization трябва да бъде изключено.'
-        }
-    });
+    };
 
     $.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
-    $.extend($.ig.igGridResponsive, {
-    	locale: {
-    	    fixedVirualizationNotSupported: 'Функцията Responsive изисква различна настройка на виртуализацията. virtualizationMode трябва да бъде зададен като "continuous".'
-    	}
-    });
+    $.ig.locale.bg.igGridResponsive = {
+    	   fixedVirualizationNotSupported: 'Функцията Responsive изисква различна настройка на виртуализацията. virtualizationMode трябва да бъде зададен като "continuous".'
+    };
 
     $.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
-    $.extend($.ig.igGridMultiColumnHeaders, {
-    	locale: {
+    $.ig.locale.bg.igGridMultiColumnHeaders = {
     	    multiColumnHeadersNotSupportedWithColumnVirtualization: 'Multi-column headers изисква различна конфигурация. columnVirtualization трябва да бъде изключен.',
     	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Трябва да има поне 1 показана колона, когато multi-column header е collapsed или expanded.',
     	    collapsedColumnIconTooltip: "Разтвори",
     	    expandedColumnIconTooltip: "Свий"
-    	}
-    });
+    };
 
-}
+    $.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.bg.Grid;
+	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.bg.GridFiltering;
+	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.bg.GridGroupBy;
+	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale.bg.GridHiding;
+	$.ig.GridResizing.locale = $.ig.GridResizing.locale || $.ig.locale.bg.GridResizing;
+	$.ig.GridPaging.locale = $.ig.GridPaging.locale || $.ig.locale.bg.GridPaging;
+	$.ig.GridSelection.locale = $.ig.GridSelection.locale || $.ig.locale.bg.GridSelection;
+	$.ig.GridRowSelectors.locale = $.ig.GridRowSelectors.locale || $.ig.locale.bg.GridRowSelectors;
+	$.ig.GridSorting.locale = $.ig.GridSorting.locale || $.ig.locale.bg.GridSorting;
+	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale.bg.GridSummaries;
+	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale.bg.GridUpdating;
+	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale.bg.ColumnMoving;
+	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale.bg.ColumnFixing;
+	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale.bg.GridAppendRowsOnDemand;
+	$.ig.igGridResponsive.locale = $.ig.igGridResponsive.locale || $.ig.locale.bg.igGridResponsive;
+	$.ig.igGridMultiColumnHeaders.locale = $.ig.igGridMultiColumnHeaders.locale || $.ig.locale.bg.igGridMultiColumnHeaders;
+
 }));// REMOVE_FROM_COMBINED_FILES

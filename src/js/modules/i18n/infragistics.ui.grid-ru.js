@@ -16,14 +16,12 @@
 	}
 }
 (function ($) {
-$.ig = $.ig || {};
+	$.ig = $.ig || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.ru = $.ig.locale.ru || {};
 
-if (!$.ig.Grid) {
-	$.ig.Grid = {};
-
-	$.extend($.ig.Grid, {
-
-		locale: {
+	$.ig.Grid = $.ig.Grid || {};
+	$.ig.locale.ru.Grid = {
 		    noSuchWidget: "{featureName} не распознано. Проверьте, что такая функция существует и правильность написания.",
 			autoGenerateColumnsNoRecords: "Установлена опция autoGenerateColumns, но исходные данные не содержат записей и поэтому невозможно определить поля",
 			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
@@ -55,13 +53,11 @@ if (!$.ig.Grid) {
 			multiRowLayoutNotComplete: "Макет с несколькими строками не завершен. Определение столбца создает макет с пустыми местами, который невозможно корректно отобразить.",
 			multiRowLayoutMixedWidths: "Смешанные значения ширины (в процентах и пикселах) в макете с несколькими строками не поддерживаются. Определяйте ширину или в пикселах, или в процентах для всех столбцов.",
 			scrollableGridAreaNotVisible: "Области фиксированных верхнего и нижнего колонтитулов превышают доступную высоту сетки. Прокручиваемая область невидима. Установите большую высоту сетки."
-		}
-	});
+	};
 
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
 
-	$.extend($.ig.GridFiltering, {
-		locale: {
+	$.ig.locale.ru.GridFiltering = {
 			startsWithNullText: "Начинается с...",
 			endsWithNullText: "Оканчивается на...",
 			containsNullText: "Содержит...",
@@ -133,13 +129,11 @@ if (!$.ig.Grid) {
 			conditionListLengthCannotBeZero: "Массив conditionList в параметре columnSettings пуст. Нужно указать подходящий массив для conditionList.",
 			conditionNotValidForColumnType: "Условие '{0}' неприменимо для текущей конфигурации. Следует заменить его на условие, подходящее для столбца типа {1}.",
 			defaultConditionContainsInvalidCondition: "defaultExpression для столбца '{0}' содержит недопустимое условие. Следует заменить его на условие, подходящее для столбца типа {0}."
-		}
-	});
+	};
 
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
-	$.extend($.ig.GridGroupBy, {
-		locale: {
+	$.ig.locale.ru.GridGroupBy = {
 			emptyGroupByAreaContent: "Поместите колонку сюда или {0} для группировки",
 			emptyGroupByAreaContentSelectColumns: "выберите колонки",
 			emptyGroupByAreaContentSelectColumnsCaption: "выберите колонки",
@@ -160,13 +154,11 @@ if (!$.ig.Grid) {
 			fixedVirualizationNotSupported: 'Функция GroupBy не работает с фиксированной виртуализацией.',
 			summaryRowTitle: 'Группирование строки итогов',
 			summaryIconTitle: "Сводка для {0}: {1}"
-		}
-	});
+	};
 
 	$.ig.GridHiding = $.ig.GridHiding || {};
 
-	$.extend($.ig.GridHiding, {
-		locale: {
+	$.ig.locale.ru.GridHiding = {
 			columnChooserDisplayText: "Выбор колонок",
 			hiddenColumnIndicatorTooltipText: "Скрытые колонки",
 			columnHideText: "Скрыть",
@@ -181,23 +173,18 @@ if (!$.ig.Grid) {
 			columnChooserResetButtonLabel: "сброс",
 			columnChooserButtonApplyText: 'Готово',
 			columnChooserButtonCancelText: 'Отмена'
-		}
-	});
+	};
 
 		$.ig.GridResizing = $.ig.GridResizing || {};
 
-		$.extend($.ig.GridResizing, {
-			locale: {
+		$.ig.locale.ru.GridResizing = {
 			    noSuchVisibleColumn: "Не удалось найти видимый столбец с заданным ключом. Изменение размера возможно только для видимых столбцов.",
 			    resizingAndFixedVirtualizationNotSupported: "Если включена виртуализация либо виртуализация столбцов и для параметра virtualizationMode установлено значение фиксированная, функция изменения размера не работает. Чтобы избежать этого, установите для параметра virtualizationMode значение 'continuous' либо используйте только опцию rowVirtualization."
-			}
-		});
+		};
 
 	$.ig.GridPaging = $.ig.GridPaging || {};
 
-	$.extend($.ig.GridPaging, {
-
-		locale: {
+	$.ig.locale.ru.GridPaging = {
 			pageSizeDropDownLabel: "Показать ",
 			pageSizeDropDownTrailingLabel: "записей",
 			//pageSizeDropDownTemplate: "Show ${dropdown} records",
@@ -218,22 +205,17 @@ if (!$.ig.Grid) {
 			pageTooltipFormat: "страница ${index}",
 			    pagerRecordsLabelTemplate: "${startRecord} - ${endRecord} из ${recordCount} записей",
 			    invalidPageIndex: "Недопустимый индекс страницы: индекс должен быть больше или равен 0 и не должен превышать количество страниц"
-		}
-	});
+	};
 
     $.ig.GridSelection = $.ig.GridSelection || {};
 
-    $.extend($.ig.GridSelection, {
-        locale: {
+   $.ig.locale.ru.GridSelection = {
         	persistenceImpossible: "Сохранение состояния селекции при обновлении возможно только при установки опции primaryKey в igGrid. Чтобы избежать этой ошибки, пожалуйста, установите первичный ключ или отключите сохранение состояния."
-        }
-    });
+    };
 
 	$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
-	$.extend($.ig.GridRowSelectors, {
-
-		locale: {
+	$.ig.locale.ru.GridRowSelectors = {
 			selectionNotLoaded: "igGridSelection не включена. Чтобы избежать этого сообщения об ошибке, включите опцию селекции (Selection) в таблице или установите опцию requireSelection в модуле Row Selectors в false.",
 			columnVirtualizationEnabled: "Если включена виртуализация столбцов, опция igGridRowSelectors не поддерживается. Используйте опцию rowVirtualization или установите для параметра virtualizationMode значение 'continuous'.",
 			selectedRecordsText: "Вы выделили ${checked} записей.",
@@ -241,14 +223,12 @@ if (!$.ig.Grid) {
 			selectAllText: "Выделить записи, всего ${totalRecordsCount}",
 			deselectAllText: "Снимите выделение со всех ${totalRecordsCount} записей",
 			requireSelectionWithCheckboxes: "Выделение требуется, когда имеются флажки"
-		}
-	});
+	};
 
 	$.ig.GridSorting = $.ig.GridSorting || {};
 
-	$.extend($.ig.GridSorting, {
-		locale: {
-			sortedColumnTooltipFormat: 'отсортировано ${direction}',
+	$.ig.locale.ru.GridSorting = {
+			sortedColumnTooltip: 'отсортировано ${direction}',
 			unsortedColumnTooltip: 'нажмите для сортировки колонки',
 			ascending: 'по возрастанию',
 			descending: 'по убыванию',
@@ -265,13 +245,11 @@ if (!$.ig.Grid) {
 			featureChooserSortAsc: 'Порядок А-Я',
 			featureChooserSortDesc: 'Порядок Я-А'
 			//modalDialogButtonSlideCaption: "Нажмите для показа/скрытия отсортированных колонок"
-		}
-	});
+	};
 
 	$.ig.GridSummaries = $.ig.GridSummaries || {};
 
-	$.extend($.ig.GridSummaries, {
-		locale: {
+	$.ig.locale.ru.GridSummaries = {
 			featureChooserText: "Скрыть сводки",
 			featureChooserTextHide: "Показать сводки",
 			dialogButtonOKText: 'OK',
@@ -287,13 +265,11 @@ if (!$.ig.Grid) {
 			defaultSummaryRowDisplayLabelCustom: 'Вычисление',
 			calculateSummaryColumnKeyNotSpecified: "Установите идентификатор поля (column key) для вычисления сводки",
 			featureChooserNotReferenced: "Скрипт модуля выбора опций отсутствует. Чтобы избежать этой ошибки, добавьте ссылку на файл ig.ui.grid.featurechooser.js, используйте загрузчик или ссылку на комбинированный скрипт."
-		}
-	});
+	};
 
 	$.ig.GridUpdating = $.ig.GridUpdating || {};
 
-	$.extend($.ig.GridUpdating, {
-		locale: {
+	$.ig.locale.ru.GridUpdating = {
 			doneLabel: 'Готово',
 			doneTooltip: 'Завершить редактирование и обновить',
 			cancelLabel: 'Отмена',
@@ -326,13 +302,11 @@ if (!$.ig.Grid) {
 			addChildTooltip: 'Добавьте дочернюю строку',
 			multiRowGridNotSupportedWithCurrentEditMode: "Если для сетки включен макет с несколькими строками, поддерживается только режим редактирования диалога.",
 			virtualizationNotSupportedWithoutAutoCommit: "Пока деактивирована опция autoCommit, включение обновления и виртуализации не поддерживается. Активируйте опцию сетки autoCommit."
-		}
-	});
+	};
 
     $.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
-    $.extend($.ig.ColumnMoving, {
-        locale: {
+    $.ig.locale.ru.ColumnMoving = {
             movingDialogButtonApplyText: 'Готово',
             movingDialogButtonCancelText: 'Отмена',
             movingDialogCaptionButtonDesc: 'Переместить вверх',
@@ -349,13 +323,11 @@ if (!$.ig.Grid) {
             movingToolTipMove: 'Переместить',
             featureChooserSubmenuText: 'Двигать',
             columnVirtualizationEnabled: "Для перемещения столбца требуется другая установка виртуализации. Используйте опцию rowVirtualization или установите для параметра virtualizationMode значение 'continuous'."
-        }
-    });
+    };
 
     $.ig.ColumnFixing = $.ig.ColumnFixing || {};
 
-    $.extend($.ig.ColumnFixing, {
-        locale: {
+    $.ig.locale.ru.ColumnFixing = {
             headerFixButtonText: 'Нажмите для закрепления этой колонки',
             headerUnfixButtonText: 'Нажмите для открепления этой колонки',
             featureChooserTextFixedColumn: 'Закрепить колонку',
@@ -386,40 +358,48 @@ if (!$.ig.Grid) {
 				unfixingRefused: 'Отмена фиксации невозможна, поскольку имеется только один видимый зафиксированный столбец и, по крайней мере, один скрытый зафиксированный столбец.',
 				targetNotFound: 'Не удалось найти целевой столбец с ключом {key}. Проверьте ключ, который вы использовали для поиска и, при необходимости, выполните правку.'
             }
-        }
-    });
+    };
 
     $.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
-    $.extend($.ig.GridAppendRowsOnDemand, {
-    	locale: {
+    $.ig.locale.ru.GridAppendRowsOnDemand = {
     		loadMoreDataButtonText: 'Загрузить больше данных',
     		appendRowsOnDemandRequiresHeight: 'Требуется установить высоту для использования AppendRowsOnDemand',
     		groupByNotSupported: 'igGridGroupBy не поддерживается вместе с AppendRowsOnDemand',
     		pagingNotSupported: 'igGridPaging не поддерживается вместе с AppendRowsOnDemand',
     		cellMergingNotSupported: 'igGridCellMerging не поддерживается вместе с AppendRowsOnDemand',
     		virtualizationNotSupported: 'Виртуализация не поддерживается вместе с AppendRowsOnDemand'
-    	}
-    });
+    };
 
     $.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
-    $.extend($.ig.igGridResponsive, {
-    	locale: {
+    $.ig.locale.ru.igGridResponsive = {
     	    fixedVirualizationNotSupported: 'Опция igGridResponsive не поддерживается с фиксированной виртуализацией'
-    	}
-    });
+    };
 
     $.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
-    $.extend($.ig.igGridMultiColumnHeaders, {
-    	locale: {
+    $.ig.locale.ru.igGridMultiColumnHeaders = {
     	    multiColumnHeadersNotSupportedWithColumnVirtualization: 'Заголовки для нескольких столбцов не поддерживаются с опцией columnVirtualization',
     	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'При растягивании или сжатии заголовка для нескольких столбцов у вас должен отображаться хотя бы один столбец.',
     	    collapsedColumnIconTooltip: "Растянуть",
     	    expandedColumnIconTooltip: "Сжать"
-    	}
-    });
+    };
 
-}
+    $.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.ru.Grid;
+	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.ru.GridFiltering;
+	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.ru.GridGroupBy;
+	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale.ru.GridHiding;
+	$.ig.GridResizing.locale = $.ig.GridResizing.locale || $.ig.locale.ru.GridResizing;
+	$.ig.GridPaging.locale = $.ig.GridPaging.locale || $.ig.locale.ru.GridPaging;
+	$.ig.GridSelection.locale = $.ig.GridSelection.locale || $.ig.locale.ru.GridSelection;
+	$.ig.GridRowSelectors.locale = $.ig.GridRowSelectors.locale || $.ig.locale.ru.GridRowSelectors;
+	$.ig.GridSorting.locale = $.ig.GridSorting.locale || $.ig.locale.ru.GridSorting;
+	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale.ru.GridSummaries;
+	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale.ru.GridUpdating;
+	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale.ru.ColumnMoving;
+	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale.ru.ColumnFixing;
+	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale.ru.GridAppendRowsOnDemand;
+	$.ig.igGridResponsive.locale = $.ig.igGridResponsive.locale || $.ig.locale.ru.igGridResponsive;
+	$.ig.igGridMultiColumnHeaders.locale = $.ig.igGridMultiColumnHeaders.locale || $.ig.locale.ru.igGridMultiColumnHeaders;
 }));// REMOVE_FROM_COMBINED_FILES
