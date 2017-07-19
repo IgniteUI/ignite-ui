@@ -8,6 +8,7 @@
 * Depends on:
 * jquery-1.9.1.js
 * jquery.ui-1.9.0.js
+* jquery.ui.widget.js
 * infragistics.ui.grid.framework.js
 * infragistics.ui.grid.shared.js
 * infragistics.ui.editors.js
@@ -43,7 +44,7 @@
 	igGridUpdating is a widget based on jQuery UI that provides support for functionality related to data updates of igGrid.
 	*/
 	"use strict";
-	$.widget("ui.igGridUpdating", {
+	$.widget("ui.igGridUpdating", $.ui.igWidget, {
 		/* parentWidgetName="igGrid"*/
 		options: {
 			/* type="array" A list of custom column options that specify editing and validation settings for a specific column.
@@ -452,166 +453,6 @@
 			```
 			*/
 			validation: false,
-			/* type="string" Specifies the label for the Done editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.
-			```
-				//Initialize
-				$("#grid").%%ParentWidgetName%%({
-					features: [
-						{
-							name: "Updating",
-							doneLabel: "Fine"
-						}
-					]
-				});
-
-				//Get
-				var label = $("#grid").%%WidgetName%%("option", "doneLabel");
-
-				//Set
-				$("#grid").%%WidgetName%%("option", "doneLabel", "Fine");
-			```
-			*/
-			doneLabel: null,
-			/* type="string" Specifies the title for the Done editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.
-			```
-				//Initialize
-				$("#grid").%%ParentWidgetName%%({
-					features: [
-						{
-							name: "Updating",
-							doneTooltip: "Fine"
-						}
-					]
-				});
-
-				//Get
-				var label = $("#grid").%%WidgetName%%("option", "doneTooltip");
-
-				//Set
-				$("#grid").%%WidgetName%%("option", "doneTooltip", "Fine");
-			```
-			*/
-			doneTooltip: null,
-			/* type="string" Specifies the label for the Cancel editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.
-			```
-				//Initialize
-				$("#grid").%%ParentWidgetName%%({
-					features: [
-						{
-							name: "Updating",
-							cancelLabel: "Click to cancel"
-						}
-					]
-				});
-
-				//Get
-				var label = $("#grid").%%WidgetName%%("option", "cancelLabel");
-
-				//Set
-				$("#grid").%%WidgetName%%("option", "cancelLabel", "Click to cancel");
-			```
-			*/
-			cancelLabel: null,
-			/* type="string" Specifies the title for the Cancel editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.
-			```
-				//Initialize
-				$("#grid").%%ParentWidgetName%%({
-					features: [
-						{
-							name: "Updating",
-							cancelTooltip: "Click to cancel"
-						}
-					]
-				});
-
-				//Get
-				var label = $("#grid").%%WidgetName%%("option", "cancelTooltip");
-
-				//Set
-				$("#grid").%%WidgetName%%("option", "cancelTooltip", "Click to cancel");
-			```
-			*/
-			cancelTooltip: null,
-			/* type="string" Specifies the label for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowLabel is used.
-			```
-				//Initialize
-				$("#grid").%%ParentWidgetName%%({
-					features: [
-						{
-							name: "Updating",
-							addRowLabel: "Add a row here"
-						}
-					]
-				});
-
-				//Get
-				var label = $("#grid").%%WidgetName%%("option", "addRowLabel");
-
-				//Set
-				$("#grid").%%WidgetName%%("option", "addRowLabel", "Add a row here");
-			```
-			*/
-			addRowLabel: null,
-			/* type="string" Specifies the title for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowTooltip is used.
-			```
-				//Initialize
-				$("#grid").%%ParentWidgetName%%({
-					features: [
-						{
-							name: "Updating",
-							addRowTooltip: "Add a row here"
-						}
-					]
-				});
-
-				//Get
-				var label = $("#grid").%%WidgetName%%("option", "addRowTooltip");
-
-				//Set
-				$("#grid").%%WidgetName%%("option", "addRowTooltip", "Add a row here");
-			```
-			*/
-			addRowTooltip: null,
-			/* type="string" Specifies the label for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowLabel is used.
-			```
-				//Initialize
-				$("#grid").%%ParentWidgetName%%({
-					features: [
-						{
-							name: "Updating",
-							deleteRowLabel: "Delete this row"
-						}
-					]
-				});
-
-				//Get
-				var label = $("#grid").%%WidgetName%%("option", "deleteRowLabel");
-
-				//Set
-				$("#grid").%%WidgetName%%("option", "deleteRowLabel", "Delete this row");
-			```
-			*/
-			deleteRowLabel: null,
-			/* type="string" Specifies the title for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowTooltip is used.
-			```
-				//Initialize
-				$("#grid").%%ParentWidgetName%%({
-					features: [
-						{
-							name: "Updating",
-							deleteRowTooltip: "Delete this row"
-						}
-					]
-				});
-
-				//Get
-				var label = $("#grid").%%WidgetName%%("option", "deleteRowTooltip");
-
-				//Set
-				$("#grid").%%WidgetName%%("option", "deleteRowTooltip", "Delete this row");
-			```
-			*/
-			deleteRowTooltip: null,
 			/* type="bool" Determines if the Done and Cancel buttons will be available as means to end edit mode for [editMode](ui.iggridupdating#options:editMode) 'row' and when adding a new row.
 			```
 				//Initialize
@@ -844,47 +685,6 @@
 			```
 			*/
 			rowEditDialogOptions: {
-				/* type="string" Specifies the caption of the dialog. If not set, $.ig.GridUpdating.locale.rowEditDialogCaptionLabel is used.
-				```
-					<script id="dialogTemplate" type="text/html">
-						<table>
-							<colgroup>
-								<col></col>
-								<col></col>
-							</colgroup>
-							<tbody data-render-tmpl>
-							</tbody>
-						</table>
-					</script>
-					<script id="editorsTemplate" type="text/html">
-						<tr>
-							<td><strong>${headerText}</strong></td>
-							<td><input data-editor-for-${key}="true"/></td>
-						</tr>
-					</script>
-					//Initialize
-
-					$("#grid").%%ParentWidgetName%%({
-						features: [
-							{
-								name: "Updating",
-								rowEditDialogOptions: {
-										captionLabel: "CaptionLabel",
-										dialogTemplateSelector: "#dialogTemplate",
-										editorsTemplateSelector: "#editorsTemplate"
-								}
-							}
-						]
-					});
-
-					//Get
-					var captionLabel = $("#grid").%%WidgetName%%("option", "rowEditDialogOptions").captionLabel;
-
-					//Set
-					$("#grid").%%WidgetName%%("option", "rowEditDialogOptions").captionLabel = "New Caption Label";
-				```
-				*/
-				captionLabel: null,
 				/* type="owner|window" Controls the containment of the dialog's drag operation.
 				```
 					<script id="dialogTemplate" type="text/html">
@@ -2229,10 +2029,10 @@
 				return;
 			}
 			if (value === undefined) {
-				throw new Error($.ig.GridUpdating.locale.undefinedCellValue);
+				throw new Error(this._getLocaleValue("undefinedCellValue"));
 			}
 			if (!this._recOrPropFound(rowId, colKey)) {
-				throw new Error($.ig.GridUpdating.locale.recordOrPropertyNotFoundException);
+				throw new Error(this._getLocaleValue("recordOrPropertyNotFoundException"));
 			}
 			if (this.isEditing() && this._editingForRowId === rowId) {
 				providerWrapper = this._providerForKey(colKey);
@@ -2263,7 +2063,7 @@
 				return;
 			}
 			if (!this._recOrPropFound(rowId)) {
-				throw new Error($.ig.GridUpdating.locale.recordOrPropertyNotFoundException);
+				throw new Error(this._getLocaleValue("recordOrPropertyNotFoundException"));
 			}
 			if (this.isEditing() && this._editingForRowId === rowId) {
 				/* the requested row is in edit mode or has a cell in edit mode */
@@ -2318,7 +2118,7 @@
 				return;
 			}
 			if (!this._recOrPropFound(rowId)) {
-				throw new Error($.ig.GridUpdating.locale.recordOrPropertyNotFoundException);
+				throw new Error(this._getLocaleValue("recordOrPropertyNotFoundException"));
 			}
 			if (this.isEditing() && this._editingForRowId === rowId) {
 				this.endEdit(false);
@@ -2338,7 +2138,7 @@
 			var columnIndex, columnKey, mode = this.options.editMode,
 				visibleColumns = this.grid._visibleColumns(), cell, row;
 			if (this.isEditing()) {
-				throw new Error($.ig.GridUpdating.locale.editingInProgress);
+				throw new Error(this._getLocaleValue("editingInProgress"));
 			}
 			if ($.type(column) === "string") {
 				columnKey = column;
@@ -2351,7 +2151,7 @@
 				if (mode === "cell") {
 					// for cell mode we need the columnKey and index to be defined and found
 					// in the visible columns collection
-					throw new Error($.ig.Grid.locale.columnNotFound.replace("{key}", columnKey));
+					throw new Error(this._getLocaleValue("columnNotFound").replace("{key}", columnKey));
 				}
 				columnKey = visibleColumns[ 0 ].key;
 				columnIndex = 0;
@@ -2367,7 +2167,7 @@
 				case "row":
 					row = this.grid.rowById(rowId);
 					if (!row || !row.length) {
-						throw new Error($.ig.GridUpdating.locale.rowOrColumnSpecifiedOutOfView);
+						throw new Error(this._getLocaleValue("rowOrColumnSpecifiedOutOfView"));
 					}
 					/* calling startEditRow with element null means it'll properly focus the
 					column specified by columnKey or the first rendered column (in column virtualization mode) */
@@ -2375,7 +2175,7 @@
 				case "cell":
 					cell = this.grid.cellById(rowId, columnKey);
 					if (!cell || !cell.length) {
-						throw new Error($.ig.GridUpdating.locale.rowOrColumnSpecifiedOutOfView);
+						throw new Error(this._getLocaleValue("rowOrColumnSpecifiedOutOfView"));
 					}
 					return this._startEditForCell(null, !raiseEvents, rowId, columnKey, cell, true, false);
 			}
@@ -2389,7 +2189,7 @@
 			returnType="bool" Returns true if the operation succeeds.
 			*/
 			if (this.isEditing()) {
-				throw new Error($.ig.GridUpdating.locale.editingInProgress);
+				throw new Error(this._getLocaleValue("editingInProgress"));
 			}
 			if (!this.options.enableAddRow) {
 				return false;
@@ -2515,7 +2315,38 @@
 			$.Widget.prototype.destroy.call(this);
 			return this;
 		},
+		changeLocale: function () {
+			var self = this, gridId = this.grid.id(), $elements = $();
+			$elements = $elements.add(this.grid.fixedHeadersTable()
+											.children("thead")
+											.children("tr[data-add-row='true']"));
+			$elements = $elements.add(this.grid.headersTable()
+										.children("thead")
+										.children("tr[data-add-row='true']"));
+			$elements = $elements.add($("#" + gridId + "_updating_deletehover"));
+			$elements = $elements.add($("#" + gridId + "_updating_done"));
+			$elements = $elements.add($("#" + gridId + "_updating_cancel"));
+			$elements.each(function () {
+				self._super($(this));
+			});
+			if ($("#" + gridId + "_updating_dialog_container").length) {
+				this._changeLocaleUpdatingDialog();
+			}
+		},
+		_changeLocaleUpdatingDialog: function () {
+			var $updatingDialog = $("#" + this.grid.id() + "_updating_dialog_container");
+			if ($updatingDialog.data(this.options.dialogWidget)) {
+				$updatingDialog[ this.options.dialogWidget ]("option", {
+					modalDialogCaptionText: this._getLocaleValue("rowEditDialogCaptionLabel"),
+					buttonApplyText: this._getLocaleValue("doneLabel"),
+					buttonApplyTitle: this._getLocaleValue("doneTooltip"),
+					buttonCancelText: this._getLocaleValue("cancelLabel"),
+					buttonCancelTitle: this._getLocaleValue("cancelTooltip")
+				});
+			}
+		},
 		_setOption: function (key, value) {
+			this._super(key, value);
 			var opts = this.options, vt = $.type(value);
 			/* users may get the columnSettings, do some changes and pass the array
 			back to the grid - we would want for the change to be accepted*/
@@ -2528,7 +2359,6 @@
 				this._dialogInvalid = true;
 				this._destroyAllEditors();
 			}
-			$.Widget.prototype._setOption.apply(this, arguments);
 			switch (key) {
 				case "rowEditDialogOptions":
 					this._dialogInvalid = true;
@@ -2597,12 +2427,12 @@
 				if (this.options.enableDataDirtyException) {
 					noCancel = this._trigger(this.events.dataDirty, null, { owner: this });
 					if (noCancel) {
-						throw new Error($.ig.GridUpdating.locale.dataDirtyException);
+						throw new Error(this._getLocaleValue("dataDirtyException"));
 					}
 				}
 			}
 			if (l && !this.grid.options.primaryKey) {
-				throw new Error($.ig.Grid.locale.noPrimaryKeyDefined);
+				throw new Error(this._getLocaleValue("noPrimaryKeyDefined"));
 			}
 			this.hideDeleteButton();
 		},
@@ -3786,7 +3616,7 @@
 			if (validatorOptions) {
 				// setup validator if we have the validatorOptions object defined
 				if (!this.grid.element.igValidator) {
-					throw new Error($.ig.GridUpdating.locale.igValidatorException);
+					throw new Error(this._getLocaleValue("igValidatorException"));
 				}
 				if (colSetting) {
 					// if only validation is enabled we need to assign the validator options to the column settings
@@ -3895,7 +3725,7 @@
 							return provider;
 					}
 				}
-				throw new Error($.ig.GridUpdating.locale.editorTypeCannotBeDetermined + column.key);
+				throw new Error(this._getLocaleValue("editorTypeCannotBeDetermined") + column.key);
 			}
 			return provider;
 		},
@@ -4858,7 +4688,7 @@
 			}
 			/* the record was not found in the data source or as part of a transaction
 			therefore we need to throw an exception */
-			throw new Error($.ig.GridUpdating.locale.recordOrPropertyNotFoundException);
+			throw new Error(this._getLocaleValue("recordOrPropertyNotFoundException"));
 		},
 		_getDefaultValues: function (columnKey) {
 			var defVals = this._defaultValues, allValues,
@@ -4896,7 +4726,7 @@
 				pkColumn, data = this.grid.dataSource._data;
 			if (!this._pkt) {
 				if (!pk) {
-					throw new Error($.ig.GridUpdating.locale.noPrimaryKeyException);
+					throw new Error(this._getLocaleValue("noPrimaryKeyException"));
 				}
 				pkColumn = this.grid.columnByKey(pk);
 				if (pkColumn && pkColumn.dataType) {
@@ -5602,16 +5432,11 @@
 			var opts = this.options.rowEditDialogOptions,
 				container, containment, captionsContainer, closeButton,
 				dialogSelector = "#" + this.grid.id() + "_updating_dialog_container",
-				titleLabel = opts.captionLabel !== null ?
-					opts.captionLabel : $.ig.GridUpdating.locale.rowEditDialogCaptionLabel,
-				doneButtonLabel = this.options.doneLabel !== null ?
-					this.options.doneLabel : $.ig.GridUpdating.locale.doneLabel,
-				doneButtonTitle = this.options.doneTooltip !== null ?
-					this.options.doneTooltip : $.ig.GridUpdating.locale.doneTooltip,
-				cancelButtonLabel = this.options.cancelLabel !== null ?
-					this.options.cancelLabel : $.ig.GridUpdating.locale.cancelLabel,
-				cancelButtonTitle = this.options.cancelTooltip !== null ?
-					this.options.cancelTooltip : $.ig.GridUpdating.locale.cancelTooltip;
+				titleLabel = this._getLocaleValue("rowEditDialogCaptionLabel"),
+				doneButtonLabel = this._getLocaleValue("doneLabel"),
+				doneButtonTitle = this._getLocaleValue("doneTooltip"),
+				cancelButtonLabel = this._getLocaleValue("cancelLabel"),
+				cancelButtonTitle = this._getLocaleValue("cancelTooltip");
 			container = $(dialogSelector);
 			if (container.length) {
 				if (!rerender) {
@@ -5799,14 +5624,10 @@
 				doneButton,
 				cancelButton,
 				deleteButton,
-				doneButtonLabel = this.options.doneLabel !== null ?
-					this.options.doneLabel : $.ig.GridUpdating.locale.doneLabel,
-				doneButtonTitle = this.options.doneTooltip !== null ?
-					this.options.doneTooltip : $.ig.GridUpdating.locale.doneTooltip,
-				cancelButtonLabel = this.options.cancelLabel !== null ?
-					this.options.cancelLabel : $.ig.GridUpdating.locale.cancelLabel,
-				cancelButtonTitle = this.options.cancelTooltip !== null ?
-					this.options.cancelTooltip : $.ig.GridUpdating.locale.cancelTooltip,
+				doneButtonLabel = this._getLocaleValue("doneLabel"),
+				doneButtonTitle = this._getLocaleValue("doneTooltip"),
+				cancelButtonLabel = this._getLocaleValue("cancelLabel"),
+				cancelButtonTitle = this._getLocaleValue("cancelTooltip"),
 				doneSelector, cancelSelector, deleteSelector,
 				v = this.grid.options.virtualization === true ||
 					this.grid.options.columnVirtualization === true ||
@@ -5826,7 +5647,9 @@
 				.attr({
 					unselectable: "on",
 					tabIndex: this._getNextTabIndex() + 1,
-					title: doneButtonTitle
+					title: doneButtonTitle,
+					"data-localeid": "doneTooltip",
+					"data-localeattr": "title"
 				})
 				/* P.Zh. 1 Mar 2016 Fix for bug #214751: [Mobile] When adding a child row "Done" and
 				"Cancel" buttons and the small icons of the buttons are not properly positioned */
@@ -5844,7 +5667,10 @@
 				// add the done button label
 				$("<span></span>")
 					.css("display", "inline-block")
-					.attr("unselectable", "on")
+					.attr({
+						"unselectable": "on",
+						"data-localeid": "doneLabel"
+					})
 					.html(doneButtonLabel)
 					.appendTo(doneButton);
 			} else {
@@ -5858,7 +5684,9 @@
 				.attr({
 					unselectable: "on",
 					tabIndex: this._getNextTabIndex() + 1,
-					title: cancelButtonTitle
+					title: cancelButtonTitle,
+					"data-localeid": "cancelTooltip",
+					"data-localeattr": "title"
 				})
 				/* P.Zh. 1 Mar 2016 Fix for bug #214751: [Mobile] When adding a child row "Done"
 				and "Cancel" buttons and the small icons of the buttons are not properly positioned */
@@ -5875,7 +5703,10 @@
 			if (cancelButtonLabel && cancelButtonLabel.length) {
 				$("<span></span>")
 					.css("display", "inline-block")
-					.attr("unselectable", "on")
+					.attr({
+						"unselectable": "on",
+						"data-localeid": "cancelLabel"
+					})
 					.html(cancelButtonLabel)
 					.appendTo(cancelButton);
 			} else {
@@ -5891,8 +5722,9 @@
 					.attr({
 						unselectable: "on",
 						tabIndex: this._getNextTabIndex() + 1,
-						title: this.options.deleteRowTooltip !== null ?
-							this.options.deleteRowTooltip : $.ig.GridUpdating.locale.deleteRowTooltip
+						title: this._getLocaleValue("deleteRowTooltip"),
+						"data-localeid": "deleteRowTooltip",
+						"data-localeattr": "title"
 					})
 					.prependTo(buttonContainer);
 				$("<span />")
@@ -5905,9 +5737,11 @@
 					.appendTo(deleteButton);
 				$("<span />")
 					.css("display", "inline-block")
-					.attr("unselectable", "on")
-					.html(this.options.deleteRowLabel !== null ?
-						this.options.deleteRowLabel : $.ig.GridUpdating.locale.deleteRowLabel)
+					.attr({
+						"unselectable": "on",
+						"data-localeid": "deleteRowLabel"
+					})
+					.html(this._getLocaleValue("deleteRowLabel"))
 					.appendTo(deleteButton);
 				/* P.Zh. 1 Mar 2016 Fix for bug #214751: [Mobile] When adding a child row "Done" and
 				"Cancel" buttons and the small icons of the buttons are not properly positioned */
@@ -5961,8 +5795,7 @@
 				ubodySelector = "#" + this.grid.id() + ">tbody",
 				fbodySelector = "#" + this.grid.id() + "_fixed>tbody",
 				deleteSelector = "#" + this.grid.id() + "_updating_deletehover",
-				deleteButtonTitle = this.options.deleteRowTooltip !== null ?
-				this.options.deleteRowTooltip : $.ig.GridUpdating.locale.deleteRowTooltip,
+				deleteButtonTitle = this._getLocaleValue("deleteRowTooltip"),
 				pe = window.navigator.pointerEnabled;
 			/* deleteButtonLabel = this.options.deleteRowLabel !== null ?
 			this.options.deleteRowLabel : $.ig.GridUpdating.locale.deleteRowLabel;
@@ -5978,7 +5811,9 @@
 				.addClass(this.css.deleteButton)
 				.attr({
 					unselectable: "on",
-					title: deleteButtonTitle
+					title: deleteButtonTitle,
+					"data-localeid": "deleteRowTooltip",
+					"data-localeattr": "title"
 				});
 			deleteButton.hide();
 			/* icon */
@@ -6049,10 +5884,8 @@
 			this.grid.container().unbind(".deletebutton");
 		},
 		_renderAddNewRow: function (thead) {
-			var addRowLabel = this.options.addRowLabel !== null ?
-					this.options.addRowLabel : $.ig.GridUpdating.locale.addRowLabel,
-				addRowTitle = this.options.addRowTooltip !== null ?
-					this.options.addRowTooltip : $.ig.GridUpdating.locale.addRowTooltip,
+			var addRowLabel = this._getLocaleValue("addRowLabel"),
+				addRowTitle = this._getLocaleValue("addRowTooltip"),
 				addTr, newTr, mainTd, i, recVerticalSize;
 			addTr = thead.children("tr[data-add-row='true']");
 			if (!addTr.length) {
@@ -6066,7 +5899,11 @@
 			}
 			addTr.empty();
 			mainTd = $("<td></td>")
-				.attr("title", addRowTitle)
+				.attr({
+					"title": addRowTitle,
+					"data-localeid": "addRowTooltip",
+					"data-localeattr": "title"
+				})
 				.addClass(this.css.addRow)
 				.appendTo(addTr);
 			$("<span></span>")
@@ -6076,7 +5913,10 @@
 			$("<span></span>")
 				.text(addRowLabel)
 				.css("outline", 0)
-				.attr("tabIndex", 0)
+				.attr({
+					"tabIndex": 0,
+					"data-localeid": "addRowLabel"
+				})
 				.appendTo(mainTd);
 			/* render (hidden) cells */
 			newTr = thead.children("tr[data-new-row='true']");
@@ -6288,11 +6128,11 @@
 			/* check setup support */
 			if (this.options.excelNavigationMode &&
 				(this.options.editMode !== "cell" && this.options.editMode !== "row")) {
-				throw new Error($.ig.GridUpdating.locale.excelNavigationNotSupportedWithCurrentEditMode);
+				throw new Error(this._getLocaleValue("excelNavigationNotSupportedWithCurrentEditMode"));
 			}
 			if (this.grid.options.autoCommit === false && v) {
 				//unsupported scenario
-				throw new Error($.ig.GridUpdating.locale.virtualizationNotSupportedWithoutAutoCommit);
+				throw new Error(this._getLocaleValue("virtualizationNotSupportedWithoutAutoCommit"));
 			}
 			this._createHandlers();
 			this._bindGridEvents();

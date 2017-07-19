@@ -124,6 +124,9 @@
 			$.ui.igGridRowSelectors.prototype.destroy.apply(this, arguments);
 			this.element.removeData($.ui.igGridRowSelectors.prototype.widgetName);
 		},
+		changeLocale:function() {
+			this._superApply(arguments);
+		},
 		_recordsRendering: function() {
 			$.ui.igGridRowSelectors.prototype._recordsRendering.apply(this, arguments);
 			if (this.options.rowSelectorNumberingMode  === "sequential") {
@@ -226,7 +229,7 @@
 						this.options.enableCheckBoxes &&
 						this.options.checkBoxMode === "triState") {
 						throw new Error(
-							$.ig.TreeGridRowSelectors.locale.multipleSelectionWithTriStateCheckboxesNotSupported
+							this._getLocaleValue("multipleSelectionWithTriStateCheckboxesNotSupported")
 						);
 					}
 					break;

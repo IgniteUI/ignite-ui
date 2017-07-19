@@ -24,7 +24,7 @@
 			"jquery",
 			"jquery-ui",
 			"./infragistics.util",
-            "./infragistics.ui.grid.framework"
+			"./infragistics.ui.grid.framework"
 		], factory );
 	} else {
 
@@ -95,30 +95,6 @@
 			```
 			*/
 			showExpansionIndicator: true,
-			/* type="string" Specifies the expansion indicator tooltip text.
-			```
-				//Initialize
-				$(".selector").%%WidgetName%%({
-					expandTooltipText : "Click here to expand the row"
-				});
-
-				//Get
-				var collapseTooltip = $(".selector").%%WidgetName%%("option", "expandTooltipText");
-			```
-			*/
-			expandTooltipText: $.ig.Grid.locale.expandTooltip,
-			/* type="string" Specifies the collapse indicator tooltip text.
-			```
-				//Initialize
-				$(".selector").%%WidgetName%%({
-					collapseTooltip : "Click here to collapse the row"
-				});
-
-				//Get
-				var collapseTooltip = $(".selector").%%WidgetName%%("option", "collapseTooltipText");
-			```
-			*/
-			collapseTooltipText: $.ig.Grid.locale.collapseTooltip,
 			/* type="string" Unique identifier used in a self-referencing flat data source. Used with primaryKey to create a relationship among flat data sources.
 			```
 				//Initialize
@@ -143,7 +119,7 @@
 			```
 			*/
 			initialExpandDepth: -1,
-			/* type="number"      Specifies the foreign key value in the data source to treat as the root level once the grid is data bound. Defaults to -1 (which includes the entire data source)
+			/* type="number" Specifies the foreign key value in the data source to treat as the root level once the grid is data bound. Defaults to -1 (which includes the entire data source)
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -469,10 +445,33 @@
 			$.ui.igGrid.prototype._create.apply(this, arguments);
 			this.element.attr("role", "treegrid");
 		},
+		_changeLanguage: function (language) {
+			var self = this, i, f, features = this.options.features, featureInstance,
+				$container = this.container();
+			this.options.language = language;
+			for (i = 0; i < features.length; i++) {
+				f = this.options.features[i];
+				if (f && f.name) {
+					featureInstance = this.element.data("igTreeGrid" + f.name) || 
+										this.element.data("igGrid" + f.name);
+					if (featureInstance) {
+						featureInstance._setOptions({
+							"language": language
+						});
+					}
+				}
+			}
+			/*  */
+			this.container()
+				.find("[data-expand-button]")
+				.each(function () {
+					self._changeLocaleForElement($(this));
+				});
+		},
 		_checkForUnsoppertedScenarios: function () {
 			if (this._rowVirtualizationEnabled() &&
 				this.options.virtualizationMode === "fixed") {
-				throw new Error($.ig.TreeGrid.locale.fixedVirtualizationNotSupported);
+				throw new Error(this._getLocaleValue("fixedVirtualizationNotSupported"));
 			}
 		},
 		_wrapElementDiv: function () {
@@ -1167,13 +1166,16 @@
 			if (renderExpandButton && this.options.showExpansionIndicator) {
 				if (rowData.expand) {
 					css = this.css.expandCellExpanded;
-					title = this.options.collapseTooltipText;
+					title = this._getLocaleValue("collapseTooltip");
 				} else {
 					css = this.css.expandCellCollapsed;
-					title = this.options.expandTooltipText;
+					title = this._getLocaleValue("expandTooltip");
 				}
 				span += "<span data-expand-button class=\"" + css + "\" title=\"" + title +
-					"\" tabIndex=\"" + this.options.tabIndex + "\"></span>";
+					"\" tabIndex=\"" + this.options.tabIndex + "\"" +
+					" data-localeid='" + (rowData.expand ? "collapseTooltip" : "expandTooltip") + "'" +
+					" data-localeattr='title'" +
+					"></span>";
 			}
 			span += "</span>";
 			return span;
@@ -1581,13 +1583,24 @@
 			if (expanded) {
 				/* we should hide next rows */
 				$ufRow.add($fRow)
-					.attr("data-populated", "1")
-					.attr("aria-expanded", false).find("[data-expand-button]")
-					.attr("title", this.options.expandTooltipText)
+					.find("[data-expand-button]")
+					.attr({
+						"data-populated": "1",
+						"aria-expanded": false,
+						"title": this._getLocaleValue("expandTooltip"),
+						"data-localeid": "expandTooltip",
+						"data-localeattr": "title"
+					})
 					.removeClass(this.css.expandCellExpanded).addClass(this.css.expandCellCollapsed);
 			} else {
-				$ufRow.add($fRow).attr("aria-expanded", true).find("[data-expand-button]")
-					.attr("title", this.options.collapseTooltipText)
+				$ufRow.add($fRow)
+					.find("[data-expand-button]")
+					.attr({
+						"aria-expanded": true,
+						"title": this._getLocaleValue("collapseTooltip"),
+						"data-localeid": "collapseTooltip",
+						"data-localeattr": "title"
+					})
 					.removeClass(this.css.expandCellCollapsed).addClass(this.css.expandCellExpanded);
 			}
 		},
@@ -1712,7 +1725,7 @@
 					parent = this.dataSource.findRecordByKey(parentId);
 					if (parent === null) {
 						/* P.Zh. 22 Feb 2016 Fix for bug #214523: renderNewChild does not work correctly when you call it for rendering a subchild */
-						throw new Error($.ig.Grid.locale.recordNotFound.replace("{id}", parentId));
+						throw new Error(this._getLocaleValue("recordNotFound").replace("{id}", parentId));
 					}
 					/* change the parent record expanded property, since it's not updated when a new child record is added*/
 					parent[ this.options.dataSourceSettings.expandedKey ] = true;

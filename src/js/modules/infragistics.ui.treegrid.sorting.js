@@ -86,6 +86,9 @@
 			);
 			$.ui.igGridSorting.prototype._create.apply(this, arguments);
 		},
+		changeLocale:function() {
+			this._superApply(arguments);
+		},
 		isColumnSorted: function (columnKey) {
 			/* returns whether a column with the specified columnKey is sorted(taken from the data source sorting expressions)
 			```
