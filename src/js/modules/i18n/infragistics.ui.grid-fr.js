@@ -58,6 +58,7 @@
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
 
 	$.ig.locale.fr.GridFiltering = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			startsWithNullText: "Commence par...",
 			endsWithNullText: "Finit par...",
 			containsNullText: "Contient...",
@@ -135,6 +136,7 @@
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
 	$.ig.locale.fr.GridGroupBy = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			emptyGroupByAreaContent: "Glissez une colonne ici ou {0} pour créer des groupes",
 			emptyGroupByAreaContentSelectColumns: "sélectionnez les colonnes",
 			emptyGroupByAreaContentSelectColumnsCaption: "sélectionnez les colonnes",
@@ -160,6 +162,7 @@
 	$.ig.GridHiding = $.ig.GridHiding || {};
 
 	$.ig.locale.fr.GridHiding = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			columnChooserDisplayText: "Choix de colonnes",
 			hiddenColumnIndicatorTooltipText: "Colonnes masquées",
 			columnHideText: "Masquer",
@@ -179,6 +182,7 @@
 		$.ig.GridResizing = $.ig.GridResizing || {};
 
 		$.ig.locale.fr.GridResizing = {
+				optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 				noSuchVisibleColumn: "Aucune colonne visible correspondant à la clé spécifiée n'a été trouvée. Vous pouvez uniquement redimensionner les colonnes visibles.",
 				resizingAndFixedVirtualizationNotSupported: "La fonction de redimensionnement ne fonctionne pas lorsque la virtualisation ou bien la virtualisation de colonne est activée avec le virtualizationMode verrouillé. Pour empêcher cette exception, veuillez définir virtualizationMode sur 'continuous' ou utiliser uniquement rowVirtualization."
 		};
@@ -186,6 +190,7 @@
 	$.ig.GridPaging = $.ig.GridPaging || {};
 
 	$.ig.locale.fr.GridPaging = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			pageSizeDropDownLabel: "Afficher ",
 			pageSizeDropDownTrailingLabel: "rangées",
 			//pageSizeDropDownTemplate: "Afficher les rangées ${dropdown}",
@@ -211,12 +216,14 @@
 	$.ig.GridSelection = $.ig.GridSelection || {};
 
 	$.ig.locale.fr.GridSelection = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			persistenceImpossible: "L'option primaryKey d'igGrid doit être définie pour pouvoir réaliser une sélection persistante entre les états. Pour éviter d'obtenir cette erreur, veuillez définir une clé primaire ou désactiver la persistance."
 	};
 
 	$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
 	$.ig.locale.fr.GridRowSelectors = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			selectionNotLoaded: "igGridSelection n'est pas initialisé. Pour éviter de recevoir ce message d'erreur, veuillez activer la fonctionnalité Sélection pour la grille ou définir la propriété requireSelection de la fonction de Sélectionneurs de lignes sur faux.",
 			columnVirtualizationEnabled: "igGridRowSelectors n'est pas pris en charge lorsque la virtualisation de colonne est activée. Utilisez RowVirtualization ou réglez virtualizationMode sur 'continuous'.",
 			selectedRecordsText: "Vous avez sélectionné les archives ${checked}.",
@@ -229,6 +236,7 @@
 	$.ig.GridSorting = $.ig.GridSorting || {};
 
 	$.ig.locale.fr.GridSorting = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			sortedColumnTooltip: 'trié ${direction}',
 			unsortedColumnTooltip: 'Cliquez pour trier la colonne',
 			ascending: "dans l'ordre croissant",
@@ -251,6 +259,7 @@
 	$.ig.GridSummaries = $.ig.GridSummaries || {};
 
 	$.ig.locale.fr.GridSummaries = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			featureChooserText: "Masquer synthèse",
 			featureChooserTextHide: "Afficher synthèse",
 			dialogButtonOKText: 'OK',
@@ -271,6 +280,7 @@
 	$.ig.GridUpdating = $.ig.GridUpdating || {};
 
 	$.ig.locale.fr.GridUpdating = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			doneLabel: 'Terminé',
 			doneTooltip: "Arrêter l'édition et mettre à jour",
 			cancelLabel: 'Annuler',
@@ -308,6 +318,7 @@
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
 	$.ig.locale.fr.ColumnMoving = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			movingDialogButtonApplyText: 'Appliquer',
 			movingDialogButtonCancelText: 'Annuler',
 			movingDialogCaptionButtonDesc: 'Descendre',
@@ -329,6 +340,7 @@
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
 
 	$.ig.locale.fr.ColumnFixing = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			headerFixButtonText: 'Cliquer pour verrouiller cette colonne',
 			headerUnfixButtonText: 'Cliquer pour déverrouiller cette colonne',
 			featureChooserTextFixedColumn: 'Verrouiller colonne',
@@ -364,6 +376,7 @@
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.fr.GridAppendRowsOnDemand = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			loadMoreDataButtonText: "Charger d'autres données",
 			appendRowsOnDemandRequiresHeight: "La fonction AppendRowsOnDemand requiert une hauteur",
 			groupByNotSupported: "igGridGroupBy n'est pas pris en charge avec AppendRowsOnDemand",
@@ -376,12 +389,14 @@
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
 	$.ig.locale.fr.igGridResponsive = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			fixedVirualizationNotSupported: "igGridResponsive n'est pas pris en charge avec la virtualisation verrouillée"
 	};
 
 	$.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
 	$.ig.locale.fr.igGridMultiColumnHeaders = {
+			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			multiColumnHeadersNotSupportedWithColumnVirtualization: "La fonction d'en-têtes de colonnes multiples n'est pas prise en charge avec columnVirtualization",
 			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Au moins un colonne doit être affichée lorsque vous agrandissez ou réduisez l’en-tête de colonnes multiples.',
 			collapsedColumnIconTooltip: "Développer",
