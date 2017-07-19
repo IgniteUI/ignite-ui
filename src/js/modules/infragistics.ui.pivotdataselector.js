@@ -10,6 +10,7 @@
 *	jquery.ui.core.js
 *	jquery.ui.widget.js
 *	jquery.ui.mouse.js
+*	infragistics.ui.widget.js
 *	jquery.ui.draggable.js
 *	jquery.ui.droppable.js
 *	infragistics.util.js
@@ -45,7 +46,7 @@
 (function ($) {
     var _droppable = $.ui.droppable.prototype.widgetFullName || $.ui.droppable.prototype.widgetName;
 
-    $.widget("ui.igPivotDataSelector", {
+    $.widget("ui.igPivotDataSelector", $.ui.igWidget, {
         css: {
             /* Class applied to the the data selector element. */
             dataSelector: "ui-igpivotdataselector",
@@ -455,7 +456,7 @@
             var $this = this,
                 elementName = this.element[ 0 ].nodeName.toUpperCase();
             if (elementName !== "DIV") {
-                throw new Error(elementName + $.ig.PivotDataSelector.locale.invalidBaseElement);
+                throw new Error(elementName + this._getLocaleValue("invalidBaseElement"));
             }
             this.element.addClass(this.css.dataSelector);
             /*  Create funcitons, which will act as handlers to the*/
@@ -493,6 +494,30 @@
             this._setDataSource();
             this._makeDroppable(this.element);
         },
+		changeLocale: function () {
+			this._super();
+			var $combo = this.element.find("[data-combo-catalog]");
+			// change combo locales
+			if ($combo.data("igCombo")) {
+				$combo.igCombo("option", "locale", {
+					placeHolder: this._getLocaleValue("catalog")
+				});
+			}
+			// change combo cube
+			$combo = this.element.find("[data-combo-cube]");
+			if ($combo.data("igCombo")) {
+				$combo.igCombo("option", "locale", {
+					placeHolder: this._getLocaleValue("cube")
+				});
+			}
+			// change combo cube
+			$combo = this.element.find("[data-combo-group]");
+			if ($combo.data("igCombo")) {
+				$combo.igCombo("option", "locale", {
+					placeHolder: this._getLocaleValue("measureGroup")
+				});
+			}
+		},
         _setOption: function (key, value) {
             var dropArea, droppable;
 
@@ -600,6 +625,10 @@
 									this._ds.filters(),
 									this.options.disableFiltersDropArea);
                 break;
+			case "locale":
+			case "language":
+				this._superApply(arguments);
+				break;
             }
         },
         _initUI: function () {
@@ -629,24 +658,27 @@
                 };
                 /*  Catalog*/
                 $("<input class='" + this.css.catalog + "' />").appendTo(rootDiv)
+					.attr("data-combo-catalog", true)
                     .igCombo($.extend({
-                        placeHolder: $.ig.PivotDataSelector.locale.catalog,
+                        placeHolder: this._getLocaleValue("catalog"),
                         selectionChanged: function (evt, ui) {
                             $this._onCatalogSelected(ui.items[ 0 ].data.caption());
                         }
                     }, comboOptions));
                 /*  Cube*/
                 $("<input class='" + this.css.cube + "' />").appendTo(rootDiv)
+					.attr("data-combo-cube", true)
                     .igCombo($.extend({
-                        placeHolder: $.ig.PivotDataSelector.locale.cube,
+                        placeHolder: this._getLocaleValue("cube"),
                         selectionChanged: function (evt, ui) {
                             $this._onCubeSelected(ui.items[ 0 ].data.caption());
                         }
                     }, comboOptions));
                 /*  Measure Group*/
                 $("<input class='" + this.css.measureGroup + "' />").appendTo(rootDiv)
+					.attr("data-combo-group", true)
                     .igCombo($.extend({
-                        placeHolder: $.ig.PivotDataSelector.locale.measureGroup,
+                        placeHolder: this._getLocaleValue("measureGroup"),
                         selectionChanged: function (evt, ui) {
                             $this._onMeasureGroupSelected(ui.items[ 0 ].data.caption());
                         }
@@ -672,10 +704,18 @@
             tableRow = $("<tr></tr>").appendTo(dropAreasTable);
             tableHeader = $("<th></th>").appendTo(tableRow);
             $("<span class='" + this.css.filtersIcon  + "'></span>").appendTo(tableHeader);
-            $("<span></span>").text($.ig.PivotDataSelector.locale.filters).appendTo(tableHeader);
+            $("<span></span>")
+				.attr({
+					"data-localeid": "filters"
+				})
+				.text(this._getLocaleValue("filters")).appendTo(tableHeader);
             tableHeader = $("<th></th>").appendTo(tableRow);
             $("<span class='" + this.css.columnsIcon + "'></span>").appendTo(tableHeader);
-            $("<span></span>").text($.ig.PivotDataSelector.locale.columns).appendTo(tableHeader);
+            $("<span></span>")
+				.attr({
+					"data-localeid": "columns"
+				})
+				.text(this._getLocaleValue("columns")).appendTo(tableHeader);
 
             tableRow = $("<tr></tr>").appendTo(dropAreasTable);
             tableColumn = $("<td></td>").appendTo(tableRow);
@@ -694,10 +734,18 @@
             tableRow = $("<tr></tr>").appendTo(dropAreasTable);
             tableHeader = $("<th></th>").appendTo(tableRow);
             $("<span class='" + this.css.rowsIcon + "'></span>").appendTo(tableHeader);
-            $("<span></span>").text($.ig.PivotDataSelector.locale.rows).appendTo(tableHeader);
+            $("<span></span>")
+				.attr({
+					"data-localeid": "rows"
+				})
+				.text(this._getLocaleValue("rows")).appendTo(tableHeader);
             tableHeader = $("<th></th>").appendTo(tableRow);
             $("<span class='" + this.css.measuresIcon + "'></span>").appendTo(tableHeader);
-            $("<span></span>").text($.ig.PivotDataSelector.locale.measures).appendTo(tableHeader);
+            $("<span></span>")
+				.attr({
+					"data-localeid": "measures"
+				})
+				.text(this._getLocaleValue("measures")).appendTo(tableHeader);
 
             tableRow = $("<tr></tr>").appendTo(dropAreasTable);
             tableColumn = $("<td></td>").appendTo(tableRow);
@@ -720,8 +768,11 @@
             /*  Defer Update*/
             this._deferUpdate = this.options.deferUpdate;
             deferUpdateLabel = $("<label></label>")
+								.attr({
+									"data-localeid": "deferUpdate"
+								})
 								.appendTo(rootDiv)
-								.text($.ig.PivotDataSelector.locale.deferUpdate);
+								.text(this._getLocaleValue("deferUpdate"));
             deferUpdateCheck =
 				$("<input class='ui-igpivotdataselector-deferupdate' type='checkbox' />")
 				.prependTo(deferUpdateLabel)
@@ -737,7 +788,11 @@
 					$this._triggerDeferUpdateChanged($this._deferUpdate);
             });
             $("<button class='" + this.css.updateLayout + "'></button>")
-				.attr("title", $.ig.PivotDataSelector.locale.updateLayout)
+				.attr({
+					"title": this._getLocaleValue("updateLayout"),
+					"data-localeid": "updateLayout",
+					"data-localeattr": "title"
+				})
                 .appendTo(rootDiv).igButton({
                     text: false,
                     icons: {
@@ -1074,8 +1129,8 @@
                         measureGroups = dataSource.measureGroups().slice();
                     /*  Add the (All) measure group.*/
                     measureGroups.splice(0, 0, {
-							_caption: $.ig.PivotDataSelector.locale.measureGroupAll,
-							_name: $.ig.PivotDataSelector.locale.measureGroupAll });
+							_caption: this._getLocaleValue("measureGroupAll"),
+							_name: this._getLocaleValue("measureGroupAll") });
                     $this._fillCombo(".ui-igpivotdataselector-measuregroup",
 								measureGroups,
 								measureGroup);
@@ -1145,7 +1200,7 @@
             this._trigger("deferUpdateChanged", null, args);
         }
     });
-    $.extend(true, $.ui.igPivotDataSelector.prototype, $.ig.Pivot._pivotShared);
+	$.extend(true, $.ui.igPivotDataSelector.prototype, $.ig.Pivot._pivotShared);
     $.extend($.ui.igPivotDataSelector, { version: "<build_number>" });
 
     return $.ui.igPivotDataSelector;// REMOVE_FROM_COMBINED_FILES

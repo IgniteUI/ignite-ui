@@ -9,6 +9,7 @@
  *	jquery-1.9.1.js
  *	jquery.ui.core.js
  *	jquery.ui.widget.js
+ *	infragistics.ui.widget.js
  *	infragistics.ui.grid.framework.js
  *	infragistics.ui.editors.js
  *	infragistics.ui.shared.js
@@ -46,7 +47,7 @@
 		the paging widget renders most of its UI in the grid footer. Optionally there can be a dropdown to choose the page size, that can be placed above the header
 		keyboard navigation inside the pager is supported with TAB & SPACE/ENTER keys
 	*/
-    $.widget("ui.igGridPaging", {
+    $.widget("ui.igGridPaging", $.ui.igWidget, {
         /* parentWidgetName="igGrid"*/
 		css: {
 			/*  classes applied to the pager area */
@@ -269,46 +270,6 @@
 			```
 			*/
 			showPageSizeDropDown: true,
-			/* type="string" Text rendered in front of the page size dropdown, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true.
-			```
-				// Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features: [
-						{
-							name: "Paging",
-							pageSizeDropDownLabel: "Rows"
-						}
-					]
-				});
-
-				//Get
-				var label = $(".selector").%%WidgetName%%("option", "pageSizeDropDownLabel");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "pageSizeDropDownLabel", "Rows");
-			```
-			*/
-			pageSizeDropDownLabel: $.ig.GridPaging.locale.pageSizeDropDownLabel,
-			/* type="string" Trailing text for the page size dropdown, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							pageSizeDropDownTrailingLabel : "Rows"
-						}
-					]
-				});
-
-				//Get
-				var label = $(".selector").%%WidgetName%%("option", "pageSizeDropDownTrailingLabel");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "pageSizeDropDownTrailingLabel", "Rows");
-			```
-			*/
-			pageSizeDropDownTrailingLabel: $.ig.GridPaging.locale.pageSizeDropDownTrailingLabel,
 			/* type="above|inpager" Page size dropdown location, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true. Can be rendered above the grid header or inside the pager, next to the page links.
 			```
 				// Initialize
@@ -351,106 +312,6 @@
 			```
 			*/
 			showPagerRecordsLabel: true,
-			/* type="string" Custom pager records label template - in [igTemplating](http://www.igniteui.com/help/igtemplating-overview) style and syntax.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							pagerRecordsLabelTemplate : "From ${startRecord} to ${endRecord} of ${recordCount}"
-						}
-					]
-				});
-
-				//Get
-				var labelTemplate = $(".selector").%%WidgetName%%("option", "pagerRecordsLabelTemplate");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "pagerRecordsLabelTemplate", "From ${startRecord} to ${endRecord} of ${recordCount}");
-			```
-			*/
-			pagerRecordsLabelTemplate: $.ig.GridPaging.locale.pagerRecordsLabelTemplate,
-			/* type="string" Text for the next page label.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							nextPageLabelText : "Next"
-						}
-					]
-				});
-
-				//Get
-				var label = $(".selector").%%WidgetName%%("option", "nextPageLabelText");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "nextPageLabelText", "Next");
-			```
-			*/
-			nextPageLabelText: $.ig.GridPaging.locale.nextPageLabelText,
-			/* type="string" Text for the previous page label.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							prevPageLabelText : "Previous"
-						}
-					]
-				});
-
-				//Get
-				var label = $(".selector").%%WidgetName%%("option", "prevPageLabelText");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "prevPageLabelText", "Previous");
-			```
-			*/
-			prevPageLabelText: $.ig.GridPaging.locale.prevPageLabelText,
-			/* type="string" Text for the first page label.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							firstPageLabelText : "First"
-						}
-					]
-				});
-
-				//Get
-				var label = $(".selector").%%WidgetName%%("option", "firstPageLabelText");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "firstPageLabelText", "First");
-			```
-			*/
-			firstPageLabelText: $.ig.GridPaging.locale.firstPageLabelText,
-			/* type="string" Text for the last page label.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							lastPageLabelText : "Last"
-						}
-					]
-				});
-
-				//Get
-				var label = $(".selector").%%WidgetName%%("option", "lastPageLabelText");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "lastPageLabelText", "Last");
-			```
-			*/
-			lastPageLabelText: $.ig.GridPaging.locale.lastPageLabelText,
 			/* type="bool" Option specifying whether to render the first and last page navigation buttons.
 			```
 				//Initialize
@@ -491,206 +352,6 @@
 			```
 			*/
 			showPrevNextPages: true,
-			/* type="string" Leading label text for the drop down from where the page index can be switched.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							currentPageDropDownLeadingLabel : "Current Page"
-						}
-					]
-				});
-
-				//Get
-				var label = $(".selector").%%WidgetName%%("option", "currentPageDropDownLeadingLabel");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "currentPageDropDownLeadingLabel", "Current Page");
-			```
-			*/
-			currentPageDropDownLeadingLabel: $.ig.GridPaging.locale.currentPageDropDownLeadingLabel,
-			/* type="string" Trailing label text for the drop down from where the page index can be switched.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							currentPageDropDownTrailingLabel : "Pages"
-						}
-					]
-				});
-
-				//Get
-				var label = $(".selector").%%WidgetName%%("option", "currentPageDropDownTrailingLabel");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "currentPageDropDownTrailingLabel", "Pages");
-			```
-			*/
-			currentPageDropDownTrailingLabel: $.ig.GridPaging.locale.currentPageDropDownTrailingLabel,
-			/* type="string" Tooltip text for the page index drop down.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							currentPageDropDownTooltip : "Choose Page"
-						}
-					]
-				});
-
-				//Get
-				var tooltip = $(".selector").%%WidgetName%%("option", "currentPageDropDownTooltip");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "currentPageDropDownTooltip", "Choose Page");
-			```
-			*/
-			currentPageDropDownTooltip: $.ig.GridPaging.locale.currentPageDropDownTooltip,
-			/* type="string" Tooltip text for the page size drop down.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							pageSizeDropDownTooltip : "Choose page size"
-						}
-					]
-				});
-
-				//Get
-				var tooltip = $(".selector").%%WidgetName%%("option", "pageSizeDropDownTooltip");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "pageSizeDropDownTooltip", "Choose page size");
-			```
-			*/
-			pageSizeDropDownTooltip: $.ig.GridPaging.locale.pageSizeDropDownTooltip,
-			/* type="string" Tooltip text for the pager records label.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							pagerRecordsLabelTooltip : "Current records"
-						}
-					]
-				});
-
-				//Get
-				var labelTemplate = $(".selector").%%WidgetName%%("option", "pagerRecordsLabelTooltip");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "pagerRecordsLabelTooltip", "Current records");
-			```
-			*/
-			pagerRecordsLabelTooltip: $.ig.GridPaging.locale.pagerRecordsLabelTooltip,
-			/* type="string" Tooltip text for the previous page button.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							prevPageTooltip : "Go to previous page"
-						}
-					]
-				});
-
-				//Get
-				var tooltip = $(".selector").%%WidgetName%%("option", "prevPageTooltip");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "prevPageTooltip", "Go to previous page");
-			```
-			*/
-			prevPageTooltip: $.ig.GridPaging.locale.prevPageTooltip,
-			/* type="string" Tooltip text for the next page button.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							nextPageTooltip : "Go to next page"
-						}
-					]
-				});
-
-				//Get
-				var tooltip = $(".selector").%%WidgetName%%("option", "nextPageTooltip");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "nextPageTooltip", "Go to next page");
-			```
-			*/
-			nextPageTooltip: $.ig.GridPaging.locale.nextPageTooltip,
-			/* type="string" Tooltip text for the first page button.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							firstPageTooltip : "Go to first page"
-						}
-					]
-				});
-
-				//Get
-				var tooltip = $(".selector").%%WidgetName%%("option", "firstPageTooltip");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "firstPageTooltip", "Go to first page");
-			```
-			*/
-			firstPageTooltip: $.ig.GridPaging.locale.firstPageTooltip,
-			/* type="string" Tooltip text for the last page button.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							lastPageTooltip : "Go to last page"
-						}
-					]
-				});
-
-				//Get
-				var tooltip = $(".selector").%%WidgetName%%("option", "lastPageTooltip");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "lastPageTooltip", "Go to last page");
-			```
-			*/
-			lastPageTooltip: $.ig.GridPaging.locale.lastPageTooltip,
-			/* type="string" Tooltip text templates of buttons that navigate to a particular page. The format string follows the [igTemplating](http://www.igniteui.com/help/igtemplating-overview) style and syntax. See also the [pageCountLimit](ui.iggridpaging#options:pageCountLimit) option.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Paging",
-							pageTooltipFormat : "Open page"
-						}
-					]
-				});
-
-				//Get
-				var key = $(".selector").%%WidgetName%%("option", "pageTooltipFormat");
-
-				//Set
-				$(".selector").%%WidgetName%%("option", "pageTooltipFormat", "Open page");
-			```
-			*/
-			pageTooltipFormat: $.ig.GridPaging.locale.pageTooltipFormat,
 			/* type="array|string" Predefined page sizes that are available to the end user to switch their grid paging to, through a drop down in the grid header.
 			```
 				//Initialize
@@ -1038,20 +699,57 @@
 			this._oPageIndex = this.options.currentPageIndex;
 			this._oPageSize = this.options.pageSize;
 		},
+		/* change locale */
+		_changeLocaleForPager: function () {
+			var $pager = this._pager(), $e, self = this,
+				$plabel = this._plabel(),
+				$container = this.grid.container(),
+				gridId = this.grid.id();
+			$.ui.igWidget.prototype.changeLocale.call(this, $pager);
+			/* change page list items locale */
+			$pager
+				.find("[data-page-list-item]")
+				.each(function () {
+					var $e = $(this);
+					$e.attr("title",
+							self._getLocaleValue("pageTooltipFormat")
+								.replace("${index}", $e.attr("data-pageTooltipFormat")));
+				});
+			$e = $container.find("[data-dd-container-label='" + gridId + "']");
+			if ($e.length) {
+				$e.text(this._getLocaleValue("currentPageDropDownTrailingLabel")
+						.replace("${count}", $e.attr("data-currentPageDropDownTrailingLabel")));
+			}
+			/* change text in span which shows paging information - from record/to record from total records count */
+			if ($plabel.length) {
+				$plabel.text(this._getLocaleValue("pagerRecordsLabelTemplate")
+								.replace("${startRecord}", $plabel.attr("data-startRecord"))
+								.replace("${endRecord}", $plabel.attr("data-endRecord"))
+								.replace("${recordCount}", $plabel.attr("data-recordCount"))
+							);
+			}
+		},
+		changeLocale: function () {
+			this._changeLocaleForPager();
+			/* change locale for container which holds drop down(which changes page size)*/
+			$.ui.igWidget.prototype.changeLocale.call(this,
+					this.grid.container()
+							.find("[data-pagesize-dd-container='" + this.grid.id() + "']"));
+		},
+		/* //change locale */
 		_setOption: function (key, value) {
-			var items, label, pager;
+			var items, pager;
 			pager = this._pager();
 			/* handle new settings and update options hash */
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._super(key, value);
 			/* options that are supported: pageSize, currentPageIndex, showFirstLastPages, showPrevNextPages, pageSizeList, */
-			/* nextPageLabelText, prevPageLabelText, firstPageLabelText, lastPageLabelText */
 			/* start by throwing an error for the options that aren't supported */
 			if (key === "type" ||
 				key === "showPageSizeDropDown" ||
 				key === "pageSizeDropDownLocation" ||
 				key === "showPagerRecordsLabel" ||
 				key === "visiblePageCount") {
-				throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 			}
 			if (key === "pageSize") {
 				this.pageSize(value);
@@ -1082,22 +780,6 @@
 				if (this._pageSizeDD) {
 					this._pageSizeDD.igNumericEditor("option", "listItems", items);
 				}
-			} else if (key === "nextPageLabelText") {
-				label = pager.find(".ui-iggrid-nextpagelabel");
-				label = label.length === 0 ? pager.find(".ui-iggrid-nextpagelabeldisabled") : label;
-				label.text(value);
-			} else if (key === "prevPageLabelText") {
-				label = pager.find(".ui-iggrid-prevpagelabel");
-				label = label.length === 0 ? pager.find(".ui-iggrid-prevpagelabeldisabled") : label;
-				label.text(value);
-			} else if (key === "firstPageLabelText") {
-				label = pager.find(".ui-iggrid-firstpagelabel");
-				label = label.length === 0 ? pager.find(".ui-iggrid-firstpagelabeldisabled") : label;
-				label.text(value);
-			} else if (key === "lastPageLabelText") {
-				label = pager.find(".ui-iggrid-lastpagelabel");
-				label = label.length === 0 ? pager.find(".ui-iggrid-nextpagelabeldisabled") : label;
-				label.text(value);
 			}
 		},
 		/* Accepts parameters: */
@@ -1117,7 +799,7 @@
 			if (index !== null && index !== undefined) {
 				/* M.H. 1 Dec 2014 Fix for bug #185759: Uncaught TypeError is thrown when an invalid page index is assigned */
 				if (index < 0 || index >= this.grid.dataSource.pageCount()) {
-					throw new Error($.ig.GridPaging.locale.invalidPageIndex);
+					throw new Error(this._getLocaleValue("invalidPageIndex"));
 				}
 				this._overrideLabel = true;
 				this.options.currentPageIndex = index;
@@ -1488,7 +1170,7 @@
 				pageLinkHtml = toStaticHTML("<li class=\"${pageClass}\" tabIndex=\"0\">" +
 											"<a class=\"${pageLinkClass}\" href=\"javascript:void(0);\" " +
 												"tabIndex=\"-1\">${page}</a></li>"),
-				template = this.options.pagerRecordsLabelTemplate,
+				template = this._getLocaleValue("pagerRecordsLabelTemplate"),
 				self = this,
 				pagerRight = null,
 				vpc = this.options.visiblePageCount,
@@ -1583,16 +1265,27 @@
 										.replace("${recordCount}", recordsCount);
 						recordsLabel = $("<span>" + template + "</span>")
 											.appendTo(pager)
-											.attr("id", pager[ 0 ].id + "_label")
+											.attr({
+												"id": pager[ 0 ].id + "_label",
+												"title": this._getLocaleValue("pagerRecordsLabelTooltip"),
+												"data-localeid": "pagerRecordsLabelTooltip",
+												"data-localeattr": "title",
+												"data-startRecord": startRecord,
+												"data-endRecord": endRecord,
+												"data-recordCount": recordsCount
+											})
 											.addClass(this.css.pagerRecordsLabel)
-											.attr("title", this.options.pagerRecordsLabelTooltip)
 											.show();
 					} else if (this._plabel().length === 0) {
 						recordsLabel = $("<span></span>")
 											.appendTo(pager)
 											.attr("id", pager[ 0 ].id + "_label")
 											.addClass(this.css.pagerRecordsLabel)
-											.attr("title", this.options.pagerRecordsLabelTooltip)
+											.attr({
+												"title": this._getLocaleValue("pagerRecordsLabelTooltip"),
+												"data-localeid": "pagerRecordsLabelTooltip",
+												"data-localeattr": "title"
+											})
 											.show();
 					}
 					if (recordsLabel) {
@@ -1697,7 +1390,11 @@
 													this.css.pageCurrent : this.css.page);
 						$(html)
 							.appendTo(pageList)
-							.attr("title", this.options.pageTooltipFormat.replace("${index}", i + 1))
+							.attr({
+								"data-page-list-item": true,
+								"title": this._getLocaleValue("pageTooltipFormat").replace("${index}", i + 1),
+								"data-pageTooltipFormat": (i + 1)
+							})
 							.data("pageIndex", i);
 					}
 				} else {
@@ -1710,10 +1407,15 @@
 					dropDownContainer = $("<div></div>")
 									.appendTo(pagerRight)
 									.addClass(this.css.pageDropDownContainer)
-									.attr("title", this.options.currentPageDropDownTooltip);
+									.attr({
+										"title": this._getLocaleValue("currentPageDropDownTooltip"),
+										"data-localeid": "currentPageDropDownTooltip",
+										"data-localeattr": "title"
+									});
 					$("<span></span>")
 						.appendTo(dropDownContainer)
-						.text(this.options.currentPageDropDownLeadingLabel)
+						.text(this._getLocaleValue("currentPageDropDownLeadingLabel"))
+						.attr("data-localeid", "currentPageDropDownLeadingLabel")
 						.addClass(this.css.pageDropDownLabels);
 					/* render igEditor now */
 					kbrdNavEvents = this._getEditorKeyboardNavigation();
@@ -1742,7 +1444,11 @@
 					/* render trailing label */
 					$("<span></span>")
 						.appendTo(dropDownContainer)
-						.text(this.options.currentPageDropDownTrailingLabel.replace("${count}",
+						.attr({
+							"data-dd-container-label": id,
+							"data-currentPageDropDownTrailingLabel": this.grid.dataSource.pageCount()
+						})
+						.text(this._getLocaleValue("currentPageDropDownTrailingLabel").replace("${count}",
 											this.grid.dataSource.pageCount()))
 						.addClass(this.css.pageDropDownLabels);
 				}
@@ -1909,20 +1615,26 @@
 			prev = $("<div></div>")
 				.appendTo(pager)
 				.addClass(this.css.prevPage)
-				.attr("title", this.options.prevPageTooltip);
+				.attr({
+					"title": this._getLocaleValue("prevPageTooltip"),
+					"data-localeid": "prevPageTooltip",
+					"data-localeattr": "title"
+				});
 			if (this.options.currentPageIndex === 0) {
 				$("<span></span>").appendTo(prev).addClass(this.css.prevPageImageDisabled);
 				$("<span></span>")
 					.appendTo(prev)
 					.addClass(this.css.prevPageLabelDisabled)
-					.append(this.options.prevPageLabelText);
+					.attr("data-localeid", "prevPageLabelText")
+					.append(this._getLocaleValue("prevPageLabelText"));
 			} else {
 				prev.bind("mousedown", $.proxy(this._prevPage, this));
 				imgspan = $("<span></span>").appendTo(prev).addClass(this.css.prevPageImage);
 				$("<span></span>")
 					.appendTo(prev)
 					.addClass(this.css.prevPageLabel)
-					.append(this.options.prevPageLabelText);
+					.attr("data-localeid", "prevPageLabelText")
+					.append(this._getLocaleValue("prevPageLabelText"));
 				imgspan.wrap(toStaticHTML("<a href=\"javascript:void(0);\" tabIndex=\"-1\"></a>"));
 				prev.attr("tabIndex", "0").bind({
 					keydown: function (event) {
@@ -1953,19 +1665,25 @@
 			next = $("<div></div>")
 						.appendTo(pager)
 						.addClass(this.css.nextPage)
-						.attr("title", this.options.nextPageTooltip);
+						.attr({
+							"title": this._getLocaleValue("nextPageTooltip"),
+							"data-localeid": "nextPageTooltip",
+							"data-localeattr": "title"
+						});
 			if (this.options.currentPageIndex === this.grid.dataSource.pageCount() - 1) {
 				$("<span></span>")
 					.appendTo(next)
 					.addClass(this.css.nextPageLabelDisabled)
-					.append(this.options.nextPageLabelText);
+					.attr("data-localeid", "nextPageLabelText")
+					.append(this._getLocaleValue("nextPageLabelText"));
 				$("<span></span>").appendTo(next).addClass(this.css.nextPageImageDisabled);
 			} else {
 				next.bind("mousedown", $.proxy(this._nextPage, this));
 				$("<span></span>")
 					.appendTo(next)
 					.addClass(this.css.nextPageLabel)
-					.append(this.options.nextPageLabelText);
+					.attr("data-localeid", "nextPageLabelText")
+					.append(this._getLocaleValue("nextPageLabelText"));
 				imgspan = $("<span></span>").appendTo(next).addClass(this.css.nextPageImage);
 				imgspan.wrap(toStaticHTML("<a href=\"javascript:void(0);\" tabIndex=\"-1\"></a>"));
 				next.attr("tabIndex", "0").bind({
@@ -1996,20 +1714,26 @@
 			first = $("<div></div>")
 						.appendTo(pager)
 						.addClass(this.css.firstPage)
-						.attr("title", this.options.firstPageTooltip);
+						.attr({
+							"title": this._getLocaleValue("firstPageTooltip"),
+							"data-localeid": "firstPageTooltip",
+							"data-localeattr": "title"
+						});
 			if (this.options.currentPageIndex === 0) {
 				$("<span></span>").appendTo(first).addClass(this.css.firstPageImageDisabled);
 				$("<span></span>")
 					.appendTo(first)
 					.addClass(this.css.firstPageLabelDisabled)
-					.append(this.options.firstPageLabelText);
+					.attr("data-localeid", "firstPageLabelText")
+					.append(this._getLocaleValue("firstPageLabelText"));
 			} else {
 				first.bind("mousedown", $.proxy(this._firstPage, this));
 				imgspan = $("<span></span>").appendTo(first).addClass(this.css.firstPageImage);
 				$("<span></span>")
 					.appendTo(first)
 					.addClass(this.css.firstPageLabel)
-					.append(this.options.firstPageLabelText);
+					.attr("data-localeid", "firstPageLabelText")
+					.append(this._getLocaleValue("firstPageLabelText"));
 				imgspan.wrap(toStaticHTML("<a href=\"javascript:void(0);\" tabIndex=\"-1\"></a>"));
 				first.attr("tabIndex", "0").bind({
 					keydown: function (event) {
@@ -2040,19 +1764,25 @@
 			last = $("<div></div>")
 					.appendTo(pager)
 					.addClass(this.css.lastPage)
-					.attr("title", this.options.lastPageTooltip);
+					.attr({
+						"title": this._getLocaleValue("lastPageTooltip"),
+						"data-localeid": "lastPageTooltip",
+						"data-localeattr": "title"
+					});
 			if (this.options.currentPageIndex === this.grid.dataSource.pageCount() - 1) {
 				$("<span></span>")
 					.appendTo(last)
 					.addClass(this.css.lastPageLabelDisabled)
-					.append(this.options.lastPageLabelText);
+					.attr("data-localeid", "lastPageLabelText")
+					.append(this._getLocaleValue("lastPageLabelText"));
 				$("<span></span>").appendTo(last).addClass(this.css.lastPageImageDisabled);
 			} else {
 				last.bind("mousedown", $.proxy(this._lastPage, this));
 				$("<span></span>")
 					.appendTo(last)
 					.addClass(this.css.lastPageLabel)
-					.append(this.options.lastPageLabelText);
+					.attr("data-localeid", "lastPageLabelText")
+					.append(this._getLocaleValue("lastPageLabelText"));
 				imgspan = $("<span></span>").appendTo(last).addClass(this.css.lastPageImage);
 				imgspan.wrap(toStaticHTML("<a href=\"javascript:void(0);\" tabIndex=\"-1\"></a>"));
 				last.attr("tabIndex", "0").bind({
@@ -2094,22 +1824,32 @@
 					parent = $("<div></div>").appendTo(parent).addClass(cClass);
 				}
 			}
-			parent.attr("title", this.options.pageSizeDropDownTooltip);
+			parent
+				.attr({
+					"data-pagesize-dd-container": this.grid.id(),
+					"title": this._getLocaleValue("pageSizeDropDownTooltip"),
+					"data-localeid": "pageSizeDropDownTooltip",
+					"data-localeattr": "title"
+				});
 			parent = $("<div></div>").appendTo(parent).addClass(this.css.pagingResults);
 			if (prepend) {
-				$("<span>" + this.options.pageSizeDropDownTrailingLabel + "</span>")
+				$("<span>" + this._getLocaleValue("pageSizeDropDownTrailingLabel") + "</span>")
+					.attr("data-localeid", "pageSizeDropDownTrailingLabel")
 					.prependTo(parent)
 					.addClass(this.css.pageSizeLabel);
 				$("<span></span>").prependTo(parent).attr("id", editorId);//
-				$("<span>" + this.options.pageSizeDropDownLabel + "</span>")
+				$("<span>" + this._getLocaleValue("pageSizeDropDownLabel") + "</span>")
+					.attr("data-localeid", "pageSizeDropDownLabel")
 					.prependTo(parent)
 					.addClass(this.css.pageSizeLabel);
 			} else {
-				$("<span>" + this.options.pageSizeDropDownLabel + "</span>")
+				$("<span>" + this._getLocaleValue("pageSizeDropDownLabel") + "</span>")
+					.attr("data-localeid", "pageSizeDropDownLabel")
 					.appendTo(parent)
 					.addClass(this.css.pageSizeLabel);
 				$("<span></span>").appendTo(parent).attr("id", editorId).addClass(this.css.pageSizeDropDown);
-				$("<span>" + this.options.pageSizeDropDownTrailingLabel + "</span>")
+				$("<span>" + this._getLocaleValue("pageSizeDropDownTrailingLabel") + "</span>")
+					.attr("data-localeid", "pageSizeDropDownTrailingLabel")
 					.appendTo(parent)
 					.addClass(this.css.pageSizeLabel);
 			}

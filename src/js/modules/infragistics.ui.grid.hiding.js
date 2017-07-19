@@ -9,6 +9,7 @@
  *	jquery-1.9.1.js
  *	jquery.ui.core.js
  *	jquery.ui.widget.js
+ *	infragistics.ui.widget.js
  *	infragistics.ui.grid.framework.js
  *	infragistics.ui.shared.js
  *	infragistics.dataSource.js
@@ -39,8 +40,8 @@
 	/*
 		igGridHiding summary
 	*/
-	$.widget("ui.igGridHiding", {
-        /* parentWidgetName="igGrid"*/
+	$.widget("ui.igGridHiding", $.ui.igWidget, {
+		/* parentWidgetName="igGrid"*/
 		options: {
 			/* type="array" A list of column settings that specifies hiding options on a per column basis.
 			```
@@ -213,103 +214,6 @@
 			```
 			*/
 			dropDownAnimationDuration: 500,
-			/* type="string" The caption of the column chooser dialog.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Hiding",
-							columnChooserCaptionText: "New Caption"
-						}
-					]
-				});
-				//Get
-				var columnChooserCaptionText = $(".selector").%%WidgetName%%("option", "columnChooserCaptionText");
-			```
-			*/
-			columnChooserCaptionText: $.ig.GridHiding.locale.columnChooserCaptionLabel,
-			/* type="string" The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Hiding",
-							columnChooserDisplayText: "New Text"
-						}
-					]
-				});
-
-				//Get
-				var columnChooserDisplayText = $(".selector").%%WidgetName%%("option", "columnChooserDisplayText");
-			```
-			*/
-			columnChooserDisplayText: $.ig.GridHiding.locale.columnChooserDisplayText,
-			/* type="string" The text displayed in the tooltip of the hidden column indicator.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Hiding",
-							hiddenColumnIndicatorTooltipText: "New Tooltip Text"
-						}
-					]
-				});
-				//Get
-				var hiddenColumnIndicatorTooltipText = $(".selector").%%WidgetName%%("option", "hiddenColumnIndicatorTooltipText");
-			```
-			*/
-			hiddenColumnIndicatorTooltipText: $.ig.GridHiding.locale.hiddenColumnIndicatorTooltipText,
-			/* type="string" The text used in the drop down tools menu(Feature Chooser) to hide a column.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Hiding",
-							columnHideText: "Functionallity to hide the column"
-						}
-					]
-				});
-				//Get
-				var columnHideText = $(".selector").%%WidgetName%%("option", "columnHideText");
-			```
-			*/
-			columnHideText: $.ig.GridHiding.locale.columnHideText,
-			/* type="string" The text used in the column chooser to show column
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Hiding",
-							columnChooserShowText: "Show Column"
-						}
-					]
-				});
-				//Get
-				var text = $(".selector").%%WidgetName%%("option", "columnChooserShowText");
-			```
-			*/
-			columnChooserShowText: $.ig.GridHiding.locale.columnChooserShowText,
-			/* type="string" The text used in the column chooser to hide column
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Hiding",
-							columnChooserHideText: "Hide column"
-						}
-					]
-				});
-				//Get
-				var text = $(".selector").%%WidgetName%%("option", "columnChooserHideText");
-			```
-			*/
-			columnChooserHideText: $.ig.GridHiding.locale.columnChooserHideText,
 			/* type="bool" Specifies on click show/hide directly to be shown/hidden columns. If columnChooserHideOnClick is false then Apply and Cancel Buttons are shown on the bottom of modal dialog. Columns are Shown/Hidden after the Apply button is clicked
 			```
 				//Initialize
@@ -326,22 +230,6 @@
 			```
 			*/
 			columnChooserHideOnClick: false,
-			/* type="string" Text label for reset button.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Hiding",
-							columnChooserResetButtonLabel: "Reset"
-						}
-					]
-				});
-				//Get
-				var text = $(".selector").%%WidgetName%%("option", "columnChooserResetButtonLabel");
-			```
-			*/
-			columnChooserResetButtonLabel: $.ig.GridHiding.locale.columnChooserResetButtonLabel,
 			/* type="number" Specifies time of milliseconds for animation duration to show/hide modal dialog
 			```
 				//Initialize
@@ -358,39 +246,6 @@
 			```
 			*/
 			columnChooserAnimationDuration: 200,
-			/* M.H. 9 March 2012 Fix for bug #103978 */
-			/* type="string" Specifies text of button which apply changes in modal dialog
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Hiding",
-							columnChooserButtonApplyText: "Apply"
-						}
-					]
-				});
-				//Get
-				var text = $(".selector").%%WidgetName%%("option", "columnChooserButtonApplyText");
-			```
-			*/
-			columnChooserButtonApplyText: $.ig.GridHiding.locale.columnChooserButtonApplyText,
-			/* type="string" Specifies text of button which cancel changes in modal dialog
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "Hiding",
-							columnChooserButtonCancelText: "Cancel"
-						}
-					]
-				});
-				//Get
-				var text = $(".selector").%%WidgetName%%("option", "columnChooserButtonCancelText");
-			```
-			*/
-			columnChooserButtonCancelText: $.ig.GridHiding.locale.columnChooserButtonCancelText,
 			/* type="string" Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.
 			```
 				//create dialog widget that inherits from $.ui.igGridModalDialog
@@ -1005,10 +860,71 @@
 			this.options.columnSettings = [];
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
+		_getModalDialog: function () {
+			return this.grid._rootContainer()
+					.find("#" + this.grid.id() + "_hiding_modalDialog");
+		},
+		/* change locale */
+		_changeLocaleForHidingDialog: function () {
+			var $dialog = this._getModalDialog(), $buttonReset;
+			/* change locale for column chooser dialog - label text of buttons apply, cancel, reset; change caption AND hide/show button for each column*/
+			if ($dialog.length) {
+				$dialog[ this.options.dialogWidget ]("option", {
+					locale: {
+						modalDialogCaptionText: this._getLocaleValue("columnChooserCaptionText"),
+						buttonApplyText: this._getLocaleValue("columnChooserButtonApplyText"),
+						buttonCancelText: this._getLocaleValue("columnChooserButtonCancelText")
+					}
+				});
+				$.ui.igWidget.prototype.changeLocale.call(this, $dialog);
+				$buttonReset = $("#" + this.grid.id() + "_hiding_modalDialog_reset_button");
+				if ($buttonReset.length) {
+					$buttonReset.igButton("option",
+											"labelText",
+											this._getLocaleValue("columnChooserResetButtonLabel"));
+				}
+			}
+		},
+		_changeLocaleForFeatureChooser: function() {
+			var fc = this.grid.element.data("igGridFeatureChooser");
+			if (fc && this.renderInFeatureChooser) {
+				fc._removeFeature("Hiding");
+				fc._removeFeature("ColumnChooser");
+				this._initFeatureChooser();
+			}
+		},
+		changeLocale: function () {
+			var btnLabel = this._getLocaleValue("columnChooserDisplayText"),
+				$container = this.grid.container(), self = this;
+			this._changeLocaleForHidingDialog();
+			this._changeLocaleForFeatureChooser();
+			/* change locale for hiding-indicator and hidden column indicator in header table */
+			$container
+				.find("[data-hiddencolumn-indicator-container]," +
+						"[data-hiddencolumn-indicator]," +
+						"[data-hiding-indicator]")
+				.each(function () {
+					self._changeLocaleForElement($(this));
+				});
+			/* change text of the button(in the dropdown) which shows column chooser */
+			btnLabel = this._getLocaleValue("columnChooserDisplayText");
+			$container
+				.children("div[data-hiding-inddropdown='" + this.grid.id() + "']")
+				.find("[data-button-show-column-chooser]")
+				.each(function () {
+					$(this).igButton("option", "labelText", btnLabel);
+				});
+		},
+		/* //change locale */
 		_setOption: function (key) {
-			throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
-			/* handle new settings and update options hash */
-			/* $.Widget.prototype._setOption.apply(this, arguments); */
+			switch (key) {
+				case "language":
+				case "locale":
+					this._superApply(arguments);
+					break;
+				default:
+					throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
+			}
 		},
 		destroy: function () {
 			/* destroys the hiding widget
@@ -1017,7 +933,7 @@
 			```
 			*/
 			var fc, self = this,
-				modalDialog = this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog");
+				modalDialog = this._getModalDialog();
 			this.grid.element.unbind(".hiding");
 			this.grid.headersTable()
 				.find("> thead > tr > th")
@@ -1420,55 +1336,49 @@
 			}
 			return noCancel;
 		},
-		_headerCellRendered: function (event, ui) {
-			/* prevent handling of other grids' events in the case of hierarchical grid */
-			if (ui.owner.element.attr("id") !== this.grid.element.attr("id")) {
-				return;
-			}
-			if (ui.isMultiColumnHeader === true) {
-				return;
-			}
-			var i,
-				col,
+		_initFeatureChooser: function () {
+			var i, col, cols = this.grid.options.columns,
+				hideText = this._getLocaleValue("columnHideText"),
+				columnChooserDisplayText = this._getLocaleValue("columnChooserDisplayText"),
 				featureChooserInstance = this.grid.element.data("igGridFeatureChooser");
-			if (!this._featureChooserInitialized && featureChooserInstance && this.renderInFeatureChooser) {
-				this._featureChooserInitialized = true;
-				this._hidingIconColumnKeys = [];
-				for (i = 0; i < this.grid.options.columns.length; i++) {
-					col = this.grid.options.columns[ i ];
-					if (this._getColumnSettingsByIndex(i).allowHiding) {
-						if (featureChooserInstance._shouldRenderInFeatureChooser(col.key) === true) {
-							featureChooserInstance._renderInFeatureChooser(
-								col.key,
-								{
-									name: "Hiding",
-									text: this.options.columnHideText,
-									iconClass: this.css.featureChooserHidingIcon,
-									/* M.H. 10 Oct. 2011 Fix for bug #89761 - hiding should not be selectable - on click item should not change its state */
-									isSelectable: false,
-									isSelected: false, //if the column is hidden by default the feature chooser for this column will not be visible too
-									method: $.proxy(this._featureChooserHide, this),
-									updateOnClickAll: false,
-									groupName: "click",
-									groupOrder: 2,
-									order: 2
-								}
-							);
-							featureChooserInstance._renderInFeatureChooser(
-								col.key,
-								{
-									name: "ColumnChooser",
-									text: this.options.columnChooserDisplayText,
-									iconClass: this.css.featureChooserModalDialogIcon,
-									method: $.proxy(this._featureChooserColumnChooser, this),
-									groupName: "modaldialog",
-									groupOrder: 3,
-									order: 1
-								}
-							);
-						} else {
-							this._hidingIconColumnKeys.push(col.key);
-						}
+			if (!featureChooserInstance) {
+				return;
+			}
+			this._hidingIconColumnKeys = [];
+			for (i = 0; i < cols.length; i++) {
+				col = cols[ i ];
+				if (this._getColumnSettingsByIndex(i).allowHiding) {
+					if (featureChooserInstance._shouldRenderInFeatureChooser(col.key) === true) {
+						featureChooserInstance._renderInFeatureChooser(
+							col.key,
+							{
+								name: "Hiding",
+								text: hideText,
+								iconClass: this.css.featureChooserHidingIcon,
+								/* M.H. 10 Oct. 2011 Fix for bug #89761 - hiding should not be selectable - on click item should not change its state */
+								isSelectable: false,
+								isSelected: false, //if the column is hidden by default the feature chooser for this column will not be visible too
+								method: $.proxy(this._featureChooserHide, this),
+								updateOnClickAll: false,
+								groupName: "click",
+								groupOrder: 2,
+								order: 2
+							}
+						);
+						featureChooserInstance._renderInFeatureChooser(
+							col.key,
+							{
+								name: "ColumnChooser",
+								text: columnChooserDisplayText,
+								iconClass: this.css.featureChooserModalDialogIcon,
+								method: $.proxy(this._featureChooserColumnChooser, this),
+								groupName: "modaldialog",
+								groupOrder: 3,
+								order: 1
+							}
+						);
+					} else {
+						this._hidingIconColumnKeys.push(col.key);
 					}
 				}
 			}
@@ -1497,9 +1407,13 @@
 			/* M.H. 9 Sep 2015 Fix for bug 202369: It is not possible to use hiding with keyboard navigation */
 			$a = $("<a></a>")
 					.css("display", "inline")
-					.attr("data-hiding-indicator", "true")
-					.attr("href", "#")
-					.attr("title", $.ig.GridHiding.locale.hideColumnIconTooltip)
+					.attr({
+						"data-hiding-indicator": "true",
+						"href": "#",
+						"data-localeid": "hideColumnIconTooltip",
+						"data-localeattr": "title",
+						"title": this._getLocaleValue("hideColumnIconTooltip")
+					})
 					.bind("keydown.hiding", function (event) {
 						if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 							if (isMultiColumnHeader) {
@@ -1644,13 +1558,16 @@
 			if (ui.owner.element.attr("id") !== this.grid.element.attr("id")) {
 				return;
 			}
+			if (!ui.isMultiColumnHeader && this.renderInFeatureChooser) {
+				this._initFeatureChooser();
+			}
 			this._renderHidingIcons();
 			this._renderColumnChooser();
 		},
-		_columnChooserButtonOKClick: function (e) {
+		_columnChooserButtonOKClick: function () {
 			var self = this, changedColumns = self._columnsToHide,
 				columnsToHide = [], columnsToShow = [], noCancel,
-				modalDialog = self.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog");
+				modalDialog = this._getModalDialog();
 			$.each(this.grid.options.columns, function (columnIndex, column) {
 				var cs, columnIdentifier, col;
 				cs = self._getColumnSettingsByIndex(columnIndex);
@@ -1698,9 +1615,8 @@
 			}
 			if (noCancel) {
 				self._setHiddenMultipleColumns(columnsToShow, columnsToHide, true);
-				self.grid._rootContainer()
-					.find("#" + this.grid.id() + "_hiding_modalDialog")
-					[ this.options.dialogWidget ]("closeModalDialog", true, e);
+				self._getModalDialog()
+					[ this.options.dialogWidget ]("closeModalDialog", true);
 			}
 		},
 		isToRenderButtonReset: function () {
@@ -1757,9 +1673,7 @@
 				o = this.options,
 				css = this.css,
 				countColumnsAllowHiding = 0,
-				modalDialog = this.grid._rootContainer()
-				.find("#" + this.grid.id() + "_hiding_modalDialog");
-
+				modalDialog = this._getModalDialog();
 			noCancel = this._trigger(this.events.columnChooserOpening, null, {
 				columnChooserElement: modalDialog, owner: this
 			});
@@ -1913,8 +1827,7 @@
 			*/
 
 			/* M.H. 29 March 2012 Fix for bug #107039 */
-			var o = this.options,
-				self = this,
+			var self = this,
 				resetButtonId = this.grid.id() + "_hiding_modalDialog_reset_button",
 				modalDialog = this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog"),
 				$captionButtonContainer,
@@ -1925,7 +1838,7 @@
 					.attr("id", resetButtonId)
 					.appendTo($captionButtonContainer);
 				$resetButton.igButton({
-					labelText: o.columnChooserResetButtonLabel,
+					labelText: this._getLocaleValue("columnChooserResetButtonLabel"),
 					click: function (e) {
 						self._trigger(self.events.columnChooserButtonResetClick, e, {
 							columnChooserElement: modalDialog, owner: self
@@ -1944,21 +1857,24 @@
 			this.grid.container().find("#" + this.grid.id() + "_hiding_modalDialog_reset_button").remove();
 		},
 		_renderColumnChooserHideButton: function ($a, isHidden) {
-			var text, attrIsHidden, css = this.css, $li = $a.closest("li");
+			var attrIsHidden, css = this.css, $li = $a.closest("li"), localeId;
 			if (isHidden === false) {
 				attrIsHidden = "0";
-				text = this.options.columnChooserHideText;
+				localeId = "columnChooserHideText";
 				$li.removeClass(css.columnChooserItemHidden);
 			} else {
 				attrIsHidden = "1";
-				text = this.options.columnChooserShowText;
+				localeId = "columnChooserShowText";
 				$li.addClass(css.columnChooserItemHidden);
 			}
-			$a.attr("ishidden", attrIsHidden).text(text);
+			$a.attr({
+				"ishidden": attrIsHidden,
+				"data-localeid": localeId
+			}).text(this._getLocaleValue(localeId));
 		},
 		_renderColumnChooser: function () {
 			/* M.H. 20 Feb 2013 Fix for bug #132371: Hierarchical grid - can not hide a column on a child layout */
-			this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog").remove();
+			this._getModalDialog().remove();
 			var $buttonOK,
 				self = this,
 				o = this.options,
@@ -1976,9 +1892,11 @@
 				/* M.H. 26 March 2012 Fix for bug #106204 */
 				modalDialogWidth: o.columnChooserWidth,
 				modalDialogHeight: o.columnChooserHeight,
-				modalDialogCaptionText: o.columnChooserCaptionText,
-				buttonApplyText: o.columnChooserButtonApplyText,
-				buttonCancelText: o.columnChooserButtonCancelText,
+				locale: {
+					modalDialogCaptionText: this._getLocaleValue("columnChooserCaptionText"),
+					buttonApplyText: this._getLocaleValue("columnChooserButtonApplyText"),
+					buttonCancelText: this._getLocaleValue("columnChooserButtonCancelText")
+				},
 				containment: containment,
 				/* M.H. 8 May 2012 Fix for bug #110344 */
 				gridContainer: this.grid.container(),
@@ -2019,7 +1937,7 @@
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 				$("<span></span>")
 					.bind("click.hiding", function (event) {
-						modalDialog[ self.options.dialogWidget ]("closeModalDialog", true, event);
+						modalDialog[ self.options.dialogWidget ]("closeModalDialog", true);
 						event.preventDefault();
 						event.stopPropagation();
 						return false;
@@ -2028,7 +1946,7 @@
 					.appendTo(
 						$("<a></a>")
 							.appendTo($captionButtonContainer)
-							.attr("title", $.ig.GridHiding.locale.columnChooserCloseButtonTooltip)
+							.attr("title", this._getLocaleValue("columnChooserCloseButtonTooltip"))
 							.attr("href", "#")
 							.attr("role", "button")
 							.addClass("ui-dialog-titlebar-close ui-corner-all")
@@ -2181,24 +2099,30 @@
 			/* update the margin of all indicator that should not be affected by padding */
 			th.find(nonPaddedIndicatorsAttr).css(margin, -paddingValue + "px");
 			div = $(indicatorMarkup)
-				.attr("tabindex", this.grid.options.tabIndex)
-				.attr("title", this.options.hiddenColumnIndicatorTooltipText)
+				.attr({
+					"data-hiddencolumn-indicator-container": true,
+					"data-localeid": "hiddenColumnIndicatorTooltipText",
+					"data-localeattr": "title",
+					"tabindex": this.grid.options.tabIndex,
+					"title": this._getLocaleValue("hiddenColumnIndicatorTooltipText")
+				})
 				.css("position", "relative")
 				.css("width", "100%")
 				.css("height", "0px")
 				.css("top", "0px")
 				.css("left", "0px")
 				.prependTo(th);
-			/* a = $("<a href="#" />") */
-			/*	.attr("tabindex", "-1") */
-			/*	//.attr("title", this.options.hiddenColumnIndicatorTooltipText) */
-			/*	.prependTo(div); */
 			span = $(spanMarkup)
 				/* A.Y. bug #89113. */
 				/* For some odd reason in IE we need to have title on the span as well. */
-				.attr("title", this.options.hiddenColumnIndicatorTooltipText)
-				/* M.H. 10 Sep 2013 Fix for bug #151643: When you tap on a hiding indicator feature chooser opens and then hiding dropdown on a mobile device. */
-				.attr("data-skip-event", "true")
+				.attr({
+					"data-hiddencolumn-indicator": true,
+					"data-localeid": "hiddenColumnIndicatorTooltipText",
+					"data-localeattr": "title",
+					"title": this._getLocaleValue("hiddenColumnIndicatorTooltipText"),
+					/* M.H. 10 Sep 2013 Fix for bug #151643: When you tap on a hiding indicator feature chooser opens and then hiding dropdown on a mobile device. */
+					"data-skip-event": "true"
+				})
 				.css("position", "absolute")
 				.css(margin, -paddingValue + "px")
 				.css(position, "0px")
@@ -2358,10 +2282,10 @@
 					)
 					.appendTo(list);
 			});
-			$("<a tabindex='0'></a>")
+			$("<a tabindex='0' data-button-show-column-chooser></a>")
 				.appendTo($("<li></li>").appendTo(list))
 				.igButton({
-					labelText: this.options.columnChooserDisplayText,
+					labelText: this._getLocaleValue("columnChooserDisplayText"),
 					mousedown: function (event) {
 						/* M.H. 26 March 2012 Fix for bug #106195 */
 						if (event.target) {
@@ -2418,12 +2342,10 @@
 			});
 		},
 		_openColumnChooser: function () {
-			var modalDialog = this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog");
-			modalDialog[ this.options.dialogWidget ]("openModalDialog");
+			this._getModalDialog()[ this.options.dialogWidget ]("openModalDialog");
 		},
 		_closeColumnChooser: function (e) {
-			var modalDialog = this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog");
-			modalDialog[ this.options.dialogWidget ]("closeModalDialog", null, e || null);
+			this._getModalDialog()[ this.options.dialogWidget ]("closeModalDialog", null, e || null);
 		},
 		_columnChooserMove: function (e, ui) {
 			this._trigger(this.events.columnChooserMoving, null,
@@ -2487,10 +2409,6 @@
 			this._renderHiddenColumnIndicators();
 		},
 		_detachEvents: function () {
-			if (this._headerCellRenderedHandler !== null &&
-				this._headerCellRenderedHandler !== undefined) {
-				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
-			}
 			if (this._headerRenderedHandler !== null &&
 				this._headerRenderedHandler !== undefined) {
 				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
@@ -2508,11 +2426,8 @@
 			this.grid = gridInstance;
 			this._detachEvents();
 			this._headerRenderedHandler = $.proxy(this._headerRendered, this);
-			this._headerCellRenderedHandler = $.proxy(this._headerCellRendered, this);
 			this._virtualHorizontalScrollHandler = $.proxy(this._virtualHorizontalScroll, this);
 			this._columnsMovedHandler = $.proxy(this._columnsMoved, this);
-			/* register for headerCellRendered	 */
-			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
 			/* register for headerRendered	 */
 			this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
 			this.grid.element.bind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
@@ -2521,7 +2436,7 @@
 			if (this.grid.element.igGridFeatureChooser !== undefined) {
 				this.grid.element.igGridFeatureChooser();
 			} else {
-				throw new Error($.ig.GridHiding.locale.featureChooserNotReferenced);
+				throw new Error(this._getLocaleValue("featureChooserNotReferenced"));
 			}
 			/* apply hidden column settings */
 			for (i = 0; i < this.options.columnSettings.length; i++) {

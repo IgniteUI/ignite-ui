@@ -9,6 +9,7 @@
  *	jquery-1.9.1.js
  *	jquery.ui.core.js
  *	jquery.ui.widget.js
+ *	infragistics.ui.widget.js
  *	infragistics.ui.grid.framework.js
  *	infragistics.ui.shared.js
  *	infragistics.dataSource.js
@@ -38,7 +39,7 @@
 	/*
 		igGridResizing summary
 	*/
-    $.widget("ui.igGridResizing", {
+    $.widget("ui.igGridResizing", $.ui.igWidget, {
         /* parentWidgetName="igGrid"*/
 		options: {
 			/* type="bool" Resize the column to the size of the longest currently visible cell value.
@@ -324,11 +325,12 @@
 			this.options.columnSettings = [];
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
-		_setOption: function (key) {
-			throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
-
+		_setOption: function (key, value) {
+			if (key !== "locale" && key !== "language") {
+				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
+			}
 			/* handle new settings and update options hash */
-			/* $.Widget.prototype._setOption.apply(this, arguments); */
+			this._super(key, value);
 		},
 		destroy: function () {
 			/* destroys the resizing widget
@@ -365,7 +367,7 @@
 				});
 				/* M.H. 20 Nov 2014 Fix for bug #185316: Uncaught TypeError is thrown when a hidden column is resized programmatically */
 				if (columnIndex === undefined) {
-					throw new Error($.ig.GridResizing.locale.noSuchVisibleColumn);
+					throw new Error(this._getLocaleValue("noSuchVisibleColumn"));
 				}
 			}
 
@@ -1614,7 +1616,7 @@
 					gridOptions.columnVirtualization === true) &&
 					gridOptions.virtualizationMode === "fixed") {
 				/* The column resizing feature does not work when fixed virtualization is enabled. */
-				throw new Error($.ig.GridResizing.locale.resizingAndFixedVirtualizationNotSupported);
+				throw new Error(this._getLocaleValue("resizingAndFixedVirtualizationNotSupported"));
 			}
 		}
 	});

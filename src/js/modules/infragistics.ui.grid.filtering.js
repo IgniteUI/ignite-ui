@@ -9,6 +9,7 @@
  *	jquery-1.9.1.js
  *	jquery.ui.core.js
  *	jquery.ui.widget.js
+ *	infragistics.ui.widget.js
  *	infragistics.ui.grid.framework.js
  *	infragistics.ui.grid.shared.js
  *	infragistics.ui.grid.featurechooser.js
@@ -47,7 +48,7 @@
 		it supports filtering dropdowns with various predefined filtering expressions based on the column type
 		the widget also implements has full keyboard support with the TAB , SPACE/ENTER keys.
 	*/
-	$.widget("ui.igGridFiltering", {
+	$.widget("ui.igGridFiltering", $.ui.igWidget, {
 		/* parentWidgetName="igGrid"*/
 		/* property showing whether it should be rendered in feature chooser */
 		renderInFeatureChooser: true,
@@ -114,26 +115,6 @@
 			```
 			*/
 			renderFC: true,
-			/* type="string" Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'. 
-			```
-			// Initialize
-			$(".selector").%%ParentWidgetName%%({
-				features: [
-					{
-						name : "Filtering",
-						filterSummaryTemplate: "${matches} products found"
-					}
-				]
-			});
-
-			// Get
-			var summaryTemplate = $(".selector").%%WidgetName%%("option", "filterSummaryTemplate");
-
-			// Set
-			$(".selector").%%WidgetName%%("option", "filterSummaryTemplate", "${matches} products");
-			```
-			*/
-			filterSummaryTemplate: $.ig.GridFiltering.locale.filterSummaryTemplate,
 			/*
 				type="linear|none" Type of animations for the column filter dropdowns.
 				linear type="string" The column filtering drop downs are shown with a linear animation.
@@ -765,222 +746,6 @@
 				right type="string" The button is rendered on the right.
 			*/
 			filterButtonLocation: "left",
-			/* List of configurable and localized null texts that will be used for the filter editors. 
-			```
-			// Initialize
-			$(".selector").%%ParentWidgetName%%({
-				features: [
-					{
-						name : "Filtering",
-			nullTexts: {
-							contains: "Contains...",
-							doesNotContain: "Does not contain...",
-							doesNotEqual: "Does not equal...",
-							empty: "Empty",
-							endsWith: "Ends with..."
-							//...
-						}
-					}
-				]
-			});
-
-			// Get
-			var filteringNullTexts = $(".selector").%%WidgetName%%("option", "nullTexts");
-
-			// Set
-			$(".selector").%%WidgetName%%("option", "nullTexts", {
-				contains: "Contains...",
-				doesNotContain: "Does not contain...",
-				doesNotEqual: "Does not equal...",
-				empty: "Empty",
-				endsWith: "Ends with..."
-				//...
-			});
-			```
-			*/
-			nullTexts: {
-				/* type="string" */
-				"startsWith": $.ig.GridFiltering.locale.startsWithNullText,
-				/* type="string" */
-				"endsWith": $.ig.GridFiltering.locale.endsWithNullText,
-				/* type="string" */
-				"contains": $.ig.GridFiltering.locale.containsNullText,
-				/* type="string" */
-				"doesNotContain": $.ig.GridFiltering.locale.doesNotContainNullText,
-				/* type="string" */
-				"equals": $.ig.GridFiltering.locale.equalsNullText,
-				/* type="string" */
-				"doesNotEqual": $.ig.GridFiltering.locale.doesNotEqualNullText,
-				/* type="string" */
-				"greaterThan": $.ig.GridFiltering.locale.greaterThanNullText,
-				/* type="string" */
-				"lessThan": $.ig.GridFiltering.locale.lessThanNullText,
-				/* type="string" */
-				"greaterThanOrEqualTo": $.ig.GridFiltering.locale.greaterThanOrEqualToNullText,
-				/* type="string" */
-				"lessThanOrEqualTo": $.ig.GridFiltering.locale.lessThanOrEqualToNullText,
-				/* type="string" */
-				"on": $.ig.GridFiltering.locale.onNullText,
-				/* type="string" */
-				"notOn": $.ig.GridFiltering.locale.notOnNullText,
-				/* type="string" */
-				"after": $.ig.GridFiltering.locale.afterNullText,
-				/* type="string" */
-				"before": $.ig.GridFiltering.locale.beforeNullText,
-				/* type="string" */
-				"thisMonth": $.ig.GridFiltering.locale.thisMonthLabel,
-				/* type="string" */
-				"lastMonth": $.ig.GridFiltering.locale.lastMonthLabel,
-				/* type="string" */
-				"nextMonth": $.ig.GridFiltering.locale.nextMonthLabel,
-				/* type="string" */
-				"thisYear": $.ig.GridFiltering.locale.thisYearLabel,
-				/* type="string" */
-				"lastYear": $.ig.GridFiltering.locale.lastYearLabel,
-				/* type="string" */
-				"nextYear": $.ig.GridFiltering.locale.nextYearLabel,
-				/* type="string" */
-				"empty": $.ig.GridFiltering.locale.emptyNullText,
-				/* type="string" */
-				"notEmpty": $.ig.GridFiltering.locale.notEmptyNullText,
-				/* type="string" */
-				"null": $.ig.GridFiltering.locale.nullNullText,
-				/* type="string" */
-				"notNull": $.ig.GridFiltering.locale.notNullNullText
-			},
-			/* A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. 
-			```
-			// Initialize
-			$(".selector").%%ParentWidgetName%%({
-				features: [
-					{
-						name : "Filtering",
-			labels: {
-							advancedButtonLabel: "Advanced",
-							after: "After",
-							before: "Before",
-							clear: "Clear Filter",
-							contains: "Contains"
-							//...
-						}
-					}
-				]
-			});
-
-			// Get
-			var filteringLabels = $(".selector").%%WidgetName%%("option", "labels");
-			```
-			*/
-			labels: {
-				/* type="string" */
-				noFilter: $.ig.GridFiltering.locale.noFilterLabel,
-				/* type="string" */
-				clear: $.ig.GridFiltering.locale.clearLabel,
-				/* type="string" */
-				startsWith: $.ig.GridFiltering.locale.startsWithLabel,
-				/* type="string" */
-				endsWith: $.ig.GridFiltering.locale.endsWithLabel,
-				/* type="string" */
-				contains: $.ig.GridFiltering.locale.containsLabel,
-				/* type="string" */
-				doesNotContain: $.ig.GridFiltering.locale.doesNotContainLabel,
-				/* type="string" */
-				equals: $.ig.GridFiltering.locale.equalsLabel,
-				/* type="string" */
-				doesNotEqual: $.ig.GridFiltering.locale.doesNotEqualLabel,
-				/* type="string" */
-				greaterThan: $.ig.GridFiltering.locale.greaterThanLabel,
-				/* type="string" */
-				lessThan: $.ig.GridFiltering.locale.lessThanLabel,
-				/* type="string" */
-				greaterThanOrEqualTo: $.ig.GridFiltering.locale.greaterThanOrEqualToLabel,
-				/* type="string" */
-				lessThanOrEqualTo: $.ig.GridFiltering.locale.lessThanOrEqualToLabel,
-				/* type="string" */
-				trueLabel: $.ig.GridFiltering.locale.trueLabel,
-				/* type="string" */
-				falseLabel: $.ig.GridFiltering.locale.falseLabel,
-				/* type="string" */
-				after: $.ig.GridFiltering.locale.afterLabel,
-				/* type="string" */
-				before: $.ig.GridFiltering.locale.beforeLabel,
-				/* type="string" */
-				today: $.ig.GridFiltering.locale.todayLabel,
-				/* type="string" */
-				yesterday: $.ig.GridFiltering.locale.yesterdayLabel,
-				/* type="string" */
-				thisMonth: $.ig.GridFiltering.locale.thisMonthLabel,
-				/* type="string" */
-				lastMonth: $.ig.GridFiltering.locale.lastMonthLabel,
-				/* type="string" */
-				nextMonth: $.ig.GridFiltering.locale.nextMonthLabel,
-				/* type="string" */
-				thisYear: $.ig.GridFiltering.locale.thisYearLabel,
-				/* type="string" */
-				lastYear: $.ig.GridFiltering.locale.lastYearLabel,
-				/* type="string" */
-				nextYear: $.ig.GridFiltering.locale.nextYearLabel,
-				/* type="string" */
-				on: $.ig.GridFiltering.locale.onLabel,
-				/* type="string" */
-				notOn: $.ig.GridFiltering.locale.notOnLabel,
-				/* type="string" */
-				advancedButtonLabel: $.ig.GridFiltering.locale.advancedButtonLabel,
-				/* type="string" */
-				filterDialogCaptionLabel: $.ig.GridFiltering.locale.filterDialogCaptionLabel,
-				/* type="string" */
-				filterDialogConditionLabel1: $.ig.GridFiltering.locale.filterDialogConditionLabel1,
-				/* type="string" */
-				filterDialogConditionLabel2: $.ig.GridFiltering.locale.filterDialogConditionLabel2,
-				/* type="string" */
-				filterDialogOkLabel: $.ig.GridFiltering.locale.filterDialogOkLabel,
-				/* type="string" */
-				filterDialogCancelLabel: $.ig.GridFiltering.locale.filterDialogCancelLabel,
-				/* type="string" */
-				filterDialogAnyLabel: $.ig.GridFiltering.locale.filterDialogAnyLabel,
-				/* type="string" */
-				filterDialogAllLabel: $.ig.GridFiltering.locale.filterDialogAllLabel,
-				/* type="string" */
-				filterDialogAddLabel: $.ig.GridFiltering.locale.filterDialogAddLabel,
-				/* type="string" */
-				filterDialogErrorLabel: $.ig.GridFiltering.locale.filterDialogErrorLabel,
-				/* type="string" */
-				filterSummaryTitleLabel: $.ig.GridFiltering.locale.filterSummaryTitleLabel,
-				/* type="string" */
-				filterDialogClearAllLabel: $.ig.GridFiltering.locale.filterDialogClearAllLabel,
-				/* type="string" */
-				empty: $.ig.GridFiltering.locale.emptyNullText,
-				/* type="string" */
-				notEmpty: $.ig.GridFiltering.locale.notEmptyNullText,
-				/* type="string" */
-				nullLabel: $.ig.GridFiltering.locale.nullNullText,
-				/* type="string" */
-				notNull: $.ig.GridFiltering.locale.notNullNullText,
-				/* type="string" */
-				"true": $.ig.GridFiltering.locale.trueLabel,
-				/* type="string" */
-				"false": $.ig.GridFiltering.locale.falseLabel
-			},
-			/* type="string" Custom tooltip template for the filter button, when a filter is applied. 
-			```
-			// Initialize
-			$(".selector").%%ParentWidgetName%%({
-				features: [
-					{
-						name : "Filtering",
-						tooltipTemplate: "${condition} filter applied"
-					}
-				]
-			});
-
-			// Get
-			var template = $(".selector").%%WidgetName%%("option", "tooltipTemplate");
-
-			// Set
-			$(".selector").%%WidgetName%%("option", "tooltipTemplate", "${condition} filter applied");
-			```
-			*/
-			tooltipTemplate: $.ig.GridFiltering.locale.tooltipTemplate,
 			/* type="string" Custom template for add condition area in the filter dialog. The default template is "<div><span>${label1}</span><div><select></select></div><span>${label2}</span></div>".
 			```
 			// Initialize
@@ -1196,66 +961,6 @@
 			```
 			*/
 			showNullConditions: false,
-			/* type="string" Feature chooser text when filter is shown and filter [mode](ui.iggridfiltering#options:mode) is simple.
-			```
-			// Initialize
-			$(".selector").%%ParentWidgetName%%({
-				features: [
-					{
-						name : "Filtering",
-						featureChooserText : "Hide Filter"
-					}
-				]
-			});
-
-			// Get
-			var text = $(".selector").%%WidgetName%%("option", "featureChooserText");
-
-			// Set
-			$(".selector").%%WidgetName%%("option", "featureChooserText", "Hide Filter");
-			```
-			*/
-			featureChooserText: $.ig.GridFiltering.locale.featureChooserText,
-			/* type="string" Feature chooser text when filter is hidden and filter [mode](ui.iggridfiltering#options:mode) is simple.
-			```
-			// Initialize
-			$(".selector").%%ParentWidgetName%%({
-				features: [
-					{
-						name : "Filtering",
-						featureChooserTextHide : "Show Filter"
-					}
-				]
-			});
-
-			// Get
-			var text = $(".selector").%%WidgetName%%("option", "featureChooserTextHide");
-
-			// Set
-			$(".selector").%%WidgetName%%("option", "featureChooserTextHide", "Show Filter");
-			```
-			*/
-			featureChooserTextHide: $.ig.GridFiltering.locale.featureChooserTextHide,
-			/* type="string" Feature chooser text when filter [mode](ui.iggridfiltering#options:mode) is advanced.
-			```
-			// Initialize
-			$(".selector").%%ParentWidgetName%%({
-				features: [
-					{
-						name : "Filtering",
-						featureChooserTextAdvancedFilter : "Advanced Filter"
-					}
-				]
-			});
-
-			// Get
-			var text = $(".selector").%%WidgetName%%("option", "featureChooserTextAdvancedFilter");
-
-			// Set
-			$(".selector").%%WidgetName%%("option", "featureChooserTextAdvancedFilter", "Advanced Filter");
-			```
-			*/
-			featureChooserTextAdvancedFilter: $.ig.GridFiltering.locale.featureChooserTextAdvancedFilter,
 			/* type="string" Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog. 
 			```
 			// Initialize
@@ -1929,7 +1634,6 @@
 			/* feature chooser data */
 			this._fcData = {};
 			/* flag for feature chooser whether summary columns are analyzed */
-			this._isInitFC = false;
 			/*	Object of custom developer defined conditions */
 			this._dsTransformedCustomConditions = null;
 			if (this.options.filterDropDownAnimations === "none") {
@@ -1937,14 +1641,68 @@
 				this.options.filterDropDownAnimations = "linear";
 			}
 		},
+		/* change locale */
+		_getLabelTextByCondition: function (condition) {
+			return this._getLocaleValue(condition + "Label");
+		},
+		_getNullTextByCondition: function (condition) {
+			return this._getLocaleValue(condition + "NullText");
+		},
+		_changeLocaleForFeatureChooser: function () {
+			var fc = this.grid.element.data("igGridFeatureChooser");
+			if (fc && this.renderInFeatureChooser) {
+				fc._removeFeature("Filtering");
+				fc._removeFeature("AdvancedFiltering");
+			}
+			this._initFC();
+		},
+		_changeLocaleForFilterDialog: function () {
+			var $filterDialog = this._getFilterDialog();
+			$.ui.igWidget.prototype.changeLocale.call(this, $filterDialog);
+			$filterDialog[ this.options.dialogWidget ]("option", {
+				locale: {
+					modalDialogCaptionText: this._getLocaleValue("filterDialogCaptionLabel"),
+					buttonApplyText: this._getLocaleValue("filterDialogOkLabel"),
+					buttonCancelText: this._getLocaleValue("filterDialogCancelLabel")
+				}
+			});
+			$filterDialog
+				.find("[data-af-clear-all-button]")
+				.igButton("option", "labelText", this._getLocaleValue("filterDialogClearAllLabel"));
+		},
+		changeLocale: function () {
+			var self = this,
+				$container = this.grid._rootContainer(),
+				$summaryContainer = $container.find("[data-filter-summary-template]"),
+				$filterDialog = this._getFilterDialog();
+			this._setNullTextsInFilteringEditors();
+			this._changeLocaleForFeatureChooser();
+			$container
+				.find("[data-filter-dropdown]")
+				.each(function () {
+					self._super($(this));
+				});
+			this._updateTooltips(this.grid.dataSource.settings.filtering.expressions);
+			/* update locale in advanced filter dialog(if rendered) */
+			if ($filterDialog.length) {
+				this._changeLocaleForFilterDialog();
+			}
+			if ($summaryContainer.length) {
+				this._changeLocaleForElement($summaryContainer);
+				$summaryContainer.text(this._getLocaleValue("filterSummaryTemplate")
+										.replace("${matches}",
+												$summaryContainer.attr("data-filter-summary-template")));
+			}
+		},
+		/* //change locale */
 		_setOption: function (key, value) {
 			/* handle new settings and update options hash */
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._super(key, value);
 			/* options that are supported: filterDropDownWidth, filterDropDownHeight, filterDialogWidth, filterDialogHeight */
 			/* start by throwing an error for the options that aren't supported: */
 			if (key === "mode" || key === "renderFilterButton" ||
 				key === "filterButtonLocation" || key === "type") {
-				throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 			}
 			/* handle filterDropDownWidth */
 			if (key === "filterDropDownWidth") {
@@ -1954,14 +1712,10 @@
 				this.grid._rootContainer().find("div ul").parent().css("height", value);
 				/* handle filterDialogWidth */
 			} else if (key === "filterDialogWidth") {
-				this.grid._rootContainer()
-					.find("#" + this.grid.container().attr("id") + "_dialog")
-					.css("width", value);
+				this._getFilterDialog().css("width", value);
 				/* handle filterDialogHeight */
 			} else if (key === "filterDialogHeight") {
-				this.grid._rootContainer()
-					.find("#" + this.grid.container().attr("id") + "_dialog")
-					.css("height", value);
+				this._getFilterDialog().css("height", value);
 				/* handle columnSettings */
 			} else if (key === "columnSettings") {
 				/* M.H. 1 Apr 2013 Fix for bug #130581: Rebinding igGrid after setting igGridFiltering.columnSetting at runtime causes an error */
@@ -2003,7 +1757,6 @@
 			block.remove();
 			dialog.remove();
 			rootContainer.unbind("keydown.focusChecker");
-			this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
 			this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
 			this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			this.grid.element.unbind("iggridresizingcolumnresized", this._columnResizedHandler);
@@ -2011,7 +1764,6 @@
 			this.grid.element.unbind("iggriddatabound", this._dataBoundHandler);
 			this.grid.element.unbind("iggrid_columnsmoved", this._columnsAlteredHandler);
 			this.grid.element.unbind("iggriduidirty", this._onUIDirtyHandler);
-			delete this._headerCellRenderedHandler;
 			delete this._headerRenderedHandler;
 			delete this._virtualHorizontalScrollHandler;
 			delete this._columnResizedHandler;
@@ -2049,42 +1801,44 @@
 						this.grid._rootContainer().igLoading().data("igLoading") :
 						this.grid.element.igLoading().data("igLoading").indicator();
 		},
+		_setNullTextsInFilteringEditors: function () {
+			var i, condition, cs = this.options.columnSettings,
+				editors = this._editors, cols = this.grid.options.columns;
+			if (editors) {
+				for (i = 0; i < editors.length; i++) {
+					if (cs[ i ].allowFiltering !== false) {
+						if (editors[ i ].value() === null) {
+							editors[ i ].value(null);
+						}
+						/* M.H. 2 Apr 2013 Fix for bug #138427: The condition set in the columnSettings of filtering feature is returned back to default after dataBind. */
+						condition = null;
+						if (editors[ i ].columnKey) {
+							condition = this._getNullTextByCondition(
+											this._findColumnSetting(cs[ i ].columnKey).condition);
+						}
+						if (condition === null || condition === undefined) {
+							condition = this._getNullTextByCondition(
+											this._getDefaultCondition(this._getColType(cols[ i ].key)));
+						}
+						editors[ i ].element.igGridFilterEditor("option", "placeHolder", condition);
+					}
+				}
+			}
+		},
 		/* if uiDirty event is fired, it means that all subscribed features will need to reset their state. For example page size change triggers onUIDirty */
 		_onUIDirty: function (e, args) {
 			/* M.H. 19 Aug 2014 Fix for bug #166879: Changing page size with remote paging does not persist remote sorting and filtering */
 			if (this.options.persist && this.options.type === "remote") {
 				return;
 			}
-			var i, cols = this.grid.options.columns, condition;
+			var i, cols = this.grid.options.columns;
 			/* A.T. 23 Aug 2011 - add additional checks so that events don't propagate across hierarchical grids */
 			if (args.owner === this || args.owner.element[ 0 ].id !== this.element[ 0 ].id) {
 				return;
 			}
 			/* reset all filtering states & UI */
 			this._filterDialogClearAll();
-			if (this._editors !== null && this._editors !== undefined) {
-				for (i = 0; i < this._editors.length; i++) {
-					if (this.options.columnSettings[ i ].allowFiltering !== false) {
-						this._editors[ i ].value(null);
-						/* M.H. 2 Apr 2013 Fix for bug #138427: The condition set in the columnSettings of filtering feature is returned back to default after dataBind. */
-						condition = null;
-						if (this.options.columnSettings[ i ].columnKey) {
-							condition = this.options.nullTexts[
-								this._findColumnSetting(this.options.columnSettings[ i ].columnKey)
-									.condition ];//this.options.columnSettings[i].condition;
-						}
-						if (condition === null || condition === undefined) {
-							condition = this.options.nullTexts[
-									this._getDefaultCondition(this._getColType(cols[ i ].key)) ];
-						}
-						this._editors[ i ].element.igGridFilterEditor(
-							"option",
-							"placeHolder",
-							condition
-						);
-					}
-				}
-			}
+			this._setNullTextsInFilteringEditors();
 			/* clear selected items in the dropdowns: */
 			for (i = 0; i < cols.length; i++) {
 				this.grid._rootContainer()
@@ -2095,8 +1849,8 @@
 			/* clear tooltips */
 			$(".ui-iggrid-filterbutton", this.grid._rootContainer())
 				.parent().attr("title",
-						this.options.tooltipTemplate.replace("${condition}",
-						this.options.labels.noFilter));
+						this._getLocaleValue("tooltipTemplate").replace("${condition}",
+						this._getLocaleValue("noFilterLabel")));
 			/* last but not least clear the filter expressions */
 			this.grid.dataSource.settings.filtering.expressions = [];
 		},
@@ -2187,8 +1941,13 @@
 					shouldInitHeights = true;
 				}
 				summary
-					.text(this.options.filterSummaryTemplate.replace("${matches}", matches))
-					.attr("title", this.options.labels.filterSummaryTitleLabel);
+					.text(this._getLocaleValue("filterSummaryTemplate").replace("${matches}", matches))
+					.attr({
+						"title": this._getLocaleValue("filterSummaryTitleLabel"),
+						"data-filter-summary-template": matches,
+						"data-localeid": "filterSummaryTitleLabel",
+						"data-localeattr": "title"
+					});
 				summary.show();
 				isFiltering = true;
 				this._filteringRequestCount--;
@@ -2250,13 +2009,12 @@
 				showAdvancedButton = (o.mode === "advanced" && o.advancedModeEditorsVisible === true),
 				isAdvanced = (o.mode !== "simple" && o.advancedModeEditorsVisible === false);
 
-			this._isInitFC = true;
 			/* if renderFC is disabled or column key is not found return */
 			if (o.renderFC === false) {
 				return;
 			}
 			/* instantiate igGridFeatureChooser = if it is defined */
-			if (fc !== null && fc !== undefined && this.renderInFeatureChooser) {
+			if (fc && this.renderInFeatureChooser) {
 				/* M.H. 29 Oct 2012 Fix for bug #120642 */
 				if (this._toggleFilterRowHandler === null || this._toggleFilterRowHandler === undefined) {
 					this._toggleFilterRowHandler = $.proxy(this.toggleFilterRowByFeatureChooser, this);
@@ -2279,7 +2037,7 @@
 							fc._renderInFeatureChooser(columnKey, {
 								name: "AdvancedFiltering",
 								/* M.H. 13 Oct. 2011 Fix for bug #91007 */
-								text: o.featureChooserTextAdvancedFilter,
+								text: this._getLocaleValue("featureChooserTextAdvancedFilter"),
 								iconClass: this.css.featureChooserModalDialogIcon,
 								isSelected: true,
 								/* M.H. 29 Oct 2012 Fix for bug #120642 */
@@ -2294,8 +2052,8 @@
 							fc._renderInFeatureChooser(columnKey, {
 								name: "Filtering",
 								/* M.H. 13 Oct. 2011 Fix for bug #91007 */
-								text: o.featureChooserText,
-								textHide: o.featureChooserTextHide,
+								text: this._getLocaleValue("featureChooserText"),
+								textHide: this._getLocaleValue("featureChooserTextHide"),
 								iconClass: this.css.featureChooserModalDialogIcon,
 								isSelected: true,
 								/* M.H. 29 Oct 2012 Fix for bug #120642 */
@@ -2377,6 +2135,7 @@
 			if (sender.target.id !== this.grid.element[ 0 ].id) {
 				return;
 			}
+			this._initFC();
 			/* 1. find the correct THEAD */
 			thead = this.grid.container().find("thead");
 
@@ -2501,7 +2260,7 @@
 					/* render the dropdown associated with that button */
 					if (this.options.advancedModeEditorsVisible === true || this.options.mode !== "advanced") {
 						this._renderDropDown(cols[ i ].dataType, id, cols[ i ].key);
-				}
+					}
 					buttonCss = this.options.mode === "advanced" ?
 									this.css.filterButtonAdvanced :
 									this.css.filterButton;
@@ -2521,12 +2280,14 @@
 							(this.options.mode === "advanced" && this.options.advancedModeEditorsVisible === true)) {
 						button.wrap("<a id=\"" + id + "_button\" data-col-key=\"" +
 							cols[ i ].key  + "\" href=\"#\" title=\"" +
-							this.options.tooltipTemplate.replace("${condition}", this.options.labels.noFilter) +
+							this._getLocaleValue("tooltipTemplate")
+								.replace("${condition}", this._getLocaleValue("noFilterLabel")) +
 								"\" ></a>");
 					} else {
 						button.wrap("<a id=\"" + id + "_button\" data-col-key=\"" +
 							cols[ i ].key  + "\" href=\"#\" title=\"" +
-							this.options.tooltipTemplate.replace("${condition}", this.options.labels.noFilter) +
+							this._getLocaleValue("tooltipTemplate")
+								.replace("${condition}", this._getLocaleValue("noFilterLabel")) +
 							"\" style=\"display:inline;\"></a>");
 				}
 					indicatorContainer = cell.find(".ui-iggrid-indicatorcontainer");
@@ -2534,7 +2295,6 @@
 					if (indicatorContainer.length === 0) {
 						indicatorContainer = $("<div></div>").appendTo(cell).addClass("ui-iggrid-indicatorcontainer");
 				}
-
 					indicatorContainer.append(button.parent());
 					w = parseInt(w, 10);
 					if (this.grid.options.height === null && $.ig.util.isFF) {
@@ -2580,10 +2340,8 @@
 			}
 				/* if advanced filtering is enabled we will also render the advanced filtering dialog */
 				/* NOTE that it is only a single dialog for the whole grid, not per column ! */
-			if (this.grid._rootContainer()
-				.find("#" + this.grid.container().attr("id") + "_dialog").length > 0) {
-				this.grid._rootContainer()
-					.find("#" + this.grid.container().attr("id") + "_dialog").remove();
+			if (this._getFilterDialog().length > 0) {
+				this._getFilterDialog().remove();
 			}
 			this._renderFilterDialog();
 		},
@@ -2616,11 +2374,6 @@
 			}
 
 			return result;
-		},
-		_headerCellRendered: function () {
-			if (this._isInitFC !== true) {
-				this._initFC();
-			}
 		},
 		_dataBound: function () {
 			// go through date editors and change offsets based on bound values
@@ -2767,7 +2520,7 @@
 				/*maxDecimals: 6, */
 				/* M.H. 14 Sep 2015 Fix for bug 206312: The value of the editor is not removed when Clear Filter option is used for column of type number */
 				revertIfNotValid: false,
-				placeHolder: this.options.nullTexts[ cond ],
+				placeHolder: this._getNullTextByCondition(cond),
 				allowNullValue: true,
 				rendered: function (e, args) {
 					var edtr = args.owner, $edtrCont = edtr.editorContainer(),
@@ -2938,8 +2691,8 @@
 			/* updateUI is bool - it is possible expressions to be generated but we should update button title */
 			var exprs, i, j, expr, col, button, cols = this.grid.options.columns,
 				found = false, defaultTooltip, noCancel;
-			defaultTooltip = this.options.tooltipTemplate
-								.replace("${condition}", this.options.labels.noFilter);
+			defaultTooltip = this._getLocaleValue("tooltipTemplate")
+								.replace("${condition}", this._getLocaleValue("noFilterLabel"));
 			/* M.H. 27 Mar 2015 Fix for bug 190869: Using advanced filtering on unbound combobox-column causes endless loading */
 			/* it should be verified for all columns (NOT only for unbound) - M.H. 3 Apr 2015 Fix for bug 162227: When column dataType is not defined filtering a column will throw a JavaScript error */
 			/* when it is called from API(from filter) some of the expressions(for unbound columns) if it is possible to not have dataType(then they should be set) */
@@ -3005,8 +2758,8 @@
 								/*button.attr('title', exprs[ j ].fieldName + ' ' + exprs[ j ].cond + ' ' + exprs[ j ].expr + ' '); */
 								/*M.K. 1/19/2015 Fix for bug 187532: Filter icon shows tooltip content inconsistently */
 								button.attr("title",
-									this.options.tooltipTemplate
-										.replace("${condition}", this.options.labels[ exprs[ j ].cond ]));
+									this._getLocaleValue("tooltipTemplate")
+										.replace("${condition}", this._getLabelTextByCondition(exprs[ j ].cond )));
 							}
 							break;
 						}
@@ -3300,7 +3053,8 @@
 				cols = this.grid.options.columns, colsLength = cols.length,
 				isSimpleMode = (this.options.mode === "simple" ||
 								this.options.advancedModeEditorsVisible === true);
-			titleText = this.options.tooltipTemplate.replace("${condition}", this.options.labels.noFilter);
+			titleText = this._getLocaleValue("tooltipTemplate")
+							.replace("${condition}", this._getLocaleValue("noFilterLabel"));
 			title = "";
 			for (i = 0; i < expressions.length; i++) {
 				/* update the advanced filtering tooltips */
@@ -3336,10 +3090,13 @@
 				/*	M.W.H. Fix for bug #204760: When custom condition is set as default expression the title of the dropdown button is not correct. */
 				/*	Check for custom conditions. */
 				condName = this._resolveConditionNameFromExpression(expressions[ i ]);
-				conditionLabel = this.options.labels[ condName ];
+				conditionLabel = this._getLabelTextByCondition(condName);
 				/* M.H. 17 Sep 2013 Fix for bug #148955: Filtering tooltip is different when filter through UI and API */
 				if (isSimpleMode) {
-					button.attr("title", this.options.tooltipTemplate.replace("${condition}", conditionLabel));
+					button
+						.attr("title",
+							this._getLocaleValue("tooltipTemplate")
+								.replace("${condition}", conditionLabel));
 					continue;
 				}
 				if (i === 0) {
@@ -3584,7 +3341,7 @@
 							}
 							if (!conditionIsValid) {
 								throw new Error($.ig.util.stringFormat(
-									$.ig.GridFiltering.locale.defaultConditionContainsInvalidCondition,
+									this._getLocaleValue("defaultConditionContainsInvalidCondition"),
 									cs[ i ].columnKey));
 							}
 							de = {
@@ -3646,7 +3403,7 @@
 									}
 									if (!conditionIsValid) {
 										throw new Error($.ig.util.stringFormat(
-												$.ig.GridFiltering.locale.defaultConditionContainsInvalidCondition,
+												this._getLocaleValue("defaultConditionContainsInvalidCondition"),
 												cs[ i ].columnKey));
 									}
 									de = {
@@ -3690,8 +3447,11 @@
 								expressionText: curCond.expressionText || key
 							};
 							/*	M.W.H. Fix for bug 203332: When you select the custom condition its text is not displayed in the editor. */
-							this.options.labels[ keyCond ] = this.options.labels[ keyCond ] || curCond.labelText;
-							this.options.nullTexts[ keyCond ] = this.options.nullTexts[ keyCond ] || curCond.labelText;
+							if (!this._getLabelTextByCondition(keyCond)) {
+								this.locale = this.locale || {};
+								this.locale[ curCond + "Label" ] = curCond.labelText;
+								this.locale[ curCond + "NullText" ] = curCond.labelText;
+							}
 							this._dsTransformedCustomConditions[ keyCond ] = newCond;
 			}
 				}
@@ -3707,7 +3467,7 @@
 			if (this.options.filterDropDownItemIcons !== true && conds.length > 0 ) {
 				liHtml += "<li tabindex='" + this.grid.options.tabIndex + "' class='" +
 				this.css.filterDropDownListItem + " " + this.css.filterDropDownListItemClear +
-					"'> <a  class='ui-corner-all'>" + this.options.labels.clear + "</a> </li>";
+					"'> <a  class='ui-corner-all'>" + this._getLocaleValue("clearLabel") + "</a> </li>";
 				for (i = 0; i < conds.length; ++i) {
 					liHtml += "<li tabindex='" + this.grid.options.tabIndex + "' class='" +
 					this.css.filterDropDownListItem + "' data-cond='" +
@@ -3722,12 +3482,13 @@
 					textClass: this.css.filterDropDownListItemTextContainer
 				};
 				this._renderDropDownToList(obj, [{
-					text: this.options.labels.clear,
+					text: this._getLocaleValue("clearLabel"),
+					localeId: "clearLabel",
 					imgClass: this.css.filterItemIconClear,
 					itemClass: this.css.filterDropDownListItemClear
 				}], ul);
 				this._renderDropDownToList(obj, conds, ul);
-				}
+			}
 			ul.children().bind({
 				focus: function (evt) {
 					$(evt.target).parent().data("focussed", true);
@@ -3751,9 +3512,9 @@
 					cs[ i ].condition !== this._getDefaultCondition(this._getColType(cols[ i ].key))) {
 					// find the item
 					if (cs[ i ].condition === "null") {
-						item = ul.find(":contains(\"" + this.options.labels.nullLabel + "\")");
+						item = ul.find(":contains(\"" + this._getLabelTextByCondition("null") + "\")");
 					} else {
-						item = ul.find(":contains(\"" + this.options.labels[ cs[ i ].condition ] + "\")");
+						item = ul.find(":contains(\"" + this._getLabelTextByCondition(cs[ i ].condition) + "\")");
 					}
 					item = item.children().first().closest("li");
 					item.addClass(this.css.filterDropDownListItemActive)
@@ -3770,7 +3531,11 @@
 			/* render the igButton inside the LI */
 			this._currentButton = $(toStaticHTML("<input type=\"button\"></input>"));
 			this._currentButton
-				.igButton({ labelText: this.options.labels.advancedButtonLabel })
+				.igButton({ labelText: this._getLocaleValue("advancedButtonLabel") })
+				.attr({
+					"data-localeid": "advancedButtonLabel",
+					"data-localeattr": "value"
+				})
 				.bind({
 				mousedown: $.proxy(this._openFilterDialog, this)
 			});
@@ -3784,8 +3549,7 @@
 		_checkModalDialogFocus: function () {
 			/* if modal dialog is opened and the user starts tabbing through grid elements(inside grid container) - like grid data cells/ grid header cells/etc. focus first element inside modal dialog(fix for bug 186625) */
 			/* M.H. 29 June 2015 Fix for bug 186625: When a Feature Chooser is used and one of the dialogs is displayed you can move focus back to the grid (using TAB) */
-			var $dialog = this.grid._rootContainer()
-				.find("#" + this.grid.container().attr("id") + "_dialog"),
+			var $dialog = this._getFilterDialog(),
 				$container = this.grid._rootContainer();
 			$container.unbind("keydown.focusChecker");
 			$container.bind("keydown.focusChecker", function (e) {
@@ -3805,10 +3569,20 @@
 				}
 			});
 		},
+		_removeFilterDialog: function () {
+			this._getFilterDialog().remove();
+			this._filterDialog = null;
+		},
+		_getFilterDialog: function () {
+			this._filterDialog = this._filterDialog && this._filterDialog.length ?
+									this._filterDialog :
+									this.grid._rootContainer()
+									.find("#" + this.grid.container().attr("id") + "_dialog");
+			return this._filterDialog;
+		},
 		_filterDialogOkClicked: function (event, ui) {
 			var noCancel = this._trigger(this.events.filterDialogFiltering, null, {
-				dialog: this.grid._rootContainer()
-					.find("#" + this.grid.container().attr("id") + "_dialog"),
+				dialog: this._getFilterDialog(),
 				owner: this
 			});
 			if (noCancel) {
@@ -3817,8 +3591,7 @@
 		},
 		_openFilterDialog: function (event, columnKey) {
 			var $target = $(event.target),
-				dialog = this.grid._rootContainer()
-				.find("#" + this.grid.container().attr("id") + "_dialog");
+				dialog = this._getFilterDialog();
 			/* fire filterDialogOpening event */
 			this._dialogCurrentColumn = $target.closest("ul").data("colName");
 			if (this._dialogCurrentColumn === undefined ||
@@ -3846,8 +3619,7 @@
 			var maxZ, left, top, pos, h, w, bh, dh, dw, bw, addDefault = true,
 				noCancel = true, block = this.grid._rootContainer()
 				.find("#" + this.grid.container().attr("id") + "_block"),
-				dialog = this.grid._rootContainer()
-				.find("#" + this.grid.container().attr("id") + "_dialog"),
+				dialog = this._getFilterDialog(),
 				rOffset, i, expressions = this.grid.dataSource.settings.filtering.expressions;
 			/* M.H. 29 June 2015 Fix for bug 186625: When a Feature Chooser is used and one of the dialogs is displayed you can move focus back to the grid (using TAB) */
 			this._checkModalDialogFocus();
@@ -3949,13 +3721,11 @@
 			}
 		},
 		_filterDialogOpened: function () {
-			var dialog = this.grid._rootContainer()
-				.find("#" + this.grid.container().attr("id") + "_dialog");
+			var dialog = this._getFilterDialog();
 			this._trigger(this.events.filterDialogOpened, null, { dialog: dialog, owner: this });
 		},
 		_closeFilterDialog: function (event) {
-			var dialog = this.grid._rootContainer()
-				.find("#" + this.grid.container().attr("id") + "_dialog");
+			var dialog = this._getFilterDialog();
 			dialog[ this.options.dialogWidget ]("closeModalDialog", false, event);
 			event.preventDefault();
 		},
@@ -3980,8 +3750,7 @@
 				expr, noCancelFiltering = true, cond, col, $input, hrs, mins, sec, ms;
 
 				/* construct filter expressions from table */
-			rows = this.grid._rootContainer()
-				.find("#" + this.grid.container().attr("id") + "_dialog").find("[data-af-row]");
+			rows = this._getFilterDialog().find("[data-af-row]");
 			if (!rows.length) {
 				rows = this.grid._rootContainer()
 					.find("#" + this.grid.container().attr("id") + "_dialog table tbody").children();
@@ -4102,11 +3871,12 @@
 		_renderFilterDialog: function () {
 			var dialog, condObj, dropDownData, condElement, condDropDown, closeButton, f = this,
 				opts = this.options,
+				id = this.grid.container().attr("id"),
 				captionsContainer, dialogContent,
 				noCancel = true, addClearButtons, limit, container, containment,
-				titleLabel = opts.labels.filterDialogCaptionLabel,
-				searchButtonLabel = this.options.labels.filterDialogOkLabel,
-				cancelButtonLabel = this.options.labels.filterDialogCancelLabel;
+				titleLabel = this._getLocaleValue("filterDialogCaptionLabel"),
+				searchButtonLabel = this._getLocaleValue("filterDialogOkLabel"),
+				cancelButtonLabel = this._getLocaleValue("filterDialogCancelLabel");
 			container = this.grid._rootContainer();
 			if (this.options.filterDialogContainment === "owner") {
 				containment = this.grid._rootContainer();
@@ -4115,15 +3885,16 @@
 			}
 			dialog = $("<div></div>")
 				.appendTo(container)
-				.attr("id", this.grid.container().attr("id") + "_dialog");
+				.attr("id", id + "_dialog");
 			dialog[ this.options.dialogWidget ]({
 				containment: containment,
-				modalDialogCaptionText: titleLabel,
+				locale: {
+					modalDialogCaptionText: titleLabel,
+					buttonApplyText: searchButtonLabel,
+					buttonCancelText: cancelButtonLabel
+				},
 				modalDialogWidth: opts.filterDialogWidth,
 				modalDialogHeight: opts.filterDialogHeight,
-				buttonApplyText: searchButtonLabel,
-				buttonCancelText: cancelButtonLabel,
-				/*buttonApplyDisabled: true, */
 				gridContainer: this.grid._rootContainer(),
 				/*events */
 				modalDialogOpening: $.proxy(this._filterDialogOpening, this),
@@ -4141,7 +3912,9 @@
 							.attr({
 								"href": "#",
 								"role": "button",
-								"title": $.ig.GridFiltering.locale.filterDialogCloseLabel,
+								"data-localeid": "filterDialogCloseLabel",
+								"data-localeattr": "title",
+								"title": this._getLocaleValue("filterDialogCloseLabel"),
 								"tabindex": this._getNextTabIndex()
 							})
 							.addClass("ui-dialog-titlebar-close ui-corner-all"))
@@ -4158,12 +3931,20 @@
 				dialogContent = dialog[ this.options.dialogWidget ]("getContent");
 				/* add condition dialog */
 				condObj = {
-					label1: this.options.labels.filterDialogConditionLabel1,
-					label2: this.options.labels.filterDialogConditionLabel2
+					label1: this._getLocaleValue("filterDialogConditionLabel1"),
+					label2: this._getLocaleValue("filterDialogConditionLabel2")
 				};
 				dropDownData = [
-					{ text: this.options.labels.filterDialogAllLabel, value: "all" },
-					{ text: this.options.labels.filterDialogAnyLabel, value: "any" }
+					{
+						text: this._getLocaleValue("filterDialogAllLabel"),
+						dataLocale: "filterDialogAllLabel",
+						value: "all"
+					},
+					{
+						text: this._getLocaleValue("filterDialogAnyLabel"),
+						dataLocale: "filterDialogAnyLabel",
+						value: "any"
+					}
 				];
 				if (this.options.filterDialogAddConditionTemplate &&
 					typeof this.options.filterDialogAddConditionTemplate === "string") {
@@ -4171,12 +3952,14 @@
 									"_filterDialogAddConditionTemplate" ](condObj));
 				} else {
 					/* K.D. July 15, 2015 Bug #201576 Adding title to the select. */
-					condElement = $("<div><span>" + condObj.label1 +
-									"</span><div><select tabindex='" +
-									this._getNextTabIndex() +
-									"' title='" +
-									$.ig.GridFiltering.locale.filterDialogConditionDropDownLabel +
-									"'></select></div><span>" + condObj.label2 + "</span></div>");
+					condElement = $("<div><span data-localeid='filterDialogConditionLabel1'>" + condObj.label1 +
+									"</span><div><select tabindex='" + this._getNextTabIndex() + "' " +
+									"data-localeattr='title' " +
+									"data-localeid='filterDialogConditionDropDownLabel' " +
+									" title='" +
+									this._getLocaleValue("filterDialogConditionDropDownLabel") +
+									"'></select></div><span data-localeid='filterDialogConditionLabel2'>" +
+									condObj.label2 + "</span></div>");
 				}
 				condElement.appendTo(dialogContent).addClass(this.css.filterDialogAddCondition);
 				if (this.options.filterDialogAddConditionDropDownTemplate &&
@@ -4184,9 +3967,11 @@
 					condDropDown = $(this._fTmplWrappers[ this.grid.id() +
 							"_filterDialogAddConditionDropDownTemplate" ](dropDownData));
 				} else {
-					condDropDown = $("<option value='" + dropDownData[ 0 ].value + "'>" +
+					condDropDown = $("<option value='" + dropDownData[ 0 ].value + "' " +
+										"data-localeid='" + dropDownData[ 0 ].dataLocale + "'>" +
 										dropDownData[ 0 ].text + "</option>" +
-										"<option value='" + dropDownData[ 1 ].value + "'>" +
+										"<option value='" + dropDownData[ 1 ].value + "' " +
+										"data-localeid='" + dropDownData[ 1 ].dataLocale + "'>" +
 										dropDownData[ 1 ].text + "</option>"
 					);
 				}
@@ -4196,39 +3981,48 @@
 				addClearButtons = $("<div></div>").appendTo(dialogContent);
 				/* add filters table */
 				$(toStaticHTML("<input type=\"button\"></input>"))
-							.attr("tabindex", this._getNextTabIndex())
+							.attr({
+								"tabindex": this._getNextTabIndex(),
+								"data-af-add-button": true,
+								"data-localeid": "filterDialogAddLabel",
+								"data-localeattr": "value"
+							})
 							.appendTo($("<span></span>")
 							.appendTo(addClearButtons)
 							.addClass(this.css.filterDialogAddButton))
 							.igButton({
-					labelText: this.options.labels.filterDialogAddLabel,
-					width: this.options.filterDialogAddButtonWidth,
-					tabindex: this._getNextTabIndex()
-				}).bind({
-					click: $.proxy(this._addFilterFromDialog, this)
-				});
+								labelText: this._getLocaleValue("filterDialogAddLabel"),
+								width: this.options.filterDialogAddButtonWidth,
+								tabindex: this._getNextTabIndex()
+							}).bind({
+								click: $.proxy(this._addFilterFromDialog, this)
+							});
 				/* add Clear All button */
 				/* if (this.options.showFilterDialogClearAllButton === true) { */
 				$("<button type='button' />")
-						.attr("tabindex", this._getNextTabIndex())
+						.attr({
+							"id": id + "_afd_clearall",
+							"tabindex": this._getNextTabIndex(),
+							"data-af-clear-all-button": true
+						})
 						.appendTo(addClearButtons)
 						.css("float", "right")
 						.igButton({
-					labelText: this.options.labels.filterDialogClearAllLabel,
-					click: $.proxy(this._filterDialogClearAll, this),
-					css: {
-						"buttonClasses": this.css.filterDialogClearAllButton,
-						"buttonHoverClasses": "",
-						"buttonActiveClasses": "", //when button is clicked
-						"buttonFocusClasses": "", //when button get focus
-						"buttonLabelClass": ""
-					}
-				});
+							labelText: this._getLocaleValue("filterDialogClearAllLabel"),
+							click: $.proxy(this._filterDialogClearAll, this),
+							css: {
+								"buttonClasses": this.css.filterDialogClearAllButton,
+								"buttonHoverClasses": "",
+								"buttonActiveClasses": "", //when button is clicked
+								"buttonFocusClasses": "", //when button get focus
+								"buttonLabelClass": ""
+							}
+						});
 				$("<label></label>")
 					.appendTo(dialogContent)
 					.attr("id", dialog.attr("id") + "_error")
 					.hide()
-					.text(this.options.labels.filterDialogErrorLabel)
+					.text(this._getLocaleValue("filterDialogErrorLabel"))
 					.addClass("ui-widget ui-state-error ui-igvalidator-label");
 				$("<table><tbody></tbody></table>")
 					.appendTo(dialogContent)
@@ -4279,8 +4073,7 @@
 			}
 		},
 		_setResizableEnv: function () {
-			var initH, e = this.grid._rootContainer()
-				.find("#" + this.grid.container().attr("id") + "_dialog"),
+			var initH, e = this._getFilterDialog(),
 				rCont = e.find(">.ui-dialog-content"),
 				hCont = e.find(">.ui-dialog-titlebar"),
 				bCont = e.find(">.ui-dialog-buttonpane");
@@ -4299,7 +4092,7 @@
 		},
 		_resizeHandler: function (event, ui) {
 			var u = ui.originalElement, heightDifference,
-				e = this.grid._rootContainer().find("#" + this.grid.container().attr("id") + "_dialog"),
+				e = this._getFilterDialog(),
 				rCont = e.find(">.ui-dialog-content"),
 				hCont = e.find(">.ui-dialog-titlebar"),
 				bCont = e.find(">.ui-dialog-buttonpane"),
@@ -4387,8 +4180,7 @@
 										owner: this
 									});
 			if (noCancel) {
-				rows = this.grid._rootContainer().find("#" + this.grid.container().attr("id") + "_dialog")
-							.find("[data-af-row]");
+				rows = this._getFilterDialog().find("[data-af-row]");
 				if (!rows.length) {
 					rows = tableBody.children();
 				}
@@ -4436,8 +4228,10 @@
 					filterRow = $("<tr data-af-row><td><input data-af-col/></td>" +
 								"<td><select data-af-cond tabindex='" +
 								this._getNextTabIndex() + "' title='" +
-								$.ig.GridFiltering.locale.filterDialogConditionDropDownLabel +
-								"'></select></td><td><input data-af-expr /> " +
+								this._getLocaleValue("filterDialogConditionDropDownLabel") +
+								"' data-localeid='filterDialogConditionDropDownLabel' " +
+								"data-localeattr='title' " +
+								"></select></td><td><input data-af-expr /> " +
 								"</td><td><span data-af-rmv></span></td></tr>");
 				}
 				filterRow.appendTo(tableBody);
@@ -4612,124 +4406,162 @@
 			}
 		},
 		_populateConditionsList: function (selectedColKey, type) {
-			var conditions = [], i, j, labels = this.options.labels,
+			var conditions = [], i, j,
 				cs = this.options.columnSettings, css = this.css, validConditions = [],
 				matchingCondition, custConds, curCond, newCond, key;
 			if (type === "number") {
 				validConditions.push({
 					condition: "equals",
-					text: labels.equals,
+					text: this._getLocaleValue("equalsLabel"),
 					imgClass: css.filterItemIconEquals
 				});
 				validConditions.push({
 					condition: "doesNotEqual",
-					text: labels.doesNotEqual,
+					text: this._getLocaleValue("doesNotEqualLabel"),
 					imgClass: css.filterItemIconDoesNotEqual
 				});
 				validConditions.push({
 					condition: "greaterThan",
-					text: labels.greaterThan,
+					text: this._getLocaleValue("greaterThanLabel"),
 					imgClass: css.filterItemIconGreaterThan
 				});
 				validConditions.push({
 					condition: "lessThan",
-					text: labels.lessThan,
+					text: this._getLocaleValue("lessThanLabel"),
 					imgClass: css.filterItemIconLessThan
 				});
 				validConditions.push({
 					condition: "greaterThanOrEqualTo",
-					text: labels.greaterThanOrEqualTo,
+					text: this._getLocaleValue("greaterThanOrEqualToLabel"),
 					imgClass: css.filterItemIconGreaterThanOrEqualTo
 				});
 				validConditions.push({
 					condition: "lessThanOrEqualTo",
-					text: labels.lessThanOrEqualTo,
+					text: this._getLocaleValue("lessThanOrEqualToLabel"),
 					imgClass: css.filterItemIconLessThanOrEqualTo
 				});
 			} else if (type === "bool" || type === "boolean") {
 				validConditions.push({
 					condition: "true",
-					text: labels.trueLabel,
+					text: this._getLocaleValue("trueLabel"),
 					imgClass: css.filterItemIconTrue
 				});
 				validConditions.push({
 					condition: "false",
-					text: labels.falseLabel,
+					text: this._getLocaleValue("falseLabel"),
 					imgClass: css.filterItemIconFalse
 				});
 			} else if (type === "date") {
 				validConditions.push({
-					condition: "on", text: labels.on, imgClass: css.filterItemIconOn
+					condition: "on",
+					text: this._getLocaleValue("onLabel"),
+					imgClass: css.filterItemIconOn
 				});
 				validConditions.push({
-					condition: "notOn", text: labels.notOn, imgClass: css.filterItemIconNotOn
+					condition: "notOn",
+					text: this._getLocaleValue("notOnLabel"),
+					imgClass: css.filterItemIconNotOn
 				});
 				validConditions.push({
-					condition: "after", text: labels.after, imgClass: css.filterItemIconAfter
+					condition: "after",
+					text: this._getLocaleValue("afterLabel"),
+					imgClass: css.filterItemIconAfter
 				});
 				validConditions.push({
-					condition: "before", text: labels.before, imgClass: css.filterItemIconBefore
+					condition: "before",
+					text: this._getLocaleValue("beforeLabel"),
+					imgClass: css.filterItemIconBefore
 				});
 				validConditions.push({
-					condition: "today", text: labels.today, imgClass: css.filterItemIconToday
+					condition: "today",
+					text: this._getLocaleValue("todayLabel"),
+					imgClass: css.filterItemIconToday
 				});
 				validConditions.push({
-					condition: "yesterday", text: labels.yesterday, imgClass: css.filterItemIconYesterday
+					condition: "yesterday",
+					text: this._getLocaleValue("yesterdayLabel"),
+					imgClass: css.filterItemIconYesterday
 				});
 				validConditions.push({
-					condition: "thisMonth", text: labels.thisMonth, imgClass: css.filterItemIconThisMonth
+					condition: "thisMonth",
+					text: this._getLocaleValue("thisMonthLabel"),
+					imgClass: css.filterItemIconThisMonth
 				});
 				validConditions.push({
-					condition: "lastMonth", text: labels.lastMonth, imgClass: css.filterItemIconLastMonth
+					condition: "lastMonth",
+					text: this._getLocaleValue("lastMonthLabel"),
+					imgClass: css.filterItemIconLastMonth
 				});
 				validConditions.push({
-					condition: "nextMonth", text: labels.nextMonth, imgClass: css.filterItemIconNextMonth
+					condition: "nextMonth",
+					text: this._getLocaleValue("nextMonthLabel"),
+					imgClass: css.filterItemIconNextMonth
 				});
 				validConditions.push({
-					condition: "thisYear", text: labels.thisYear, imgClass: css.filterItemIconThisYear
+					condition: "thisYear",
+					text: this._getLocaleValue("thisYearLabel"),
+					imgClass: css.filterItemIconThisYear
 				});
 				validConditions.push({
-					condition: "lastYear", text: labels.lastYear, imgClass: css.filterItemIconLastYear
+					condition: "lastYear",
+					text: this._getLocaleValue("lastYearLabel"),
+					imgClass: css.filterItemIconLastYear
 				});
 				validConditions.push({
-					condition: "nextYear", text: labels.nextYear, imgClass: css.filterItemIconNextYear
+					condition: "nextYear",
+					text: this._getLocaleValue("nextYearLabel"),
+					imgClass: css.filterItemIconNextYear
 				});
 			} else if ( type === "string") { // string
 				validConditions.push({
-					condition: "startsWith", text: labels.startsWith, imgClass: css.filterItemIconStartsWith
+					condition: "startsWith",
+					text: this._getLocaleValue("startsWithLabel"),
+					imgClass: css.filterItemIconStartsWith
 				});
 				validConditions.push({
-					condition: "endsWith", text: labels.endsWith, imgClass: css.filterItemIconEndsWith
+					condition: "endsWith",
+					text: this._getLocaleValue("endsWithLabel"),
+					imgClass: css.filterItemIconEndsWith
 				});
 				validConditions.push({
-					condition: "contains", text: labels.contains, imgClass: css.filterItemIconContains
+					condition: "contains",
+					text: this._getLocaleValue("containsLabel"),
+					imgClass: css.filterItemIconContains
 				});
 				validConditions.push({
 					condition: "doesNotContain",
-					text: labels.doesNotContain,
+					text: this._getLocaleValue("doesNotContainLabel"),
 					imgClass: css.filterItemIconDoesNotContain
 				});
 				validConditions.push({
-					condition: "equals", text: labels.equals, imgClass: css.filterItemIconEquals
+					condition: "equals",
+					text: this._getLocaleValue("equalsLabel"),
+					imgClass: css.filterItemIconEquals
 				});
 				validConditions.push({
-					condition: "doesNotEqual", text: labels.doesNotEqual, imgClass: css.filterItemIconDoesNotEqual
+					condition: "doesNotEqual",
+					text: this._getLocaleValue("doesNotEqualLabel"),
+					imgClass: css.filterItemIconDoesNotEqual
 				});
 			}
 			if (this.options.showEmptyConditions) {
 				validConditions.push({
-					condition: "empty", text: labels.empty, imgClass: css.filterItemIcon
+					condition: "empty",
+					text: this._getLocaleValue("emptyLabel"),
+					imgClass: css.filterItemIcon
 				});
 				validConditions.push({
-					condition: "notEmpty", text: labels.notEmpty, imgClass: css.filterItemIcon
+					condition: "notEmpty",
+					text: this._getLocaleValue("notEmptyLabel"),
+					imgClass: css.filterItemIcon
 				});
 			}
 			if (this.options.showNullConditions) {
 				validConditions.push({
-					condition: "null", text: labels.nullLabel, imgClass: css.filterItemIcon
+					condition: "null", text: this._getLocaleValue("nullLabel"), imgClass: css.filterItemIcon
 				});
 				validConditions.push({
-					condition: "notNull", text: labels.notNull, imgClass: css.filterItemIcon
+					condition: "notNull", text: this._getLocaleValue("notNullLabel"), imgClass: css.filterItemIcon
 				});
 			}
 			for (i = 0; i < cs.length; ++i) {
@@ -4744,7 +4576,7 @@
 				if (custConds.hasOwnProperty(key)) {
 					curCond = custConds[ key ];
 					newCond = {
-						condition: cs.columnKey + "_" + key,	//	Transform custom conditions so the dataSource knows which one to use.
+						condition: cs.columnKey + "_" + key, //	Transform custom conditions so the dataSource knows which one to use.
 						text: curCond.labelText,
 						imgClass: curCond.filterImgIcon
 					};
@@ -4765,7 +4597,7 @@
 					}
 					if (!matchingCondition) {
 						throw new Error($.ig.util.stringFormat(
-							$.ig.GridFiltering.locale.conditionNotValidForColumnType,
+							this._getLocaleValue("conditionNotValidForColumnType"),
 							cs.conditionList[ i ], type));
 					}
 					conditions.push(matchingCondition);
@@ -4775,7 +4607,6 @@
 					conditions.push(validConditions[ i ]);
 				}
 			}
-
 			return conditions;
 		},
 		_renderAdvancedConditionsDropDown: function (conditionListElem, conditions) {
@@ -4790,7 +4621,8 @@
 								"_filterDialogFilterConditionTemplate" ](conditions));
 			} else {
 				for (i = 0; i < conditions.length; i++) {
-					condList += "<option value='" + conditions[ i ].condition + "'>" +
+					condList += "<option data-localeid='" + conditions[ i ].condition + "Label'" +
+								" value='" + conditions[ i ].condition + "'>" +
 								conditions[ i ].text + "</option>";
 				}
 				condList = $(condList);
@@ -4809,13 +4641,10 @@
 				$tr = $target.closest("[data-af-row]");
 			if (!$tr.length) {
 				$target.closest("tr").remove();
-				filterR = this.grid._rootContainer()
-					.find("#" + this.grid.container().attr("id") + "_dialog").find("tr");
+				filterR = this._getFilterDialog().find("tr");
 			} else {
 				$tr.remove();
-				filterR = this.grid._rootContainer()
-					.find("#" + this.grid.container().attr("id") + "_dialog")
-					.find("[data-af-row]");
+				filterR = this._getFilterDialog().find("[data-af-row]");
 			}
 			/* hide the error message if it is shown */
 			if (filterR.length < this.options.filterDialogMaxFilterCount) {
@@ -4824,17 +4653,20 @@
 			}
 		},
 		_renderDropDownToList: function (obj, list, ul) {
-			var i, cond, classes, liHtml = "";
+			var i, cond, classes, liHtml = "", c;
 			/* the template is: "<li class='${itemClass}'><span class='${imgContainerClass}'><span class='${imgClass}'></span></span><span class='${textClass}'> ${text} </span></li>" */
 			for (i = 0; i < list.length; i++) {
 				classes = list[ i ].itemClass !== undefined ?
 					obj.itemClass + " " + list[ i ].itemClass : obj.itemClass;
+				c  = list[ i ].condition;
 				cond = "<li class='" + classes + "' tabindex='" +
 					this.grid.options.tabIndex +
-					"' data-cond='" + (list[ i ].condition === undefined ? "" : list[ i ].condition) +
+					"' data-cond='" + (c || "") +
 					"'><span class='" + obj.imgContainerClass + "'>" +
 					"<span class='" + this.css.filterItemIcon + " " + list[ i ].imgClass + "'></span></span>" +
-					"<span class='" + obj.textClass + "'>" + list[ i ].text + "</span></li>";
+					"<span class='" + obj.textClass + "' " +
+						"data-localeid='" + (c ? (c + "Label") : list[ i ].localeId) + "'>" +
+							list[ i ].text + "</span></li>";
 				liHtml += cond;
 			}
 				ul.append(liHtml);
@@ -4850,7 +4682,10 @@
 			ul = $("<ul></ul>").appendTo(this.grid._rootContainer()).addClass(this.css.filterDropDownList);
 			container = $("<div></div>")
 				.appendTo(this.grid._rootContainer())
-				.attr("id", id)
+				.attr({
+					"id": id,
+					"data-filter-dropdown": true
+				})
 				.addClass(this.css.filterDropDown)
 				.css("overflow", "hidden")
 				.css("position", "absolute")
@@ -4925,8 +4760,7 @@
 			var $target = $(event.currentTarget), id = $target.attr("id"), maxZ,
 				dd, left, top, noCancel = true, button = $target.find("span"), rOffset,
 				block = this.grid._rootContainer().find("#" + this.grid.container().attr("id") + "_block"),
-				dialog = this.grid._rootContainer()
-				.find("#" + this.grid.container().attr("id") + "_dialog");
+				dialog = this._getFilterDialog();
 			/* M.H. 19 Sep 2016 Fix for bug 225655: When renderFilterButton is false clicking on the input element of a boolen column throws an error */
 			if (this._animating && id === this._animatingId || !id) {
 				return;
@@ -5217,12 +5051,12 @@
 			/* M.H. 23 Mar 2015 Fix for bug 190769: Filter condition icon tooltip is misleading */
 			button = this.grid._rootContainer().find("#" + $target.closest("div").attr("id") + "_button");
 			button.attr("title",
-						this.options.tooltipTemplate
-							.replace("${condition}", this.options.labels.noFilter));
+						this._getLocaleValue("tooltipTemplate")
+							.replace("${condition}", this._getLocaleValue("noFilterLabel")));
 			if ($target.attr("data-cond") === "") {
 				button.attr("title",
-						this.options.tooltipTemplate
-							.replace("${condition}", this.options.labels.noFilter));
+						this._getLocaleValue("tooltipTemplate")
+							.replace("${condition}", this._getLocaleValue("noFilterLabel")));
 			}
 			colIndex = this.grid._rootContainer().find("#" + $target.closest("div").attr("id") + "_button")
 							.find("span").data("colIndex");
@@ -5259,7 +5093,7 @@
 				/* reinitialize editor */
 				this._editors[ colIndex ]
 					.element.igGridFilterEditor("option", "placeHolder",
-							this.options.nullTexts[ filterCondition ]);
+							this._getNullTextByCondition(filterCondition));
 			} else if (currentCond === "empty" ||
 						currentCond === "notEmpty" ||
 						currentCond === "null" ||
@@ -5281,7 +5115,7 @@
 					this._editors[ colIndex ]
 						.element
 						.igGridFilterEditor("option", "placeHolder",
-							this.options.nullTexts[ this._getDefaultCondition(type) ]);
+							this._getNullTextByCondition(this._getDefaultCondition(type)));
 					/*}*/
 				}
 				/* M.H. 11 Mar 2013 Fix for bug #134207: null condition label is misleading after clearing a Null filter */
@@ -5291,7 +5125,7 @@
 					this._editors[ colIndex ]
 						.element
 						.igGridFilterEditor("option", "placeHolder",
-							this.options.nullTexts[ this._getDefaultCondition(type) ]);
+							this._getNullTextByCondition(this._getDefaultCondition(type)));
 				}
 			}
 
@@ -5476,7 +5310,7 @@
 				}
 				this._updateTooltips(this._currentAdvancedExpressions || []);
 			} else {
-				throw new Error($.ig.GridFiltering.locale.virtualizationSimpleFilteringNotAllowed);
+				throw new Error(this._getLocaleValue("virtualizationSimpleFilteringNotAllowed"));
 			}
 		},
 		_headerInit: function (owner, args) {
@@ -5521,13 +5355,6 @@
 				this.grid.dataSource.settings.filtering.filterExprUrlKey = this.options.filterExprUrlKey;
 			}
 			this.grid.dataSource.settings.filtering.caseSensitive = this.options.caseSensitive;
-
-			if (this._headerCellRenderedHandler !== null && this._headerCellRenderedHandler !== undefined) {
-				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
-			}
-			this._headerCellRenderedHandler = $.proxy(this._headerCellRendered, this);
-			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
-
 			if (this._headerRenderedHandler !== null && this._headerRenderedHandler !== undefined) {
 				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
 			}
@@ -5576,11 +5403,11 @@
 			} else if (this.options.mode === "simple" &&
 						(this.grid.options.virtualization === true ||
 						this.grid.options.columnVirtualization === true)) {
-				throw new Error($.ig.GridFiltering.locale.virtualizationSimpleFilteringNotAllowed);
+				throw new Error(this._getLocaleValue("virtualizationSimpleFilteringNotAllowed"));
 			}
 			/* MultiRowLayout is supported ONLY when mode is advanced */
 			if (this.grid._rlp && (this.options.mode === "simple" || !this.options.mode)) {
-				throw new Error($.ig.GridFiltering.locale.multiRowLayoutSimpleFilteringNotAllowed);
+				throw new Error(this._getLocaleValue("multiRowLayoutSimpleFilteringNotAllowed"));
 			}
 			if (this._headerInitHandler !== null && this._headerInitHandler !== undefined) {
 				this.grid.element.unbind("iggridheaderextracellsmodified", this._headerInitHandler);
@@ -5595,7 +5422,7 @@
 			if (this.grid.element.igGridFeatureChooser !== undefined) {
 				this.grid.element.igGridFeatureChooser();
 			} else {
-				throw new Error($.ig.GridFiltering.locale.featureChooserNotReferenced);
+				throw new Error(this._getLocaleValue("featureChooserNotReferenced"));
 			}
 			this._assignTemplates();
 			/* if persistance is enabled we need to set filtering expressions, default filtering expressions to datasource

@@ -10,6 +10,7 @@
  *	jquery.ui.core.js
  *	jquery.ui.widget.js
  *	infragistics.util.js
+ *	infragistics.ui.widget.js
  *	infragistics.dataSource.js
  *	infragistics.ui.grid.framework.js
  *	infragistics.ui.shared.js
@@ -36,7 +37,7 @@
 (function ($) {
 	var _aNull = function (val) { return val === null || val === undefined; };
 
-	$.widget("ui.igGridColumnFixing", {
+	$.widget("ui.igGridColumnFixing", $.ui.igWidget, {
 		/* parentWidgetName="igGrid"*/
 		/*
 		igGridColumnFixing widget
@@ -44,6 +45,7 @@
 		*/
 		/* property showing whether it should be rendered in feature chooser */
 		renderInFeatureChooser: true,
+		localeWidgetName: "ColumnFixing",
 		events: {
 			/* cancel="true" Event which is fired when column fixing operation is initiated.
 			eventArgument="evt" argType="event" jQuery event object.
@@ -244,53 +246,7 @@
 			/* Classes applied in unfixed table when fixing direction is right */
 			unfixedTableRight: "ui-iggrid-unfixed-table-right"
 		},
-		internalErrors: {
-			none: $.ig.ColumnFixing.locale.internalErrors.none,
-			notValidIdentifier: $.ig.ColumnFixing.locale.internalErrors.notValidIdentifier,
-			fixingRefused: $.ig.ColumnFixing.locale.internalErrors.fixingRefused,
-			fixingRefusedMinVisibleAreaWidth:
-				$.ig.ColumnFixing.locale.internalErrors.fixingRefusedMinVisibleAreaWidth,
-			alreadyHidden: $.ig.ColumnFixing.locale.internalErrors.alreadyHidden,
-			alreadyUnfixed: $.ig.ColumnFixing.locale.internalErrors.alreadyUnfixed,
-			alreadyFixed: $.ig.ColumnFixing.locale.internalErrors.alreadyFixed,
-			unfixingRefused: $.ig.ColumnFixing.locale.internalErrors.unfixingRefused,
-			targetNotFound: $.ig.ColumnFixing.locale.internalErrors.targetNotFound
-		},
 		options: {
-			/* type="string" Specifies the tooltip text on the column fixing header icon when column is not fixed.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnFixing",
-							headerFixButtonText: "Click to fix this column"
-						}
-					]
-				});
-
-				//Get
-				var headerFixButtonText = $(".selector").%%WidgetName%%("option", "headerFixButtonText");
-			```
-			*/
-			headerFixButtonText: $.ig.ColumnFixing.locale.headerFixButtonText,
-			/* type="string" Specifies the tooltip text on the column fixing header icon when column is fixed.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnFixing",
-							headerUnfixButtonText: "Click to unfix this column"
-						}
-					]
-				});
-
-				//Get
-				var headerUnfixButtonText = $(".selector").%%WidgetName%%("option", "headerUnfixButtonText");
-			```
-			*/
-			headerUnfixButtonText: $.ig.ColumnFixing.locale.headerUnfixButtonText,
 			/* type="bool" Specifies whether to show the column fixing buttons in header cells/feature chooser.
 			```
 				//Initialize
@@ -479,40 +435,6 @@
 					isFixed: false
 				}
 			],
-			/* type="string" Text of the feature chooser button for fixing a currently unfixed column.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnFixing",
-							featureChooserTextFixedColumn: "Fix column"
-						}
-					]
-				});
-
-				//Get
-				var featureChooserTextFixedColumn = $(".selector").%%WidgetName%%("option", "featureChooserTextFixedColumn");
-			```
-			*/
-			featureChooserTextFixedColumn: $.ig.ColumnFixing.locale.featureChooserTextFixedColumn,
-			/* type="string" Text of the feature chooser button for unfixing a currently fixed column.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features : [
-						{
-							name : "ColumnFixing",
-							featureChooserTextUnfixedColumn: "Unfix column"
-						}
-					]
-				});
-
-				//Get
-				var featureChooserTextUnfixedColumn = $(".selector").%%WidgetName%%("option", "featureChooserTextUnfixedColumn");
-			```
-			*/
-			featureChooserTextUnfixedColumn: $.ig.ColumnFixing.locale.featureChooserTextUnfixedColumn,
 			/* type="string|number" Minimal visible area in pixels for the unfixed columns. If the end user tries to fix a column(or columns), which causes the width of the fixed columns to grow such that the width of visible area of unfixed columns is less than this option then fixing will be canceled. Check [this topic](http://www.igniteui.com/help/iggrid-columnfixing-configuring#non-fixable-min-width) out for more information.
 			```
 				//Initialize
@@ -560,7 +482,6 @@
 			this._tds = {};
 			this._containers = {};
 			this._colgroups = {};
-			this._isInitFC = false;
 			this._isFunctionsOverriden = false;
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
@@ -612,7 +533,7 @@
 				verticalSrollContainer;
 			isGroupHeader = this.isGroupHeader(colIdentifier);
 			res = {
-				error: this.internalErrors.none,
+				error: this._getLocaleValue("noneError"),
 				result: true,
 				col: null,
 				isGroupHeader: isGroupHeader
@@ -623,7 +544,7 @@
 				res.col = col;
 				if (!col) {
 					res.result = false;
-					res.error = this.internalErrors.notValidIdentifier;
+					res.error = this._getLocaleValue("notValidIdentifierError");
 					return res;
 				}
 				res.col = col;
@@ -636,7 +557,7 @@
 				mch = grid._getMultiHeaderColumnById(colIdentifier);
 				if (!mch) {
 					res.result = false;
-					res.error = this.internalErrors.notValidIdentifier;
+					res.error = this._getLocaleValue("notValidIdentifierError");
 					return res;
 				}
 				res.col = mch;
@@ -788,11 +709,25 @@
 			col = this.grid._visibleColumns(isFixed)[ index ];
 			return col ? col.key : undefined;
 		},
+		changeLocale: function () {
+			var fc = this.grid.element.data("igGridFeatureChooser"),
+				$container = this.grid.container(), self = this;
+			if (fc && this.renderInFeatureChooser) {
+				fc._removeFeature("ColumnFixing");
+			}
+			this._initFC();
+			$container
+				.find("th")
+				.find("[data-fixed]")
+				.each(function () {
+					self._changeLocaleForElement($(this));
+				});
+		},
 		_setOption: function (key, value) {
 			if (value === this.options[ key ]) {
 				return;
 			}
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._superApply(arguments);
 			if (key === "minimalVisibleAreaWidth") {
 				this.grid._visibleAreaWidth(value);
 			}
@@ -815,7 +750,7 @@
 					fcw = grid.fixedBodyContainer().outerWidth();
 				}
 				if (w - fcw < parseInt(this.options.minimalVisibleAreaWidth, 10)) {
-					throw new Error($.ig.ColumnFixing.locale.setOptionGridWidthException);
+					throw new Error(this._getLocaleValue("setOptionGridWidthException"));
 				}
 			}
 		},
@@ -858,7 +793,7 @@
 			});
 			if (noCancel) {
 				res = this.fixColumn(colKey, target, after);
-				if (res.error === this.internalErrors.fixingRefused || res.result === false) {
+				if (res.error === this._getLocaleValue("fixingRefusedError") || res.result === false) {
 					this._trigger(this.events.columnFixingRefused, null, {
 						"columnIdentifier": colKey,
 						"isGroupHeader": isGroupHeader,
@@ -1298,13 +1233,13 @@
 			/* check if column is not fixed(e.g. called from API) */
 			if (!!colObj.col.fixed === false) {
 				colObj.result = false;
-				colObj.error = this.internalErrors.alreadyUnfixed;
+				colObj.error = this._getLocaleValue("alreadyUnfixedError");
 				return colObj;
 			}
 			/* try to unfix hidden column */
 			if (colObj.col.hidden) {
 				colObj.result = false;
-				colObj.error = this.internalErrors.alreadyHidden;
+				colObj.error = this._getLocaleValue("alreadyHiddenError");
 				return colObj;
 			}
 			/* it should not be allowed to UNfix a column when target key is not properly specified - there isn't a column with such key OR this column is already fixed */
@@ -1313,12 +1248,12 @@
 				tCol = grid.columnByKey(target);
 				if (!tCol) {
 					colObj.result = false;
-					colObj.error = this.internalErrors.targetNotFound.replace("{key}", target);
+					colObj.error = this._getLocaleValue("targetNotFoundError").replace("{key}", target);
 					return colObj;
 				}
 				if (tCol.fixed) {
 					colObj.result = false;
-					colObj.error = this.internalErrors.unfixingRefused;
+					colObj.error = this._getLocaleValue("unfixingRefusedError");
 					return colObj;
 				}
 			}
@@ -1328,7 +1263,7 @@
 				mchLevel = $th.closest("tr").attr("data-mch-level");
 				if (mchLevel && parseInt(mchLevel, 10) !== grid._maxLevel) {
 					colObj.result = false;
-					colObj.error = this.internalErrors.ActionNotAllowedForChildHeaderColumn;
+					colObj.error = this._getLocaleValue("ActionNotAllowedForChildHeaderColumnError");
 					return colObj;
 				}
 			}
@@ -1336,7 +1271,7 @@
 			/* in case there is only 1 visible column in fixed area and we try to unfix */
 			if (!this.checkUnfixingAllowed(colObj.children)) {
 				colObj.result = false;
-				colObj.error = this.internalErrors.unfixingRefused;
+				colObj.error = this._getLocaleValue("unfixingRefusedError");
 				return colObj;
 			}
 			return colObj;
@@ -1346,13 +1281,13 @@
 			var grid = this.grid, gridWidth, mchLevel, widthFixedCntr, $th, colWidth, tCol, vScrlBarW;
 			if (colObj.col.fixed) {
 				colObj.result = false;
-				colObj.error = this.internalErrors.alreadyFixed;
+				colObj.error = this._getLocaleValue("alreadyFixedError");
 				return colObj;
 			}
 			if (colObj.col.hidden ||
 				(!grid._initialized && $.inArray(colObj.col, grid._initialHiddenColumns) > -1)) {// in case when there are initially fixed columns AND initially hidden columns
 				colObj.result = false;
-				colObj.error = this.internalErrors.alreadyHidden;
+				colObj.error = this._getLocaleValue("alreadyHiddenError");
 				return colObj;
 			}
 			/* it should not be allowed to fix a column when target(column key) is not properly specified - if there isn't a column with target key OR this column is not fixed */
@@ -1362,12 +1297,12 @@
 					this.grid._getMultiHeaderColumnById(target);
 				if (!tCol) {
 					colObj.result = false;
-					colObj.error = this.internalErrors.targetNotFound.replace("{key}", target);
+					colObj.error = this._getLocaleValue("targetNotFoundError").replace("{key}", target);
 					return colObj;
 				}
 				if (!tCol.fixed) {
 					colObj.result = false;
-					colObj.error = this.internalErrors.fixingRefused;
+					colObj.error = this._getLocaleValue("fixingRefusedError");
 					return colObj;
 				}
 			}
@@ -1377,14 +1312,14 @@
 				mchLevel = $th.closest("tr").attr("data-mch-level");
 				if (mchLevel && parseInt(mchLevel, 10) !== grid._maxLevel) {
 					colObj.result = false;
-					colObj.error = this.internalErrors.ActionNotAllowedForChildHeaderColumn;
+					colObj.error = this._getLocaleValue("ActionNotAllowedForChildHeaderColumnError");
 					return colObj;
 				}
 			}
 			/* it should not be allowed fixing when there is only one visible column in fixed area and we try to fix this column */
 			if (!this.checkFixingAllowed(colObj.children, colObj.isGroupHeader)) {
 				colObj.result = false;
-				colObj.error = this.internalErrors.fixingRefused;
+				colObj.error = this._getLocaleValue("fixingRefusedError");
 				return colObj;
 			}
 			/* if last column has automatically increased width (because 1 or more of the last columns are hidden) then fixing it
@@ -1410,7 +1345,7 @@
 			if (colWidth + widthFixedCntr + vScrlBarW >=
 					gridWidth - parseInt(this.options.minimalVisibleAreaWidth, 10)) {
 				colObj.result = false;
-				colObj.error = this.internalErrors.fixingRefusedMinVisibleAreaWidth;
+				colObj.error = this._getLocaleValue("fixingRefusedMinVisibleAreaWidthError");
 				return colObj;
 			}
 			return colObj;
@@ -1525,7 +1460,7 @@
 			/* result object - having properties like result - boolean; col - col object, error. Used also in client side event columnFixingRefused */
 			isGroupHeader = this.isGroupHeader(colIdentifier);
 			res = {
-				error: this.internalErrors.none,
+				error: this._getLocaleValue("noneError"),
 				result: true,
 				col: null,
 				isInit: isInit,
@@ -1537,7 +1472,7 @@
 				res.col = col;
 				if (!col) {
 					res.result = false;
-					res.error = this.internalErrors.notValidIdentifier;
+					res.error = this._getLocaleValue("notValidIdentifierError");
 					return res;
 				}
 				res.col = col;
@@ -1552,7 +1487,7 @@
 				mch = this.grid._getMultiHeaderColumnById(colIdentifier);
 				if (!mch) {
 					res.result = false;
-					res.error = this.internalErrors.notValidIdentifier;
+					res.error = this._getLocaleValue("notValidIdentifierError");
 					return res;
 				}
 				res.col = mch;
@@ -2841,7 +2776,7 @@
 				self = this,
 				cols = grid.options.columns,
 				colsLength = cols.length;
-
+			this._initFC();
 			if (grid._isMultiColumnGrid) {
 				ths = grid.headersTable()
 					.children("thead")
@@ -3024,20 +2959,25 @@
 		},
 		_changeStyleHeaderButton: function (columnKey, isFixed) {
 			var css = this.css, fc,
-				attrVal = "true", title = this.options.headerFixButtonText,
+				attrVal = "true", titleOption = "headerFixButtonText",
 				$button = this.grid.container().find("#" + this._id("header_cell", "fixing", columnKey)),
 				$span;
 			$span = $button.find("span");
 			if (isFixed) {
 				$span.removeClass(css.headerButtonIcon);
 				$span.addClass(css.headerButtonUnfixIcon);
-				title = this.options.headerUnfixButtonText;
+				titleOption = "headerUnfixButtonText";
 			} else {
 				attrVal = "false";
 				$span.removeClass(css.headerButtonUnfixIcon);
 				$span.addClass(css.headerButtonIcon);
 			}
-			$button.attr("data-fixed", attrVal).attr("title", title);
+			$button.attr({
+				"title": this._getLocaleValue(titleOption),
+				"data-localeid": titleOption,
+				"data-localeattr": "title",
+				"data-fixed": attrVal
+			});
 			/* M.H. 8 Jan 2014 Fix for bug #161032: The fixing icon in the feature chooser does not change when you fix a column with API method. */
 			fc = this.grid.element.data("igGridFeatureChooser");
 			if (fc) {
@@ -3115,7 +3055,7 @@
 				res = this.fixColumn(columnKeys[ j ]);
 				if (!res.result) {
 					throw new Error(
-						$.ig.util.stringFormat($.ig.ColumnFixing.locale.initialFixingNotApplied,
+						$.ig.util.stringFormat(this._getLocaleValue("initialFixingNotApplied"),
 							columnKeys[ j ], res.error));
 				}
 			}
@@ -3126,9 +3066,6 @@
 		_detachEvents: function () {
 			if (this._headerRenderedHandler) {
 				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
-			}
-			if (this._headerCellRenderedHandler) {
-				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
 			}
 			if (this._headerRenderingHandler) {
 				this.grid.element.unbind("iggridheaderrendering", this._headerRenderingHandler);
@@ -3216,17 +3153,6 @@
 			this._unregisterSetOptionCallback();
 			$.Widget.prototype.destroy.call(this);
 			return this;
-		},
-		_headerCellRendered: function (event, ui) {
-			/* check for which cells should be rendered in feature chooser
-			*/
-			/*prevent handling of other grids' events in the case of hierarchical grid */
-			if (ui.owner.element.attr("id") !== this.grid.element.attr("id")) {
-				return;
-			}
-			if (this._isInitFC !== true) {
-				this._initFC();
-			}
 		},
 		_setFixedBodyCntnrHeight: function (scrollContainer, fixedBodyContainer) {
 			if (!this._containers || !this._containers.body) {
@@ -3322,32 +3248,27 @@
 			if (this.grid._hscrollbar().is(":visible")) {
 				scrollContainerHeight += this.grid._hscrollbar().outerHeight();
 			}
-				/*if ($fixedBodyContainer.outerHeight() !== parseInt(scrollContainerHeight)) { */
-				/* M.H. 21 May 2013 Fix for bug #141227: Scrollbar is in wrong place when Grid's height set to 100%. */
-				$fixedBodyContainer.height(scrollContainerHeight);
-				diff = Math.abs(pc - this.grid.container().height());
-				$fixedBodyContainer.height(scrollContainerHeight - diff);
-				/* M.H. 23 Aug 2013 Fix for bug #147490: The "Search Result" span is relocated when column is fixed and you filter the grid in Chrome. */
-				/*this._fixResultContainer(); */
-				},
-			_initFC: function () {
-				/* instantiate feature chooser */
-				/* check whether feature chooser is defined */
-				var i, fc,
-					isMCH = this.grid._isMultiColumnGrid,
-					o = this.options,
-					cols = this.grid.options.columns,
-					colsLength = cols.length,
-					cs,
-					columnKey;
-
-			this._isInitFC = true;
-				/* instantiate igGridFeatureChooser = if it is defined */
-				fc = this.grid.element.data("igGridFeatureChooser");
-				/* M.H. 30 Mar 2015 Fix for bug 186411: Fix button should not be shown in the feature chooser when showFixButtons is false */
-				if (fc !== null && fc !== undefined &&
-					this.renderInFeatureChooser && o.showFixButtons) {
-					if (isMCH) {
+			/*if ($fixedBodyContainer.outerHeight() !== parseInt(scrollContainerHeight)) { */
+			/* M.H. 21 May 2013 Fix for bug #141227: Scrollbar is in wrong place when Grid's height set to 100%. */
+			$fixedBodyContainer.height(scrollContainerHeight);
+			diff = Math.abs(pc - this.grid.container().height());
+			$fixedBodyContainer.height(scrollContainerHeight - diff);
+			/* M.H. 23 Aug 2013 Fix for bug #147490: The "Search Result" span is relocated when column is fixed and you filter the grid in Chrome. */
+			/*this._fixResultContainer(); */
+		},
+		_initFC: function () {
+			/* instantiate feature chooser */
+			/* check whether feature chooser is defined */
+			var i, fc, isMCH = this.grid._isMultiColumnGrid,
+				o = this.options,
+				cols = this.grid.options.columns,
+				colsLength = cols.length, cs, columnKey;
+			/* instantiate igGridFeatureChooser = if it is defined */
+			fc = this.grid.element.data("igGridFeatureChooser");
+			/* M.H. 30 Mar 2015 Fix for bug 186411: Fix button should not be shown in the feature chooser when showFixButtons is false */
+			if (fc !== null && fc !== undefined &&
+				this.renderInFeatureChooser && o.showFixButtons) {
+				if (isMCH) {
 					cols = this.grid._oldCols;
 					colsLength = cols.length;
 				}
@@ -3357,37 +3278,37 @@
 					/* M.H. 11 Jun 2013 Fix for bug #144394: When filtering is enabled the fixing icon is rendered next to feature chooser. */
 					if (isMCH && cols[ i ].level !== 0) {
 						continue;
-				}
+					}
 					cs = this._getColumnSettingByKey(columnKey, i);
 					if (cs && cs.allowFixing === false) {
 						continue;
-				}
+					}
 					if (fc._shouldRenderInFeatureChooser(columnKey) === true) {
 						fc._renderInFeatureChooser(columnKey,
 							{
-									name: "ColumnFixing",
-									text: o.featureChooserTextUnfixedColumn,
-									textHide: o.featureChooserTextFixedColumn,
-									iconClass: this.css.featureChooserIconClassFixed,
-									iconClassOff: this.css.featureChooserIconClassUnfixed,
+								name: "ColumnFixing",
+								text: this._getLocaleValue("featureChooserTextUnfixedColumn"),
+								textHide: this._getLocaleValue("featureChooserTextFixedColumn"),
+								iconClass: this.css.featureChooserIconClassFixed,
+								iconClassOff: this.css.featureChooserIconClassUnfixed,
 								/*secondaryIconClass: this.css.featureChooserIconClassUnfixed, */
 								/* M.H. 10 Jun 2013 Fix for bug #140584: When the column is initially fixed column the text in the feature chooser is not correct. */
-									isSelected: (cs && cs.isFixed === true),
-									method: $.proxy(this._togglefromfc, this),
-									updateOnClickAll: false,
+								isSelected: (cs && cs.isFixed === true),
+								method: $.proxy(this._togglefromfc, this),
+								updateOnClickAll: false,
 								order: 3, // order in group
-									groupName: "toggle",
+								groupName: "toggle",
 								groupOrder: 1,
-									type: "toggle",
-									state: "hide"
-						}
-							);
+								type: "toggle",
+								state: "hide"
+							}
+						);
 						/*fc._setSelectedState('Summaries', columnKey, false, false); */
 						this._fcData[ columnKey ] = true;
-				}
+					}
 				}
 			}
-			},
+		},
 			_togglefromfc: function (event, columnKey) {
 				var i, cols = this.grid.options.columns, colsLength = cols.length, col, ret;
 
@@ -3740,7 +3661,7 @@ if (grid._isMultiColumnGrid) {
 			_checkGridSupportedFeatures: function () {
 				/* Throw an exception for unsupported integration scenarios */
 				if (this.grid.options._isHierarchicalGrid) {
-					throw new Error($.ig.ColumnFixing.locale.hierarchicalGridNotSupported);
+					throw new Error(this._getLocaleValue("hierarchicalGridNotSupported"));
 			}
 			var i, featureName,
 				gridOptions = this.grid.options, cols = gridOptions.columns,
@@ -3748,45 +3669,41 @@ if (grid._isMultiColumnGrid) {
 				features = gridOptions.features, featuresLength = features.length;
 				/* M.H. 13 Apr 2016 Fix for bug 217845: It should be thrown exception when ColumnFixing is enabled and width of the grid is not set */
 				if (gridOptions.width === null || gridOptions.width === "") {
-					throw new Error($.ig.ColumnFixing.locale.noGridWidthNotSupported);
+					throw new Error(this._getLocaleValue("noGridWidthNotSupported"));
 			}
 				/* M.H. 3 Dec 2014 Fix for bug #185566: ColumnFixing should throw a JavaScript exception that it doesn't support igGrid.width set in % */
 				/* if defaultColumnWidth is set we should not check for each of the column widths */
 				if (dW) {
 					if ($.type(dW) === "string" && dW.indexOf("%") > 0) {
-						throw new Error($.ig.ColumnFixing.locale.defaultColumnWidthInPercentageNotSupported);
+						throw new Error(this._getLocaleValue("defaultColumnWidthInPercentageNotSupported"));
 					}
 				}
 				$.each(cols, function (ind, col) {
 					var w = col.width;
 					if ((!w && !dW) || ($.type(w) === "string" && w.indexOf("%") > 0)) {
 						throw new Error(
-							$.ig.ColumnFixing.locale.columnsWidthShouldBeSetInPixels.replace("{key}",
+							this._getLocaleValue("columnsWidthShouldBeSetInPixels").replace("{key}",
 							col.key));
 					}
 				});
 				/*M.K. 1/9/2015 187174: Errors should be thrown when the grid is initialized with unsupported configurations */
 				$.each(cols, function (ind, col) {
 					if (col.unbound) {
-					throw new Error($.ig.ColumnFixing.locale.unboundColumnsNotSupported);
+					throw new Error(this._getLocaleValue("unboundColumnsNotSupported"));
 				}
 			});
 				/* M.H. 8 Dec 2014 Fix for bug #186237: Row virtualization is not working with Column Fixing */
 				if (gridOptions.columnVirtualization === true) {
-					throw new Error($.ig.ColumnFixing.locale.columnVirtualizationNotSupported);
+					throw new Error(this._getLocaleValue("columnVirtualizationNotSupported"));
 			}
 				/* M.H. 29 Feb 2016 Fix for bug 214757: fixColumn/unfixColumn API should throw an error if the target column key is not in the same area where the specified column should go */
 				if (gridOptions.width === null || gridOptions.width === "") {
-					throw new Error($.ig.ColumnFixing.locale.noGridWidthNotSupported);
+					throw new Error(this._getLocaleValue("noGridWidthNotSupported"));
 			}
-				/*
-				if ($.type(gridOptions.height) === "string" && gridOptions.height.indexOf("%") > 0) {
-					throw new Error($.ig.ColumnFixing.locale.gridHeightInPercentageNotSupported);
-				}*/
-				/* when option virtualization is TRUE and virtualization mode is 'continuous' then it is assumed that there is ONLY rowVirtualization enabled */
-				if (gridOptions.virtualization &&
-					gridOptions.virtualizationMode !== "continuous") {
-					throw new Error($.ig.ColumnFixing.locale.virtualizationNotSupported);
+			/* when option virtualization is TRUE and virtualization mode is 'continuous' then it is assumed that there is ONLY rowVirtualization enabled */
+			if (gridOptions.virtualization &&
+				gridOptions.virtualizationMode !== "continuous") {
+				throw new Error(this._getLocaleValue("virtualizationNotSupported"));
 			}
 				/* There is only one feature defined - ColumnFixing - in the features collection */
 				if (featuresLength === 1) {
@@ -3800,11 +3717,9 @@ if (grid._isMultiColumnGrid) {
 			featureName = featureName.toLowerCase();
 			switch (featureName) {
 					case "groupby":
-						throw new Error($.ig.ColumnFixing.locale.groupByNotSupported);
-						/*case "columnmoving": */
-						/*	throw new Error($.ig.ColumnFixing.locale.columnMovingNotSupported); */
+						throw new Error(this._getLocaleValue("groupByNotSupported"));
 					case "responsive":
-						throw new Error($.ig.ColumnFixing.locale.responsiveNotSupported);
+						throw new Error(this._getLocaleValue("responsiveNotSupported"));
 			}
 			}
 			},
@@ -4032,10 +3947,10 @@ if (grid._isMultiColumnGrid) {
 					cvirt = this._isContinuousVirtualization();
 				if (!grid.hasFixedColumns() || !this.options.syncRowHeights) {
 					return;
-			}
-			$fixedTable = this._containers.body.fixedTable;
-			$unfixedTable = this._containers.body.unfixedTable;
-			h = $unfixedTable[ 0 ].style.height;
+				}
+				$fixedTable = this._containers.body.fixedTable;
+				$unfixedTable = this._containers.body.unfixedTable;
+				h = $unfixedTable[ 0 ].style.height;
 				/* M.H. 29 Sep 2014 Fix for bug #179959: When there is a fixed column, fixed virtualization is enabled and rows have different heights scrolling the grid changes the height of the scroll container. */
 					$fixedTable.height("");
 					$unfixedTable.height("");
@@ -4047,41 +3962,40 @@ if (grid._isMultiColumnGrid) {
 					fc.scrollTop(ufc.scrollTop());
 					}
 					return;
-			}
-			fnRemoveHeigths = function ($rows) {
-				var i, len = $rows.length;
-				for (i = 0; i < len; i++) {
-					$rows[ i ].style.height = "";
-			}
-			};
-			$ufRows = $unfixedTable.children("tbody").children("tr");
-			$fRows = $fixedTable.children("tbody").children("tr");
-			this._removeRowsHeights($ufRows);
-			this._removeRowsHeights($fRows);
-			this.syncRowsHeights($ufRows, $fRows);
+				}
+				fnRemoveHeigths = function ($rows) {
+					var i, len = $rows.length;
+					for (i = 0; i < len; i++) {
+						$rows[ i ].style.height = "";
+				}
+				};
+				$ufRows = $unfixedTable.children("tbody").children("tr");
+				$fRows = $fixedTable.children("tbody").children("tr");
+				this._removeRowsHeights($ufRows);
+				this._removeRowsHeights($fRows);
+				this.syncRowsHeights($ufRows, $fRows);
 				/* M.H. 29 Sep 2014 Fix for bug #179959: When there is a fixed column, fixed virtualization is enabled and rows have different heights scrolling the grid changes the height of the scroll container. */
-					$fixedTable.height(h);
-					$unfixedTable.height(h);
-
-},
+				$fixedTable.height(h);
+				$unfixedTable.height(h);
+			},
 			_setFixingStateByCol: function (col, isFixed) {
 				var i, len;
 				col.fixed = isFixed;
 				if (col.group) { // group header
 					len = col.group.length;
 					for (i = 0; i < len; i++) {
-					this._setFixingStateByCol(col.group[ i ], isFixed);
+						this._setFixingStateByCol(col.group[ i ], isFixed);
+					}
 				}
-			}
 			},
 			_unregisterSetOptionCallback: function () {
 				var callbacks = this.grid._setOptionCallbacks, i, len = callbacks.length;
 				for (i = 0; i < len; i++) {
 					if (callbacks[ i ].type === "ColumnFixing") {
-					$.ig.removeFromArray(callbacks, i);
+						$.ig.removeFromArray(callbacks, i);
 						break;
+					}
 				}
-			}
 			},
 			_registerSetOptionCallback: function () {
 				var callbacks = this.grid._setOptionCallbacks, i, len = callbacks.length;
@@ -4153,8 +4067,6 @@ if (grid._isMultiColumnGrid) {
 
 				/* M.H. 28 May 2014 Fix for bug #172200: Memory leak when using the features of the grid */
 				this._detachEvents();
-				this._headerCellRenderedHandler = $.proxy(this._headerCellRendered, this);
-				this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
 				this._headerRenderedHandler = $.proxy(this._headerRendered, this);
 				this.grid.element.bind("iggridheaderrendered", this._headerRenderedHandler);
 				this._headerRenderingHandler = $.proxy(this._headerRendering, this);
@@ -4164,7 +4076,7 @@ if (grid._isMultiColumnGrid) {
 				if (this._isVirtualGrid() && this.options.syncRowHeights) {
 					this._virtualrecordsrenderHandler = $.proxy(this._virtualrecordsrender, this);
 					this.grid.element.bind("iggridvirtualrecordsrender", this._virtualrecordsrenderHandler);
-			}
+				}
 				/* we should re-render main fixed container when grid changes its height */
 				/*if (this.grid.options.height !== null) { */
 				this._gridContainerHeightHandler = $.proxy(this._heightChanged, this);

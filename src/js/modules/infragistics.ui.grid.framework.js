@@ -10,6 +10,7 @@
 *	jquery.ui.core.js
 *	jquery.ui.widget.js
 *	infragistics.dataSource.js
+*	infragistics.ui.widget.js
 *	infragistics.ui.shared.js
 *	infragistics.templating.js
 *	infragistics.util.js
@@ -43,7 +44,7 @@
 		and includes support for paging, sorting, filtering and selection (both local and remote)
 		the widget can be bound to various types of data sources such as JSON, XML, Remote WCF/REST services, etc.
 	*/
-	$.widget("ui.igGrid", {
+	$.widget("ui.igGrid", $.ui.igWidget, {
 		css: {
 			/* classes applied to the top container element */
 			"baseClass": "ui-widget ui-helper-clearfix ui-corner-all",
@@ -2164,6 +2165,21 @@
 				fHeader.hide();
 			}
 		},
+		_changeLanguage: function (language) {
+			var i, f, features = this.options.features, featureInstance;
+			this.options.language = language;
+			for (i = 0; i < features.length; i++) {
+				f = this.options.features[ i ];
+				if (f && f.name) {
+					featureInstance = this.element.data( "igGrid" + f.name );
+					if (featureInstance) {
+						featureInstance._setOptions({
+							"language": language
+						});
+					}
+				}
+			}
+		},
 		_setOption: function (key, value) {
 			var isScrolling, caption, tmp, cval, t = $.type(value);
 			/* handle new settings and update options hash */
@@ -2187,7 +2203,11 @@
 				/* Value should be extended before $.Widget.prototype._setOption.apply(this, arguments); */
 				value = $.extend(this.options.scrollSettings, value);
 			}
-			$.Widget.prototype._setOption.apply(this, arguments);
+			if (key === "language") {
+				this._changeLanguage(value);
+				return this;
+			}
+			this._super(key, value);
 			/* options that are supported:
 			width, height, defaultColumnWidth, dataSource, showHeader, showFooter, header caption, scrollSettings
 			start by throwing an error for all option changes that aren"t supported after the widget has been created */
@@ -2197,16 +2217,16 @@
 				key === "columnVirtualization" ||
 				key === "fixedHeaders" ||
 				key === "scrollbars") {
-				throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 			}
 			this._execSetOptionCallbacks(key, value);
 			if (key === "width") {
 				if (isScrolling === true) {
 					if (typeof cval === "string" && cval.indexOf("%") !== -1 && this._gridHasWidthInPixels()) {
-						throw new Error($.ig.Grid.locale.widthChangeFromPercentagesToPixelsNotSupported);
+						throw new Error(this._getLocaleValue("widthChangeFromPercentagesToPixelsNotSupported"));
 					} else if (!(typeof cval === "string" && cval.indexOf("%") !== -1) &&
 															this._gridHasWidthInPercent()) {
-						throw new Error($.ig.Grid.locale.widthChangeFromPixelsToPercentagesNotSupported);
+						throw new Error(this._getLocaleValue("widthChangeFromPixelsToPercentagesNotSupported"));
 					}
 					this._setGridWidth(value);
 					/* M.H. 7 Jun 2016 Fix for bug 220337: Resizing grid in pixels causes white line to appear in the unfixed area when fixing direction is right and virtualization is enabled */
@@ -2225,7 +2245,8 @@
 						this.scrollContainer().data("igScroll")._onElementMutation([{ attributeName: "style" }]);
 					}
 				} else {
-					throw new Error($.ig.Grid.locale.optionChangeNotScrollingGrid.replace("{optionName}", key));
+					throw new Error(this._getLocaleValue("optionChangeNotScrollingGrid")
+										.replace("{optionName}", key));
 				}
 			} else if (key === "height") {
 				// depends if the grid is scrolling or not
@@ -2273,18 +2294,9 @@
 						}
 					}
 					this._fireInternalEvent("_heightChanged");
-					/*
-					children = this.container().children();
-					height = 0;
-					for (i = 0; i < children.length; i++) {
-						if (!$(children[i]).attr('id').endsWith('_scroll') && $(children[i]).is(':visible')) {
-							height += $(children[i]).outerHeight();
-						}
-					}
-					*/
-					/* $('#' + this.element[0].id + '_scroll').height(this.container().height() - height); */
 				} else {
-					throw new Error($.ig.Grid.locale.optionChangeNotScrollingGrid.replace("{optionName}", key));
+					throw new Error(this._getLocaleValue("optionChangeNotScrollingGrid")
+										.replace("{optionName}", key));
 				}
 			} else if (key === "dataSource") {
 				this.options.dataSource = value;
@@ -2319,6 +2331,8 @@
 				} else {
 					this.scrollContainer().igScroll("option", value);
 				}
+			} else if (key === "regional") {
+				this.dataBind();
 			}
 		},
 		_initialized: false,
@@ -2416,7 +2430,6 @@
 		},
 		_create: function () {
 			var grid = this, i, container, attr;
-
 			this._mouseClickEventHandlers = {
 				"click": function (event) {
 					grid._mouseClickEventHandler(event, grid.events.cellClick);
@@ -2488,7 +2501,7 @@
 			if (this.options.columnVirtualization === true) {
 				this.options.virtualization = true;
 				if (this.options.virtualizationMode === "continuous") {
-					throw new Error($.ig.Grid.locale.colVirtualizationDenied);
+					throw new Error(this._getLocaleValue("colVirtualizationDenied"));
 				}
 				this.options.virtualizationMode = "fixed";
 			} else if (this.options.virtualization && this.options.virtualizationMode === "continuous") {
@@ -2516,11 +2529,11 @@
 			exception when column is auto sized and virtualization is enabled. */
 			if (this.options.virtualization === true || this.options.rowVirtualization === true) {
 				if (this.options.defaultColumnWidth === "*") {
-					throw new Error($.ig.Grid.locale.virtualizationNotSupportedWithAutoSizeCols);
+					throw new Error(this._getLocaleValue("virtualizationNotSupportedWithAutoSizeCols"));
 				}
 				for (i = 0; i < this.options.columns.length; i++) {
 					if (this.options.columns[ i ].width === "*") {
-						throw new Error($.ig.Grid.locale.virtualizationNotSupportedWithAutoSizeCols);
+						throw new Error(this._getLocaleValue("virtualizationNotSupportedWithAutoSizeCols"));
 					}
 				}
 			}
@@ -2994,7 +3007,7 @@
 			for (i = 0; i < t.length; i++) {
 				for (j = 0; j < t[ i ].length; j++) {
 					if (!t[ i ][ j ]) { // checks for null
-						throw new Error($.ig.Grid.locale.multiRowLayoutNotComplete);
+						throw new Error(this._getLocaleValue("multiRowLayoutNotComplete"));
 					}
 				}
 			}
@@ -3105,7 +3118,7 @@
 			});
 			if (isPixels && isPercentage) {
 				//we have widths in percentage and pixels. This is not supported.
-				throw new Error($.ig.Grid.locale.multiRowLayoutMixedWidths);
+				throw new Error(this._getLocaleValue("multiRowLayoutMixedWidths"));
 			}
 			return isPercentage;
 		},
@@ -4212,7 +4225,7 @@
 					}
 				}
 				if (colFound === false) {
-					throw new Error($.ig.Grid.locale.noSuchColumnDefined);
+					throw new Error(this._getLocaleValue("noSuchColumnDefined"));
 				}
 			}
 			/* check for primary key */
@@ -4225,13 +4238,13 @@
 					rec = this.dataSource.findRecordByKey(rowId);
 				}
 				if (rec === null || rec === undefined) {
-					throw new Error($.ig.Grid.locale.recordNotFound.replace("{id}", rowId));
+					throw new Error(this._getLocaleValue("recordNotFound").replace("{id}", rowId));
 				}
 				return this.dataSource.getCellValue(colKey, rec);
 			}
 			/* validate */
 			if (id >= this._getDataView().length) {
-				throw new Error($.ig.Grid.locale.indexOutOfRange
+				throw new Error(this._getLocaleValue("indexOutOfRange")
 					.replace("{max}", this._getDataView().length));
 			}
 			if ($.type(colKey) === "string") {
@@ -4239,7 +4252,7 @@
 				return this.dataSource.getCellValue(colKey, this._getDataView()[ id ]);
 			}
 			if (cols.length <= colKey) {
-				throw new Error($.ig.Grid.locale.columnIndexOutOfRange.replace("{max}", cols.length));
+				throw new Error(this._getLocaleValue("columnIndexOutOfRange").replace("{max}", cols.length));
 			}
 			return this.dataSource.getCellValue(colKey, this._getDataView()[ id ]);
 		},
@@ -4256,7 +4269,7 @@
 			var colIndex;
 			if ($.type(colKey) === "string") {
 				if (this.columnByKey(colKey) === null) {
-					throw new Error($.ig.Grid.locale.columnNotFound.replace("{key}", colKey));
+					throw new Error(this._getLocaleValue("columnNotFound").replace("{key}", colKey));
 				}
 
 				if (this.options.primaryKey !== null) {
@@ -4273,7 +4286,7 @@
 				colIndex = colKey;
 			}
 			if (colIndex === undefined) {
-				throw new Error($.ig.Grid.locale.columnNotFound.replace("{key}", colKey));
+				throw new Error(this._getLocaleValue("columnNotFound").replace("{key}", colKey));
 			}
 			/* use with care. */
 			if (this.options.primaryKey !== null) {
@@ -4594,7 +4607,9 @@
 					}
 				}
 				if (primaryKeyIndex === undefined) {
-					throw new Error($.ig.Grid.locale.columnNotFound.replace("{key}", this.options.primaryKey));
+					throw new Error(
+						this._getLocaleValue("columnNotFound")
+							.replace("{key}", this.options.primaryKey));
 				}
 				r = this.element.find("td:nth-child('" +
 					(primaryKeyIndex + 1) + "'):contains('" + key + "')").parent();
@@ -5158,7 +5173,7 @@
 				len = ds.length;
 			}
 			if (ds && len && len === 0 && this.options.columns.length === 0) {
-				throw new Error($.ig.Grid.locale.autoGenerateColumnsNoRecords);
+				throw new Error(this._getLocaleValue("autoGenerateColumnsNoRecords"));
 			}
 			if (ds && len && len > 0) {
 				//r = this._getDataView()[0];
@@ -5181,7 +5196,7 @@
 						if (this.columnByKey(i + 1) === null && $.ig.getColType(r[ i ]) !== "object") {
 							col = {
 								/*jscs:disable*/
-								headerText: hasHeaders ? this._tb_h_arr[ i ] : $.ig.Grid.locale.colPrefix + (i + 1),
+								headerText: hasHeaders ? this._tb_h_arr[ i ] : this._getLocaleValue("colPrefix") + (i + 1),
 								/*jscs:enable*/
 								/* M.H. 25 Mar 2014 Fix for bug #159801: When the grid is bound to
 								html table and the columns are autogenerated hiding does not work */
@@ -5282,14 +5297,14 @@
 					this.options.rowVirtualization === true ||
 					this.options.columnVirtualization === true) {
 					if (this.options.height === undefined || this.options.height === null) {
-						throw new Error($.ig.Grid.locale.virtualizationRequiresHeight);
+						throw new Error(this._getLocaleValue("virtualizationRequiresHeight"));
 					}
 					if (this._isColumnVirtualizationEnabled() &&
 						(this.options.width.indexOf && this.options.width.indexOf("%") > 0)) {
 						//M.K. 1/13/2014 187174: Errors should be thrown when the grid is initialized with unsupported configurations
 						//Column virtualization will not work when grid width is defined in percentage units
 						throw new Error(
-							$.ig.Grid.locale.columnVirtualizationNotSupportedWithPercentageWidth
+							this._getLocaleValue("columnVirtualizationNotSupportedWithPercentageWidth")
 						);
 					}
 					this._createVirtualGrid();
@@ -6599,7 +6614,7 @@
 			/* If we couldn't accomplish the move on an internal level there is
 			no point going on with actual DOM manipulations or grid rendering. */
 			if (found === false) {
-				throw new Error($.ig.Grid.locale.movingNotAllowedOrIncompatible);
+				throw new Error(this._getLocaleValue("movingNotAllowedOrIncompatible"));
 			}
 			if (movingParams.columnFixed === movingParams.targetFixed) {
 				/*	The nColArray is a two dimensional array that consists of column id-s (or multicolumn header ids) and the number -1
@@ -7535,7 +7550,7 @@
 				if (!this._initialized) {
 					// M.H. 6 Nov 2014 Fix for bug #184605: TypeError is thrown if all the columns are hidden from igGridHiding’s columnSettings option.
 					if (this._visibleColumns().length === 0) {
-						throw new Error($.ig.Grid.locale.allColumnsHiddenOnInitialization);
+						throw new Error(this._getLocaleValue("allColumnsHiddenOnInitialization"));
 					}
 					this._rerenderColgroups(initial);
 					this._adjustLastColumnWidth(true);
@@ -9325,7 +9340,7 @@
 				if (this.options.autoGenerateColumns === false &&
 					((this.options.columns && this.options.columns.length === 0) ||
 					!this.options.columns)) {
-					throw new Error($.ig.Grid.locale.noColumnsButAutoGenerateTrue);
+					throw new Error(this._getLocaleValue("noColumnsButAutoGenerateTrue"));
 				}
 				this._tmplWrappers = jsrnd ? $.render : {};
 				this._setTemplateDefinition(jsrnd);
@@ -9456,7 +9471,7 @@
 			}
 			this._fireInternalEvent("_gridRendered", this.container());
 			if (this._isMultiRowGrid() && this.scrollContainer() && this.scrollContainer().height() === 0) {
-				throw new Error($.ig.Grid.locale.scrollableGridAreaNotVisible);
+				throw new Error(this._getLocaleValue("scrollableGridAreaNotVisible"));
 			}
 			/* M.H. 22 Oct 2013 Fix for bug #155548: When the grid does not have width and
 			a column is hidden through columnSettings the grid is misaligned in firefox */
@@ -11094,7 +11109,7 @@
 			}
 			if (count > 0 && this.options.autoGenerateColumns && isNaN(width)) {
 				if (this.options.width === null || this.options.width === undefined) {
-					throw new Error($.ig.Grid.locale.columnVirtualizationRequiresWidth);
+					throw new Error(this._getLocaleValue("columnVirtualizationRequiresWidth"));
 				}
 				return parseInt(this.options.width, 10) / count;
 			}
@@ -11940,7 +11955,8 @@
 					this._getOffsetForCol(record, col),
 					displayStyle,
 					col.headerText,
-					this.options.tabIndex
+					this.options.tabIndex,
+					$.ig.regional[ col.regional || this.options.regional ]
 				);
 			}
 			/* L.A. 24 October 2012 - Fixing bug #125387 Boolean value
@@ -12024,12 +12040,13 @@
 			var widget = "igGrid" + featureObject.name;
 			/* validate widget */
 			if ($.type(this.element[ widget ]) !== "function") {
-				throw new Error($.ig.Grid.locale.noSuchWidget.replace("{featureName}", widget));
+				throw new Error(this._getLocaleValue("noSuchWidget").replace("{featureName}", widget));
 			}
 			/* M.H. 3 July 2012 Fix for bug #115938 */
 			if (this.element.data(widget)) {
 				this.element[ widget ]("destroy");
 			}
+			featureObject.language = this.options.language;
 			/* instantiate widget */
 			/* A.T. 4 Jan 2011 */
 			this.element[ widget ](featureObject);
@@ -12046,7 +12063,7 @@
 			var widget = "igGrid" + featureObject.name;
 			/* validate widget */
 			if ($.type(this.element[ widget ]) !== "function") {
-				throw new Error($.ig.Grid.locale.noSuchWidget.replace("{featureName}", widget));
+				throw new Error(this._getLocaleValue("noSuchWidget").replace("{featureName}", widget));
 			}
 			/* L.A. 31 July 2012 Fixing bug #113983 After a 'destroy' of a feature, 'dataBind' throws a js error */
 			if (this.element.data(widget)) {
