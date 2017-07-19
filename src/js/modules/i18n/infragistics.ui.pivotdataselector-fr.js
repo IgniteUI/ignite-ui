@@ -16,13 +16,13 @@
 	}
 }
 (function ($) {
+	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.PivotDataSelector = $.ig.PivotDataSelector || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.fr = $.ig.locale.fr || {};
 
-    if (!$.ig.PivotDataSelector) {
-        $.ig.PivotDataSelector = {};
-
-        $.extend($.ig.PivotDataSelector, {
-            locale: {
+    $.ig.locale.fr.PivotDataSelector = {
                 invalidBaseElement: " n'est pas pris en charge comme élément de base. Utiliser plutôt DIV.",
                 catalog: "Catalogue",
                 cube: "Cube",
@@ -34,8 +34,8 @@
                 filters: "Filtres",
                 deferUpdate: "Différer la mise à jour",
                 updateLayout: "Mettre à jour la disposition",
-                selectAll: "Sélectionner tout"
-            }
-        });
     }
+ 
+    $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.fr.PivotDataSelector;
+	return $.ig.locale.fr.PivotDataSelector;
 }));// REMOVE_FROM_COMBINED_FILES

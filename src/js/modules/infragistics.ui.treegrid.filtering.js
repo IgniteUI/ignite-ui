@@ -135,16 +135,7 @@
 					var matchFiltering = $(".selector").%%WidgetName%%("option", "matchFiltering");
 				```
 				*/
-				matchFiltering: "__matchFiltering",
-				/* type="string" Template that is used when filtering is applied and paging is enabled and user goes to another page. It takes precedence over the pagerRecordsLabelTemplate(option from igTreeGridPaging). If it is set to null then it is taken option from igTreeGridPaging.
-				Supported options:
-				${currentPageMatches} (filtering)
-				${totalMatches} (filtering)
-				${startRecord} (paging)
-				${endRecord} (paging)
-				${recordCount} (paging)
-				*/
-				filterSummaryInPagerTemplate: $.ig.TreeGridFiltering.locale.filterSummaryInPagerTemplate
+				matchFiltering: "__matchFiltering"
 		},
 		_create: function () {
 			this.element.data(
@@ -153,8 +144,12 @@
 			);
 			$.ui.igGridFiltering.prototype._create.apply(this, arguments);
 		},
+		changeLocale: function () {
+			this._superApply(arguments);
+
+		},
 		_getFilterSummaryPagerTemplate: function () {
-			var template = this.options.filterSummaryInPagerTemplate,
+			var template = this._getLocaleValue("filterSummaryInPagerTemplate"), //this.options.filterSummaryInPagerTemplate,
 				matchesCount, countMatchesPerPage = 0;
 			if (!template) {
 				return null;

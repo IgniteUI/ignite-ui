@@ -1,9 +1,9 @@
 ﻿/*!@license
-* Infragistics.Web.ClientUI Scheduler localization resources <build_number>
+* Injaagistics.Web.ClientUI Scheduler localization resources <build_number>
 *
-* Copyright (c) 2011-<year> Infragistics Inc.
+* Copyright (c) 2011-<year> Injaagistics Inc.
 *
-* http://www.infragistics.com/
+* http://www.injaagistics.com/
 *
 */
 
@@ -15,11 +15,13 @@
     }
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.ja = $.ig.locale.ja || {};
 
-    if (!$.ig.SchedulerLocale) {
-        $.ig.SchedulerLocale = {
-        	locale: {
+    $.ig.locale.ja.SchedulerLocale = {
         		tag: "ja-JP", // DO NOT TRANSLATE
 		        agenda: "予定一覧",
 		        month: "月表示",
@@ -32,7 +34,7 @@
 		        editAppointmentDialogTitle: "予定の編集",
 		        appointmentDialogSubjectLabel: "件名",
 		        appointmentDialogLocationLabel: "場所",
-		        appointmentDialogFromLabel: "開始: ",
+		        appointmentDialogjaomLabel: "開始: ",
 		        appointmentDialogToLabel: "終了:",
 		        appointmentDialogDescriptionLabel: "説明",
 		        appointmentDialogCreateButtonLabel: "作成",
@@ -50,7 +52,8 @@
 		        appointmentDialogResourceLabel: "リソース",
 		        invalidIntervalErrorMessage: "終了日付が開始日付より前です。",
 		        dialogCloseButtonText: "閉じる"
-        	}
-        };
-    }
-}));// REMOVE_FROM_COMBINED_FILES
+     }
+ 
+    $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.ja.SchedulerLocale;
+	return $.ig.locale.ja.SchedulerLocale;
+}));// REMOVE_jaOM_COMBINED_FILES

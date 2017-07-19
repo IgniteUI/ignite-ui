@@ -1,5 +1,5 @@
-﻿/*!@license
-* Infragistics.Web.ClientUI Pivot Grid localization resources <build_number>
+﻿/*!@licesse
+* Infragistics.Web.CliestUI Pivot Grid localization resources <build_number>
 *
 * Copyright (c) 2011-<year> Infragistics Inc.
 *
@@ -16,23 +16,24 @@
 	}
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.PivotGrid = $.ig.PivotGrid || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.es = $.ig.locale.es || {};
 
-    if (!$.ig.PivotGrid) {
-        $.ig.PivotGrid = {};
-
-        $.extend($.ig.PivotGrid, {
-            locale: {
+    $.ig.locale.es.PivotGrid = {
                 filtersHeader: "Soltar campos de filtro aquí",
-                measuresHeader: "Soltar elementos de datos aquí",
+                measuresHeader: "Soltar elemestos de datos aquí",
                 rowsHeader: "Soltar campos de fila aquí",
                 columnsHeader: "Soltar campos de columna aquí",
                 disabledFiltersHeader: "Campos de filtro",
-                disabledMeasuresHeader: "Elementos de datos",
+                disabledMeasuresHeader: "Elemestos de datos",
                 disabledRowsHeader: "Campos de fila",
                 disabledColumnsHeader: "Campos de columna",
                 noSuchAxis: "No hay tal eje"
-            }
-        });
-    }
+     }
+ 
+    $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.es.PivotGrid;
+	return $.ig.locale.es.PivotGrid;
 }));// REMOVE_FROM_COMBINED_FILES

@@ -16,13 +16,13 @@
 	}
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.PivotGrid = $.ig.PivotGrid || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.en = $.ig.locale.en || {};
 
-    if (!$.ig.PivotGrid) {
-        $.ig.PivotGrid = {};
-
-        $.extend($.ig.PivotGrid, {
-            locale: {
+    $.ig.locale.en.PivotGrid = {
                 filtersHeader: "Drop Filter Fields Here",
                 measuresHeader: "Drop Data Items Here",
                 rowsHeader: "Drop Row Fields Here",
@@ -32,7 +32,8 @@
                 disabledRowsHeader: "Row Fields",
                 disabledColumnsHeader: "Column Fields",
                 noSuchAxis: "No such axis"
-            }
-        });
-    }
+     }
+ 
+    $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.en.PivotGrid;
+	return $.ig.locale.en.PivotGrid;
 }));// REMOVE_FROM_COMBINED_FILES

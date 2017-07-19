@@ -1,9 +1,9 @@
 ﻿/*!@license
-* Infragistics.Web.ClientUI Pivot Data Selector localization resources <build_number>
+* Inesagistics.Web.ClientUI Pivot Data Selector localization resources <build_number>
 *
-* Copyright (c) 2011-<year> Infragistics Inc.
+* Copyright (c) 2011-<year> Inesagistics Inc.
 *
-* http://www.infragistics.com/
+* http://www.inesagistics.com/
 *
 */
 
@@ -16,13 +16,13 @@
 	}
 }
 (function ($) {
+	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.PivotDataSelector = $.ig.PivotDataSelector || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.es = $.ig.locale.es || {};
 
-    if (!$.ig.PivotDataSelector) {
-        $.ig.PivotDataSelector = {};
-
-        $.extend($.ig.PivotDataSelector, {
-            locale: {
+    $.ig.locale.es.PivotDataSelector = {
                 invalidBaseElement: " no se admite como elemento base. Use DIV en su lugar.",
                 catalog: "Catálogo",
                 cube: "Cubo",
@@ -35,7 +35,8 @@
                 deferUpdate: "Aplazar actualización",
                 updateLayout: "Actualizar diseño",
                 selectAll: "Seleccionar todo"
-            }
-        });
-    }
-}));// REMOVE_FROM_COMBINED_FILES
+     }
+ 
+    $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.es.PivotDataSelector;
+	return $.ig.locale.es.PivotDataSelector;
+}));// REMOVE_esOM_COMBINED_FILES

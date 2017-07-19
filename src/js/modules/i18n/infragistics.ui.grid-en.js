@@ -16,14 +16,12 @@
 	}
 }
 (function ($) {
-$.ig = $.ig || {};
+	$.ig = $.ig || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.en = $.ig.locale.en || {};
 
-if (!$.ig.Grid) {
-	$.ig.Grid = {};
-
-	$.extend($.ig.Grid, {
-
-		locale: {
+	$.ig.Grid = $.ig.Grid || {};
+	$.ig.locale.en.Grid = {
 			noSuchWidget: "{featureName} was not recognized. Verify that such a feature exists and the spelling is correct.",
 			autoGenerateColumnsNoRecords: "autoGenerateColumns is enabled, but there are no records in the data source. Load a data source with records to be able to determine the columns.",
 			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
@@ -55,13 +53,11 @@ if (!$.ig.Grid) {
 			multiRowLayoutNotComplete: "The multi-row-layout is not complete. The column definition creates a layout that has empty spaces and cannot be rendered correctly.",
 			multiRowLayoutMixedWidths: "Mixed widths (percentage and pixels) are not supported in the Multi-Row Layout. Please define all column widths in either pixels or percentage. ",
 			scrollableGridAreaNotVisible: "Fixed header and footer areas are larger than the available grid height. The scrollable area is not visible.Please set a larger grid height."
-		}
-	});
+	};
 
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
 
-	$.extend($.ig.GridFiltering, {
-		locale: {
+	$.ig.locale.en.GridFiltering = {
 			startsWithNullText: "Starts with...",
 			endsWithNullText: "Ends with...",
 			containsNullText: "Contains...",
@@ -133,13 +129,11 @@ if (!$.ig.Grid) {
 			conditionListLengthCannotBeZero: "The conditionList array in columnSettings is empty. A suitable array for the conditionList should be provided.",
 			conditionNotValidForColumnType: "The condition '{0}' is not valid for the current configuration. It should be replaced with a condition suitable for {1} column type.",
 			defaultConditionContainsInvalidCondition: "defaultExpression for the '{0}' column contains a condition that is not allowed. It should be replaced it with a condition suitable for {0} column type."
-		}
-	});
+	};
 
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
-	$.extend($.ig.GridGroupBy, {
-		locale: {
+	$.ig.locale.en.GridGroupBy = {
 			emptyGroupByAreaContent: "Drag a column here or {0} to Group By",
 			emptyGroupByAreaContentSelectColumns: "select columns",
 			emptyGroupByAreaContentSelectColumnsCaption: "select columns",
@@ -160,13 +154,11 @@ if (!$.ig.Grid) {
 			fixedVirualizationNotSupported: "Group By requires another virtualization setting. The virtualizationMode should be set to 'continuous'.",
 			summaryRowTitle: 'Grouping summary row',
 			summaryIconTitle: "Summary for {0}: {1}"
-		}
-	});
+	};
 
 	$.ig.GridHiding = $.ig.GridHiding || {};
 
-	$.extend($.ig.GridHiding, {
-		locale: {
+	$.ig.locale.en.GridHiding = {
 			columnChooserDisplayText: "Column Chooser",
 			hiddenColumnIndicatorTooltipText: "Hidden Column(s)",
 			columnHideText: "Hide",
@@ -181,23 +173,18 @@ if (!$.ig.Grid) {
 			columnChooserResetButtonLabel: "Reset",
 			columnChooserButtonApplyText: 'Apply',
 			columnChooserButtonCancelText: 'Cancel'
-		}
-	});
+	};
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
 
-	$.extend($.ig.GridResizing, {
-		locale: {
+	$.ig.locale.en.GridResizing = {
 			noSuchVisibleColumn: "There is no visible column for the specified key. The showColumn() method should be used on the column before trying to resize it.",
 			resizingAndFixedVirtualizationNotSupported: "Resizing columns requires a different virtualization setting. Use rowVirtualization and set the virtualizationMode to 'continuous'."
-		}
-	});
+	};
 
 	$.ig.GridPaging = $.ig.GridPaging || {};
 
-	$.extend($.ig.GridPaging, {
-
-		locale: {
+	$.ig.locale.en.GridPaging = {
 			pageSizeDropDownLabel: "Show ",
 			pageSizeDropDownTrailingLabel: "records",
 			//pageSizeDropDownTemplate: "Show ${dropdown} records",
@@ -218,21 +205,17 @@ if (!$.ig.Grid) {
 			pageTooltipFormat: "Page ${index}",
 			pagerRecordsLabelTemplate: "${startRecord} - ${endRecord} of ${recordCount} records",
 			invalidPageIndex: "The specified page index is not valid. Provide a page index that is greater than or equal to 0 and less than the total number of pages."
-		}
-	});
+	};
 
 	$.ig.GridSelection = $.ig.GridSelection || {};
 
-	$.extend($.ig.GridSelection, {
-		locale: {
+	$.ig.locale.en.GridSelection = {
 			persistenceImpossible: "Persisting selection requires a different configuration. The primary key option of the grid should be configured."
-		}
-	});
+	};
 
 	$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
-	$.extend($.ig.GridRowSelectors, {
-		locale: {
+	$.ig.locale.en.GridRowSelectors = {
 			selectionNotLoaded: "igGridSelection has not been initialized. Selection should be enabled for the grid.",
 			columnVirtualizationEnabled: "Row Selectors require a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'.",
 			selectedRecordsText: "You have selected ${checked} records.",
@@ -240,13 +223,11 @@ if (!$.ig.Grid) {
 			selectAllText: "Select all ${totalRecordsCount} records",
 			deselectAllText: "Deselect all ${totalRecordsCount} records",
 			requireSelectionWithCheckboxes: "Selection is required when there are checkboxes enabled"
-		}
-	});
+	};
 
 	$.ig.GridSorting = $.ig.GridSorting || {};
 
-	$.extend($.ig.GridSorting, {
-		locale: {
+	$.ig.locale.en.GridSorting = {
 			sortedColumnTooltipFormat: 'Sorted ${direction}',
 			unsortedColumnTooltip: 'Sort column',
 			ascending: 'ascending',
@@ -264,13 +245,11 @@ if (!$.ig.Grid) {
 			featureChooserSortAsc: 'Sort ascending',
 			featureChooserSortDesc: 'Sort descending'
 			//modalDialogButtonSlideCaption: "Click to show/hide sorted columns"
-		}
-	});
+	};
 
 	$.ig.GridSummaries = $.ig.GridSummaries || {};
 
-	$.extend($.ig.GridSummaries, {
-		locale: {
+	$.ig.locale.en.GridSummaries = {
 			featureChooserText: "Hide Summaries",
 			featureChooserTextHide: "Show Summaries",
 			dialogButtonOKText: 'OK',
@@ -286,13 +265,11 @@ if (!$.ig.Grid) {
 			defaultSummaryRowDisplayLabelCustom: 'Custom',
 			calculateSummaryColumnKeyNotSpecified: "Column key is missing. A column key should be specified to calculate summaries.",
 			featureChooserNotReferenced: "A reference to Feature Chooser is missing. Include infragistics.ui.grid.featurechooser.js in your project or use one of the combined script files."
-		}
-	});
+	};
 
 	$.ig.GridUpdating = $.ig.GridUpdating || {};
 
-	$.extend($.ig.GridUpdating, {
-		locale: {
+	$.ig.locale.en.GridUpdating = {
 			doneLabel: 'Done',
 			doneTooltip: 'Stop editing and update',
 			cancelLabel: 'Cancel',
@@ -325,13 +302,11 @@ if (!$.ig.Grid) {
 			addChildTooltip: 'Add a child row',
 			multiRowGridNotSupportedWithCurrentEditMode: "When the grid has multi-row-layout enabled only dialog edit mode is supported.",
 			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
-		}
-	});
+	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
 	
-	$.extend($.ig.ColumnMoving, {
-		locale: {
+	$.ig.locale.en.ColumnMoving = {
 			movingDialogButtonApplyText: 'Apply',
 			movingDialogButtonCancelText: 'Cancel',
 			movingDialogCaptionButtonDesc: 'Move down',
@@ -348,13 +323,11 @@ if (!$.ig.Grid) {
 			movingToolTipMove: 'Move',
 			featureChooserSubmenuText: 'Move To',
 			columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
-		}
-	});
+	};
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
 	
-	$.extend($.ig.ColumnFixing, {
-		locale: {
+	$.ig.locale.en.ColumnFixing = {
 			headerFixButtonText: 'Fix this column',
 			headerUnfixButtonText: 'Unfix this column',
 			featureChooserTextFixedColumn: 'Fix column',
@@ -385,40 +358,49 @@ if (!$.ig.Grid) {
 				unfixingRefused: 'Unfixing this column is currently not possible. The showColumn() method should be used on any hidden fixed column first.',
 				targetNotFound: 'Target column with key {key} could not be found. Verify the key used for the search and adjust it if necessary.'
 			}
-		}
-	});
+	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
-	$.extend($.ig.GridAppendRowsOnDemand, {
-		locale: {
+	$.ig.locale.en.GridAppendRowsOnDemand = {
 			loadMoreDataButtonText: 'Load more data',
 			appendRowsOnDemandRequiresHeight: 'Append Rows On Demand requires a different configuration. The grid height should be set.',
 			groupByNotSupported: 'Append Rows On Demand requires a different configuration. Group By should be disabled.',
 			pagingNotSupported: 'Append Rows On Demand requires a different configuration. Paging should be disabled.',
 			cellMergingNotSupported: 'Append Rows On Demand requires a different configuration. Cell Merging should be disabled.',
 			virtualizationNotSupported: 'Append Rows On Demand requires a different configuration. Virtualization should be disabled.'
-		}
-	});
+	};
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
-	$.extend($.ig.igGridResponsive, {
-		locale: {
+	$.ig.locale.en.igGridResponsive = {
 			fixedVirualizationNotSupported: 'The Responsive functionality requires a different virtualization setting. virtualizationMode should be set to "continuous".'
-		}
-	});
+	};
 
 	$.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
-	$.extend($.ig.igGridMultiColumnHeaders, {
-		locale: {
-		    multiColumnHeadersNotSupportedWithColumnVirtualization: 'Multi-column headers require a different configuration. columnVirtualization should be disabled.',
-		    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'You should have at least one column shown when you expand or collapse a multi-column header.',
-		    collapsedColumnIconTooltip: "Expand",
-            expandedColumnIconTooltip: "Collapse"
-		}
-	});
-
-}
+	$.ig.locale.en.igGridMultiColumnHeaders = {
+			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Multi-column headers require a different configuration. columnVirtualization should be disabled.',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'You should have at least one column shown when you expand or collapse a multi-column header.',
+			collapsedColumnIconTooltip: "Expand",
+			expandedColumnIconTooltip: "Collapse"
+	};
+	
+	
+	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.en.Grid;
+	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.en.GridFiltering;
+	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.en.GridGroupBy;
+	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale.en.GridHiding;
+	$.ig.GridResizing.locale = $.ig.GridResizing.locale || $.ig.locale.en.GridResizing;
+	$.ig.GridPaging.locale = $.ig.GridPaging.locale || $.ig.locale.en.GridPaging;
+	$.ig.GridSelection.locale = $.ig.GridSelection.locale || $.ig.locale.en.GridSelection;
+	$.ig.GridRowSelectors.locale = $.ig.GridRowSelectors.locale || $.ig.locale.en.GridRowSelectors;
+	$.ig.GridSorting.locale = $.ig.GridSorting.locale || $.ig.locale.en.GridSorting;
+	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale.en.GridSummaries;
+	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale.en.GridUpdating;
+	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale.en.ColumnMoving;
+	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale.en.ColumnFixing;
+	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale.en.GridAppendRowsOnDemand;
+	$.ig.igGridResponsive.locale = $.ig.igGridResponsive.locale || $.ig.locale.en.igGridResponsive;
+	$.ig.igGridMultiColumnHeaders.locale = $.ig.igGridMultiColumnHeaders.locale || $.ig.locale.en.igGridMultiColumnHeaders;
 }));// REMOVE_FROM_COMBINED_FILES

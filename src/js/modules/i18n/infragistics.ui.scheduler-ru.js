@@ -15,11 +15,13 @@
     }
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.ru = $.ig.locale.ru || {};
 
-    if (!$.ig.SchedulerLocale) {
-        $.ig.SchedulerLocale = {
-        	locale: {
+    $.ig.locale.ru.SchedulerLocale = {
         		tag: "ru-RU", // DO NOT TRANSLATE
         		agenda: "Деловой календарь",
         		month: "Месяц",
@@ -50,7 +52,8 @@
                 appointmentDialogResourceLabel: "Ресурс",
                 invalidIntervalErrorMessage: "Введенная дата окончания наступает до даты начала.",
                 dialogCloseButtonText: "закрыть"
-        	}
-        };
-    }
+     }
+ 
+    $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.ru.SchedulerLocale;
+	return $.ig.locale.ru.SchedulerLocale;
 }));// REMOVE_FROM_COMBINED_FILES

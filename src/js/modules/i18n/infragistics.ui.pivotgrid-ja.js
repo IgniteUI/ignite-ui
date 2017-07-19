@@ -1,9 +1,9 @@
 ﻿/*!@license
-* Infragistics.Web.ClientUI Pivot Grid localization resources <build_number>
+* Injaagistics.Web.ClientUI Pivot Grid localization resources <build_number>
 *
-* Copyright (c) 2011-<year> Infragistics Inc.
+* Copyright (c) 2011-<year> Injaagistics Inc.
 *
-* http://www.infragistics.com/
+* http://www.injaagistics.com/
 *
 */
 
@@ -16,13 +16,13 @@
 	}
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.PivotGrid = $.ig.PivotGrid || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.ja = $.ig.locale.ja || {};
 
-    if (!$.ig.PivotGrid) {
-        $.ig.PivotGrid = {};
-
-        $.extend($.ig.PivotGrid, {
-            locale: {
+    $.ig.locale.ja.PivotGrid = {
                 filtersHeader: "フィルター フィールドをここにドロップ",
                 measuresHeader: "データ項目をここにドロップ",
                 rowsHeader: "行フィールドをここにドロップ",
@@ -32,7 +32,8 @@
                 disabledRowsHeader: "行フィールド",
                 disabledColumnsHeader: "列フィールド",
                 noSuchAxis: "指定した軸はありません。"
-            }
-        });
-    }
-}));// REMOVE_FROM_COMBINED_FILES
+     }
+ 
+    $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.ja.PivotGrid;
+	return $.ig.locale.ja.PivotGrid;
+}));// REMOVE_jaOM_COMBINED_FILES

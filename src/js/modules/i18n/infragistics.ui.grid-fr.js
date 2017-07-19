@@ -16,15 +16,13 @@
 	}
 }
 (function ($) {
-$.ig = $.ig || {};
+	$.ig = $.ig || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.fr = $.ig.locale.fr || {};
 
-if (!$.ig.Grid) {
-	$.ig.Grid = {};
-
-	$.extend($.ig.Grid, {
-
-		locale: {
-		    noSuchWidget: "{featureName} n’a pas été reconnu. Vérifiez que cette fonctionnalité existe et que l’orthographe est correcte.",
+	$.ig.Grid = $.ig.Grid || {};
+	$.ig.locale.fr.Grid = {
+			noSuchWidget: "{featureName} n’a pas été reconnu. Vérifiez que cette fonctionnalité existe et que l’orthographe est correcte.",
 			autoGenerateColumnsNoRecords: "L'option autoGenerateColumns est activée, mais il n'y a aucune archive dans la source de données permettant de déterminer les colonnes",
 			optionChangeNotSupported: "{optionName} ne peut pas être modifié après l’initialisation. Ses valeurs doivent être définies pendant l’initialisation.",
 			optionChangeNotScrollingGrid: "{optionName} ne peut pas être modifié après l’initialisation car votre grille initiale ne défile pas. Le re-rendering complet est nécessaire. Cette option doit être définie pendant l’initialisation.",
@@ -39,7 +37,7 @@ if (!$.ig.Grid) {
 			colPrefix: "Colonne ",
 			columnVirtualizationRequiresWidth: "Virtualisation / columnVirtualization est défini sur vrai, mais aucune largeur n'a pu être déduite pour les colonnes de la grille. Choisissez l'un des réglages a) largeur grille, b) defaultColumnWidth, c) définir largeur pour chaque colonne",
 			virtualizationRequiresHeight: "Virtualisation est définie sur vrai, ce qui nécessite de définir également la hauteur de la grille.",
-            colVirtualizationDenied: "columnVirtualization est applicable à la virtualisation fixe uniquement",
+			colVirtualizationDenied: "columnVirtualization est applicable à la virtualisation fixe uniquement",
 			noColumnsButAutoGenerateTrue: "L'option autoGenerateColumns est définie sur faux, mais aucune colonne du tableau n'est définie. Définissez l'option autoGenerateColumns sur vrai ou spécifiez des colonnes manuellement",
 			noPrimaryKey: "Le widget igHierarchicalGrid nécessite la définition d'une clé principale.",
 			templatingEnabledButNoTemplate: "L'option jQueryTemplating est définie sur vrai, mais aucun rowTemplate n'est défini.",
@@ -55,13 +53,11 @@ if (!$.ig.Grid) {
 			multiRowLayoutNotComplete: "La mise en page à lignes multiples est incomplète. La définition de colonne crée une mise en page contenant des espaces vides et qui ne peut pas s’afficher correctement.",
 			multiRowLayoutMixedWidths: "Les largeurs mixtes (pourcentage et pixels) ne sont pas prises en charge pour la mise en page à lignes multiples. Configurez l’ensemble des largeurs de colonne soit en pixels, soit en pourcentage. ",
 			scrollableGridAreaNotVisible: "Les zones d’en-tête et de pied de page fixes sont supérieures à la hauteur de grille disponible. La zone de défilement n’est pas visible. Configurez une plus grande hauteur de grille."
-		}
-	});
+	};
 
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
 
-	$.extend($.ig.GridFiltering, {
-		locale: {
+	$.ig.locale.fr.GridFiltering = {
 			startsWithNullText: "Commence par...",
 			endsWithNullText: "Finit par...",
 			containsNullText: "Contient...",
@@ -133,14 +129,13 @@ if (!$.ig.Grid) {
 			conditionListLengthCannotBeZero: "Le tableau conditionList dans columnSettings est vide. Un tableau adapté pour conditionList doit être fourni.",
 			conditionNotValidForColumnType: "La condition ’{0}’ n’est pas valide pour la configuration actuelle. Elle doit être remplacée par une condition adaptée au type de colonne {1}.",
 			defaultConditionContainsInvalidCondition: "defaultExpression pour la colonne ’{0}’ contient une condition qui n’est pas autorisée. Remplacez-la par une condition adaptée au type de colonne {0}."
-		}
-	});
+		
+	};
 
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
-	$.extend($.ig.GridGroupBy, {
-		locale: {
-		    emptyGroupByAreaContent: "Glissez une colonne ici ou {0} pour créer des groupes",
+	$.ig.locale.fr.GridGroupBy = {
+			emptyGroupByAreaContent: "Glissez une colonne ici ou {0} pour créer des groupes",
 			emptyGroupByAreaContentSelectColumns: "sélectionnez les colonnes",
 			emptyGroupByAreaContentSelectColumnsCaption: "sélectionnez les colonnes",
 			expandTooltip: "Etendre ligne groupée",
@@ -160,13 +155,11 @@ if (!$.ig.Grid) {
 			fixedVirualizationNotSupported: 'La fonction GroupBy ne fonctionne pas avec la virtualisation verrouillée.',
 			summaryRowTitle: 'Groupement de la ligne résumé',
 			summaryIconTitle: "Résumé pour {0} : {1}"
-		}
-	});
+	};
 
 	$.ig.GridHiding = $.ig.GridHiding || {};
 
-	$.extend($.ig.GridHiding, {
-		locale: {
+	$.ig.locale.fr.GridHiding = {
 			columnChooserDisplayText: "Choix de colonnes",
 			hiddenColumnIndicatorTooltipText: "Colonnes masquées",
 			columnHideText: "Masquer",
@@ -181,23 +174,18 @@ if (!$.ig.Grid) {
 			columnChooserResetButtonLabel: "Réinitialiser",
 			columnChooserButtonApplyText: 'Appliquer',
 			columnChooserButtonCancelText: 'Annuler'
-		}
-	});
+	};
 
 		$.ig.GridResizing = $.ig.GridResizing || {};
 
-		$.extend($.ig.GridResizing, {
-			locale: {
-			    noSuchVisibleColumn: "Aucune colonne visible correspondant à la clé spécifiée n'a été trouvée. Vous pouvez uniquement redimensionner les colonnes visibles.",
-			    resizingAndFixedVirtualizationNotSupported: "La fonction de redimensionnement ne fonctionne pas lorsque la virtualisation ou bien la virtualisation de colonne est activée avec le virtualizationMode verrouillé. Pour empêcher cette exception, veuillez définir virtualizationMode sur 'continuous' ou utiliser uniquement rowVirtualization."
-			}
-		});
+		$.ig.locale.fr.GridResizing = {
+				noSuchVisibleColumn: "Aucune colonne visible correspondant à la clé spécifiée n'a été trouvée. Vous pouvez uniquement redimensionner les colonnes visibles.",
+				resizingAndFixedVirtualizationNotSupported: "La fonction de redimensionnement ne fonctionne pas lorsque la virtualisation ou bien la virtualisation de colonne est activée avec le virtualizationMode verrouillé. Pour empêcher cette exception, veuillez définir virtualizationMode sur 'continuous' ou utiliser uniquement rowVirtualization."
+		};
 
 	$.ig.GridPaging = $.ig.GridPaging || {};
 
-	$.extend($.ig.GridPaging, {
-
-		locale: {
+	$.ig.locale.fr.GridPaging = {
 			pageSizeDropDownLabel: "Afficher ",
 			pageSizeDropDownTrailingLabel: "rangées",
 			//pageSizeDropDownTemplate: "Afficher les rangées ${dropdown}",
@@ -216,24 +204,19 @@ if (!$.ig.Grid) {
 			firstPageTooltip: "Aller à la première page",
 			lastPageTooltip: "Aller à la dernière page",
 			pageTooltipFormat: "page ${index}",
-			    pagerRecordsLabelTemplate: "${startRecord} - ${endRecord} de ${recordCount} rangées",
-			    invalidPageIndex: "Index de page non valide - il doit être supérieur ou égal à 0 et doit être inférieur au nombre de pages"
-		}
-	});
+				pagerRecordsLabelTemplate: "${startRecord} - ${endRecord} de ${recordCount} rangées",
+				invalidPageIndex: "Index de page non valide - il doit être supérieur ou égal à 0 et doit être inférieur au nombre de pages"
+	};
 
-    $.ig.GridSelection = $.ig.GridSelection || {};
+	$.ig.GridSelection = $.ig.GridSelection || {};
 
-    $.extend($.ig.GridSelection, {
-        locale: {
-            persistenceImpossible: "L'option primaryKey d'igGrid doit être définie pour pouvoir réaliser une sélection persistante entre les états. Pour éviter d'obtenir cette erreur, veuillez définir une clé primaire ou désactiver la persistance."
-        }
-    });
+	$.ig.locale.fr.GridSelection = {
+			persistenceImpossible: "L'option primaryKey d'igGrid doit être définie pour pouvoir réaliser une sélection persistante entre les états. Pour éviter d'obtenir cette erreur, veuillez définir une clé primaire ou désactiver la persistance."
+	};
 
 	$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
-	$.extend($.ig.GridRowSelectors, {
-
-		locale: {
+	$.ig.locale.fr.GridRowSelectors = {
 			selectionNotLoaded: "igGridSelection n'est pas initialisé. Pour éviter de recevoir ce message d'erreur, veuillez activer la fonctionnalité Sélection pour la grille ou définir la propriété requireSelection de la fonction de Sélectionneurs de lignes sur faux.",
 			columnVirtualizationEnabled: "igGridRowSelectors n'est pas pris en charge lorsque la virtualisation de colonne est activée. Utilisez RowVirtualization ou réglez virtualizationMode sur 'continuous'.",
 			selectedRecordsText: "Vous avez sélectionné les archives ${checked}.",
@@ -241,14 +224,12 @@ if (!$.ig.Grid) {
 			selectAllText: "Sélectionner toutes les archives ${totalRecordsCount}",
 			deselectAllText: "Désélectionner toutes les archives ${totalRecordsCount}",
 			requireSelectionWithCheckboxes: "La sélection est requise lorsque les cases à cocher sont activées"
-		}
-	});
+	};
 
 	$.ig.GridSorting = $.ig.GridSorting || {};
 
-	$.extend($.ig.GridSorting, {
-		locale: {
-			sortedColumnTooltipFormat: 'trié ${direction}',
+	$.ig.locale.fr.GridSorting = {
+			sortedColumnTooltip: 'trié ${direction}',
 			unsortedColumnTooltip: 'Cliquez pour trier la colonne',
 			ascending: "dans l'ordre croissant",
 			descending: "dans l'ordre décroissant",
@@ -265,15 +246,13 @@ if (!$.ig.Grid) {
 			featureChooserSortAsc: 'Trier de A à Z',
 			featureChooserSortDesc: 'Trier de Z à A'
 			//modalDialogButtonSlideCaption: "Afficher/Masquer les colonnes triées"
-		}
-	});
+	};
 
 	$.ig.GridSummaries = $.ig.GridSummaries || {};
 
-	$.extend($.ig.GridSummaries, {
-		locale: {
-		    featureChooserText: "Masquer synthèse",
-		    featureChooserTextHide: "Afficher synthèse",
+	$.ig.locale.fr.GridSummaries = {
+			featureChooserText: "Masquer synthèse",
+			featureChooserTextHide: "Afficher synthèse",
 			dialogButtonOKText: 'OK',
 			dialogButtonCancelText: 'Annuler',
 			emptyCellText: '',
@@ -287,13 +266,11 @@ if (!$.ig.Grid) {
 			defaultSummaryRowDisplayLabelCustom: 'Personnalisé',
 			calculateSummaryColumnKeyNotSpecified: "Indiquez la clé de colonne pour calculer la synthèse",
 			featureChooserNotReferenced: "Le script de choix de fonctionnalité n'est pas référencé. Pour éviter de recevoir ce message d'erreur, veuillez inclure le fichier g.ui.grid.featurechooser.js ou utiliser l'un des fichiers de script combiné."
-		}
-	});
+	};
 
 	$.ig.GridUpdating = $.ig.GridUpdating || {};
 
-	$.extend($.ig.GridUpdating, {
-		locale: {
+	$.ig.locale.fr.GridUpdating = {
 			doneLabel: 'Terminé',
 			doneTooltip: "Arrêter l'édition et mettre à jour",
 			cancelLabel: 'Annuler',
@@ -318,109 +295,113 @@ if (!$.ig.Grid) {
 			dataDirtyException: "La grille contient des transactions en cours qui peuvent affecter le rendu des données. Pour éviter l'exception, l'application peut activer l'option 'autoCommit' d'igGrid ou elle doit traiter l'événement 'dataDirty' d'igGridUpdating et retourner la mention faux. Tout en traitant cet événement, l'application peut aussi 'archiver()' les données dans igGrid.",
 			recordOrPropertyNotFoundException: 'L’archive ou la propriété spécifiée est introuvable. Vérifiez vos critères de recherche et modifiez-les si nécessaire.',
 			rowEditDialogCaptionLabel: 'Editer les données de ligne', 
-            excelNavigationNotSupportedWithCurrentEditMode: "ExcelNavigation requiert une configuration différente. editMode doit être défini sur « cell » ou « row ».",
-            columnNotFound: "La clé de colonne spécifiée n’a pas été trouvée dans l’ensemble des colonnes visibles ou l’index spécifié était hors plage.",
-            rowOrColumnSpecifiedOutOfView: "L’édition de la ligne ou de la colonne spécifiée est actuellement impossible. Elle devrait s’afficher dans la page actuelle et dans le cadre de virtualisation.",
-            editingInProgress: "Une ligne ou une cellule est actuellement en cours d’édition. Une autre procédure de mise à jour ne peut être effectuée avant que l’édition en cours ne soit terminée.",
-            undefinedCellValue: '"Undefined" ne peut être défini comme valeur de cellule.',
-            addChildTooltip: 'Ajouter une ligne enfant',
-            multiRowGridNotSupportedWithCurrentEditMode: "Lorsque la mise en page à lignes multiples est activée pour la grille, seul le mode d’édition de dialogue est pris en charge.",
-            virtualizationNotSupportedWithoutAutoCommit: "L’activation de mise à jour et de virtualisation lorsque autoCommit est défini sur faux n’est pas prise en charge. Veuillez définir l’option autoCommit de la grille sur vrai."
-		}
-    });
+			excelNavigationNotSupportedWithCurrentEditMode: "ExcelNavigation requiert une configuration différente. editMode doit être défini sur « cell » ou « row ».",
+			columnNotFound: "La clé de colonne spécifiée n’a pas été trouvée dans l’ensemble des colonnes visibles ou l’index spécifié était hors plage.",
+			rowOrColumnSpecifiedOutOfView: "L’édition de la ligne ou de la colonne spécifiée est actuellement impossible. Elle devrait s’afficher dans la page actuelle et dans le cadre de virtualisation.",
+			editingInProgress: "Une ligne ou une cellule est actuellement en cours d’édition. Une autre procédure de mise à jour ne peut être effectuée avant que l’édition en cours ne soit terminée.",
+			undefinedCellValue: '"Undefined" ne peut être défini comme valeur de cellule.',
+			addChildTooltip: 'Ajouter une ligne enfant',
+			multiRowGridNotSupportedWithCurrentEditMode: "Lorsque la mise en page à lignes multiples est activée pour la grille, seul le mode d’édition de dialogue est pris en charge.",
+			virtualizationNotSupportedWithoutAutoCommit: "L’activation de mise à jour et de virtualisation lorsque autoCommit est défini sur faux n’est pas prise en charge. Veuillez définir l’option autoCommit de la grille sur vrai."
+	};
 
-    $.ig.ColumnMoving = $.ig.ColumnMoving || {};
+	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
-    $.extend($.ig.ColumnMoving, {
-        locale: {
-            movingDialogButtonApplyText: 'Appliquer',
-            movingDialogButtonCancelText: 'Annuler',
-            movingDialogCaptionButtonDesc: 'Descendre',
-            movingDialogCaptionButtonAsc: 'Monter',
-            movingDialogCaptionText: 'Déplacer les colonnes',
-            movingDialogDisplayText: 'Déplacer les colonnes',
-            movingDialogDropTooltipText: "Déplacer ici",
-            movingDialogCloseButtonTitle: 'Fermer la boîte de dialogue de déplacement',
-            dropDownMoveLeftText: 'Déplacer vers la gauche',
-            dropDownMoveRightText: 'Déplacer vers la droite',
-            dropDownMoveFirstText: 'Déplacer en premier',
-            dropDownMoveLastText: 'Déplacer en dernier',
-            featureChooserNotReferenced: "Le script de choix de fonctionnalité n'est pas référencé. Pour éviter de recevoir ce message d'erreur, veuillez inclure le fichier ig.ui.grid.featurechooser.js ou utiliser le chargeur ou utiliser l'un des fichiers de script combiné.",
-            movingToolTipMove: 'Déplacer',
-            featureChooserSubmenuText: 'Déplacer',
-            columnVirtualizationEnabled: "Le déplacement de colonne requiert un paramètre de virtualisation différent. Utilisez RowVirtualization ou réglez virtualizationMode sur 'continuous'."
-        }
-    });
+	$.ig.locale.fr.ColumnMoving = {
+			movingDialogButtonApplyText: 'Appliquer',
+			movingDialogButtonCancelText: 'Annuler',
+			movingDialogCaptionButtonDesc: 'Descendre',
+			movingDialogCaptionButtonAsc: 'Monter',
+			movingDialogCaptionText: 'Déplacer les colonnes',
+			movingDialogDisplayText: 'Déplacer les colonnes',
+			movingDialogDropTooltipText: "Déplacer ici",
+			movingDialogCloseButtonTitle: 'Fermer la boîte de dialogue de déplacement',
+			dropDownMoveLeftText: 'Déplacer vers la gauche',
+			dropDownMoveRightText: 'Déplacer vers la droite',
+			dropDownMoveFirstText: 'Déplacer en premier',
+			dropDownMoveLastText: 'Déplacer en dernier',
+			featureChooserNotReferenced: "Le script de choix de fonctionnalité n'est pas référencé. Pour éviter de recevoir ce message d'erreur, veuillez inclure le fichier ig.ui.grid.featurechooser.js ou utiliser le chargeur ou utiliser l'un des fichiers de script combiné.",
+			movingToolTipMove: 'Déplacer',
+			featureChooserSubmenuText: 'Déplacer',
+			columnVirtualizationEnabled: "Le déplacement de colonne requiert un paramètre de virtualisation différent. Utilisez RowVirtualization ou réglez virtualizationMode sur 'continuous'."
+	};
 
-    $.ig.ColumnFixing = $.ig.ColumnFixing || {};
+	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
 
-    $.extend($.ig.ColumnFixing, {
-        locale: {
-            headerFixButtonText: 'Cliquer pour verrouiller cette colonne',
-            headerUnfixButtonText: 'Cliquer pour déverrouiller cette colonne',
-            featureChooserTextFixedColumn: 'Verrouiller colonne',
-            featureChooserTextUnfixedColumn: 'Détacher colonne',
-            groupByNotSupported: "igGridGroupBy n'est pas pris en charge avec ColumnFixing",
-            virtualizationNotSupported: "L'option de virtualisation de la grille permet la virtualisation de ligne et de colonne. La virtualisation de colonne n'est pas prise en charge avec ColumnFixing. Veuillez définir l'option rowVirtualization de la grille sur vrai",
-            columnVirtualizationNotSupported: "La virtualisation de colonne n'est pas prise en charge avec ColumnFixing",
-            columnMovingNotSupported: "igGridColumnMoving n'est pas pris en charge avec ColumnFixing",
-            hidingNotSupported: "igGridHiding n'est pas pris en charge avec ColumnFixing",
-            hierarchicalGridNotSupported: "igHierarchicalGrid n'est pas pris en charge avec ColumnFixing",
-            responsiveNotSupported: "igGridResponsive n'est pas pris en charge avec ColumnFixing",
-            noGridWidthNotSupported: 'La fixation de colonne nécessite une configuration différente. La largeur de la grille doit être réglée en pourcentage ou avec des nombres en pixels.',
-            gridHeightInPercentageNotSupported: 'La fixation de colonne nécessite une configuration différente. La hauteur de la grille doit être réglée en pixels.',
-            defaultColumnWidthInPercentageNotSupported: "La largeur de colonne par défaut en pourcentage n'est pas prise en charge lors de l'utilisation de ColumnFixing",
-            columnsWidthShouldBeSetInPixels: 'ColumnFixing requiert un paramètre de largeur de colonne différent. La largeur de colonne avec la clé {key} doit être définie avec un nombre de pixels.',
-            unboundColumnsNotSupported: "ColumnFixing n'est pas pris en charge avec les colonnes indépendantes",
-            excelNavigationNotSupportedWithCurrentEditMode: "Le mode de navigation Excel est pris en charge uniquement pour les modes Modification cellule et Modification ligne. Pour prévenir cette erreur, désactivez excelNavigationMode ou bien définissez editMode sur cellule ou ligne.",
-            initialFixingNotApplied: "Le verrouillage initial n'a pas pu être appliqué sur les colonnes avec la clé : {0}. Raison : {1}", // {0} is placeholder for columnKey, {1} error message
-            setOptionGridWidthException: 'Valeur incorrecte pour la largeur de grille facultative. Avec des colonnes fixes, la largeur de la zone visible de la ou des colonnes non fixes doit être supérieure ou égale à la valeur de minimalVisibleAreaWidth.',
-            internalErrors: {
-                none: 'Aucune erreur',
-                notValidIdentifier: "Il n'existe aucune colonne avec l'identifiant spécifié",
-                fixingRefused: 'Verrouillage refusé car il existe UNIQUEMENT une colonne non verrouillée visible',
-                fixingRefusedMinVisibleAreaWidth: "Le verrouillage de colonne n'est pas autorisé, en raison de la largeur minimale de la zone visible des colonnes non verrouillées",
-                alreadyHidden: 'Vous essayez de verrouiller/déverrouiller une colonne masquée',
-                alreadyUnfixed: 'La colonne que vous essayez de déverrouiller est déjà déverrouillée',
-                alreadyFixed: 'La colonne que vous essayez de verrouiller est déjà verrouillée',
+	$.ig.locale.fr.ColumnFixing = {
+			headerFixButtonText: 'Cliquer pour verrouiller cette colonne',
+			headerUnfixButtonText: 'Cliquer pour déverrouiller cette colonne',
+			featureChooserTextFixedColumn: 'Verrouiller colonne',
+			featureChooserTextUnfixedColumn: 'Détacher colonne',
+			groupByNotSupported: "igGridGroupBy n'est pas pris en charge avec ColumnFixing",
+			virtualizationNotSupported: "L'option de virtualisation de la grille permet la virtualisation de ligne et de colonne. La virtualisation de colonne n'est pas prise en charge avec ColumnFixing. Veuillez définir l'option rowVirtualization de la grille sur vrai",
+			columnVirtualizationNotSupported: "La virtualisation de colonne n'est pas prise en charge avec ColumnFixing",
+			columnMovingNotSupported: "igGridColumnMoving n'est pas pris en charge avec ColumnFixing",
+			hidingNotSupported: "igGridHiding n'est pas pris en charge avec ColumnFixing",
+			hierarchicalGridNotSupported: "igHierarchicalGrid n'est pas pris en charge avec ColumnFixing",
+			responsiveNotSupported: "igGridResponsive n'est pas pris en charge avec ColumnFixing",
+			noGridWidthNotSupported: 'La fixation de colonne nécessite une configuration différente. La largeur de la grille doit être réglée en pourcentage ou avec des nombres en pixels.',
+			gridHeightInPercentageNotSupported: 'La fixation de colonne nécessite une configuration différente. La hauteur de la grille doit être réglée en pixels.',
+			defaultColumnWidthInPercentageNotSupported: "La largeur de colonne par défaut en pourcentage n'est pas prise en charge lors de l'utilisation de ColumnFixing",
+			columnsWidthShouldBeSetInPixels: 'ColumnFixing requiert un paramètre de largeur de colonne différent. La largeur de colonne avec la clé {key} doit être définie avec un nombre de pixels.',
+			unboundColumnsNotSupported: "ColumnFixing n'est pas pris en charge avec les colonnes indépendantes",
+			excelNavigationNotSupportedWithCurrentEditMode: "Le mode de navigation Excel est pris en charge uniquement pour les modes Modification cellule et Modification ligne. Pour prévenir cette erreur, désactivez excelNavigationMode ou bien définissez editMode sur cellule ou ligne.",
+			initialFixingNotApplied: "Le verrouillage initial n'a pas pu être appliqué sur les colonnes avec la clé : {0}. Raison : {1}", // {0} is placeholder for columnKey, {1} error message
+			setOptionGridWidthException: 'Valeur incorrecte pour la largeur de grille facultative. Avec des colonnes fixes, la largeur de la zone visible de la ou des colonnes non fixes doit être supérieure ou égale à la valeur de minimalVisibleAreaWidth.',
+			internalErrors: {
+				none: 'Aucune erreur',
+				notValidIdentifier: "Il n'existe aucune colonne avec l'identifiant spécifié",
+				fixingRefused: 'Verrouillage refusé car il existe UNIQUEMENT une colonne non verrouillée visible',
+				fixingRefusedMinVisibleAreaWidth: "Le verrouillage de colonne n'est pas autorisé, en raison de la largeur minimale de la zone visible des colonnes non verrouillées",
+				alreadyHidden: 'Vous essayez de verrouiller/déverrouiller une colonne masquée',
+				alreadyUnfixed: 'La colonne que vous essayez de déverrouiller est déjà déverrouillée',
+				alreadyFixed: 'La colonne que vous essayez de verrouiller est déjà verrouillée',
 				unfixingRefused: "Le déverrouillage est refusé car il n'existe qu'une seule colonne verrouillée visible et car il existe au moins une colonne verrouillée masquée.",
 				targetNotFound: 'La colonne cible avec la clé {key} n’a pas pu être trouvée. Vérifiez la clé utilisée pour la recherche et modifiez-la si nécessaire.'
-            }
-        }
-    });
+			}
+	};
 
-    $.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
+	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
-    $.extend($.ig.GridAppendRowsOnDemand, {
-    	locale: {
-    		loadMoreDataButtonText: "Charger d'autres données",
-    		appendRowsOnDemandRequiresHeight: "La fonction AppendRowsOnDemand requiert une hauteur",
-    		groupByNotSupported: "igGridGroupBy n'est pas pris en charge avec AppendRowsOnDemand",
-    		pagingNotSupported: "igGridPaging n'est pas pris en charge avec AppendRowsOnDemand",
-    		cellMergingNotSupported: "igGridCellMerging n'est pas pris en charge avec AppendRowsOnDemand",
-    		virtualizationNotSupported: "La virtualisation n'est pas prise en charge avec AppendRowsOnDemand"
-    	}
-    });
+	$.ig.locale.fr.GridAppendRowsOnDemand = {
+			loadMoreDataButtonText: "Charger d'autres données",
+			appendRowsOnDemandRequiresHeight: "La fonction AppendRowsOnDemand requiert une hauteur",
+			groupByNotSupported: "igGridGroupBy n'est pas pris en charge avec AppendRowsOnDemand",
+			pagingNotSupported: "igGridPaging n'est pas pris en charge avec AppendRowsOnDemand",
+			cellMergingNotSupported: "igGridCellMerging n'est pas pris en charge avec AppendRowsOnDemand",
+			virtualizationNotSupported: "La virtualisation n'est pas prise en charge avec AppendRowsOnDemand"
+	};
 
 
-    $.ig.igGridResponsive = $.ig.igGridResponsive || {};
+	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
-    $.extend($.ig.igGridResponsive, {
-    	locale: {
-    		fixedVirualizationNotSupported: "igGridResponsive n'est pas pris en charge avec la virtualisation verrouillée"
-    	}
-    });
+	$.ig.locale.fr.igGridResponsive = {
+			fixedVirualizationNotSupported: "igGridResponsive n'est pas pris en charge avec la virtualisation verrouillée"
+	};
 
-    $.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
+	$.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
-    $.extend($.ig.igGridMultiColumnHeaders, {
-    	locale: {
-    	    multiColumnHeadersNotSupportedWithColumnVirtualization: "La fonction d'en-têtes de colonnes multiples n'est pas prise en charge avec columnVirtualization",
-    	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Au moins un colonne doit être affichée lorsque vous agrandissez ou réduisez l’en-tête de colonnes multiples.',
-    	    collapsedColumnIconTooltip: "Développer",
-    	    expandedColumnIconTooltip: "Réduire"
-    	}
-    });
+	$.ig.locale.fr.igGridMultiColumnHeaders = {
+			multiColumnHeadersNotSupportedWithColumnVirtualization: "La fonction d'en-têtes de colonnes multiples n'est pas prise en charge avec columnVirtualization",
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Au moins un colonne doit être affichée lorsque vous agrandissez ou réduisez l’en-tête de colonnes multiples.',
+			collapsedColumnIconTooltip: "Développer",
+			expandedColumnIconTooltip: "Réduire"
+	};
 
-}
+	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.fr.Grid;
+	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.fr.GridFiltering;
+	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.fr.GridGroupBy;
+	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale.fr.GridHiding;
+	$.ig.GridResizing.locale = $.ig.GridResizing.locale || $.ig.locale.fr.GridResizing;
+	$.ig.GridPaging.locale = $.ig.GridPaging.locale || $.ig.locale.fr.GridPaging;
+	$.ig.GridSelection.locale = $.ig.GridSelection.locale || $.ig.locale.fr.GridSelection;
+	$.ig.GridRowSelectors.locale = $.ig.GridRowSelectors.locale || $.ig.locale.fr.GridRowSelectors;
+	$.ig.GridSorting.locale = $.ig.GridSorting.locale || $.ig.locale.fr.GridSorting;
+	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale.fr.GridSummaries;
+	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale.fr.GridUpdating;
+	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale.fr.ColumnMoving;
+	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale.fr.ColumnFixing;
+	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale.fr.GridAppendRowsOnDemand;
+	$.ig.igGridResponsive.locale = $.ig.igGridResponsive.locale || $.ig.locale.fr.igGridResponsive;
+	$.ig.igGridMultiColumnHeaders.locale = $.ig.igGridMultiColumnHeaders.locale || $.ig.locale.fr.igGridMultiColumnHeaders;
 }));// REMOVE_FROM_COMBINED_FILES

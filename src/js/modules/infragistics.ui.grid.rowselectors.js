@@ -41,7 +41,7 @@
 		The column cells can be clicked to expand children grids derriving from the expanded row.
 	*/
 	"use strict";
-	$.widget("ui.igGridRowSelectors", {
+	$.widget("ui.igGridRowSelectors", $.ui.igWidget, {
 	    /* parentWidgetName="igGrid"*/
 		options: {
 			/* type="bool" determines whether the row selectors column should contain row numbering
@@ -918,8 +918,7 @@
 		},
 		_handleHeaderCheck: function (checkbox) {
 			var sel, go = this.grid.options, v = go.virtualization || go.rowVirtualization,
-				templateData, toCheck = checkbox.attr("data-chk") === "off",
-				dataViewLength, allCheckedRecs;
+				toCheck = checkbox.attr("data-chk") === "off";
 			/* hgrid check if owner is the same */
 			sel = this._getSelectionInstance();
 			if (this.grid._selection.settings.owner !== this.grid) {
@@ -943,17 +942,27 @@
 				this._alterCheckbox(checkbox, false);
 			}
 			if (this.options.enableSelectAllForPaging && this.grid.element.data("igGridPaging")) {
-				/* unchecked and checked records should be the amount of the current data view */
-				dataViewLength = this._getDataView().length;
-				allCheckedRecs = this._getSelectionInstance().selectedRows().length;
-				templateData = [{
-					checked: dataViewLength,
-					unchecked: dataViewLength,
-					allCheckedRecords: allCheckedRecs,
-					totalRecordsCount: this._getDSLocalRecords().length
-				}];
-				this._renderOverlay(templateData, toCheck);
+			    this._renderOverlayByCheckstate(toCheck);
 			}
+		},
+		changeLocale: function () {
+		    var $overlay = this.grid.container().find("[data-rs-overlay]").first();
+		    if ($overlay.length) {
+		        $overlay.remove();
+		        this._renderOverlayByCheckstate($overlay.attr("data-rs-overlay") === "true");
+		    }
+		},
+		_renderOverlayByCheckstate: function (toCheck) {
+		    /* unchecked and checked records should be the amount of the current data view */
+		    var dataViewLength = this._getDataView().length,
+		        allCheckedRecs = this._getSelectionInstance().selectedRows().length,
+		        templateData = [{
+		            checked: dataViewLength,
+		            unchecked: dataViewLength,
+		            allCheckedRecords: allCheckedRecs,
+		            totalRecordsCount: this._getDSLocalRecords().length
+		        }];
+		    this._renderOverlay(templateData, toCheck);
 		},
 		_getDSLocalRecords: function () {
 			var ds = this.grid.dataSource,
@@ -1002,10 +1011,10 @@
 					$($.render([ this.grid.id() + "_selectAllForPagingTemplate" ](templateData))) :
 					$($.ig.tmpl(this.options.selectAllForPagingTemplate, templateData));
 			} else {
-				selectAllTemplate = $.ig.GridRowSelectors.locale.selectedRecordsText
+			    selectAllTemplate = this._getLocaleValue("selectedRecordsText")
 						.replace("${checked}", templateData[ 0 ].checked) +
 					" <a href='#' data-rs-select-all tabindex='" + ti + "'>" +
-					$.ig.GridRowSelectors.locale.selectAllText
+					this._getLocaleValue("selectAllText")
 						.replace("${totalRecordsCount}", templateData[ 0 ].totalRecordsCount) +
 					"</a>";
 				overlay = this._getDefaultOverlay(selectAllTemplate, true);
@@ -1024,10 +1033,10 @@
 					$($.render([ this.grid.id() + "_deselectAllForPagingTemplate" ](templateData))) :
 					$($.ig.tmpl(this.options.deselectAllForPagingTemplate, templateData));
 			} else {
-				deselectAllTemplate = $.ig.GridRowSelectors.locale.deselectedRecordsText
+			    deselectAllTemplate = this._getLocaleValue("deselectedRecordsText")
 						.replace("${unchecked}",  templateData[ 0 ].unchecked) +
 					" <a href='#' data-rs-deselect-all tabindex='" + ti + "'>" +
-					$.ig.GridRowSelectors.locale.deselectAllText
+					this._getLocaleValue("deselectAllText")
 						.replace("${totalRecordsCount}", templateData[ 0 ].totalRecordsCount) +
 					"</a>";
 				overlay = this._getDefaultOverlay(deselectAllTemplate, false);
@@ -1037,7 +1046,8 @@
 		_getDefaultOverlay: function (template, toCheck) {
 			var ti = this.grid.options.tabIndex;
 			return $("<div>").attr({
-				"class": "ui-widget-header ui-priority-secondary",
+			    "class": "ui-widget-header ui-priority-secondary",
+                "data-rs-overlay": !!(toCheck),
 				"tabIndex": ti,
 				"id": this.grid.id() + (toCheck ? "_" : "_de") + "select_all_overlay"
 			})
@@ -1813,7 +1823,7 @@
 			}
 			if (isSelection === false) {
 				if (this.options.requireSelection === true) {
-					throw new Error($.ig.GridRowSelectors.locale.selectionNotLoaded);
+				    throw new Error(this._getLocaleValue("selectionNotLoaded"));
 				}
 				this._skipRefresh = true;
 			}
@@ -1904,10 +1914,10 @@
 				$.proxy(this._groupByDataGenerated, this);
 			this._checkForSelection();
 			if (this._checkForColumnVirtualization()) {
-				throw new Error($.ig.GridRowSelectors.locale.columnVirtualizationEnabled);
+			    throw new Error(this._getLocaleValue("columnVirtualizationEnabled"));
 			}
 			if (this._checkForRequireSelectionWithCheckboxes()) {
-				throw new Error($.ig.GridRowSelectors.locale.requireSelectionWithCheckboxes);
+			    throw new Error(this._getLocaleValue("requireSelectionWithCheckboxes"));
 			}
 			if (String(this.grid.options.templatingEngine).toLowerCase() === "jsrender") {
 				this._jsr = true;

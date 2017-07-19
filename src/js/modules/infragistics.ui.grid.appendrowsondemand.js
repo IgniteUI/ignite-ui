@@ -31,7 +31,7 @@
 	}
 }
 (function ($) {
-	$.widget("ui.igGridAppendRowsOnDemand", {
+    $.widget("ui.igGridAppendRowsOnDemand", $.ui.igWidget, {
 		options: {
 			/* type="remote|local" Defines local or remote type of appending rows on demand in igGrid
 			```
@@ -159,24 +159,7 @@
 			auto type="string" new record will be appended to the grid while the user scrolls the scrollbar
 			button type="string" a button will be rendered at the bottom of the grid. The user should press it to load more rows
 			*/
-			loadTrigger: "auto",
-			/* type="string" Specifies caption text for the "load more data" button.
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name : "AppendRowsOnDemand",
-							loadMoreDataButtonText: "Load next chunk"
-						}
-					]
-				});
-
-				//Get
-				var loadMoreDataButtonText = $(".selector").igGridAppendRowsOnDemand("option", "loadMoreDataButtonText");
-			```
-			*/
-			loadMoreDataButtonText: $.ig.GridAppendRowsOnDemand.locale.loadMoreDataButtonText
+			loadTrigger: "auto"
 		},
 		events: {
 			/* cancel="true" Event fired before the rows are requested from the remote endpoint.
@@ -327,8 +310,13 @@
 					this._buttonRow =
 						container.append("<div class='ui-iggrid-loadmorebutton'><input type='button' id='" +
 						buttonId + "'></input></div>");
-					this.grid.container().find("#" + buttonId).igButton({
-						labelText: this.options.loadMoreDataButtonText,
+					this.grid.container().find("#" + buttonId)
+                        .attr({
+                            "data-localeid": "loadMoreDataButtonText",
+                            "data-localeattr": "value"
+                        })
+                        .igButton({
+					    labelText: this._getLocaleValue("loadMoreDataButtonText"),
 						click: $.proxy(this._nextChunk, this),
 						width: "100%"
 					});
@@ -362,12 +350,12 @@
 		_checkNotSupportedScenarios: function () {
 			/* Throw an exception for unsupported integration scenarios */
 			if (this.options.loadTrigger === "auto" && !this.grid.options.height) {
-				throw new Error($.ig.GridAppendRowsOnDemand.locale.appendRowsOnDemandRequiresHeight);
+			    throw new Error(this._getLocaleValue("appendRowsOnDemandRequiresHeight"));
 			}
 
 			if (this.grid.options.virtualization || this.grid.options.rowVirtualization ||
 				this.grid.options.columnVirtualization) {
-				throw new Error($.ig.GridAppendRowsOnDemand.locale.virtualizationNotSupported);
+			    throw new Error(this._getLocaleValue("virtualizationNotSupported"));
 			}
 
 			var i, featureName,
@@ -383,17 +371,17 @@
 				featureName = featureName.toLowerCase();
 				switch (featureName) {
 					case "groupby":
-						throw new Error($.ig.GridAppendRowsOnDemand.locale.groupByNotSupported);
+					    throw new Error(this._getLocaleValue("groupByNotSupported"));
 					case "paging":
-						throw new Error($.ig.GridAppendRowsOnDemand.locale.pagingNotSupported);
+					    throw new Error(this._getLocaleValue("pagingNotSupported"));
 					case "cellmerging":
-						throw new Error($.ig.GridAppendRowsOnDemand.locale.cellMergingNotSupported);
+					    throw new Error(this._getLocaleValue("cellMergingNotSupported"));
 				}
 			}
 		},
-		_setOption: function (key) {
+		_setOption: function (key, value) {
 			/* handle new settings and update options hash */
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._super(key, value);
 			/* options that are supported:
 			 start by throwing an error for the options that aren't supported */
 			if (key === "defaultChunkIndex") {

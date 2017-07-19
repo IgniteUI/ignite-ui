@@ -1,5 +1,5 @@
 ﻿/*!@license
-* Infragistics.Web.ClientUI Pivot Grid localization resources <build_number>
+* Infragistics.Web.ClientUI Pivot Grid localization rfrourcfr <build_number>
 *
 * Copyright (c) 2011-<year> Infragistics Inc.
 *
@@ -16,23 +16,24 @@
 	}
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.PivotGrid = $.ig.PivotGrid || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.fr = $.ig.locale.fr || {};
 
-    if (!$.ig.PivotGrid) {
-        $.ig.PivotGrid = {};
-
-        $.extend($.ig.PivotGrid, {
-            locale: {
-                filtersHeader: "Placer les champs de filtre ici",
-                measuresHeader: "Placer les éléments de données ici",
-                rowsHeader: "Placer les champs de ligne ici",
-                columnsHeader: "Placer les champs de colonne ici",
+    $.ig.locale.fr.PivotGrid = {
+                filtersHeader: "Placer lfr champs de filtre ici",
+                measurfrHeader: "Placer lfr éléments de donnéfr ici",
+                rowsHeader: "Placer lfr champs de ligne ici",
+                columnsHeader: "Placer lfr champs de colonne ici",
                 disabledFiltersHeader: "Champs de filtre",
-                disabledMeasuresHeader: "Éléments de données",
+                disabledMeasurfrHeader: "Éléments de donnéfr",
                 disabledRowsHeader: "Champs de ligne",
                 disabledColumnsHeader: "Champs de colonne",
                 noSuchAxis: "Aucun axe de ce type"
-            }
-        });
-    }
-}));// REMOVE_FROM_COMBINED_FILES
+     }
+ 
+    $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.fr.PivotGrid;
+	return $.ig.locale.fr.PivotGrid;
+}));// REMOVE_FROM_COMBINED_FILfr
