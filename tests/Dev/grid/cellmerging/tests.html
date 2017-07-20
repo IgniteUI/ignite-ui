@@ -695,7 +695,7 @@
 				equal(cells.eq(11).is(":visible"), true, "After a merged group of cells, cells should be visible");
 				
 				
-				<!-- /*	Scroll so we load a new chunk */ -->
+				/*	Scroll so we load a new chunk */
 				grid.igGrid("option", "scrollSettings", { scrollTop: 850 });
 				
 				stop();
@@ -849,7 +849,7 @@
 				ok(notPhysicallyMergedCell(cells.eq(12)), "Cell for UnitPrice with row-id=" + rows.eq(12).attr("data-id") + " should not be merged");
 				ok(startOfMergeGroupCell(cells.eq(13), 2), "Cell for UnitPrice with row-id=" + rows.eq(13).attr("data-id") + " should be merged and have rowspan 2");
 				
-				<!-- /*	Scroll so we load a new chunk */ -->
+				/*	Scroll so we load a new chunk */
 				grid.igGrid("option", "scrollSettings", { scrollTop: 200 });
 				stop();
 				setTimeout(function () {
@@ -928,7 +928,7 @@
 				ok(notPhysicallyMergedCell(cellsUnitPrice.eq(12)), "Cell for UnitPrice with row-id=" + rows.eq(12).attr("data-id") + " should not be merged");
 				ok(startOfMergeGroupCell(cellsUnitPrice.eq(13), 2), "Cell for UnitPrice with row-id=" + rows.eq(13).attr("data-id") + " should be merged and have rowspan 2");
 				
-				<!-- /*	Scroll so we load new columns*/ -->
+				/*	Scroll so we load new columns*/
 				$("#grid3_table_horizontalScrollContainer").scrollLeft(200);
 				stop();
 				setTimeout(function () {

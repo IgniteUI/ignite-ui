@@ -92,6 +92,26 @@
 				never type="string" No merging will be applied
 			*/
 			mergeOn: "sorting",
+			/* type="duplicate|null|function" Defines the rules merging is based on.
+				```
+					//Initialize
+					$(".selector").igGrid({
+						features : [
+							{
+								name : "CellMerging",
+								mergeOn: "null"
+							}
+						]
+					});
+
+					//Get
+
+				```
+				duplicate type="string" 
+				null type="string"
+				function type="function"
+			*/
+			mergeStrategy: "equal",
 			/* type="array" A list of column settings that specifies hiding options on a per column basis.
 			```
 				//Initialize
@@ -142,11 +162,18 @@
 							//Get
 							var mergeOn = $(".selector").igGridCellMerging("option", "mergeOn");
 						```
-						sorting type="string"
-						always type="string"
-						never type="string"
+						sorting type="string" The column will only be merged when sorted
+						always type="string" The column will always be merged
+						never type="string" No merging will be applied
 					*/
-					mergeOn: "sorting"
+					mergeOn: "sorting",
+					/* type="duplicate|null|function" Defines the rules merging is based on.
+
+						duplicate type="string" 
+						null type="string"
+						function type="function"
+					*/
+					mergeStrategy: "duplicate"
 				}
 			],
 			/* type="bool" Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. */
@@ -254,9 +281,49 @@
 			cellsMerged: "cellsMerged"
 		},
 		_create: function () {
-			this._sortingRequested = false;
-			this._v = false;
+			var ms = this.options.mergeStrategy;
+			if ($.type(ms) === "function") {
+				this._shouldMerge = ms;
+			} else {
+				switch (ms) {
+					case "duplicate":
+						this._shouldMerge = this._mergeDuplicate;
+						break;
+					case "null":
+						this._shouldMerge = this._mergeNull;
+						break;
+					default:
+						throw new Error();
+				}
+			}
 		},
+		_setOption: function (opt, val) {
+			switch (opt) {
+				case "mergeType":
+					throw new Exception()
+				case "mergeOn":
+					//
+					break;
+				case "mergeStrategy":
+					//
+					break;
+				default: return;
+			}	
+		},
+		// public methods
+		destroy: function () {
+			/*
+			```
+				$(".selector").igGridCellMerging("destroy");
+			```
+			*/
+			this._unmergeCells();
+			this._unregisterEvents();
+			$.Widget.prototype.destroy.call(this);
+			return this;
+		},
+		// event handlers for grid events
+		// private methods
 		_initColumnSettings: function () {
 			/* Take the configured columns settings, and for the rest use the default settings while ordering the as well */
 			var i, defaultSettings,
@@ -280,13 +347,6 @@
 					$.extend(defaultSettings, columnSettings[ i ]);
 				/* The columnKey would be in two places if columnSettings for col are set, but that's the side effect of using object for easy access of settings */
 			}
-		},
-		_gridSorting: function () {
-			this._sortingRequested = true;
-		},
-		_gridSorted: function () {
-			this._sortingRequested = false;
-			this._notInitial = true;
 		},
 		/* Return oject with keys the columns that are sorted */
 		_getSortedColumns: function () {
@@ -326,8 +386,91 @@
 		_columnsCollectionModified: function () {
 			this._gridRendered();
 		},
+		_addVirtualBorderCells: function (list, key) {
+			var ds = this.grid._getDataView();
+			if (this._v === true) {
+				/* check if there is a row above the displayed ones */
+				if (this.grid._startRowIndex > 0) {
+					list.splice(0, 0,
+						{ txt: String(ds[ this.grid._startRowIndex - 1 ][ key ]), fictive: true }
+						);
+				}
+				/* check if there is a row below the displayed ones */
+				if (this.grid._startRowIndex + this.grid._virtualRowCount <
+					this.grid._getDataView().length) {
+					list.splice(list.length, 0,
+						{
+							txt: String(ds[ this.grid._startRowIndex + this.grid._virtualRowCount ][ key ]),
+							fictive: true
+						}
+					);
+				}
+			}
+		},
+		_getSystemFixedColumnsCount: function () {
+			var firstRow = this.grid.fixedContainer()
+				.find("tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow]):first");
+			return firstRow.children("[data-parent='true'],[data-skip='true'],th").length;
+		},
+		_getSystemColumnsCount: function () {
+			var firstRow = this.grid.container()
+				.find("#" + this.grid.id() +
+				" tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow]):first");
+			return firstRow.children("[data-parent='true'],[data-skip='true'],th").length;
+		},
+		_getEventArgsForCell: function (cell) {
+			var args, row, rKey, rIdx, val;
+			if (cell[ 0 ].fictive) {
+				// fictive cell
+				row = null;
+				rKey = null;
+				rIdx = this.grid._startRowIndex ? this.grid._startRowIndex - 1 : -1;
+				val = cell[ 0 ].txt;
+			} else {
+				row = cell.closest("tr");
+				rKey = row.attr("data-id");
+				rIdx = this._getVisibleRowIndex(row);
+				if (rKey === "" || rKey === null || rKey === undefined) {
+					rKey = rIdx;
+				}
+				val = cell.html();
+			}
+			args = {
+				owner: this,
+				row: row,
+				rowIndex: rIdx,
+				rowKey: rKey,
+				grid: this.grid,
+				value: val
+			};
+			return args;
+		},
+		_getComparableCellText: function (cell) {
+			var text = cell[ 0 ].fictive ? cell[ 0 ].txt : cell.html().replace(/^&nbsp;$/, ""); // removing empty cell's &nbsp; markup
+			if (this.grid.dataSource.settings.sorting.caseSensitive === false) {
+				text = text.toLowerCase();
+			}
+			return text;
+		},
+		_getVisibleRowIndex: function (row) {
+			return row.closest("tbody")
+				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])")
+				.index(row) + (this.grid._startRowIndex || 0);
+		},
+		_areMerged: function (prvRec, curRec, columnKey) {
+
+		},
+		// predefined merge strategy funcs
+		_mergeDuplicate: function () {
+
+		},
+		_mergeNull: function () {
+
+		},
 		_mergeCells: function (key) {
 			var cellAria = this.grid.id() + "_" + key,
+				dv = this.grid._getDataView();
+				tbodyParent,	// the tbody parent of the column
 				cells,			// all cells to be painted
 				startCell,		// the cell at the start of a merge group
 				prvCell,		// the cell from the previous pass
@@ -341,18 +484,20 @@
 				i,				// cell iterator
 				args,			// event arguments
 				cval,			// current repeating value
-				noCancel;		// event cancelled
+				noCancel,
+				prevRec,
+				curRec;		// event cancelled
 			if (hasFixedCols && this.grid.isFixedColumn(key)) {
-				// M.H. 23 Aug 2013 Fix for bug #150006: When row selectors are enabled and you sort a fixed column the cell merging is applied to the wrong column.
-				cells = this.grid.container()
-					.find("#" + this.grid.id() + "_fixed tbody tr>td[aria-describedby=\'" + cellAria + "\']");
+				tbody = this.grid.fixedTable().children("tbody");
 			} else {
-				cells = this.grid.container()
-					.find("#" + this.grid.id() + " tbody tr>td[aria-describedby=\'" + cellAria + "\']");
+				tbody = this.grid.element.children("tbody");
 			}
+			cells = tbody.find("tr>td[aria-describedby=\'" + cellAria + "\']");
 			/* the function will add fictive cells to the start and end of the cell array
 			representing the data of the cell above and below the visible arrea of a hierarchical grid */
-			this._addVirtualBorderCells(cells, key);
+			i = this.grid._startRowIndex;
+			
+			// this._addVirtualBorderCells(cells, key);
 			prvCell = cells.eq(0);
 			for (i = 1; i < cells.length; i++) {
 				curCell = cells.eq(i);
@@ -430,77 +575,6 @@
 				}
 			}
 		},
-		_addVirtualBorderCells: function (list, key) {
-			var ds = this.grid._getDataView();
-			if (this._v === true) {
-				/* check if there is a row above the displayed ones */
-				if (this.grid._startRowIndex > 0) {
-					list.splice(0, 0,
-						{ txt: String(ds[ this.grid._startRowIndex - 1 ][ key ]), fictive: true }
-						);
-				}
-				/* check if there is a row below the displayed ones */
-				if (this.grid._startRowIndex + this.grid._virtualRowCount <
-					this.grid._getDataView().length) {
-					list.splice(list.length, 0,
-						{
-							txt: String(ds[ this.grid._startRowIndex + this.grid._virtualRowCount ][ key ]),
-							fictive: true
-						}
-					);
-				}
-			}
-		},
-		_getSystemFixedColumnsCount: function () {
-			var firstRow = this.grid.fixedContainer()
-				.find("tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow]):first");
-			return firstRow.children("[data-parent='true'],[data-skip='true'],th").length;
-		},
-		_getSystemColumnsCount: function () {
-			var firstRow = this.grid.container()
-				.find("#" + this.grid.id() +
-				" tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow]):first");
-			return firstRow.children("[data-parent='true'],[data-skip='true'],th").length;
-		},
-		_getEventArgsForCell: function (cell) {
-			var args, row, rKey, rIdx, val;
-			if (cell[ 0 ].fictive) {
-				// fictive cell
-				row = null;
-				rKey = null;
-				rIdx = this.grid._startRowIndex ? this.grid._startRowIndex - 1 : -1;
-				val = cell[ 0 ].txt;
-			} else {
-				row = cell.closest("tr");
-				rKey = row.attr("data-id");
-				rIdx = this._getVisibleRowIndex(row);
-				if (rKey === "" || rKey === null || rKey === undefined) {
-					rKey = rIdx;
-				}
-				val = cell.html();
-			}
-			args = {
-				owner: this,
-				row: row,
-				rowIndex: rIdx,
-				rowKey: rKey,
-				grid: this.grid,
-				value: val
-			};
-			return args;
-		},
-		_getComparableCellText: function (cell) {
-			var text = cell[ 0 ].fictive ? cell[ 0 ].txt : cell.html().replace(/^&nbsp;$/, ""); // removing empty cell's &nbsp; markup
-			if (this.grid.dataSource.settings.sorting.caseSensitive === false) {
-				text = text.toLowerCase();
-			}
-			return text;
-		},
-		_getVisibleRowIndex: function (row) {
-			return row.closest("tbody")
-				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])")
-				.index(row) + (this.grid._startRowIndex || 0);
-		},
 		_unmergeCells: function (columnKey) {
 			var dataRows = this.grid.element
 				.children("tbody")
@@ -529,28 +603,19 @@
 			}
 		},
 		_createHandlers: function () {
-			this._sortingInitiatedHandler = $.proxy(this._gridSorting, this);
-			this._sortingHandler = $.proxy(this._gridSorted, this);
 			this._virtualRowsHandler = $.proxy(this._rrn, this);
 			this._virtualColumnsHandler = $.proxy(this._rcn, this);
 			this._columnsCollectionModifiedHandler = $.proxy(this._columnsCollectionModified, this);
 		},
 		_registerEvents: function () {
-			this.grid.element.bind({
-				"iggridsortingcolumnsorting": this._sortingInitiatedHandler,
-				"iggridsortingcolumnsorted": this._sortingHandler,
-				"iggridvirtualrecordsrender": this._virtualRowsHandler,
-				"iggridvirtualhorizontalscroll": this._virtualColumnsHandler,
-				"iggridcolumnscollectionmodified": this._columnsCollectionModifiedHandler
+			this.grid.element.on({
+				"iggridvirtualrecordsrender.cellmerging": this._virtualRowsHandler,
+				"iggridvirtualhorizontalscroll.cellmerging": this._virtualColumnsHandler,
+				"iggridcolumnscollectionmodified.cellmerging": this._columnsCollectionModifiedHandler
 			});
 		},
 		_unregisterEvents: function () {
-			var tbl = this.grid.element;
-			tbl.unbind("iggridsortingcolumnsorting", this._sortingInitiatedHandler);
-			tbl.unbind("iggridsortingcolumnsorted", this._sortingHandler);
-			tbl.unbind("iggridvirtualrecordsrender", this._virtualRowsHandler);
-			tbl.unbind("iggridvirtualhorizontalscroll", this._virtualColumnsHandler);
-			tbl.unbind("iggridcolumnscollectionmodified", this._columnsCollectionModifiedHandler);
+			this.grid.element.off(".cellmerging");
 		},
 		_injectGrid: function (gridInstance) {
 			this.grid = gridInstance;
@@ -561,17 +626,6 @@
 			this._unregisterEvents();
 			this._registerEvents();
 			this._initColumnSettings();
-		},
-		destroy: function () {
-			/*
-			```
-				$(".selector").igGridCellMerging("destroy");
-			```
-			*/
-			this._unmergeCells();
-			this._unregisterEvents();
-			$.Widget.prototype.destroy.call(this);
-			return this;
 		}
 	});
 	$.extend($.ui.igGridCellMerging, { version: "<build_number>" });
