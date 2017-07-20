@@ -12,6 +12,7 @@
 *	jquery.ui.mouse.js
 *	jquery.ui.draggable.js
 *	jquery.ui.droppable.js
+*	infragistics.ui.widget.js
 *	infragistics.ui.grid.framework.js
 *	infragistics.ui.grid.shared.js
 *	infragistics.ui.grid.featurechooser.js
@@ -39,7 +40,7 @@
 }
 (function ($) {
 
-	$.widget("ui.igGridGroupBy", {
+	$.widget("ui.igGridGroupBy", $.ui.igWidget, {
 		css: {
 			/* Classes applied to the markup that's being dragged*/
 			dragMarkup: "ui-iggrid-dragMarkup",
@@ -203,40 +204,6 @@
 			dataRecordsOnly type="string" Only data records are included in page processing(metadata group-by records are ignored)
 			*/
 			pagingMode: "allRecords",
-			/* type="string" Text that will be shown in the GroupBy area when there are no grouped columns
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [{
-						name: "GroupBy",
-						emptyGroupByAreaContent: "Put here columns to group by"
-					}]
-				});
-
-				//	Get
-				var opValue = $(".selector").igGridGroupBy("option", "emptyGroupByAreaContent");
-			```
-			*/
-			emptyGroupByAreaContent: $.ig.GridGroupBy.locale.emptyGroupByAreaContent,
-			/* type="string" Text of the link that opens the [GroupBy Dialog](http://www.igniteui.com/help/iggrid-group-by-dialog-overview).
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [{
-						name: "GroupBy",
-						emptyGroupByAreaContentSelectColumns: "Select Columns to Group By"
-					}]
-				});
-
-				//	Get
-				var text = $(".selector").igGridGroupBy("option", "emptyGroupByAreaContentSelectColumns");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "emptyGroupByAreaContentSelectColumns", "Select Columns to Group By");
-			```
-			*/
-			emptyGroupByAreaContentSelectColumns:
-				$.ig.GridGroupBy.locale.emptyGroupByAreaContentSelectColumns,
 			/* type="bool" Specifies if grouped rows will have an expander image that will allow end users to expand and collapse them. This option can be set only at initialization.
 			```
 				//Initialize
@@ -974,64 +941,6 @@
 					]
 				}
 			],
-			/* type="string" specifies the expand indicator tooltip for grouped rows
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [{
-						name: "GroupBy",
-						expandTooltip: "Custom expand tooltip"
-					}]
-				});
-
-				//	Get
-				var opValue = $(".selector").igGridGroupBy("option", "expandTooltip");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "expandTooltip", "Custom expand tooltip");
-			```
-			*/
-			expandTooltip: $.ig.GridGroupBy.locale.expandTooltip,
-			/* type="string" specifies the collapse indicator tooltip for grouped rows
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							collapseTooltip: "Collapse group"
-						}
-					]
-				});
-
-				//Get
-				var opValue = $(".selector").igGridGroupBy("option", "collapseTooltip");
-
-				//Set
-				$(".selector").igGridGroupBy("option", "collapseTooltip", "Collapse group");
-			```
-			*/
-			collapseTooltip: $.ig.GridGroupBy.locale.collapseTooltip,
-			/* type="string" specifies the tooltip for the remove button
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							removeButtonTooltip: "Do not group by this column"
-						}
-					]
-				});
-
-				//	Get
-				var opValue = $(".selector").igGridGroupBy("option", "removeButtonTooltip");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "removeButtonTooltip", "Do not group by this column");
-			```
-			*/
-			removeButtonTooltip: $.ig.GridGroupBy.locale.removeButtonTooltip,
 			/* type="bool" Enables/disables immediate column grouping/ungrouping. When false operation is delayed until after "Apply" button is clicked by the user.
 			```
 				//Initialize
@@ -1052,207 +961,6 @@
 			```
 			*/
 			modalDialogGroupByOnClick: false,
-			/* type="string" specifies the text of GroupBy button in the GroupBy Dialog
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							modalDialogGroupByButtonText: "Group"
-						}
-					]
-				});
-
-				//	Get
-				var text = $(".selector").igGridGroupBy("option", "modalDialogGroupByButtonText");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "modalDialogGroupByButtonText", "Group");
-			```
-			*/
-			modalDialogGroupByButtonText: $.ig.GridGroupBy.locale.modalDialogGroupByButtonText,
-			/* type="string" Specifies caption for each descending sorted column in GroupBy Dialog
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							modalDialogCaptionButtonDesc: "Descending"
-						}
-					]
-				});
-
-				//	Get
-				var text = $(".selector").igGridGroupBy("option", "modalDialogCaptionButtonDesc");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "modalDialogCaptionButtonDesc", "Descending");
-			```
-			*/
-			modalDialogCaptionButtonDesc: $.ig.GridGroupBy.locale.modalDialogCaptionButtonDesc,
-			/* type="string" Specifies caption for each ascending sorted column in GroupBy Dialog
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							modalDialogCaptionButtonAsc: "Acsending"
-						}
-					]
-				});
-
-				//	Get
-				var text = $(".selector").igGridGroupBy("option", "modalDialogCaptionButtonAsc");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "modalDialogCaptionButtonAsc", "Acsending");
-			```
-			*/
-			modalDialogCaptionButtonAsc: $.ig.GridGroupBy.locale.modalDialogCaptionButtonAsc,
-			/* type="string" Specifies caption button ungroup in GroupBy Dialog
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							modalDialogCaptionButtonUngroup: "Ungroup"
-						}
-					]
-				});
-
-				//	Get
-				var text = $(".selector").igGridGroupBy("option", "modalDialogCaptionButtonUngroup");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "modalDialogCaptionButtonUngroup", "Ungroup");
-			```
-			*/
-			modalDialogCaptionButtonUngroup: $.ig.GridGroupBy.locale.modalDialogCaptionButtonUngroup,
-			/* type="string" Specifies caption text for the GroupBy Dialog
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							modalDialogCaptionText: "Modal Dialog"
-						}
-					]
-				});
-
-				//	Get
-				var text = $(".selector").igGridGroupBy("option", "modalDialogCaptionText");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "modalDialogCaptionText", "Modal Dialog");
-			```
-			*/
-			modalDialogCaptionText: $.ig.GridGroupBy.locale.modalDialogCaptionText,
-			/* type="string" Specifies label for layouts dropdown in the GroupBy Dialog
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							modalDialogDropDownLabel: "Layouts"
-						}
-					]
-				});
-
-				//	Get
-				var text = $(".selector").igGridGroupBy("option", "modalDialogDropDownLabel");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "modalDialogDropDownLabel", "Layouts");
-			```
-			*/
-			modalDialogDropDownLabel: $.ig.GridGroupBy.locale.modalDialogDropDownLabel,
-			/* type="string" Specifies name of the root layout which is shown layouts tree dialog
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							modalDialogRootLevelHierarchicalGrid: "Root Layout"
-						}
-					]
-				});
-
-				//	Get
-				var rootLabel = $(".selector").igGridGroupBy("option", "modalDialogRootLevelHierarchicalGrid");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "modalDialogRootLevelHierarchicalGrid", "Root Layout");
-			```
-			*/
-			modalDialogRootLevelHierarchicalGrid:
-				$.ig.GridGroupBy.locale.modalDialogRootLevelHierarchicalGrid,
-			/* type="string" Specifies caption of layouts dropdown button in the GroupBy Dialog
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							modalDialogDropDownButtonCaption: "Layouts"
-						}
-					]
-				});
-
-				//	Get
-				var text = $(".selector").igGridGroupBy("option", "modalDialogDropDownButtonCaption");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "modalDialogDropDownButtonCaption", "Layouts");
-			```
-			*/
-			modalDialogDropDownButtonCaption: $.ig.GridGroupBy.locale.modalDialogDropDownButtonCaption,
-			/* type="string" Specifies label for "Clear all" button in the GroupBy Dialog
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							modalDialogClearAllButtonLabel: "Clear All"
-						}
-					]
-				});
-
-				//	Get
-				var text = $(".selector").igGridGroupBy("option", "modalDialogClearAllButtonLabel");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "modalDialogClearAllButtonLabel", "Clear All");
-			```
-			*/
-			modalDialogClearAllButtonLabel:
-				$.ig.GridGroupBy.locale.modalDialogClearAllButtonLabel,
-			/* type="string" Specifies caption for the hyperlink which opens the GroupBy Dialog
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [{
-						name: "GroupBy",
-						emptyGroupByAreaContentSelectColumnsCaption: "Select Columns to Group By"
-					}]
-				});
-
-				//	Get
-				var text = $(".selector").igGridGroupBy("option", "emptyGroupByAreaContentSelectColumnsCaption");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "emptyGroupByAreaContentSelectColumnsCaption", "Select Columns to Group By");
-			```
-			*/
-			emptyGroupByAreaContentSelectColumnsCaption:
-				$.ig.GridGroupBy.locale.emptyGroupByAreaContentSelectColumnsCaption,
 			/* type="number" Specifies width of layouts dropdown in the GroupBy Dialog
 			```
 				//Initialize
@@ -1357,47 +1065,6 @@
 				number type="number" The dialog height can be set in pixels as a number. Example values: 800, 700.
 			*/
 			modalDialogHeight: "",
-			/* M.H. 9 March 2012 Fix for bug #103978*/
-			/* type="string" Specifies text of button which apply changes in modal dialog
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							modalDialogButtonApplyText: "Apply"
-						}
-					]
-				});
-
-				//	Get
-				var text = $(".selector").igGridGroupBy("option", "modalDialogButtonApplyText");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "modalDialogButtonApplyText", "Apply");
-			```
-			*/
-			modalDialogButtonApplyText: $.ig.GridGroupBy.locale.modalDialogButtonApplyText,
-			/* type="string" Specifies text of button which cancel changes in the GroupBy Dialog
-			```
-				//Initialize
-				$(".selector").igGrid({
-					features: [
-						{
-							name: "GroupBy",
-							modalDialogButtonCancelText: "Cancel"
-						}
-					]
-				});
-
-				//	Get
-				var text = $(".selector").igGridGroupBy("option", "modalDialogButtonCancelText");
-
-				//	Set
-				$(".selector").igGridGroupBy("option", "modalDialogButtonCancelText", "Cancel");
-			```
-			*/
-			modalDialogButtonCancelText: $.ig.GridGroupBy.locale.modalDialogButtonCancelText,
 			/* type="bool" Format grouped column using the formatter set in [igGrid.columns.formatter](ui.iggrid#options:columns.formatter) or [igGrid.columns.format](ui.iggrid#options:columns.format).
 			```
 				//Initialize
@@ -2189,20 +1856,65 @@
 			this._modalSelectedLayout = null;
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
+		_getModalDialog: function () {
+			return this.grid._rootContainer()
+					.find("#" + this.grid.id() + "_groupby_modalDialog");
+		},
+		changeLocale: function () {
+			var $dialog = this._getModalDialog(), self = this, colHeaderText;
+			this._setGroupAreaTextContent(
+				$(".ui-iggrid-groupbyarea .ui-iggrid-groupbyareatext",
+				this.grid.container()
+				));
+			this._super($(".ui-iggrid-grouparealist",
+				this.grid.container()
+			));
+
+			this._super($("tbody>tr.ui-iggrid-groupedrow",
+				this.grid.container()
+			));
+
+			/* reapply the template to the group summary rows */
+			this.grid.container().find("tr.ui-iggrid-summaryrow>td[gbsummaryiconcell]")
+				.each(function () {
+					$(this).attr("title",
+						self._getSummaryIconTitle($(this).data("colheader"), $(this).data("groupval"))
+					);
+				});
+
+			if ($dialog.length) {
+				$dialog[ this.options.dialogWidget ]("option", {
+					modalDialogCaptionText: this._getLocaleValue("modalDialogCaptionText"),
+					buttonApplyText: this._getLocaleValue("modalDialogButtonApplyText"),
+					buttonCancelText: this._getLocaleValue("modalDialogButtonCancelText")
+				});
+				this._super($dialog);
+				/* change the locales in aria-label attributes */
+				$dialog.find("a[data-localeid='modalDialogGroupByButtonText']")
+					.each(function () {
+						colHeaderText = $(this).parent().next("span.ui-iggrid-dialog-text").text();
+						$(this).attr("aria-label",
+							self._getLocaleValue("modalDialogGroupByButtonText") + " " + colHeaderText);
+					});
+				$dialog.find("button[data-localeid='modalDialogCaptionButtonUngroup']")
+					.each(function () {
+						colHeaderText = $(this).prev("span.ui-iggrid-dialog-text").text();
+						$(this).attr("aria-label",
+							self._getLocaleValue("modalDialogCaptionButtonUngroup") + " " + colHeaderText);
+					});
+			}
+		},
 		_setOption: function (key, value) {
-			var modalDialog = this.grid.container().find("#" + this.grid.id() + "_groupby_modalDialog");
-			$.Widget.prototype._setOption.apply(this, arguments);
+			var modalDialog = this._getModalDialog();
+			this._super(key, value);
 			if (key === "expansionIndicatorVisibility") {
-				throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 			}
 			/* M.H. 14 March 2012 Fix for bug #104700 */
 			switch (key) {
 				case "modalDialogGroupByOnClick":
-					this.grid.container().find("#" + this.grid.id() + "_groupby_modalDialog").remove();
+					this._getModalDialog().remove();
 					this._renderGroupByDialog();
-					break;
-				case "modalDialogCaptionText":
-					modalDialog[ this.options.dialogWidget ]("option", "modalDialogCaptionText", value);
 					break;
 				case "modalDialogAnimationDuration":
 					modalDialog[ this.options.dialogWidget ]("option", "animationDuration", value);
@@ -2212,12 +1924,6 @@
 					break;
 				case "modalDialogHeight":
 					modalDialog[ this.options.dialogWidget ]("option", "modalDialogHeight", value);
-					break;
-				case "modalDialogButtonApplyText":
-					modalDialog[ this.options.dialogWidget ]("option", "buttonApplyText", value);
-					break;
-				case "modalDialogButtonCancelText":
-					modalDialog[ this.options.dialogWidget ]("option", "buttonCancelText", value);
 					break;
 				case "groupByAreaVisibility":
 					this._setGroupByAreaVisibility(value);
@@ -2314,13 +2020,13 @@
 					.attr("id", this.grid.id() + "_groupby_modalDialog");
 			modalDialog[ this.options.dialogWidget ]({
 				renderFooterButtons: !o.modalDialogGroupByOnClick,
-				modalDialogCaptionText: o.modalDialogCaptionText,
+				modalDialogCaptionText: self._getLocaleValue("modalDialogCaptionText"),
 				modalDialogWidth: o.modalDialogWidth,
 				modalDialogHeight: o.modalDialogHeight,
 				animationDuration: o.modalDialogAnimationDuration,
 				/* M.H. 9 March 2012 Fix for bug #103978 */
-				buttonApplyText: o.modalDialogButtonApplyText,
-				buttonCancelText: o.modalDialogButtonCancelText,
+				buttonApplyText: self._getLocaleValue("modalDialogButtonApplyText"),
+				buttonCancelText: self._getLocaleValue("modalDialogButtonCancelText"),
 				/* M.H. 8 May 2012 Fix for bug #110344 */
 				containment: containment,
 				gridContainer: this.grid.container(),
@@ -2369,9 +2075,13 @@
 					.appendTo(
 						$("<a></a>")
 							.appendTo($captionButtonContainer)
-							.attr("title", $.ig.GridHiding.locale.columnChooserCloseButtonTooltip)
-							.attr("href", "#")
-							.attr("role", "button")
+							.attr({
+								"title": this._getLocaleValue("columnChooserCloseButtonTooltip"),
+								"href": "#",
+								"role": "button",
+								"data-localeid": "columnChooserCloseButtonTooltip",
+								"data-localeattr": "title"
+							})
 							.addClass("ui-dialog-titlebar-close ui-corner-all")
 					);
 			} else {
@@ -2387,7 +2097,7 @@
 				$(".selector").igGridGroupBy("openGroupByDialog");
 			```
 			*/
-			var modalDialog = this.grid.container().find("#" + this.grid.id() + "_groupby_modalDialog");
+			var modalDialog = this._getModalDialog();
 			modalDialog[ this.options.dialogWidget ]("openModalDialog");
 		},
 		closeGroupByDialog: function () {
@@ -2396,13 +2106,12 @@
 				$(".selector").igGridGroupBy("closeGroupByDialog");
 			```
 			*/
-			var modalDialog = this.grid.container().find("#" + this.grid.id() + "_groupby_modalDialog");
+			var modalDialog = this._getModalDialog();
 			modalDialog[ this.options.dialogWidget ]("closeModalDialog");
 		},
 		_groupByDialogOpening: function () {
 			var noCancel,
-				modalDialog = this.grid.container()
-				.find("#" + this.grid.id() + "_groupby_modalDialog");
+				modalDialog = this._getModalDialog();
 			noCancel = this._trigger(this.events.modalDialogOpening, null,
 				{ modalDialogElement: modalDialog, owner: this });
 			if (noCancel) {
@@ -2420,7 +2129,7 @@
 				self = this,
 				o = this.options,
 				css = this.css,
-				modalDialog = this.grid.container().find("#" + this.grid.id() + "_groupby_modalDialog"),
+				modalDialog = this._getModalDialog(),
 				noCancel,
 				$groupedColumns,
 				$ungroupedColumns;
@@ -2477,7 +2186,7 @@
 			var o = this.options, fn, w, dW, $ddField,
 				self = this,
 				css = this.css,
-				modalDialog = this.grid.container().find("#" + this.grid.id() + "_groupby_modalDialog"),
+				modalDialog = this._getModalDialog(),
 				$content = modalDialog[ this.options.dialogWidget ]("getContent"),
 				cancelFunc,
 				htmlLayouts,
@@ -2494,10 +2203,12 @@
 				.addClass(css.modalDialogLayoutsContainer)
 				.appendTo($content);
 
-			htmlLayouts = "<div style='float: left;'>" + o.modalDialogDropDownLabel + "</div>" +
+			htmlLayouts = "<div style='float: left;'>" +
+				self._getLocaleValue("modalDialogDropDownLabel") + "</div>" +
 				"<div class='" + css.dialogLayoutsDD + "'>" +
 				"	<div id='" + this.grid.id() + "_groupby_modalDialog_layoutsDDField' class='" +
-				css.dialogLayoutsDDField + "'>" + o.modalDialogRootLevelHierarchicalGrid + "</div>" +
+				css.dialogLayoutsDDField + "'>" +
+				self._getLocaleValue("modalDialogRootLevelHierarchicalGrid") + "</div>" +
 				"	<span id='" + this.grid.id() +
 				"_groupby_modalDialog_layoutsDDButton' style='float:right;'>^</span>" +
 				"	<div style='clear: both;'></div>" +
@@ -2507,7 +2218,8 @@
 			$layoutsContainer.html(htmlLayouts);
 			$buttonDD = this.grid.container()
 				.find("#" + this.grid.id() + "_groupby_modalDialog_layoutsDDButton");
-			$buttonDD.wrap("<a href='#' title='" + o.modalDialogDropDownButtonCaption + " '></a>");
+			$buttonDD.wrap("<a href='#' title='" +
+			self._getLocaleValue("modalDialogDropDownButtonCaption") + " '></a>");
 			cancelFunc = function (e) { e.preventDefault(); e.stopPropagation(); };
 
 			$buttonDD.closest("div").bind({
@@ -2764,7 +2476,7 @@
 		},
 		_groupByDialogButtonOKClick: function (e) {
 			var noCancel, noCancelGroupBy, i, j, len, tempGroupedCol, copy, o = this.options, $hTable,
-				modalDialog = this.grid.container().find("#" + this.grid.id() + "_groupby_modalDialog"),
+				modalDialog = this._getModalDialog(),
 				isToCallGroupedColumnsChanged = false;
 			this._tempGroupedColumns = this._tempGroupedColumns || [];
 			/* M.H. 13 March 2012 Fix for bug #104524 */
@@ -3252,16 +2964,20 @@
 			$li.appendTo($ul);
 			/*this._insertColumnModalDialog($ul, $li, columnSetting.columnIndex); */
 			liHTML = "<span id='" + buttonAscDescId + "' class='" +
-				css.dialogButtonAsc + "' role='button' title='" + o.modalDialogCaptionButtonAsc + "'>" +
+				css.dialogButtonAsc + "' role='button' title='" +
+				self._getLocaleValue("modalDialogCaptionButtonAsc") + "'" +
+				" data-localeid='modalDialogCaptionButtonAsc' data-localeattr='title'>" +
 				"	<span class='" + css.dialogButtonAscIcon + "'></span>" +
 				"</span>" +
 				"<span class='" + css.dialogGroupedColumnTextContainer + "'>" +
 				column.headerText + "</span>" +
 				"<button type='button' id='" + buttonUngroupId + "' class='" + css.dialogButtonUngroup +
-				"' role='button' title='" + o.modalDialogCaptionButtonUngroup + "' aria-label='" +
-				o.modalDialogCaptionButtonUngroup + " " + column.headerText + "' >" +
+				"' role='button' title='" + self._getLocaleValue("modalDialogCaptionButtonUngroup") + "'" +
+				" data-localeid='modalDialogCaptionButtonUngroup' data-localeattr='title' aria-label='" +
+				self._getLocaleValue("modalDialogCaptionButtonUngroup") + " " + column.headerText + "' >" +
 				"	<span class='" + css.dialogButtonUngroupContainer + "'></span>" +
-				"	<span class='ui-button-text'>" + o.modalDialogCaptionButtonUngroup + "</span>" +
+				"	<span class='ui-button-text' data-localeid='modalDialogCaptionButtonUngroup'>" +
+					self._getLocaleValue("modalDialogCaptionButtonUngroup") + "</span>" +
 				"</button>";
 			$li.html(liHTML);
 			$buttonUngroup = this.grid.container().find("#" + buttonUngroupId);
@@ -3331,7 +3047,7 @@
 			var o = this.options, noCancel,
 				$buttonAscDesc = this.grid.container().find("#" + this.grid.id() + "_" +
 				key + "_groupbydialog_groupedcolumns_buttonascdesc"),
-				modalDialog = this.grid.container().find("#" + this.grid.id() + "_groupby_modalDialog"),
+				modalDialog = this._getModalDialog(),
 				isAsc = $buttonAscDesc.data("isAsc"),
 				dir = isAsc ? "desc" : "asc";
 			/* M.H. 13 March 2012 Fix for bug #104705 */
@@ -3355,7 +3071,7 @@
 				$buttonAscDesc = this.grid.container().find("#" + this.grid.id() + "_" +
 				key + "_groupbydialog_groupedcolumns_buttonascdesc"),
 				$spanIcon = $buttonAscDesc.find("span:eq(0)"),
-				caption;
+				caption, localeAttrId;
 			if (isAsc === true) {
 				$buttonAscDesc
 					.removeClass(css.dialogButtonDesc)
@@ -3363,7 +3079,8 @@
 				$spanIcon
 					.removeClass(css.dialogButtonDescIcon)
 					.addClass(css.dialogButtonAscIcon);
-				caption = this.options.modalDialogCaptionButtonAsc;
+				caption = this._getLocaleValue("modalDialogCaptionButtonAsc");
+				localeAttrId = "modalDialogCaptionButtonAsc";
 			} else {
 				$buttonAscDesc
 					.removeClass(css.dialogButtonAsc)
@@ -3371,10 +3088,12 @@
 				$spanIcon
 					.removeClass(css.dialogButtonAscIcon)
 					.addClass(css.dialogButtonDescIcon);
-				caption = this.options.modalDialogCaptionButtonDesc;
+				caption = this._getLocaleValue("modalDialogCaptionButtonDesc");
+				localeAttrId = "modalDialogCaptionButtonDesc";
 			}
 			/* M.H. 13 March 2012 Fix for bug #104509 */
-			$buttonAscDesc.data("isAsc", isAsc).attr("title", caption);
+			$buttonAscDesc.data("isAsc", isAsc).attr("title", caption)
+				.attr("data-localeid", localeAttrId);
 		},
 		_renderDialogButtonClearAll: function () {
 			/* M.H. 8 March 2012 Fix for bug #103407 */
@@ -3384,16 +3103,17 @@
 			var self = this,
 				o = this.options,
 				resetButtonId = self.grid.id() + "_groupbydialog_reset_button",
-				modalDialog = this.grid.container().find("#" + this.grid.id() + "_groupby_modalDialog"),
+				modalDialog = this._getModalDialog(),
 				$captionButtonContainer,
 				$resetButton;
 			if (this.grid.container().find("#" + resetButtonId).length === 0) {
 				$captionButtonContainer = modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 				$resetButton = $("<button type='button'></button>")
 					.attr("id", resetButtonId)
+					.attr("data-localeid", "modalDialogClearAllButtonLabel")
 					.appendTo($captionButtonContainer);
 				$resetButton.igButton({
-					labelText: o.modalDialogClearAllButtonLabel,
+					labelText: self._getLocaleValue("modalDialogClearAllButtonLabel"),
 					click: function (e) {
 						var noCancel, $groupedUL, $ungroupedUL, layouts = [  ];
 						noCancel = self._trigger(self.events.modalDialogButtonResetClick, e,
@@ -3444,8 +3164,10 @@
 			$li.appendTo($ul);
 			$a = $li.find("a:first");
 			$a.addClass(css.modalDialogSortByColumn);
-			$a.html(o.modalDialogGroupByButtonText);
-			$a.attr("aria-label", o.modalDialogGroupByButtonText + " " + column.headerText);
+			$a.html(self._getLocaleValue("modalDialogGroupByButtonText"));
+			$a.attr("data-localeid", "modalDialogGroupByButtonText");
+			$a.attr("aria-label", self._getLocaleValue("modalDialogGroupByButtonText") +
+			" " + column.headerText);
 			$li.bind({
 				click: function (e) {
 					var noCancel, $nextLi;
@@ -3475,13 +3197,16 @@
 			return $li;
 		},
 		_setGroupAreaTextContent: function ($area) {
-			var text = this.options.emptyGroupByAreaContent,
-				linkText = this.options.emptyGroupByAreaContentSelectColumns,
-				linkTextCaption = this.options.emptyGroupByAreaContentSelectColumnsCaption, $a, self = this;
+			var text = this._getLocaleValue("emptyGroupByAreaContent"),
+				linkText = this._getLocaleValue("emptyGroupByAreaContentSelectColumns"),
+				linkTextCaption = this._getLocaleValue("emptyGroupByAreaContentSelectColumnsCaption"),
+				$a, self = this;
 
 			/* modalDialog[ this.options.dialogWidget ]("openModalDialog"); */
 			text = text.replace("{0}", "<a href='#' id='" + this.grid.id() +
-				"_link_selectcolumns' title='" + linkTextCaption + "'>" + linkText + "</a>");
+				"_link_selectcolumns' title='" + linkTextCaption +
+				"' data-localeid='emptyGroupByAreaContentSelectColumns' data-localeattr='title'>"
+				+ linkText + "</a>");
 			$area.html(text);
 			$a = this.grid.container().find("#" + this.grid.id() + "_link_selectcolumns");
 			$a.bind({
@@ -3937,10 +3662,10 @@
 				shtml = "", tmpl, title, j, hide = false;
 			if (!collapsed) {
 				css = this.css.groupByExpandCellExpanded;
-				title = this.options.collapseTooltip;
+				title = this._getLocaleValue("collapseTooltip");
 			} else {
 				css = this.css.groupByExpandCellCollapsed;
-				title = this.options.expandTooltip;
+				title = this._getLocaleValue("expandTooltip");
 				if (indent > 0 && !this.grid.options.virtualization) {
 					hide = true;
 				}
@@ -3952,7 +3677,10 @@
 					"' gbexpandcell='1'" +
 					" tabindex='" + this.grid.options.tabIndex +
 					"'><span class='ui-iggrid-expandbuttoncontainer-group-by' style='margin-left:" +
-					margin + "px;'><span class='" + css + "' title='" + title + "'></span></span></td>";
+					margin + "px;'><span class='" + css + "' title='" + title + "'" +
+					"data-localeid='" + (collapsed ? "expandTooltip" : "collapseTooltip") + "'" +
+					"data-localeattr='title'" +
+					"></span></span></td>";
 			} else {
 				expcell = "<td class='" + this.css.groupByExpandColumn +
 							classAttr.replace(/class=\"/, "").replace(/\"/, "") +
@@ -4019,7 +3747,9 @@
 				state + "' data-glevel='" + indent + "'" + //(hide ? " style='display:none;'" : "") +
 				" aria-expanded='" + (!collapsed ? "true" : "false") + "'" +
 				" aria-describedby='" + this.grid.id() + "_" + col.key + "'" +
-				" title='" + $.ig.GridGroupBy.locale.summaryRowTitle + "'" +
+				" title='" + this._getLocaleValue("summaryRowTitle") + "'" +
+				" data-localeid='summaryRowTitle'" +
+				" data-localeattr='title'" +
 				" data-id='" + gbRec.id + "'" +
 				" data-row-idx='" + rowInd + "'" +
 							" tabindex='" + this.grid.options.tabIndex +
@@ -4027,6 +3757,11 @@
 			tr = this._calcRealSummary(tr, gbRec.fieldName, gbRec.val, gbRec.recs, gbRec.recs);
 			tr = tr.replace(new RegExp("__sum__", "g"), gbRec.recs.length);
 			return tr;
+		},
+		_getSummaryIconTitle: function (colHeader, groupVal) {
+			return this._getLocaleValue("summaryIconTitle")
+				.replace("{0}", colHeader)
+				.replace("{1}", groupVal);
 		},
 		_renderSummaryRecord: function (gbRec, rowInd) {
 			var grid = this.grid,
@@ -4057,9 +3792,7 @@
 				groupVal = new Date(parseInt(groupVal, 10));
 			}
 			groupVal = this.grid._renderCell(groupVal, cscol);
-			summaryIconTitle = $.ig.GridGroupBy.locale.summaryIconTitle
-								.replace("{0}", colHeader)
-								.replace("{1}", groupVal);
+			summaryIconTitle = this._getSummaryIconTitle(colHeader, groupVal);
 
 			/* Add icon cell */
 			tr += "<td class='" + this.css.groupBySummaryIconColumn + "'" +
@@ -4067,6 +3800,8 @@
 					" tabindex='" + this.grid.options.tabIndex + "'" +
 					" title='" + summaryIconTitle + "'" +
 					" data-skip='true'" +
+					" data-colheader='" + colHeader + "'" +
+					" data-groupval='" + groupVal + "'" +
 					">" +
 						"<span class='ui-iggrid-summaryiconcontainer-group-by'>" +
 							"<span class='" + this.css.groupBySummaryIcon + "' style='margin-left:" + margin + "px;'>" +
@@ -4951,14 +4686,14 @@
 					.attr("data-state", "collapsed")
 					.attr("aria-expanded", "false")
 					.find(".ui-iggrid-expandbutton")
-					.attr("title", this.options.expandTooltip)
+					.attr("title", this._getLocaleValue("expandTooltip"))
 						.removeClass(this.css.groupByExpandCellExpanded)
 						.addClass(this.css.groupByExpandCellCollapsed);
 			} else {
 					$row.attr("data-state", "expanded")
 					.attr("aria-expanded", "true")
 					.find(".ui-iggrid-expandbutton")
-					.attr("title", this.options.collapseTooltip)
+					.attr("title", this._getLocaleValue("collapseTooltip"))
 						.removeClass(this.css.groupByExpandCellCollapsed)
 						.addClass(this.css.groupByExpandCellExpanded);
 					}
@@ -5158,7 +4893,9 @@
 				if (!$.ig.util.isTouch) {
 					/* create remove button */
 					$("<span></span>").appendTo(item).addClass("ui-iggrid-groupbyremovebutton")
-						.attr("title", groupby.options.removeButtonTooltip).bind({
+						.attr("data-localeid", "removeButtonTooltip")
+						.attr("data-localeattr", "title")
+						.attr("title", groupby._getLocaleValue("removeButtonTooltip")).bind({
 							mouseup: $.proxy(groupby._removeButtonClick, groupby),
 							mousedown: mousedownFunc
 							/*							mouseover: $.proxy(groupby._removeButtonHover, groupby), */
@@ -5288,7 +5025,7 @@
 				$(".selector").igGridGroupBy("destroy");
 			```
 			*/
-			var modalDialog = this.grid.container().find("#" + this.grid.id() + "_groupby_modalDialog");
+			var modalDialog = this._getModalDialog();
 			/* remove the groupby area */
 			this.grid.container().find(".ui-iggrid-groupbyarea").remove();
 			this._removeInitCallbacks();
@@ -6019,7 +5756,7 @@
 			if ((gridOptions.virtualization === true || gridOptions.rowVirtualization === true ||
 				gridOptions.columnVirtualization === true) && gridOptions.virtualizationMode === "fixed") {
 				/*Grouping not working with fixed virtualization */
-				throw new Error($.ig.GridGroupBy.locale.fixedVirualizationNotSupported);
+				throw new Error(this._getLocaleValue("fixedVirualizationNotSupported"));
 			}
 		}
 	});
