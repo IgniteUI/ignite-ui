@@ -58,6 +58,7 @@
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
 
 	$.ig.locale.ru.GridFiltering = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			startsWithNullText: "Начинается с...",
 			endsWithNullText: "Оканчивается на...",
 			containsNullText: "Содержит...",
@@ -134,6 +135,7 @@
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
 	$.ig.locale.ru.GridGroupBy = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			emptyGroupByAreaContent: "Поместите колонку сюда или {0} для группировки",
 			emptyGroupByAreaContentSelectColumns: "выберите колонки",
 			emptyGroupByAreaContentSelectColumnsCaption: "выберите колонки",
@@ -159,6 +161,7 @@
 	$.ig.GridHiding = $.ig.GridHiding || {};
 
 	$.ig.locale.ru.GridHiding = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			columnChooserDisplayText: "Выбор колонок",
 			hiddenColumnIndicatorTooltipText: "Скрытые колонки",
 			columnHideText: "Скрыть",
@@ -178,6 +181,7 @@
 		$.ig.GridResizing = $.ig.GridResizing || {};
 
 		$.ig.locale.ru.GridResizing = {
+				optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			    noSuchVisibleColumn: "Не удалось найти видимый столбец с заданным ключом. Изменение размера возможно только для видимых столбцов.",
 			    resizingAndFixedVirtualizationNotSupported: "Если включена виртуализация либо виртуализация столбцов и для параметра virtualizationMode установлено значение фиксированная, функция изменения размера не работает. Чтобы избежать этого, установите для параметра virtualizationMode значение 'continuous' либо используйте только опцию rowVirtualization."
 		};
@@ -185,6 +189,7 @@
 	$.ig.GridPaging = $.ig.GridPaging || {};
 
 	$.ig.locale.ru.GridPaging = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			pageSizeDropDownLabel: "Показать ",
 			pageSizeDropDownTrailingLabel: "записей",
 			//pageSizeDropDownTemplate: "Show ${dropdown} records",
@@ -210,12 +215,14 @@
     $.ig.GridSelection = $.ig.GridSelection || {};
 
    $.ig.locale.ru.GridSelection = {
+	   		optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
         	persistenceImpossible: "Сохранение состояния селекции при обновлении возможно только при установки опции primaryKey в igGrid. Чтобы избежать этой ошибки, пожалуйста, установите первичный ключ или отключите сохранение состояния."
     };
 
 	$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
 	$.ig.locale.ru.GridRowSelectors = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			selectionNotLoaded: "igGridSelection не включена. Чтобы избежать этого сообщения об ошибке, включите опцию селекции (Selection) в таблице или установите опцию requireSelection в модуле Row Selectors в false.",
 			columnVirtualizationEnabled: "Если включена виртуализация столбцов, опция igGridRowSelectors не поддерживается. Используйте опцию rowVirtualization или установите для параметра virtualizationMode значение 'continuous'.",
 			selectedRecordsText: "Вы выделили ${checked} записей.",
@@ -228,6 +235,7 @@
 	$.ig.GridSorting = $.ig.GridSorting || {};
 
 	$.ig.locale.ru.GridSorting = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			sortedColumnTooltip: 'отсортировано ${direction}',
 			unsortedColumnTooltip: 'нажмите для сортировки колонки',
 			ascending: 'по возрастанию',
@@ -250,6 +258,7 @@
 	$.ig.GridSummaries = $.ig.GridSummaries || {};
 
 	$.ig.locale.ru.GridSummaries = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			featureChooserText: "Скрыть сводки",
 			featureChooserTextHide: "Показать сводки",
 			dialogButtonOKText: 'OK',
@@ -270,6 +279,7 @@
 	$.ig.GridUpdating = $.ig.GridUpdating || {};
 
 	$.ig.locale.ru.GridUpdating = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			doneLabel: 'Готово',
 			doneTooltip: 'Завершить редактирование и обновить',
 			cancelLabel: 'Отмена',
@@ -307,6 +317,7 @@
     $.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
     $.ig.locale.ru.ColumnMoving = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
             movingDialogButtonApplyText: 'Готово',
             movingDialogButtonCancelText: 'Отмена',
             movingDialogCaptionButtonDesc: 'Переместить вверх',
@@ -328,6 +339,7 @@
     $.ig.ColumnFixing = $.ig.ColumnFixing || {};
 
     $.ig.locale.ru.ColumnFixing = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
             headerFixButtonText: 'Нажмите для закрепления этой колонки',
             headerUnfixButtonText: 'Нажмите для открепления этой колонки',
             featureChooserTextFixedColumn: 'Закрепить колонку',
@@ -363,6 +375,7 @@
     $.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
     $.ig.locale.ru.GridAppendRowsOnDemand = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
     		loadMoreDataButtonText: 'Загрузить больше данных',
     		appendRowsOnDemandRequiresHeight: 'Требуется установить высоту для использования AppendRowsOnDemand',
     		groupByNotSupported: 'igGridGroupBy не поддерживается вместе с AppendRowsOnDemand',
@@ -374,12 +387,14 @@
     $.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
     $.ig.locale.ru.igGridResponsive = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
     	    fixedVirualizationNotSupported: 'Опция igGridResponsive не поддерживается с фиксированной виртуализацией'
     };
 
     $.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
     $.ig.locale.ru.igGridMultiColumnHeaders = {
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
     	    multiColumnHeadersNotSupportedWithColumnVirtualization: 'Заголовки для нескольких столбцов не поддерживаются с опцией columnVirtualization',
     	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'При растягивании или сжатии заголовка для нескольких столбцов у вас должен отображаться хотя бы один столбец.',
     	    collapsedColumnIconTooltip: "Растянуть",

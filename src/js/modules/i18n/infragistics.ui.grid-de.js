@@ -58,6 +58,7 @@
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
 
 	$.ig.locale.de.GridFiltering = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 			startsWithNullText: "Beginnt mit...",
 			endsWithNullText: "Endet mit...",
 			containsNullText: "Enthält...",
@@ -134,6 +135,7 @@
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
 	$.ig.locale.de.GridGroupBy = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 			emptyGroupByAreaContent: "Ziehen Sie eine Spalte hierher oder {0} zu Gruppiert nach",
 			emptyGroupByAreaContentSelectColumns: "Spalten auswählen",
 			emptyGroupByAreaContentSelectColumnsCaption: "Spalten auswählen",
@@ -159,6 +161,7 @@
 	$.ig.GridHiding = $.ig.GridHiding || {};
 
 	$.ig.locale.de.GridHiding = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 			columnChooserDisplayText: "Spaltenwahl",
 			hiddenColumnIndicatorTooltipText: "Ausgeblendete Spalte(n)",
 			columnHideText: "Ausblenden",
@@ -178,6 +181,7 @@
 	$.ig.GridResizing = $.ig.GridResizing || {};
 
 	$.ig.locale.de.GridResizing = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 			noSuchVisibleColumn: "Mit dem angegebenen Schlüssel konnte keine sichtbare Spalte gefunden werden. Sie können nur die Größe sichtbarer Spalten ändern.",
 			resizingAndFixedVirtualizationNotSupported: "Die Funktion zur Größenänderung funktioniert nicht, wenn bei fixiertem virtualizationMode entweder die Virtualisierung oder die Spaltenvirtualisierung aktiviert ist. Um diese Ausnahme zu verhindern stellen Sie virtualizationMode bitte auf 'continuous' oder verwenden Sie nur rowVirtualization."
 	};
@@ -185,6 +189,7 @@
 	$.ig.GridPaging = $.ig.GridPaging || {};
 
 	$.ig.locale.de.GridPaging = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 			pageSizeDropDownLabel: "Anzeigen ",
 			pageSizeDropDownTrailingLabel: "Datensätze",
 			//pageSizeDropDownTemplate: "${dropdown} Datensätze anzeigen",
@@ -210,12 +215,14 @@
 	$.ig.GridSelection = $.ig.GridSelection || {};
 
 	$.ig.locale.de.GridSelection = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 			persistenceImpossible: "Für die dauerhafte Auswahl zwischen Zuständen ist es erforderlich, dass die igGrid's primaryKey-Option eingestellt ist. Um den Erhalt dieses Fehlers zu vermeiden definieren Sie bitte einen primary key oder deaktivieren Sie die Dauerhaftigkeit."
 	};
 
 	$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
 	$.ig.locale.de.GridRowSelectors = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 			selectionNotLoaded: "igGridSelection ist nicht initialisiert. Um den Erhalt dieser Fehlermeldung zu vermeiden, aktivieren Sie bitte das Feature Selection für das Raster oder legen Sie die Eigenschaft requireSelection property der Funktion Row Selectors auf False fest.",
 			columnVirtualizationEnabled: "igGridRowSelectors wird bei aktivierter Spaltenvirtualisierung nicht unterstützt. Verwenden Sie rowVirtualization oder stellen Sie den virtualizationMode auf 'continuous'.",
 			selectedRecordsText: "Sie haben ${checked} Datensätze ausgewählt.",
@@ -228,6 +235,7 @@
 	$.ig.GridSorting = $.ig.GridSorting || {};
 
 	$.ig.locale.de.GridSorting = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 			sortedColumnTooltipFormat: 'sortiert ${direction}',
 			unsortedColumnTooltip: 'Klicken, um Spalte zu sortieren',
 			ascending: 'aufsteigend',
@@ -250,6 +258,7 @@
 	$.ig.GridSummaries = $.ig.GridSummaries || {};
 
 	$.ig.locale.de.GridSummaries = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 			featureChooserText: "Übersicht ausblenden",
 			featureChooserTextHide: "Übersicht anzeigen",
 			dialogButtonOKText: 'OK',
@@ -270,6 +279,7 @@
 	$.ig.GridUpdating = $.ig.GridUpdating || {};
 
 	$.ig.locale.de.GridUpdating = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 			doneLabel: 'Fertig',
 			doneTooltip: 'Bearbeitung beenden und aktualisieren',
 			cancelLabel: 'Abbrechen',
@@ -307,6 +317,7 @@
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
 	$.ig.locale.de.ColumnMoving = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 			movingDialogButtonApplyText: 'Übernehmen',
 			movingDialogButtonCancelText: 'Abbrechen',
 			movingDialogCaptionButtonDesc: 'Nach unten verschieben',
@@ -328,6 +339,7 @@
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
 
 	$.ig.locale.de.ColumnFixing = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 			headerFixButtonText: 'Klicken, um diese Spalte zu binden',
 			headerUnfixButtonText: 'Klicken, um diese Spalte zu lösen',
 			featureChooserTextFixedColumn: 'Spalte befestigen',
@@ -363,6 +375,7 @@
 $.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 $.ig.locale.de.GridAppendRowsOnDemand = {
+		optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 		loadMoreDataButtonText: 'Mehr Daten laden',
 		appendRowsOnDemandRequiresHeight: 'Die Funktion AppendRowsOnDemand erfordert Höhe',
 		groupByNotSupported: 'igGridGroupBy wird nicht mit AppendRowsOnDemand unterstützt',
@@ -374,12 +387,14 @@ $.ig.locale.de.GridAppendRowsOnDemand = {
 $.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
 $.ig.locale.de.igGridResponsive = {
+		optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 		fixedVirualizationNotSupported: 'Bei der fixierten Virtualisierung wird igGridResponsive nicht unterstützt'
 };
 
 $.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
 $.ig.locale.de.igGridMultiColumnHeaders = {
+		optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
 		multiColumnHeadersNotSupportedWithColumnVirtualization: 'Bei columnVirtualization wird die Funktion für mehrspaltige Kopfzeilen nicht unterstützt',
 		atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Es sollte mindestens eine Spalte angezeigt werden, wenn Sie mehrzeilige Kopfzeilen erweitern oder reduzieren.',
 		collapsedColumnIconTooltip: "Erweitern",

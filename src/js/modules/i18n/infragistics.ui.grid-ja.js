@@ -58,6 +58,7 @@
 		$.ig.GridFiltering = $.ig.GridFiltering || {};
 
 		$.ig.locale.ja.GridFiltering = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				startsWithNullText: "～で始まる",
 				endsWithNullText: "～で終わる",
 				containsNullText: "～を含む",
@@ -132,6 +133,7 @@
 		$.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
 		$.ig.locale.ja.GridGroupBy = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				emptyGroupByAreaContent: "グループ化するには、列をここへドラッグするか、{0}します。",
 				emptyGroupByAreaContentSelectColumns: "列を選択",
 				emptyGroupByAreaContentSelectColumnsCaption: "列を選択",
@@ -157,6 +159,7 @@
 		$.ig.GridHiding = $.ig.GridHiding || {};
 
 		$.ig.locale.ja.GridHiding = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				columnChooserDisplayText: "列の選択",
 				hiddenColumnIndicatorTooltipText: "非表示列",
 				columnHideText: "非表示",
@@ -176,6 +179,7 @@
 		$.ig.GridResizing = $.ig.GridResizing || {};
 
 		$.ig.locale.ja.GridResizing = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				noSuchVisibleColumn: "指定したキーの表示列はありません。showColumn() メソッドは、サイズ変更する前の列に使用してください。",
 				resizingAndFixedVirtualizationNotSupported: "列のサイズ変更に異なる仮想化設定が必要です。rowVirtualization を使用し、virtualizationMode を continuous に設定してください。 "
 		};
@@ -183,6 +187,7 @@
 		$.ig.GridPaging = $.ig.GridPaging || {};
 
 		$.ig.locale.ja.GridPaging = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				pageSizeDropDownLabel: "表示: ",
 				pageSizeDropDownTrailingLabel: "レコード",
 				//pageSizeDropDownTemplate: "${dropdown} レコードの表示",
@@ -208,12 +213,14 @@
 	$.ig.GridSelection = $.ig.GridSelection || {};
 
 	$.ig.locale.ja.GridSelection = {
+			optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 			persistenceImpossible: "選択の永続化に異なる構成を使用してください。グリッドの primaryKey オプションを構成してください。"
 	};
 
 		$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
 		$.ig.locale.ja.GridRowSelectors = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				selectionNotLoaded: "igGridSelection は初期化されていません。選択をグリッドで有効にしてください。",
 				columnVirtualizationEnabled: "RowSelectors に異なる仮想化設定を使用してください。rowVirtualization を使用、または virtualizationMode を continuous に設定してください。",
 				selectedRecordsText: "${checked} レコードを選択しました。",
@@ -226,6 +233,7 @@
 		$.ig.GridSorting = $.ig.GridSorting || {};
 
 		$.ig.locale.ja.GridSorting = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				sortedColumnTooltipFormat: '${direction}で並べ替え済み',
 				unsortedColumnTooltip: '列の並べ替え',
 				ascending: '昇順',
@@ -248,6 +256,7 @@
 		$.ig.GridSummaries = $.ig.GridSummaries || {};
 
 		$.ig.locale.ja.GridSummaries = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				featureChooserText: "集計非表示",
 				featureChooserTextHide: "集計の表示",
 				dialogButtonOKText: 'OK',
@@ -267,6 +276,7 @@
 		$.ig.GridUpdating = $.ig.GridUpdating || {};
 
 		$.ig.locale.ja.GridUpdating = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				doneLabel: 'OK',
 				doneTooltip: '編集を終了して更新します',
 				cancelLabel: 'キャンセル',
@@ -304,6 +314,7 @@
 		$.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
 		$.ig.locale.ja.ColumnMoving = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				movingDialogButtonApplyText: '適用',
 				movingDialogButtonCancelText: 'キャンセル',
 				movingDialogCaptionButtonDesc: '下へ移動',
@@ -325,6 +336,7 @@
 		$.ig.ColumnFixing = $.ig.ColumnFixing || {};
 
 		$.ig.locale.ja.ColumnFixing = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				headerFixButtonText: 'この列を固定',
 				headerUnfixButtonText: 'この列の固定解除',
 				featureChooserTextFixedColumn: '列の固定',
@@ -360,6 +372,7 @@
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.ja.GridAppendRowsOnDemand = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				loadMoreDataButtonText: 'その他のデータを読み込む',
 				appendRowsOnDemandRequiresHeight: 'AppendRowsOnDemand に他の構成を使用してください。グリッドの高さを設定してください。',
 				groupByNotSupported: 'AppendRowsOnDemand に他の構成を使用してください。GroupBy を無効にしてください。',
@@ -372,12 +385,14 @@
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
 	$.ig.locale.ja.igGridResponsive = {
+			optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 			fixedVirualizationNotSupported: 'レスポンシブ機能の仮想化設定で virtualizationMode を continuous に設定してください。'
 	};
 
 	$.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
 	$.ig.locale.ja.igGridMultiColumnHeaders = {
+			optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 			multiColumnHeadersNotSupportedWithColumnVirtualization: '複数列ヘッダーの構成で columnVirtualization を無効にしてください。',
 			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: '複数列ヘッダーを展開/縮小するときに 1 列以上表示されている必要があります。',
 			collapsedColumnIconTooltip: "展開",

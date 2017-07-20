@@ -58,6 +58,7 @@
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
 
 	$.ig.locale.en.GridFiltering = {
+		    optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			startsWithNullText: "Starts with...",
 			endsWithNullText: "Ends with...",
 			containsNullText: "Contains...",
@@ -134,6 +135,7 @@
 	$.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
 	$.ig.locale.en.GridGroupBy = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			emptyGroupByAreaContent: "Drag a column here or {0} to Group By",
 			emptyGroupByAreaContentSelectColumns: "select columns",
 			emptyGroupByAreaContentSelectColumnsCaption: "select columns",
@@ -159,6 +161,7 @@
 	$.ig.GridHiding = $.ig.GridHiding || {};
 
 	$.ig.locale.en.GridHiding = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			columnChooserDisplayText: "Column Chooser",
 			hiddenColumnIndicatorTooltipText: "Hidden Column(s)",
 			columnHideText: "Hide",
@@ -178,6 +181,7 @@
 	$.ig.GridResizing = $.ig.GridResizing || {};
 
 	$.ig.locale.en.GridResizing = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			noSuchVisibleColumn: "There is no visible column for the specified key. The showColumn() method should be used on the column before trying to resize it.",
 			resizingAndFixedVirtualizationNotSupported: "Resizing columns requires a different virtualization setting. Use rowVirtualization and set the virtualizationMode to 'continuous'."
 	};
@@ -185,6 +189,7 @@
 	$.ig.GridPaging = $.ig.GridPaging || {};
 
 	$.ig.locale.en.GridPaging = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			pageSizeDropDownLabel: "Show ",
 			pageSizeDropDownTrailingLabel: "records",
 			//pageSizeDropDownTemplate: "Show ${dropdown} records",
@@ -210,12 +215,14 @@
 	$.ig.GridSelection = $.ig.GridSelection || {};
 
 	$.ig.locale.en.GridSelection = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			persistenceImpossible: "Persisting selection requires a different configuration. The primary key option of the grid should be configured."
 	};
 
 	$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
 	$.ig.locale.en.GridRowSelectors = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			selectionNotLoaded: "igGridSelection has not been initialized. Selection should be enabled for the grid.",
 			columnVirtualizationEnabled: "Row Selectors require a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'.",
 			selectedRecordsText: "You have selected ${checked} records.",
@@ -228,6 +235,7 @@
 	$.ig.GridSorting = $.ig.GridSorting || {};
 
 	$.ig.locale.en.GridSorting = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			sortedColumnTooltipFormat: 'Sorted ${direction}',
 			unsortedColumnTooltip: 'Sort column',
 			ascending: 'ascending',
@@ -250,6 +258,7 @@
 	$.ig.GridSummaries = $.ig.GridSummaries || {};
 
 	$.ig.locale.en.GridSummaries = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			featureChooserText: "Hide Summaries",
 			featureChooserTextHide: "Show Summaries",
 			dialogButtonOKText: 'OK',
@@ -270,6 +279,7 @@
 	$.ig.GridUpdating = $.ig.GridUpdating || {};
 
 	$.ig.locale.en.GridUpdating = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			doneLabel: 'Done',
 			doneTooltip: 'Stop editing and update',
 			cancelLabel: 'Cancel',
@@ -307,6 +317,7 @@
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
 	
 	$.ig.locale.en.ColumnMoving = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			movingDialogButtonApplyText: 'Apply',
 			movingDialogButtonCancelText: 'Cancel',
 			movingDialogCaptionButtonDesc: 'Move down',
@@ -328,6 +339,7 @@
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
 	
 	$.ig.locale.en.ColumnFixing = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			headerFixButtonText: 'Fix this column',
 			headerUnfixButtonText: 'Unfix this column',
 			featureChooserTextFixedColumn: 'Fix column',
@@ -363,6 +375,7 @@
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.en.GridAppendRowsOnDemand = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			loadMoreDataButtonText: 'Load more data',
 			appendRowsOnDemandRequiresHeight: 'Append Rows On Demand requires a different configuration. The grid height should be set.',
 			groupByNotSupported: 'Append Rows On Demand requires a different configuration. Group By should be disabled.',
@@ -374,12 +387,14 @@
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
 	$.ig.locale.en.igGridResponsive = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			fixedVirualizationNotSupported: 'The Responsive functionality requires a different virtualization setting. virtualizationMode should be set to "continuous".'
 	};
 
 	$.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
 	$.ig.locale.en.igGridMultiColumnHeaders = {
+			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Multi-column headers require a different configuration. columnVirtualization should be disabled.',
 			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'You should have at least one column shown when you expand or collapse a multi-column header.',
 			collapsedColumnIconTooltip: "Expand",

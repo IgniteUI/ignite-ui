@@ -58,6 +58,7 @@
     $.ig.GridFiltering = $.ig.GridFiltering || {};
 
     $.ig.locale.bg.GridFiltering = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
             startsWithNullText: "Започва с...",
             endsWithNullText: "Завършва на...",
             containsNullText: "Съдържа...",
@@ -134,6 +135,7 @@
     $.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
     $.ig.locale.bg.GridGroupBy = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
             emptyGroupByAreaContent: "Издърпайте колона до тук или {0} за да групирате",
             emptyGroupByAreaContentSelectColumns: "изберете колони",
             emptyGroupByAreaContentSelectColumnsCaption: "изберете колони",
@@ -159,6 +161,7 @@
     $.ig.GridHiding = $.ig.GridHiding || {};
 
     $.ig.locale.bg.GridHiding = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
             columnChooserDisplayText: "Избиране на колони",
             hiddenColumnIndicatorTooltipText: "Скрита колона/колони",
             columnHideText: "Скрий",
@@ -178,6 +181,7 @@
     $.ig.GridResizing = $.ig.GridResizing || {};
 
     $.ig.locale.bg.GridResizing = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
             noSuchVisibleColumn: "Не съществува видима колона със зададения ключ. Методът showColumn() трябва да бъде използван върху колоната преди да се опитате да промените размерите ѝ.",
             resizingAndFixedVirtualizationNotSupported: 'Оразмеряването на колоните изисква различни настройки на виртуализация. Използвайте rowVirtualization или настройте virtualizationMode на "continuous".'
     };
@@ -185,6 +189,7 @@
     $.ig.GridPaging = $.ig.GridPaging || {};
 
     $.ig.locale.bg.GridPaging = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
             pageSizeDropDownLabel: "Покажи ",
             pageSizeDropDownTrailingLabel: "записи",
             //pageSizeDropDownTemplate: "Show ${dropdown} records",
@@ -210,12 +215,14 @@
     $.ig.GridSelection = $.ig.GridSelection || {};
 
     $.ig.locale.bg.GridSelection = {
+         optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
          persistenceImpossible: "Избора на състояние изисква различна конфигурация. Опцията primaryKey на мрежата трябва да бъде настроена."
     };
 
     $.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
     $.ig.locale.bg.GridRowSelectors = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
             selectionNotLoaded: "igGridSelection не е бил инициализиран. Селектирането трябва да бъде включено за мрежата.",
             columnVirtualizationEnabled: 'RowSelectors изисква различна настройка на виртуализацията. Използвайте rowVirtualization и настройте virtualizationMode на "continuous".',
             selectedRecordsText: "Вие избрахте ${checked} записи.",
@@ -228,6 +235,7 @@
     $.ig.GridSorting = $.ig.GridSorting || {};
 
     $.ig.locale.bg.GridSorting = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
             sortedColumnTooltip: 'сортирано ${direction}',
             unsortedColumnTooltip: 'Сортиране на колона',
             ascending: 'възходящ ред',
@@ -250,6 +258,7 @@
     $.ig.GridSummaries = $.ig.GridSummaries || {};
 
     $.ig.locale.bg.GridSummaries = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
             featureChooserText: "Скрий обобщение",
             featureChooserTextHide: "Покажи обобщение",
             dialogButtonOKText: 'OK',
@@ -270,6 +279,7 @@
     $.ig.GridUpdating = $.ig.GridUpdating || {};
 
     $.ig.locale.bg.GridUpdating = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
             doneLabel: 'Готово',
             doneTooltip: 'Излез и запази промените',
             cancelLabel: 'Отказ',
@@ -307,6 +317,7 @@
     $.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
     $.ig.locale.bg.ColumnMoving = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
             movingDialogButtonApplyText: 'Приложи',
             movingDialogButtonCancelText: 'Отказ',
             movingDialogCaptionButtonDesc: 'Премести надолу',
@@ -328,6 +339,7 @@
     $.ig.ColumnFixing = $.ig.ColumnFixing || {};
 
     $.ig.locale.bg.ColumnFixing = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
             headerFixButtonText: 'Фиксирай колоната',
             headerUnfixButtonText: 'Освободи колоната',
             featureChooserTextFixedColumn: 'Фиксирай колоната',
@@ -363,6 +375,7 @@
     $.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
     $.ig.locale.bg.GridAppendRowsOnDemand = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
             loadMoreDataButtonText: 'Зареди още данни',
             appendRowsOnDemandRequiresHeight: 'AppendRowsOnDemand изисква различна конфигурация. Височината на мрежата трябва да бъде зададена.',
             groupByNotSupported: 'AppendRowsOnDemand изисква различна конфигурация. GroupBy трябва да бъде изключено.',
@@ -374,12 +387,14 @@
     $.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
     $.ig.locale.bg.igGridResponsive = {
+           optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
     	   fixedVirualizationNotSupported: 'Функцията Responsive изисква различна настройка на виртуализацията. virtualizationMode трябва да бъде зададен като "continuous".'
     };
 
     $.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
     $.ig.locale.bg.igGridMultiColumnHeaders = {
+            optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
     	    multiColumnHeadersNotSupportedWithColumnVirtualization: 'Multi-column headers изисква различна конфигурация. columnVirtualization трябва да бъде изключен.',
     	    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Трябва да има поне 1 показана колона, когато multi-column header е collapsed или expanded.',
     	    collapsedColumnIconTooltip: "Разтвори",
