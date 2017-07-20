@@ -307,6 +307,9 @@
 				case "mergeStrategy":
 					//
 					break;
+				case "columnSettings":
+					//
+					break;
 				default: return;
 			}	
 		},
@@ -322,22 +325,56 @@
 			$.Widget.prototype.destroy.call(this);
 			return this;
 		},
-		// event handlers for grid events
-		// private methods
+		mergeColumn: function (column, raiseEvents) {
+			var colKey;
+			if ($.type(column) === "number") {
+				colKey = this.grid.options.columns[ column ].key;
+			} else {
+				colKey = column;
+			}
+			this._mergeCells(null, colKey, raiseEvents);
+		},
+		unmergeColumn: function (column) {
+			var colKey;
+			if ($.type(column) === "number") {
+				colKey = this.grid.options.columns[ column ].key;
+			} else {
+				colKey = column;
+			}
+			this._unmergeCells(colKey);
+		},
+		isMerged: function (column) {
+			var colKey;
+			colKey = $.type(column) === "number" ? this.grid.options.columns[ column ].key : column;
+			return this._mergedColumns[ colKey ];
+		},
+		_createModel: function () {
+			var cols = this.grid.options.columns,
+				colSetting, o = this.options,
+				visibleColumns = this.grid._visibleColumns();
+			for (var i = 0; i < cols.length; i++) {
+				colSetting = this._columnSettings[ visibleColumns[ i ].key ];
+				if (colSetting.mergeOn === "never") { continue; }
+				if ((o.mergeOn === "always" ||
+					(o.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ])) ||
+					(colSetting.mergeOn === "always" ||
+					(colSetting.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ]))) {
+					this._mergingModel[ visibleColumns[ i ].key ] = true;
+				}
+			}
+		},
 		_initColumnSettings: function () {
 			/* Take the configured columns settings, and for the rest use the default settings while ordering the as well */
 			var i, defaultSettings,
 				columns = this.grid.options.columns,
 				columnSettings = this.options.columnSettings;
 			this._columnSettings = [];
-
 			/* Initialize the default settings */
 			for (i = 0; i < columns.length; i++) {
 				this._columnSettings[ columns[ i ].key ] = {
 					mergeOn: this.options.mergeOn ? this.options.mergeOn : "sorting"
 				};
 			}
-
 			/* Merge the columSettings with the default ones */
 			for (i = 0; i < columnSettings.length; i++) {
 				if (!columnSettings[ i ].columnKey) { continue; }
@@ -362,18 +399,17 @@
 			var key, index, i, j, colSetting,
 				visibleColumns = this.grid._visibleColumns(),
 				sortedColumns = this._getSortedColumns();
-
 			if (this.options.mergeType === "physical" &&
 				this.grid.options.virtualizationMode === "fixed") {
-					this._unmergeCells();
+				this._unmergeCells();
 			}
-
 			for (i = 0; i < visibleColumns.length; i++) {
 				colSetting = this._columnSettings[ visibleColumns[ i ].key ];
 				if (colSetting.mergeOn === "never") { continue; }
 				if (colSetting.mergeOn === "always" ||
 					(colSetting.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ])) {
-					this._mergeCells(visibleColumns[ i ].key);
+					this._mergeCells(visibleColumns[ i ].key, true);
+					this._mergingModel[ visibleColumns[ i ].key ] = true;
 				}
 			}
 		},
@@ -467,7 +503,7 @@
 		_mergeNull: function () {
 
 		},
-		_mergeCells: function (key) {
+		_mergeCells: function (key, raiseEvents) {
 			var cellAria = this.grid.id() + "_" + key,
 				dv = this.grid._getDataView();
 				tbodyParent,	// the tbody parent of the column
@@ -509,9 +545,11 @@
 					/* a new merged group is being created */
 					if (str === false) {
 						args = this._getEventArgsForCell(prvCell);
-						noCancel = this._trigger(this.events.cellsMerging, this, args);
+						if (raiseEvents) {
+							noCancel = this._trigger(this.events.cellsMerging, this, args);
+						}
 						/*	canceling the event cause the whole group to not be grouped */
-						if (noCancel !== true) {
+						if (noCancel === false) {
 							cval = prvCellTxt;
 							prvCell = curCell;
 							continue;
@@ -529,7 +567,6 @@
 							prvCell = curCell;
 							continue;
 						}
-
 						startCell = prvCell;
 						first = false;
 						count++;
@@ -565,7 +602,6 @@
 			}
 			if (str === true) {
 				args.count = count;
-				this._trigger(this.events.cellsMerged, this, args);
 				if (this.options.mergeType === "visual" && !cells.eq(cells.length - 1)[ 0 ].fictive) {
 					cells.eq(cells.length - 1).addClass(this.css.mergedCellsBottom);
 				} else if (this.options.mergeType === "physical") {
@@ -573,7 +609,11 @@
 					startCell.attr("rowspan", count);
 					startCell.addClass(this.css.physicallyMergedCell);
 				}
+				if (raiseEvents) {
+					this._trigger(this.events.cellsMerged, this, args);
+				}
 			}
+			this._mergingModel[ key ] = true;
 		},
 		_unmergeCells: function (columnKey) {
 			var dataRows = this.grid.element
@@ -593,13 +633,20 @@
 					$(cells[ i ])
 						.removeAttr("rowspan")
 						.removeClass(self.css.physicallyMergedCell)
-						.css("display", "");
+						.css("display", "table-cell");
 				} else {
 					$(cells[ i ])
 						.removeClass(self.css.mergedCellsTop)
 						.removeClass(self.css.mergedCell)
 						.removeClass(self.css.mergedCellsBottom);
 				}
+			}
+			if (columnKey) {
+				self._mergingModel[columnKey] = false;
+			} else {
+				$.each(self._mergingModel, function (key) {
+					self._mergingModel[key] = false
+				});
 			}
 		},
 		_createHandlers: function () {
@@ -626,6 +673,7 @@
 			this._unregisterEvents();
 			this._registerEvents();
 			this._initColumnSettings();
+			this._createModel();
 		}
 	});
 	$.extend($.ui.igGridCellMerging, { version: "<build_number>" });
