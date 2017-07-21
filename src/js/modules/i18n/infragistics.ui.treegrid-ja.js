@@ -10,12 +10,12 @@
 /*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [], factory );
 	} else {
-		factory(jQuery);
+		factory();
 	}
 }
-(function ($) {
+(function () {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ja = $.ig.locale.ja || {};
@@ -69,4 +69,6 @@
 	$.ig.TreeGridAppendRowsOnDemand.locale = $.extend({}, $.ig.locale.ja.GridAppendRowsOnDemand);
 	$.ig.TreeigGridResponsive.locale = $.extend({}, $.ig.locale.ja.igGridResponsive);
 	$.ig.TreeigGridMultiColumnHeaders.locale = $.extend({}, $.ig.locale.ja.igGridMultiColumnHeaders);
+
+	return $.ig.locale.ja;
 }));// REMOVE_FROM_COMBINED_FILES
