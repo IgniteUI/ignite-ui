@@ -43,7 +43,6 @@
 			//templatingEnabledButNoTemplate: "Enabling the jQueryTemplating works only when a template is defined. The template should be set through the rowTemplate option.",
 			expandTooltip: "Expand Row",
 			collapseTooltip: "Collapse Row",
-			featureChooserTooltip: "Feature chooser",
 			movingNotAllowedOrIncompatible: "The specified column could not be moved. Verify that such a column exists and its end position would not break the column layout.",
 			allColumnsHiddenOnInitialization: "All columns cannot be hidden during initialization. At least one column should be configured as visible.",
 			virtualizationNotSupportedWithAutoSizeCols: "Virtualization requires a different column width configuration than '*'. The column width should be set as a number in pixels.",
@@ -53,6 +52,11 @@
 			multiRowLayoutNotComplete: "The multi-row-layout is not complete. The column definition creates a layout that has empty spaces and cannot be rendered correctly.",
 			multiRowLayoutMixedWidths: "Mixed widths (percentage and pixels) are not supported in the Multi-Row Layout. Please define all column widths in either pixels or percentage. ",
 			scrollableGridAreaNotVisible: "Fixed header and footer areas are larger than the available grid height. The scrollable area is not visible.Please set a larger grid height."
+	};
+
+	$.ig.GridFeatureChooser = $.ig.GridFeatureChooser || {};
+	$.ig.locale.en.GridFeatureChooser = {
+		featureChooserTooltip: "Feature chooser"
 	};
 
 	$.ig.GridFiltering = $.ig.GridFiltering || {};

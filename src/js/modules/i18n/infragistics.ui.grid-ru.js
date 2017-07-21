@@ -43,7 +43,6 @@
 			templatingEnabledButNoTemplate: "Опция jQueryTemplating установлена в true, но опция rowTemplate не определена.",
 			expandTooltip: "Развернуть",
 			collapseTooltip: "Свернуть",
-			featureChooserTooltip: "Селектор функций",
 			movingNotAllowedOrIncompatible: "Невозможно переместить колонку. Колонка не найдена или конечный результат несовместим с заданным расположением колонок.",
 			allColumnsHiddenOnInitialization: "Все столбцы сетки не могут быть скрыты. Задайте хотя бы один столбец, который будет отображаться.",
 			virtualizationNotSupportedWithAutoSizeCols: "Для Virtualization требуются конфигурация ширины столбца, отличная от '*'. Следует задать численное значение ширины столбца в пикселях.",
@@ -53,6 +52,11 @@
 			multiRowLayoutNotComplete: "Макет с несколькими строками не завершен. Определение столбца создает макет с пустыми местами, который невозможно корректно отобразить.",
 			multiRowLayoutMixedWidths: "Смешанные значения ширины (в процентах и пикселах) в макете с несколькими строками не поддерживаются. Определяйте ширину или в пикселах, или в процентах для всех столбцов.",
 			scrollableGridAreaNotVisible: "Области фиксированных верхнего и нижнего колонтитулов превышают доступную высоту сетки. Прокручиваемая область невидима. Установите большую высоту сетки."
+	};
+
+	$.ig.GridFeatureChooser = $.ig.GridFeatureChooser || {};
+	$.ig.locale.ja.GridFeatureChooser = {
+		featureChooserTooltip: "Селектор функций"
 	};
 
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
@@ -402,6 +406,7 @@
     };
 
     $.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.ru.Grid;
+	$.ig.GridFeatureChooser.locale = $.ig.GridFeatureChooser.locale || $.ig.locale.ru.GridFeatureChooser;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.ru.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.ru.GridGroupBy;
 	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale.ru.GridHiding;

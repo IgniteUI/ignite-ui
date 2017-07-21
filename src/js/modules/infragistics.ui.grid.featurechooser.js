@@ -13,6 +13,7 @@
  *	jquery.ui.draggable.js
  *	jquery.ui.resizable.js
  *	infragistics.ui.popover.js
+ *	infragistics.ui.widget.js
  *	infragistics.ui.grid.framework.js
  *	infragistics.ui.grid.shared.js
  *	infragistics.ui.shared.js
@@ -175,7 +176,7 @@
 		modalDialog: "modalDialog"
 	};
 
-	$.widget("ui.igGridFeatureChooser", {
+	$.widget("ui.igGridFeatureChooser", $.ui.igWidget, {
 		/* igGridSummaries widget -  The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn"t know about this
 		*/
 		/* the instance of the grid to which this feature is going to attach its functionality */
@@ -222,7 +223,6 @@
 			/*this.options.columnSettings = [  ]; */
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
-
 		_create: function () {
 			var i;
 			this.analyzedData = {};
@@ -283,9 +283,18 @@
 
 			return true;
 		},
+		changeLocale: function () {
+			var self = this;
+			this.grid
+				.container()
+				.find("[data-fc-button]")
+				.each(function () {
+					self._changeLocaleForElement($(this));
+				});
+		},
 		_setOption: function () {
 			/* handle new settings and update options hash */
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._superApply(arguments);
 		},
 		_id: function (name, suffix) {
 			var res = this.gridId + "_" + name;
@@ -648,7 +657,9 @@
 				/* K.D. July 15, 2015 Bug #201576 Adding role and title to the feature chooser button. */
 				$button.wrap("<a id='" + buttonId + "' role='button' tabindex='" + self.grid.options.tabIndex +
 					"' data-fc-button='" + columnKey + "' href='#' title='" +
-					$.ig.Grid.locale.featureChooserTooltip + "'></a>");
+					this._getLocaleValue("featureChooserTooltip") + "' " + 
+					"data-localeattr='title' data-localeid='featureChooserTooltip'" +
+					"></a>");
 				/* M.H. 22 March 2012 Fix for bug #105757 */
 				$button.parent()
 					.attr("th-remove-focus", "")

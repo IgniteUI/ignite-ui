@@ -43,7 +43,6 @@
 			templatingEnabledButNoTemplate: "jQueryTemplating está establecido como Verdadero, pero no se ha definido ninguna rowTemplate.",
 			expandTooltip: "Expandir fila",
 			collapseTooltip: "Contraer fila",
-			featureChooserTooltip: "Selector de funciones",
 			movingNotAllowedOrIncompatible: "No se ha podido desplazar la columna deseada. No se ha encontrado la columna o el resultado no era compatible con el diseño de columna.",
 			allColumnsHiddenOnInitialization: "No es posible ocultar todas las columnas de cuadrícula. Permita que se muestre al menos una de las columnas.",
 			virtualizationNotSupportedWithAutoSizeCols: "Virtualization requiere una configuración de ancho de columna diferente de '*'. El ancho de columna debe ajustarse como una cantidad en píxeles.",
@@ -53,6 +52,11 @@
 			multiRowLayoutNotComplete: "La disposición de renglón múltiple no se ha completado. La definición de columna crea una disposición con espacios vacíos y no se puede representar correctamente.",
 			multiRowLayoutMixedWidths: "Las anchuras mixtas (porcentaje y píxeles) no son compatibles en la disposición de renglón múltiple. Defina todos los anchos de columna en píxeles o porcentajes.",
 			scrollableGridAreaNotVisible: "Las áreas fijas de encabezado y pie de página son más grandes que la altura disponible de la cuadrícula. El área desplegable no es visible. Configure una altura de cuadrícula más grande."
+	};
+
+	$.ig.GridFeatureChooser = $.ig.GridFeatureChooser || {};
+	$.ig.locale.es.GridFeatureChooser = {
+		featureChooserTooltip: "Selector de funciones"
 	};
 
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
@@ -402,6 +406,7 @@
 	};
 
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.es.Grid;
+	$.ig.GridFeatureChooser.locale = $.ig.GridFeatureChooser.locale || $.ig.locale.es.GridFeatureChooser;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.es.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.es.GridGroupBy;
 	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale.es.GridHiding;

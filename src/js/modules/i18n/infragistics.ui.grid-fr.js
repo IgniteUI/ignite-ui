@@ -43,7 +43,6 @@
 			templatingEnabledButNoTemplate: "L'option jQueryTemplating est définie sur vrai, mais aucun rowTemplate n'est défini.",
 			expandTooltip: "Étendre la ligne",
 			collapseTooltip: "Réduire la ligne",
-			featureChooserTooltip: "Choix de fonctionnalité",
 			movingNotAllowedOrIncompatible: "Impossible de déplacer la colonne demandée. La colonne n'a pas été trouvée ou le résultat n'était pas compatible avec la disposition des colonnes.",
 			allColumnsHiddenOnInitialization: "Impossible de masquer toutes les colonnes de la grille. Veuillez définir au moins une des colonnes à afficher.",
 			virtualizationNotSupportedWithAutoSizeCols: "La virtualisation nécessite une configuration de largeur de colonne différente de ’*’. La largeur de colonne doit être définie avec un nombre de pixels.",
@@ -53,6 +52,11 @@
 			multiRowLayoutNotComplete: "La mise en page à lignes multiples est incomplète. La définition de colonne crée une mise en page contenant des espaces vides et qui ne peut pas s’afficher correctement.",
 			multiRowLayoutMixedWidths: "Les largeurs mixtes (pourcentage et pixels) ne sont pas prises en charge pour la mise en page à lignes multiples. Configurez l’ensemble des largeurs de colonne soit en pixels, soit en pourcentage. ",
 			scrollableGridAreaNotVisible: "Les zones d’en-tête et de pied de page fixes sont supérieures à la hauteur de grille disponible. La zone de défilement n’est pas visible. Configurez une plus grande hauteur de grille."
+	};
+
+	$.ig.GridFeatureChooser = $.ig.GridFeatureChooser || {};
+	$.ig.locale.fr.GridFeatureChooser = {
+		featureChooserTooltip: "Choix de fonctionnalité"
 	};
 
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
@@ -404,6 +408,7 @@
 	};
 
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.fr.Grid;
+	$.ig.GridFeatureChooser.locale = $.ig.GridFeatureChooser.locale || $.ig.locale.fr.GridFeatureChooser;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.fr.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.fr.GridGroupBy;
 	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale.fr.GridHiding;

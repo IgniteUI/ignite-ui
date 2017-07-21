@@ -2166,8 +2166,9 @@
 			}
 		},
 		_changeLanguage: function (language) {
-			var i, f, features = this.options.features, featureInstance;
+			var i, f, features = this.options.features, featureInstance, fc;
 			this.options.language = language;
+			// change language for features
 			for (i = 0; i < features.length; i++) {
 				f = this.options.features[ i ];
 				if (f && f.name) {
@@ -2178,6 +2179,11 @@
 						});
 					}
 				}
+			}
+			// change language for feature chooser
+			fc = this.element.data("igGridFeatureChooser");
+			if (fc) {
+				fc._setOption("language", language);
 			}
 		},
 		_setOption: function (key, value) {

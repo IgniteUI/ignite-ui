@@ -43,7 +43,6 @@
 				templatingEnabledButNoTemplate: "jQueryTemplating の有効化は、テンプレートを定義してください。テンプレートは rowTemplate オプションで設定してください。",
 				expandTooltip: "行の展開",
 				collapseTooltip: "行の縮小",
-				featureChooserTooltip: "機能セレクター",
 				movingNotAllowedOrIncompatible: "指定した列は移動できません。列が存在し、その終了位置が列のレイアウトを崩さないかを確認してください。",
 				allColumnsHiddenOnInitialization: "すべての列を初期化で非表示にすることはできません。少なくとも 1 列は表示するよう設定してしてください。",
 				virtualizationNotSupportedWithAutoSizeCols: "仮想化には '*' 以外の列幅を設定してください。列幅をピクセル単位の数値で設定してください。",
@@ -53,6 +52,11 @@
 				multiRowLayoutNotComplete: "複数行レイアウトは完了ではありません。列定義は、空スペースを持つレイアウトを作成するため、正しく描画できません。",
 				multiRowLayoutMixedWidths: "混合幅 (パーセンテージおよびピクセル単位) は複数行レイアウトでサポートされていません。すべての列幅をピクセル単位またはパーセンテージで定義してください。 ",
 				scrollableGridAreaNotVisible: "固定ヘッダーおよび固定フッター領域は利用可能なグリッドの高さより大きくなります。スクロール可能な領域が表示されていません。グリッドの高さをより大きく設定してください。"
+		};
+
+		$.ig.GridFeatureChooser = $.ig.GridFeatureChooser || {};
+		$.ig.locale.ja.GridFeatureChooser = {
+			featureChooserTooltip: "機能セレクター"
 		};
 
 		$.ig.GridFiltering = $.ig.GridFiltering || {};
@@ -400,6 +404,7 @@
 	};
 
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.ja.Grid;
+	$.ig.GridFeatureChooser.locale = $.ig.GridFeatureChooser.locale || $.ig.locale.ja.GridFeatureChooser;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.ja.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.ja.GridGroupBy;
 	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale.ja.GridHiding;
