@@ -10,12 +10,12 @@
 /*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( [], factory );
+		define( ["jQuery"], factory );
 	} else {
-		factory();
+		factory(jQuery);
 	}
 }
-(function () {
+(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ja = $.ig.locale.ja || {};
@@ -33,42 +33,56 @@
 	$.ig.TreeGridSorting = $.ig.TreeGridSorting || {};
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
-	$.ig.locale.ja.TreeGrid = {
-				fixedVirtualizationNotSupported: 'RowVirtualization に異なる virtualizationMode 設定を使用してください。virtualizationMode を "continuous" に設定してください。'
-		};
+	$.ig.locale.ja.TreeGrid = $.extend({}, $.ig.locale.ja.Grid, {
+		fixedVirtualizationNotSupported: 'RowVirtualization に異なる virtualizationMode 設定を使用してください。virtualizationMode を "continuous" に設定してください。'
+	});
 
-		$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
+	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
 
-		$.ig.locale.ja.TreeGridPaging = $.extend({
-				contextRowLoadingText: "読み込んでいます",
-				contextRowRootText: "ルート",
-				columnFixingWithContextRowNotSupported: "ColumnFixing に異なる contextRowMode 設定を使用してください。contextRowMode で ColumnFixing を有効にするために none に設定してください。"
-		}, $.ig.locale.ja.GridPaging);
+	$.ig.locale.ja.TreeGridPaging = $.extend({}, $.ig.locale.ja.GridPaging, {
+		contextRowLoadingText: "読み込んでいます",
+		contextRowRootText: "ルート",
+		columnFixingWithContextRowNotSupported: "ColumnFixing に異なる contextRowMode 設定を使用してください。contextRowMode で ColumnFixing を有効にするために none に設定してください。"
+	});
 
-		$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
+	$.ig.TreeGridFiltering = $.ig.TreeGridFiltering || {};
 
-		$.ig.locale.ja.TreeGridFiltering = $.extend({
-				filterSummaryInPagerTemplate: "一致するレコード ${currentPageMatches} / ${totalMatches}"
-		}, $.ig.locale.ja.GridFiltering);
+	$.ig.locale.ja.TreeGridFiltering = $.extend({}, $.ig.locale.ja.GridFiltering, {
+		filterSummaryInPagerTemplate: "一致するレコード ${currentPageMatches} / ${totalMatches}"
+	});
 
-		$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
+	$.ig.TreeGridRowSelectors = $.ig.TreeGridRowSelectors || {};
 
-		$.ig.locale.ja.TreeGridRowSelectors = $.extend({
-			    multipleSelectionWithTriStateCheckboxesNotSupported: "複数セクションに他の checkBoxMode 設定を使用してください。checkBoxMode の複数セクションを有効にするために biState に設定してください。"
-		}, $.ig.locale.ja.GridRowSelectors);
+	$.ig.locale.ja.TreeGridRowSelectors = $.extend({}, $.ig.locale.ja.GridRowSelectors, {
+		multipleSelectionWithTriStateCheckboxesNotSupported: "複数セクションに他の checkBoxMode 設定を使用してください。checkBoxMode の複数セクションを有効にするために biState に設定してください。"
+	});
 
-	$.ig.TreeGridGroupBy.locale = $.extend({}, $.ig.locale.ja.GridGroupBy);
-	$.ig.TreeGridHiding.locale = $.extend({}, $.ig.locale.ja.GridHiding);
-	$.ig.TreeGridResizing.locale = $.extend({}, $.ig.locale.ja.GridResizing);
-	$.ig.TreeGridSelection.locale = $.extend({}, $.ig.locale.ja.GridSelection);
-	$.ig.TreeGridSorting.locale = $.extend({}, $.ig.locale.ja.GridSorting);
-	$.ig.TreeGridSummaries.locale = $.extend({}, $.ig.locale.ja.GridSummaries);
-	$.ig.TreeGridUpdating.locale = $.extend({}, $.ig.locale.ja.GridUpdating);
-	$.ig.TreeColumnMoving.locale = $.extend({}, $.ig.locale.ja.ColumnMoving);
-	$.ig.TreeColumnFixing.locale = $.extend({}, $.ig.locale.ja.ColumnFixing);
-	$.ig.TreeGridAppendRowsOnDemand.locale = $.extend({}, $.ig.locale.ja.GridAppendRowsOnDemand);
-	$.ig.TreeigGridResponsive.locale = $.extend({}, $.ig.locale.ja.igGridResponsive);
-	$.ig.TreeigGridMultiColumnHeaders.locale = $.extend({}, $.ig.locale.ja.igGridMultiColumnHeaders);
+	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.ja.TreeGrid;
+	
+	$.ig.TreeGridGroupBy.locale = $.ig.TreeGridGroupBy.locale || $.ig.locale.ja.TreeGridGroupBy;
+	$.ig.TreeGridHiding.locale = $.ig.TreeGridHiding.locale || $.ig.locale.ja.TreeGridHiding;
+	$.ig.TreeGridResizing.locale = $.ig.TreeGridResizing.locale || $.ig.locale.ja.TreeGridResizing;
+	$.ig.TreeGridSelection.locale = $.ig.TreeGridSelection.locale || $.ig.locale.ja.TreeGridSelection;
+	$.ig.TreeGridSorting.locale = $.ig.TreeGridSorting.locale || $.ig.locale.ja.TreeGridSorting;
+	$.ig.TreeGridSummaries.locale = $.ig.TreeGridSummaries.locale || $.ig.locale.ja.TreeGridSummaries;
+	$.ig.TreeGridUpdating.locale = $.ig.TreeGridUpdating.locale || $.ig.locale.ja.TreeGridUpdating;
+	$.ig.TreeColumnMoving.locale = $.ig.TreeColumnMoving.locale || $.ig.locale.ja.TreeColumnMoving;
+	$.ig.TreeColumnFixing.locale = $.ig.TreeColumnFixing.locale || $.ig.locale.ja.TreeColumnFixing;
+	$.ig.TreeGridAppendRowsOnDemand.locale = $.ig.TreeGridAppendRowsOnDemand.locale || $.ig.locale.ja.TreeGridAppendRowsOnDemand;
+	$.ig.TreeigGridResponsive.locale = $.ig.TreeigGridResponsive.locale || $.ig.locale.ja.TreeigGridResponsive;
+	$.ig.TreeigGridMultiColumnHeaders.locale = $.ig.TreeigGridMultiColumnHeaders.locale || $.ig.locale.ja.TreeigGridMultiColumnHeaders;
 
-	return $.ig.locale.ja;
+	$.ig.locale.ja.TreeGridGroupBy = $.extend({}, $.ig.locale.ja.GridGroupBy);
+	$.ig.locale.ja.TreeGridHiding = $.extend({}, $.ig.locale.ja.GridHiding);
+	$.ig.locale.ja.TreeGridResizing = $.extend({}, $.ig.locale.ja.GridResizing);
+	$.ig.locale.ja.TreeGridSelection = $.extend({}, $.ig.locale.ja.GridSelection);
+	$.ig.locale.ja.TreeGridSorting = $.extend({}, $.ig.locale.ja.GridSorting);
+	$.ig.locale.ja.TreeGridSummaries = $.extend({}, $.ig.locale.ja.GridSummaries);
+	$.ig.locale.ja.TreeGridUpdating = $.extend({}, $.ig.locale.ja.GridUpdating);
+	$.ig.locale.ja.TreeColumnMoving = $.extend({}, $.ig.locale.ja.ColumnMoving);
+	$.ig.locale.ja.TreeColumnFixing = $.extend({}, $.ig.locale.ja.ColumnFixing);
+	$.ig.locale.ja.TreeGridAppendRowsOnDemand = $.extend({}, $.ig.locale.ja.GridAppendRowsOnDemand);
+	$.ig.locale.ja.TreeigGridResponsive = $.extend({}, $.ig.locale.ja.igGridResponsive);
+	$.ig.locale.ja.TreeigGridMultiColumnHeaders = $.extend({}, $.ig.locale.ja.igGridMultiColumnHeaders);
+
 }));// REMOVE_FROM_COMBINED_FILES
