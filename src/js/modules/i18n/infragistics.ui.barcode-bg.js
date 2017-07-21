@@ -10,12 +10,12 @@
 /*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [], factory );
 	} else {
-		factory(jQuery);
+		factory();
 	}
 }
-(function ($) {
+(function () {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.bg = $.ig.locale.bg || {};
@@ -60,4 +60,5 @@
 	};
 
 	$.ig.Barcode.locale = $.ig.Barcode.locale || $.ig.locale.bg.Barcode;
+	return $.ig.locale.bg.Barcode;
 }));// REMOVE_FROM_COMBINED_FILES
