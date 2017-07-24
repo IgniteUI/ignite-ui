@@ -261,6 +261,7 @@
 		_createModel: function () {
 			var cols = this.grid.options.columns,
 				colSetting, o = this.options,
+				sortedColumns = this._getSortedColumns(),
 				visibleColumns = this.grid._visibleColumns();
 			for (var i = 0; i < cols.length; i++) {
 				colSetting = this._columnSettings[ visibleColumns[ i ].key ];
