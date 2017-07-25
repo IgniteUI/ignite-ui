@@ -491,41 +491,36 @@
 		_mergeNull: function (prevRec, curRec, columnKey) {
 			return curRec[ columnKey ] === null;
 		},
-		_mergeCells: function (key, raiseEvents) {
+		_mergeCells: function (key, evt) {
 			var cellAria = this.grid.id() + "_" + key,
 				dv = this.grid._getDataView(),
-				tbodyParent,	// the tbody parent of the column
 				cells,			// all cells to be painted
 				startCell,		// the cell at the start of a merge group
-				prvCell,		// the cell from the previous pass
-				curCell,		// the cell from the current pass
-				prvCellTxt,		// the text of the prvCell
-				curCellTxt,		// the text of the curCell
-				first = true,	// marks the firt pass
-				str = false,	// marks group being constructed through passes
-				hasFixedCols = this.grid.hasFixedColumns(), // check whether there are fixed columns
+				merging = false,	// marks group being constructed through passes
 				count = 0,		// keeps count of merged cells in group to use in events
 				i,				// cell iterator
 				args,			// event arguments
-				cval,			// current repeating value
 				noCancel,
 				prevRec,
 				curRec,
 				sri = this.grid._startRowIndex || 0,
 				vrc = this.grid._virtualRowCount || dv.length;		// event cancelled
-			if (hasFixedCols && this.grid.isFixedColumn(key)) {
+			if (this.grid.hasFixedCols() && this.grid.isFixedColumn(key)) {
 				tbody = this.grid.fixedTable().children("tbody");
 			} else {
 				tbody = this.grid.element.children("tbody");
 			}
 			cells = tbody.find("tr>td[aria-describedby=\'" + cellAria + "\']:not([gbsummarycell])");
 			i = sri > 0 ? sri - 1 : 0;
+			prevCell = cells.eq(i - sri)
 			prevRec = dv[ i++ ];
 			for (i; i < dv.length && i < sri + vri; i++) {
 				curRec = dv[ i ];
 				curCell = cells.eq(i - sri);
-				if (this._shouldMerge(prevRec, curRec, key)) {
-					if (str === false) {
+				if (this._shouldMerge(prevRec, curRec, key) &&
+					/* the last cell needs to get closing styles regardless */
+					(i !== dv.length - 1 || i !== sri + vri - 1)) {
+					if (!merging) {
 						/* a new merged group is being created */
 						args = {
 							owner: this,
@@ -536,35 +531,23 @@
 							firstRecord: "",
 							record: xx
 						};
-						if (raiseEvents) {
-							noCancel = this._trigger(this.events.cellsMerging, this, args);
+						if (evt) {
+							noCancel = this._trigger(this.events.cellsMerging, evt, args);
 						}
 						/*	cancelling the event will result in moving to the next pair */
 						if (noCancel === false) {
-							cval = prvCellTxt;
-							prvCell = curCell;
 							continue;
 						}
-					}
-					/* clearing cancelled values */
-					str = true;
-					if (first === true) {
-						if (this.options.mergeType === "visual" && !cells.eq(i - 1)[ 0 ].fictive) {
-							cells.eq(i - 1).addClass(this.css.mergedCellsTop);
-						} else if (this.options.mergeType === "physical" && cells.eq(i - 1)[ 0 ].fictive) {
-							/* The previous cell is fictive so we can make that start cell of the merged group when physical and apply rowspan, go to the next one */
-							str = false;
-							prvCell = curCell;
-							continue;
+						// first pass applies group start styles
+						if (this.options.mergeType === "visual" && prevCell.length) {
+							prevCell.addClass(this.css.mergedCellsTop);
 						}
 						startCell = prvCell;
-						first = false;
-						count++;
+						count = 1;
 					}
+					merging = true;
 					if (this.options.mergeType === "visual") {
-						if (!curCell[ 0 ].fictive) {
-							curCell.addClass(this.css.mergedCell);
-						}
+						curCell.addClass(this.css.mergedCell);
 					} else if (this.options.mergeType === "physical") {
 						curCell.css("display", "none");
 					}
@@ -572,36 +555,23 @@
 				} else {
 					/* if we had a merged cells group before add the merged
 					cells bottom class and throw merged event */
-					if (str === true) {
+					if (merging) {
 						args.count = count;
-						this._trigger(this.events.cellsMerged, this, args);
+						args.record = prevRec;
+						if (evt) {
+							this._trigger(this.events.cellsMerged, evt, args);
+						}
 						if (this.options.mergeType === "visual") {
-							/* this will never be fictive so we don't need to check */
 							cells.eq(i - 1).addClass(this.css.mergedCellsBottom);
 						} else if (this.options.mergeType === "physical") {
 							/* Set the rowspan for the first cell in the merged group for physical merging */
 							startCell.attr("rowspan", count);
 							startCell.addClass(this.css.physicallyMergedCell);
 						}
-						count = 0;
-						str = false;
+						merging = false;
 					}
-					first = true;
 				}
-				prvCell = curCell;
-			}
-			if (str === true) {
-				args.count = count;
-				if (this.options.mergeType === "visual" && !cells.eq(cells.length - 1)[ 0 ].fictive) {
-					cells.eq(cells.length - 1).addClass(this.css.mergedCellsBottom);
-				} else if (this.options.mergeType === "physical") {
-					/* Set the rowspan for the first cell in the merged group for physical merging */
-					startCell.attr("rowspan", count);
-					startCell.addClass(this.css.physicallyMergedCell);
-				}
-				if (raiseEvents) {
-					this._trigger(this.events.cellsMerged, this, args);
-				}
+				prvRec = curRec;
 			}
 			this._mergingModel[ key ] = true;
 		},
