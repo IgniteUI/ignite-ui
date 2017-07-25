@@ -277,7 +277,7 @@
 		_setOptions: function (options) {
 			var self = this,
 				initSettings = false;
-			this._unmergeCells();
+			this._unmergeColumns();
 
 			$.each(options, function (key, value) {
 				self._setOption(key, value);
@@ -290,7 +290,7 @@
 			if (initSettings) {
 				this._initColumnSettings();
 			}
-			this._gridRendered();
+			this._mergeColumns();
 		},
 		_initColumnSettings: function () {
 			/* Take the configured columns settings, and for the rest use the default settings while ordering the as well */
@@ -324,34 +324,37 @@
 			}
 			return sortedColumns;
 		},
-		_gridRendered: function () {
+		_mergeColumns: function () {
 			var i, colSetting,
 				visibleColumns = this.grid._visibleColumns(),
 				sortedColumns = this._getSortedColumns();
 			if (this.options.mergeType === "physical" &&
 				this.grid.options.virtualizationMode === "fixed") {
-					this._unmergeCells();
+					this._unmergeColumns();
 			}
 			for (i = 0; i < visibleColumns.length; i++) {
 				colSetting = this._columnSettings[ visibleColumns[ i ].key ];
 				if (colSetting.mergeOn === "never") { continue; }
 				if (colSetting.mergeOn === "always" ||
 					(colSetting.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ])) {
-				    this._mergeCells(visibleColumns[ i ].key, true);
+				    this._mergeColumn(visibleColumns[ i ].key, true);
                     this._mergingModel[ visibleColumns[ i ].key ] = true;
 				}
 			}
 		},
+		_gridRendered: function () {
+			this._mergeColumns();
+		},
 		_rrn: function () {
-		    this._gridRendered();
+			this._mergeColumns();
 		},
 		_rcn: function () {
-		    this._gridRendered();
+			this._mergeColumns();
 		},
 		_columnsCollectionModified: function () {
-		    this._gridRendered();
+			this._mergeColumns();
 		},
-		_mergeCells: function (key, raiseEvents) {
+		_mergeColumn: function (key, raiseEvents) {
 			var cellAria = this.grid.id() + "_" + key,
 				cells,			// all cells to be painted
 				startCell,		// the cell at the start of a merge group
@@ -530,7 +533,7 @@
 				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])")
 				.index(row) + (this.grid._startRowIndex || 0);
 		},
-		_unmergeCells: function (columnKey) {
+		_unmergeColumns: function (columnKey) {
 			var dataRows = this.grid.element
 				.children("tbody")
 				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])"),
@@ -604,7 +607,7 @@
 				colKey = column;
 			}
 
-			this._mergeCells(colKey, raiseEvents);
+			this._mergeColumn(colKey, raiseEvents);
 		},
 		unmergeColumn: function (column) {
 			var colKey;
@@ -614,7 +617,7 @@
 				colKey = column;
 			}
 
-			this._unmergeCells(colKey);
+			this._unmergeColumns(colKey);
 		},
 		isMerged: function (column) {
 			var colKey;
@@ -627,7 +630,7 @@
 				$(".selector").igGridCellMerging("destroy");
 			```
 			*/
-			this._unmergeCells();
+			this._unmergeColumns();
 			this._unregisterEvents();
 			$.Widget.prototype.destroy.call(this);
 			return this;
