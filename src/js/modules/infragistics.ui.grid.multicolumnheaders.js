@@ -196,12 +196,16 @@
 		_createWidget: function () {
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
+		/* change locale */
 		changeLocale: function () {
 			var self = this;
 			this.grid.container().find("[data-expanded-state]").each(function () {
 				self._changeLocaleForElement($(this));
 			});
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_renderingMultiColumnHeader: function () {
 			/* internal event multi column headers */
 			this._renderHeaderColumns(this.grid._headerParent);
@@ -717,7 +721,7 @@
 				collapsibleHeaderIcons.remove();
 			}
 
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		}
 	});

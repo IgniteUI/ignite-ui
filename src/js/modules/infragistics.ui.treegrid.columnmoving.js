@@ -51,9 +51,6 @@
 			));
 			$.ui.igGridColumnMoving.prototype._create.apply(this, arguments);
 		},
-		changeLocale: function () {
-			this._superApply(arguments);
-		},
 		destroy: function () {
 		/*
 		```

@@ -325,6 +325,10 @@
 			this.options.columnSettings = [];
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
+		/* change locale */
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_setOption: function (key, value) {
 			if (key !== "locale" && key !== "language") {
 				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
@@ -338,13 +342,10 @@
 				$("#grid1").%%WidgetName%%("destroy");
 			```
 			*/
-
 			this._clearResizingHandles();
-
 			/* unbind element events */
 			this.grid.element.unbind(".resizing");
-
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		resize: function (column, width) {

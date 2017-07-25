@@ -144,7 +144,6 @@
 			this._setGridWidthHeight();
 			this._renderModalDialog();
 		},
-
 		_setGridWidthHeight: function () {
 			this.element
 				.css("width", this.options.modalDialogWidth)
@@ -353,6 +352,7 @@
 			}
 			return animationDuration;
 		},
+		/* change locale */
 		changeLocale: function () {
 			this.element
 				.find("#" + this._id("footer_buttonok"))
@@ -370,6 +370,9 @@
 				.find("span.ui-dialog-title:eq(0)")
 				.html(this._getLocaleValue("modalDialogCaptionText"));
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_setOption: function (key, value) {
 			// M.H. 14 March 2012 Fix for bug #104700
 			// handle new settings and update options hash
@@ -645,7 +648,7 @@
 			if (this.gridContainer) {
 				this.gridContainer.unbind("keydown.focusChecker");
 			}
-			$.Widget.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			return this;
 		}
 	});
@@ -688,7 +691,7 @@
 		},
 		destroy: function () {
 			this.options.provider.destroy();
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 		}
 	});
 	$.extend($.ui.igEditorFilter, { version: "<build_number>" });

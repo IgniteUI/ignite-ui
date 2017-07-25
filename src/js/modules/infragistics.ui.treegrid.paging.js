@@ -256,9 +256,11 @@
 			);
 			$.ui.igGridPaging.prototype._create.apply(this, arguments);
 		},
+		/* change locale */
 		changeLocale: function () {
 			this._super(this.grid.container().find("[data-treegrid-contextrow-content]"));
 		},
+		/* //change locale */
 		/* M.H. 26 June 2015 Fix for bug 201835: When filtering and paging are enabled for TreeGrid and filter and after that change the page pager label is not correct */
 		_getDSLocalRecordsCount: function () {
 			/* override _getDataSourceRecordsCount(from grid.paging) */

@@ -51,9 +51,6 @@
 			);
 			$.ui.igGridColumnFixing.prototype._create.apply(this, arguments);
 		},
-		changeLocale: function () {
-			this._superApply(arguments);
-		},
 		_syncHeigthsOnToggle: function () {
 			if (!this.grid.hasFixedColumns()) {
 				return;

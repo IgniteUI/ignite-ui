@@ -13103,7 +13103,7 @@
 				this.element = this.container().parent();
 				this.element.empty();
 				if (notToCallDestroy !== true) {
-					$.Widget.prototype.destroy.call(this);
+					this._superApply(arguments);
 				}
 				this._revertToInitialState();
 				this.element.trigger(this.events.destroyed, { owner: this });
@@ -13124,7 +13124,7 @@
 				this.element.insertAfter(prev);
 			}
 			if (notToCallDestroy !== true) {
-				$.Widget.prototype.destroy.call(this);
+				this._superApply(arguments);
 			}
 			this.container().remove();
 			/* M.H. 15 June 2015 Fix for bug 201113: When the grid has defined height,

@@ -2312,9 +2312,10 @@
 			delete this._validationHandlers;
 			delete this._dialogHandlers;
 			delete this._editorCallbacks;
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
+		/* //change locale */
 		changeLocale: function () {
 			var self = this, gridId = this.grid.id(), $elements = $();
 			$elements = $elements.add(this.grid.fixedHeadersTable()
@@ -2333,6 +2334,9 @@
 				this._changeLocaleUpdatingDialog();
 			}
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_changeLocaleUpdatingDialog: function () {
 			var $updatingDialog = $("#" + this.grid.id() + "_updating_dialog_container");
 			if ($updatingDialog.data(this.options.dialogWidget)) {

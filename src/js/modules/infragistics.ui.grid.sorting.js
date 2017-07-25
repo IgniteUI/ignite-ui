@@ -1281,6 +1281,8 @@
 			this._changeLocaleForFeatureChooser();
 			this._changeLocaleForThs();
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
 		/* //change locale */
 		_setOption: function (key, value) {
 			var $modalDialog = this._getModalDialog();
@@ -2813,7 +2815,7 @@
 			modalDialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
 			modalDialog.remove();
 
-			$.Widget.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			return this;
 		},
 		_renderMultipleSortingDialog: function () {

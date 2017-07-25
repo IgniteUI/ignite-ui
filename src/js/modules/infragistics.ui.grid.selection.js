@@ -571,9 +571,13 @@
 			this.clearSelection();
 			this._unregisterEvents();
 			this._selection.removeSubscriber(this._subId, this.grid.id());
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
+		/* change locale */
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_setOption: function (key, value) {
 			var rs;
 			/* handle new settings and update options hash */

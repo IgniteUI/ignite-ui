@@ -1480,6 +1480,8 @@
 			this._clearAllRows();
 			this.calculateSummaries();
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
 		/* //change locale */
 		_setOption: function (key, value) {
 			/* handle new settings and update options hash */
@@ -1674,7 +1676,7 @@
 			if (fc && this.renderInFeatureChooser) {
 				fc._removeFeature("Summaries");
 			}
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		_detachEvents: function () {

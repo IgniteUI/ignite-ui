@@ -1217,6 +1217,8 @@
 			this._changeLocaleForFeatureChooser();
 			this._changeLocaleForMovingDropdown();
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
 		/* //change locale */
 		_setOption: function (key) {
 			// we don't support changing the mode type for moving as it involves heavy modifications to the dom
@@ -1236,7 +1238,7 @@
 			this._unregisterEvents();
 			this._removeMoving();
 			/* destroys the column moving widget */
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		moveColumn: function (column, target, after, inDom, callback) {

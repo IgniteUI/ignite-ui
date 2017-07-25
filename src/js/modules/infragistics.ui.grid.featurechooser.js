@@ -283,6 +283,7 @@
 
 			return true;
 		},
+		/* change locale */
 		changeLocale: function () {
 			var self = this;
 			this.grid
@@ -292,6 +293,9 @@
 					self._changeLocaleForElement($(this));
 				});
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_setOption: function () {
 			/* handle new settings and update options hash */
 			this._superApply(arguments);
@@ -1464,7 +1468,7 @@
 			delete this._headerRenderedHandler;
 			delete this._gridDestroyedHandler;
 			delete this._virtualHorizontalScrollHandler;
-			$.Widget.prototype.destroy.apply(this, arguments);
+			this._superApply(arguments);
 			return this;
 		}
 	});
