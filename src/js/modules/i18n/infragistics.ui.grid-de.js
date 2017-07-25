@@ -39,10 +39,7 @@
 			virtualizationRequiresHeight: "Virtualisierung ist auf True festgelegt, daher muss auch die Rasterhöhe festgelegt werden.",
 			colVirtualizationDenied: "columnVirtualization gilt nur für feste Virtualisierung",
 			noColumnsButAutoGenerateTrue: "autoGenerateColumns ist auf False festgelegt, im Raster sind jedoch keine Spalten definiert. Bitte legen Sie autoGenerateColumns auf True fest oder geben Sie manuell Spalten an",
-			noPrimaryKey: "Für das igHierarchicalGrid Widget muss ein Primärschlüssel definiert werden.",
 			templatingEnabledButNoTemplate: "jQueryTemplating ist auf True festgelegt, es ist jedoch kein rowTemplate definiert.",
-			expandTooltip: "Zeile erweitern",
-			collapseTooltip: "Zeile reduzieren",
 			movingNotAllowedOrIncompatible: "Das Verschieben der angeforderten Spalte konnte nicht abgeschlossen werden. Die Spalte wurde nicht gefunden oder das Ergebnis war nicht mit dem Spaltenlayout kompatibel.",
 			allColumnsHiddenOnInitialization: "Es können nicht alle Rasterspalten ausgeblendet werden. Bitte stellen Sie mindestens eine der Spalten so ein, dass sie angezeigt wird.",
 			virtualizationNotSupportedWithAutoSizeCols: "Die Virtualisierung erfordert eine andere Spaltenbreiten-Konfiguration als '*'. Die Spaltenbreite sollte als Pixelzahl eingestellt sein.",
@@ -52,6 +49,13 @@
 			multiRowLayoutNotComplete: "Das mehrzeilige Layout ist nicht vollständig. Die Spaltendefinition erstellt ein Layout mit Leerräumen, das nicht korrekt gerendert werden kann.",
 			multiRowLayoutMixedWidths: "Vermischte Breiten (Prozent und Pixel) werden im Multi-Row Layout nicht unterstützt. Definieren Sie bitte alle Spaltenbreiten in Pixeln oder Prozent. ",
 			scrollableGridAreaNotVisible: "Fixierte Kopf- und Fußzeilenbereiche sind größer als die verfügbare Rasterhöhe. Der verschiebbare Bereich ist nicht sichtbar. Legen Sie bitte eine größere Rasterhöhe fest."
+	};
+
+	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
+	$.ig.locale.de.HierarchicalGrid = {
+		noPrimaryKey: "Für das igHierarchicalGrid Widget muss ein Primärschlüssel definiert werden.",
+			expandTooltip: "Zeile erweitern",
+			collapseTooltip: "Zeile reduzieren"
 	};
 
 	$.ig.GridFeatureChooser = $.ig.GridFeatureChooser || {};
@@ -376,34 +380,34 @@
 			}
 	};
 
-$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
+	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
-$.ig.locale.de.GridAppendRowsOnDemand = {
-		optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
-		loadMoreDataButtonText: 'Mehr Daten laden',
-		appendRowsOnDemandRequiresHeight: 'Die Funktion AppendRowsOnDemand erfordert Höhe',
-		groupByNotSupported: 'igGridGroupBy wird nicht mit AppendRowsOnDemand unterstützt',
-		pagingNotSupported: 'igGridPaging wird nicht mit AppendRowsOnDemand unterstützt',
-		cellMergingNotSupported: 'igGridCellMerging wird nicht mit AppendRowsOnDemand unterstützt',
-		virtualizationNotSupported: 'Virtualisierung wird nicht mit AppendRowsOnDemand unterstützt'
+	$.ig.locale.de.GridAppendRowsOnDemand = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
+			loadMoreDataButtonText: 'Mehr Daten laden',
+			appendRowsOnDemandRequiresHeight: 'Die Funktion AppendRowsOnDemand erfordert Höhe',
+			groupByNotSupported: 'igGridGroupBy wird nicht mit AppendRowsOnDemand unterstützt',
+			pagingNotSupported: 'igGridPaging wird nicht mit AppendRowsOnDemand unterstützt',
+			cellMergingNotSupported: 'igGridCellMerging wird nicht mit AppendRowsOnDemand unterstützt',
+			virtualizationNotSupported: 'Virtualisierung wird nicht mit AppendRowsOnDemand unterstützt'
+		};
+
+	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
+
+	$.ig.locale.de.igGridResponsive = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
+			fixedVirualizationNotSupported: 'Bei der fixierten Virtualisierung wird igGridResponsive nicht unterstützt'
 	};
 
-$.ig.igGridResponsive = $.ig.igGridResponsive || {};
+	$.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
-$.ig.locale.de.igGridResponsive = {
-		optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
-		fixedVirualizationNotSupported: 'Bei der fixierten Virtualisierung wird igGridResponsive nicht unterstützt'
-};
-
-$.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
-
-$.ig.locale.de.igGridMultiColumnHeaders = {
-		optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
-		multiColumnHeadersNotSupportedWithColumnVirtualization: 'Bei columnVirtualization wird die Funktion für mehrspaltige Kopfzeilen nicht unterstützt',
-		atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Es sollte mindestens eine Spalte angezeigt werden, wenn Sie mehrzeilige Kopfzeilen erweitern oder reduzieren.',
-		collapsedColumnIconTooltip: "Erweitern",
-		expandedColumnIconTooltip: "Reduzieren"
-};
+	$.ig.locale.de.igGridMultiColumnHeaders = {
+			optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
+			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Bei columnVirtualization wird die Funktion für mehrspaltige Kopfzeilen nicht unterstützt',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Es sollte mindestens eine Spalte angezeigt werden, wenn Sie mehrzeilige Kopfzeilen erweitern oder reduzieren.',
+			collapsedColumnIconTooltip: "Erweitern",
+			expandedColumnIconTooltip: "Reduzieren"
+	};
 
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.de.Grid;
 	$.ig.GridFeatureChooser.locale = $.ig.GridFeatureChooser.locale || $.ig.locale.de.GridFeatureChooser;
@@ -422,6 +426,6 @@ $.ig.locale.de.igGridMultiColumnHeaders = {
 	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale.de.GridAppendRowsOnDemand;
 	$.ig.igGridResponsive.locale = $.ig.igGridResponsive.locale || $.ig.locale.de.igGridResponsive;
 	$.ig.igGridMultiColumnHeaders.locale = $.ig.igGridMultiColumnHeaders.locale || $.ig.locale.de.igGridMultiColumnHeaders;
-
+	$.ig.HierarchicalGrid.locale = $.ig.HierarchicalGrid.locale || $.ig.locale.de.HierarchicalGrid;
 	return $.ig.locale.de;
 }));// REMOVE_FROM_COMBINED_FILES
