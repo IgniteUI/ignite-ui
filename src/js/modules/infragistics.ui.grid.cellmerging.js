@@ -107,7 +107,7 @@
 					//Get
 
 				```
-				duplicate type="string" 
+				duplicate type="string"
 				null type="string"
 				function type="function"
 			*/
@@ -169,7 +169,7 @@
 					mergeOn: "sorting",
 					/* type="duplicate|null|function" Defines the rules merging is based on.
 
-						duplicate type="string" 
+						duplicate type="string"
 						null type="string"
 						function type="function"
 					*/
@@ -182,38 +182,43 @@
 		events: {
 			/* cancel="true" Event fired before a new merged cells group is created.
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.row" argType="$" Gets a reference to the row the merged group starts in.
-			eventArgument="ui.rowIndex" argType="number" Gets the index of the row the merged group starts in.
-			eventArgument="ui.rowKey" argType="object" Gets the key of the row the merged group starts in.
 			eventArgument="ui.owner" argType="object" Gets reference to igGridCellMerging.
-			eventArgument="ui.grid" argType="object" Gets a reference to the igGrid the igGridCellMerging are initialized for.
-			eventArgument="ui.value" argType="object" Gets the cells value which is repeated and caused the merged group to be created.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the igGrid the igGridCellMerging are initialized for.
+			eventArgument="ui.row" argType="$" Gets a reference to the row the merged group starts in if available in the DOM.
+			eventArgument="ui.rowIndex" argType="number" Gets the data index of the row the merged group starts in.
+			eventArgument="ui.rowId" argType="string|number" Gets the PK of the row the merged group starts in if available.
+			eventArgument="ui.columnKey" argType="string" Gets the column key the merge is being executed for.
+			eventArgument="ui.firstRecord" argType="object" Gets the first record in the merging chain that the merge is executed for.
+			eventArgument="ui.record" argType="object" Gets the next record in the merging chain that the merge is executed for.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridcellmergingcellsmerging", function (evt, ui) {
+				$(document).on("iggridcellmergingcellsmerging", ".selector", function (evt, ui) {
 					//return the triggered event
 					evt;
 
-					// Get reference to the row the merged group starts in.
-					ui.row;
-
-					// Get the index of the row the merged group starts in.
-					ui.rowIndex;
-
-					// Get the key of the row the merged group starts in.
-					ui.rowKey;
-
-					// Get reference to igGridCellMerging widget.
+					// Gets reference to the igGridCellMerging widget.
 					ui.owner;
 
-					// Get reference to the igGrid the igGridCellMerging are initialized for.
-					ui.grid;
+					// Gets reference to the igGrid the igGridCellMerging is initialized for.
+					ui.owner.grid;
 
-					// Get the cells value which is repeated and caused the merged group to be created.
-					ui.value;
+					// Gets a reference to the row the merged group starts in if available in the DOM.
+					ui.row;
 
-					// Get the total count of cells that were merged.
-					ui.count;
+					// Gets the data index of the row the merged group starts in.
+					ui.rowIndex;
+
+					// Gets the PK of the row the merged group starts in if available.
+					ui.rowId;
+
+					// Gets the column key the merge is being executed for.
+					ui.columnKey;
+
+					// Gets the first record in the merging chain that the merge is executed for.
+					ui.firstRecord;
+
+					// Gets the next record in the merging chain that the merge is executed for.
+					ui.record;
 
 				});
 
@@ -231,12 +236,14 @@
 			cellsMerging: "cellsMerging",
 			/*
 			eventArgument="evt" argType="event" jQuery event object.
-			eventArgument="ui.row" argType="$" Gets a reference to the row the merged group starts in.
-			eventArgument="ui.rowIndex" argType="number" Gets the index of the row the merged group starts in.
-			eventArgument="ui.rowKey" argType="object" Gets the key of the row the merged group starts in.
 			eventArgument="ui.owner" argType="object" Gets reference to igGridCellMerging.
-			eventArgument="ui.grid" argType="object" Gets a reference to the igGrid the igGridCellMerging are initialized for.
-			eventArgument="ui.value" argType="object" Gets the cells value which is repeated and caused the merged group to be created.
+			eventArgument="ui.owner.grid" argType="object" Gets a reference to the igGrid the igGridCellMerging are initialized for.
+			eventArgument="ui.row" argType="$" Gets a reference to the row the merged group starts in if available in the DOM.
+			eventArgument="ui.rowIndex" argType="number" Gets the data index of the row the merged group starts in.
+			eventArgument="ui.rowId" argType="string|number" Gets the PK of the row the merged group starts in if available.
+			eventArgument="ui.columnKey" argType="string" Gets the column key the merge is being executed for.
+			eventArgument="ui.firstRecord" argType="object" Gets the first record in the merging chain that the merge is executed for.
+			eventArgument="ui.record" argType="object" Gets the last record in the merging chain that the merge is executed for.
 			eventArgument="ui.count" argType="number" Gets the total count of cells that were merged.
 			```
 				//Bind after initialization
@@ -244,23 +251,29 @@
 					//return the triggered event
 					evt;
 
-					// Get reference to the row the merged group starts in.
-					ui.row;
-
-					// Get the index of the row the merged group starts in.
-					ui.rowIndex;
-
-					// Get the key of the row the merged group starts in.
-					ui.rowKey;
-
-					// Get reference to igGridCellMerging widget.
+					// Gets reference to the igGridCellMerging widget.
 					ui.owner;
 
-					// Get reference to the igGrid the igGridCellMerging are initialized for.
-					ui.grid;
+					// Gets reference to the igGrid the igGridCellMerging is initialized for.
+					ui.owner.grid;
 
-					// Get the cells value which is repeated and caused the merged group to be created.
-					ui.value;
+					// Gets a reference to the row the merged group starts in if available in the DOM.
+					ui.row;
+
+					// Gets the data index of the row the merged group starts in.
+					ui.rowIndex;
+
+					// Gets the PK of the row the merged group starts in if available.
+					ui.rowId;
+
+					// Gets the column key the merge is being executed for.
+					ui.columnKey;
+
+					// Gets the first record in the merging chain that the merge is executed for.
+					ui.firstRecord;
+
+					// Gets the last record in the merging chain that the merge is executed for.
+					ui.record;
 
 					// Get the total count of cells that were merged.
 					ui.count;
@@ -293,11 +306,16 @@
 						this._shouldMerge = this._mergeNull;
 						break;
 					default:
-						throw new Error();
+						if ($.type(window[ ms ]) === "function") {
+							this._shouldMerge = $.proxy(window[ ms ], this);
+							break;
+						}
+						throw new Error($.ig.igGridCellMerging.locale.mergeStrategyNotAFunction);
 				}
 			}
 		},
 		_setOption: function (opt, val) {
+			// TODO
 			switch (opt) {
 				case "mergeType":
 					throw new Exception()
@@ -311,11 +329,11 @@
 					//
 					break;
 				default: return;
-			}	
+			}
 		},
 		// public methods
 		destroy: function () {
-			/*
+			/* Removes all igGridCellMerging UI changes and destroys the widget
 			```
 				$(".selector").igGridCellMerging("destroy");
 			```
@@ -326,35 +344,78 @@
 			return this;
 		},
 		mergeColumn: function (column, raiseEvents) {
-			var colKey;
-			if ($.type(column) === "number") {
-				colKey = this.grid.options.columns[ column ].key;
-			} else {
-				colKey = column;
-			}
-			this._mergeCells(null, colKey, raiseEvents);
+			/* Merges the specified column unless it is already merged.
+			paramType="string|number" The column index or column key to merge.
+			paramType="bool" Specifies if the operation should raise merging-related events.
+			returnType="$" Returns the widget element.
+			```
+				$(".selector").igGridCellMerging("mergeColumn", "ProductNumber", false);
+			```
+			*/
+			this._mergeCells(this._normalizeColumnId(column), raiseEvents);
+			return this.element;
 		},
 		unmergeColumn: function (column) {
-			var colKey;
-			if ($.type(column) === "number") {
-				colKey = this.grid.options.columns[ column ].key;
-			} else {
-				colKey = column;
-			}
-			this._unmergeCells(colKey);
+			/* Restores the column to its unmerged state. Does nothing if the column is not merged.
+			paramType="string|number" The column index or column key to unmerge.
+			returnType="$" Returns the widget element.
+			```
+				$(".selector").igGridCellMerging("unmergeColumn", "ProductNumber");
+			```
+			*/
+			this._unmergeCells(this._normalizeColumnId(column));
+			return this.element;
 		},
 		isMerged: function (column) {
-			var colKey;
-			colKey = $.type(column) === "number" ? this.grid.options.columns[ column ].key : column;
-			return this._mergedColumns[ colKey ];
+			/* Returns the merge state of a column.
+			paramType="string|number" The column index or column key to get the state for.
+			returnType="bool" Returns 'true' if the column is merged and 'false' otherwise.
+			```
+				var isMerged = $(".selector").igGridCellMerging("isMerged", "ProductNumber");
+			```
+			*/
+			return this._mergedColumns[ this._normalizeColumnId(column) ];
 		},
+		// grid event handlers
+		_gridRendered: function () {
+			var key, index, i, j, colSetting,
+				visibleColumns = this.grid._visibleColumns(),
+				sortedColumns = this._getSortedColumns();
+			if (this.options.mergeType === "physical" &&
+				this.grid.options.virtualizationMode === "fixed") {
+				this._unmergeCells();
+			}
+			for (i = 0; i < visibleColumns.length; i++) {
+				colSetting = this._columnSettings[ visibleColumns[ i ].key ];
+				if (colSetting.mergeOn === "never") {
+					continue;
+				}
+				if (colSetting.mergeOn === "always" ||
+					(colSetting.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ])) {
+					this._mergeCells(visibleColumns[ i ].key, true);
+					this._mergingModel[ visibleColumns[ i ].key ] = true;
+				}
+			}
+		},
+		_rrn: function () {
+			this._gridRendered();
+		},
+		_rcn: function () {
+			this._gridRendered();
+		},
+		_columnsCollectionModified: function () {
+			this._gridRendered();
+		},
+		// private methods
 		_createModel: function () {
 			var cols = this.grid.options.columns,
 				colSetting, o = this.options,
 				visibleColumns = this.grid._visibleColumns();
 			for (var i = 0; i < cols.length; i++) {
 				colSetting = this._columnSettings[ visibleColumns[ i ].key ];
-				if (colSetting.mergeOn === "never") { continue; }
+				if (colSetting.mergeOn === "never") {
+					continue;
+				}
 				if ((o.mergeOn === "always" ||
 					(o.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ])) ||
 					(colSetting.mergeOn === "always" ||
@@ -377,8 +438,9 @@
 			}
 			/* Merge the columSettings with the default ones */
 			for (i = 0; i < columnSettings.length; i++) {
-				if (!columnSettings[ i ].columnKey) { continue; }
-
+				if (!columnSettings[ i ].columnKey) {
+					continue;
+				}
 				defaultSettings = this._columnSettings[ columnSettings[ i ].columnKey ];
 				this._columnSettings[ columnSettings[ i ].columnKey ] =
 					$.extend(defaultSettings, columnSettings[ i ]);
@@ -395,54 +457,6 @@
 			}
 			return sortedColumns;
 		},
-		_gridRendered: function () {
-			var key, index, i, j, colSetting,
-				visibleColumns = this.grid._visibleColumns(),
-				sortedColumns = this._getSortedColumns();
-			if (this.options.mergeType === "physical" &&
-				this.grid.options.virtualizationMode === "fixed") {
-				this._unmergeCells();
-			}
-			for (i = 0; i < visibleColumns.length; i++) {
-				colSetting = this._columnSettings[ visibleColumns[ i ].key ];
-				if (colSetting.mergeOn === "never") { continue; }
-				if (colSetting.mergeOn === "always" ||
-					(colSetting.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ])) {
-					this._mergeCells(visibleColumns[ i ].key, true);
-					this._mergingModel[ visibleColumns[ i ].key ] = true;
-				}
-			}
-		},
-		_rrn: function () {
-			this._gridRendered();
-		},
-		_rcn: function () {
-			this._gridRendered();
-		},
-		_columnsCollectionModified: function () {
-			this._gridRendered();
-		},
-		_addVirtualBorderCells: function (list, key) {
-			var ds = this.grid._getDataView();
-			if (this._v === true) {
-				/* check if there is a row above the displayed ones */
-				if (this.grid._startRowIndex > 0) {
-					list.splice(0, 0,
-						{ txt: String(ds[ this.grid._startRowIndex - 1 ][ key ]), fictive: true }
-						);
-				}
-				/* check if there is a row below the displayed ones */
-				if (this.grid._startRowIndex + this.grid._virtualRowCount <
-					this.grid._getDataView().length) {
-					list.splice(list.length, 0,
-						{
-							txt: String(ds[ this.grid._startRowIndex + this.grid._virtualRowCount ][ key ]),
-							fictive: true
-						}
-					);
-				}
-			}
-		},
 		_getSystemFixedColumnsCount: function () {
 			var firstRow = this.grid.fixedContainer()
 				.find("tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow]):first");
@@ -454,40 +468,6 @@
 				" tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow]):first");
 			return firstRow.children("[data-parent='true'],[data-skip='true'],th").length;
 		},
-		_getEventArgsForCell: function (cell) {
-			var args, row, rKey, rIdx, val;
-			if (cell[ 0 ].fictive) {
-				// fictive cell
-				row = null;
-				rKey = null;
-				rIdx = this.grid._startRowIndex ? this.grid._startRowIndex - 1 : -1;
-				val = cell[ 0 ].txt;
-			} else {
-				row = cell.closest("tr");
-				rKey = row.attr("data-id");
-				rIdx = this._getVisibleRowIndex(row);
-				if (rKey === "" || rKey === null || rKey === undefined) {
-					rKey = rIdx;
-				}
-				val = cell.html();
-			}
-			args = {
-				owner: this,
-				row: row,
-				rowIndex: rIdx,
-				rowKey: rKey,
-				grid: this.grid,
-				value: val
-			};
-			return args;
-		},
-		_getComparableCellText: function (cell) {
-			var text = cell[ 0 ].fictive ? cell[ 0 ].txt : cell.html().replace(/^&nbsp;$/, ""); // removing empty cell's &nbsp; markup
-			if (this.grid.dataSource.settings.sorting.caseSensitive === false) {
-				text = text.toLowerCase();
-			}
-			return text;
-		},
 		_getVisibleRowIndex: function (row) {
 			return row.closest("tbody")
 				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])")
@@ -496,16 +476,24 @@
 		_areMerged: function (prvRec, curRec, columnKey) {
 
 		},
-		// predefined merge strategy funcs
-		_mergeDuplicate: function () {
-
+		_normalizeColumnId: function (column) {
+			return $.type(column) === "number" ? this.grid.options.columns[ column ].key : column;
 		},
-		_mergeNull: function () {
-
+		// predefined merge strategy funcs
+		_mergeDuplicate: function (prevRec, curRec, columnKey) {
+			if ($.type(prevRec[ columnKey ]) === "string" &&
+				$.type(curRec[ columnKey ]) === "string" &&
+				this.grid.dataSource.settings.sorting.caseSensitive === false) {
+				return prevRec[ columnKey ].toLowerCase() === curRec[ columnKey ].toLowerCase();
+			}
+			return prevRec[ columnKey ] === curRec[ columnKey ];
+		},
+		_mergeNull: function (prevRec, curRec, columnKey) {
+			return curRec[ columnKey ] === null;
 		},
 		_mergeCells: function (key, raiseEvents) {
 			var cellAria = this.grid.id() + "_" + key,
-				dv = this.grid._getDataView();
+				dv = this.grid._getDataView(),
 				tbodyParent,	// the tbody parent of the column
 				cells,			// all cells to be painted
 				startCell,		// the cell at the start of a merge group
@@ -522,33 +510,36 @@
 				cval,			// current repeating value
 				noCancel,
 				prevRec,
-				curRec;		// event cancelled
+				curRec,
+				sri = this.grid._startRowIndex || 0,
+				vrc = this.grid._virtualRowCount || dv.length;		// event cancelled
 			if (hasFixedCols && this.grid.isFixedColumn(key)) {
 				tbody = this.grid.fixedTable().children("tbody");
 			} else {
 				tbody = this.grid.element.children("tbody");
 			}
-			cells = tbody.find("tr>td[aria-describedby=\'" + cellAria + "\']");
-			/* the function will add fictive cells to the start and end of the cell array
-			representing the data of the cell above and below the visible arrea of a hierarchical grid */
-			i = this.grid._startRowIndex;
-			
-			// this._addVirtualBorderCells(cells, key);
-			prvCell = cells.eq(0);
-			for (i = 1; i < cells.length; i++) {
-				curCell = cells.eq(i);
-				prvCellTxt = this._getComparableCellText(prvCell);
-				curCellTxt = this._getComparableCellText(curCell);
-				if (prvCellTxt === curCellTxt &&
-					prvCellTxt !== cval &&
-					!curCell.attr("gbsummarycell")) {
-					/* a new merged group is being created */
+			cells = tbody.find("tr>td[aria-describedby=\'" + cellAria + "\']:not([gbsummarycell])");
+			i = sri > 0 ? sri - 1 : 0;
+			prevRec = dv[ i++ ];
+			for (i; i < dv.length && i < sri + vri; i++) {
+				curRec = dv[ i ];
+				curCell = cells.eq(i - sri);
+				if (this._shouldMerge(prevRec, curRec, key)) {
 					if (str === false) {
-						args = this._getEventArgsForCell(prvCell);
+						/* a new merged group is being created */
+						args = {
+							owner: this,
+							row: X,
+							rowIndex: Y,
+							rowId: X,
+							columnKey: "",
+							firstRecord: "",
+							record: xx
+						};
 						if (raiseEvents) {
 							noCancel = this._trigger(this.events.cellsMerging, this, args);
 						}
-						/*	canceling the event cause the whole group to not be grouped */
+						/*	cancelling the event will result in moving to the next pair */
 						if (noCancel === false) {
 							cval = prvCellTxt;
 							prvCell = curCell;
@@ -556,7 +547,6 @@
 						}
 					}
 					/* clearing cancelled values */
-					cval = null;
 					str = true;
 					if (first === true) {
 						if (this.options.mergeType === "visual" && !cells.eq(i - 1)[ 0 ].fictive) {
@@ -615,38 +605,47 @@
 			}
 			this._mergingModel[ key ] = true;
 		},
-		_unmergeCells: function (columnKey) {
+		_unmergeCells: function (key) {
+			var cellAria = this.grid.id() + "_" + key,
+				tbody;
 			var dataRows = this.grid.element
 				.children("tbody")
 				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])"),
 				cells, i, isPhysical = this.options.mergeType === "physical",
-				sel = columnKey ? "td[aria-describedby='" + this.grid.id() + "_" + columnKey + "']" : "td",
-				self = this;
+				sel = columnKey ? "td[aria-describedby='" + this.grid.id() + "_" + columnKey + "']" : "td";
+				if (hasFixedCols && this.grid.isFixedColumn(key)) {
+			tbody = this.grid.fixedTable().children("tbody");
+		} else {
+			tbody = this.grid.element.children("tbody");
+		}
+		cells = tbody.find("tr>td[aria-describedby=\'" + cellAria + "\']");
 			cells = dataRows.children(sel);
 			if (isPhysical) {
 				cells = cells.filter("td[rowspan], td:hidden");
 			} else {
-				cells = cells.filter("td." + self.css.mergedCellsTop + ", td." + self.css.mergedCell);
+				cells = cells.filter("td." + this.css.mergedCellsTop + ", td." + this.css.mergedCell);
 			}
 			for (i = 0; i < cells.length; i++) {
 				if (isPhysical) {
 					$(cells[ i ])
 						.removeAttr("rowspan")
-						.removeClass(self.css.physicallyMergedCell)
+						.removeClass(this.css.physicallyMergedCell)
 						.css("display", "table-cell");
 				} else {
 					$(cells[ i ])
-						.removeClass(self.css.mergedCellsTop)
-						.removeClass(self.css.mergedCell)
-						.removeClass(self.css.mergedCellsBottom);
+						.removeClass(this.css.mergedCellsTop)
+						.removeClass(this.css.mergedCell)
+						.removeClass(this.css.mergedCellsBottom);
 				}
 			}
 			if (columnKey) {
-				self._mergingModel[columnKey] = false;
+				this._mergingModel[ columnKey ] = false;
 			} else {
-				$.each(self._mergingModel, function (key) {
-					self._mergingModel[key] = false
-				});
+				for (key in this._mergingModel) {
+					if (this._mergingModel.hasOwnProperty(key)) {
+						this._mergingModel[ key ] = false;
+					}
+				}
 			}
 		},
 		_createHandlers: function () {
