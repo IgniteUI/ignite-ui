@@ -274,6 +274,24 @@
 				}
 			}
 		},
+		_setOptions: function (options) {
+			var self = this,
+				initSettings = false;
+			this._unmergeCells();
+
+			$.each(options, function (key, value) {
+				self._setOption(key, value);
+				if (key === "mergeOn" ||
+					key === "columnSettings") {
+					initSettings = true;
+				}
+			});
+
+			if (initSettings) {
+				this._initColumnSettings();
+			}
+			this._gridRendered();
+		},
 		_initColumnSettings: function () {
 			/* Take the configured columns settings, and for the rest use the default settings while ordering the as well */
 			var i, defaultSettings,
@@ -296,13 +314,6 @@
 				/* The columnKey would be in two places if columnSettings for col are set, but that's the side effect of using object for easy access of settings */
 			}
 		},
-		_gridSorting: function () {
-			this._sortingRequested = true;
-		},
-		_gridSorted: function () {
-			this._sortingRequested = false;
-			this._notInitial = true;
-		},
 		/* Return oject with keys the columns that are sorted */
 		_getSortedColumns: function () {
 			var i,
@@ -314,31 +325,31 @@
 			return sortedColumns;
 		},
 		_gridRendered: function () {
-			var key, index, i, j, colSetting,
+			var i, colSetting,
 				visibleColumns = this.grid._visibleColumns(),
 				sortedColumns = this._getSortedColumns();
 			if (this.options.mergeType === "physical" &&
 				this.grid.options.virtualizationMode === "fixed") {
-				this._unmergeCells();
+					this._unmergeCells();
 			}
 			for (i = 0; i < visibleColumns.length; i++) {
 				colSetting = this._columnSettings[ visibleColumns[ i ].key ];
 				if (colSetting.mergeOn === "never") { continue; }
 				if (colSetting.mergeOn === "always" ||
 					(colSetting.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ])) {
-					this._mergeCells(visibleColumns[ i ].key, true);
-					this._mergingModel[ visibleColumns[ i ].key ] = true;
+				    this._mergeCells(visibleColumns[ i ].key, true);
+                    this._mergingModel[ visibleColumns[ i ].key ] = true;
 				}
 			}
 		},
 		_rrn: function () {
-			this._gridRendered();
+		    this._gridRendered();
 		},
 		_rcn: function () {
-			this._gridRendered();
+		    this._gridRendered();
 		},
 		_columnsCollectionModified: function () {
-			this._gridRendered();
+		    this._gridRendered();
 		},
 		_mergeCells: function (key, raiseEvents) {
 			var cellAria = this.grid.id() + "_" + key,
@@ -379,13 +390,13 @@
 					if (str === false) {
 						args = this._getEventArgsForCell(prvCell);
 						if (raiseEvents) {
-							noCancel = this._trigger(this.events.cellsMerging, this, args);
+						    noCancel = this._trigger(this.events.cellsMerging, this, args);
 						}
-						/*	canceling the event cause the whole group to not be grouped */
+					    /*	canceling the event cause the whole group to not be grouped */
 						if (noCancel === false) {
-							cval = prvCellTxt;
-							prvCell = curCell;
-							continue;
+						    cval = prvCellTxt;
+						    prvCell = curCell;
+						    continue;
 						}
 					}
 					/* clearing cancelled values */
@@ -443,10 +454,10 @@
 					startCell.addClass(this.css.physicallyMergedCell);
 				}
 				if (raiseEvents) {
-					this._trigger(this.events.cellsMerged, this, args);
+				    this._trigger(this.events.cellsMerged, this, args);
 				}
-			}
-			this._mergingModel[ key ] = true;
+            }
+		    this._mergingModel[ key ] = true;
 		},
 		_addVirtualBorderCells: function (list, key) {
 			var ds = this.grid._getDataView();
@@ -546,23 +557,20 @@
 				}
 			}
 			if (columnKey) {
-				self._mergingModel[columnKey] = false;
+			    self._mergingModel[columnKey] = false;
 			} else {
-				$.each(self._mergingModel, function (key) {
-					self._mergingModel[key] = false
-				});
+			    $.each(self._mergingModel, function (key) {
+			        self._mergingModel[key] = false
+			    });
 			}
 		},
 		_createHandlers: function () {
-			this._sortingInitiatedHandler = $.proxy(this._gridSorting, this);
-			this._sortingHandler = $.proxy(this._gridSorted, this);
 			this._virtualRowsHandler = $.proxy(this._rrn, this);
 			this._virtualColumnsHandler = $.proxy(this._rcn, this);
 			this._columnsCollectionModifiedHandler = $.proxy(this._columnsCollectionModified, this);
 		},
 		_registerEvents: function () {
 			this.grid.element.bind({
-				"iggridsortingcolumnsorting": this._sortingInitiatedHandler,
 				"iggridsortingcolumnsorted": this._sortingHandler,
 				"iggridvirtualrecordsrender": this._virtualRowsHandler,
 				"iggridvirtualhorizontalscroll": this._virtualColumnsHandler,
@@ -571,7 +579,6 @@
 		},
 		_unregisterEvents: function () {
 			var tbl = this.grid.element;
-			tbl.unbind("iggridsortingcolumnsorting", this._sortingInitiatedHandler);
 			tbl.unbind("iggridsortingcolumnsorted", this._sortingHandler);
 			tbl.unbind("iggridvirtualrecordsrender", this._virtualRowsHandler);
 			tbl.unbind("iggridvirtualhorizontalscroll", this._virtualColumnsHandler);
@@ -586,7 +593,7 @@
 			this._unregisterEvents();
 			this._registerEvents();
 			this._initColumnSettings();
-			this._createModel();
+            			this._createModel();
 		},
 		/* Public API */
 		mergeColumn: function (column, raiseEvents) {
@@ -597,7 +604,7 @@
 				colKey = column;
 			}
 
-			this._mergeCells(null, colKey, raiseEvents);
+			this._mergeCells(colKey, raiseEvents);
 		},
 		unmergeColumn: function (column) {
 			var colKey;
