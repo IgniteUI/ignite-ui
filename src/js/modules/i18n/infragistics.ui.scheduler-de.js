@@ -49,7 +49,14 @@
                 deleteAppointmentDialogCancelButtonLabel: "Abbrechen",
                 appointmentDialogResourceLabel: "Ressource",
                 invalidIntervalErrorMessage: "Das von Ihnen eingegebene Ende liegt vor dem Beginn.",
-                dialogCloseButtonText: "Schließen"
+                dialogCloseButtonText: "Schließen",
+				countNumericEditorLabel: "Count",
+				reccuringEventLabel: "Recurring event",
+				frequencyComboLabel: "Frequency",
+		        dateRecurrenceFrequencyDaily: "Daily",
+		        dateRecurrenceFrequencyWeekly: "Weekly",
+		        dateRecurrenceFrequencyMonthly: "Monthly",
+		        dateRecurrenceFrequencyYearly: "Yearly"
         	}
         };
     }

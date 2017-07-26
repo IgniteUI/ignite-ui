@@ -49,7 +49,14 @@
                 deleteAppointmentDialogCancelButtonLabel: "Отмена",
                 appointmentDialogResourceLabel: "Ресурс",
                 invalidIntervalErrorMessage: "Введенная дата окончания наступает до даты начала.",
-                dialogCloseButtonText: "закрыть"
+                dialogCloseButtonText: "закрыть",
+				countNumericEditorLabel: "Count",
+				reccuringEventLabel: "Recurring event",
+				frequencyComboLabel: "Frequency",
+		        dateRecurrenceFrequencyDaily: "Daily",
+		        dateRecurrenceFrequencyWeekly: "Weekly",
+		        dateRecurrenceFrequencyMonthly: "Monthly",
+		        dateRecurrenceFrequencyYearly: "Yearly"
         	}
         };
     }

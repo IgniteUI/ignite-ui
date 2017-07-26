@@ -49,7 +49,14 @@
 		        deleteAppointmentDialogCancelButtonLabel: "Cancel",
 		        appointmentDialogResourceLabel: "Resource",
 		        invalidIntervalErrorMessage: "The end date you entered occurs before the start date.",
-		        dialogCloseButtonText: "Close"
+		        dialogCloseButtonText: "Close",
+				countNumericEditorLabel: "Count",
+				reccuringEventLabel: "Recurring event",
+				frequencyComboLabel: "Frequency",
+		        dateRecurrenceFrequencyDaily: "Daily",
+		        dateRecurrenceFrequencyWeekly: "Weekly",
+		        dateRecurrenceFrequencyMonthly: "Monthly",
+		        dateRecurrenceFrequencyYearly: "Yearly"
 		    }
 	    };
     }

@@ -49,7 +49,14 @@
 		        deleteAppointmentDialogCancelButtonLabel: "キャンセル",
 		        appointmentDialogResourceLabel: "リソース",
 		        invalidIntervalErrorMessage: "終了日付が開始日付より前です。",
-		        dialogCloseButtonText: "閉じる"
+		        dialogCloseButtonText: "閉じる",
+				countNumericEditorLabel: "Count",
+				reccuringEventLabel: "Recurring event",
+				frequencyComboLabel: "Frequency",
+		        dateRecurrenceFrequencyDaily: "Daily",
+		        dateRecurrenceFrequencyWeekly: "Weekly",
+		        dateRecurrenceFrequencyMonthly: "Monthly",
+		        dateRecurrenceFrequencyYearly: "Yearly"
         	}
         };
     }

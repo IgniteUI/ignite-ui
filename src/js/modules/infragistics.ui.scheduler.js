@@ -1635,7 +1635,7 @@
 				            self._options.$appointmentDialogRecurrenceFrequencyCombo
 				                .igCombo("deselectAll");
 				            self._options.$appointmentDialogRecurrenceCountNumericEditor
-				                .igNumericEditor(1);
+				                .igNumericEditor("value", 1);
 				            self._options.$appointmentDialogRecurrenceOptions.hide();
 				        } else {
 				            return false;
@@ -1828,7 +1828,7 @@
         _renderAppointmentDialogRecurrence: function(container) {
             var $ownerContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
                $ownerLabel = $("<label></label>").text(
-                   "Recurring event"),
+                    $.ig.SchedulerLocale.locale.reccuringEventLabel),
                    self = this,
                    checkboxOptions;
 
@@ -1858,8 +1858,8 @@
         _renderAppointmentDialogRecurrenceOptions: function (container) {
             var $frequencyContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
                 $countContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-                $frequencyLabel = $("<label></label>").text("Frequency"),
-                $countLabel = $("<label></label>").text("Count"),
+                $frequencyLabel = $("<label></label>").text($.ig.SchedulerLocale.locale.frequencyComboLabel),
+                $countLabel = $("<label></label>").text($.ig.SchedulerLocale.locale.countNumericEditorLabel),
                 recurrenceFrequencyComboOptions,
                 recurrenceCountNumberEditorOptions;
 
@@ -1873,19 +1873,19 @@
                 dataSource: [
                     {
                         id: $.ig.scheduler.DateRecurrenceFrequency.daily,
-                        displayName: "Daily"
+                        displayName: $.ig.SchedulerLocale.locale.dateRecurrenceFrequencyDaily
                     },
                     {
                         id: $.ig.scheduler.DateRecurrenceFrequency.weekly,
-                        displayName: "Weekly"
+                        displayName: $.ig.SchedulerLocale.locale.dateRecurrenceFrequencyWeekly
                     },
                     {
                         id: $.ig.scheduler.DateRecurrenceFrequency.monthly,
-                        displayName: "Monthly"
+                        displayName: $.ig.SchedulerLocale.locale.dateRecurrenceFrequencyMonthly
                     },
                     {
                         id: $.ig.scheduler.DateRecurrenceFrequency.yearly,
-                        displayName: "Yearly"
+                        displayName: $.ig.SchedulerLocale.locale.dateRecurrenceFrequencyYearly
                     }
                 ]
             };

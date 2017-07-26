@@ -42,7 +42,14 @@
                 deleteAppointmentDialogCancelButtonLabel: "Cancelar",
                 appointmentDialogResourceLabel: "Recurso",
                 invalidIntervalErrorMessage: "La fecha de finalización introducida es anterior a la fecha de inicio.",
-                dialogCloseButtonText: "Cerrar"
+                dialogCloseButtonText: "Cerrar",
+				countNumericEditorLabel: "Count",
+				reccuringEventLabel: "Recurring event",
+				frequencyComboLabel: "Frequency",
+		        dateRecurrenceFrequencyDaily: "Daily",
+		        dateRecurrenceFrequencyWeekly: "Weekly",
+		        dateRecurrenceFrequencyMonthly: "Monthly",
+		        dateRecurrenceFrequencyYearly: "Yearly"
         	}
 	    };
     }
