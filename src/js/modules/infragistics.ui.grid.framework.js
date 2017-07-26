@@ -2165,26 +2165,50 @@
 				fHeader.hide();
 			}
 		},
-		_changeLanguage: function (language) {
+		_setOptionsForFeatures: function (options) {
+			// options hash
 			var i, f, features = this.options.features, featureInstance, fc;
-			this.options.language = language;
 			// change language for features
 			for (i = 0; i < features.length; i++) {
 				f = this.options.features[ i ];
 				if (f && f.name) {
 					featureInstance = this.element.data( "igGrid" + f.name );
 					if (featureInstance) {
-						featureInstance._setOptions({
-							"language": language
-						});
+						featureInstance._setOptions(options);
 					}
 				}
 			}
 			// change language for feature chooser
 			fc = this.element.data("igGridFeatureChooser");
 			if (fc) {
-				fc._setOption("language", language);
+				fc._setOptions(options);
 			}
+		},
+		_getAllFormattedColumns: function () {
+			var cols = [];
+			this.options.columns.forEach(function (col) {
+				if (col.formatted) {
+					cols.push(col);
+				}
+			});
+			return cols;
+		},
+		_changeRegional: function () {
+			var dv = this._getDataView(), cols = this._getAllFormattedColumns();
+			cols.forEach(function (col) {
+				if (col.formatted) {
+					this._renderColumnData(col.key, dv);
+				}
+			}, this);
+			this._setOptionsForFeatures({
+				regional: this.options.regional
+			});
+		},
+		_changeLanguage: function (language) {
+			this.options["language"] = language;
+			this._setOptionsForFeatures({
+				"language": language
+			});
 		},
 		_setOption: function (key, value) {
 			var isScrolling, caption, tmp, cval, t = $.type(value);
@@ -2337,8 +2361,6 @@
 				} else {
 					this.scrollContainer().igScroll("option", value);
 				}
-			} else if (key === "regional") {
-				this.dataBind();
 			}
 		},
 		_initialized: false,
@@ -11952,6 +11974,7 @@
 			if (format || ((auto === true || auto === "dateandnumber") && type) || (auto && auto === type)) {
 				// K.D. August 21st, 2012 Bug #119317 The checkBox is not rendered when column template is used in the grid.
 				// L.A. 17 October 2012 - Fixing bug #123215 The group rows of a grouped checkbox column are too large
+				col.formatted = true;
 				return $.ig.formatter(
 					val,
 					type,

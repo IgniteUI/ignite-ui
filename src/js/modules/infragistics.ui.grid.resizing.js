@@ -330,11 +330,16 @@
 		_unregisterWidget: $.noop,
 		/* //change locale */
 		_setOption: function (key, value) {
-			if (key !== "locale" && key !== "language") {
-				throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
+			switch(key) {
+				case "locale":
+				case "language":
+				case "regional":
+					/* handle new settings and update options hash */
+					this._super(key, value);
+					break;
+				default:
+					throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 			}
-			/* handle new settings and update options hash */
-			this._super(key, value);
 		},
 		destroy: function () {
 			/* destroys the resizing widget

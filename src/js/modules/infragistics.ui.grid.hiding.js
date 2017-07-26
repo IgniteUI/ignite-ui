@@ -922,6 +922,7 @@
 			switch (key) {
 				case "language":
 				case "locale":
+				case "regional":
 					this._superApply(arguments);
 					break;
 				default:

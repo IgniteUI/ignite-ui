@@ -52,7 +52,7 @@
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
-	$.ig.locale.en.HierarchicalGrid = {
+	$.ig.locale.ru.HierarchicalGrid = {
 		noPrimaryKey: "Для компонента igHierarchicalGrid необходимо задать первичный ключ.",
 		expandTooltip: "Развернуть",
 		collapseTooltip: "Свернуть"
