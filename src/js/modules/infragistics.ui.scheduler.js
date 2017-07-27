@@ -1458,6 +1458,9 @@
                 this._renderAppointmentDialog();
             }
 
+            this._toggleAppointmentDialogRecurrenceFrequencyRequiredValidaton(
+                this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("value"));
+
             noCancel = this._triggerAppointmentDialogOpening(true);
             if (noCancel) {
                 this._options.currentAppointment = undefined;
@@ -1477,6 +1480,9 @@
             if (this._options.$appointmentDialog === undefined) {
                 this._renderAppointmentDialog();
             }
+
+            this._toggleAppointmentDialogRecurrenceFrequencyRequiredValidaton(
+                this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("value"));
 
             noCancel = this._triggerAppointmentDialogOpening(false);
             if (noCancel) {
@@ -1501,6 +1507,7 @@
 
                     this._options.$appointmentDialogRecurrenceCheckbox
                         .igCheckboxEditor("value", true);
+
                     this._options.$appointmentDialogRecurrenceCountNumericEditor
                         .igNumericEditor("value", reccurence.count());
                     this._options.$appointmentDialogRecurrenceFrequencyCombo
@@ -1588,6 +1595,9 @@
             this._options.$appointmentDialogResourceCombo.igCombo("deselectAll");
             this._options.$appointmentDialogRecurrenceCheckbox
                 .igCheckboxEditor("value", false);
+            this._clearAppointmentDialogRecurrenceData();
+        },      
+        _clearAppointmentDialogRecurrenceData: function() {
             this._options.$appointmentDialogRecurrenceFrequencyCombo
                 .igCombo("deselectAll");
             this._options.$appointmentDialogRecurrenceCountNumericEditor
@@ -1835,7 +1845,7 @@
                 color = null;
 
             if (ui.items.length > 0) {
-                $colorContainer = $(ui.items[  0 ].element).find("." + this.css.resourcesComboItemColor);
+                $colorContainer = $(ui.items[ 0 ].element).find("." + this.css.resourcesComboItemColor);
                 color = $colorContainer.css("background-color");
             }
 
@@ -1854,13 +1864,14 @@
             checkboxOptions = {
                 checked: false,
                 valueChanged: function (evt, ui) {
-                    if (ui.newValue === true) {
+                    if (ui.newValue) {
                         self._options.$appointmentDialogRecurrenceOptions.show();
                     } else {
                         self._options.$appointmentDialogRecurrenceOptions.hide();
-                        self._options.$appointmentDialogRecurrenceFrequencyCombo.igCombo("deselectAll");
-                        self._options.$appointmentDialogRecurrenceCountNumericEditor.igNumericEditor("value", 1);
+                        self._clearAppointmentDialogRecurrenceData();
                     }
+
+                    self._toggleAppointmentDialogRecurrenceFrequencyRequiredValidaton(ui.newValue);
                 }
             };
 
@@ -1912,7 +1923,8 @@
                 dataMode: "int",
                 minValue: 1,
                 value: 1,
-                buttonType: "spin"
+                buttonType: "spin",
+                suppressNotifications: true
             }
 
             this._options.$appointmentDialogRecurrenceFrequencyCombo.igCombo(recurrenceFrequencyComboOptions);
@@ -1927,6 +1939,13 @@
                 .append(this._options.$appointmentDialogRecurrenceCountNumericEditor));
 
             container.append(this._options.$appointmentDialogRecurrenceOptions);
+        },
+        _toggleAppointmentDialogRecurrenceFrequencyRequiredValidaton(isRequired) {
+            var $appointmentDialog = this._options.$appointmentDialog;
+            
+            $appointmentDialog.igValidator("updateField", 5, {
+                required: isRequired
+            });
         },
         _renderAppointmentDialogDescription: function (container) {
             var $descriptionContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
@@ -2119,6 +2138,9 @@
                 }, {
                     selector: this._options.$appointmentDialogToTime,
                     required: true
+                }, {
+                    selector: this._options.$appointmentDialogRecurrenceFrequencyCombo,
+                    required: this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("value")
                 }]
             });
         },
