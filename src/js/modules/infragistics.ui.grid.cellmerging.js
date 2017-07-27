@@ -111,7 +111,7 @@
 				null type="string"
 				function type="function"
 			*/
-			mergeStrategy: "equal",
+			mergeStrategy: "duplicate",
 			/* type="array" A list of column settings that specifies hiding options on a per column basis.
 			```
 				//Initialize
@@ -410,7 +410,9 @@
 		_createModel: function () {
 			var cols = this.grid.options.columns,
 				colSetting, o = this.options,
+				sortedColumns = this._getSortedColumns(),
 				visibleColumns = this.grid._visibleColumns();
+			this._mergingModel = {};
 			for (var i = 0; i < cols.length; i++) {
 				colSetting = this._columnSettings[ visibleColumns[ i ].key ];
 				if (colSetting.mergeOn === "never") {
@@ -473,9 +475,6 @@
 				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])")
 				.index(row) + (this.grid._startRowIndex || 0);
 		},
-		_areMerged: function (prvRec, curRec, columnKey) {
-
-		},
 		_normalizeColumnId: function (column) {
 			return $.type(column) === "number" ? this.grid.options.columns[ column ].key : column;
 		},
@@ -492,35 +491,27 @@
 			return curRec[ columnKey ] === null;
 		},
 		_mergeCells: function (key, raiseEvents) {
-			var cellAria = this.grid.id() + "_" + key,
-				dv = this.grid._getDataView(),
-				cells,			// all cells to be painted
-				startCell,		// the cell at the start of a merge group
-				merging = false,	// marks group being constructed through passes
-				count = 0,		// keeps count of merged cells in group to use in events
-				i,				// cell iterator
-				args,			// event arguments
-				noCancel,
-				prevRec,
-				curRec,
+			var cellAria = this.grid.id() + "_" + key, dv = this.grid._getDataView(),
+				cells, startCell, merging = false, count = 0, i, tbody,
+				args, noCancel, prevRec, curRec, prevCell, curCell,
 				pkProp = this.grid.options.primaryKey,
 				sri = this.grid._startRowIndex || 0,
-				vrc = this.grid._virtualRowCount || dv.length;		// event cancelled
-			if (this.grid.hasFixedCols() && this.grid.isFixedColumn(key)) {
+				vrc = this.grid._virtualRowCount || dv.length;
+			if (this.grid.hasFixedColumns() && this.grid.isFixedColumn(key)) {
 				tbody = this.grid.fixedTable().children("tbody");
 			} else {
 				tbody = this.grid.element.children("tbody");
 			}
 			cells = tbody.find("tr>td[aria-describedby=\'" + cellAria + "\']:not([gbsummarycell])");
 			i = sri > 0 ? sri - 1 : 0;
-			prevCell = cells.eq(i - sri)
+			prevCell = cells.eq(i - sri);
 			prevRec = dv[ i++ ];
-			for (i; i < dv.length && i < sri + vri; i++) {
+			for (i; i < dv.length && i < sri + vrc; i++) {
 				curRec = dv[ i ];
 				curCell = cells.eq(i - sri);
 				if (this._shouldMerge(prevRec, curRec, key) &&
 					/* the last cell needs to get closing styles regardless */
-					(i !== dv.length - 1 || i !== sri + vri - 1)) {
+					(i !== dv.length - 1 || i !== sri + vrc - 1)) {
 					if (!merging) {
 						/* a new merged group is being created */
 						args = {
@@ -543,7 +534,7 @@
 						if (this.options.mergeType === "visual" && prevCell.length) {
 							prevCell.addClass(this.css.mergedCellsTop);
 						}
-						startCell = prvCell;
+						startCell = prevCell;
 						count = 1;
 					}
 					merging = true;
@@ -563,7 +554,7 @@
 							this._trigger(this.events.cellsMerged, null, args);
 						}
 						if (this.options.mergeType === "visual") {
-							cells.eq(i - 1).addClass(this.css.mergedCellsBottom);
+							prevCell.addClass(this.css.mergedCellsBottom);
 						} else if (this.options.mergeType === "physical") {
 							/* Set the rowspan for the first cell in the merged group for physical merging */
 							startCell.attr("rowspan", count);
@@ -572,7 +563,8 @@
 						merging = false;
 					}
 				}
-				prvRec = curRec;
+				prevRec = curRec;
+				prevCell = curCell;
 			}
 			this._mergingModel[ key ] = true;
 		},
