@@ -1472,7 +1472,8 @@
             }
         },
         _openAppointmentDialogForEditing: function () {
-            var appointment, fromDate, toDate, noCancel, resourceColor = null;
+            var appointment, fromDate, toDate, noCancel, resourceColor = null,
+                recurrenceRoot, reccurenceICalendarString, reccurence;
             if (this._options.$appointmentDialog === undefined) {
                 this._renderAppointmentDialog();
             }
@@ -1490,6 +1491,22 @@
                     this._options.$appointmentDialogResourceCombo
 						.igCombo("value", appointment.resourceId());
                     resourceColor = this._getResourceColorById(appointment.resourceId());
+                }
+
+                if (appointment.recurrenceId() !== null) {
+                    recurrenceRoot = appointment.recurrenceRoot();
+                    reccurenceICalendarString = recurrenceRoot.recurrence();
+                    reccurence =
+                        $.ig.scheduler.DateRecurrence.fromICalendarString(reccurenceICalendarString);
+
+                    this._options.$appointmentDialogRecurrenceCheckbox
+                        .igCheckboxEditor("value", true);
+                    this._options.$appointmentDialogRecurrenceCountNumericEditor
+                        .igNumericEditor("value", reccurence.count());
+                    this._options.$appointmentDialogRecurrenceFrequencyCombo
+                        .igCombo("value", reccurence.frequency());
+
+                    this._options.$appointmentDialogRecurrenceOptions.show();
                 }
 
                 fromDate = appointment.start();
