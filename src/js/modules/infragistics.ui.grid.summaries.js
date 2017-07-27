@@ -1480,6 +1480,14 @@
 			this._clearAllRows();
 			this.calculateSummaries();
 		},
+		_changeRegional: function () {
+			var cols = this.grid._getAllFormattedColumns(), ds = this._dataSummaries();
+			cols.forEach(function (col) {
+				this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
+			}, this);
+		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
 		/* //change locale */
 		_setOption: function (key, value) {
 			/* handle new settings and update options hash */
@@ -1491,10 +1499,6 @@
 				gridId = this.grid.element[ 0 ].id;
 
 			switch (key) {
-				case "language":
-				case "locale":
-					this._superApply(arguments);
-					break;
 			case "calculateRenderMode":
 				if (o.calculateRenderMode !== value) {
 					o.calculateRenderMode = value;
@@ -1618,7 +1622,7 @@
 				}
 				break;
 			}
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._superApply(arguments);
 		},
 		/* M.H. 29 Oct 2012 Fix for bug #120642 */
 		_removeHeaderColumnIcons: function () {
@@ -1674,7 +1678,7 @@
 			if (fc && this.renderInFeatureChooser) {
 				fc._removeFeature("Summaries");
 			}
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		_detachEvents: function () {

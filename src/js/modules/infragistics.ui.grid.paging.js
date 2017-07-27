@@ -736,6 +736,8 @@
 					this.grid.container()
 							.find("[data-pagesize-dd-container='" + this.grid.id() + "']"));
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
 		/* //change locale */
 		_setOption: function (key, value) {
 			var items, pager;
@@ -1984,7 +1986,7 @@
 			if (this._loadingIndicator) {
 				delete this._loadingIndicator;
 			}
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		/* every grid feature widget should implement this */

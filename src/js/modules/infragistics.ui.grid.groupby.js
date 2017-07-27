@@ -1860,6 +1860,7 @@
 			return this.grid._rootContainer()
 					.find("#" + this.grid.id() + "_groupby_modalDialog");
 		},
+		/* change locale */
 		changeLocale: function () {
 			var $dialog = this._getModalDialog(), self = this, colHeaderText;
 			this._setGroupAreaTextContent(
@@ -1904,6 +1905,9 @@
 					});
 			}
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* // change locale */
 		_setOption: function (key, value) {
 			var modalDialog = this._getModalDialog();
 			this._super(key, value);
@@ -5042,7 +5046,7 @@
 			modalDialog.remove();
 			this._removeOverridenFunctions();
 			/* call base destroy */
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		_detachEvents: function (isDestroyDraggable) {

@@ -653,6 +653,10 @@
 			/* stores if grid is rendered / should be rendered vertically */
 			this._vr = null;
 		},
+		/* change locale */
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_setOption: function (key, value) {
 			switch (key) {
 				case "propertiesColumnWidth":
@@ -705,7 +709,7 @@
 			this.grid._renderColgroup = this._originalRenderColgroup;
 			this.grid._renderCell = this._originalRenderCell;
 			this.grid.renderNewRow = this._originalRenderNewRow;
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		getCurrentResponsiveMode: function () {

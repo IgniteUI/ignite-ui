@@ -4694,7 +4694,7 @@
 			*/
 			this._clearVariablesAndEvents();
 			this.rootWidget().destroy();
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 		}
 	});
 	$.extend($.ui.igHierarchicalGrid, { version: "<build_number>" });

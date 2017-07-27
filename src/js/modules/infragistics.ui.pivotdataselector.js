@@ -494,6 +494,7 @@
             this._setDataSource();
             this._makeDroppable(this.element);
         },
+        /* change locale */
 		changeLocale: function () {
 			this._super();
 			var $combo = this.element.find("[data-combo-catalog]");
@@ -517,7 +518,8 @@
 					placeHolder: this._getLocaleValue("measureGroup")
 				});
 			}
-		},
+        },
+        /* //change locale */
         _setOption: function (key, value) {
             var dropArea, droppable;
 
@@ -1183,7 +1185,7 @@
             this.element.removeClass(this.css.dataSelector);
             $(this._ds).unbind("updated.dataselector" + this.timestamp);
             $(this._ds).unbind("initialized.dataselector" + this.timestamp);
-            $.Widget.prototype.destroy.apply(this);
+            this._superApply(arguments);
             return this;
         },
         _triggerDataSelectorRendered: function () {

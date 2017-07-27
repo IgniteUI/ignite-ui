@@ -915,11 +915,14 @@
 					$(this).igButton("option", "labelText", btnLabel);
 				});
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
 		/* //change locale */
 		_setOption: function (key) {
 			switch (key) {
 				case "language":
 				case "locale":
+				case "regional":
 					this._superApply(arguments);
 					break;
 				default:
@@ -956,7 +959,7 @@
 				fc._removeFeature("Hiding");
 				fc._removeFeature("ColumnChooser");
 			}
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		showColumnChooser: function () {

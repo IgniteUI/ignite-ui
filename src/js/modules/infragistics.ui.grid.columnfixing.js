@@ -709,6 +709,7 @@
 			col = this.grid._visibleColumns(isFixed)[ index ];
 			return col ? col.key : undefined;
 		},
+		/* change locale */
 		changeLocale: function () {
 			var fc = this.grid.element.data("igGridFeatureChooser"),
 				$container = this.grid.container(), self = this;
@@ -723,6 +724,9 @@
 					self._changeLocaleForElement($(this));
 				});
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_setOption: function (key, value) {
 			if (value === this.options[ key ]) {
 				return;
@@ -3151,7 +3155,7 @@
 				fc._removeFeature("ColumnFixing");
 			}
 			this._unregisterSetOptionCallback();
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		_setFixedBodyCntnrHeight: function (scrollContainer, fixedBodyContainer) {

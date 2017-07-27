@@ -144,10 +144,6 @@
 			);
 			$.ui.igGridFiltering.prototype._create.apply(this, arguments);
 		},
-		changeLocale: function () {
-			this._superApply(arguments);
-
-		},
 		_getFilterSummaryPagerTemplate: function () {
 			var template = this._getLocaleValue("filterSummaryInPagerTemplate"), //this.options.filterSummaryInPagerTemplate,
 				matchesCount, countMatchesPerPage = 0;

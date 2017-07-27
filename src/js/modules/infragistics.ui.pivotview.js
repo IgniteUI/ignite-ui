@@ -653,7 +653,7 @@
 				this.element.find(":ui-igPivotGrid").igPivotGrid("destroy");
 				this.element.find(":ui-igPivotDataSelector").igPivotDataSelector("destroy");
 				this.element.find(":ui-igSplitter").igSplitter("destroy").remove();
-				$.Widget.prototype.destroy.call(this);
+				this._superApply(arguments);
 			} catch (e) {
 				if (typeof e === "string") {
 					if (e.indexOf("unrecognized expression: ui-ig") !== -1) {
@@ -661,7 +661,7 @@
 						this.element.find(":ui-igpivotdataselector").igPivotDataSelector("destroy");
 						this.element.find(":ui-igsplitter").igSplitter("destroy").remove();
 
-						$.Widget.prototype.destroy.call(this);
+						this._superApply(arguments);
 						return;
 					}
 				} else {
@@ -669,7 +669,7 @@
 						this.element.find(":ui-igpivotgrid").igPivotGrid("destroy");
 						this.element.find(":ui-igpivotdataselector").igPivotDataSelector("destroy");
 						this.element.find(":ui-igsplitter").igSplitter("destroy").remove();
-						$.Widget.prototype.destroy.call(this);
+						this._superApply(arguments);
 						return;
 					}
 				}

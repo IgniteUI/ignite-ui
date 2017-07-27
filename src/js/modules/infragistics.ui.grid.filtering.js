@@ -1694,6 +1694,8 @@
 												$summaryContainer.attr("data-filter-summary-template")));
 			}
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
 		/* //change locale */
 		_setOption: function (key, value) {
 			/* handle new settings and update options hash */
@@ -1792,7 +1794,7 @@
 				fc._removeFeature("Filtering");
 				fc._removeFeature("AdvancedFiltering");
 			}
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		_initLoadingIndicator: function () {

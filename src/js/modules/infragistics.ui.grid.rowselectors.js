@@ -486,7 +486,7 @@
 			if (this.grid._selection) {
 				this.grid._selection.removeSubscriber(this._subId, this.grid.id());
 			}
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		_shouldRenderHeaderCheckBoxes: function() {
@@ -945,13 +945,17 @@
 			    this._renderOverlayByCheckstate(toCheck);
 			}
 		},
+		/* change locale */
 		changeLocale: function () {
-		    var $overlay = this.grid.container().find("[data-rs-overlay]").first();
-		    if ($overlay.length) {
-		        $overlay.remove();
-		        this._renderOverlayByCheckstate($overlay.attr("data-rs-overlay") === "true");
-		    }
+			var $overlay = this.grid.container().find("[data-rs-overlay]").first();
+			if ($overlay.length) {
+				$overlay.remove();
+				this._renderOverlayByCheckstate($overlay.attr("data-rs-overlay") === "true");
+			}
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_renderOverlayByCheckstate: function (toCheck) {
 		    /* unchecked and checked records should be the amount of the current data view */
 		    var dataViewLength = this._getDataView().length,

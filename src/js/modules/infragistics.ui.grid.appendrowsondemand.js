@@ -379,6 +379,7 @@
 				}
 			}
 		},
+		/* change locale */
 		_setOption: function (key, value) {
 			/* handle new settings and update options hash */
 			this._super(key, value);
@@ -394,6 +395,9 @@
 				this.grid.dataSource.dataBind();
 			}
 		},
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_initLoadingIndicator: function () {
 			/* attach loading indicator widget*/
 			this._loadingIndicator = this.grid.container().igLoading().data("igLoading").indicator();
@@ -449,7 +453,7 @@
 			if (this._onIgScrollRenderedHandler) {
 				this.grid.scrollContainer().unbind("igscrollrendered", this._onIgScrollRenderedHandler);
 			}
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		_appendRecords: function (success, errmsg) {

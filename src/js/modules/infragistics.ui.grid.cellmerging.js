@@ -186,7 +186,7 @@
 			*/
 			this._removePaint();
 			this._unregisterEvents();
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		_gridSorting: function () {

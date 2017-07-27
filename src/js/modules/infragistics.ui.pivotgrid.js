@@ -3060,7 +3060,7 @@
 			this.element.removeClass(this.css.pivotGrid);
 			$(this._ds).unbind("initialized.pivotgrid" + this.timestamp);
 			$(this._ds).unbind("updated.pivotgrid" + this.timestamp);
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 		},
 		_triggerPivotGridHeadersRendered: function (evt, ui) {
 			var args = {
