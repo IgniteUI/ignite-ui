@@ -1585,6 +1585,13 @@
             this._options.$appointmentDialogLocation.igTextEditor("value", "");
             this._setAppointmentDialogDefaultDateTime();
             this._options.$appointmentDialogDescription.igTextEditor("value", "");
+            this._options.$appointmentDialogResourceCombo.igCombo("deselectAll");
+            this._options.$appointmentDialogRecurrenceCheckbox
+                .igCheckboxEditor("value", false);
+            this._options.$appointmentDialogRecurrenceFrequencyCombo
+                .igCombo("deselectAll");
+            this._options.$appointmentDialogRecurrenceCountNumericEditor
+                .igNumericEditor("value", 1);
         },
         _setAppointmentDialogDefaultDateTime: function () {
             var selectedDate = this.options.selectedDate,
@@ -1645,14 +1652,6 @@
 							noCancel = self._triggerAppointmentDialogClosing(isAppointmentNew);
 				        if (noCancel) {
 				            self._options.$appointmentDialog.igValidator("hide");
-				            self._options.$appointmentDialogResourceCombo
-								.igCombo("deselectAll");
-				            self._options.$appointmentDialogRecurrenceCheckbox
-				                .igCheckboxEditor("value", false);
-				            self._options.$appointmentDialogRecurrenceFrequencyCombo
-				                .igCombo("deselectAll");
-				            self._options.$appointmentDialogRecurrenceCountNumericEditor
-				                .igNumericEditor("value", 1);
 				            self._options.$appointmentDialogRecurrenceOptions.hide();
 				        } else {
 				            return false;
