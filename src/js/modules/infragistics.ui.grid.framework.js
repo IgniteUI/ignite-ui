@@ -2193,12 +2193,36 @@
 			});
 			return cols;
 		},
-		_changeRegional: function () {
-			var dv = this._getDataView(), cols = this._getAllFormattedColumns();
-			cols.forEach(function (col) {
-				if (col.formatted) {
-					this._renderColumnData(col.key, dv);
+		_getRenderedDataRecords: function (dataView) {
+			dataView = dataView || this._getDataView() || [];
+			var o = this.options, endIndex, $tr;
+			if (o.virtualization ||
+				o.rowVirtualization) {
+				if (o.virtualizationMode === "continuous") {
+					$tr = this.element.find(">tbody>tr[data-row-idx]").last();
+					endIndex = $tr.attr("data-row-idx");
+					endIndex = parseInt(endIndex, 10);
+				} else {
+					endIndex = this._startRowIndex + this.element.find(">tbody>tr").length - 1;
 				}
+				if (!endIndex) {
+					return [];
+				}
+				dataView = dataView.slice(this._startRowIndex, endIndex + 1)
+			}
+			dataView = dataView.filter(function (record) {
+				return !record.__gbRecord && !record.__gbSummaryRecord;
+			});
+			return dataView;
+		},
+		_changeRegional: function () {
+			var dataRecords = this._getRenderedDataRecords();
+			if (!dataRecords.length) {
+				return;
+			}
+			this._getAllFormattedColumns()
+				.forEach(function (column) {
+				this._renderColumnData(column.key, dataRecords);
 			}, this);
 			this._setOptionsForFeatures({
 				regional: this.options.regional
@@ -9036,67 +9060,45 @@
 			});
 			return column;
 		},
-		_renderColumnData: function (key, values) {
+		_renderColumnData: function (key, data) {
 			/*
 			Render for the column with the specified key the array of values
 			paramType="string" column key
-			paramType="array" array of objects
+			paramType="array" array of objects representing data records
 			*/
-			if (values.length === 0) {
+			data = data || this._getRenderedDataRecords();
+			if (data.length === 0) {
 				return;
 			}
-			var visibleColumns = this._visibleColumns(),
-				grid = this,
-				tdIndex,
-				index,
-				tds,
-				column,
-				ds,
-				isToConvertToString = false,
-				hasTemplate,
-				temp;
 			/* M.H. 27 Aug 2012 Fix for bug #119756 */
-			index = this.getVisibleIndexByKey(key);
-			column = visibleColumns[ index ];
-			hasTemplate = column.template && column.template.length > 0;
+			var column = this.columnByKey(key),
+				grid = this,
+				$table, hasTemplate, $tds;
 			/* M.H. 5 Sep 2012 Fix for bug #120516 */
-			if (column === undefined || column === null) {
+			if (!column || !this._columnVisible(column)) {
 				return;
 			}
-			isToConvertToString = (column.dataType === "bool");
-			if (hasTemplate) {
-				ds = this._getDataView();
-			}
-			/* M.H. 5 Sep 2012 Fix for bug #120501 */
-			/* M.H. 7 Sep 2012 Fix for bug #120615 */
-			tdIndex = index + this.headersTable().find(">thead>tr:eq(0)>th[data-skip=true]").length;
-			tds = this.element.find(">tbody> tr > td:not([data-skip]):nth-child(" + (tdIndex + 1) + ")");
-			$.each(values, function (ind, val) {
-				var innerHtml;
-				/* M.H. 4 Sep 2012 Fix for bug #120306 */
-				if (val[ key ] === undefined) {
-					return true;
+			$table = column.fixed ? $("#" + this.id() + "_fixed") : this.element;
+			hasTemplate = column.template && column.template.length > 0;
+			$tds = this._getCellsByColKey($table, key);
+			$tds.slice(0, data.length)
+				.each(function (index) {
+				var record = data[ index ], html;
+				if (!record) {
+					return true; // continue
 				}
 				if (hasTemplate) {
 					// M.H. 6 Sep 2012 Fix for bug #119627
-					temp = grid._renderTemplatedCell(ds[ ind ], column);
+					temp = grid._renderTemplatedCell(record, column);
 					if (temp.indexOf("<td") === 0) {
-						innerHtml = $(temp).html();
+						html = $(temp).html();
 					} else {
-						innerHtml = temp;
+						html = temp;
 					}
 				} else {
-					innerHtml = grid._renderCell(val[ key ], column, val);
-					/* M.H. 1 Nov 2012 Fix for bug #126258 */
-					if (isToConvertToString === true) {
-						innerHtml = innerHtml.toString();
-					}
+					html = grid._renderCell(record[ key ], column, record);
 				}
-				if (!tds[ ind ]) {
-					// break;
-					return false;
-				}
-				$(tds[ ind ]).html(innerHtml);
+				$(this).html(html);
 			});
 		},
 		_renderData: function (success, errmsg, response) {
@@ -11972,9 +11974,9 @@
 			}
 			type = (type === "date" || type === "number") ? type : "";
 			if (format || ((auto === true || auto === "dateandnumber") && type) || (auto && auto === type)) {
+				col.formatted = true;
 				// K.D. August 21st, 2012 Bug #119317 The checkBox is not rendered when column template is used in the grid.
 				// L.A. 17 October 2012 - Fixing bug #123215 The group rows of a grouped checkbox column are too large
-				col.formatted = true;
 				return $.ig.formatter(
 					val,
 					type,

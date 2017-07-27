@@ -3748,7 +3748,7 @@
 		_renderCell: function (methodName, columnKey, data) {
 			var resultTemplate = this.options.resultTemplate, column,
 				value = data.result, res,
-				oColumnType, oColumnFormat,
+				oColumnType, oColumnFormat, oFormatted,
 				summaryOperand = data.type,
 				rowDisplayLabel = data.rowDisplayLabel,
 				format = data.format,
@@ -3773,16 +3773,17 @@
 				if (column !== null) {
 					oColumnFormat = column.format;
 					oColumnType = column.dataType;
+					oFormatted = column.formatted;
 					if (summaryOperand === "count")
 					{
 						column.format = "0";
 						column.dataType = "number";
 					}
-
 					/* we set column dataType and format just to apply proper formatting and after that we re-set dataType and format for the column with the cached original values */
 					value = this.grid._renderCell(value, column);
 					column.format = oColumnFormat;
 					column.dataType = oColumnType;
+					column.formatted = oFormatted;
 				}
 			} else if (applyFormat) {
 				/* If we have format specified for the summary cell and is not bool data type */

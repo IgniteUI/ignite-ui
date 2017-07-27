@@ -1908,6 +1908,21 @@
 		_registerWidget: $.noop,
 		_unregisterWidget: $.noop,
 		/* // change locale */
+		/* change regional */
+		_changeRegional: function () {
+			var html;
+			// TO DO: re-render ONLY grouby records(and re-render group-by summary records)
+			if (this.options.groupedColumns.length > 0) {
+				html = this._generateGroupByRowsMarkup(this._getDataView(),
+														this._startRowIndex,
+														this._endRowIndex);
+				this.grid.element
+					.find(">tbody")
+					.empty()
+					.html(html);
+			}
+		},
+		/* // change regional */
 		_setOption: function (key, value) {
 			var modalDialog = this._getModalDialog();
 			this._super(key, value);
@@ -3445,13 +3460,13 @@
 						grid._virtualRowCount = grid._determineVirtualRowCount();
 						if (grid._virtualRowCount > ds.length) {
 							grid._virtualRowCount = ds.length;
-									}
+						}
 						end = grid._virtualRowCount;
 					} else if (start >= end) {
 						/* M.H. 13 Jun 2016 Fix for bug 222905: Expand and collapse grouped rows when virtualization is enabled causes data to disappear */
 						grid._virtualRowCount = grid._determineVirtualRowCount();
 						end = start + grid._virtualRowCount;
-									}
+					}
 					if (end > ds.length - 1) {
 						end = ds.length - 1;
 									}
@@ -3467,6 +3482,8 @@
 					start = 0;
 					end = ds.length - 1;
 							}
+				this._startRowIndex = start;
+				this._endRowIndex = end;
 				/*Verify bounds - end*/
 				html = this._generateGroupByRowsMarkup(ds, start, end);
 				this._expandedRowCount = 0;

@@ -2587,6 +2587,18 @@
 			}
 		},
 		/* //change locale */
+		/* change regional */
+		_changeRegional: function () {
+			var rootWidget = this.rootWidget(), regional = this.options.regional;
+			if (rootWidget) {
+				rootWidget._setOption("regional", regional);
+				this.allChildren()
+					.each(function () {
+						$(this).igGrid("option", "regional", regional);
+					});
+			}
+		},
+		/* //change regional */
 		_setOption: function (key, value) {
 			var rootWidget = this.rootWidget();
 			/* handle new settings and update options hash
@@ -2605,6 +2617,9 @@
 				case "autoGenerateLayouts":
 				case "expandCollapseAnimations":
 				case "animationDuration":
+					this._superApply(arguments);
+					break;
+				case "regional":
 					this._superApply(arguments);
 					break;
 				case "locale":
