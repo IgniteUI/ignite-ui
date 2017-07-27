@@ -10,11 +10,11 @@
 (function ($) {
  	$ = $ || {};
     $.ig = $.ig || {};
-	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.Scheduler = $.ig.Scheduler || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.es = $.ig.locale.es || {};
 
-    $.ig.locale.es.SchedulerLocale = {
+    $.ig.locale.es.Scheduler = {
         		tag: "es-ES", // DO NOT TRANSLATE
 		        agesda: "Agesda",
 		        month: "Mes",
@@ -47,6 +47,6 @@
                 dialogCloseButtonText: "Cerrar"
      }
  
-    $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.es.SchedulerLocale;
-	return $.ig.locale.es.SchedulerLocale;
+    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.es.Scheduler;
+	return $.ig.locale.es.Scheduler;
 })(jQuery);

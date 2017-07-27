@@ -17,11 +17,11 @@
 (function ($) {
  	$ = $ || {};
     $.ig = $.ig || {};
-	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.Scheduler = $.ig.Scheduler || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.fr = $.ig.locale.fr || {};
 
-    $.ig.locale.fr.SchedulerLocale = {
+    $.ig.locale.fr.Scheduler = {
                 tag: "fr-FR", // DO NOT TRANSLATE
                 agenda: "Agenda",
                 month: "Mois",
@@ -54,6 +54,6 @@
                 dialogCloseButtonText: "Fermer"
      }
  
-    $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.fr.SchedulerLocale;
-	return $.ig.locale.fr.SchedulerLocale;
+    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.fr.Scheduler;
+	return $.ig.locale.fr.Scheduler;
 }));// REMOVE_FROM_COMBINED_FILfr

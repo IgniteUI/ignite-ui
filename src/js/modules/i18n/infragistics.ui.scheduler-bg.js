@@ -17,11 +17,11 @@
 (function ($) {
  	$ = $ || {};
     $.ig = $.ig || {};
-	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.Scheduler = $.ig.Scheduler || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.bg = $.ig.locale.bg || {};
 
-    $.ig.locale.bg.SchedulerLocale = {
+    $.ig.locale.bg.Scheduler = {
         		tag: "bg-BG", // DO NOT TRANSLATE
         		agenda: "График",
         		month: "Месец",
@@ -54,6 +54,6 @@
                 dialogCloseButtonText: "Затваряне"
      }
  
-    $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.bg.SchedulerLocale;
-	return $.ig.locale.bg.SchedulerLocale;
+    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.bg.Scheduler;
+	return $.ig.locale.bg.Scheduler;
 }));// REMOVE_FROM_COMBINED_FILES

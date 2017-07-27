@@ -17,11 +17,11 @@
 (function ($) {
  	$ = $ || {};
     $.ig = $.ig || {};
-	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.Scheduler = $.ig.Scheduler || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ja = $.ig.locale.ja || {};
 
-    $.ig.locale.ja.SchedulerLocale = {
+    $.ig.locale.ja.Scheduler = {
         		tag: "ja-JP", // DO NOT TRANSLATE
 		        agenda: "予定一覧",
 		        month: "月表示",
@@ -54,6 +54,6 @@
 		        dialogCloseButtonText: "閉じる"
      }
  
-    $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.ja.SchedulerLocale;
-	return $.ig.locale.ja.SchedulerLocale;
+    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.ja.Scheduler;
+	return $.ig.locale.ja.Scheduler;
 }));// REMOVE_jaOM_COMBINED_FILES

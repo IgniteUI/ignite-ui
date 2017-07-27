@@ -17,11 +17,11 @@
 (function ($) {
  	$ = $ || {};
     $.ig = $.ig || {};
-	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.Scheduler = $.ig.Scheduler || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ru = $.ig.locale.ru || {};
 
-    $.ig.locale.ru.SchedulerLocale = {
+    $.ig.locale.ru.Scheduler = {
         		tag: "ru-RU", // DO NOT TRANSLATE
         		agenda: "Деловой календарь",
         		month: "Месяц",
@@ -54,6 +54,6 @@
                 dialogCloseButtonText: "закрыть"
      }
  
-    $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.ru.SchedulerLocale;
-	return $.ig.locale.ru.SchedulerLocale;
+    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.ru.Scheduler;
+	return $.ig.locale.ru.Scheduler;
 }));// REMOVE_FROM_COMBINED_FILES

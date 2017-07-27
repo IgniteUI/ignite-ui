@@ -17,11 +17,11 @@
 (function ($) {
  	$ = $ || {};
     $.ig = $.ig || {};
-	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
+	$.ig.Scheduler = $.ig.Scheduler || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.de = $.ig.locale.de || {};
 
-    $.ig.locale.de.SchedulerLocale = {
+    $.ig.locale.de.Scheduler = {
         		tag: "de-DE", // DO NOT TRANSLATE
         		agenda: "Terminübersicht",
         		month: "Monat",
@@ -54,6 +54,6 @@
                 dialogCloseButtonText: "Schließen"
      }
  
-    $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.de.SchedulerLocale;
-	return $.ig.locale.de.SchedulerLocale;
+    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.de.Scheduler;
+	return $.ig.locale.de.Scheduler;
 }));// REMOVE_FROM_COMBINED_FILES
