@@ -56,7 +56,7 @@
 			/* type="visual|physical" Defines the type of merging.
 			```
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
 							name : "CellMerging",
@@ -66,7 +66,7 @@
 				});
 
 				//Get
-				var mergeType = $(".selector").igGridCellMerging("option", "mergeType");
+				var mergeType = $(".selector").%%WidgetName%%("option", "mergeType");
 			```
 			visual type="string" the grid cells will be merged only visually
 			physical type="string" the grid cell will be merged physically throughout rowspan
@@ -75,7 +75,7 @@
 			/* type="sorting|always|never" Defines when merging should be applied.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features : [
 							{
 								name : "CellMerging",
@@ -85,7 +85,10 @@
 					});
 
 					//Get
-					var mergeOn = $(".selector").igGridCellMerging("option", "mergeOn");
+					var mergeOn = $(".selector").%%WidgetName%%("option", "mergeOn");
+
+					//Set
+					$(".selector").%%WidgetName%%("option", "mergeOn", "always");
 				```
 				sorting type="string" Only sorted columns will have merging applied
 				always type="string" Merging will be applied to all columns always
@@ -95,7 +98,7 @@
 			/* type="duplicate|null|function" Defines the rules merging is based on.
 				```
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").%%ParentWidgetName%%({
 						features : [
 							{
 								name : "CellMerging",
@@ -105,11 +108,14 @@
 					});
 
 					//Get
+					var mergeStrategy = $(".selector").%%WidgetName%%("option", "mergeStrategy");
 
+					//Set
+					$(".selector").%%WidgetName%%("option", "mergeStrategy", "null");
 				```
-				duplicate type="string"
-				null type="string"
-				function type="function"
+				duplicate type="string" Merging will be applied when the values for the column are equal.
+				null type="string" Merging will be applied for each subsequent null value after a non-null value.
+				function type="function|string" Merging will be applied based on the provided function (either by reference or by name in which case it should be available as property of window). The function takes arguments 'prevRecord' (the previous record in the chain), 'curRecord' (the current record in the chain) and 'columnKey' which is the key of the column the merging is currently being executed for.
 			*/
 			mergeStrategy: "duplicate",
 			/* type="array" A list of column settings that specifies hiding options on a per column basis.
@@ -118,7 +124,7 @@
 				$(".selector").%%ParentWidgetName%%({
 					features : [
 						{
-							name : "Hiding",
+							name : "CellMerging",
 							columnSettings: [
 								{ columnKey: "ProductID", mergeOn: "always" }
 							]
@@ -131,13 +137,29 @@
 			*/
 			columnSettings: [
 				{
-					/* type="string" Column key. this is a required property in every column setting if columnIndex is not set.
+					/* type="number" Column index. This is a required property in every column setting if columnKey is not set.
 					```
 						//Initialize
 						$(".selector").%%ParentWidgetName%%({
 							features: [
 								{
-									name: "Hiding",
+									name: "CellMerging",
+									columnSettings: [
+										{ columnIndex: 0, mergeOn: "always" }
+									]
+								}
+							]
+						});
+					```
+					*/
+					columnIndex: -1,
+					/* type="string" Column key. This is a required property in every column setting if columnIndex is not set.
+					```
+						//Initialize
+						$(".selector").%%ParentWidgetName%%({
+							features: [
+								{
+									name: "CellMerging",
 									columnSettings: [
 										{ columnKey: "ProductID", mergeOn: "always" }
 									]
@@ -150,17 +172,16 @@
 					/* type="sorting|always|never" Defines when merging should be applied.
 						```
 							//Initialize
-							$(".selector").igGrid({
+							$(".selector").%%ParentWidgetName%%({
 								features : [
 									{
 										name : "CellMerging",
-										mergeOn: "always"
+										columnSettings: [
+											{ columnKey: "ProductID", mergeOn: "always" }
+										]
 									}
 								]
 							});
-
-							//Get
-							var mergeOn = $(".selector").igGridCellMerging("option", "mergeOn");
 						```
 						sorting type="string" The column will only be merged when sorted
 						always type="string" The column will always be merged
@@ -168,10 +189,20 @@
 					*/
 					mergeOn: "sorting",
 					/* type="duplicate|null|function" Defines the rules merging is based on.
-
-						duplicate type="string"
-						null type="string"
-						function type="function"
+						```
+							//Initialize
+							$(".selector").%%ParentWidgetName%%({
+								features : [
+									{
+										name : "CellMerging",
+										mergeOn: "always"
+									}
+								]
+							});;
+						```
+						duplicate type="string" Merging will be applied when the values for the column are equal.
+						null type="string" Merging will be applied for each subsequent null value after a non-null value.
+						function type="function|string" Merging will be applied based on the provided function (either by reference or by name in which case it should be available as property of window). The function takes arguments 'prevRecord' (the previous record in the chain), 'curRecord' (the current record in the chain) and 'columnKey' which is the key of the column the merging is currently being executed for.
 					*/
 					mergeStrategy: "duplicate"
 				}
@@ -293,26 +324,11 @@
 			*/
 			cellsMerged: "cellsMerged"
 		},
-		_create: function () {
-			var ms = this.options.mergeStrategy;
-			if ($.type(ms) === "function") {
-				this._shouldMerge = ms;
-			} else {
-				switch (ms) {
-					case "duplicate":
-						this._shouldMerge = this._mergeDuplicate;
-						break;
-					case "null":
-						this._shouldMerge = this._mergeNull;
-						break;
-					default:
-						if ($.type(window[ ms ]) === "function") {
-							this._shouldMerge = $.proxy(window[ ms ], this);
-							break;
-						}
-						throw new Error($.ig.igGridCellMerging.locale.mergeStrategyNotAFunction);
-				}
-			}
+		/*jscs:enable*/
+		_createWidget: function () {
+			/* !Strip dummy objects from options, because they are defined for documentation purposes only! */
+			this.options.columnSettings = [];
+			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
 		_setOption: function (opt, val) {
 			// TODO
@@ -352,7 +368,10 @@
 				$(".selector").igGridCellMerging("mergeColumn", "ProductNumber", false);
 			```
 			*/
-			this._mergeCells(this._normalizeColumnId(column), raiseEvents);
+			var key = this._normalizeColumnId(column);
+			if (!this.isMerged(key)) {
+				this._mergeCells(key, raiseEvents);
+			}
 			return this.element;
 		},
 		unmergeColumn: function (column) {
@@ -363,7 +382,10 @@
 				$(".selector").igGridCellMerging("unmergeColumn", "ProductNumber");
 			```
 			*/
-			this._unmergeCells(this._normalizeColumnId(column));
+			var key = this._normalizeColumnId(column);
+			if (this.isMerged(key)) {
+				this._unmergeCells(key);
+			}
 			return this.element;
 		},
 		isMerged: function (column) {
@@ -374,7 +396,7 @@
 				var isMerged = $(".selector").igGridCellMerging("isMerged", "ProductNumber");
 			```
 			*/
-			return this._mergedColumns[ this._normalizeColumnId(column) ];
+			return this._mergedColumns[ this._normalizeColumnId(column) ].merged;
 		},
 		// grid event handlers
 		_gridRendered: function () {
@@ -393,8 +415,8 @@
 				if (colSetting.mergeOn === "always" ||
 					(colSetting.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ])) {
 					this._mergeCells(visibleColumns[ i ].key, true);
-					this._mergingModel[ visibleColumns[ i ].key ] = true;
 				}
+				// TODO fix so that the model is properly reapplied for unsorted cols
 			}
 		},
 		_rrn: function () {
@@ -408,45 +430,64 @@
 		},
 		// private methods
 		_createModel: function () {
-			var cols = this.grid.options.columns,
-				colSetting, o = this.options,
-				sortedColumns = this._getSortedColumns(),
-				visibleColumns = this.grid._visibleColumns();
-			this._mergingModel = {};
+			var cols = this.grid.options.columns, key,
+				colSetting, o = this.options, columnModel,
+				mergingModel = this._mergingModel = {},
+				sortedColumns = this._getSortedColumns();
 			for (var i = 0; i < cols.length; i++) {
-				colSetting = this._columnSettings[ visibleColumns[ i ].key ];
-				if (colSetting.mergeOn === "never") {
-					continue;
+				key = cols[ i ].key;
+				columnModel = mergingModel[ key ] = {};
+				colSetting = this._columnSettings[ key ];
+				if (colSetting.mergeOn === "always" ||
+					(colSetting.mergeOn === "sorting" && sortedColumns[ key ])) {
+					columnModel.merged = true;
+				} else {
+					columnModel.merged = false;
 				}
-				if ((o.mergeOn === "always" ||
-					(o.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ])) ||
-					(colSetting.mergeOn === "always" ||
-					(colSetting.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ]))) {
-					this._mergingModel[ visibleColumns[ i ].key ] = true;
+				if ($.type(colSetting.mergeStrategy) === "function") {
+					columnModel.fn = ms;
+				} else {
+					switch (colSetting.mergeStrategy) {
+						case "duplicate":
+							columnModel.fn = this._mergeDuplicate;
+							break;
+						case "null":
+							columnModel.fn = this._mergeNull;
+							break;
+						default:
+							if ($.type(window[ colSetting.mergeStrategy ]) === "function") {
+								columnModel.fn = $.proxy(window[ colSetting.mergeStrategy ], this);
+								break;
+							}
+							throw new Error($.ig.igGridCellMerging.locale.mergeStrategyNotAFunction);
+					}
 				}
 			}
 		},
 		_initColumnSettings: function () {
-			/* Take the configured columns settings, and for the rest use the default settings while ordering the as well */
-			var i, defaultSettings,
-				columns = this.grid.options.columns,
-				columnSettings = this.options.columnSettings;
-			this._columnSettings = [];
-			/* Initialize the default settings */
+			var i, columns, columnSettings, columnSetting, settings, setting, o = this.options;
+			columns = this.grid.options.columns;
+			columnSettings = o.columnSettings;
+			settings = this._columnSettings = {};
+			/* Pre-define all settings to global values  */
 			for (i = 0; i < columns.length; i++) {
-				this._columnSettings[ columns[ i ].key ] = {
-					mergeOn: this.options.mergeOn ? this.options.mergeOn : "sorting"
+				settings[ columns[ i ].key ] = {
+					mergeStrategy: o.mergeStrategy,
+					mergeOn: o.mergeOn
 				};
 			}
-			/* Merge the columSettings with the default ones */
+			/* Apply per-column setting to override the defaults */
 			for (i = 0; i < columnSettings.length; i++) {
-				if (!columnSettings[ i ].columnKey) {
+				columnSetting = columnSettings[ i ];
+				if (columnSetting.columnKey) {
+					setting = settings[ columnSetting.columnKey ];
+				} else if ($.type(columnSetting.columnIndex)) {
+					setting = settings[ columns[ columnSetting.columnIndex ].key ];
+				} else {
 					continue;
 				}
-				defaultSettings = this._columnSettings[ columnSettings[ i ].columnKey ];
-				this._columnSettings[ columnSettings[ i ].columnKey ] =
-					$.extend(defaultSettings, columnSettings[ i ]);
-				/* The columnKey would be in two places if columnSettings for col are set, but that's the side effect of using object for easy access of settings */
+				setting.mergeOn = columnSetting.mergeOn || setting.mergeOn;
+				setting.mergeStrategy = columnSetting.mergeStrategy || setting.mergeStrategy;
 			}
 		},
 		/* Return oject with keys the columns that are sorted */
@@ -458,22 +499,6 @@
 				sortedColumns[ sExp[ i ].fieldName ] = true;
 			}
 			return sortedColumns;
-		},
-		_getSystemFixedColumnsCount: function () {
-			var firstRow = this.grid.fixedContainer()
-				.find("tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow]):first");
-			return firstRow.children("[data-parent='true'],[data-skip='true'],th").length;
-		},
-		_getSystemColumnsCount: function () {
-			var firstRow = this.grid.container()
-				.find("#" + this.grid.id() +
-				" tbody>tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow]):first");
-			return firstRow.children("[data-parent='true'],[data-skip='true'],th").length;
-		},
-		_getVisibleRowIndex: function (row) {
-			return row.closest("tbody")
-				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])")
-				.index(row) + (this.grid._startRowIndex || 0);
 		},
 		_normalizeColumnId: function (column) {
 			return $.type(column) === "number" ? this.grid.options.columns[ column ].key : column;
@@ -509,104 +534,100 @@
 			for (i; i < dv.length && i < sri + vrc; i++) {
 				curRec = dv[ i ];
 				curCell = cells.eq(i - sri);
-				if (this._shouldMerge(prevRec, curRec, key) &&
+				if (this._mergingModel[ key ].fn.apply(this, [ prevRec, curRec, key ])) {
 					/* the last cell needs to get closing styles regardless */
-					(i !== dv.length - 1 || i !== sri + vrc - 1)) {
-					if (!merging) {
-						/* a new merged group is being created */
-						args = {
-							owner: this,
-							row: prevCell.parent(),
-							rowIndex: i - sri,
-							rowId: pkProp ? prevRec[ pkProp ] : null,
-							columnKey: key,
-							firstRecord:prevRec,
-							record: curRec
-						};
-						if (raiseEvents) {
-							noCancel = this._trigger(this.events.cellsMerging, null, args);
+					if (i === dv.length - 1 || i === sri + vrc - 1) {
+						prevCell = curCell;
+						prevRec = curRec;
+						count++;
+					} else {
+						if (!merging) {
+							/* a new merged group is being created */
+							args = {
+								owner: this,
+								row: prevCell.parent(),
+								rowIndex: i - sri,
+								rowId: pkProp ? prevRec[ pkProp ] : null,
+								columnKey: key,
+								firstRecord:prevRec,
+								record: curRec
+							};
+							if (raiseEvents) {
+								noCancel = this._trigger(this.events.cellsMerging, null, args);
+							}
+							/*	cancelling the event will result in moving to the next pair */
+							if (noCancel === false) {
+								continue;
+							}
+							// first pass applies group start styles
+							if (this.options.mergeType === "visual" && prevCell.length) {
+								prevCell.addClass(this.css.mergedCellsTop);
+							}
+							startCell = prevCell;
+							count = 1;
 						}
-						/*	cancelling the event will result in moving to the next pair */
-						if (noCancel === false) {
-							continue;
-						}
-						// first pass applies group start styles
-						if (this.options.mergeType === "visual" && prevCell.length) {
-							prevCell.addClass(this.css.mergedCellsTop);
-						}
-						startCell = prevCell;
-						count = 1;
-					}
-					merging = true;
-					if (this.options.mergeType === "visual") {
-						curCell.addClass(this.css.mergedCell);
-					} else if (this.options.mergeType === "physical") {
-						curCell.css("display", "none");
-					}
-					count++;
-				} else {
-					/* if we had a merged cells group before add the merged
-					cells bottom class and throw merged event */
-					if (merging) {
-						args.count = count;
-						args.record = prevRec;
-						if (raiseEvents) {
-							this._trigger(this.events.cellsMerged, null, args);
-						}
+						merging = true;
 						if (this.options.mergeType === "visual") {
-							prevCell.addClass(this.css.mergedCellsBottom);
+							curCell.addClass(this.css.mergedCell);
 						} else if (this.options.mergeType === "physical") {
-							/* Set the rowspan for the first cell in the merged group for physical merging */
-							startCell.attr("rowspan", count);
-							startCell.addClass(this.css.physicallyMergedCell);
+							curCell.css("display", "none");
 						}
-						merging = false;
+						count++;
+						prevRec = curRec;
+						prevCell = curCell;
+						continue;
 					}
+				} 
+				/* if we had a merged cells group before add the merged
+				cells bottom class and throw merged event */
+				if (merging) {
+					args.count = count;
+					args.record = prevRec;
+					if (raiseEvents) {
+						this._trigger(this.events.cellsMerged, null, args);
+					}
+					if (this.options.mergeType === "visual") {
+						prevCell.addClass(this.css.mergedCellsBottom);
+					} else if (this.options.mergeType === "physical") {
+						/* Set the rowspan for the first cell in the merged group for physical merging */
+						startCell.attr("rowspan", count);
+						startCell.addClass(this.css.physicallyMergedCell);
+					}
+					merging = false;
 				}
 				prevRec = curRec;
 				prevCell = curCell;
 			}
-			this._mergingModel[ key ] = true;
+			this._mergingModel[ key ].merged = true;
 		},
 		_unmergeCells: function (key) {
-			var cellAria = this.grid.id() + "_" + key,
-				tbody;
-			var dataRows = this.grid.element
-				.children("tbody")
-				.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])"),
-				cells, i, isPhysical = this.options.mergeType === "physical",
-				sel = columnKey ? "td[aria-describedby='" + this.grid.id() + "_" + columnKey + "']" : "td";
-				if (hasFixedCols && this.grid.isFixedColumn(key)) {
-			tbody = this.grid.fixedTable().children("tbody");
-		} else {
-			tbody = this.grid.element.children("tbody");
-		}
-		cells = tbody.find("tr>td[aria-describedby=\'" + cellAria + "\']");
-			cells = dataRows.children(sel);
-			if (isPhysical) {
-				cells = cells.filter("td[rowspan], td:hidden");
+			var cellAria = this.grid.id() + "_" + key, tbody, dataRows, cells, i;
+			if (this.grid.hasFixedColumns() && this.grid.isFixedColumn(key)) {
+				tbody = this.grid.fixedTable().children("tbody");
 			} else {
-				cells = cells.filter("td." + this.css.mergedCellsTop + ", td." + this.css.mergedCell);
+				tbody = this.grid.element.children("tbody");
 			}
-			for (i = 0; i < cells.length; i++) {
-				if (isPhysical) {
-					$(cells[ i ])
-						.removeAttr("rowspan")
-						.removeClass(this.css.physicallyMergedCell)
-						.css("display", "table-cell");
-				} else {
-					$(cells[ i ])
-						.removeClass(this.css.mergedCellsTop)
-						.removeClass(this.css.mergedCell)
-						.removeClass(this.css.mergedCellsBottom);
-				}
+			dataRows = tbody.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])");
+			cells = dataRows.children((columnKey ?
+				"td[aria-describedby='" + this.grid.id() + "_" + columnKey + "']" :
+				"td") + ":not([gbsummarycell])");
+			if (this.options.mergeType === "physical") {
+				cells
+					.removeAttr("rowspan")
+					.removeClass(this.css.physicallyMergedCell)
+					.css("display", "table-cell");
+			} else {
+				cells
+					.removeClass(this.css.mergedCellsTop)
+					.removeClass(this.css.mergedCell)
+					.removeClass(this.css.mergedCellsBottom);	
 			}
 			if (columnKey) {
-				this._mergingModel[ columnKey ] = false;
+				this._mergingModel[ columnKey ].merged = false;
 			} else {
 				for (key in this._mergingModel) {
 					if (this._mergingModel.hasOwnProperty(key)) {
-						this._mergingModel[ key ] = false;
+						this._mergingModel[ key ].merged = false;
 					}
 				}
 			}
