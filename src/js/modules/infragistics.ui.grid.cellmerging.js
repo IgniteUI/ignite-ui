@@ -535,46 +535,41 @@
 				curRec = dv[ i ];
 				curCell = cells.eq(i - sri);
 				if (this._mergingModel[ key ].fn.apply(this, [ prevRec, curRec, key ])) {
-					/* the last cell needs to get closing styles regardless */
-					if (i === dv.length - 1 || i === sri + vrc - 1) {
-						prevCell = curCell;
-						prevRec = curRec;
-						count++;
-					} else {
-						if (!merging) {
-							/* a new merged group is being created */
-							args = {
-								owner: this,
-								row: prevCell.parent(),
-								rowIndex: i - sri,
-								rowId: pkProp ? prevRec[ pkProp ] : null,
-								columnKey: key,
-								firstRecord:prevRec,
-								record: curRec
-							};
-							if (raiseEvents) {
-								noCancel = this._trigger(this.events.cellsMerging, null, args);
-							}
-							/*	cancelling the event will result in moving to the next pair */
-							if (noCancel === false) {
-								continue;
-							}
-							// first pass applies group start styles
-							if (this.options.mergeType === "visual" && prevCell.length) {
-								prevCell.addClass(this.css.mergedCellsTop);
-							}
-							startCell = prevCell;
-							count = 1;
+					if (!merging) {
+						/* a new merged group is being created */
+						args = {
+							owner: this,
+							row: prevCell.parent(),
+							rowIndex: i - sri,
+							rowId: pkProp ? prevRec[ pkProp ] : null,
+							columnKey: key,
+							firstRecord:prevRec,
+							record: curRec
+						};
+						if (raiseEvents) {
+							noCancel = this._trigger(this.events.cellsMerging, null, args);
 						}
-						merging = true;
-						if (this.options.mergeType === "visual") {
-							curCell.addClass(this.css.mergedCell);
-						} else if (this.options.mergeType === "physical") {
-							curCell.css("display", "none");
+						/*	cancelling the event will result in moving to the next pair */
+						if (noCancel === false) {
+							continue;
 						}
-						count++;
-						prevRec = curRec;
-						prevCell = curCell;
+						// first pass applies group start styles
+						if (this.options.mergeType === "visual" && prevCell.length) {
+							prevCell.addClass(this.css.mergedCellsTop);
+						}
+						startCell = prevCell;
+						count = 1;
+					}
+					prevCell = curCell;
+					prevRec = curRec;
+					count++;
+					merging = true;
+					if (this.options.mergeType === "visual") {
+						curCell.addClass(this.css.mergedCell);
+					} else if (this.options.mergeType === "physical") {
+						curCell.css("display", "none");
+					}
+					if (i < dv.length - 1 && i < sri + vrc - 1) {
 						continue;
 					}
 				} 
@@ -608,8 +603,8 @@
 				tbody = this.grid.element.children("tbody");
 			}
 			dataRows = tbody.children("tr:not([data-container='true'],[data-grouprow='true'],[data-summaryrow='true'])");
-			cells = dataRows.children((columnKey ?
-				"td[aria-describedby='" + this.grid.id() + "_" + columnKey + "']" :
+			cells = dataRows.children((key ?
+				"td[aria-describedby='" + this.grid.id() + "_" + key + "']" :
 				"td") + ":not([gbsummarycell])");
 			if (this.options.mergeType === "physical") {
 				cells
@@ -622,8 +617,8 @@
 					.removeClass(this.css.mergedCell)
 					.removeClass(this.css.mergedCellsBottom);	
 			}
-			if (columnKey) {
-				this._mergingModel[ columnKey ].merged = false;
+			if (key) {
+				this._mergingModel[ key ].merged = false;
 			} else {
 				for (key in this._mergingModel) {
 					if (this._mergingModel.hasOwnProperty(key)) {
