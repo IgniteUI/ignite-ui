@@ -1911,7 +1911,7 @@
 		/* change regional */
 		_changeRegional: function () {
 			var html;
-			// TO DO: re-render ONLY grouby records(and re-render group-by summary records)
+			// TO DO: re-render ONLY grouby and group-by summary records
 			if (this.options.groupedColumns.length > 0) {
 				html = this._generateGroupByRowsMarkup(this._getDataView(),
 														this._startRowIndex,

@@ -742,9 +742,15 @@
 			this.element.addClass(this.css.pivotGrid);
 			this._setDataSource();
 		},
+		_setGridOption: function (key, value) {
+			this.element.igGrid("option", key, value);
+		},
 		changeLocale: function () {
 			var $container = this.grid().container();
 			this._super($container.find("data-droparea"));
+		},
+		_changeRegional: function () {
+			this._setGridOption("regional", this.options.regional);
 		},
 		_setOption: function (key, value) {
 			var grid, w, lastCol;
@@ -805,6 +811,10 @@
 						draggable.draggable("option", "containment", value.containment);
 						draggable.draggable("option", "zIndex", value.zIndex);
 					});
+					break;
+				case "language":
+					this._setGridOption(key, value);
+					this._superApply(arguments);
 					break;
 				default:
 					this._superApply(arguments);
