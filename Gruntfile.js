@@ -1,7 +1,9 @@
 var config = {
 	scripts: "Source/ClientUI/js/**/*.js",
 	scriptsDir: "Source/ClientUI/js",
+	ossScriptsDir: "modules/igniteui/src/js",
 	modulesDir: "Source/ClientUI/js/modules",
+	ossModulesDir: "modules/igniteui/src/js/modules",
 	mobileScripts: "Source/MobileUI/js/**/*.js",
 	mobileScriptsDir: "Source/MobileUI/js/modules",
 	extensions: "Source/ClientUI/js/extensions/**/*.js",
@@ -516,10 +518,10 @@ module.exports = function (grunt) {
 	        if (control === "excel") {
 	        	grunt.task.run("shell:startServer", "hint:" + control, "cs:" + control, "test:" + control, "shell:stopServer");
 	        } else {
-	        	grunt.task.run("hint:" + control, "cs:" + control, "replace:oss", "test:" + control);
+	        	grunt.task.run("hint:" + control, "cs:" + control, "test:" + control);
 	        }
 	    } else {
-	    	grunt.task.run("shell:startServer", "hint", "http:hint", "cs", "replace:oss", "test", "http:qunit", "http:coverage", "shell:stopServer", "sendmail"); // + config/all/tests.json --> One Report
+	    	grunt.task.run("hint", "http:hint", "cs", "test", "http:qunit", "http:coverage", "sendmail"); // + config/all/tests.json --> One Report
 		}
 	});
 	//grunt.registerTask("build", ["concat", "uglify"]);
