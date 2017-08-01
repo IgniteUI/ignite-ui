@@ -10733,7 +10733,6 @@
 			throws an error when Tabbing goes outside of the loaded chunk */
 			if (!noVirtualDom || (noVirtualDom && this._startRowIndex > 0)) {
 				if (this._virtualColumnCount) {
-					//this._adjustVirtualHeights();
 					for (i = 0; i < this._virtualRowCount &&
 						i < this._totalRowCount &&
 						this._startRowIndex + i < data.length; i++) {
@@ -10760,8 +10759,7 @@
 						/* fix for data-id */
 						iRow = this._startRowIndex + i;
 						tr = vd[ i ][ 0 ].parentNode;
-
-					    // H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"
+						/* H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"*/
 						tr.className = (this.options.alternateRowStyles && (iRow % 2) ?
 							"ui-iggrid-virtualrow ui-ig-altrecord" : "ui-iggrid-virtualrow");
 						if (data[ iRow ]) {
@@ -10784,8 +10782,7 @@
 						if (_aNull(tr)) {
 							continue;
 						}
-
-					    // H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"
+						/* H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"*/
 						tr.className = (this.options.alternateRowStyles && (iRow % 2) ?
 							"ui-iggrid-virtualrow ui-ig-altrecord" : "ui-iggrid-virtualrow");
 						if (data[ iRow ]) {
@@ -10927,10 +10924,6 @@
 					parseInt(this.options.avgRowHeight, 10));
 			}
 			dataLinkFn = function (row, i, vc) {
-				//$(row).children().each(function (col) {
-				//$(this).data('row', i).data('col', col);
-				// link references
-				//for (j = grid._startColIndex; j < vc + grid._startColIndex; j++) {
 				for (j = 0; j < vc; j++) {
 					if (j < grid._totalColumnCount) {
 						vd[ i ][ j ] = row[ 0 ].cells[ j ];
@@ -11014,7 +11007,7 @@
 					row.css("visibility", "hidden");
 				}
 
-			    // H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"
+				// H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"
 				if (i % 2 !== 0 && this.options.alternateRowStyles) {
 					row.addClass("ui-ig-altrecord");
 				}
