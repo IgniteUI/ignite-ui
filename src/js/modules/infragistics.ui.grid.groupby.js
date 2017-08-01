@@ -3152,7 +3152,7 @@
 				if (self.options.type === "remote" && (col.unboundDS === true || col.unbound === true)) {
 					return true;
 				}
-				cs = self._findColumnSetting(col.key);
+				cs = self._getColumnSettingByKey(col.key);
 				if (!cs || cs.allowGrouping) {
 					self._renderDialogUngroupedColumn(col, layout);
 				}
@@ -3518,7 +3518,7 @@
 			}
 			/* take all TH elements and attach draggable to them individually
 			 take the column key and check if the column is allowed to participate in grouping */
-			cs = this._findColumnSetting(args.columnKey);
+			cs = this._getColumnSettingByKey(args.columnKey);
 			/* M.H. 22 June 2015 Fix for bug 190689: On Ie8 when the feature chooser is enabled the header spans for two rows- one with the text and another for the feature chooser icon
 			 in IE8 width 100 causes the header spans for 2 rows*/
 			if (!$.ig.util.isIE || $.ig.util.browserVersion >= 9) {
@@ -3600,7 +3600,7 @@
 				}
 			}
 		},
-		_findColumnSetting: function (key) {
+		_getColumnSettingByKey: function (key) {
 			var i;
 			for (i = 0; i < this.options.columnSettings.length; i++) {
 				if (this.options.columnSettings[ i ].columnKey === key) {

@@ -1314,8 +1314,8 @@
 				}
 			}
 			/* M.H. 21 Apr 2016 Fix for bug 216651: Second grouping after custom grouping is applied is not correct */
-			if (feature && feature._findColumnSetting) {
-				cs = feature._findColumnSetting(key);
+			if (feature && feature._getColumnSettingByKey) {
+				cs = feature._getColumnSettingByKey(key);
 				if (cs && cs.compareFunc) {
 					if ($.type(cs.compareFunc) === "function") {
 						expr.compareFunc = cs.compareFunc;
