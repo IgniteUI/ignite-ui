@@ -117,7 +117,7 @@ module.exports = function (grunt) {
 					from: '../src/',
 					to: '../Source/ClientUI/'
 				}, {
-					from: '../bower_components/',
+					from: '../../bower_components/',
 					to: '/bower_components/'
 				}, { // Loader tests use reference paths in the test, that's why the need to be also replaced. 
 					from: 'indexOf("ignite-ui/src',
