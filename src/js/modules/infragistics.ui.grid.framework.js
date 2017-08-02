@@ -8395,6 +8395,7 @@
 			}
 			this.element.children("colgroup").remove();
 			this._renderColgroup(this.element[ 0 ], false, false, initial);
+			this._fireInternalEvent("_colgroupsRerendered");
 		},
 		_detachColumn: function (col) {
 			var position, cols, headerCells, isMultiColumnGrid = this._isMultiColumnGrid;
@@ -10384,9 +10385,10 @@
 			if (!columns || !columns.length) {
 				return [];
 			}
-			var rowsContainer = fixed ? $("#" + this.id() + "_fixed") : this.element,
+			var id = this.id(),
+				rowsContainer = fixed ? $("#" + id + "_fixed") : this.element,
 				$parentDiv, col, cell, w, clientRect, $trs,
-				i, index, $firstRowCells, $table, $measureDiv, html, $thead, $tfoot;
+				i, $firstRowCells, $table, $measureDiv, html, $thead, $tfoot;
 			$parentDiv = rowsContainer.closest("div");
 			html = $parentDiv.html();
 			$measureDiv = $("<div></div>")
@@ -10418,17 +10420,12 @@
 			/* M.H. 17 June 2015 Fix for bug 201194: When the grid has height the
 			autosizing of the columns does not take into account the header text. */
 			if (this.options.showHeader) {
-				$thead = fixed ? this.fixedHeadersTable() : this.headersTable();
+				$thead = (fixed ? this.fixedHeadersTable() : this.headersTable())
+							.find(">thead");
 				/* in case of fixedHeaders is false*/
 				$table.find(">thead").remove();
-				$trs = $thead.find(">thead")
-						.find(">tr[data-header-row],>tr[data-mch-level]");
-				if ($trs.length) {
-					html = "";
-					$trs.each(function (ind, tr) {
-						html += tr.outerHTML;
-					});
-					$("<thead>" + html + "</thead>").appendTo($table);
+				if ($thead.length) {
+					$("<thead>" + $thead.html() + "</thead>").appendTo($table);
 					$trs = $table.find(">thead>tr");
 					/* M.H. 6 Mar 2017 Fix for bug 233505: Auto-sizing of the columns doesn't take into account the header text size if there are hidden columns on Safari */
 					$trs.children("th,td").css("width", "");
@@ -10470,9 +10467,12 @@
 				return;
 			}
 			for (i = 0; i < columns.length; i++) {
-				col = columns[ i ].column;
-				index = columns[ i ].visibleIndex;
-				cell = $firstRowCells[ index ];
+				cell = $firstRowCells
+					.filter("[aria-describedby='" + id + "_" + col.key + "']")
+					.first()[ 0 ];
+				if (!cell) {
+					continue;
+				}
 				clientRect = cell.getBoundingClientRect();
 				w = clientRect.width;
 				/* in IE(probably in FF) the width could be returned in floating pixels - we need to get ceil value */

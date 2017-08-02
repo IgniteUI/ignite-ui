@@ -225,6 +225,40 @@
 			ok($trs.length === 199,
 				"Test GroupBy expansion states after dataBind() is called");
 		});
+		/* Test bug 239804: Autosizing is not working when there is an intially grouped column*/
+		test("Test autosizing column with initially grouped column", function () {
+			var $grid, $tr, tdIdWidth, tdUnitsInStockWidth;
+			createGrid({
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "*" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "string", width: "*" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool" }
+				],
+				features: [
+					{
+						name: "GroupBy",
+						columnSettings: [
+							{
+								columnKey: "ProductID",
+								isGroupBy: true,
+								groupLabelFormatter: function (val) {
+									return val + " --";
+								}
+							}
+						]
+					}
+				]
+			});
+			$grid = $("#grid");
+			$tr = $grid.find(">tbody>tr:not([data-grouprow])").first();
+			tdIdWidth = $tr.find(">td[aria-describedby='grid_ProductID']").outerWidth();
+			tdUnitsInStockWidth = $tr.find(">td[aria-describedby='grid_UnitsInStock']").outerWidth();
+			ok(tdIdWidth >= 25 && tdIdWidth <= 35, "Test width of <td> for column ProductID - it should be between 25 and 30px");
+			ok(tdUnitsInStockWidth >= 135 && tdUnitsInStockWidth <= 145, "Test width of <td> for column UnitsInStock - it should be between 135 and 140px");
+		});
 		test("Test regroup columns from group by area", function () {
 			var $li0, $li1, dim, top, $trs, diff, $lItems,
 				$grid = $("#grid"),
