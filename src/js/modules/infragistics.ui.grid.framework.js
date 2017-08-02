@@ -6178,9 +6178,14 @@
 			if (this.options.virtualization === true || this.options.rowVirtualization === true) {
 				this._scrollContainer().bind({
 					scroll: function (event) {
-						grid._onVirtualVerticalScroll(event);
-						/* bugs #70681  and bug #72116 */
-						grid._virtualScrollMouseDown = false;
+						if (grid._scrollTimoutId) {
+							clearTimeout(grid._scrollTimoutId);
+						}
+						grid._scrollTimoutId = setTimeout(function () {
+							grid._onVirtualVerticalScroll(event);
+							/* bugs #70681  and bug #72116 */
+							grid._virtualScrollMouseDown = false;
+						}, 0);
 					},
 					mousedown: function () {
 						// this is necessary because of one special case. When we scroll just once, we want to move by 1 row always (in chrome and FF)
@@ -10702,6 +10707,7 @@
 			var i, j, row, c, headerText, vheaderNode, trs,
 				iRow, tr, ds = this.dataSource, data = this._getDataView(), key = this.options.primaryKey,
 				vd = this._getVirtualDom(isFixed), col,
+				delimiter = "__delimiter__",
 				noVirtualDom = (vd === null || vd === undefined),
 				visibleCols = this._visibleColumns(isFixed);
 			if (this._startRowIndex === undefined || this._startRowIndex === null) {
@@ -10738,27 +10744,19 @@
 						this._startRowIndex + i < data.length; i++) {
 						if ($.type(data[ i ]) === "array") {
 							// K.D. January 17th, 2013 Bug #119619 The rendering should go through _renderRecord
-							row = $(this._renderRecord([ data[ this._startRowIndex + i ] ], i, isFixed));
+							row = this._renderRecord([ data[ this._startRowIndex + i ] ], i, isFixed, null, delimiter);
 						} else {
 							// K.D. January 17th, 2013 Bug #119619 The rendering should go through _renderRecord
-							row = $(this._renderRecord(data[ this._startRowIndex + i ], i, isFixed));
-						}
-						/* loop through cells */
-						c = row.children();
-						/*for (j = 0; j < c.length; j++) { */
-						for (j = 0; j < this._virtualColumnCount; j++) {
-							vd[ i ][ j ].innerHTML = c[ j + this._startColIndex ].innerHTML;
-							/* reset classes */
-							/* $(this._virtualDom[i][j]).attr('class', ''); */
-							vd[ i ][ j ].className = c[ j + this._startColIndex ].className;
-							vd[ i ][ j ].setAttribute("aria-describedby",
-								c[ j + this._startColIndex ].getAttribute("aria-describedby"));
-							vd[ i ][ j ].setAttribute("aria-readonly",
-								c[ j + this._startColIndex ].getAttribute("aria-readonly"));
+							row = this._renderRecord(data[ this._startRowIndex + i ], i, isFixed, null, delimiter);
 						}
 						/* fix for data-id */
 						iRow = this._startRowIndex + i;
-						tr = vd[ i ][ 0 ].parentNode;
+						tr = vd[ i ].row;
+						tr.innerHTML = row
+										.split(delimiter)
+										.slice(1, -1)
+										.slice(this._startColIndex, this._startColIndex + this._virtualColumnCount)
+										.join("");
 						/* H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"*/
 						tr.className = (this.options.alternateRowStyles && (iRow % 2) ?
 							"ui-iggrid-virtualrow ui-ig-altrecord" : "ui-iggrid-virtualrow");
@@ -10925,6 +10923,7 @@
 			}
 			dataLinkFn = function (row, i, vc) {
 				for (j = 0; j < vc; j++) {
+					vd[ i ].row = row[ 0 ];
 					if (j < grid._totalColumnCount) {
 						vd[ i ][ j ] = row[ 0 ].cells[ j ];
 					}
@@ -11690,11 +11689,12 @@
 			}
 			return $footer;
 		},
-		_renderRecord: function (data, rowIndex, isFixed, dataIndex) {
+		_renderRecord: function (data, rowIndex, isFixed, dataIndex, delimiter) {
 			// generate a Tr and append it to the table
 			var key = this.options.primaryKey,/*ar = this.options.accessibilityRendering,*/
 				gridId = this.id(), cellClass,
 				grid = this, dstr = "", cols = this.options.columns, noVisibleColumns, temp;
+			delimiter = delimiter || "";
 			dstr += "<tr";
 			dataIndex = isNaN(dataIndex) ? rowIndex : dataIndex;
 			if ( dataIndex % 2 !== 0 && this.options.alternateRowStyles) {
@@ -11721,13 +11721,10 @@
 					return;
 				}
 				noVisibleColumns = false;
-				/* if (ar) { */
+				dstr += delimiter;
 				dstr += "<td role=\"gridcell\" aria-readonly=\"" + !!this.readOnly +
 					"\" aria-describedby=\"" + gridId + "_" + this.key +
 					"\" tabindex=\"" + grid.options.tabIndex + "\"";
-				/* } else {
-					dstr += '<td';
-				} */
 				if (col.template && col.template.length) {
 					temp = grid._renderTemplatedCell(data, this);
 					if (temp.indexOf("<td") === 0) {
@@ -11744,8 +11741,9 @@
 				dstr += "</td>";
 			});
 			if (noVisibleColumns && !isFixed) {
-				dstr += "<td role=\"gridcell\"></td>";
+				dstr += delimiter + "<td role=\"gridcell\"></td>";
 			}
+			dstr += delimiter;
 			dstr += "</tr>";
 			return dstr;
 		},
