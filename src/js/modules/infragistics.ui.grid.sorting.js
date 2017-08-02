@@ -1296,7 +1296,7 @@
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.modalDialogElement" argType="$" Gets a reference to the modal dialog element. This is a jQuery object.
 			eventArgument="ui.columnKey" argType="string" Gets the column key.
-			eventArgument="ui.columnsToSort" argType="array" Gets the array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier
+			eventArgument="ui.columnsToSort" argType="array" Gets the array of columns which should be sorted - array of objects of sort order - Asc/Desc and column key
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogbuttonapplyclick", function (evt, ui) {
@@ -1310,7 +1310,7 @@
 					// Get a reference to the modal dialog element. This is a jQuery object.
 					ui.modalDialogElement;
 
-					// Get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier
+					// Get array of columns which should be sorted - array of objects of sort order - Asc/Desc and column key
 					ui.columnsToSort;
 				});
 
@@ -1649,22 +1649,14 @@
 				paramType="object" excluded="true"
 			*/
 			var colKey, expr, noCancel = true, s, i, newDir,
-				apiCall = (header === null || header === undefined),
-				isHidden = false, sortingNewExprs, curNewExpr, compareFunc;
+				apiCall = !header,
+				sortingNewExprs, curNewExpr, compareFunc;
 			/* M.H. 21 August 2015 Fix for bug 205045: Sorted column’s background color style disappears when a vertical scrollbar is moved if virtualization is enabled.*/
 			this._activeSortedCol = null;
 			if ($.type(index) === "number") {
 				colKey = this.grid.options.columns[ index ].key;
-				if (this.grid.options.columns[ index ].hidden) {
-					isHidden = true;
-				}
 			} else {
 				colKey = index;
-				index = header.data("columnIndex");
-				/* M.H. 22 Feb 2013 Fix for bug #132629: Sorting cannot be applied on a hidden column */
-				if (index === undefined) {
-					isHidden = true;
-				}
 			}
 			header = header || $("#" + this.grid.element[ 0 ].id + "_" + colKey);
 			/* M.H. 10 April 2012 Fix for bug #107671
@@ -1743,10 +1735,6 @@
 							this._clearSortStyles(this.options.columnSettings[ i ].columnKey);
 						}
 					}
-					/* M.H. 22 Feb 2013 Fix for bug #132629: Sorting cannot be applied on a hidden column*/
-					if (isHidden) {
-						s.currentSortDirection = direction || s.currentSortDirection;
-					}
 				}
 				this.grid.dataSource.settings.sorting.expressions = sortingNewExprs;
 				/* trigger DataBinding event on the grid */
@@ -1797,8 +1785,7 @@
 			*/
 			/* trigger DataBinding event on the grid*/
 			exprs = exprs || this.grid.dataSource.settings.sorting.expressions;
-			var self = this, exprsLen, noCancel,
-				id = self.grid.element[ 0 ].id,
+			var self = this, noCancel,
 				exprsLen = exprs.length;
 			noCancel = this.grid._trigger(this.grid.events.dataBinding, null,
 				{ owner: this.grid, dataSource: this.grid.dataSource });
@@ -1808,11 +1795,10 @@
 				/*M.K. If sorting is applied via the dialog, remove active header styles. They should apply only on user interactions: click or keyboard navigation.*/
 				this._clearActiveHeader();
 				if (exprsLen) {
-					this._curColKey = exprs[exprsLen - 1].fieldName;
+					this._curColKey = exprs[ exprsLen - 1 ].fieldName;
 				}
 				$.each(this.grid.options.columns, function (index, column) {
-					var i, cs, colKey = column.key,
-						header = $("#" + id + "_" + colKey);
+					var cs, expr, colKey = column.key;
 					cs = self._getColumnSettingByKey(colKey);
 					if (cs) {
 						expr = self._findExpressionByColKey(colKey, exprs);
@@ -1860,7 +1846,7 @@
 				paramType="object" Column key (string) or index (number) - for multi-row grid only column key can be used. Specifies the column for which we want to remove sorting. If the mode is multiple, previous sorting states are not cleared.
 				paramType="object" excluded="true" - if specified client events should be fired
 			*/
-			var colKey, expr, noCancel = true, s, i, exprLen, headerId, $th,
+			var colKey, expr, noCancel = true, s, exprLen, headerId, $th,
 				apiCall = (header === null || header === undefined);
 			/* M.H. 21 August 2015 Fix for bug 205045: Sorted column’s background color style disappears when a vertical scrollbar is moved if virtualization is enabled.*/
 			this._activeSortedCol = null;
@@ -1871,6 +1857,8 @@
 			}
 			headerId = this.grid.id() + "_" + colKey;
 			$th = header || $("#" + headerId);
+			expr = this.grid.dataSource.settings.sorting.expressions;
+			exprLen = expr.length;
 			s = this._getColumnSettingByKey(colKey);
 			if (!s || !this._checkSortingAllowed(colKey)) {
 				return;
@@ -1946,7 +1934,6 @@
 			// M.H. 5 April 2012 Fix for bug #106392
 			var prevHeight = null, span, $cells, indicatorContainer, $th, currentColumnSetting, $tbody,
 				toolTip = this.options.sortedColumnTooltip,
-				isMrl = !!this.grid._rlp,// detect multi-row-layout template is enabled
 				hasFixedColumns = this.grid.hasFixedColumns(),
 				sortAsc = toolTip.replace("${direction}", $.ig.GridSorting.locale.ascending),
 				sortDesc = toolTip.replace("${direction}", $.ig.GridSorting.locale.descending);
@@ -1977,7 +1964,8 @@
 								$th.closest("table").find(">tbody") :
 								this.grid.element.find(">tbody");
 				}
-				$cells = this.grid._getCellsByColKey($tbody.find(">tr:not([data-grouprow])"), columnKey);
+				$cells = this.grid._getCellsByColKey($tbody
+												.find(">tr:not([data-grouprow],[data-summaryrow])"), columnKey);
 			}
 			/* M.H. 2 April 2012 Fix for bug #106392
 			 M.H. 5 April 2012 Fix for bug #106392
@@ -1989,7 +1977,7 @@
 					$th.removeClass(this.css.descendingColumnHeader).addClass(this.css.ascendingColumnHeader);
 					/* L.A. 21 September 2012 - fixing bug #121812
 					Grid - Incorrect Tooltip in Multiple Sorting and Hiding Events with Modal Window sample*/
-					$th.attr({"title": sortAsc, "aria-sort": "ascending"});
+					$th.attr({ "title": sortAsc, "aria-sort": "ascending" });
 					$th.siblings("th").removeAttr("aria-sort");
 					/* change the CSS class for the column */
 					if ($cells) {
@@ -2269,7 +2257,7 @@
 					if (cs.currentSortDirection !== undefined) {
 						expr = this._findExpressionByColKey(cs.columnKey);
 						if (expr && !expr.isGroupBy) {
-							this._applySortStyles(ui.th, cs.columnKey);
+							this._applySortStyles(cs.columnKey);
 						}
 					}
 				}/* else {
@@ -2625,16 +2613,15 @@
 				return;
 			}
 			/* we need to reset column settings" indices*/
-			var i, j, found, colKey, cs, col;
-
+			var i, j, found, colKey, cs, visibleColumns = this.grid._visibleColumns();
 			for (i = 0; i < this.options.columnSettings.length; i++) {
 				/* find the column corresponding to this column setting*/
 				j = 0;
 				found = false;
-				for (j = 0; j < this.grid._visibleColumns().length; j++) {
-					if (this.grid._visibleColumns()[ j ].key === this.options.columnSettings[ i ].columnKey) {
+				for (j = 0; j < visibleColumns.length; j++) {
+					if (visibleColumns[ j ].key === this.options.columnSettings[ i ].columnKey) {
 						found = true;
-						colKey = this.grid._visibleColumns()[ j ].key;
+						colKey = visibleColumns[ j ].key;
 						break;
 					}
 				}
@@ -2910,7 +2897,7 @@
 					.addClass(css.dialogUnsortedColumnsList)
 					.appendTo($unsortedColumns);
 				tempExpr = self._tempExpr || [ ];
-				// render sorted columns(those with allowSorting set to false - property of columnSetting configuration object - should NOT be rendered)
+				/* render sorted columns(those with allowSorting set to false - property of columnSetting configuration object - should NOT be rendered)*/
 				tempExpr.forEach(function (se) {
 					var key = se.fieldName, cs = self._getColumnSettingByKey(key);
 					if (!cs || self._checkSortingAllowed(key) === false) {
@@ -3011,7 +2998,7 @@
 					}
 				},
 				click: function (e) {
-					var noCancel, gridId = self.grid.element[ 0 ].id, $nextLi,
+					var noCancel, gridId = self.grid.element[ 0 ].id,
 						modalDialog = $("#" + gridId + "_multiplesorting_modalDialog");
 
 					noCancel = self._trigger(self.events.modalDialogButtonUnsortClick, e,
@@ -3023,8 +3010,7 @@
 						} else {
 							self._removeExprByKey(key, self._tempExpr);
 						}
-						$nextLi = self._renderDialogUnsortedColumn(column, columnIndex, direction);
-						$nextLi.find(":focusable").first().focus(1);
+						self._renderDialogUnsortedColumn(column, columnIndex, direction);
 						/* M.H. 28 March 2012 Fix for bug #107039 */
 						if (self._isToRenderButtonClearAll()) {
 							self._renderDialogButtonClearAll();
@@ -3048,46 +3034,44 @@
 			});
 			return $li;
 		},
-		_dialogButtonAscDescClick: function (columnIdentifier) {
+		_dialogButtonAscDescClick: function (colKey) {
 			var o = this.options,
 				noCancel,
 				modalDialog = $("#" + this.grid.element[ 0 ].id + "_multiplesorting_modalDialog"),
 				$buttonAscDesc = $("#" + this.grid.element[ 0 ].id +
-				"_" + columnIdentifier + "_multiplesorting_modalDialog_sortedcolumns_buttonascdesc"),
+				"_" + colKey + "_multiplesorting_modalDialog_sortedcolumns_buttonascdesc"),
 				isAsc = $buttonAscDesc.data("isAsc");
 			noCancel = this._trigger(this.events.modalDialogSortingChanged, null,
-				{ modalDialogElement: modalDialog, owner: this, columnKey: columnIdentifier, isAsc: !isAsc });
+				{ modalDialogElement: modalDialog, owner: this, columnKey: colKey, isAsc: !isAsc });
 			if (noCancel) {
-				self._curColKey = key;
-				if (self._isToRenderButtonClearAll()) {
-					self._renderDialogButtonClearAll();
+				this._curColKey = colKey;
+				if (this._isToRenderButtonClearAll()) {
+					this._renderDialogButtonClearAll();
 				} else {
-					self.removeDialogClearButton();
+					this.removeDialogClearButton();
 				}
-				e.preventDefault();
-				e.stopPropagation();
 				if (isAsc === true) {
 					if (o.modalDialogSortOnClick === true) {
-						this.sortColumn(columnIdentifier,
-							"descending", this._getHeaderCellByIdentifier(columnIdentifier));
+						this.sortColumn(colKey,
+							"descending", this._getHeaderCellByIdentifier(colKey));
 					} else {
-						this._sortTempExprs(columnIdentifier, "desc");
+						this._sortTempExprs(colKey, "desc");
 					}
-					this._setDialogButtonAscDesc(false, columnIdentifier);
+					this._setDialogButtonAscDesc(false, colKey);
 				} else {
 					if (o.modalDialogSortOnClick === true) {
-						this.sortColumn(columnIdentifier, "ascending",
-							this._getHeaderCellByIdentifier(columnIdentifier));
+						this.sortColumn(colKey, "ascending",
+							this._getHeaderCellByIdentifier(colKey));
 					} else {
-						this._sortTempExprs(columnIdentifier, "asc");
+						this._sortTempExprs(colKey, "asc");
 					}
-					this._setDialogButtonAscDesc(true, columnIdentifier);
+					this._setDialogButtonAscDesc(true, colKey);
 				}
 			}
 		},
-		_setDialogButtonAscDesc: function (isAsc, columnIdentifier) {
+		_setDialogButtonAscDesc: function (isAsc, colKey) {
 			var css = this.css,
-				buttonAscDescId = this.grid.element[ 0 ].id + "_" + columnIdentifier +
+				buttonAscDescId = this.grid.element[ 0 ].id + "_" + colKey +
 				"_multiplesorting_modalDialog_sortedcolumns_buttonascdesc",
 				$buttonAscDesc = $("#" + buttonAscDescId),
 				$spanIcon = $buttonAscDesc.find("span:eq(0)");
@@ -3164,16 +3148,13 @@
 				},
 				click: function (e) {
 					var noCancel,
-						modalDialog = $("#" + self.grid.element[ 0 ].id + "_multiplesorting_modalDialog"),
-						$nextLi;
+						modalDialog = $("#" + self.grid.element[ 0 ].id + "_multiplesorting_modalDialog");
 					noCancel = self._trigger(self.events.modalDialogSortClick, e,
 						{ modalDialogElement: modalDialog, owner: self, columnKey: key });
-
 					if (noCancel) {
 						$li.remove();
-						$nextLi = self._renderDialogSortedColumn(column, columnIndex, direction);
+						self._renderDialogSortedColumn(column, columnIndex, direction);
 						self._sortTempExprs(column.key, direction);
-						$nextLi.find(":focusable").first().focus(1);
 						if (o.modalDialogSortOnClick) {
 							/* M.H. 9 April 2012 Fix for bug #108488 */
 							self.sortColumn(key, null, self._getHeaderCellByIdentifier(key));
@@ -3288,7 +3269,6 @@
 													columnsToSort: this._tempExpr
 												});
 			if (noCancel) {
-				
 				this.sortMultiple(exprs);
 				modalDialog[ this.options.dialogWidget ]("closeModalDialog");
 			}

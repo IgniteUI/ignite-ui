@@ -651,25 +651,6 @@
 				equal(ds.length, gridColumns.length, "Length of array of datasource sorting expressions should be " + gridColumns.length);
 			});
 
-			//bug 190906
-			test(testId_17, function () {
-				var headerCustomerIDCol, firstCellCustomerIdCol;
-
-				$('#grid1').igGridSorting('openMultipleSortingDialog');
-
-				if ($("#grid1_CustomerID_multiplesorting_unsorted_li").length == 1) {
-					$("#grid1_CustomerID_multiplesorting_unsorted_li").click();
-				} else {
-					$("#grid1_CustomerID_multiplesorting_sorted_li").click();
-				}
-				$("#grid1_multiplesorting_modalDialog_footer_buttonok").click();
-				headerCustomerIDCol = $("#grid1_CustomerID");
-				firstCellCustomerIdCol = $("#grid1 tr:eq(1) td:first");
-				ok(headerCustomerIDCol.hasClass("ui-iggrid-colheaderdesc") || headerCustomerIDCol.hasClass("ui-iggrid-colheaderasc"));
-				ok(firstCellCustomerIdCol.hasClass("ui-state-highlight"));
-				ok(firstCellCustomerIdCol.hasClass("ui-iggrid-colasc") || firstCellCustomerIdCol.hasClass("ui-iggrid-coldesc"));
-			});
-
 			test('Test clear all button', function () {
 				var i;
 				$('#grid1').igGridSorting('openMultipleSortingDialog');
@@ -701,6 +682,7 @@
 				var handlerOpening, handlerOpened, handlerClosing, handlerClosed, handlerContentsRendering,
 					handlerContentsRendered, handlerButtonApplyClick, handlerButtonResetClick,
 					handlerSortingChanged, handlerButtonUnsortClick, handlerSortClick,
+					__ui,
 					handlerOpeningCalled = false,
 					handlerOpenedCalled = false,
 					handlerClosingCalled = false,
@@ -714,12 +696,10 @@
 					handlerSortClickCalled = false;
 
 				handlerOpening = function (evt, ui) {
-					start();
 					handlerOpeningCalled = true;
 				};
 
 				handlerOpened = function (evt, ui) {
-					start();
 					handlerOpenedCalled = true;
 				}
 
@@ -748,37 +728,32 @@
 				}
 
 				handlerSortingChanged = function (evt, ui) {
-					//start();
-					equal(ui.columnKey, "CustomerID", "Test inside event SortingChanged whether columnKey is properly set");
-					equal(ui.isAsc, true, "Test inside event SortingChanged whether isAscending is properly set");
+					__ui = ui;
 					handlerSortingChangedCalled = true;
 				}
 
 				handlerButtonUnsortClick = function (evt, ui) {
 					handlerButtonUnsortClickCalled = true;
-					equal(ui.columnKey, "CustomerID", "Test inside event button unsort click whether columnKey is properly set");
+					__ui = ui;
 				}
 
 				handlerSortClick = function (evt, ui) {
 					handlerSortClickCalled = true;
-					equal(ui.columnKey, "CustomerID", "Test inside event sort click whether columnKey is properly set");
 				}
 
-				$('#grid1').bind('iggridsortingmodaldialogopening', handlerOpening);
-				$('#grid1').bind('iggridsortingmodaldialogopened', handlerOpened);
-				$('#grid1').bind('iggridsortingmodaldialogclosing', handlerClosing);
-				$('#grid1').bind('iggridsortingmodaldialogclosed', handlerClosed);
-				$('#grid1').bind('iggridsortingmodaldialogcontentsrendering', handlerContentsRendering);
-				$('#grid1').bind('iggridsortingmodaldialogcontentsrendered', handlerContentsRendered);
-				$('#grid1').bind('iggridsortingmodaldialogbuttonapplyclick', handlerButtonApplyClick);
-				$('#grid1').bind('iggridsortingmodaldialogbuttonresetclick', handlerButtonResetClick);
-				$('#grid1').bind('iggridsortingmodaldialogsortingchanged', handlerSortingChanged);
-				$('#grid1').bind('iggridsortingmodaldialogbuttonunsortclick', handlerButtonUnsortClick);
-				$('#grid1').bind('iggridsortingmodaldialogsortclick', handlerSortClick);
+				$('#grid1').bind('iggridsortingmodaldialogopening.modaldialog', handlerOpening);
+				$('#grid1').bind('iggridsortingmodaldialogopened.modaldialog', handlerOpened);
+				$('#grid1').bind('iggridsortingmodaldialogclosing.modaldialog', handlerClosing);
+				$('#grid1').bind('iggridsortingmodaldialogclosed.modaldialog', handlerClosed);
+				$('#grid1').bind('iggridsortingmodaldialogcontentsrendering.modaldialog', handlerContentsRendering);
+				$('#grid1').bind('iggridsortingmodaldialogcontentsrendered.modaldialog', handlerContentsRendered);
+				$('#grid1').bind('iggridsortingmodaldialogbuttonapplyclick.modaldialog', handlerButtonApplyClick);
+				$('#grid1').bind('iggridsortingmodaldialogbuttonresetclick.modaldialog', handlerButtonResetClick);
+				$('#grid1').bind('iggridsortingmodaldialogsortingchanged.modaldialog', handlerSortingChanged);
+				$('#grid1').bind('iggridsortingmodaldialogbuttonunsortclick.modaldialog', handlerButtonUnsortClick);
+				$('#grid1').bind('iggridsortingmodaldialogsortclick.modaldialog', handlerSortClick);
 
 				// count of stop() should be equal to count of start()
-				stop();
-				stop();
 				$('#grid1').igGridSorting('openMultipleSortingDialog');
 				ok(handlerOpeningCalled, "Modal dialog event opening should be called");
 				ok(handlerOpenedCalled, "Modal dialog event opening should be called");
@@ -786,13 +761,18 @@
 				ok(handlerContentsRenderedCalled, "Modal dialog event contents rendered should be called");
 				// click to change sorting
 				$('#grid1_CustomerID_multiplesorting_sorted_li').trigger('click');
-				ok(handlerSortingChangedCalled, "Modal dialog event handlerSortingChangedCalled should be called");
-
+				ok(handlerSortingChangedCalled && __ui, "Modal dialog event handlerSortingChangedCalled should be called");
+				equal(__ui.columnKey, "CustomerID", "Test event SortingChanged whether event argument columnKey is properly set");
+				equal(__ui.isAsc, false, "Test event SortingChanged whether event argument isAscending is properly set");
+				ok($('#grid1_sorting_modalDialog_reset_button').is(":visible"), "Button reset is rendered");
+					
 				// click to unsort
 				$('#grid1_CustomerID_multiplesorting_modalDialog_sortedcolumns_buttonunsort').click();
 				ok(handlerButtonUnsortClickCalled, "Modal dialog event handlerButtonUnsortClick should be called");
+				equal(__ui.columnKey, "CustomerID", "Test event handlerButtonUnsortClick event argument columnKey is properly set");
 
 				// click to sort unsorted column
+				$('#grid1_TerritoryID_multiplesorting_unsorted_li').trigger('click');
 				$('#grid1_CustomerID_multiplesorting_unsorted_li').trigger('click');
 				ok(handlerSortClickCalled, "Modal dialog event sort click should be called");
 
@@ -807,15 +787,8 @@
 				ok(handlerClosingCalled, "Modal dialog event closing should be called");
 				ok(handlerClosedCalled, "Modal dialog event closed should be called");
 
-				// we should unbind of these events
-				$('#grid1').unbind('iggridsortingmodaldialogopening', handlerOpening);
-				$('#grid1').unbind('iggridsortingmodaldialogopened', handlerOpened);
-				$('#grid1').unbind('iggridsortingmodaldialogclosing', handlerClosing);
-				$('#grid1').unbind('iggridsortingmodaldialogclosed', handlerClosed);
-				$('#grid1').unbind('iggridsortingmodaldialogcontentsrendering', handlerContentsRendering);
-				$('#grid1').unbind('iggridsortingmodaldialogcontentsrendered', handlerContentsRendered);
-				$('#grid1').unbind('iggridsortingmodaldialogbuttonapplyclick', handlerButtonApplyClick);
-				$('#grid1').unbind('iggridsortingmodaldialogbuttonresetclick', handlerButtonResetClick);
+				// we should unbind events
+				$('#grid1').unbind('.modaldialog');
 			});
 
 			//bug: 166438
