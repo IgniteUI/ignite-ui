@@ -975,7 +975,7 @@
 								xlRow.outlineLevel(indent);
 								rowId = childGrid.length > 0 && childGrid.data().igGrid.options.primaryKey ?
 									dataRowObj[ i ][ childGrid.data().igGrid.options.primaryKey ] :
-									dataRowObj[ i ][ "ig_pk" ];
+									dataRowObj[ i ].ig_pk;
 								if (!(rowId)) {
 								    rowId = i;
 								}
