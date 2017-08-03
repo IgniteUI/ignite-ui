@@ -5473,7 +5473,7 @@
 			if (!$col.length) {// it should be added groupby data-skip column
 				/* M.H. 14 May 2013 Fix for bug 142258: Grouping column cause the last column to disappear and a wider expand button container in jquery 2.0.0 */
 				attrs = { "data-skip": "true", "data-groupby-col": "true" };
-				$("<col />").prependTo(colGroup).attr(attrs).width(width);
+				$("<col />").prependTo($colgroup).attr(attrs).width(width);
 				if ($htbl.attr("id") !== this.grid.element.attr("id")) {
 					/*A.Y. bug 93426. If we have a separate table for the data  */
 					/*we need to add a col to the data table colgroup as well. */
