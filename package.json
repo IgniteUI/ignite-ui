@@ -8,24 +8,25 @@
     "postinstall": "npm install -g grunt-cli && bower install"
   },
   "devDependencies": {
-    "graceful-fs": "4.1.3",
     "bower": "1.4.1",
-    "grunt-contrib-qunit": "1.2.0",
-    "grunt-contrib-watch": "1.0.0",
-    "grunt-nodemailer": "0.3.0",
-    "grunt-open": "0.2.3",
-    "grunt-text-replace": "0.4.0",
-    "grunt-http": "1.5.0",
-    "grunt-shell": "1.1.2",
+    "graceful-fs": "4.1.3",
     "grunt": "^0.4.5",
+    "grunt-cli": "^1.2.0",
     "grunt-contrib-clean": "^1.0.0",
     "grunt-contrib-concat": "^1.0.1",
     "grunt-contrib-copy": "^1.0.0",
     "grunt-contrib-cssmin": "^1.0.1",
     "grunt-contrib-jshint": "^1.0.0",
+    "grunt-contrib-qunit": "1.2.0",
     "grunt-contrib-uglify": "^1.0.1",
+    "grunt-contrib-watch": "1.0.0",
     "grunt-coveralls": "^1.0.1",
+    "grunt-http": "1.5.0",
     "grunt-jscs": "^2.8.0",
-    "grunt-qunit-istanbul": "^0.6.0"
+    "grunt-nodemailer": "0.3.0",
+    "grunt-open": "0.2.3",
+    "grunt-qunit-istanbul": "^0.6.0",
+    "grunt-shell": "1.1.2",
+    "grunt-text-replace": "0.4.0"
   }
 }
