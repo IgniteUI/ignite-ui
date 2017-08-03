@@ -1655,9 +1655,7 @@
 			*/
 			var colKey, expr, noCancel = true, s, i, visualIndex, newDir,
 				apiCall = (header === null || header === undefined),
-				isHidden = false,
-				sortingNewExprs, curNewExpr, cs,
-				compareFunc;
+				isHidden = false, sortingNewExprs, curNewExpr, compareFunc;
 			/* M.H. 21 August 2015 Fix for bug 205045: Sorted column’s background color style disappears when a vertical scrollbar is moved if virtualization is enabled.*/
 			this._activeSortedCol = null;
 			if ($.type(index) === "number") {
@@ -1676,7 +1674,6 @@
 					isHidden = true;
 				}
 			}
-
 			/* M.H. 10 April 2012 Fix for bug #107671
 			 M.K. 3/6/2015 Fix for bug 187249: Sorted column loses its styles after moving and hiding/showing the column.*/
 			this._curColKey = colKey;
@@ -1692,7 +1689,7 @@
 			if (apiCall) {
 				this._clearActiveHeader();
 			}
-			if (header === null || header === undefined) {
+			if (!header) {
 				/* programmatic sorting
 				A.T. 11 Oct - Fix for bug #91033*/
 				visualIndex +=
@@ -1706,34 +1703,32 @@
 						this.grid.headersTable().children("thead")
 						.children("tr").children("th:nth-child(" + (visualIndex + 1) + ")");
 				}
-				apiCall = true;
 			}
-			if (s && this._checkSortingAllowed(colKey) === false) {
+			if (!s || (!apiCall && !this._checkSortingAllowed(colKey))) {
 				return;
 			}
 			/* M.H. 14 Apr 2015 Fix for bug 192560: When sorting is disabled hiding and showing a column applies the sorting style*/
-			if (direction !== null && direction !== undefined) {
+			if (direction) {
 				newDir = direction;
 			} else {
-				if ((s.currentSortDirection !== undefined && s.currentSortDirection !== null &&
-					!s.currentSortDirection.startsWith("asc") && !s.currentSortDirection.startsWith("desc")) ||
-					s.currentSortDirection === undefined || s.currentSortDirection === null) {
+				if (!s.currentSortDirection ||
+					(!s.currentSortDirection.startsWith("asc") &&
+					!s.currentSortDirection.startsWith("desc"))) {
 					newDir = s.firstSortDirection === undefined ?
 						this.options.firstSortDirection : s.firstSortDirection;
 				} else {
-					newDir = (s.currentSortDirection !== undefined && s.currentSortDirection !== null &&
+					newDir = (s.currentSortDirection &&
 						s.currentSortDirection.indexOf("asc") !== -1) ? "descending" : "ascending";
 				}
 			}
 			/*check for custom sort func*/
-			cs = this._findColumnSetting(colKey);
 			compareFunc = null;
-			if (cs && cs.compareFunc) {
-				if ($.type(cs.compareFunc) === "function") {
-					compareFunc = cs.compareFunc;
-				} else if (typeof cs.compareFunc === "string" && window[ cs.compareFunc ] &&
-					typeof window[ cs.compareFunc ] === "function") {
-					compareFunc = window[ cs.compareFunc ];
+			if (s.compareFunc) {
+				if ($.type(s.compareFunc) === "function") {
+					compareFunc = s.compareFunc;
+				} else if (typeof s.compareFunc === "string" && window[ s.compareFunc ] &&
+					typeof window[ s.compareFunc ] === "function") {
+					compareFunc = window[ s.compareFunc ];
 				}
 			}
 			/* A.T. 10 Oct 2011 if we have Grouped columns, even though the sorting is single, we shouldn't clear all existing sorting expressions
@@ -1938,10 +1933,7 @@
 			$th = header || $("#" + headerId);
 			expr = this.grid.dataSource.settings.sorting.expressions;
 			s = this._findColumnSetting(colKey);
-			if (s === null || s === undefined) {
-				return;
-			}
-			if (s && this._checkSortingAllowed(colKey) === false) {
+			if (!s || (!apiCall && !this._checkSortingAllowed(colKey))) {
 				return;
 			}
 			s.currentSortDirection = undefined;
@@ -3179,7 +3171,7 @@
 				$.each(columns, function (columnIndex, column) {
 					var cs, columnIdentifier, direction;
 					cs = self._getColumnSettingsByIndex(columnIndex);
-					if (cs === null || cs === undefined || self._checkSortingAllowed(cs.columnKey) === false) {
+					if (!cs || self._checkSortingAllowed(cs.columnKey) === false) {
 						return true;
 					}
 					columnIdentifier = cs.columnKey || cs.columnIndex || column.key;
