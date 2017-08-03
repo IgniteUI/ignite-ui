@@ -283,12 +283,11 @@ module.exports = function (grunt) {
 			}
 		},
 		clean: {
-			all: ["bower_components", "jshint", "jscs", "temp", "Source"],
-			results: ["tests", "jshint", "jscs", "Source"],
+			all: ["bower_components", "jshint", "jscs", "temp"],
+			results: ["jshint", "jscs"],
 			jshint: ["jshint"],
 			jscs: ["jscs"],
-			tests: ["tests", "Source"],
-			coverageTemp: ["Source"],
+			coverageTemp: [],
 			temp: ["instrumentedFiles"]
 		},
 		watch: {
