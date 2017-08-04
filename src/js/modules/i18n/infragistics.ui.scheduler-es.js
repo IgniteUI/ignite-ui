@@ -53,6 +53,6 @@
 		        dateRecurrenceFrequencyMonthly: "Monthly",
 		        dateRecurrenceFrequencyYearly: "Yearly"
         	}
-	    };
+	    });
     }
 })(jQuery);

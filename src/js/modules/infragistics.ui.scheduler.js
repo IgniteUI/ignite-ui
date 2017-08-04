@@ -74,7 +74,7 @@
     /*
 		igScheduler is a schedule control.
 	*/
-    $.widget("ui.igScheduler", $.ui.widget, {
+    $.widget("ui.igScheduler", $.ui.igWidget, {
         options: {
             /* type="array" Lists of all the views, rendered in the Scheduler.
                 ```
@@ -1008,8 +1008,7 @@
                 $deleteAppointmentDialogCancelButton: undefined,
                 $deleteAppointmentDialogDeleteButton: undefined
             };
-
-            $.Widget.prototype._createWidget.apply(this, arguments);
+            this._superApply(arguments);
         },
         _create: function () {
             this._saveInitialState();
@@ -2859,7 +2858,7 @@
             this._options.$scheduler.igSchedulerCore("destroy");
             this.element.empty();
             delete this._options;
-            $.Widget.prototype.destroy.apply(this, arguments);
+            this._superApply(arguments);
             this._restoreInitialSate();
             return this;
         },

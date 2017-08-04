@@ -60,6 +60,6 @@
 		        dateRecurrenceFrequencyMonthly: "Monthly",
 		        dateRecurrenceFrequencyYearly: "Yearly"
         	}
-        };
+        });
     }
 }));// REMOVE_FROM_COMBINED_FILES
