@@ -17,8 +17,10 @@
 (function ($) {
     $.ig = $.ig || {};
 
-    if (!$.ig.SchedulerLocale) {
-        $.ig.SchedulerLocale = {
+    if (!$.ig.Scheduler) {
+    	$.ig.Scheduler = {};
+		
+		$.extend($.ig.Scheduler, {
         	locale: {
         		tag: "bg-BG", // DO NOT TRANSLATE
         		agenda: "График",
