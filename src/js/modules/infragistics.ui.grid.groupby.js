@@ -4125,11 +4125,11 @@
 					}
 
 					/* Apply template */
-					tr += "<p style='margin: 0'>" +
+					tr += "<div style='margin: 0'>" +
 								colSetting[ 0 ].groupSummaries[ summIndex ].summaryTemplate
 									.replace("{label}", summLabel)
 									.replace("{value}", summValue) +
-							"</p>";
+							"</div>";
 				}
 				tr += "</td>";
 			}
@@ -4218,7 +4218,7 @@
 					indent = this.options.indentation;
 				}
 				/* M.H. 6 Apr 2016 Fix for bug 217266: [ IgGrid ] rowVirtualization property is not compatible with Hidden column*/
-				this._addUpdataDataSkipCol(indent);
+				this._addOrUpdateDataSkipCol(indent);
 			}
 			$cntnr = this.grid.container();
 			if (this._isgroup !== null && this._isgroup !== undefined &&
@@ -5460,18 +5460,20 @@
 				}
 			}
 		},
-		_addUpdataDataSkipCol: function (width) {
-			/* add groupby data-skip col in colgroup for (data table, headers table, footers table) if necessary(grop a column for the first time) - and set its width. If there is such col in colgroup update its width */
-			var colGroup, attrs,
+		_addOrUpdateDataSkipCol: function (width) {
+			/* add groupby data-skip <col> in <colgroup> for (data table, headers table, footers table) if there isn't and set its width.
+			If there is such col in colgroup update its width. The element has attribute "data-groupby-col" */
+			var $colgroup, attrs, $col,
 				$htbl = this.grid.headersTable(),
 				$ftbl = this.grid.footersTable();
 			/* L.A. 27 April 2012 Fixed bug #110760 When in child layout autoGenerateColumns is true and group by a column it is not possible to resize layout columns */
 			/* _registeredCol flag is saved now directly in the element */
-			colGroup = this.grid.element.children("colgroup");
-			if (colGroup.children("[ data-registeredCol=true ]").length === 0) {// it should be added groupby data-skip column
+			$colgroup = this.grid.element.children("colgroup");
+			$col = $colgroup.children("[data-groupby-col]");
+			if (!$col.length) {// it should be added groupby data-skip column
 				/* M.H. 14 May 2013 Fix for bug 142258: Grouping column cause the last column to disappear and a wider expand button container in jquery 2.0.0 */
-				attrs = { "data-skip": "true", "data-registeredCol": "true" };
-				$("<col />").prependTo(colGroup).attr(attrs).width(width);
+				attrs = { "data-skip": "true", "data-groupby-col": "true" };
+				$("<col />").prependTo($colgroup).attr(attrs).width(width);
 				if ($htbl.attr("id") !== this.grid.element.attr("id")) {
 					/*A.Y. bug 93426. If we have a separate table for the data  */
 					/*we need to add a col to the data table colgroup as well. */
@@ -5483,9 +5485,9 @@
 					$("<col />").prependTo($ftbl.children("colgroup")).attr(attrs).width(width);
 				}
 			} else {// there is groupby data-skip col
-				colGroup.children("col:nth-child(1)").width(width);
-				$htbl.children("colgroup").children("col:nth-child(1)").width(width);
-				$ftbl.children("colgroup").children("col:nth-child(1)").width(width);
+				$col.width(width);
+				$htbl.find(">colgroup>col[data-groupby-col]").width(width);
+				$ftbl.find(">colgroup>col[data-groupby-col]").width(width);
 			}
 		},
 		_columnsCollectionModified: function (event, args) {
@@ -5496,7 +5498,7 @@
 			args.tbody = this.grid.element.children("tbody");
 			if (this.options.groupedColumns.length > 0) {
 				/* M.H. 6 Apr 2016 Fix for bug 217266: [ IgGrid ] rowVirtualization property is not compatible with Hidden column */
-				this._addUpdataDataSkipCol(this._indent);
+				this._addOrUpdateDataSkipCol(this._indent);
 				if (this.grid.options.width === null) {
 					/*A.Y. if grid has no width we need to adjust the container width to account for the special columns */
 					/*it is done in the _setHiddenColumns function but the groupby column is not yet rendered */
@@ -6012,6 +6014,12 @@
 				/*this.grid._renderData(); */
 			}
 			this._allGroupedCols(this._orderedGroupedCols);
+		},
+		_colgroupsRerendered: function () {
+			/* M.H. 1 Aug 2017 Fix for bug 239804: Autosizing is not working when there is an intially grouped column */
+			if (this.options.groupedColumns.length > 0) {
+				this._addOrUpdateDataSkipCol(this._indent);
+			}
 		},
 		_checkGridNotSupportedFeatures: function () {
 			/* Throw an exception for unsupported integration scenarios */

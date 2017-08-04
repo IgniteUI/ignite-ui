@@ -2656,7 +2656,7 @@
 		dataBind: function () {
 			/* Data binds the hierarchical grid. No child grids will be created or rendered by default, unless there is initialExpandDepth >= 0 set.
 			```
-				$(".selector").%%WidgetName%%("dataBind"); 
+				$(".selector").%%WidgetName%%("dataBind");
 			```
 			*/
 			var hds, hdsoptions, rootds, opts;
@@ -3068,7 +3068,7 @@
 				```
 				var parentGrid = $("#idGrid").%%WidgetName%%("rootWidget"),
 				rowDomElement = parentGrid.rowAt(0),
-				accessibility = $(".selector").%%WidgetName%%("collapsed", rowDomElement); 
+				accessibility = $(".selector").%%WidgetName%%("collapsed", rowDomElement);
 				```
 			*/
 			var $e = element.length !== undefined ? element : $(element);

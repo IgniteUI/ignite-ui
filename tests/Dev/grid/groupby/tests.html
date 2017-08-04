@@ -1,11 +1,11 @@
 <!DOCTYPE html PUBLIC "//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-	<link type="text/css" href="../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
-	<script type="text/javascript" src="../../../bower_components/jquery/dist/jquery.js"></script>
-	<script type="text/javascript" src="../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
-	<script type="text/javascript" src="../../../bower_components/jquery-ui/jquery-ui.js"></script>
-	<script type="text/javascript" src="../../../bower_components/qunit/qunit/qunit.js"></script>
+	<link type="text/css" href="../../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<script type="text/javascript" src="../../../../bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/qunit/qunit/qunit.js"></script>
 
 	<script type="text/javascript" src="DB.js"></script>
 
@@ -14,29 +14,24 @@
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.tree.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
-	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
-	<!--<script type="text/javascript" src="../../qunit/jquery.js"></script>
-	<script type="text/javascript" src="../../qunit/jquery.tmpl.js"></script>
-	<script type="text/javascript" src="../../qunit/jquery-ui.js"></script>-->
-
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.tree-en.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
-
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.tree-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 
 	<!--JS Debug-->
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
-	<!--<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>-->
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widgets.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.notifier.js"></script>
@@ -63,7 +58,7 @@
 	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>-->
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
 
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.tree.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.tree.js"></script>
 
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
 
@@ -229,6 +224,40 @@
 			testGroupedRow($trs.eq(1), true);
 			ok($trs.length === 199,
 				"Test GroupBy expansion states after dataBind() is called");
+		});
+		/* Test bug 239804: Autosizing is not working when there is an intially grouped column*/
+		test("Test autosizing column with initially grouped column", function () {
+			var $grid, $tr, tdIdWidth, tdUnitsInStockWidth;
+			createGrid({
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "*" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "string", width: "*" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool" }
+				],
+				features: [
+					{
+						name: "GroupBy",
+						columnSettings: [
+							{
+								columnKey: "ProductID",
+								isGroupBy: true,
+								groupLabelFormatter: function (val) {
+									return val + " --";
+								}
+							}
+						]
+					}
+				]
+			});
+			$grid = $("#grid");
+			$tr = $grid.find(">tbody>tr:not([data-grouprow])").first();
+			tdIdWidth = $tr.find(">td[aria-describedby='grid_ProductID']").outerWidth();
+			tdUnitsInStockWidth = $tr.find(">td[aria-describedby='grid_UnitsInStock']").outerWidth();
+			ok(tdIdWidth >= 25 && tdIdWidth <= 35, "Test width of <td> for column ProductID - it should be between 25 and 30px");
+			ok(tdUnitsInStockWidth >= 135 && tdUnitsInStockWidth <= 145, "Test width of <td> for column UnitsInStock - it should be between 135 and 140px");
 		});
 		test("Test regroup columns from group by area", function () {
 			var $li0, $li1, dim, top, $trs, diff, $lItems,
@@ -2943,8 +2972,8 @@
 				equal(parseInt(icon.css("margin-left")), parseInt(summaryRow.attr("data-glevel")) * 30, "Verify icon is properly positioned.");
 			}
 			var summaryContent = summaryRows.first().find("td[aria-describedby='grid_Price']");
-			equal(summaryContent.find("p").length, 5, "There should be 5 summaries.");
-			equal($(summaryContent.find("p")[0]).css("white-space"), "normal", "Text should wrap if neccessary.");
+			equal(summaryContent.find("div").length, 5, "There should be 5 summaries.");
+			equal($(summaryContent.find("div")[0]).css("white-space"), "normal", "Text should wrap if neccessary.");
 
 
 			var grRowID = groupRows.first().attr("data-id");
@@ -3091,7 +3120,7 @@
 						equal($(tds[j]).html(), "", "Summary cell for other columns should be empty.");
 					} else {
 						ok($(tds[j]).html() !== "", "Summary cell for ExisitingCustomer columns should not be empty.");
-						equal($(tds[j]).find("p").length, 1, "Summary cell should contain 1 summary.");
+						equal($(tds[j]).find("div").length, 1, "Summary cell should contain 1 summary.");
 					}
 				}
 			}
@@ -3190,10 +3219,10 @@
 				for (var j = 0; j < tds.length; j++) {
 					if ($(tds[j]).attr("aria-describedby") === "grid_Price") {
 						ok($(tds[j]).html() !== "", "Summary cell for ExisitingCustomer columns should not be empty.");
-						equal($(tds[j]).find("p").length, 5, "Summary cell should contain 5 summaries.");
+						equal($(tds[j]).find("div").length, 5, "Summary cell should contain 5 summaries.");
 					} else if ($(tds[j]).attr("aria-describedby") === "grid_OrderDate") {
 						ok($(tds[j]).html() !== "", "Summary cell for ExisitingCustomer columns should not be empty.");
-						equal($(tds[j]).find("p").length, 1, "Summary cell should contain 1 summary.");
+						equal($(tds[j]).find("div").length, 1, "Summary cell should contain 1 summary.");
 					} else {
 						ok($(tds[j]).html() === "", "Summary cell for other columns should be empty.");
 					}
@@ -3250,12 +3279,12 @@
 			var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
 			equal(summaryRows.length, 2, "There shold be 2 summary rows.");
 			var cell = $(summaryRows[0]).find("td[aria-describedBy='grid_Price']");
-			equal(cell.find("p").length, 6, "There should be 6 summaries for Price column.");
-			equal(cell.find("p").last().html(), "Over 100,000$: 182", "Custom summary text and value should be correct.");
+			equal(cell.find("div").length, 6, "There should be 6 summaries for Price column.");
+			equal(cell.find("div").last().html(), "Over 100,000$: 182", "Custom summary text and value should be correct.");
 
 			cell = $(summaryRows[1]).find("td[aria-describedBy='grid_Price']");
-			equal(cell.find("p").length, 6, "There should be 6 summaries for Price column.");
-			equal(cell.find("p").last().html(), "Over 100,000$: 197", "Custom summary text and value should be correct.");
+			equal(cell.find("div").length, 6, "There should be 6 summaries for Price column.");
+			equal(cell.find("div").last().html(), "Over 100,000$: 197", "Custom summary text and value should be correct.");
 			
 			$.ig.util.defaultSummaryMethods.pop();
 			$grid.remove();
@@ -3301,8 +3330,8 @@
 				var tds = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)");
 				for (var j = 0; j < tds.length; j++) {
 					ok($(tds[j]).html() !== "", "Summary cells should not be empty.");
-					equal($(tds[j]).find("p").length, 1, "There should be 1 summary.");
-					equal($(tds[j]).find("p").first().html(), "Custom text: Custom Value");
+					equal($(tds[j]).find("div").length, 1, "There should be 1 summary.");
+					equal($(tds[j]).find("div").first().html(), "Custom text: Custom Value");
 				}
 			}
 			$grid.remove();
@@ -3351,7 +3380,7 @@
 				var tds = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)");
 				for (var j = 0; j < tds.length; j++) {
 					ok($(tds[j]).html() !== "", "Summary cells should not be empty.");
-					ok($(tds[j]).find("p").first().html().indexOf("Total: ") !== -1, "Summary should contain the updated label.");
+					ok($(tds[j]).find("div").first().html().indexOf("Total: ") !== -1, "Summary should contain the updated label.");
 				}
 			}
 			$.ig.util.defaultSummaryMethods[0].label = "Count = ";
@@ -3398,8 +3427,8 @@
 
 			var cell = $(summaryRows[0]).find("td[aria-describedBy='grid_OrderDate']");
 			//verify summary value uses the defaylt regional date pattern
-			equal(cell.find("p:eq(1)").html(), "Min = 24/01/2015", "Verify format is applied for min value.");
-			equal(cell.find("p:eq(2)").html(), "Max = 22/01/2017", "Verify format is applied for max value.");
+			equal(cell.find("div:eq(1)").html(), "Min = 24/01/2015", "Verify format is applied for min value.");
+			equal(cell.find("div:eq(2)").html(), "Max = 22/01/2017", "Verify format is applied for max value.");
 			$grid.remove();
 			$.ig.regional.defaults.datePattern = defaultDatePattern;
 		});
