@@ -6181,11 +6181,11 @@
 						if (grid._scrollTimoutId) {
 							clearTimeout(grid._scrollTimoutId);
 						}
-						grid._scrollTimoutId = setTimeout(function () {
+						//grid._scrollTimoutId = setTimeout(function () {
 							grid._onVirtualVerticalScroll(event);
 							/* bugs #70681  and bug #72116 */
 							grid._virtualScrollMouseDown = false;
-						}, 0);
+						//}, 0);
 					},
 					mousedown: function () {
 						// this is necessary because of one special case. When we scroll just once, we want to move by 1 row always (in chrome and FF)
@@ -10467,6 +10467,7 @@
 				return;
 			}
 			for (i = 0; i < columns.length; i++) {
+				col = columns[ i ].column;
 				cell = $firstRowCells
 					.filter("[aria-describedby='" + id + "_" + col.key + "']")
 					.first()[ 0 ];
@@ -10475,7 +10476,7 @@
 				}
 				clientRect = cell.getBoundingClientRect();
 				w = clientRect.width;
-				/* in IE(probably in FF) the width could be returned in floating pixels - we need to get ceil value */
+				/* in IE(probably in FF) the width could be returned in floating pixels - we should get ceil value */
 				/* M.H. 17 June 2015 Fix for bug 201177: Auto sizing of the columns is not working in IE8. */
 				/* In IE8 or in IE8 mode clientRect object hasn't properties for width and height */
 				if (w !== undefined) {
@@ -10483,9 +10484,6 @@
 				} else {
 					col.width = Math.ceil(clientRect.right - clientRect.left);
 				}
-				/*if (isNaN(col.width)) {
-					col.width = $(cell).outerWidth();
-				} */
 				col._oWidth = "*";
 			}
 			$measureDiv.remove();
