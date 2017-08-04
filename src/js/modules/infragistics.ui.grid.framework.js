@@ -10686,7 +10686,7 @@
 			});
 		},
 		_renderVirtualRecordsFixedInternal: function (isFixed) {
-			var i, j, row, c, headerText, vheaderNode, trs,
+			var i, j, row, c, headerText, vheaderNode, trs, k, htmlRow, indexCell = -1,
 				iRow, tr, ds = this.dataSource, data = this._getDataView(), key = this.options.primaryKey,
 				vd = this._getVirtualDom(isFixed), col,
 				delimiter = "__delimiter__",
@@ -10721,6 +10721,9 @@
 			throws an error when Tabbing goes outside of the loaded chunk */
 			if (!noVirtualDom || (noVirtualDom && this._startRowIndex > 0)) {
 				if (this._virtualColumnCount) {
+					if (vd && vd[ 0 ]) {
+						indexCell = $(vd[ 0 ].row).children("th,td[data-skip]").length;
+					}
 					for (i = 0; i < this._virtualRowCount &&
 						i < this._totalRowCount &&
 						this._startRowIndex + i < data.length; i++) {
@@ -10734,11 +10737,19 @@
 						/* fix for data-id */
 						iRow = this._startRowIndex + i;
 						tr = vd[ i ].row;
-						tr.innerHTML = row
+						htmlRow = "";
+						// fix issues with row selectors and data skip columns
+						if (indexCell > 0) {
+							for (k = 0; k < indexCell; k++) {
+								htmlRow += tr.cells[k].outerHTML;
+							}
+						}
+						htmlRow += row
 										.split(delimiter)
 										.slice(1, -1)
 										.slice(this._startColIndex, this._startColIndex + this._virtualColumnCount)
 										.join("");
+						tr.innerHTML = htmlRow;
 						/* H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"*/
 						tr.className = (this.options.alternateRowStyles && (iRow % 2) ?
 							"ui-iggrid-virtualrow ui-ig-altrecord" : "ui-iggrid-virtualrow");
