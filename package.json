@@ -4,7 +4,7 @@
     "npm": "^5.3.0"
   },
   "scripts": {
-    "preinstall": "npm install -g bower",
+    "preinstall": "node --version && npm --version && npm install -g bower",
     "postinstall": "npm install -g grunt-cli && bower install"
   },
   "devDependencies": {
