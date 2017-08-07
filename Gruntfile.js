@@ -209,7 +209,7 @@ module.exports = function (grunt) {
 					},
 					encoding: 'utf8',
 					body: function () {
-						return JSON.stringify(grunt.file.readJSON('./jshint/report.json'));
+						return JSON.stringify(grunt.file.readJSON('jshint/report.json'));
 					},
 					callback: function (err, response, body) {
 						if (err) {
@@ -217,7 +217,7 @@ module.exports = function (grunt) {
 						}
 					}
 				},
-				dest: './jshint/apiJshintResponse.json'
+				dest: 'jshint/apiJshintResponse.json'
 			},
 			qunit: {
 				options: {
@@ -229,7 +229,7 @@ module.exports = function (grunt) {
 					},
 					encoding: 'utf8',
 					body: function () {
-						return JSON.stringify(grunt.file.readJSON('./tests/qunitReport.json'));
+						return JSON.stringify(grunt.file.readJSON('tests/qunitReport.json'));
 					},
 					callback: function (err, response, body) {
 						if (err) {
@@ -237,7 +237,7 @@ module.exports = function (grunt) {
 						}
 					}
 				},
-				dest: './tests/apiQunitResponse.json'
+				dest: 'tests/apiQunitResponse.json'
 			},
 			coverage: {
 				options: {
@@ -252,7 +252,7 @@ module.exports = function (grunt) {
 						var coverageReport, transformedReport, CodeCoverageRunDetail, name, fileName, fileResults,
 							date = new Date();
 
-						coverageReport = grunt.file.readJSON('./tests/coverageReportJSON/coverage-summary.json');
+						coverageReport = grunt.file.readJSON('tests/coverageReportJSON/coverage-summary.json');
 						transformedReport = {
 							"RunOn": date,
 							"CodeCoverageRunDetails": []
@@ -279,7 +279,7 @@ module.exports = function (grunt) {
 						}
 					}
 				},
-				dest: './tests/apiCoverageResponse.json'
+				dest: 'tests/apiCoverageResponse.json'
 			}
 		},
 		clean: {
