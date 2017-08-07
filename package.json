@@ -1,5 +1,9 @@
 {
   "name": "ignite-ui",
+  "version": "17.2.0",
+  "repository": {
+	  "url": "http://tfs3.infragistics.local:8080/tfs/Engineering/NetAdvantage/_git/ignite-ui"
+  },
   "dependencies": {
     "npm": "^5.3.0"
   },
