@@ -1896,11 +1896,11 @@
 				modalDialogWidth: o.columnChooserWidth,
 				modalDialogHeight: o.columnChooserHeight,
 				locale: {
-					modalDialogCaptionText: this._getLocaleValue("columnChooserCaptionText"),
+					modalDialogCaptionText: this._getLocaleValue("columnChooserCaptionLabel"),
 					buttonApplyText: this._getLocaleValue("columnChooserButtonApplyText"),
 					buttonCancelText: this._getLocaleValue("columnChooserButtonCancelText")
 				},
-				containment: containment,
+				containment: containment, 
 				/* M.H. 8 May 2012 Fix for bug #110344 */
 				gridContainer: this.grid.container(),
 				renderFooterButtons: !o.columnChooserHideOnClick,
