@@ -34,7 +34,7 @@
 		        editAppointmentDialogTitle: "予定の編集",
 		        appointmentDialogSubjectLabel: "件名",
 		        appointmentDialogLocationLabel: "場所",
-		        appointmentDialogjaomLabel: "開始: ",
+		        appointmentDialogFromLabel: "開始: ",
 		        appointmentDialogToLabel: "終了:",
 		        appointmentDialogDescriptionLabel: "説明",
 		        appointmentDialogCreateButtonLabel: "作成",
