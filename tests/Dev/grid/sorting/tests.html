@@ -651,6 +651,24 @@
 				equal(ds.length, gridColumns.length, "Length of array of datasource sorting expressions should be " + gridColumns.length);
 			});
 
+			test(testId_17, function () {
+				var headerCustomerIDCol, firstCellCustomerIdCol;
+
+				$('#grid1').igGridSorting('openMultipleSortingDialog');
+
+				if ($("#grid1_CustomerID_multiplesorting_unsorted_li").length == 1) {
+					$("#grid1_CustomerID_multiplesorting_unsorted_li").click();
+				} else {
+					$("#grid1_CustomerID_multiplesorting_sorted_li").click();
+				}
+				$("#grid1_multiplesorting_modalDialog_footer_buttonok").click();
+				headerCustomerIDCol = $("#grid1_CustomerID");
+				firstCellCustomerIdCol = $("#grid1 tr:eq(1) td:first");
+				ok(headerCustomerIDCol.hasClass("ui-iggrid-colheaderdesc") || headerCustomerIDCol.hasClass("ui-iggrid-colheaderasc"));
+				ok(firstCellCustomerIdCol.hasClass("ui-state-highlight"));
+				ok(firstCellCustomerIdCol.hasClass("ui-iggrid-colasc") || firstCellCustomerIdCol.hasClass("ui-iggrid-coldesc"));
+			});
+
 			test('Test clear all button', function () {
 				var i;
 				$('#grid1').igGridSorting('openMultipleSortingDialog');
