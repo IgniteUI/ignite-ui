@@ -26,42 +26,20 @@ module.exports = function (grunt) {
 		jshint: {
 			all: grunt.file.readJSON('config/all/jshint.json').config,
 			options: {
-				node: true,
-				browser: true,
-				esnext: true,
-				bitwise: true,
-				camelcase: true,
-				curly: true,
-				eqeqeq: true,
-				immed: true,
-				indent: 4,
-				latedef: true,
-				newcap: true,
-				noarg: true,
-				regexp: true,
-				undef: true,
-				unused: true,
-				trailing: true,
-				smarttabs: true,
-				jquery: true,
-				laxbreak: true,
-				// loopfunc: true,
-				// quotmark: "double",
-				globals: {},
+				jshintrc: true,
+				ignores: grunt.file.readJSON('build/config/all/jshintIgnore.json').config,
 				reporter: "ReporterJSHint.js",
-				reporterOutput: "jshint/report.html",
-				predef: [ "jQuery", "define", "window", "document", "setTimeout" ]
-			},
-			changed: {}
+				reporterOutput: "jshint/report.html"
+			}
 		},
-		jscs:
-		{
+		jscs: {
 			src: grunt.file.readJSON('config/all/jshint.json').config,
 			options: {
 				config: ".jscsrc",
+				maxErrors: null,
 				reporter: "ReporterJSCS.js",
 				reporterOutput: "jscs/report.html",
-				maxErrors: null
+				excludeFiles: grunt.file.readJSON('build/config/all/jshintIgnore.json').config
 			}
 		},
 		qunit: {
@@ -443,7 +421,7 @@ module.exports = function (grunt) {
 		}
 	});
 	grunt.task.registerTask("test", "A sample task to run dev tests and coverage for a single control or for all of them.", function(control) {
-		var controlFeature, matches, path = "";
+		var i, matches, path = "";
 		grunt.task.run("clean:tests");
 		if(!!control) {
 			matches = control.split("-");
