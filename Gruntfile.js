@@ -27,7 +27,7 @@ module.exports = function (grunt) {
 			all: grunt.file.readJSON('config/all/jshint.json').config,
 			options: {
 				jshintrc: true,
-				ignores: grunt.file.readJSON('build/config/all/jshintIgnore.json').config,
+				ignores: grunt.file.readJSON('config/all/jshintIgnore.json').config,
 				reporter: "ReporterJSHint.js",
 				reporterOutput: "jshint/report.html"
 			}
@@ -39,7 +39,7 @@ module.exports = function (grunt) {
 				maxErrors: null,
 				reporter: "ReporterJSCS.js",
 				reporterOutput: "jscs/report.html",
-				excludeFiles: grunt.file.readJSON('build/config/all/jshintIgnore.json').config
+				excludeFiles: grunt.file.readJSON('config/all/jshintIgnore.json').config
 			}
 		},
 		qunit: {
