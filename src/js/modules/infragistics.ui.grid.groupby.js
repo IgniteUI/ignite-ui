@@ -1911,6 +1911,7 @@
 		/* change regional */
 		_changeRegional: function () {
 			var html;
+
 			// TO DO: re-render ONLY grouby and group-by summary records
 			if (this.options.groupedColumns.length > 0) {
 				html = this._generateGroupByRowsMarkup(this._getDataView(),
@@ -3223,8 +3224,8 @@
 			/* modalDialog[ this.options.dialogWidget ]("openModalDialog"); */
 			text = text.replace("{0}", "<a href='#' id='" + this.grid.id() +
 				"_link_selectcolumns' title='" + linkTextCaption +
-				"' data-localeid='emptyGroupByAreaContentSelectColumns' data-localeattr='title'>"
-				+ linkText + "</a>");
+				"' data-localeid='emptyGroupByAreaContentSelectColumns' data-localeattr='title'>" +
+				linkText + "</a>");
 			$area.html(text);
 			$a = this.grid.container().find("#" + this.grid.id() + "_link_selectcolumns");
 			$a.bind({

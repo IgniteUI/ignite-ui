@@ -330,7 +330,7 @@
 		_unregisterWidget: $.noop,
 		/* //change locale */
 		_setOption: function (key, value) {
-			switch(key) {
+			switch (key) {
 				case "locale":
 				case "language":
 				case "regional":

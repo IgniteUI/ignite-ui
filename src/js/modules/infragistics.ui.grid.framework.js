@@ -2168,6 +2168,7 @@
 		_setOptionsForFeatures: function (options) {
 			// options hash
 			var i, f, features = this.options.features, featureInstance, fc;
+
 			// change language for features
 			for (i = 0; i < features.length; i++) {
 				f = this.options.features[ i ];
@@ -2178,6 +2179,7 @@
 					}
 				}
 			}
+
 			// change language for feature chooser
 			fc = this.element.data("igGridFeatureChooser");
 			if (fc) {
@@ -11960,6 +11962,7 @@
 			type = (type === "date" || type === "number") ? type : "";
 			if (format || ((auto === true || auto === "dateandnumber") && type) || (auto && auto === type)) {
 				col.formatted = true;
+
 				// K.D. August 21st, 2012 Bug #119317 The checkBox is not rendered when column template is used in the grid.
 				// L.A. 17 October 2012 - Fixing bug #123215 The group rows of a grouped checkbox column are too large
 				return $.ig.formatter(
