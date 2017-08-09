@@ -41,7 +41,6 @@
 				errorHtml += "<table border=1 cellpadding=5 cellspacing=0 style='background-color:#FFEDF1; font-family:Verdana; font-size:11pt; border-width:1px; border: 1px solid black;width:600px;'>";
 				errorHtml += "<tr style='background-color:#E8FFCF;'><th>Line Number</th><th>Error Code</th><th>Error Reason</th></tr>";
 				for(iError = 0; iError < file.errors.length; iError++ ) {
-					console.log(error.line + " " + error.code + " " + error.reason);
 					error = file.errors[iError];
 					errorLine = (error && error.line) ? error.line.toString() : "";
 					errorCode = (error && error.code) ? error.code.toString() : "";
