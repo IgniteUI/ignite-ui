@@ -2208,7 +2208,7 @@
 				if (!endIndex) {
 					return [];
 				}
-				dataView = dataView.slice(this._startRowIndex, endIndex + 1)
+				dataView = dataView.slice(this._startRowIndex, endIndex + 1);
 			}
 			dataView = dataView.filter(function (record) {
 				return !record.__gbRecord && !record.__gbSummaryRecord;
@@ -2229,7 +2229,7 @@
 			});
 		},
 		_changeLanguage: function (language) {
-			this.options["language"] = language;
+			this.options.language = language;
 			this._setOptionsForFeatures({
 				"language": language
 			});
@@ -9060,7 +9060,7 @@
 			/* M.H. 27 Aug 2012 Fix for bug #119756 */
 			var column = this.columnByKey(key),
 				grid = this,
-				$table, hasTemplate, $tds;
+				$table, hasTemplate, $tds, temp;
 			/* M.H. 5 Sep 2012 Fix for bug #120516 */
 			if (!column || !this._columnVisible(column)) {
 				return;

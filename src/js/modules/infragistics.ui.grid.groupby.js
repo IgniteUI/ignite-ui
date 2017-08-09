@@ -3120,7 +3120,6 @@
 				return;
 			}
 			var self = this,
-				o = this.options,
 				resetButtonId = self.grid.id() + "_groupbydialog_reset_button",
 				modalDialog = this._getModalDialog(),
 				$captionButtonContainer,
