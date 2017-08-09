@@ -362,6 +362,7 @@
 				curCell,		// the cell from the current pass
 				prvCellTxt,		// the text of the prvCell
 				curCellTxt,		// the text of the curCell
+				nextRow,		// the next row element based on curCell
 				first = true,	// marks the firt pass
 				str = false,	// marks group being constructed through passes
 				hasFixedCols = this.grid.hasFixedColumns(), // check whether there are fixed columns
@@ -386,9 +387,11 @@
 				curCell = cells.eq(i);
 				prvCellTxt = this._getComparableCellText(prvCell);
 				curCellTxt = this._getComparableCellText(curCell);
+				nextRow = prvCell.parent().next();
 				if (prvCellTxt === curCellTxt &&
 					prvCellTxt !== cval &&
-					!curCell.attr("gbsummarycell")) {
+					!nextRow.attr("data-summaryrow") &&
+					!nextRow.attr("data-grouprow")) {
 					/* a new merged group is being created */
 					if (str === false) {
 						args = this._getEventArgsForCell(prvCell);
