@@ -1,41 +1,42 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
-	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
-    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
-    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
-	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
-	
-	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<link type="text/css" href="../../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script> 
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.cellmerging.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
-	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
+	<script type="text/javascript" src="../../../../bower_components/qunit/qunit/qunit.js"></script>
+
 	<style>
 		body {
 			font-size: 0.75em;
@@ -993,6 +994,65 @@
 					$("#testContent").empty();
 					start();
 				}, 100);
+			});
+			
+			test("Cell merging physical rendering test with group by taking into account group rows", function () {
+				var cells, rows, i;
+				namedDataBig[177].UnitPrice = "$ 500";
+				$("<div id='grid3'></div>").appendTo($("#testContent")).igGrid({
+					width: 600,
+					height: 400,
+					defaultColumnWidth: 140,
+					dataSource: namedDataBig,
+					autoGenerateColumns: false,
+					primaryKey: "ProductID",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 100},
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: 150},
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: 150},
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: 150 }
+					],
+					features: [
+						{
+							name: "CellMerging",
+							mergeOn: "always",
+							mergeType: "physical"
+						},
+						{
+							name: "GroupBy",
+							columnSettings: [
+								{
+									columnKey: "UnitsInStock",
+									isGroupBy: true								
+								}
+							]
+						}
+					],
+				});
+				
+				rows = $("#grid3 tbody tr[role='row'],[data-grouprow]");
+				cells = $("#grid3 tr td[aria-describedby='grid3_table_UnitPrice']");
+				
+				/* Row with index 20 should be a group row */
+				equal(rows.eq(21).attr("data-grouprow"), "true", "Row with index 21 should be group row");
+				
+				/*	Check that only the first cell of a group has rowspan and it is correct right after the group row*/
+				ok(startOfMergeGroupCell(rows.eq(22).children().eq(2), 20), "Cell for UnitsInStock with row-id=" + rows.eq(22).attr("data-id") + " should be merged and have rowspan 20");
+				ok(startOfMergeGroupCell(rows.eq(22).children().eq(3), 20), "Cell for ProductDescription with row-id=" + rows.eq(22).attr("data-id") + " should be merged and have rowspan 20");
+				ok(startOfMergeGroupCell(rows.eq(22).children().eq(4), 20), "Cell for UnitPrice with row-id=" + rows.eq(22).attr("data-id") + " should be merged and have rowspan 20");
+				
+				/*	Check cells inside the merge group. They have to be not visible and don't have rowspan */
+				for (i = 23; i < 42; i++) {
+					ok(inMergeGroupCell(rows.eq(i).children().eq(4)), "Cell for UnitPrice with row-id=" + rows.eq(i).attr("data-id") + " should be merged");	
+				}
+				
+				equal(rows.eq(42).attr("data-grouprow"), "true", "Row with index 42 should be group row");
+				
+				ok(startOfMergeGroupCell(rows.eq(43).children().eq(2), 20), "Cell for UnitsInStock with row-id=" + rows.eq(43).attr("data-id") + " should be merged and have rowspan 20");
+				ok(startOfMergeGroupCell(rows.eq(43).children().eq(3), 20), "Cell for ProductDescription with row-id=" + rows.eq(43).attr("data-id") + " should be merged and have rowspan 20");
+				ok(startOfMergeGroupCell(rows.eq(43).children().eq(4), 20), "Cell for UnitPrice with row-id=" + rows.eq(43).attr("data-id") + " should be merged and have rowspan 20");
+					
+				//$("#testContent").empty();
 			});
 		});
 	</script>
