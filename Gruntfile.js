@@ -491,7 +491,7 @@ module.exports = function (grunt) {
 	        	grunt.task.run("hint:" + control, "cs:" + control, "test:" + control);
 	        }
 	    } else {
-	    	grunt.task.run("hint", "http:hint", "cs", "test", "http:qunit", "http:coverage", "sendmail");
+	    	grunt.task.run("hint", "cs", "test", "sendmail");
 		}
 	});
 	grunt.task.registerTask("build", "Combine output files and prepare output", function() {
