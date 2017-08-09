@@ -562,6 +562,81 @@
 					grid.igGrid("destroy").remove();
 				}, 500);
 			});
+						
+			//bug 238498
+			test("Test that if there are columnsSettings with currentSortDirection set to null the Reset button in the sorting dialog behaves as expected.", function () {
+				var grid = $("<table id='currSortDir'></table>").appendTo("body");
+				grid.igGrid({
+					autoGenerateColumns: true,
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "100px",
+					features: [
+						{
+							name: "Sorting",
+							mode: "multi",
+								columnSettings : [{
+									columnKey: "ProductID",
+									currentSortDirection: null
+								},
+								{
+									columnKey: "ProductGroup",
+									currentSortDirection: undefined
+								},
+								{
+									columnKey: "Name",
+									currentSortDirection: "asc"
+								}
+								]
+						},
+						{name: "Hiding"}
+					],
+					dataSource: [
+						{ "ProductID": 1, "ProductGroup": "9001", "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+						{ "ProductID": 2, "ProductGroup": "9001", "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+						{ "ProductID": 3, "ProductGroup": "8010", "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" }
+					]
+				});
+				grid.igGridSorting("openMultipleSortingDialog");
+				stop();
+				setTimeout(function () {
+					start();
+					var dialog = $("#currSortDir_multiplesorting_modalDialog"), btn = dialog.find("#currSortDir_sorting_modalDialog_reset_button");
+					//verify Reset button is not rendered.
+					ok(btn.length === 0 , "Reset button should not be rendered.");
+
+					//sort column
+					$("#currSortDir_ProductID_multiplesorting_unsorted_li").click();
+
+					//verify Reset button is rendered.
+					btn = dialog.find("#currSortDir_sorting_modalDialog_reset_button");
+					ok(btn.length === 1 , "Reset button should be rendered.");
+
+					//verify clicking the reset button reverts to the original state of the grid - only Name column should be sorted.
+					btn.click();
+
+					
+					ok($("#currSortDir_ProductID_multiplesorting_unsorted_li").length === 1, "ProductID should be unsorted.");
+					ok($("#currSortDir_Name_multiplesorting_sorted_li").length === 1, "Name should be sorted.");
+
+					//sort column again and click Apply
+					$("#currSortDir_ProductID_multiplesorting_unsorted_li").click();
+					$("#currSortDir_multiplesorting_modalDialog_footer_buttonok").click();
+
+					stop();
+					grid.igGridSorting("openMultipleSortingDialog");
+					setTimeout(function () {
+						start();
+						btn = dialog.find("#currSortDir_sorting_modalDialog_reset_button");
+						//verify that when the dialog is opened again the Reset button is rendered and clicking it reverts to the original state of the grid - only Name column should be sorted.
+						ok(btn.length === 1 , "Reset button should be rendered.");
+						btn.click();
+						ok($("#currSortDir_ProductID_multiplesorting_unsorted_li").length === 1, "ProductID should be unsorted.");
+						ok($("#currSortDir_Name_multiplesorting_sorted_li").length === 1, "Name should be sorted.");
+					}, 500);
+				}, 500);
+			});
+
 
 			/************** Touch Support test ***************/
 			module("igGridSorting - Touch Support", {
