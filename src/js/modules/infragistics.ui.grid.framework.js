@@ -10738,10 +10738,11 @@
 						iRow = this._startRowIndex + i;
 						tr = vd[ i ].row;
 						htmlRow = "";
+
 						// fix issues with row selectors and data skip columns
 						if (indexCell > 0) {
 							for (k = 0; k < indexCell; k++) {
-								htmlRow += tr.cells[k].outerHTML;
+								htmlRow += tr.cells[ k ].outerHTML;
 							}
 						}
 						htmlRow += row

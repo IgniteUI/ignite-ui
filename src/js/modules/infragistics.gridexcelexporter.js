@@ -973,9 +973,11 @@
 
 								xlRow = this._worksheet.rows(this._xlRowIndex);
 								xlRow.outlineLevel(indent);
+								/*jscs:disable*/
 								rowId = childGrid.length > 0 && childGrid.data().igGrid.options.primaryKey ?
 									dataRowObj[ i ][ childGrid.data().igGrid.options.primaryKey ] :
 									dataRowObj[ i ].ig_pk;
+								/*jscs:enable*/
 								if (!(rowId)) {
 								    rowId = i;
 								}
