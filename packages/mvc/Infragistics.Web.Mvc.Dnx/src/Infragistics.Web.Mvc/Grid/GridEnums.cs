@@ -141,30 +141,30 @@ namespace Infragistics.Web.Mvc
 	}
 	#endregion
 
-	#region GridEditMode
-	/// <summary>
-	/// Edit mode of grid
-	/// </summary>
-	public enum GridEditMode
-	{
-		/// <summary>
-		/// row editing is used
-		/// </summary>
-		Row,
-		/// <summary>
-		/// cell editing is used
-		/// </summary>
-		Cell,
-		/// <summary>
-		/// no editing
-		/// </summary>
-		RowEditTemplate,
-		/// <summary>
-		/// no editing
-		/// </summary>
-		None
-	}
-	#endregion
+    #region GridEditMode
+    /// <summary>
+    /// Edit mode of grid
+    /// </summary>
+    public enum GridEditMode
+    {
+        /// <summary>
+        /// Editors for all cells in a row are displayed
+        /// </summary>
+        Row,
+        /// <summary>
+        /// An editor is displayed only for the clicked cell
+        /// </summary>
+        Cell,
+        /// <summary>
+        /// Editing is done through a customizable dialog
+        /// </summary>
+        Dialog,
+        /// <summary>
+        /// No editing is allowed
+        /// </summary>
+        None
+    }
+    #endregion
 
 	#region GridStartEditTriggers
 	/// <summary>
