@@ -251,6 +251,17 @@ namespace Infragistics.Web.Mvc
         }
 
         /// <summary>
+        /// Gets/Sets whether the onscreen keyboard (if available on device) should be shown when the dropdown button is clicked/tapped. This option prevents initial focus or removes it when the drop button is clicked/tapped.
+        /// Note: The option does not perform device detection so its behavior is always active if enabled.
+        /// Note: When drop down is opened the only way to close it will be using the drop down button (this is not valid for the DatePicker).
+        /// </summary>
+        public bool SuppressKeyboard
+        {
+            get { return this.GetValue<bool>("suppressKeyboard"); }
+            set { this.SetValue<bool>("suppressKeyboard", value); }
+        }
+
+        /// <summary>
         /// The name of the widget this model will instantiate.
         /// </summary>
         public override string WidgetName
