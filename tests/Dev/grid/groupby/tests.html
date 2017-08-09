@@ -3953,6 +3953,47 @@
 
 		});
 
+        //Test for bug 240465 GroupBy Summaries doesn't work when autoGenerateColumns: true
+        test("Group Summaries - autoGenerateColumns set to true renders summaries.", function () {
+            var id = "grid";
+            $grid = $('<table id="' + id + '"></table>').appendTo(document.body);
+            $grid.igGrid({
+                width: '1200px',
+                height: "700px",
+                primaryKey: "InvoiceNumber",
+                autoGenerateColumns: true,
+                autofitLastColumn: false,
+                dataSource: carSalesDB,
+                autoCommit: true,
+                features: [{
+                    name: "GroupBy",
+                    initialExpand: true,
+                    groupSummaries: false,
+                    columnSettings: [
+                        {
+                            columnKey: "ExisitingCustomer",
+                            isGroupBy: true,
+                            groupSummaries: true
+                        }
+                    ]
+                }]
+            });
+
+            var summaryRows = $grid.find("tbody > tr.ui-iggrid-summaryrow");
+            equal(summaryRows.length, 2, "There should be 2 summary rows.");
+            for (var i = 0; i < summaryRows.length; i++) {
+                var tds = $(summaryRows[i]).find("td:not(.ui-iggrid-summaryiconcolumn)");
+                for (var j = 0; j < tds.length; j++) {
+                    if ($(tds[j]).attr("aria-describedby") !== "grid_ExisitingCustomer") {
+                        equal($(tds[j]).html(), "", "Summary cell for other columns should be empty.");
+                    } else {
+                        ok($(tds[j]).html() !== "", "Summary cell for ExisitingCustomer columns should not be empty.");
+                        equal($(tds[j]).find("div").length, 1, "Summary cell should contain 1 summary.");
+                    }
+                }
+            }
+            $grid.remove();
+        });
 
 		/***** Test bug fixes  ******/
 		module("Test bug fixes", {
