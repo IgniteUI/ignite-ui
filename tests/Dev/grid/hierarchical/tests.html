@@ -130,8 +130,10 @@
 			expandCollapseAnimations: false,
 			expandColWidth: 50,
 			dataSourceType: "json",
-			expandTooltip: "expand me",
-			collapseTooltip: "collapse me",
+			locale: {
+				expandTooltip: "expand me",
+				collapseTooltip: "collapse me"
+			},
 			initialExpandDepth: 0,
 			pathSeparator: "//",
 			primaryKey: "CustomerID",
@@ -469,7 +471,7 @@
 				setTimeout(function () {
 					$nextTr = $tr.next();
 					// asserts start
-					$collapseTooltipString = $("#grid1").igHierarchicalGrid("option", "collapseTooltip");
+					$collapseTooltipString = $.ig.HierarchicalGrid.locale.collapseTooltip;
 					equal($tr.attr("state"), "e", "The grid current row with id=1 should be expanded.");
 					equal($tr.attr("aria-expanded"), "true", "The aria-expanded attribute on the tr is not correct");
 					equal($nextTr.attr("data-container"), "true", "The grid next sibling should be a child grid container."); 
@@ -484,7 +486,7 @@
 					setTimeout(function () {
 						
 						// asserts start
-						$expandTooltipString = $("#grid1").igHierarchicalGrid("option", "expandTooltip");
+						$expandTooltipString = $.ig.HierarchicalGrid.locale.expandTooltip;
 						equal($tr.attr("state"), "c", "The grid current row with id=1 should be collasped.");
 						equal($tr.attr("aria-expanded"), "false", "The aria-expanded attribute on the tr is not correct");
 						equal($nextTr.is(":visible"), false, "The child grid conainer positioned within the next sibling should not be visible.");
@@ -506,7 +508,7 @@
 				stop();
 				setTimeout(function () {
 					$nextTr = $tr.next();
-					$collapseTooltipString = $("#grid1").igHierarchicalGrid("option", "collapseTooltip");
+					$collapseTooltipString = $.ig.HierarchicalGrid.locale.collapseTooltip;
 					
 					equal($tr.attr("state"), "e", "The grid current row with id=1 should be expanded.");
 					equal($tr.attr("aria-expanded"), "true", "The aria-expanded attribute on the tr is not correct");
@@ -520,7 +522,7 @@
 				   $("#grid1").igHierarchicalGrid("toggle", $tr);
 					$("#grid1").igHierarchicalGrid("toggle", $tr);
 					setTimeout(function () {
-						$expandTooltipString = $("#grid1").igHierarchicalGrid("option", "expandTooltip");
+						$expandTooltipString = $.ig.HierarchicalGrid.locale.expandTooltip;
 						// asserts start
 					equal($tr.attr("state"), "c", "The grid current row with id=1 should be collasped.");
 					equal($tr.attr("aria-expanded"), "false", "The aria-expanded attribute on the tr is not correct");
@@ -581,7 +583,7 @@
 								equal(row.attr("data-id"), "1", "The correct row is given as second argument of the callback function.");
 								equal(hgrid.element.attr("id"), "grid1", "The hierarchical grid object is the first argument of the callback function.");
 
-								$expandTooltipString = $("#grid1").igHierarchicalGrid("option", "expandTooltip");
+								$expandTooltipString = $.ig.HierarchicalGrid.locale.expandTooltip;
 								equal($tr.attr("state"), "c", "The grid current row with id=1 should be collasped.");
 								equal($tr.attr("aria-expanded"), "false", "The aria-expanded attribute on the tr is not correct");
 								equal($nextTr.is(":visible"), false, "The child grid conainer positioned within the next sibling should not be visible.");
@@ -620,7 +622,7 @@
 								equal(row.attr("data-id"), "1", "The correct row is given as second argument of the callback function.");
 								equal(hgrid.element.attr("id"), "grid1", "The hierarchical grid object is the first argument of the callback function.");
 
-								$expandTooltipString = $("#grid1").igHierarchicalGrid("option", "expandTooltip");
+								$expandTooltipString = $.ig.HierarchicalGrid.locale.expandTooltip;
 								equal($tr.attr("state"), "c", "The grid current row with id=1 should be collasped.");
 								equal($tr.attr("aria-expanded"), "false", "The aria-expanded attribute on the tr is not correct");
 								equal($nextTr.is(":visible"), false, "The child grid conainer positioned within the next sibling should not be visible.");
@@ -1647,8 +1649,10 @@
 					expandCollapseAnimations: false,
 					expandColWidth: 50,
 					dataSourceType: "json",
-					expandTooltip: "expand me",
-					collapseTooltip: "collapse me",
+					locale: {
+						expandTooltip: "expand me",
+						collapseTooltip: "collapse me"
+					},
 					initialExpandDepth: 0,
 					pathSeparator: "//",
 					primaryKey: "CustomerID",
@@ -1701,8 +1705,10 @@
 					expandCollapseAnimations: false,
 					expandColWidth: 50,
 					dataSourceType: "json",
-					expandTooltip: "expand me",
-					collapseTooltip: "collapse me",
+					locale: {
+						expandTooltip: "expand me",
+						collapseTooltip: "collapse me"
+					},
 					initialExpandDepth: 0,
 					pathSeparator: "//",
 					primaryKey: "CustomerID",
