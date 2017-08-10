@@ -63,6 +63,7 @@
 			gridId = gridId || "grid";
 			return $("#" + gridId + "_container").find(".ui-iggrid-results");
 		}
+		$.mockjaxSettings.logging = 0;  // only critical error messages
 		$(function () {
 			module("GroupBy + Simple filtering", {
 				setup: function () {
