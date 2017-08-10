@@ -6148,26 +6148,17 @@
 			$(document).bind(this._documentEvents);
 			/* bind scroll event handlers */
 			if (this.options.virtualization === true || this.options.rowVirtualization === true) {
-				if ($.ig.util.isIE) {
-					funcOnScroll = function (event) {
+				this._scrollContainer().bind({
+					scroll: function (event) {
 						if (grid._scrollTimoutId) {
 							clearTimeout(grid._scrollTimoutId);
 						}
 						//grid._scrollTimoutId = setTimeout(function () {
-							grid._onVirtualVerticalScroll(event);
-							/* bugs #70681  and bug #72116 */
-							grid._virtualScrollMouseDown = false;
-						//}, 0);
-					};
-				} else {
-					funcOnScroll = function (event) {
 						grid._onVirtualVerticalScroll(event);
 						/* bugs #70681  and bug #72116 */
 						grid._virtualScrollMouseDown = false;
-					};
-				}
-				this._scrollContainer().bind({
-					scroll: funcOnScroll,
+						//}, 0);
+					},
 					mousedown: function () {
 						// this is necessary because of one special case. When we scroll just once, we want to move by 1 row always (in chrome and FF)
 						// but when we scroll continuously, we don"t want the scrollbar to jump (Refer to bugs #70681  and bug #72116
