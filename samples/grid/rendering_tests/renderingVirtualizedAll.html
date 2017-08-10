@@ -5,7 +5,7 @@
 	<script type="text/javascript" src="http://code.jquery.com/jquery-1.6.1.js"></script>
 	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.13/jquery-ui.js"></script>
 	
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/infragistics.loader.js"></script>
 	
 	<script type="text/javascript">
 	var adventureWorks, 
@@ -95,17 +95,17 @@
 		var s = "000000000" + num;
 		return s.substr(s.length-size);
 	}
-   	function CreateDataSource() {
-       var jsonDs = [];
-       for(var i = 0; i < 100; i++)
-       {
-            jsonDs[i] = {};
+ï¿½ï¿½ï¿½	function CreateDataSource() {
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½var jsonDs = [];
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½for(var i = 0; i < 100; i++)
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½{
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½jsonDs[i] = {};
 			for(var j = 0; j < 20; j++) {
-                jsonDs[i]["col" + pad(j, 3)] = i + "," + j;
-            }
-        }
-        return jsonDs;
-    }
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½jsonDs[i]["col" + pad(j, 3)] = i + "," + j;
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½}
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½}
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½return jsonDs;
+ï¿½ï¿½ï¿½ï¿½}
 	
 	$.ig.loader({
 		scriptPath: '../../../../Source/ClientUI/js/',
@@ -182,68 +182,68 @@
 			var featuresObj = { features: features };
 	
 			$("#grid1").igGrid({
-            	virtualization: true,
-            	autoGenerateColumns: false,
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	virtualization: true,
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	autoGenerateColumns: false,
 				fixedHeaders: true,
-            	columns: [
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	columns: [
 					{ headerText: "col000", width: '100px', key: "col000", dataType: "string", hidden: true  },
-                	{ headerText: "col001", width: '100px', key: "col001", dataType: "string", hidden: true  },
-                	{ headerText: "col002", width: '100px', key: "col002", dataType: "string", hidden: true  },
-                	{ headerText: "col003", width: '100px', key: "col003", dataType: "string", hidden: true  },
-                	{ headerText: "col004", width: '100px', key: "col004", dataType: "string", hidden: true  },
-                	{ headerText: "col005", width: '100px', key: "col005", dataType: "string", hidden: true  },
-                	{ headerText: "col006", width: '100px', key: "col006", dataType: "string" },
-                	{ headerText: "col007", width: '100px', key: "col007", dataType: "string" },
-                	{ headerText: "col008", width: '100px', key: "col008", dataType: "string" },
-                	{ headerText: "col009", width: '100px', key: "col009", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col001", width: '100px', key: "col001", dataType: "string", hidden: true  },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col002", width: '100px', key: "col002", dataType: "string", hidden: true  },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col003", width: '100px', key: "col003", dataType: "string", hidden: true  },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col004", width: '100px', key: "col004", dataType: "string", hidden: true  },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col005", width: '100px', key: "col005", dataType: "string", hidden: true  },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col006", width: '100px', key: "col006", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col007", width: '100px', key: "col007", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col008", width: '100px', key: "col008", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col009", width: '100px', key: "col009", dataType: "string" },
 					{ headerText: "col010", width: '100px', key: "col010", dataType: "string" },
-                	{ headerText: "col011", width: '100px', key: "col011", dataType: "string" },
-                	{ headerText: "col012", width: '100px', key: "col012", dataType: "string" },
-                	{ headerText: "col013", width: '100px', key: "col013", dataType: "string" },
-                	{ headerText: "col014", width: '100px', key: "col014", dataType: "string" },
-                	{ headerText: "col015", width: '100px', key: "col015", dataType: "string" },
-                	{ headerText: "col016", width: '100px', key: "col016", dataType: "string" },
-                	{ headerText: "col017", width: '100px', key: "col017", dataType: "string" },
-                	{ headerText: "col018", width: '100px', key: "col018", dataType: "string" },
-                	{ headerText: "col019", width: '100px', key: "col019", dataType: "string" },
-            	],
-            	dataSource: CreateDataSource(),
-            	height: '400px',
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col011", width: '100px', key: "col011", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col012", width: '100px', key: "col012", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col013", width: '100px', key: "col013", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col014", width: '100px', key: "col014", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col015", width: '100px', key: "col015", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col016", width: '100px', key: "col016", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col017", width: '100px', key: "col017", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col018", width: '100px', key: "col018", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col019", width: '100px', key: "col019", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	],
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	dataSource: CreateDataSource(),
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	height: '400px',
 				width: hasWidth ? '500px' : null,
 				features: $.extend(true, {}, featuresObj).features
-        	});
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	});
 
 			$("#grid2").igGrid({
 				rowVirtualization: true,
-            	autoGenerateColumns: false,
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	autoGenerateColumns: false,
 				fixedHeaders: true,
-            	columns: [
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	columns: [
 					{ headerText: "col000", width: '100px', key: "col000", dataType: "string", hidden: true  },
-                	{ headerText: "col001", width: '100px', key: "col001", dataType: "string", hidden: true  },
-                	{ headerText: "col002", width: '100px', key: "col002", dataType: "string", hidden: true  },
-                	{ headerText: "col003", width: '100px', key: "col003", dataType: "string", hidden: true  },
-                	{ headerText: "col004", width: '100px', key: "col004", dataType: "string", hidden: true  },
-                	{ headerText: "col005", width: '100px', key: "col005", dataType: "string", hidden: true  },
-                	{ headerText: "col006", width: '100px', key: "col006", dataType: "string" },
-                	{ headerText: "col007", width: '100px', key: "col007", dataType: "string" },
-                	{ headerText: "col008", width: '100px', key: "col008", dataType: "string" },
-                	{ headerText: "col009", width: '100px', key: "col009", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col001", width: '100px', key: "col001", dataType: "string", hidden: true  },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col002", width: '100px', key: "col002", dataType: "string", hidden: true  },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col003", width: '100px', key: "col003", dataType: "string", hidden: true  },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col004", width: '100px', key: "col004", dataType: "string", hidden: true  },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col005", width: '100px', key: "col005", dataType: "string", hidden: true  },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col006", width: '100px', key: "col006", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col007", width: '100px', key: "col007", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col008", width: '100px', key: "col008", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col009", width: '100px', key: "col009", dataType: "string" },
 					{ headerText: "col010", width: '100px', key: "col010", dataType: "string" },
-                	{ headerText: "col011", width: '100px', key: "col011", dataType: "string" },
-                	{ headerText: "col012", width: '100px', key: "col012", dataType: "string" },
-                	{ headerText: "col013", width: '100px', key: "col013", dataType: "string" },
-                	{ headerText: "col014", width: '100px', key: "col014", dataType: "string" },
-                	{ headerText: "col015", width: '100px', key: "col015", dataType: "string" },
-                	{ headerText: "col016", width: '100px', key: "col016", dataType: "string" },
-                	{ headerText: "col017", width: '100px', key: "col017", dataType: "string" },
-                	{ headerText: "col018", width: '100px', key: "col018", dataType: "string" },
-                	{ headerText: "col019", width: '100px', key: "col019", dataType: "string" },
-            	],
-            	dataSource: CreateDataSource(),
-            	height: '400px',
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col011", width: '100px', key: "col011", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col012", width: '100px', key: "col012", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col013", width: '100px', key: "col013", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col014", width: '100px', key: "col014", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col015", width: '100px', key: "col015", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col016", width: '100px', key: "col016", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col017", width: '100px', key: "col017", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col018", width: '100px', key: "col018", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	{ headerText: "col019", width: '100px', key: "col019", dataType: "string" },
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	],
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	dataSource: CreateDataSource(),
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	height: '400px',
 				width: hasWidth ? '500px' : null,
 				features: $.extend(true, {}, featuresObj).features
-        	});
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	});
 		}
 	});
 	</script>
