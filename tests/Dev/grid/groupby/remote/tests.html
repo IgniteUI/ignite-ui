@@ -61,7 +61,7 @@
 	<script type="text/javascript">
 		
 		$(function () {
-			
+			$.mockjaxSettings.logging = 0;  // only critical error messages
 			$.mockjax({
 				url: '*',
 				contentType: "application/json",
