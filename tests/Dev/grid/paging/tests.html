@@ -382,7 +382,9 @@
 								name: 'Paging',
 								pageSize: 20,
 								visiblePageCount: 3,
-								pagerRecordsLabelTemplate: "Showing ${startRecord} - ${endRecord} - ${recordCount} records",
+								locale: {
+									pagerRecordsLabelTemplate: "Showing ${startRecord} - ${endRecord} - ${recordCount} records",
+								},
 								type: "local"
 							}
 						]
@@ -534,10 +536,12 @@
 		    $grid.igGridPaging("option", "pageSize", 10);
 			equal($grid.igGridPaging("option", "pageSize"), 10, "The page size should be 10");
 
-			$grid.igGridPaging("option", "nextPageLabelText", "Next Page");
-			$grid.igGridPaging("option", "prevPageLabelText", "Previous Page");
-			$grid.igGridPaging("option", "firstPageLabelText", "First Page");
-			$grid.igGridPaging("option", "lastPageLabelText", "Last Page");
+			$grid.igGridPaging("option", "locale", {
+				"nextPageLabelText": "Next Page",
+				"prevPageLabelText": "Previous Page",
+				"firstPageLabelText": "First Page",
+				"lastPageLabelText": "Last Page"
+			});
 
 			var pager = $grid.data("igGridPaging")._pager();
 			equal(pager.find('.ui-iggrid-nextpagelabel').text(), "Next Page", "Next page label should say 'Next Page'");
