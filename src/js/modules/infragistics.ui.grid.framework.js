@@ -6150,14 +6150,9 @@
 			if (this.options.virtualization === true || this.options.rowVirtualization === true) {
 				this._scrollContainer().bind({
 					scroll: function (event) {
-						if (grid._scrollTimoutId) {
-							clearTimeout(grid._scrollTimoutId);
-						}
-						//grid._scrollTimoutId = setTimeout(function () {
 						grid._onVirtualVerticalScroll(event);
 						/* bugs #70681  and bug #72116 */
 						grid._virtualScrollMouseDown = false;
-						//}, 0);
 					},
 					mousedown: function () {
 						// this is necessary because of one special case. When we scroll just once, we want to move by 1 row always (in chrome and FF)
