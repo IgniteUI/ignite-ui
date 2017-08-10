@@ -1596,6 +1596,13 @@
 					}
 				}
 				break;
+			case "resultTemplate":
+				if (o.resultTemplate !== value) {
+					o.resultTemplate = value;
+					this._clearAllRows();
+					this.calculateSummaries();
+				}
+				break;
 			case "columnSettings":
 				if (o.columnSettings !== value) {
 					o.columnSettings = value;
