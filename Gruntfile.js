@@ -26,49 +26,25 @@ module.exports = function (grunt) {
 		jshint: {
 			all: grunt.file.readJSON('config/all/jshint.json').config,
 			options: {
-				node: true,
-				browser: true,
-				esnext: true,
-				bitwise: true,
-				camelcase: true,
-				curly: true,
-				eqeqeq: true,
-				immed: true,
-				indent: 4,
-				latedef: true,
-				newcap: true,
-				noarg: true,
-				regexp: true,
-				undef: true,
-				unused: true,
-				trailing: true,
-				smarttabs: true,
-				jquery: true,
-				laxbreak: true,
-				// loopfunc: true,
-				// quotmark: "double",
-				globals: {},
+				jshintrc: true,
+				ignores: grunt.file.readJSON('config/all/jshintIgnore.json').config,
 				reporter: "ReporterJSHint.js",
-				reporterOutput: "jshint/report.html",
-				predef: [ "jQuery", "define", "window", "document", "setTimeout" ]
-			},
-			changed: {}
+				reporterOutput: "jshint/report.html"
+			}
 		},
-		jscs:
-		{
+		jscs: {
 			src: grunt.file.readJSON('config/all/jshint.json').config,
 			options: {
 				config: ".jscsrc",
+				maxErrors: null,
 				reporter: "ReporterJSCS.js",
 				reporterOutput: "jscs/report.html",
-				force: true,
-				maxErrors: null
+				excludeFiles: grunt.file.readJSON('config/all/jshintIgnore.json').config
 			}
 		},
 		qunit: {
 			all: ["<%= config.devTests%>"],
 			options: {
-				force: true,
 				timeout: 180000,
 				"--web-security": "no",
 				coverage: {
@@ -287,6 +263,7 @@ module.exports = function (grunt) {
 			results: ["jshint", "jscs"],
 			jshint: ["jshint"],
 			jscs: ["jscs"],
+			tests: ["tests/err"],
 			coverageTemp: [],
 			temp: ["instrumentedFiles"]
 		},
@@ -413,7 +390,6 @@ module.exports = function (grunt) {
 	grunt.loadNpmTasks('grunt-text-replace');
 	grunt.loadNpmTasks('grunt-http');
 	grunt.loadNpmTasks('grunt-shell');
-	grunt.option("force", true ); // Continue grunt task execution on error
 	
 	// Create custom tasks
 	grunt.task.registerTask("hint", "A sample task to run JSHINT", function(control) {
@@ -445,8 +421,8 @@ module.exports = function (grunt) {
 		}
 	});
 	grunt.task.registerTask("test", "A sample task to run dev tests and coverage for a single control or for all of them.", function(control) {
-		var controlFeature, matches, path = "";
-		//grunt.task.run("clean:tests");
+		var i, matches, path = "";
+		grunt.task.run("clean:tests");
 		if(!!control) {
 			matches = control.split("-");
 			if (matches.length > 1) {
@@ -479,10 +455,6 @@ module.exports = function (grunt) {
 			// The next task is similar to qunit:all, in difference that the coverage results will be shown control by control
 			// This is beacuse if a single test fails then the coverage is not shown at all.
 			grunt.task.run("qunitReport:init");
-			/*grunt.task.run("test:dv", "test:combo", "test:grid", 
-							"test:dialog", "test:editors", "test:tree", "test:htmleditor",
-							"test:rating", "test:splitter", "test:templating", "test:managers",
-							"test:upload", "test:videoplayer", "test:mobile");*/
 			grunt.task.run("qunit:all");
 			grunt.task.run("qunitReport:finalize");
 		}
@@ -512,7 +484,6 @@ module.exports = function (grunt) {
 		}
 	});
 	grunt.task.registerTask("verify", "A sample task to run jshint, instrument files, dev tests and coverage.", function(control) {
-		// grunt.task.run("clean:results");
 	    if (!!control) {
 	        if (control === "excel") {
 	        	grunt.task.run("shell:startServer", "hint:" + control, "cs:" + control, "test:" + control, "shell:stopServer");
@@ -520,8 +491,14 @@ module.exports = function (grunt) {
 	        	grunt.task.run("hint:" + control, "cs:" + control, "test:" + control);
 	        }
 	    } else {
-	    	grunt.task.run("hint", "http:hint", "cs", "test", "http:qunit", "http:coverage", "sendmail"); // + config/all/tests.json --> One Report
+	    	grunt.task.run("hint", "cs", "test", "sendmail");
 		}
 	});
-	//grunt.registerTask("build", ["concat", "uglify"]);
+	grunt.task.registerTask("build", "Combine output files and prepare output", function() {
+		grunt.task.run("clean:build");
+		grunt.task.run("copy");
+		grunt.task.run("concat");
+	    grunt.task.run("uglify");
+		grunt.task.run("cssmin");
+	});
 };

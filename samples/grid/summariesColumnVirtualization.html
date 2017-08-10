@@ -5,7 +5,7 @@
 	<script type="text/javascript" src="http://code.jquery.com/jquery-1.6.1.js"></script>
 	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.13/jquery-ui.js"></script>
 	
-	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="../../../modules/igniteui/src/js/infragistics.loader.js"></script>
 
 	<script type="text/javascript">
 
@@ -28,22 +28,22 @@
 				});
 			}
 		});
- 
+ï¿½
 	function pad(num, size) {
 		var s = "000000000" + num;
 		return s.substr(s.length-size);
 	}
-   	function CreateDataSource() {
-       var jsonDs = [];
-       for(var i = 0; i < 1000; i++)
-       {
-            jsonDs[i] = {};
+ï¿½ï¿½ï¿½	function CreateDataSource() {
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½var jsonDs = [];
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½for(var i = 0; i < 1000; i++)
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½{
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½jsonDs[i] = {};
 			for(var j = 0; j < 10; j++) {
-                jsonDs[i]["col" + pad(j, 3)] = parseFloat(i + "," + j);
-            }
-        }
-        return jsonDs;
-    }
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½jsonDs[i]["col" + pad(j, 3)] = parseFloat(i + "," + j);
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½}
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½}
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½return jsonDs;
+ï¿½ï¿½ï¿½ï¿½}
 
 	function h0() {
 		$("#grid1").igGrid("hideColumn", 0);
