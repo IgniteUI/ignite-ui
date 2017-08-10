@@ -3450,9 +3450,9 @@
 							};
 							/*	M.W.H. Fix for bug 203332: When you select the custom condition its text is not displayed in the editor. */
 							if (!this._getLabelTextByCondition(keyCond)) {
-								this.locale = this.locale || {};
-								this.locale[ curCond + "Label" ] = curCond.labelText;
-								this.locale[ curCond + "NullText" ] = curCond.labelText;
+								this.options.locale = this.options.locale || {};
+								this.options.locale[ keyCond + "Label" ] = curCond.labelText;
+								this.options.locale[ keyCond + "NullText" ] = curCond.labelText;
 							}
 							this._dsTransformedCustomConditions[ keyCond ] = newCond;
 			}
