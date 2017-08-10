@@ -5146,12 +5146,11 @@
 					.addClass(this.css.groupedColumnLabelRightEdge);
 				/*$("<span></span>").appendTo($("<a></a>").appendTo(item).attr("href", "#").css("text-decoration", "none")).text(key); */
 				if (layout) {
-					$("<span></span>").appendTo(item)
-						.text(text).addClass(this.css.groupedColumnLabelText);
-					$("<span></span>").prependTo(item)
-						.text(layout).addClass(this.css.groupedColumnLayoutLabel);
+					$("<span>" + text + "</span>").appendTo(item).addClass(this.css.groupedColumnLabelText);
+					$("<span>" + layout + "</span>").prependTo(item)
+						.addClass(this.css.groupedColumnLayoutLabel);
 				} else {
-					$("<span></span>").appendTo(item).text(text);
+					$("<span>" + text + "</span>").appendTo(item);
 				}
 				$("<span></span>").appendTo(item).addClass(css);
 				/* M.H. 15 March 2012 Fix for bug #104811 */
