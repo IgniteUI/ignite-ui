@@ -5218,9 +5218,9 @@
 		_editorValueForCondition: function (filterCondition, editor) {
 			var date = new Date(), custConds = this._dsTransformedCustomConditions;
 			if (filterCondition === "true") {
-				editor.value(this.options.labels[ "true" ]);
+				editor.value(this._getLocaleValue("trueLabel"));
 			} else if (filterCondition === "false") {
-				editor.value(this.options.labels[ "false" ]);
+				editor.value(this._getLocaleValue("falseLabel"));
 			} else if (filterCondition === "today") {
 				editor.value(new Date());
 			} else if (filterCondition === "yesterday") {
