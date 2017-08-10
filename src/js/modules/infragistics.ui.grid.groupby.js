@@ -892,7 +892,8 @@
 														{
 															//	Set a custom function to calculate the difference between
 															//	the minimum and the maximum values in the group
-															summaryFunction: function(data, dataType) {
+															//	The fullData contains the data for all records inside the group
+															summaryFunction: function(data, dataType, fullData) {
 																var valuesList = data.array, min = valuesList[0], max = valuesList[0];
 																for(i = 1; i < valuesList.length; i++) {
 																	if(valuesList[i] < min)	min = valuesList[i];
