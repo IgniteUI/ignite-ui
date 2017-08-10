@@ -26,6 +26,7 @@
  */
 
 /*global Class, saveAs */
+/*jshint -W106 */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -823,7 +824,8 @@
 				args = {
 				    rowId: rowId,
 				    element: this._gridType !== "igTreeGrid" ?
-                        this._gridWidget.igGrid("rowById", rowId) : this._gridWidget.igTreeGrid("rowById", rowId),
+						this._gridWidget.igGrid("rowById", rowId) :
+						this._gridWidget.igTreeGrid("rowById", rowId),
 					xlRow: xlRow,
 					grid: this._gridWidget
 				};
@@ -943,7 +945,8 @@
 
 			if (shouldContinue) {
 			    childGrid = this._gridType === "igHierarchicalGrid" ?
-                    $(args.element).next("[data-container='true']").find("table[data-childgrid='true']") : this._gridWidget;
+					$(args.element).next("[data-container='true']").find("table[data-childgrid='true']") :
+						this._gridWidget;
 			    for (prop in dataRow) {
 			        // H.A. 10.07.2017 fix bug #239459 - igGridExcelExporter exports the same row twice
 			        if (dataRow[ prop ] &&
@@ -962,7 +965,8 @@
 						if (childGrid.length > 0 && this._gridType === "igHierarchicalGrid") {
 						    dataRowObj = childGrid.data().igGrid.dataSource.data();
 						} else {
-						    dataRowObj = dataRow[ prop ][ responseDataKey ] ? dataRow[ prop ][ responseDataKey ] : dataRow[ prop ];
+							dataRowObj = dataRow[ prop ][ responseDataKey ] ? dataRow[ prop ][ responseDataKey ] :
+								dataRow[ prop ];
 						}
 
 						if (dataRowObj !== undefined) {
@@ -970,7 +974,11 @@
 
 								xlRow = this._worksheet.rows(this._xlRowIndex);
 								xlRow.outlineLevel(indent);
-								rowId = childGrid.length > 0 && childGrid.data().igGrid.options.primaryKey ? dataRowObj[ i ][ childGrid.data().igGrid.options.primaryKey ] : dataRowObj[ i ][ "ig_pk" ];
+								rowId = childGrid.length > 0 && childGrid.data().igGrid.options.primaryKey ?
+									dataRowObj[ i ][ childGrid.data().igGrid.options.primaryKey ] :
+									/*jscs:disable*/
+									dataRowObj[ i ].ig_pk;
+									/*jscs:enable*/
 								if (!(rowId)) {
 								    rowId = i;
 								}
@@ -1691,8 +1699,10 @@
 			        // H.A. 04 January 2016 Fix #211639 - Columns in excel file are collapsed when ExcelExporter exports grid which has no data records.
 			        if (gridTable.find('[aria-describedby="' + colElemId + '"]').length > 0) {
 			            colWidth = gridTable.find('[aria-describedby="' + colElemId + '"]').width();
-			        } else if (this._gridWidget.data("igGrid").headersTable().find('[id="' + colElemId + '"]').length > 0) {
-			            colWidth = this._gridWidget.data("igGrid").headersTable().find('[id="' + colElemId + '"]').width();
+					} else if (this._gridWidget.data("igGrid")
+									.headersTable().find('[id="' + colElemId + '"]').length > 0) {
+						colWidth = this._gridWidget.data("igGrid")
+										.headersTable().find('[id="' + colElemId + '"]').width();
 			        }
 
 					col.setWidth(colWidth, $.ig.excel.WorksheetColumnWidthUnit.pixel);
