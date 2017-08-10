@@ -1884,7 +1884,7 @@
 				});
 
 			if ($dialog.length) {
-				$dialog[ this.options.dialogWidget ]("option", {
+				$dialog[ this.options.dialogWidget ]("option", "locale", {
 					modalDialogCaptionText: this._getLocaleValue("modalDialogCaptionText"),
 					buttonApplyText: this._getLocaleValue("modalDialogButtonApplyText"),
 					buttonCancelText: this._getLocaleValue("modalDialogButtonCancelText")
@@ -2040,13 +2040,15 @@
 					.attr("id", this.grid.id() + "_groupby_modalDialog");
 			modalDialog[ this.options.dialogWidget ]({
 				renderFooterButtons: !o.modalDialogGroupByOnClick,
-				modalDialogCaptionText: self._getLocaleValue("modalDialogCaptionText"),
 				modalDialogWidth: o.modalDialogWidth,
 				modalDialogHeight: o.modalDialogHeight,
 				animationDuration: o.modalDialogAnimationDuration,
 				/* M.H. 9 March 2012 Fix for bug #103978 */
-				buttonApplyText: self._getLocaleValue("modalDialogButtonApplyText"),
-				buttonCancelText: self._getLocaleValue("modalDialogButtonCancelText"),
+				locale: {
+					modalDialogCaptionText: self._getLocaleValue("modalDialogCaptionText"),
+					buttonApplyText: self._getLocaleValue("modalDialogButtonApplyText"),
+					buttonCancelText: self._getLocaleValue("modalDialogButtonCancelText")
+				},
 				/* M.H. 8 May 2012 Fix for bug #110344 */
 				containment: containment,
 				gridContainer: this.grid.container(),

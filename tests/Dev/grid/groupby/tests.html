@@ -173,12 +173,15 @@
 			// test options of group-by modal dialog
 			$("#grid").igGridGroupBy("option", {
 				modalDialogGroupByOnClick: false,
-				modalDialogCaptionText: "Title",
 				modalDialogAnimationDuration: 0,
 				modalDialogWidth: 300,
 				modalDialogHeight: 300,
-				modalDialogButtonApplyText: "Test Apply",
-				modalDialogButtonCancelText: "Test Cancel"
+				locale: {
+					modalDialogCaptionText: "Title",
+					modalDialogButtonApplyText: "Test Apply",
+					modalDialogButtonCancelText: "Test Cancel"
+				}
+				
 			});
 			openGroupByDialog();
 			$dlg = $("#grid_groupby_modalDialog");
@@ -362,13 +365,15 @@
 					type: "local",
 					indentation: 90,
 					groupByLabelWidth: 99,
-					groupByAreaVisibility: 'hidden',
+					//groupByAreaVisibility: 'hidden',
 					initialExpand: false,
-					expandTooltip: "expand me",
-					collapseTooltip: "collapse me",
-					removeButtonTooltip: "remove me",
 					groupedRowTextTemplate: "${key}: ${val} kkur (${count})",
-					emptyGroupByAreaContent: "Djami"
+					locale: {
+						emptyGroupByAreaContent: "Djami",
+						expandTooltip: "expand me",
+						collapseTooltip: "collapse me",
+						removeButtonTooltip: "remove me"
+					}
 				}
 			],
 			rendered: function () {
