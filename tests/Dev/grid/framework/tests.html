@@ -3163,7 +3163,25 @@
 					start();
 				}, 200);
 			});
-
+			
+			//bug 240812
+			test("igGrid multi-row layout should throw an exception when column is set as hidden", function () {
+				var errorCount = 0;
+				try {
+					initMRLGrid(sourceData, [
+						{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, hidden:true },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0 },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 2 },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1 },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 0, columnIndex: 2 },
+						{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 3, rowSpan: 2 }
+					]);
+				} catch (e) {
+					errorCount ++;
+					equal(e.message, "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.", "Error message should be correct.");
+				}
+				equal(errorCount, 1, "Error should be thrown for unsupported scenario.");
+			});
 
 			module("Columns setter", {
 				setup: function () {

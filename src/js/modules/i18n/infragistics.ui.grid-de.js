@@ -54,6 +54,7 @@
 			    multiRowLayoutColumnError: "Die Spalte mit dem Schlüssel: {key1} konnte nicht zum mehrzeiligen Layout hinzugefügt werden, da ihr Platz im Layout bereits von der Spalte mit dem Schlüssel: {key2} eingenommen wurde.",
 			    multiRowLayoutNotComplete: "Das mehrzeilige Layout ist nicht vollständig. Die Spaltendefinition erstellt ein Layout mit Leerräumen, das nicht korrekt gerendert werden kann.",
 			    multiRowLayoutMixedWidths: "Vermischte Breiten (Prozent und Pixel) werden im Multi-Row Layout nicht unterstützt. Definieren Sie bitte alle Spaltenbreiten in Pixeln oder Prozent. ",
+				multiRowLayoutHidingNotSupported: "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.",
 			    scrollableGridAreaNotVisible: "Fixierte Kopf- und Fußzeilenbereiche sind größer als die verfügbare Rasterhöhe. Der verschiebbare Bereich ist nicht sichtbar. Legen Sie bitte eine größere Rasterhöhe fest."
 		    }
 	    });

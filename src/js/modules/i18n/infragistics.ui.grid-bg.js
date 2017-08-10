@@ -54,6 +54,7 @@ if (!$.ig.Grid) {
             multiRowLayoutColumnError: "Колона с ключ: {key1} не може да бъде добавена към multi-row-layout защото мястото ѝ в оформлението вече е заето от колона с ключ: {key2}.",
             multiRowLayoutNotComplete: "multi-row-layout не е завършен. Дефинирането на колона създава оформление, което има празни интервали и не може да бъде рендирано правилно.",
             multiRowLayoutMixedWidths: "В Multi-Row Layout не се поддържат смесени ширини (проценти и пиксели). Задайте всички ширини на колоните или в пиксели, или в проценти.",
+			multiRowLayoutHidingNotSupported: "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.",
             scrollableGridAreaNotVisible: "Фиксираните горен колонтитул и долен колонтитул са по-големи от наличната височина на мрежата. Зоната, която може да се превърта, не е видима. Задайте по-голяма височина на мрежата."
         }
     });

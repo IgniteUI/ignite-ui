@@ -54,6 +54,7 @@ if (!$.ig.Grid) {
 			multiRowLayoutColumnError: "No se ha podido añadir la columna con la clave: {key1} a la disposición de renglón múltiple debido a que su lugar en la disposición ya está ocupado por la columna con la clave: {key2}.",
 			multiRowLayoutNotComplete: "La disposición de renglón múltiple no se ha completado. La definición de columna crea una disposición con espacios vacíos y no se puede representar correctamente.",
 			multiRowLayoutMixedWidths: "Las anchuras mixtas (porcentaje y píxeles) no son compatibles en la disposición de renglón múltiple. Defina todos los anchos de columna en píxeles o porcentajes.",
+			multiRowLayoutHidingNotSupported: "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.",
 			scrollableGridAreaNotVisible: "Las áreas fijas de encabezado y pie de página son más grandes que la altura disponible de la cuadrícula. El área desplegable no es visible. Configure una altura de cuadrícula más grande."
 		}
 	});

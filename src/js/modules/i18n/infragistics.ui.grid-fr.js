@@ -54,6 +54,7 @@ if (!$.ig.Grid) {
 			multiRowLayoutColumnError: "La colonne avec la touche {key1} n’a pas pu être ajoutée à la mise en page à lignes multiples car son emplacement dans la mise en page est déjà occupé par la colonne avec la touche {key2}.",
 			multiRowLayoutNotComplete: "La mise en page à lignes multiples est incomplète. La définition de colonne crée une mise en page contenant des espaces vides et qui ne peut pas s’afficher correctement.",
 			multiRowLayoutMixedWidths: "Les largeurs mixtes (pourcentage et pixels) ne sont pas prises en charge pour la mise en page à lignes multiples. Configurez l’ensemble des largeurs de colonne soit en pixels, soit en pourcentage. ",
+			multiRowLayoutHidingNotSupported: "The multi-row layout does not support hidden columns. Please remove hidden columns from the column definitions.",
 			scrollableGridAreaNotVisible: "Les zones d’en-tête et de pied de page fixes sont supérieures à la hauteur de grille disponible. La zone de défilement n’est pas visible. Configurez une plus grande hauteur de grille."
 		}
 	});

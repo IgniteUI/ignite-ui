@@ -9356,6 +9356,10 @@
 					this._initializeHeights();
 				}
 				if (this._initialHiddenColumns !== undefined && this._initialHiddenColumns.length > 0) {
+					if (this._isMultiRowGrid()) {
+						/*not supported scenario*/
+						throw new Error($.ig.Grid.locale.multiRowLayoutHidingNotSupported);
+					}
 					this._setHiddenColumns(this._initialHiddenColumns, true, true);
 					/* M.H. 18 July 2012 Fix for bug #113972 */
 					if (this._initialHiddenCells !== undefined && this._initialHiddenCells.length > 0) {
