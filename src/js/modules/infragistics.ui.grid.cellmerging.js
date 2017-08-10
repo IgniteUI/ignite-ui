@@ -331,20 +331,17 @@
 			$.Widget.prototype._createWidget.apply(this, arguments);
 		},
 		_setOption: function (opt, val) {
-			// TODO
 			switch (opt) {
 				case "mergeType":
-					throw new Exception()
+					throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
 				case "mergeOn":
-					//
-					break;
 				case "mergeStrategy":
-					//
-					break;
 				case "columnSettings":
-					//
+					$.Widget.prototype._setOption.apply(this, arguments);
+					this._initColumnSettings();
+					this._createModel();
+					this._gridRendered();
 					break;
-				default: return;
 			}
 		},
 		// public methods
@@ -385,6 +382,7 @@
 			var key = this._normalizeColumnId(column);
 			if (this.isMerged(key)) {
 				this._unmergeCells(key);
+				this._mergingModel[ key ].merged = false;
 			}
 			return this.element;
 		},
@@ -396,27 +394,21 @@
 				var isMerged = $(".selector").igGridCellMerging("isMerged", "ProductNumber");
 			```
 			*/
-			return this._mergedColumns[ this._normalizeColumnId(column) ].merged;
+			return this._mergingModel[ this._normalizeColumnId(column) ].merged;
 		},
 		// grid event handlers
 		_gridRendered: function () {
-			var key, index, i, j, colSetting,
-				visibleColumns = this.grid._visibleColumns(),
-				sortedColumns = this._getSortedColumns();
+			var i, key, visibleColumns = this.grid._visibleColumns();
 			if (this.options.mergeType === "physical" &&
+				this._hasVirtualization() &&
 				this.grid.options.virtualizationMode === "fixed") {
 				this._unmergeCells();
 			}
 			for (i = 0; i < visibleColumns.length; i++) {
-				colSetting = this._columnSettings[ visibleColumns[ i ].key ];
-				if (colSetting.mergeOn === "never") {
-					continue;
+				key = visibleColumns[ i ].key;
+				if (this._mergingModel[ key ].merged) {
+					this._mergeCells(key, true);
 				}
-				if (colSetting.mergeOn === "always" ||
-					(colSetting.mergeOn === "sorting" && sortedColumns[ visibleColumns[ i ].key ])) {
-					this._mergeCells(visibleColumns[ i ].key, true);
-				}
-				// TODO fix so that the model is properly reapplied for unsorted cols
 			}
 		},
 		_rrn: function () {
@@ -427,6 +419,24 @@
 		},
 		_columnsCollectionModified: function () {
 			this._gridRendered();
+		},
+		_sortedColumnsChanging: function (expressions) {
+			var key,
+				settings = this._columnSettings,
+				model = this._mergingModel,
+				prevColumns = this._prevSortedColumns,
+				sortedColumns = this._getSortedColumns(expressions);
+			for (key in sortedColumns) {
+				if (!prevColumns[ key ] && settings[ key ].mergeOn === "sorting") {
+					model[ key ].merged = true;
+				}
+			}
+			for (key in prevColumns) {
+				if (!sortedColumns[ key ] && settings[ key ].mergeOn === "sorting") {
+					model[ key ].merged = false;
+				}
+			}
+			this._prevSortedColumns = sortedColumns;
 		},
 		// private methods
 		_createModel: function () {
@@ -490,10 +500,9 @@
 				setting.mergeStrategy = columnSetting.mergeStrategy || setting.mergeStrategy;
 			}
 		},
-		/* Return oject with keys the columns that are sorted */
-		_getSortedColumns: function () {
+		_getSortedColumns: function (expressions) {
 			var i,
-				sExp = this.grid.dataSource.settings.sorting.expressions,
+				sExp = expressions || this.grid.dataSource.settings.sorting.expressions,
 				sortedColumns = {};
 			for (i = 0; i < sExp.length; i++) {
 				sortedColumns[ sExp[ i ].fieldName ] = true;
@@ -502,6 +511,11 @@
 		},
 		_normalizeColumnId: function (column) {
 			return $.type(column) === "number" ? this.grid.options.columns[ column ].key : column;
+		},
+		_hasVirtualization: function () {
+			return this.grid.options.virtualization ||
+				this.grid.options.rowVirtualization ||
+				this.grid.options.columnVirtualization;
 		},
 		// predefined merge strategy funcs
 		_mergeDuplicate: function (prevRec, curRec, columnKey) {
@@ -572,7 +586,7 @@
 					if (i < dv.length - 1 && i < sri + vrc - 1) {
 						continue;
 					}
-				} 
+				}
 				/* if we had a merged cells group before add the merged
 				cells bottom class and throw merged event */
 				if (merging) {
@@ -593,7 +607,6 @@
 				prevRec = curRec;
 				prevCell = curCell;
 			}
-			this._mergingModel[ key ].merged = true;
 		},
 		_unmergeCells: function (key) {
 			var cellAria = this.grid.id() + "_" + key, tbody, dataRows, cells, i;
@@ -615,16 +628,7 @@
 				cells
 					.removeClass(this.css.mergedCellsTop)
 					.removeClass(this.css.mergedCell)
-					.removeClass(this.css.mergedCellsBottom);	
-			}
-			if (key) {
-				this._mergingModel[ key ].merged = false;
-			} else {
-				for (key in this._mergingModel) {
-					if (this._mergingModel.hasOwnProperty(key)) {
-						this._mergingModel[ key ].merged = false;
-					}
-				}
+					.removeClass(this.css.mergedCellsBottom);
 			}
 		},
 		_createHandlers: function () {
