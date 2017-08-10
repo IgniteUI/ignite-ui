@@ -368,17 +368,15 @@
 			excelNavigationNotSupportedWithCurrentEditMode: "Le mode de navigation Excel est pris en charge uniquement pour les modes Modification cellule et Modification ligne. Pour prévenir cette erreur, désactivez excelNavigationMode ou bien définissez editMode sur cellule ou ligne.",
 			initialFixingNotApplied: "Le verrouillage initial n'a pas pu être appliqué sur les colonnes avec la clé : {0}. Raison : {1}", // {0} is placeholder for columnKey, {1} error message
 			setOptionGridWidthException: 'Valeur incorrecte pour la largeur de grille facultative. Avec des colonnes fixes, la largeur de la zone visible de la ou des colonnes non fixes doit être supérieure ou égale à la valeur de minimalVisibleAreaWidth.',
-			internalErrors: {
-				none: 'Aucune erreur',
-				notValidIdentifier: "Il n'existe aucune colonne avec l'identifiant spécifié",
-				fixingRefused: 'Verrouillage refusé car il existe UNIQUEMENT une colonne non verrouillée visible',
-				fixingRefusedMinVisibleAreaWidth: "Le verrouillage de colonne n'est pas autorisé, en raison de la largeur minimale de la zone visible des colonnes non verrouillées",
-				alreadyHidden: 'Vous essayez de verrouiller/déverrouiller une colonne masquée',
-				alreadyUnfixed: 'La colonne que vous essayez de déverrouiller est déjà déverrouillée',
-				alreadyFixed: 'La colonne que vous essayez de verrouiller est déjà verrouillée',
-				unfixingRefused: "Le déverrouillage est refusé car il n'existe qu'une seule colonne verrouillée visible et car il existe au moins une colonne verrouillée masquée.",
-				targetNotFound: 'La colonne cible avec la clé {key} n’a pas pu être trouvée. Vérifiez la clé utilisée pour la recherche et modifiez-la si nécessaire.'
-			}
+			noneError: 'Aucune erreur',
+			notValidIdentifierError: "Il n'existe aucune colonne avec l'identifiant spécifié",
+			fixingRefusedError: 'Verrouillage refusé car il existe UNIQUEMENT une colonne non verrouillée visible',
+			fixingRefusedMinVisibleAreaWidthError: "Le verrouillage de colonne n'est pas autorisé, en raison de la largeur minimale de la zone visible des colonnes non verrouillées",
+			alreadyHiddenError: 'Vous essayez de verrouiller/déverrouiller une colonne masquée',
+			alreadyUnfixedError: 'La colonne que vous essayez de déverrouiller est déjà déverrouillée',
+			alreadyFixedError: 'La colonne que vous essayez de verrouiller est déjà verrouillée',
+			unfixingRefusedError: "Le déverrouillage est refusé car il n'existe qu'une seule colonne verrouillée visible et car il existe au moins une colonne verrouillée masquée.",
+			targetNotFoundError: 'La colonne cible avec la clé {key} n’a pas pu être trouvée. Vérifiez la clé utilisée pour la recherche et modifiez-la si nécessaire.'
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};

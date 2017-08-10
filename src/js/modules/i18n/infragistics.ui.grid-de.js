@@ -367,17 +367,15 @@
 			excelNavigationNotSupportedWithCurrentEditMode: "Der Excel-Navigationsmodus wird nur für die Modi zur Bearbeitung der Zellen und der Zeilen unterstützt. Um diesen Fehler zu verhindern deaktivieren Sie excelNavigationMode oder stellen Sie den editMode auf Zelle oder Zeile ein.",
 			initialFixingNotApplied: 'Das anfängliche Fixieren konnte bei der Spalte mit folgendem Schlüssel nicht angewendet werden: {0}. Grund: {1}', // {0} is placeholder for columnKey, {1} error message
 			setOptionGridWidthException: 'Falscher Wert für Option Rasterbreite. Wenn fixierte Spalten vorliegen, muss die Breite des sichtbaren Bereichs nicht fixierter Spalten größer als oder gleich dem Wert für minimalVisibleAreaWidth sein.',
-			internalErrors: {
-				none: 'Kein Fehler',
-				notValidIdentifier: 'Es gibt keine Spalte mit dem angegebenen Bezeichner',
-				fixingRefused: 'Das Fixieren wird verweigert, da es nur EINE sichtbare gelöste Spalte gibt',
-				fixingRefusedMinVisibleAreaWidth: 'Aufgrund der Mindestbreite des sichtbaren Bereichs für gelöste Spalten ist das Fixieren der Spalte nicht erlaubt',
-				alreadyHidden: 'Sie versuchen, eine ausgeblendete Spalte zu fixieren oder zu lösen',
-				alreadyUnfixed: 'Die Spalte, die Sie lösen wollen, ist bereits gelöst',
-				alreadyFixed: 'Die Spalte, die Sie fixieren wollen, ist bereits fixiert',
-				unfixingRefused: 'Das Lösen wird verweigert, da es nur eine sichtbare fixierte Spalte und mindestens eine ausgeblendete fixierte Spalte gibt.',
-				targetNotFound: 'Zielspalte mit Schlüssel {key} konnte nicht gefunden werden. Überprüfen Sie den Schlüssel, der für die Suche verwendet wurde, und passen Sie ihn, wenn nötig, an.'
-			}
+			noneError: 'Kein Fehler',
+			notValidIdentifierError: 'Es gibt keine Spalte mit dem angegebenen Bezeichner',
+			fixingRefusedError: 'Das Fixieren wird verweigert, da es nur EINE sichtbare gelöste Spalte gibt',
+			fixingRefusedMinVisibleAreaWidthError: 'Aufgrund der Mindestbreite des sichtbaren Bereichs für gelöste Spalten ist das Fixieren der Spalte nicht erlaubt',
+			alreadyHiddenError: 'Sie versuchen, eine ausgeblendete Spalte zu fixieren oder zu lösen',
+			alreadyUnfixedError: 'Die Spalte, die Sie lösen wollen, ist bereits gelöst',
+			alreadyFixedError: 'Die Spalte, die Sie fixieren wollen, ist bereits fixiert',
+			unfixingRefusedError: 'Das Lösen wird verweigert, da es nur eine sichtbare fixierte Spalte und mindestens eine ausgeblendete fixierte Spalte gibt.',
+			targetNotFoundError: 'Zielspalte mit Schlüssel {key} konnte nicht gefunden werden. Überprüfen Sie den Schlüssel, der für die Suche verwendet wurde, und passen Sie ihn, wenn nötig, an.'
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};

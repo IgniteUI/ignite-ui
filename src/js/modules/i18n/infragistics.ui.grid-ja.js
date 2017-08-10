@@ -364,17 +364,15 @@
 				excelNavigationNotSupportedWithCurrentEditMode: "ExcelNavigation に異なる構成を使用してください。editMode は cell または row に設定してください。",
 				initialFixingNotApplied: '初期化の固定設定を {0} キーの列に適用できませんでした。理由: {1}', // {0} is placeholder for columnKey, {1} error message
 				setOptionGridWidthException: 'グリッドの幅の値が無効です。固定列がある場合、固定されていない列の表示可能な領域の幅を minimalVisibleAreaWidth の値以上に設定する必要があります。',
-				internalErrors: {
-					none: 'グリッドが正しく構成されました。',
-					notValidIdentifier: '指定した列キーは有効ではありません。定義済みグリッド列のいずれかのキーと一致する列キーを使用してください。',
-					fixingRefused: 'この列の固定は現在サポートされていません。他の表示列の固定解除または非表示の固定解除列で最初に showColumn() メソッドを使用してください。 ',
-					fixingRefusedMinVisibleAreaWidth: 'この列は固定できません。グリッドの幅が列を固定するための利用可能なスペースを超えています。',
-					alreadyHidden: 'この列の固定または固定解除は現在できません。showColumn() メソッドは、最初に列に使用してください。',
-					alreadyUnfixed: 'この列はすでに固定解除されています。',
-					alreadyFixed: 'この列はすでに固定されています。',
-					unfixingRefused: '現在この列の固定解除はできません。showColumn() メソッドは、最初に非表示の固定列に使用してください。',
-					targetNotFound: 'キー {key} のあるターゲット列がありません。検索でキーが使用されることを確認し、必要に応じて変更してください。'
-				}
+				noneError: 'グリッドが正しく構成されました。',
+				notValidIdentifierError: '指定した列キーは有効ではありません。定義済みグリッド列のいずれかのキーと一致する列キーを使用してください。',
+				fixingRefusedError: 'この列の固定は現在サポートされていません。他の表示列の固定解除または非表示の固定解除列で最初に showColumn() メソッドを使用してください。 ',
+				fixingRefusedMinVisibleAreaWidthError: 'この列は固定できません。グリッドの幅が列を固定するための利用可能なスペースを超えています。',
+				alreadyHiddenError: 'この列の固定または固定解除は現在できません。showColumn() メソッドは、最初に列に使用してください。',
+				alreadyUnfixedError: 'この列はすでに固定解除されています。',
+				alreadyFixedError: 'この列はすでに固定されています。',
+				unfixingRefusedError: '現在この列の固定解除はできません。showColumn() メソッドは、最初に非表示の固定列に使用してください。',
+				targetNotFoundError: 'キー {key} のあるターゲット列がありません。検索でキーが使用されることを確認し、必要に応じて変更してください。'
 		};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
