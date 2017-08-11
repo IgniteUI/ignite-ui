@@ -491,12 +491,14 @@ namespace Infragistics.Web.Mvc
 
             object ds;
 
-            List<object> trimmedData = TransformData(queryableDS, this.Bindings, 0);
+			// N.A. 8/11/2017 Bug #240937: Don't transform data cause it seems to be unnecessary operation on server-side, which is slowing rendering.
+			// It's better to send larger JSON object rather than using Reflection to serialize defined bindings (Discussed with K.D.).
+			//List<object> trimmedData = TransformData(queryableDS, this.Bindings, 0);
 
-            if (this.DataView == null)
+			if (this.DataView == null)
             {
-                this.DataView = new LargeJsonResult(trimmedData);
-                ds = trimmedData;
+                this.DataView = new LargeJsonResult(queryableDS);
+                ds = queryableDS;
             }
             else
                 ds = this.DataView.Value;
@@ -578,9 +580,11 @@ namespace Infragistics.Web.Mvc
                 {
                     throw new Exception("The supplied DataSource for key: " + searchField + " must be of Type IEnumerable or IQueryable");
                 }
-                List<object> trimmedData = TransformData(queryableDS, this.Bindings, 0);
-                this.DataView.Value = trimmedData;
-            }
+				// N.A. 8/11/2017 Bug #240937: Don't transform data cause it seems to be unnecessary operation on server-side, which is slowing rendering.
+				// It's better to send larger JSON object rather than using Reflection to serialize defined bindings (Discussed with K.D.).
+				//List<object> trimmedData = TransformData(queryableDS, this.Bindings, 0);
+				this.DataView.Value = queryableDS;
+			}
         }
 
         /// <summary>
@@ -626,9 +630,8 @@ namespace Infragistics.Web.Mvc
                 Dictionary<string, object> d = new Dictionary<string, object>();
                 if (t == null)
                 {
-					// I.G. Jun 23rd, 2017 Bug #238881 Data binding does not work when using model of type interface.
-					// Passing the current type as it can change
-					t = queryable.ElementType;
+					// N.A. 8/11/2017 Bug #240937: Revert I.G. change cause it is a regression.
+					t = record.GetType();
 				}
                 // for each column on the root level, add the property value which corresponds to it 
                 foreach (string key in keys)
