@@ -256,7 +256,7 @@
         _renderHeaderColumns: function ($container) {
             /* function is called when the internal event _renderingMultiColumnHeader is called */
             /* analyze multicolumn headers - set for each row the necessary header cells and renders header columns */
-            var $th, i, j, k, oldCols, parents, key, headersTable, parentCol, mchElement,
+            var $th, i, j, k, oldCols, parents, key, headersTable, parentCol, mchElement, $col,
                 cols = this.grid.options.columns, mchChildren, isToHide,
                 colsLength = cols.length,
                 initHiddenCols = this.grid._initialHiddenColumns,
@@ -298,6 +298,11 @@
                     /* M.H. 27 Mar 2013 Fix for bug #117468: When the grid is bound to remote data and at least one column from (the first defined) column group is hidden by default, that column"s header cell is still visible while the grid is waiting for the data */
                     key = initHiddenCols[ i ].key;
                     this.grid.container().find("#" + gridId + "_" + key).css("display", "none");
+					/* M.K. Fix for bug 240921 - When there is an initially hidden column the widths are incorrect since the th element is hidden (displya:none),
+					while the col in the colgroup remains and its width gets applied to the next visible th element. Therefore the col for the hidden th should be removed. */
+					$col = this.grid.headersTable().find(">colgroup>col")
+						.eq(this.grid.getVisibleIndexByKey(key, true));
+					$col.remove();
                     parents = this.grid._getParentsMultiHeader(key);
                     /* M.H. 3 Apr 2013 Fix for bug #138703: Initially hidden column hides all group of multi column headers */
                     for (j = 0; j < parents.length; j++) {

@@ -256,6 +256,44 @@
 					res = $("#grid1").igGridColumnFixing("fixColumn", "ProductData");
 					ok(res.colWidth === 400 && res.error, "Fixing MCH coumn with key 'ProductData' should not be allowed");
 				});
+				
+							//bug 240921
+			test("Test that if there is an initially hidden column, initially fixed columns and multi-column headers the widths of the columns in the fixed area are correct.", function () {
+				var res, opts = {
+					height: 200,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "0px", hidden:true },
+						{
+							headerText: "Product Data", key: "ProductData", group: [
+							  { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" }
+							]
+						},
+				{ headerText: "Dummy 1", key: "Dummy1", dataType: "string", width: "110px" },
+				{ headerText: "Dummy 2", key: "Dummy2", dataType: "string", width: "110px" },
+					],
+					features: [
+						{
+							name: "MultiColumnHeaders"
+						},
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{ columnKey: 'ProductData', isFixed: true }
+							]
+						}
+					],
+					width: "600px",
+					dataSource: [{ "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381", "Dummy1": "aaaa", "Dummy2": "AAAA" }]
+				};
+				$.ig.testingCF.createGrid($("#grid1"), opts);
+
+				var grid =$("#grid1").data("igGrid");
+				//verify colgroups
+				equal($("#grid1_Name").outerWidth(), 200, "Column width should be retained.");
+				 var col = $("#grid1_headers_fixed").find(">colgroup>col")
+						.eq(grid.getVisibleIndexByKey("Name", true));
+				equal(col.css("width"), "200px", "Verify width in col group.");
+			});
 		});
 	</script>
 </head>
