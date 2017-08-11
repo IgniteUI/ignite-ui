@@ -427,12 +427,16 @@
 				prevColumns = this._prevSortedColumns,
 				sortedColumns = this._getSortedColumns(expressions);
 			for (key in sortedColumns) {
-				if (!prevColumns[ key ] && settings[ key ].mergeOn === "sorting") {
+				if (sortedColumns.hasOwnProperty(key) &&
+					!prevColumns[ key ] &&
+					settings[ key ].mergeOn === "sorting") {
 					model[ key ].merged = true;
 				}
 			}
 			for (key in prevColumns) {
-				if (!sortedColumns[ key ] && settings[ key ].mergeOn === "sorting") {
+				if (prevColumns.hasOwnProperty(key) &&
+					!sortedColumns[ key ] &&
+					settings[ key ].mergeOn === "sorting") {
 					model[ key ].merged = false;
 				}
 			}
@@ -656,6 +660,8 @@
 			this._registerEvents();
 			this._initColumnSettings();
 			this._createModel();
+			// cache sorted columns for future comparisons
+			this._prevSortedColumns = this._getSortedColumns();
 		}
 	});
 	$.extend($.ui.igGridCellMerging, { version: "<build_number>" });

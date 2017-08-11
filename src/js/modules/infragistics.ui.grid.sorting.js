@@ -1759,6 +1759,7 @@
 				noCancel = this._trigger(this.events.columnSorting, null,
 					{ columnKey: colKey, direction: newDir, owner: this, newExpressions: sortingNewExprs });
 			}
+			this.grid._fireInternalEvent("_sortedColumnsChanging", sortingNewExprs);
 			if (noCancel) {
 				/* M.H. 14 Apr 2015 Fix for bug 192560: When sorting is disabled hiding and showing a column applies the sorting style*/
 				s.currentSortDirection = curNewExpr.dir.startsWith("asc") ? "ascending" : "descending";
@@ -1830,7 +1831,7 @@
 				}
 			}
 		},
-		sortMultiple: function () {
+		sortMultiple: function (expressions) {
 			/* Sorts the data in grid columns and updates the UI.\
 			```
 				$(".selector").%%WidgetName%%("sortMultiple");
@@ -1884,6 +1885,7 @@
 				});
 				/* A.T. 13 April 2011 fix for bug #72284*/
 				this.grid.element.trigger("iggriduisoftdirty", { owner: this });
+				this.grid._fireInternalEvent("_sortedColumnsChanging", expr);
 				/* M.H. 18 July 2012 Fix for bug #105514*/
 				if (this._isResetClick === true) {
 					// M.H. 19 July 2012 Fix for bug #105514*/
@@ -1976,6 +1978,7 @@
 			}
 			if (noCancel) {
 				this.grid.element.trigger("iggriduisoftdirty", { owner: this });
+				this.grid._fireInternalEvent("_sortedColumnsChanging", expr);
 				$th.removeClass(this.css.sortableColumnHeaderFocus)
 					.removeClass(this.css.sortableColumnHeaderActive);
 				this._saveSortingExpressions();
