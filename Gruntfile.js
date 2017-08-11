@@ -1,7 +1,9 @@
 var config = {
 	scripts: "Source/ClientUI/js/**/*.js",
 	scriptsDir: "Source/ClientUI/js",
+	ossScriptsDir: "modules/igniteui/src/js",
 	modulesDir: "Source/ClientUI/js/modules",
+	ossModulesDir: "modules/igniteui/src/js/modules",
 	mobileScripts: "Source/MobileUI/js/**/*.js",
 	mobileScriptsDir: "Source/MobileUI/js/modules",
 	extensions: "Source/ClientUI/js/extensions/**/*.js",
@@ -24,49 +26,25 @@ module.exports = function (grunt) {
 		jshint: {
 			all: grunt.file.readJSON('config/all/jshint.json').config,
 			options: {
-				node: true,
-				browser: true,
-				esnext: true,
-				bitwise: true,
-				camelcase: true,
-				curly: true,
-				eqeqeq: true,
-				immed: true,
-				indent: 4,
-				latedef: true,
-				newcap: true,
-				noarg: true,
-				regexp: true,
-				undef: true,
-				unused: true,
-				trailing: true,
-				smarttabs: true,
-				jquery: true,
-				laxbreak: true,
-				// loopfunc: true,
-				// quotmark: "double",
-				globals: {},
+				jshintrc: true,
+				ignores: grunt.file.readJSON('config/all/jshintIgnore.json').config,
 				reporter: "ReporterJSHint.js",
-				reporterOutput: "jshint/report.html",
-				predef: [ "jQuery", "define", "window", "document", "setTimeout" ]
-			},
-			changed: {}
+				reporterOutput: "jshint/report.html"
+			}
 		},
-		jscs:
-		{
+		jscs: {
 			src: grunt.file.readJSON('config/all/jshint.json').config,
 			options: {
 				config: ".jscsrc",
+				maxErrors: null,
 				reporter: "ReporterJSCS.js",
 				reporterOutput: "jscs/report.html",
-				force: true,
-				maxErrors: null
+				excludeFiles: grunt.file.readJSON('config/all/jshintIgnore.json').config
 			}
 		},
 		qunit: {
 			all: ["<%= config.devTests%>"],
 			options: {
-				force: true,
 				timeout: 180000,
 				"--web-security": "no",
 				coverage: {
@@ -115,8 +93,8 @@ module.exports = function (grunt) {
 					from: '../src/',
 					to: '../Source/ClientUI/'
 				}, {
-					from: '../bower_components/',
-					to: '../Builds/JavaScript/bower_components/'
+					from: '../../bower_components/',
+					to: '/bower_components/'
 				}, { // Loader tests use reference paths in the test, that's why the need to be also replaced. 
 					from: 'indexOf("ignite-ui/src',
 					to: 'indexOf("Source/ClientUI'
@@ -207,7 +185,7 @@ module.exports = function (grunt) {
 					},
 					encoding: 'utf8',
 					body: function () {
-						return JSON.stringify(grunt.file.readJSON('./jshint/report.json'));
+						return JSON.stringify(grunt.file.readJSON('jshint/report.json'));
 					},
 					callback: function (err, response, body) {
 						if (err) {
@@ -215,7 +193,7 @@ module.exports = function (grunt) {
 						}
 					}
 				},
-				dest: './jshint/apiJshintResponse.json'
+				dest: 'jshint/apiJshintResponse.json'
 			},
 			qunit: {
 				options: {
@@ -227,7 +205,7 @@ module.exports = function (grunt) {
 					},
 					encoding: 'utf8',
 					body: function () {
-						return JSON.stringify(grunt.file.readJSON('./tests/qunitReport.json'));
+						return JSON.stringify(grunt.file.readJSON('tests/qunitReport.json'));
 					},
 					callback: function (err, response, body) {
 						if (err) {
@@ -235,7 +213,7 @@ module.exports = function (grunt) {
 						}
 					}
 				},
-				dest: './tests/apiQunitResponse.json'
+				dest: 'tests/apiQunitResponse.json'
 			},
 			coverage: {
 				options: {
@@ -250,7 +228,7 @@ module.exports = function (grunt) {
 						var coverageReport, transformedReport, CodeCoverageRunDetail, name, fileName, fileResults,
 							date = new Date();
 
-						coverageReport = grunt.file.readJSON('./tests/coverageReportJSON/coverage-summary.json');
+						coverageReport = grunt.file.readJSON('tests/coverageReportJSON/coverage-summary.json');
 						transformedReport = {
 							"RunOn": date,
 							"CodeCoverageRunDetails": []
@@ -277,16 +255,16 @@ module.exports = function (grunt) {
 						}
 					}
 				},
-				dest: './tests/apiCoverageResponse.json'
+				dest: 'tests/apiCoverageResponse.json'
 			}
 		},
 		clean: {
-			all: ["bower_components", "jshint", "jscs", "temp", "Source"],
-			results: ["tests", "jshint", "jscs", "Source"],
+			all: ["bower_components", "jshint", "jscs", "temp"],
+			results: ["jshint", "jscs"],
 			jshint: ["jshint"],
 			jscs: ["jscs"],
-			tests: ["tests", "Source"],
-			coverageTemp: ["Source"],
+			tests: ["tests/err"],
+			coverageTemp: [],
 			temp: ["instrumentedFiles"]
 		},
 		watch: {
@@ -412,7 +390,6 @@ module.exports = function (grunt) {
 	grunt.loadNpmTasks('grunt-text-replace');
 	grunt.loadNpmTasks('grunt-http');
 	grunt.loadNpmTasks('grunt-shell');
-	grunt.option("force", true ); // Continue grunt task execution on error
 	
 	// Create custom tasks
 	grunt.task.registerTask("hint", "A sample task to run JSHINT", function(control) {
@@ -444,8 +421,8 @@ module.exports = function (grunt) {
 		}
 	});
 	grunt.task.registerTask("test", "A sample task to run dev tests and coverage for a single control or for all of them.", function(control) {
-		var controlFeature, matches, path = "";
-		//grunt.task.run("clean:tests");
+		var i, matches, path = "";
+		grunt.task.run("clean:tests");
 		if(!!control) {
 			matches = control.split("-");
 			if (matches.length > 1) {
@@ -478,10 +455,6 @@ module.exports = function (grunt) {
 			// The next task is similar to qunit:all, in difference that the coverage results will be shown control by control
 			// This is beacuse if a single test fails then the coverage is not shown at all.
 			grunt.task.run("qunitReport:init");
-			/*grunt.task.run("test:dv", "test:combo", "test:grid", 
-							"test:dialog", "test:editors", "test:tree", "test:htmleditor",
-							"test:rating", "test:splitter", "test:templating", "test:managers",
-							"test:upload", "test:videoplayer", "test:mobile");*/
 			grunt.task.run("qunit:all");
 			grunt.task.run("qunitReport:finalize");
 		}
@@ -511,16 +484,21 @@ module.exports = function (grunt) {
 		}
 	});
 	grunt.task.registerTask("verify", "A sample task to run jshint, instrument files, dev tests and coverage.", function(control) {
-		// grunt.task.run("clean:results");
 	    if (!!control) {
 	        if (control === "excel") {
 	        	grunt.task.run("shell:startServer", "hint:" + control, "cs:" + control, "test:" + control, "shell:stopServer");
 	        } else {
-	        	grunt.task.run("hint:" + control, "cs:" + control, "replace:oss", "test:" + control);
+	        	grunt.task.run("hint:" + control, "cs:" + control, "test:" + control);
 	        }
 	    } else {
-	    	grunt.task.run("shell:startServer", "hint", "http:hint", "cs", "replace:oss", "test", "http:qunit", "http:coverage", "shell:stopServer", "sendmail"); // + config/all/tests.json --> One Report
+	    	grunt.task.run("hint", "cs", "test", "sendmail");
 		}
 	});
-	//grunt.registerTask("build", ["concat", "uglify"]);
+	grunt.task.registerTask("build", "Combine output files and prepare output", function() {
+		grunt.task.run("clean:build");
+		grunt.task.run("copy");
+		grunt.task.run("concat");
+	    grunt.task.run("uglify");
+		grunt.task.run("cssmin");
+	});
 };
