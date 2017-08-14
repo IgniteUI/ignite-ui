@@ -48,16 +48,16 @@
 		deleteAppointmentDialogConfirmation: "Искате ли да изтриете тази среща?",
 		deleteAppointmentDialogDeleteButtonLabel: "Изтриване",
 		deleteAppointmentDialogCancelButtonLabel: "Отказ",
-		appointmentDialogColorLabel: "Ресурс",
+		appointmentDialogResourceLabel: "Ресурс",
 		invalidIntervalErrorMessage: "Крайната дата предхожда началната дата.",
 		dialogCloseButtonText: "Затваряне",
-		countNumericEditorLabel: "Count",
-		reccuringEventLabel: "Recurring event",
-		frequencyComboLabel: "Frequency",
-		dateRecurrenceFrequencyDaily: "Daily",
-		dateRecurrenceFrequencyWeekly: "Weekly",
-		dateRecurrenceFrequencyMonthly: "Monthly",
-		dateRecurrenceFrequencyYearly: "Yearly"
+		countNumericEditorLabel: "Брой",
+		recurringEventLabel: "Повтарящо се събитие",
+		frequencyComboLabel: "Честота",
+		dateRecurrenceFrequencyDaily: "Дневно",
+		dateRecurrenceFrequencyWeekly: "Седмично",
+		dateRecurrenceFrequencyMonthly: "Месечно",
+		dateRecurrenceFrequencyYearly: "Годишно"
 	};
 	$.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.bg.Scheduler;
 	return $.ig.locale.bg;

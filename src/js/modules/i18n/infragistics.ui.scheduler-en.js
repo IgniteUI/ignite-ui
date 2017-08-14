@@ -52,7 +52,7 @@
 		invalidIntervalErrorMessage: "The end date you entered occurs before the start date.",
 		dialogCloseButtonText: "Close",
 		countNumericEditorLabel: "Count",
-		reccuringEventLabel: "Recurring event",
+		recurringEventLabel: "Recurring event",
 		frequencyComboLabel: "Frequency",
 		dateRecurrenceFrequencyDaily: "Daily",
 		dateRecurrenceFrequencyWeekly: "Weekly",

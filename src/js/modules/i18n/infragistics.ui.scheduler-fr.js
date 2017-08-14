@@ -52,7 +52,7 @@
 		invalidIntervalErrorMessage: "La date de fin entrée a lieu avant la date de début.",
 		dialogCloseButtonText: "Fermer",
 		countNumericEditorLabel: "Count",
-		reccuringEventLabel: "Recurring event",
+		recurringEventLabel: "Recurring event",
 		frequencyComboLabel: "Frequency",
 		dateRecurrenceFrequencyDaily: "Daily",
 		dateRecurrenceFrequencyWeekly: "Weekly",

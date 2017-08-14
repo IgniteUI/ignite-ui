@@ -26,6 +26,7 @@
 * infragistics.dv_core.js
 * infragistics.dv_jquerydom.js
 * infragistics.datasource.js
+* infragistics.ui.widget.js
 * infragistics.scheduler.core.js
 * infragistics.ui.scheduler.core.js
 * infragistics.ui.shared.js
@@ -54,7 +55,7 @@
 	if (typeof define === "function" && define.amd) {
 
 		// AMD. Register as an anonymous module.
-		define([ 
+		define([
 			"jquery",
 			"jquery-ui",
 			"./infragistics.util",
@@ -946,8 +947,10 @@
 		_createWidget: function () {
 			this._options = {
 				resoucesById: {},
-				resourcesComboItemTemplate: "<span class='" + this.css.resourcesComboItemColor + "'></span>" +
-											"<span class='" + this.css.resourcesComboItemDisplayText + "'>${displayName}</span>",
+				resourcesComboItemTemplate: "<span class='" + this.css.resourcesComboItemColor +
+											"'></span>" +
+											"<span class='" + this.css.resourcesComboItemDisplayText +
+											"'>${displayName}</span>",
 				tabletBreakpoint: 768,
 				mobileBreakpoint: 576,
 				$header: undefined,
@@ -1006,7 +1009,7 @@
 				currentAppointment: null,
 				$deleteAppointmentDialog: undefined,
 				$deleteAppointmentDialogCancelButton: undefined,
-				$deleteAppointmentDialogDeleteButton: undefined
+				$deleteAppointmentDialogDeleteButton: undefined,
 			};
 			this._superApply(arguments);
 		},
@@ -1072,7 +1075,7 @@
 					.appendTo(this._options.$header);
 				this._options.$todayButton
 					.append($("<span></span>").addClass(this.css.todayButtonIcon));
-				this._options.$todayButton.append("<span>" +
+				this._options.$todayButton.append("<span data-localeid='todayButton'>" +
 					this._getLocaleValue("todayButton") + "</span>");
 			}
 		},
@@ -1084,12 +1087,20 @@
 
 			this._options.$previousButton = $("<div><span></span></div>")
 				.addClass(this.css.previousButton)
-				.attr("title", this._getLocaleValue("previous"))
+				.attr({
+					"title": this._getLocaleValue("previous"),
+					"data-localeid": "previous",
+					"data-localeattr": "title"
+				})
 				.appendTo(this._options.$navigator);
 
 			this._options.$dateRangeButton = $("<div></div>")
 				.addClass(this.css.dateRangeButton)
-				.attr("title", this._getLocaleValue("dateRange"))
+				.attr({
+					"title": this._getLocaleValue("dateRange"),
+					"data-localeid": "dateRange",
+					"data-localeattr": "title"
+				})
 				.appendTo(this._options.$navigator);
 
 			this._renderCalendar();
@@ -1100,7 +1111,11 @@
 
 			this._options.$nextButton = $("<div><span></span></div>")
 				.addClass(this.css.nextButton)
-				.attr("title", this._getLocaleValue("next"))
+				.attr({
+					"title": this._getLocaleValue("next"),
+					"data-localeid": "next",
+					"data-localeattr": "title"
+				})
 				.appendTo(this._options.$navigator);
 		},
 		_renderCalendar: function () {
@@ -1140,17 +1155,18 @@
 					.addClass(self.css.tabs)
 					.appendTo(this._options.$tabs)
 					.append($("<span></span>").addClass(self.css[ value + "TabIcon" ]))
-					.append("<span>" + this._getLocaleValue(value) + "</span>");
+					.append("<span data-localeid='" + value +
+						"'>" + this._getLocaleValue(value) + "</span>");
 		},
 		_setDefaults: function () {
 			var selDate = this.options.selectedDate,
 				interval = this.options.agendaViewSettings.dateRangeInterval,
 				settings = this.options.monthViewSettings,
-				orientation = this._getSplitOrientation(), 
+				orientation = this._getSplitOrientation(),
 				coreOptions;
 
 			this.options.viewMode = this.options.viewMode !== null ?
-				this.options.viewMode : this.options.views[0] || "monthView";
+				this.options.viewMode : this.options.views[ 0 ] || "monthView";
 
 			coreOptions = $.extend(true, {}, this.options);
 
@@ -1197,8 +1213,9 @@
 			} else if (viewMode === "agendaView") {
 				pattern = this._options.agendaFormat;
 			}
-			// 10.07.2017 H.A.fix bug #234875: Last igScheduler on the page overwrites the date range button text of all other schedulers
-			this._options.$dateRangeButtonTextContainer.text($.datepicker.formatDate(pattern, date));
+			/* 10.07.2017 H.A.fix bug #234875: Last igScheduler on the page overwrites the date range button text of all other schedulers */
+			this._options.$dateRangeButtonTextContainer
+				.text($.datepicker.formatDate(pattern, date));
 		},
 		_tabSwitcher: function (mode, event) {
 			var currentSelectedView = this.options.viewMode,
@@ -1222,8 +1239,10 @@
 				case "monthView":
 					this._options.$scheduler.igSchedulerCore("option", "viewMode", "monthView");
 					this.options.viewMode = "monthView";
-					this._options.$calendar.datepicker("option", "dateFormat", this._options.monthFormat);
-					var minDate = this._options.$scheduler.igSchedulerCore("option", "agendaViewMinimumDate");
+					this._options.$calendar
+						.datepicker("option", "dateFormat", this._options.monthFormat);
+					var minDate = this._options.$scheduler
+						.igSchedulerCore("option", "agendaViewMinimumDate");
 					this._selectDate(minDate);
 					this._options.$calendar.datepicker("hide");
 					this._options.$dateRangeButton.removeClass(this.css.dateRangeButton);
@@ -1239,8 +1258,10 @@
 				case "agendaView":
 					this._options.$scheduler.igSchedulerCore("option", "viewMode", "agendaView");
 					this.options.viewMode = "agendaView";
-					this._options.$calendar.datepicker("option", "dateFormat", this._options.agendaFormat);
-					this._selectDate(this._options.$scheduler.igSchedulerCore("option", "selectedDate"));
+					this._options.$calendar
+						.datepicker("option", "dateFormat", this._options.agendaFormat);
+					this._selectDate(this._options.$scheduler
+						.igSchedulerCore("option", "selectedDate"));
 					this._options.$dateRangeButton.removeClass(this.css.disabledDateRangeButton);
 					this._options.$dateRangeButton.addClass(this.css.dateRangeButton);
 					if (this._options.$agendaViewButton) {
@@ -1256,7 +1277,8 @@
 			var newDate, startAgendaRangeDate, agendaRange, noCancel;
 
 			if (this._options.$scheduler.igSchedulerCore("option", "viewMode") === "monthView") {
-				newDate = new Date(this._options.$scheduler.igSchedulerCore("option", "selectedDate"));
+				newDate = new Date(this._options.$scheduler
+					.igSchedulerCore("option", "selectedDate"));
 				newDate.setMonth(newDate.getMonth() + delta);
 				noCancel = this._triggerMonthChanging(event, newDate);
 
@@ -1436,7 +1458,8 @@
 				   this._formatDateToAMPM(args.appointment.end());
 				this._options.$appointmentPopoverFromTo.text(fromTo);
 
-				element = this._options.$scheduler.igSchedulerCore("getElementForActivity", args.appointment,
+				element = this._options.$scheduler
+					.igSchedulerCore("getElementForActivity", args.appointment,
 					args.viewMode, args.clickedInDate);
 
 				setTimeout(function (self) {
@@ -1475,7 +1498,7 @@
 		},
 		_openAppointmentDialogForEditing: function () {
 			var appointment, fromDate, toDate, noCancel, resourceColor = null,
-				recurrenceRoot, reccurenceICalendarString, reccurence;
+				recurrenceRoot, recurrenceICalendarString, recurrence;
 			if (this._options.$appointmentDialog === undefined) {
 				this._renderAppointmentDialog();
 			}
@@ -1500,17 +1523,17 @@
 
 				if (appointment.recurrenceId() !== null) {
 					recurrenceRoot = appointment.recurrenceRoot();
-					reccurenceICalendarString = recurrenceRoot.recurrence();
-					reccurence =
-						$.ig.scheduler.DateRecurrence.fromICalendarString(reccurenceICalendarString);
+					recurrenceICalendarString = recurrenceRoot.recurrence();
+					recurrence =
+						$.ig.scheduler.DateRecurrence.fromICalendarString(recurrenceICalendarString);
 
 					this._options.$appointmentDialogRecurrenceCheckbox
 						.igCheckboxEditor("value", true);
 
 					this._options.$appointmentDialogRecurrenceCountNumericEditor
-						.igNumericEditor("value", reccurence.count());
+						.igNumericEditor("value", recurrence.count());
 					this._options.$appointmentDialogRecurrenceFrequencyCombo
-						.igCombo("value", reccurence.frequency());
+						.igCombo("value", recurrence.frequency());
 
 					this._options.$appointmentDialogRecurrenceOptions.show();
 				}
@@ -1661,6 +1684,7 @@
 							noCancel = self._triggerAppointmentDialogClosing(isAppointmentNew);
 						if (noCancel) {
 							self._options.$appointmentDialog.igValidator("hide");
+
 							self._options.$appointmentDialogRecurrenceOptions.hide();
 						} else {
 							return false;
@@ -1681,7 +1705,8 @@
 		_renderAppointmentDialogSubject: function (container) {
 			var $subjectContainer = $("<div></div").addClass(this.css.appointmentDialogFormGroup),
 				$subjectLabel = $("<label></label>")
-					.text(this._getLocaleValue("appointmentDialogSubjectLabel"));
+					.text(this._getLocaleValue("appointmentDialogSubjectLabel"))
+					.attr("data-localeid", "appointmentDialogSubjectLabel");
 
 			this._options.$appointmentDialogSubject = $("<input type='text' />")
 				.addClass(this.css.appointmentDialogSubject);
@@ -1698,7 +1723,8 @@
 			var $locationContainer = $("<div></div>")
 					.addClass(this.css.appointmentDialogFormGroup),
 				$locationLabel = $("<label></label>")
-					.text(this._getLocaleValue("appointmentDialogLocationLabel"));
+					.text(this._getLocaleValue("appointmentDialogLocationLabel"))
+					.attr("data-localeid", "appointmentDialogLocationLabel");
 
 			this._options.$appointmentDialogLocation = $("<input type='text' />")
 				.addClass(this.css.appointmentDialogLocation);
@@ -1716,7 +1742,8 @@
 				$fromContainer = $("<div></div>").addClass(this.css.sideBySideGroup),
 				$fromLabel = $("<label></label>")
 					.addClass(this.css.appointmentDialogFromDateTimeLabel)
-					.text(this._getLocaleValue("appointmentDialogFromLabel")),
+					.text(this._getLocaleValue("appointmentDialogFromLabel"))
+					.attr("data-localeid", "appointmentDialogFromLabel"),
 				$fromDateContainer = $("<div></div>")
 					.addClass(this.css.appointmentDialogFormGroup),
 				$fromTimeContainer = $("<div></div>")
@@ -1740,7 +1767,8 @@
 			fromDateOptions = $.extend({}, {
 				valueChanged: function () {
 					self._triggerValidationForToDate();
-				}
+				},
+				language: this.options.language
 			}, this._options.appointmentDialogDatePickersOptions);
 
 			fromTimeOptions = $.extend({}, {
@@ -1749,7 +1777,8 @@
 				},
 				rendered: function (evt, ui) {
 					self._overwriteSpinHandlers(ui.owner);
-				}
+				},
+				language: this.options.language
 			}, this._options.appointmentDialogTimePickersOptions);
 
 			this._options.$appointmentDialogFromDate.igDatePicker(fromDateOptions);
@@ -1762,10 +1791,11 @@
 			var self = this,
 				$toContainer = $("<div></div>").addClass(this.css.sideBySideGroup),
 				$toLabel = $("<label></label>").addClass(this.css.appointmentDialogToDateTimeLabel)
-					.text(this._getLocaleValue("appointmentDialogToLabel")),
+					.text(this._getLocaleValue("appointmentDialogToLabel"))
+					.attr("data-localeid", "appointmentDialogToLabel"),
 				$toDateContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$toTimeContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-				toTimeOptions;
+				toDateOptions, toTimeOptions;
 
 			this._options.$appointmentDialogToDate = $("<input type='text' />")
 				.addClass(this.css.appointmentDialogToDate);
@@ -1781,17 +1811,21 @@
 					.append($toDateContainer)
 					.append($toTimeContainer));
 
+			toDateOptions = $.extend({}, {
+				language: this.options.language
+			}, this._options.appointmentDialogDatePickersOptions);
+
 			toTimeOptions = $.extend({}, {
 				valueChanged: function () {
 					self._triggerValidationForToDate();
 				},
 				rendered: function (evt, ui) {
 					self._overwriteSpinHandlers(ui.owner);
-				}
+				},
+				language: this.options.language
 			}, this._options.appointmentDialogTimePickersOptions);
 
-			this._options.$appointmentDialogToDate
-				.igDatePicker(this._options.appointmentDialogDatePickersOptions);
+			this._options.$appointmentDialogToDate.igDatePicker(toDateOptions);
 			this._options.$appointmentDialogToTime.igDateEditor(toTimeOptions);
 		},
 		_overwriteSpinHandlers: function (editor) {
@@ -1804,13 +1838,13 @@
 
 			oldSpinEditMode = editor._spinEditMode;
 			editor._spinEditMode = function (delta, userInteraction) {
-				oldSpinEditMode.apply(editor, [  
+				oldSpinEditMode.apply(editor, [
 					delta * self._getDelta(editor, spinMinutesDelta, delta),
 					userInteraction ]);
 			};
 			oldSpinDisplayMode = editor._spinDisplayMode;
 			editor._spinDisplayMode = function (delta, userInteraction) {
-				oldSpinDisplayMode.apply(editor, [  delta * spinMinutesDelta, userInteraction ]);
+				oldSpinDisplayMode.apply(editor, [ delta * spinMinutesDelta, userInteraction ]);
 			};
 		},
 		_getDelta: function (editor, delta) {
@@ -1819,19 +1853,22 @@
 		_renderAppointmentDialogResource: function (container) {
 			var $ownerContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
 				$ownerLabel = $("<label></label>").text(
-					this._getLocaleValue("appointmentDialogResourceLabel")),
+					this._getLocaleValue("appointmentDialogResourceLabel"))
+					.attr("data-localeid", "appointmentDialogResourceLabel"),
 					comboOptions;
 
 			this._options.$appointmentDialogResourceCombo = $("<div></div>")
 					.addClass(this.css.resourcesCombo);
 
 			comboOptions = {
-				selectionChanged: $.proxy(this._appointmentDialogResourceComboSelectionChanged, this),
+				selectionChanged: $.proxy(
+					this._appointmentDialogResourceComboSelectionChanged, this),
 				itemsRendered: $.proxy(this._onAppointmentDialogResourcesComboItemsRendered, this),
 				textKey: "displayName",
 				valueKey: "id",
 				itemTemplate: this._options.resourcesComboItemTemplate,
-				dataSource: this.options.dataSource.resourceItemsSource()
+				dataSource: this.options.dataSource.resourceItemsSource(),
+				language: this.options.language
 			};
 
 			this._options.$appointmentDialogResourceCombo.igCombo(comboOptions);
@@ -1844,7 +1881,8 @@
 				color = null;
 
 			if (ui.items.length > 0) {
-				$colorContainer = $(ui.items[ 0 ].element).find("." + this.css.resourcesComboItemColor);
+				$colorContainer = $(ui.items[ 0 ].element)
+					.find("." + this.css.resourcesComboItemColor);
 				color = $colorContainer.css("background-color");
 			}
 
@@ -1852,10 +1890,11 @@
 		},
 		_renderAppointmentDialogRecurrence: function(container) {
 			var $ownerContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-			   $ownerLabel = $("<label></label>").text(
-					this._getLocaleValue("reccuringEventLabel")),
-				   self = this,
-				   checkboxOptions;
+			   	$ownerLabel = $("<label></label>").text(
+					this._getLocaleValue("recurringEventLabel"))
+			   			.attr("data-localeid", "recurringEventLabel"),
+				   	self = this,
+				   	checkboxOptions;
 
 			this._options.$appointmentDialogRecurrenceCheckbox = $("<div></div>")
 					.addClass(this.css.recurrenceCheckbox);
@@ -1863,7 +1902,7 @@
 			checkboxOptions = {
 				checked: false,
 				valueChanged: function (evt, ui) {
-					if (ui.newValue) {
+					if (ui.newValue === true) {
 						self._options.$appointmentDialogRecurrenceOptions.show();
 					} else {
 						self._options.$appointmentDialogRecurrenceOptions.hide();
@@ -1882,38 +1921,26 @@
 			this._options.$appointmentDialogRecurrenceOptions.hide();
 		},
 		_renderAppointmentDialogRecurrenceOptions: function (container) {
-			var $frequencyContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
+			var $frequencyContainer = $("<div></div>")
+					.addClass(this.css.appointmentDialogFormGroup),
 				$countContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-				$frequencyLabel = $("<label></label>").text(this._getLocaleValue("frequencyComboLabel")),
-				$countLabel = $("<label></label>").text(this._getLocaleValue("countNumericEditorLabel")),
+				$frequencyLabel = $("<label></label>").text(this._getLocaleValue("frequencyComboLabel"))
+					.attr("data-localeid", "frequencyComboLabel"),
+				$countLabel = $("<label></label>").text(this._getLocaleValue("countNumericEditorLabel"))
+					.attr("data-localeid", "countNumericEditorLabel"),
 				recurrenceFrequencyComboOptions,
 				recurrenceCountNumberEditorOptions;
 
-			this._options.$appointmentDialogRecurrenceOptions = $("<div></div>").addClass(this.css.sideBySideGroup);
+			this._options.$appointmentDialogRecurrenceOptions = $("<div></div>")
+				.addClass(this.css.sideBySideGroup);
 
 			this._options.$appointmentDialogRecurrenceFrequencyCombo = $("<div></div>");
 
 			recurrenceFrequencyComboOptions = {
 				textKey: "displayName",
 				valueKey: "id",
-				dataSource: [
-					{
-						id: $.ig.scheduler.DateRecurrenceFrequency.daily,
-						displayName: this._getLocaleValue("dateRecurrenceFrequencyDaily")
-					},
-					{
-						id: $.ig.scheduler.DateRecurrenceFrequency.weekly,
-						displayName: this._getLocaleValue("dateRecurrenceFrequencyWeekly")
-					},
-					{
-						id: $.ig.scheduler.DateRecurrenceFrequency.monthly,
-						displayName: this._getLocaleValue("dateRecurrenceFrequencyMonthly")
-					},
-					{
-						id: $.ig.scheduler.DateRecurrenceFrequency.yearly,
-						displayName: this._getLocaleValue("dateRecurrenceFrequencyYearly")
-					}
-				]
+				dataSource: this._getRecurrenceFrequency(),
+				language: this.options.language
 			};
 
 			this._options.$appointmentDialogRecurrenceCountNumericEditor = $("<div></div>");
@@ -1923,11 +1950,14 @@
 				minValue: 1,
 				value: 1,
 				buttonType: "spin",
+				language: this.options.language,
 				suppressNotifications: true
-			}
+			};
 
-			this._options.$appointmentDialogRecurrenceFrequencyCombo.igCombo(recurrenceFrequencyComboOptions);
-			this._options.$appointmentDialogRecurrenceCountNumericEditor.igNumericEditor(recurrenceCountNumberEditorOptions);
+			this._options.$appointmentDialogRecurrenceFrequencyCombo
+				.igCombo(recurrenceFrequencyComboOptions);
+			this._options.$appointmentDialogRecurrenceCountNumericEditor
+				.igNumericEditor(recurrenceCountNumberEditorOptions);
 
 			this._options.$appointmentDialogRecurrenceOptions.append($frequencyContainer
 				.append($frequencyLabel)
@@ -1939,6 +1969,26 @@
 
 			container.append(this._options.$appointmentDialogRecurrenceOptions);
 		},
+		_getRecurrenceFrequency: function() {
+			return [
+				{
+					id: $.ig.scheduler.DateRecurrenceFrequency.daily,
+					displayName: this._getLocaleValue("dateRecurrenceFrequencyDaily")
+				},
+				{
+					id: $.ig.scheduler.DateRecurrenceFrequency.weekly,
+					displayName: this._getLocaleValue("dateRecurrenceFrequencyWeekly")
+				},
+				{
+					id: $.ig.scheduler.DateRecurrenceFrequency.monthly,
+					displayName: this._getLocaleValue("dateRecurrenceFrequencyMonthly")
+				},
+				{
+					id: $.ig.scheduler.DateRecurrenceFrequency.yearly,
+					displayName: this._getLocaleValue("dateRecurrenceFrequencyYearly")
+				}
+			];
+		},
 		_toggleAppointmentDialogRecurrenceFrequencyRequiredValidaton(isRequired) {
 			var $appointmentDialog = this._options.$appointmentDialog;
 			
@@ -1947,8 +1997,11 @@
 			});
 		},
 		_renderAppointmentDialogDescription: function (container) {
-			var $descriptionContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-				$descirptionLabel = $("<label></label>").text(this._getLocaleValue("appointmentDialogDescriptionLabel"));
+			var $descriptionContainer = $("<div></div>")
+					.addClass(this.css.appointmentDialogFormGroup),
+				$descirptionLabel = $("<label></label>")
+					.text(this._getLocaleValue("appointmentDialogDescriptionLabel"))
+					.attr("data-localeid", "appointmentDialogDescriptionLabel");
 
 			this._options.$appointmentDialogDescription = $("<textarea></textarea>")
 				.addClass(this.css.appointmentDialogDescription);
@@ -2065,7 +2118,8 @@
 			var $dialogContainer = $("<div></div>"),
 				$dialogConfirmation = $("<div></div>")
 					.addClass(this.css.deleteAppointmentDialogConfirmation)
-					.text(this._getLocaleValue("deleteAppointmentDialogConfirmation")),
+					.text(this._getLocaleValue("deleteAppointmentDialogConfirmation"))
+					.attr("data-localeid", "deleteAppointmentDialogConfirmation"),
 				$dialogActions = $("<div></div>")
 					.addClass(this.css.deleteAppointmentDialogActions);
 
@@ -2125,7 +2179,8 @@
 									.igDateEditor("editorContainer");
 
 							if (isTimeSpanValid) {
-								$editorContainer.removeClass($.ui.igNotifier.prototype.css.errorState);
+								$editorContainer
+									.removeClass($.ui.igNotifier.prototype.css.errorState);
 							} else {
 								$editorContainer.addClass($.ui.igNotifier.prototype.css.errorState);
 							}
@@ -2196,7 +2251,7 @@
 				resource, comboItem, colorContainer, color;
 
 			for (var i = 0; i < resources.length; i++) {
-				resource = resources[  i ];
+				resource = resources[ i ];
 				comboItem = $appointmentDialogResourceCombo.igCombo("itemsFromValue", resource.id);
 				colorContainer = comboItem.element.find("." + this.css.resourcesComboItemColor);
 				color = this._getResourceColorById(resource.id);
@@ -2249,7 +2304,8 @@
 
 			this._options.$appointmentPopover.igPopover("hide");
 			if (this._options.currentAppointment.resourceId() !== null) {
-				resourceColor = this._getResourceColorById(this._options.currentAppointment.resourceId());
+				resourceColor = this._getResourceColorById(
+					this._options.currentAppointment.resourceId());
 			}
 
 			this._updateDeleteAppointmenDialogTitleColor(resourceColor);
@@ -2289,10 +2345,13 @@
 				resourceId: resourceId
 			};
 
-			if (this._options.$appointmentDialogRecurrenceCheckbox.igCheckboxEditor("value") === true) {
+			if (this._options.$appointmentDialogRecurrenceCheckbox
+					.igCheckboxEditor("value") === true) {
 				var recurrence = new $.ig.scheduler.DateRecurrence();
-				recurrence.frequency(this._options.$appointmentDialogRecurrenceFrequencyCombo.igCombo("value"));
-				recurrence.count(this._options.$appointmentDialogRecurrenceCountNumericEditor.igNumericEditor("value"));
+				recurrence.frequency(
+					this._options.$appointmentDialogRecurrenceFrequencyCombo.igCombo("value"));
+				recurrence.count(
+					this._options.$appointmentDialogRecurrenceCountNumericEditor.igNumericEditor("value"));
 
 				appointment.recurrence = recurrence.toICalendarString();
 			} else {
@@ -2329,7 +2388,8 @@
 			var appointmentNewData = this._getAppointmentFromDialog();
 			appointmentNewData.id = this._options.currentAppointment.id();
 
-			noCancel = this._triggerAppointmentEditing(this._options.currentAppointment.dataObject(),
+			noCancel = this._triggerAppointmentEditing(
+				this._options.currentAppointment.dataObject(),
 				appointmentNewData);
 			if (noCancel) {
 				this.editAppointment(this._options.currentAppointment, appointmentNewData);
@@ -2353,7 +2413,7 @@
 
 			appointment = appoinments.findRecordByKey(id);
 
-			if (appointment == null) {
+			if (appointment === null) {
 				return null;
 			}
 
@@ -2366,7 +2426,7 @@
 			}
 
 			for (var i = 0; i < translatedAppointmentObjects.count(); i++) {
-				if (translatedAppointmentObjects.item(i).id() == id) {
+				if (translatedAppointmentObjects.item(i).id() === id) {
 					return translatedAppointmentObjects.item(i);
 				}
 			}
@@ -2414,7 +2474,7 @@
 			}
 
 			result = dataSource.deleteAppointment(appointment);
-			// D.G. 17.5.2017 - Bug fix #237283 deleting an appointment does not remove it from the igDataSource - deleting the appointment from the igDataSoure
+			/* D.G. 17.5.2017 - Bug fix #237283 deleting an appointment does not remove it from the igDataSource - deleting the appointment from the igDataSoure */
 			dataSource.appointmentItemsSource().deleteRow(appointment.id(), true);
 
 			return result;
@@ -2627,6 +2687,7 @@
 			this._trigger(this.events.appointmentDeleted, null, args);
 		},
 		_setOption: function (key, value) {
+			this._super(key, value);
 			switch (key) {
 				case "viewMode":
 					this._viewMode(value);
@@ -2655,6 +2716,86 @@
 					break;
 				default:
 					this._options.$scheduler.igSchedulerCore("option", key, value);
+			}
+		},
+		changeLocale: function () {
+			this._options.locale = this._getLocaleValue("tag");
+
+			this._super(this.todayButton());
+			this._super(this._options.$navigator);
+			this._super(this._options.$tabs);
+
+			if (this._options.$appointmentDialog !== undefined) {
+				//if the appointment dialog is already opened
+				if (this._options.currentAppointment === undefined) {
+					//if opened for creating
+					this._options.$appointmentDialog.dialog("option", "title",
+					this._getLocaleValue("createNewAppointmentDialogTitle"));
+				} else {
+					//opened for editing
+					this._options.$appointmentDialog.dialog("option", "title",
+					this._getLocaleValue("editAppointmentDialogTitle"));
+				}
+				this._super(this._options.$appointmentDialog);
+				this._options.$appointmentDialog.dialog("option", "closeText",
+					this._getLocaleValue("dialogCloseButtonText"));
+				this._options.$appointmentDialogSubject.igTextEditor("option", "placeHolder",
+					this._getLocaleValue("appointmentDialogSubjectLabel")
+				);
+				this._options.$appointmentDialogLocation.igTextEditor("option", "placeHolder",
+					this._getLocaleValue("appointmentDialogLocationLabel")
+				);
+
+				this._options.$appointmentDialogCreateButton.igButton("option", "labelText",
+					this._getLocaleValue("appointmentDialogCreateButtonLabel")
+				);
+				this._options.$appointmentDialogSaveButton.igButton("option", "labelText",
+					this._getLocaleValue("appointmentDialogSaveButtonLabel")
+				);
+				this._options.$appointmentDialogCancelButton.igButton("option", "labelText",
+					this._getLocaleValue("appointmentDialogCancelButtonLabel")
+				);
+
+				this._options.$appointmentDialogFromDate
+					.igDatePicker("option", "language", this.options.language);
+				this._options.$appointmentDialogFromTime
+					.igDateEditor("option", "language", this.options.language);
+				this._options.$appointmentDialogToDate
+					.igDatePicker("option", "language", this.options.language);
+				this._options.$appointmentDialogToTime
+					.igDateEditor("option", "language", this.options.language);
+				this._options.$appointmentDialogResourceCombo
+					.igCombo("option", "language", this.options.language);
+				this._options.$appointmentDialogRecurrenceFrequencyCombo
+					.igCombo("option", "language", this.options.language);
+				this._options.$appointmentDialogRecurrenceFrequencyCombo
+					.igCombo("option", "dataSource", this._getRecurrenceFrequency());
+				this._options.$appointmentDialogRecurrenceCountNumericEditor
+					.igNumericEditor("option", "language", this.options.language);
+			}
+
+			if (this._options.$dayPopoverContainer !== undefined) {
+				this._destroyDayPopover();
+				this._renderDayPopover();
+			}
+			if (this._options.$appointmentPopoverContainer !== undefined) {
+				this._destroyAppointmentPopover();
+				this._renderAppointmentPopover();
+			}
+
+			if (this._options.$deleteAppointmentDialog !== undefined) {
+				this._super(this._options.$deleteAppointmentDialog);
+				this._options.$deleteAppointmentDialogCancelButton.igButton("option", "labelText",
+					this._getLocaleValue("deleteAppointmentDialogCancelButtonLabel")
+				);
+				this._options.$deleteAppointmentDialogDeleteButton.igButton("option", "labelText",
+					this._getLocaleValue("deleteAppointmentDialogDeleteButtonLabel")
+				);
+
+				this._options.$deleteAppointmentDialog.dialog({
+					title: this._getLocaleValue("deleteAppointmentDialogTitle"),
+					closeText: this._getLocaleValue("dialogCloseButtonText")
+				});
 			}
 		},
 		_setAgendaViewSettings: function (settings) {
@@ -2826,12 +2967,12 @@
 				this._options.resoucesById[ resource.id() ] = {
 					color: this.options.dataSource.getAppointmentBackgroundColor(resource),
 					displayName: resource.displayName()
-				}
+				};
 			}
 		},
 		_getResourceColorById: function (id) {
 			var resource = this._options.resoucesById[ id ];
-			
+
 			// if there is no resource with that empty string is returned
 			// which is the default color
 			if (!resource) {

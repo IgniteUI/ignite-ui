@@ -52,7 +52,7 @@
 		invalidIntervalErrorMessage: "Введенная дата окончания наступает до даты начала.",
 		dialogCloseButtonText: "закрыть",
 		countNumericEditorLabel: "Count",
-		reccuringEventLabel: "Recurring event",
+		recurringEventLabel: "Recurring event",
 		frequencyComboLabel: "Frequency",
 		dateRecurrenceFrequencyDaily: "Daily",
 		dateRecurrenceFrequencyWeekly: "Weekly",

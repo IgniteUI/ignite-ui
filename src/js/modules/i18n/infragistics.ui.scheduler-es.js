@@ -52,7 +52,7 @@
 		invalidIntervalErrorMessage: "La fecha de finalización introducida es anterior a la fecha de inicio.",
 		dialogCloseButtonText: "Cerrar",
 		countNumericEditorLabel: "Count",
-		reccuringEventLabel: "Recurring event",
+		recurringEventLabel: "Recurring event",
 		frequencyComboLabel: "Frequency",
 		dateRecurrenceFrequencyDaily: "Daily",
 		dateRecurrenceFrequencyWeekly: "Weekly",

@@ -52,7 +52,7 @@
 		invalidIntervalErrorMessage: "Das von Ihnen eingegebene Ende liegt vor dem Beginn.",
 		dialogCloseButtonText: "Schließen",
 		countNumericEditorLabel: "Count",
-		reccuringEventLabel: "Recurring event",
+		recurringEventLabel: "Recurring event",
 		frequencyComboLabel: "Frequency",
 		dateRecurrenceFrequencyDaily: "Daily",
 		dateRecurrenceFrequencyWeekly: "Weekly",
