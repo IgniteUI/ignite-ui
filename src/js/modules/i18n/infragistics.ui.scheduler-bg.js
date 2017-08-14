@@ -8,13 +8,13 @@
 */
 
 (function (factory) {
-    if (typeof define === "function" && define.amd) {
-        define( ["jquery"], factory );
-    } else {
-        factory(jQuery);
-    }
+	if (typeof define === "function" && define.amd) {
+		define( [], factory );
+	} else {
+		factory();
+	}
 }
-(function ($) {
+(function () {
     $.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.bg = $.ig.locale.bg || {};
