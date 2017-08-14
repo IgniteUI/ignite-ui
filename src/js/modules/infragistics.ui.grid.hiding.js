@@ -871,7 +871,7 @@
 			if ($dialog.length) {
 				$dialog[ this.options.dialogWidget ]("option", {
 					locale: {
-						modalDialogCaptionText: this._getLocaleValue("columnChooserCaptionText"),
+						modalDialogCaptionText: this._getLocaleValue("columnChooserCaptionLabel"),
 						buttonApplyText: this._getLocaleValue("columnChooserButtonApplyText"),
 						buttonCancelText: this._getLocaleValue("columnChooserButtonCancelText")
 					}
