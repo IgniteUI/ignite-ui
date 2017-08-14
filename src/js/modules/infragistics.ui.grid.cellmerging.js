@@ -547,9 +547,10 @@
 			}
 			cells = tbody.find("tr>td[aria-describedby=\'" + cellAria + "\']:not([gbsummarycell])");
 			i = sri > 0 ? sri - 1 : 0;
-			prevCell = cells.eq(i - sri);
+			prevCell = this.options.mergeType === "visual" ? 
+				(i - sri < 0 ? $() : cells.eq(i - sri)) : cells.eq(0);
 			prevRec = dv[ i++ ];
-			for (i; i < dv.length && i < sri + vrc; i++) {
+			for (i; i < dv.length && i < sri + vrc + 1; i++) {
 				curRec = dv[ i ];
 				curCell = cells.eq(i - sri);
 				if (this._mergingModel[ key ].fn.apply(this, [ prevRec, curRec, key ])) {
@@ -575,8 +576,13 @@
 						if (this.options.mergeType === "visual" && prevCell.length) {
 							prevCell.addClass(this.css.mergedCellsTop);
 						}
+						if (prevCell[ 0 ] === curCell[ 0 ]) {
+							count = 0;
+						} else {
+							count = 1;
+						}
 						startCell = prevCell;
-						count = 1;
+					//	count = 1;
 					}
 					prevCell = curCell;
 					prevRec = curRec;
@@ -603,6 +609,7 @@
 						prevCell.addClass(this.css.mergedCellsBottom);
 					} else if (this.options.mergeType === "physical") {
 						/* Set the rowspan for the first cell in the merged group for physical merging */
+						startCell.css("display", "");
 						startCell.attr("rowspan", count);
 						startCell.addClass(this.css.physicallyMergedCell);
 					}
