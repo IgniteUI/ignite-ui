@@ -51,13 +51,13 @@
 		appointmentDialogResourceLabel: "リソース",
 		invalidIntervalErrorMessage: "終了日付が開始日付より前です。",
 		dialogCloseButtonText: "閉じる",
-		countNumericEditorLabel: "Count",
-		recurringEventLabel: "Recurring event",
-		frequencyComboLabel: "Frequency",
-		dateRecurrenceFrequencyDaily: "Daily",
-		dateRecurrenceFrequencyWeekly: "Weekly",
-		dateRecurrenceFrequencyMonthly: "Monthly",
-		dateRecurrenceFrequencyYearly: "Yearly"
+		countNumericEditorLabel: "カウント",
+		recurringEventLabel: "定期的なイベント",
+		frequencyComboLabel: "頻度",
+		dateRecurrenceFrequencyDaily: "毎日",
+		dateRecurrenceFrequencyWeekly: "毎週",
+		dateRecurrenceFrequencyMonthly: "毎月",
+		dateRecurrenceFrequencyYearly: "毎年"
 	};
 	$.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.ja.Scheduler;
 	return $.ig.locale.ja;

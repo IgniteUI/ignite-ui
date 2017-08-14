@@ -54,7 +54,7 @@
 		countNumericEditorLabel: "Брой",
 		recurringEventLabel: "Повтарящо се събитие",
 		frequencyComboLabel: "Честота",
-		dateRecurrenceFrequencyDaily: "Дневно",
+		dateRecurrenceFrequencyDaily: "Ежедневно",
 		dateRecurrenceFrequencyWeekly: "Седмично",
 		dateRecurrenceFrequencyMonthly: "Месечно",
 		dateRecurrenceFrequencyYearly: "Годишно"
