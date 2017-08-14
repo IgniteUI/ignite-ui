@@ -1009,7 +1009,7 @@
 				currentAppointment: null,
 				$deleteAppointmentDialog: undefined,
 				$deleteAppointmentDialogCancelButton: undefined,
-				$deleteAppointmentDialogDeleteButton: undefined,
+				$deleteAppointmentDialogDeleteButton: undefined
 			};
 			this._superApply(arguments);
 		},
@@ -1618,7 +1618,7 @@
 			this._options.$appointmentDialogRecurrenceCheckbox
 				.igCheckboxEditor("value", false);
 			this._clearAppointmentDialogRecurrenceData();
-		},      
+		},
 		_clearAppointmentDialogRecurrenceData: function() {
 			this._options.$appointmentDialogRecurrenceFrequencyCombo
 				.igCombo("deselectAll");
@@ -1890,11 +1890,11 @@
 		},
 		_renderAppointmentDialogRecurrence: function(container) {
 			var $ownerContainer = $("<div></div>").addClass(this.css.appointmentDialogFormGroup),
-			   	$ownerLabel = $("<label></label>").text(
+				$ownerLabel = $("<label></label>").text(
 					this._getLocaleValue("recurringEventLabel"))
-			   			.attr("data-localeid", "recurringEventLabel"),
-				   	self = this,
-				   	checkboxOptions;
+						.attr("data-localeid", "recurringEventLabel"),
+					self = this,
+					checkboxOptions;
 
 			this._options.$appointmentDialogRecurrenceCheckbox = $("<div></div>")
 					.addClass(this.css.recurrenceCheckbox);
@@ -1991,7 +1991,7 @@
 		},
 		_toggleAppointmentDialogRecurrenceFrequencyRequiredValidaton(isRequired) {
 			var $appointmentDialog = this._options.$appointmentDialog;
-			
+
 			$appointmentDialog.igValidator("updateField", 5, {
 				required: isRequired
 			});
