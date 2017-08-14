@@ -593,7 +593,7 @@
 					} else if (this.options.mergeType === "physical") {
 						curCell.css("display", "none");
 					}
-					if (i < dv.length - 1 && i < sri + vrc - 1) {
+					if (i < dv.length - 1 && i < sri + vrc) {
 						continue;
 					}
 				}

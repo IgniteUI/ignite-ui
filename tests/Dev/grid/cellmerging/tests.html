@@ -727,7 +727,7 @@
 
 					ok(notPhysicallyMergedCell(tbody.find("tr[data-id='42'] td").eq(3)), "Cell for UnitPrice with row-id=42 should not be merged");
 					equal(tbody.find("tr[data-id='" + bigMergeGroupStart + "'] td[rowspan]").length, 1, "Only one cell from the row has rowspan applied");
-					ok(startOfMergeGroupCell(mergeStartTD, 29), "Cell for UnitPrice with row-id=" + bigMergeGroupStart + " should be merged and have rowspan " + 29);
+					ok(startOfMergeGroupCell(mergeStartTD, 30), "Cell for UnitPrice with row-id=" + bigMergeGroupStart + " should be merged and have rowspan " + 29);
 
 					/*	All cells in the UnitPrice column after row 43 should be merged */
 					for (i = mergeStartRow.index() + 1; i < rows.length; i++) {
@@ -743,7 +743,7 @@
 
 						//The first cell of the chunk in UnitPrice should have rowspan and the rest should be not visible, because the merged group should span on 3 chunks */
 						equal($("#grid3 .ui-iggrid-tablebody>tr").eq(0).find("td[rowspan]").length, 1, "Only one cell from the row has rowspan applied");
-						ok(startOfMergeGroupCell(cells.eq(0), rows.length), "Cell for UnitPrice with row-id=" + rows.eq(0).attr("data-id") + " should be merged and have rowspan " + rows.length);
+						ok(startOfMergeGroupCell(cells.eq(0), rows.length + 1), "Cell for UnitPrice with row-id=" + rows.eq(0).attr("data-id") + " should be merged and have rowspan " + rows.length);
 
 						for (i = 1; i < rows.length; i++) {
 							ok(inMergeGroupCell(cells.eq(i)), "Cell for UnitPrice with row-id=" + rows.eq(i).attr("data-id") + " should be merged");
