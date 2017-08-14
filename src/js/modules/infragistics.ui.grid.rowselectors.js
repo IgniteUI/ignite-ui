@@ -473,14 +473,11 @@
 		```
 		*/
 			this._unregisterEvents();
-			this._unregisterCellEvents();
+			this._unregisterRowSelectorEvents();
 			this._unregisterSelectAllEvents();
 			if (this._gridRenderRecordHandler !== undefined) {
 				this.grid._renderColgroup = this._flatRenderColgroup;
 				this.grid._renderRecord = this._gridRenderRecordHandler;
-			}
-			if (this.options.enableCheckBoxes === true) {
-				this._unregisterCheckBoxEvents();
 			}
 			this._cleanInterface(false);
 			if (this.grid._selection) {
@@ -613,7 +610,6 @@
 				return;
 			}
 			if (this.options.enableCheckBoxes === true) {
-				this._registerCheckBoxEvents();
 				this._updateHeader();
 			}
 		},
@@ -626,15 +622,7 @@
 			}
 			/* ensuring the internal property is set even when showHeader is false */
 			this._ms = !this._skipRefresh && this._getSelectionInstance().options.multipleSelection === true;
-			this._unregisterCellEvents();
-			this._registerCellEvents();
-			if (this.options.enableCheckBoxes === true) {
-				this._registerCheckBoxEvents();
-			}
-		},
-		_hidingFinished: function () {
-			this._unregisterCellEvents();
-			this._registerCellEvents();
+			this._registerRowSelectorEvents();
 		},
 		_rsRenderColgroup: function (frc, rs, table, isHeader, isFooter, autofitLastColumn, md) {
 			var fdLeft, fixed, id = table.id;
@@ -733,79 +721,37 @@
 				rCol.insertBefore(colgroup.children().eq(index));
 			}
 		},
-		_registerCellEvents: function () {
-			// select all body th-s
-			this._allRowSelectorCells()
-				.bind({
-					"click": this._rsClickHandler
-				});
-			/* bind to tbody for hover styles */
-			this.grid.element.children("tbody")
-				.bind({
-					"mousemove": this._rrHoverHandler,
-					"mouseleave": this._rrLeaveHandler
-				});
+		_registerRowSelectorEvents: function () {
+			/* first always unregister */
+			this._unregisterRowSelectorEvents();
+			/* event for clicking the th */
+			this._allTables().on("click.rowselectors", "th." + this.css.rowSelector, this._rsClickHandler);
+			/* checkbox events */
+			this._allTables().on({
+				"click.rowselectors": this._checkboxClickHandler,
+				"keydown.rowselectors": this._checkboxClickHandler,
+				"mouseover.rowselectors": this._checkboxMouseOverHandler,
+				"mouseout.rowselectors": this._checkboxMouseOutHandler
+			}, "th." + this.css.rowSelector + " span[name='chk']");
+			/* header checkbox events */
+			this._allHeaderTables().on({
+				"click.rowselectors": this._hCheckboxClickHandler,
+				"keydown.rowselectors": this._hCheckboxClickHandler,
+				"mouseover.rowselectors": this._checkboxMouseOverHandler,
+				"mouseout.rowselectors": this._checkboxMouseOutHandler
+			}, "th." + this.css.headerRowSelector + " span[name='hchk']");
 		},
-		_unregisterCellEvents: function () {
-			this._allRowSelectorCells()
-				.unbind({
-					"click": this._rsClickHandler
-				});
-			this.grid.element.children("tbody")
-				.unbind({
-					"mousemove": this._rrHoverHandler,
-					"mouseleave": this._rrLeaveHandler
-				});
+		_unregisterRowSelectorEvents: function () {
+			this._allHeaderTables().off(".rowselectors");
+			this._allTables().off(".rowselectors");
 		},
-		_registerCheckBoxEvents: function () {
-			this._allCheckboxes()
-				.unbind({
-					"click": this._checkboxClickHandler,
-					"keydown": this._checkboxClickHandler,
-					"mouseover": this._checkboxMouseOverHandler,
-					"mouseout": this._checkboxMouseOutHandler
-				})
-				.bind({
-					"click": this._checkboxClickHandler,
-					"keydown": this._checkboxClickHandler,
-					"mouseover": this._checkboxMouseOverHandler,
-					"mouseout": this._checkboxMouseOutHandler
-				});
-			this._registerHeaderCheckBoxEvents();
+		_allTables: function () {
+			var ft = this.grid.fixedTable();
+			return ft.add(this.grid.element);
 		},
-		_unregisterCheckBoxEvents: function () {
-			this._allCheckboxes()
-				.unbind({
-					"click": this._checkboxClickHandler,
-					"keydown": this._checkboxClickHandler,
-					"mouseover": this._checkboxMouseOverHandler,
-					"mouseout": this._checkboxMouseOutHandler
-				});
-			this._unregisterHeaderCheckBoxEvents();
-		},
-		_registerHeaderCheckBoxEvents: function () {
-			this._headerCheckbox()
-				.unbind({
-					"click": this._hCheckboxClickHandler,
-					"keydown": this._hCheckboxClickHandler,
-					"mouseover": this._checkboxMouseOverHandler,
-					"mouseout": this._checkboxMouseOutHandler
-				})
-				.bind({
-					"click": this._hCheckboxClickHandler,
-					"keydown": this._hCheckboxClickHandler,
-					"mouseover": this._checkboxMouseOverHandler,
-					"mouseout": this._checkboxMouseOutHandler
-				});
-		},
-		_unregisterHeaderCheckBoxEvents: function () {
-			this._headerCheckbox()
-				.unbind({
-					"click": this._hCheckboxClickHandler,
-					"keydown": this._hCheckboxClickHandler,
-					"mouseover": this._checkboxMouseOverHandler,
-					"mouseout": this._checkboxMouseOutHandler
-				});
+		_allHeaderTables: function () {
+			var fht = this.grid.fixedHeadersTable();
+			return fht.add(this.grid.headersTable());
 		},
 		_checkboxMouseOver: function (event) {
 			$(event.target).closest("span[data-role='checkbox']").addClass(this.css.nodeHovered);
@@ -1361,28 +1307,11 @@
 				rs = $(this._getRowSelectorCellMarkup());
 				rs.prependTo(rows.eq(i));
 			}
-			/* register events */
-			this._unregisterCellEvents();
-			this._registerCellEvents();
 			this._bindToSelectionCollection();
-			if (this.options.enableCheckBoxes === true) {
-				this._registerCheckBoxEvents();
-			}
 		},
 		_rrn: function () {
 			var rs = this._allRowSelectorCells(), cb = this._allCheckboxes(), cbx, i = 0, self = this,
 				sri = this.grid._startRowIndex || 0, row, rowId;
-			if (this.grid.options.virtualization === true &&
-				this.grid.options.virtualizationMode === "continuous") {
-				this._unregisterCellEvents();
-				this._registerCellEvents();
-				/* D.K. 16 Sep 2015 Fix bug 203995 - RowSelector’s checkbox gets unchecked when another
-				checkbox is checked when virtualization and column fixing are enabled. */
-				if (this.options.enableCheckBoxes === true) {
-					this._unregisterCheckBoxEvents();
-					this._registerCheckBoxEvents();
-				}
-			}
 			if (this.grid.options.virtualizationMode === "fixed") {
 				for (i = 0; i < rs.length; i++) {
 					rs.eq(i).removeClass(this.css.nodeHovered);
@@ -1632,13 +1561,6 @@
 			}
 			this._checkBoxesShown = trans;
 		},
-		_rowAdded: function () {
-			this._unregisterCellEvents();
-			this._registerCellEvents();
-			if (this.options.enableCheckBoxes === true) {
-				this._registerCheckBoxEvents();
-			}
-		},
 		/* M.H. 28 Nov 2016 Fix for bug 229215: When virtualization, groupBy and row selectors are enabled the row selectors numbering is incorrect */
 		_groupByDataGenerated: function () {
 			var i, d = this.grid.dataSource.groupByData(), dLen = d.length, rowId, ind = 0;
@@ -1840,13 +1762,10 @@
 			this._rsClickHandler = $.proxy(this._cellClick, this);
 			this._rrHoverHandler = $.proxy(this._mouseHoverRow, this);
 			this._rrLeaveHandler = $.proxy(this._mouseLeaveRow, this);
-			this._newRowAddedHandler = $.proxy(this._rowAdded, this);
-			if (this.options.enableCheckBoxes === true) {
-				this._checkboxMouseOverHandler = $.proxy(this._checkboxMouseOver, this);
-				this._checkboxMouseOutHandler = $.proxy(this._checkboxMouseOut, this);
-				this._checkboxClickHandler = $.proxy(this._checkBoxClicked, this);
-				this._hCheckboxClickHandler = $.proxy(this._headerCheckBoxClicked, this);
-			}
+			this._checkboxMouseOverHandler = $.proxy(this._checkboxMouseOver, this);
+			this._checkboxMouseOutHandler = $.proxy(this._checkboxMouseOut, this);
+			this._checkboxClickHandler = $.proxy(this._checkBoxClicked, this);
+			this._hCheckboxClickHandler = $.proxy(this._headerCheckBoxClicked, this);
 		},
 		_registerEvents: function () {
 			// these handle rendering of non-virtual grids
@@ -1858,8 +1777,6 @@
 			/* these handle rendering of virtual grid */
 			this.grid.element.bind("iggridvirtualdombuilt", this._virtualDomBuiltHandler);
 			this.grid.element.bind("iggridvirtualrecordsrender", this._virtualRowsHandler);
-			/* this handles new row updating row selector generation */
-			this.grid.element.bind("iggridappendrowsondemandrowsrequested", this._newRowAddedHandler);
 		},
 		_unregisterEvents: function () {
 			this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
@@ -1869,7 +1786,6 @@
 			this.grid.element.unbind("iggriddatarendered", this._gridRenderedHandler);
 			this.grid.element.unbind("iggridvirtualdombuilt", this._virtualDomBuiltHandler);
 			this.grid.element.unbind("iggridvirtualrecordsrender", this._virtualRowsHandler);
-			this.grid.element.unbind("iggridappendrowsondemandrowsrequested", this._newRowAddedHandler);
 		},
 		_injectGrid: function (gridInstance, isRebind) {
 			if (isRebind === true) {

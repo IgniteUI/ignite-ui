@@ -26,8 +26,8 @@
 			"jquery",
 			"jquery-ui",
 			"./infragistics.util",
-            "./infragistics.ui.treegrid",
-            "./infragistics.ui.grid.rowselectors"
+			"./infragistics.ui.treegrid",
+			"./infragistics.ui.grid.rowselectors"
 		], factory );
 	} else {
 
@@ -41,7 +41,7 @@
 	*/
 	"use strict";
 	$.widget("ui.igTreeGridRowSelectors", $.ui.igGridRowSelectors, {
-	    /* parentWidgetName="igTreeGrid"*/
+		/* parentWidgetName="igTreeGrid"*/
 		options: {
 			/* type="sequential|hierarchical" Determines row numbering format.
 			```
@@ -175,7 +175,6 @@
 		},
 		_rowAdded: function (row) {
 			var parents, directParent, t, lt;
-			$.ui.igGridRowSelectors.prototype._rowAdded.apply(this, arguments);
 			/* M.H. 19 May 2017 Fix for bug 237420: When trying to add a row In TreeGrid and Paging is enabled JavaScript error is thrown */
 			if (!row || $.type(row) === "string") {
 				return;
@@ -267,13 +266,8 @@
 			if (this.options.rowSelectorNumberingMode  === "sequential") {
 				this._reapplyNumbering(ui);
 			}
-			this._unregisterCellEvents();
-			this._registerCellEvents();
-			if (this.options.enableCheckBoxes === true) {
-				this._registerCheckBoxEvents();
-				if (this._ms) {
-					this._updateHeader();
-				}
+			if (this.options.enableCheckBoxes === true && this._ms) {
+				this._updateHeader();
 			}
 		},
 		_rowCollapsed: function (ui) {
@@ -582,11 +576,6 @@
 		_rrn: function () {
 			var rs = this._allRowSelectorCells(), cb = this._allCheckboxes(), cbx, i = 0, self = this,
 				sri = this.grid._startRowIndex || 0, row, rowId, state;
-			if (this.grid.options.virtualization === true &&
-				 this.grid.options.virtualizationMode === "continuous") {
-				this._unregisterCellEvents();
-				this._registerCellEvents();
-			}
 			if (!this._skipRefresh) {
 				rs.removeClass(this.css.rowSelectorSelected);
 				cb.map(function () {
@@ -694,14 +683,6 @@
 			} else {
 				this._flatData = this.grid.dataSource.generateFlatData().flatData;
 				return this._flatData;
-			}
-		},
-		_dataRendered: function() {
-			this._unregisterCellEvents();
-			this._registerCellEvents();
-			if (this.options.enableCheckBoxes === true) {
-				this._unregisterCheckBoxEvents();
-				this._registerCheckBoxEvents();
 			}
 		},
 		_handleTriStateCheck: function (checkbox) {

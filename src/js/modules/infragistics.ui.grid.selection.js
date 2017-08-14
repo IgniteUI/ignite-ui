@@ -588,7 +588,6 @@
 				if (rs) {
 					if (value) {
 						rs._renderHeaderRowSelectors(this.grid);
-						rs._registerHeaderCheckBoxEvents();
 					} else {
 						rs._headerCheckbox().remove();
 					}
