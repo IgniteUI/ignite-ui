@@ -30,7 +30,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-en.js"></script>	
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>	
-	<script type="text/javascript" src="../../../../modules/igniteui/src/js/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
@@ -49,6 +49,7 @@
 	<script type="text/javascript" src="../../common/data/hierarchicalProducts.js"></script>
 	
 	<script type="text/javascript">
+		$.mockjaxSettings.logging = 0;  // only critical error messages
 		$.ajaxPrefilter(function (options, originalOptions, jqXHR) {
 			//Setting the dataType manually to overcome the $.mockjax problem in overriding the response headers
 			if (options.url === "/saveChanges") {

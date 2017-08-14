@@ -26,6 +26,7 @@
  */
 
 /*global Class, saveAs */
+/*jshint -W106 */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -975,7 +976,9 @@
 								xlRow.outlineLevel(indent);
 								rowId = childGrid.length > 0 && childGrid.data().igGrid.options.primaryKey ?
 									dataRowObj[ i ][ childGrid.data().igGrid.options.primaryKey ] :
+									/*jscs:disable*/
 									dataRowObj[ i ].ig_pk;
+									/*jscs:enable*/
 								if (!(rowId)) {
 								    rowId = i;
 								}
