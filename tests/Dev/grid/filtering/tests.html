@@ -2607,6 +2607,114 @@
 					});
 				}, 200);
 			});
+			
+			//bug 237638
+			test("Test that if renderFilterButton is false columns with conditions that don't require input (boolean column, date column, custom condition with requireExpr:false etc.) open the conditions drop-down on click.", function () {
+				var id = "grid_test_237638",
+				data = [];
+				for (var i = 0; i < 20; i++) {
+					data.push({ "id": i, "col1": i, "col2": new Date(), "col3": i%2 === 0 ? true: false });
+				}
+
+				$('<table id="' + id + '"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					height: 500,
+					autoCommit: true,
+					primaryKey: "id",
+					columns: [
+						{ key: "id", headerText: "id", dataType: "number", width: "100px" },
+						{ headerText: "col1", key: "col1", dataType: "number", width: "150px" },
+						{ headerText: "col2", key: "col2", dataType: "date", width: "150px" },
+						{ key: "col3", headerText: "col3", dataType: "bool", width: "200px" }
+					],
+					dataSource: data,
+					features: [
+						{ 
+							name: "Filtering",
+							mode: "simple",
+							renderFilterButton: false,
+							filterDropDownAnimationDuration : 0,
+							columnSettings : [
+								{
+									columnKey: "col2", 
+									condition: "today",
+									 defaultExpressions: [
+										{ cond: "today" }
+									]
+								}, {
+									columnKey: "col1",
+									condition: "Over10",
+
+									 defaultExpressions: [
+										{ cond: "Over10" }
+									],
+									customConditions: {
+											Over10: {
+												labelText: "Over10",
+												expressionText: "Over10",
+												requireExpr: false,
+												filterFunc: function(value){
+													 return value>=10;
+												}
+											},
+											Below10: {
+												labelText: "Below10",
+												expressionText: "Below10",
+												requireExpr: false,
+												filterFunc: function(value){
+													 return value<=10;
+												}
+											}
+										}
+									}]
+						}
+						]
+				});
+				stop();
+				setTimeout(function () {
+					start();
+					var inputCol1 = $("#"+ id + "_headers").find("td.ui-iggrid-filtercell[aria-describedby='grid_test_237638_col1']").find("span[data-filter-editor]");
+					//open on click of the input
+					inputCol1.mousedown();
+					//verify dd is visible
+					equal($("#grid_test_237638_dd_col1").is(":visible"), true, "Drop-down should be visible.");
+
+					//select below10
+					$("#grid_test_237638_dd_col1").find("ul > li:last").mousedown();
+					inputCol1.blur();
+
+					//verify dd is closed
+					equal($("#grid_test_237638_dd_col1").is(":visible"), false, "Drop-down should not be visible.");
+
+					//verify its applied
+					equal($("#grid_test_237638").data("igGrid").dataSource.settings.filtering.expressions[0].cond, "col1_Below10", "Condition should be applied.");
+
+					var inputCol3 = $("#"+ id + "_headers").find("td.ui-iggrid-filtercell[aria-describedby='grid_test_237638_col3']").find("span[data-filter-editor]");
+					inputCol3.mousedown();
+					//verify dd is visible
+					equal($("#grid_test_237638_dd_col3").is(":visible"), true, "Drop-down should be visible.");
+
+					//select False
+					$("#grid_test_237638_dd_col3").find("ul > li:last").mousedown();
+					inputCol3.blur();
+
+					//verify dd is closed
+					equal($("#grid_test_237638_dd_col3").is(":visible"), false, "Drop-down should not be visible.");
+
+					//verify its applied
+					equal($("#grid_test_237638").data("igGrid").dataSource.settings.filtering.expressions[2].cond, "false", "Condition should be applied.");
+
+					var inputCol2 = $("#"+ id + "_headers").find("td.ui-iggrid-filtercell[aria-describedby='grid_test_237638_col2']").find("span[data-filter-editor]");
+					//open on click of the input
+					inputCol2.mousedown();
+					//verify dd is visible
+					equal($("#grid_test_237638_dd_col2").is(":visible"), true, "Drop-down should be visible.");
+
+					inputCol2.mousedown();
+					equal($("#grid_test_237638_dd_col2").is(":visible"), false, "Drop-down should not be visible.");
+				},100);
+			});
+
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
