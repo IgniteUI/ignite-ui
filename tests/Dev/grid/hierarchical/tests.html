@@ -49,6 +49,7 @@
 	<script type="text/javascript" src="../../common/data/hierarchicalProducts.js"></script>
 	
 	<script type="text/javascript">
+		$.mockjaxSettings.logging = 0;  // only critical error messages
 		$.ajaxPrefilter(function (options, originalOptions, jqXHR) {
 			//Setting the dataType manually to overcome the $.mockjax problem in overriding the response headers
 			if (options.url === "/saveChanges") {
