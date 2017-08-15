@@ -1456,7 +1456,11 @@
 			if (this.options.type === "remote") {
 				return;
 			}
-			this.pageIndex(this.options.currentPageIndex);
+			if (this.options.currentPageIndex > this.grid.dataSource.pageCount() - 1) {
+				this.pageIndex(this.grid.dataSource.pageCount() - 1);
+			} else {
+				this.pageIndex(this.options.currentPageIndex);
+			}
 			return true;
 		},
 		_plabel: function () {

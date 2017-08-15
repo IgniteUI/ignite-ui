@@ -3,65 +3,66 @@
 <head>
 	<meta charset="UTF-8" />
 	<title>Infragistics jQuery Client Grid - igGridPaging QUnit tests </title>
-    <link type="text/css" href="../../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
 
 	<link type="text/css" href="../../../../modules/igniteui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
-	
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
+
 	<script type="text/javascript" src="../../../../bower_components/jquery/dist/jquery.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/jquery-tmpl/jquery.tmpl.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/qunit/qunit/qunit.js"></script>
 
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-en.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquerydeferred.js"></script>
-	
+
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.notifier.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
-    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
-	
+
 	<script type="text/javascript" src="../../../../bower_components/simulate/simulate.js"></script>
-	
-      <style type="text/css">
-        body
-        {
-            font-size: 0.75em;
-        }
-    </style>
+
+	<style type="text/css">
+		body
+		{
+			font-size: 0.75em;
+		}
+	</style>
+
 	<script type="text/javascript">
 		var grid1Loaded = false, grid2Loaded = false, started = false, started2 = false, started3 = false, started4 = false, started5 = false;
 
@@ -112,7 +113,6 @@
 
 		module("igGridPaging1", {
 			setup: function() {
-
 					if(!started){
 						stop();
 
@@ -149,18 +149,12 @@
 				}
 			},
 			teardown: function() {
-
 			}
-
 		});
-
 
 		test(testId_0, function() {
 			equal($("#northwindGrid1_pager").length, 1, "The pager DIV should be rendered");
 		});
-
-
-
 
 		/*
 		test(testId_2, function() {
@@ -197,18 +191,14 @@
 
 		test(testId_5, function() {
 			equal(pagerrendering, true, "the pagerRendering event should fire");
-
 		});
 
 		test(testId_6, function() {
-
 			equal(pagerrendered, true, "the pagerRendered event should fire");
-
 		});
 
 		// test paging initial states: page size, current page , page count, total number of pages, pager styles , etc.
 		test(testId_7, function() {
-
 			// test that the current number of rendered records is 20 in the first grid
 			var recordcount = $("#northwindGrid1").find("tbody").children().length;
 			equal(recordcount, 20, "the current number of records should be 20");
@@ -224,12 +214,10 @@
 
 			// test the records label text
 			equal($("#northwindGrid1_pager_label").text(), "1 - 20 of 77 records", "the pager label text should be correct");
-
 		});
 
 		// test tooltips
 		test(testId_19, function() {
-
 			// test "choose number of records per page"
 			equal($("#northwindGrid1_container").children().first().attr('title'), "Choose number of records per page", "the tooltips should match");
 
@@ -251,18 +239,16 @@
 
 			// test last page tooltip
 			equal($("#northwindGrid1_pager .ui-iggrid-lastpage").attr('title'), "Last page", "the tooltips should match");
-
 		});
 		// test page buttons visibility
 		test(testId_16, function() {
-				equal($("#northwindGrid1_pager .ui-iggrid-firstpage").css('visibility'), 'visible', "first page button should be visible");
-				equal($("#northwindGrid1_pager .ui-iggrid-prevpage").css('visibility'), 'visible', "prev page button should be visible");
-				equal($("#northwindGrid1_pager .ui-iggrid-nextpage").css('visibility'), 'visible', "next page button should be visible");
-				equal($("#northwindGrid1_pager .ui-iggrid-lastpage").css('visibility'), 'visible', "last page button should be visible");
+			equal($("#northwindGrid1_pager .ui-iggrid-firstpage").css('visibility'), 'visible', "first page button should be visible");
+			equal($("#northwindGrid1_pager .ui-iggrid-prevpage").css('visibility'), 'visible', "prev page button should be visible");
+			equal($("#northwindGrid1_pager .ui-iggrid-nextpage").css('visibility'), 'visible', "next page button should be visible");
+			equal($("#northwindGrid1_pager .ui-iggrid-lastpage").css('visibility'), 'visible', "last page button should be visible");
 		});
 		// test all pager styles
 		test(testId_10, function() {
-
 			// test if the basic styles are applied
 			// ui-widget ui-iggrid-pager ui-helper-clearfix ui-corner-bottom ui-widget-header
 			equal($('#northwindGrid1_pager').hasClass('ui-widget'), true);
@@ -294,70 +280,64 @@
 			// test hover style
 			$('#northwindGrid1_pager ul li:nth-child(2)').trigger('mouseover');
 			equal($('#northwindGrid1_pager ul li:nth-child(2)').hasClass('ui-state-hover'), true);
-
 		});
-
 
 		// test the API
 		test(testId_20, function() {
-
 			equal($("#northwindGrid1").igGridPaging('pageSize'), 20, "the page size should be 20 when taken from the API");
 			equal($("#northwindGrid1").igGridPaging('pageIndex'), 0, "the page index should be 0 when taken from the API");
-
 		});
 
 		// bug 188752 - T.B.
 		test(testId_31_1, function () {
-		    stop();
-		    try {
-		        $('<table id="grid"></table>').appendTo(document.body).igGrid({
-		            height: "500px",
-		            dataSource: url,
-		            responseDataKey: "d.results",
-		            columns: [
+			stop();
+			try {
+				$('<table id="grid"></table>').appendTo(document.body).igGrid({
+					height: "500px",
+					dataSource: url,
+					responseDataKey: "d.results",
+					columns: [
 							{ headerText: "Product ID", key: "ID", width: "100px" },
 							{ headerText: "Product Name", key: "ProductName", width: "100px" },
 							{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
 							{ headerText: "Discontinued", key: "Discontinued", width: "100px", type: "bool" },
 							{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "100px", type: "string" }
-		            ],
-		            autoGenerateColumns: false,
-		            primaryKey: "ID",
-		            features: [
-                        {
-                            name: "Paging",
-                            type: "local",
-                            pageSize: 5,
-                            pagerRendering: function (evt, ui) {
-                                evt.preventDefault();
-                                return false;
-                            }
-                        }
-		            ],
-		            rendered: function (evt, ui) {
-		                setTimeout(function () {
-		                    $("#grid").data("igGrid").container().delegate("#grid", "iggridrowsrendered", function () {
-		                        $("#grid").data("igGrid").container().undelegate("#grid", "iggridrowsrendered");
-		                        equal(true, true, "Cancelling pagerRendering event and changing the page size does not throw an error");
-		                        start();
-		                    });
-		                    $("#grid").igGridPaging('option', 'pageSize', 15);
-		                },100);
-		            }
-		        });
-		    } catch (e) {
-		        equal(false, true, "Cancelling pagerRendering event and changing the page size results in a null exception");
-		        start();
-		    }
+					],
+					autoGenerateColumns: false,
+					primaryKey: "ID",
+					features: [
+						{
+							name: "Paging",
+							type: "local",
+							pageSize: 5,
+							pagerRendering: function (evt, ui) {
+								evt.preventDefault();
+								return false;
+							}
+						}
+					],
+					rendered: function (evt, ui) {
+						setTimeout(function () {
+							$("#grid").data("igGrid").container().delegate("#grid", "iggridrowsrendered", function () {
+								$("#grid").data("igGrid").container().undelegate("#grid", "iggridrowsrendered");
+								equal(true, true, "Cancelling pagerRendering event and changing the page size does not throw an error");
+								start();
+							});
+							$("#grid").igGridPaging('option', 'pageSize', 15);
+						},100);
+					}
+				});
+			} catch (e) {
+				equal(false, true, "Cancelling pagerRendering event and changing the page size results in a null exception");
+				start();
+			}
 		});
 
 		module("igGridPaging2", {
 			setup: function() {
-
-				if(!started2)
+				if (!started2)
 				{
 					stop();
-
 					$("#northwindGrid2").igGrid({
 						virtualization: false,
 						autoGenerateColumns: false,
@@ -417,71 +397,67 @@
 			equal($("#northwindGrid2_pager").find(".ui-iggrid-paging").find("ul li").length, 3, "the visible number of page links (LIs) should be 3 when visiblePageCount is set to that number");
 		});
 
-
 		module("igGridPaging and Filtering",
-            {
-                setup: function () {
-                    stop();
-                    $("#northwindGrid_Filtering").igGrid({
-                        virtualization: false,
-                        autoGenerateColumns: false,
-                        columns: [
-                            { headerText: "Product ID", key: "ID", width: "100px", dataType: "number" },
-                            { headerText: "Product Name", key: "ProductName", width: "100px" },
-                            { headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
-                            { headerText: "Discontinued", key: "Discontinued", width: "100px", type: "bool" },
-                            { headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "100px", type: "string" }
-                        ],
-                        dataSource: localData,
-                        headerCaption: "Northwind OData igGridPaging",
-                        scrollbars: true,
-                        rendered: function () {
-                            //resume testing
-                            start();
-                        },
-                        height: '400px',
-                        features: [
-                            {
-                                name: 'Paging',
-                                pageSize: 5,
-                                pagerRecordsLabelTemplate: "Showing ${startRecord} - ${endRecord} - ${recordCount} records",
-                                type: "local"
-                            },
-                            {
-                                name: "Filtering"
-                            }
-                        ]
-                    });
+			{
+				setup: function () {
+					stop();
+					$("#northwindGrid_Filtering").igGrid({
+						virtualization: false,
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ID", width: "100px", dataType: "number" },
+							{ headerText: "Product Name", key: "ProductName", width: "100px" },
+							{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
+							{ headerText: "Discontinued", key: "Discontinued", width: "100px", type: "bool" },
+							{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "100px", type: "string" }
+						],
+						dataSource: localData,
+						headerCaption: "Northwind OData igGridPaging",
+						scrollbars: true,
+						rendered: function () {
+							//resume testing
+							start();
+						},
+						height: '400px',
+						features: [
+							{
+								name: 'Paging',
+								pageSize: 5,
+								pagerRecordsLabelTemplate: "Showing ${startRecord} - ${endRecord} - ${recordCount} records",
+								type: "local"
+							},
+							{
+								name: "Filtering"
+							}
+						]
+					});
 
 
-                },
-                teardown: function () {
-                }
-            }
-            );
+				},
+				teardown: function () {
+				}
+			}
+		);
 
 		//Test if selected page is persisted when filtering.
 		// Test for bug 181395
 		test(testId_24, function () {
-		    //filter grid
-		    $("#northwindGrid_Filtering").igGridFiltering("filter", ([{ fieldName: "ID", expr: "2", cond: "greaterThan", logic: "AND" }]));
-		    stop();
-		    setTimeout(function () {
-		        ////change pageIndex
-		        $("#northwindGrid_Filtering").igGridPaging("pageIndex", 1);
-		        setTimeout(function () {
-		            //re-dataBind
-		            $("#northwindGrid_Filtering").igGrid("dataBind");
-		            start();
-		            //check current pageIndex
-		            var index = $("#northwindGrid_Filtering").igGridPaging("pageIndex");
-		            equal(index, 1, "The pageIndex should be persisted. Expected: 1. Actual:" + index);
-		        }, 100);
-
-		    }, 100);
-
+			//filter grid
+			$("#northwindGrid_Filtering").igGridFiltering("filter", ([{ fieldName: "ID", expr: "2", cond: "greaterThan", logic: "AND" }]));
+			stop();
+			setTimeout(function () {
+				////change pageIndex
+				$("#northwindGrid_Filtering").igGridPaging("pageIndex", 1);
+				setTimeout(function () {
+					//re-dataBind
+					$("#northwindGrid_Filtering").igGrid("dataBind");
+					start();
+					//check current pageIndex
+					var index = $("#northwindGrid_Filtering").igGridPaging("pageIndex");
+					equal(index, 1, "The pageIndex should be persisted. Expected: 1. Actual:" + index);
+				}, 100);
+			}, 100);
 		});
-
 
 		/*
 		// custom pager records label template
@@ -489,14 +465,12 @@
 			equal($("#northwindGrid2_pager_label").text(), "Showing 6 - 10 - 20 records", "the pager label text should be correct");
 
 		});
-        */
+		*/
 
 		module("igGridPaging3", {
-		    setup: function () {
-
+			setup: function () {
 				if (!started3) {
 					stop();
-
 					$("#northwindGrid3").igGrid({
 						autoGenerateColumns: false,
 						columns: [
@@ -523,15 +497,15 @@
 						]
 					});
 				}
-		    },
-		    teardown: function () {
-		    }
+			},
+			teardown: function () {
+			}
 		});
 
 		test(testId_25, function () {
 			var $grid = $("#northwindGrid3");
 
-		    $grid.igGridPaging("option", "pageSize", 10);
+			$grid.igGridPaging("option", "pageSize", 10);
 			equal($grid.igGridPaging("option", "pageSize"), 10, "The page size should be 10");
 
 			$grid.igGridPaging("option", "nextPageLabelText", "Next Page");
@@ -649,8 +623,9 @@
 				//}, 100);
 			}, 1000);
 		});
+
 		module("igGridPaging and Updating", {
-		    setup: function () {
+			setup: function () {
 				if (!started4) {
 					stop();
 
@@ -688,9 +663,9 @@
 						]
 					});
 				}
-		    },
-		    teardown: function () {
-		    }
+			},
+			teardown: function () {
+			}
 		});
 
 		test(testId_29, function() {
@@ -717,7 +692,6 @@
 			equal($grid.data("igGridPaging"), undefined, "igGridPaging should be undefined");
 			equal($("#northwindGrid4_container .ui-iggrid-pager").length, 0, "The .ui-iggrid-pager element should be removed");
 		});
-
 
 		module("igGridPaging non persistence", {
 			setup: function () {
@@ -770,9 +744,9 @@
 			$("#nonPersistGrid").igGridPaging("pageSize", "25");
 			$("#nonPersistGrid").igGrid("dataBind");
 
-				equal($("#nonPersistGrid").igGridPaging("pageIndex"),
-					cpi,
-					"Grid went to current page index after databind");
+			equal($("#nonPersistGrid").igGridPaging("pageIndex"),
+				cpi,
+				"Grid went to current page index after databind");
 
 			equal($("#nonPersistGrid").igGridPaging("pageSize"),
 				ps,
@@ -792,18 +766,18 @@
 				width: '100%',
 				autoGenerateColumns: false,
 				columns: [
-				{ headerText: "Product ID", key: "ID", width: "100px" },
-				{ headerText: "Product Name", key: "ProductName", width: "100px" },
-				{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
-				{ headerText: "Discontinued", key: "Discontinued", width: "100px", type: "bool" },
-				{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "100px", type: "string" }
+					{ headerText: "Product ID", key: "ID", width: "100px" },
+					{ headerText: "Product Name", key: "ProductName", width: "100px" },
+					{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
+					{ headerText: "Discontinued", key: "Discontinued", width: "100px", type: "bool" },
+					{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "100px", type: "string" }
 				],
 				dataSource: localData,
 				features: [
-                    {
-                    	name: "Paging",
-                    	pageSize: 10
-                    }
+					{
+						name: "Paging",
+						pageSize: 10
+					}
 				]
 			});
 
@@ -821,7 +795,7 @@
 
 				//check if hover classes are removed
 				ok(!nextPageElem.hasClass("ui-state-hover") && !nextPageElem.hasClass("ui-iggrid-page-hover"), "The Next button should not the hover styles when unhovered");
-				
+
 				//Simulate hover over disabled Prev button
 				var prevtPageElem = $("#pagingGrid_pager").find(".ui-iggrid-prevpage");
 				prevtPageElem.trigger("mouseover");
@@ -842,11 +816,11 @@
 				height: '600px',
 				autoGenerateColumns: false,
 				columns: [
-				{ headerText: "Product ID", key: "ID", width: "100px" },
-				{ headerText: "Product Name", key: "ProductName", width: "100px" },
-				{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
-				{ headerText: "Discontinued", key: "Discontinued", width: "100px", type: "bool" },
-				{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "100px", type: "string" }
+					{ headerText: "Product ID", key: "ID", width: "100px" },
+					{ headerText: "Product Name", key: "ProductName", width: "100px" },
+					{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
+					{ headerText: "Discontinued", key: "Discontinued", width: "100px", type: "bool" },
+					{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "100px", type: "string" }
 				],
 				dataSource: localData,
 				features: [
@@ -878,11 +852,11 @@
 				height: '600px',
 				autoGenerateColumns: false,
 				columns: [
-				{ headerText: "Product ID", key: "ID", width: "100px" },
-				{ headerText: "Product Name", key: "ProductName", width: "100px" },
-				{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
-				{ headerText: "Discontinued", key: "Discontinued", width: "100px", type: "bool" },
-				{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "100px", type: "string" }
+					{ headerText: "Product ID", key: "ID", width: "100px" },
+					{ headerText: "Product Name", key: "ProductName", width: "100px" },
+					{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
+					{ headerText: "Discontinued", key: "Discontinued", width: "100px", type: "bool" },
+					{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "100px", type: "string" }
 				],
 				dataSource: localData,
 				features: [
@@ -908,7 +882,7 @@
 						keyCode: 13
 					});
 
-					
+
 					setTimeout(function () {
 						var pageIndexDD = $("#pagingDD_pager").find("span.ui-iggrid-pagedropdowncontainer");
 						pageIndexDD.igNumericEditor("showDropDown");
@@ -924,11 +898,47 @@
 			}, 300);
 		});
 
+		//bug 239693
+		test("Test if calling commit on the last page when it will no longer exist after commit is executed, completes without error.", 2, function () {
+			var grid = $("<table></table>").attr("id", "grid_p_u").appendTo($("#gridContainer"));
+			grid.igGrid({
+				autoCommit: false,
+				autoGenerateColumns: false,
+				primaryKey: "ProductID",
+				defaultColumnWidth: "150px",
+				columns: [
+					{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+					{ headerText: "Stock", key: "UnitsInStock", dataType: "number" }
+				],
+				dataSource: [
+					{ "ProductID": 1, "UnitsInStock": 989 },
+					{ "ProductID": 2, "UnitsInStock": 853 },
+					{ "ProductID": 3, "UnitsInStock": 226 },
+					{ "ProductID": 4, "UnitsInStock": 480 }
+				],
+				features: [
+					{ name: "Updating" },
+					{ name: "Paging", pageSize: 3 }
+				]
+			});
+			grid.igGridPaging("pageIndex", 1);
+			grid.igGridUpdating("deleteRow", 4);
+			try {
+				grid.igGrid("commit");
+				ok(true, "Committing the deleted row did not cause an exception.");
+			} catch (ex) {
+				ok(false, "Committing the deleted row caused an exception: " + ex);
+			} finally {
+				strictEqual(grid.igGridPaging("pageIndex"), 0, "The expected page index after the operation is 0.");
+				grid.igGrid("destroy").remove();
+			}
+		});
 
 		var sourceData = [];
 		for (var i = 0; i < 20; i++) {
 			sourceData.push({ "ProductID": i, "UnitsInStock": 100 * i, "ProductDescription": "hcupquwaf oh", "UnitPrice": 20 * i, "DateAdded": "2004-06-20T20:18:20.469", InStock: true });
 		}
+
 		module("Multi-Row-Layout", {
 			teardown: function () {
 				var grid = $("#grid-mrl");
@@ -960,8 +970,8 @@
 			});
 		};
 
-		
-	
+
+
 		var mrlTestId_1 = "igGridPaging Multi-Row-Layout Test 1: test local paging (page size, buttons, records label).";
 		var mrlTestId_2 = "igGridPaging Multi-Row-Layout Test 2: test Paging API.";
 		var mrlTestId_3 = "igGridPaging Multi-Row-Layout Test 3: test deleting rows.";
@@ -970,20 +980,20 @@
 		test(mrlTestId_1, function () {
 
 			initMRLGrid(sourceData, [
-			{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
-			{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 4 },
-			{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
-			{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
-			{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 1, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound Value"; } },
-			{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
-			{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "10%" },
-			{ headerText: "Unbound 1", key: "Unbound1", unbound: true, dataType: "string", rowIndex: 3, columnIndex: 0, colSpan: 5, formula: function (row) { return "Unbound 1 Value"; } },
-			{ headerText: "Unbound 2", key: "Unbound2", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound 2 Value"; } },
-			{ headerText: "Unbound 3", key: "Unbound3", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound 2 Value"; }, width: "20%" },
-			{ headerText: "Unbound 4", key: "Unbound4", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 0, colSpan: 2, rowSpan: 2, formula: function (row) { return "Unbound 4 Value"; }, width: "50%" },
-			{ headerText: "Unbound 5", key: "Unbound5", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 2, colSpan: 2, formula: function (row) { return "Unbound 5 Value"; } },
-			{ headerText: "Unbound 6", key: "Unbound6", unbound: true, dataType: "string", rowIndex: 6, columnIndex: 2, colSpan: 3, formula: function (row) { return "Unbound 6 Value"; } },
-			{ headerText: "Unbound 7", key: "Unbound7", unbound: true, dataType: "string", rowIndex: 7, columnIndex: 0, colSpan: 5 }
+				{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
+				{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 4 },
+				{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
+				{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+				{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 1, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound Value"; } },
+				{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
+				{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "10%" },
+				{ headerText: "Unbound 1", key: "Unbound1", unbound: true, dataType: "string", rowIndex: 3, columnIndex: 0, colSpan: 5, formula: function (row) { return "Unbound 1 Value"; } },
+				{ headerText: "Unbound 2", key: "Unbound2", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound 2 Value"; } },
+				{ headerText: "Unbound 3", key: "Unbound3", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound 2 Value"; }, width: "20%" },
+				{ headerText: "Unbound 4", key: "Unbound4", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 0, colSpan: 2, rowSpan: 2, formula: function (row) { return "Unbound 4 Value"; }, width: "50%" },
+				{ headerText: "Unbound 5", key: "Unbound5", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 2, colSpan: 2, formula: function (row) { return "Unbound 5 Value"; } },
+				{ headerText: "Unbound 6", key: "Unbound6", unbound: true, dataType: "string", rowIndex: 6, columnIndex: 2, colSpan: 3, formula: function (row) { return "Unbound 6 Value"; } },
+				{ headerText: "Unbound 7", key: "Unbound7", unbound: true, dataType: "string", rowIndex: 7, columnIndex: 0, colSpan: 5 }
 			]);
 
 			//test rows count
@@ -1006,15 +1016,15 @@
 			equal(row.children().length, 2, "There should be only 2 cells in the first row");
 			equal($(row.children()[0]).text(), "0", "Value is correct.");
 			equal($(row.children()[1]).text(), "0", "Value is correct.");
-		
-			// test the number of rendered page links 
+
+			// test the number of rendered page links
 			equal($("#grid-mrl").parent().parent().find("ul.ui-iggrid-pagelist").children().length, 4, "There should be 4 page links rendered.");
-			
+
 			// test the records label text
 			equal($("#grid-mrl_pager_label").text(), "1 - 5 of 20 records", "The record label is correct");
 
 			//test changing the current page
-			
+
 			$($("#grid-mrl").parent().parent().find("ul.ui-iggrid-pagelist").children()[2]).mousedown();
 
 			stop();
@@ -1030,27 +1040,27 @@
 				// test the records label text
 				equal($("#grid-mrl_pager_label").text(), "11 - 15 of 20 records", "The record label is correct");
 			}, 100);
-		
 
-		
+
+
 		});
 		test(mrlTestId_2, function () {
 
 			initMRLGrid(sourceData, [
-			{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
-			{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 4 },
-			{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
-			{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
-			{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 1, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound Value"; } },
-			{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
-			{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "10%" },
-			{ headerText: "Unbound 1", key: "Unbound1", unbound: true, dataType: "string", rowIndex: 3, columnIndex: 0, colSpan: 5, formula: function (row) { return "Unbound 1 Value"; } },
-			{ headerText: "Unbound 2", key: "Unbound2", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound 2 Value"; } },
-			{ headerText: "Unbound 3", key: "Unbound3", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound 2 Value"; }, width: "20%" },
-			{ headerText: "Unbound 4", key: "Unbound4", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 0, colSpan: 2, rowSpan: 2, formula: function (row) { return "Unbound 4 Value"; }, width: "50%" },
-			{ headerText: "Unbound 5", key: "Unbound5", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 2, colSpan: 2, formula: function (row) { return "Unbound 5 Value"; } },
-			{ headerText: "Unbound 6", key: "Unbound6", unbound: true, dataType: "string", rowIndex: 6, columnIndex: 2, colSpan: 3, formula: function (row) { return "Unbound 6 Value"; } },
-			{ headerText: "Unbound 7", key: "Unbound7", unbound: true, dataType: "string", rowIndex: 7, columnIndex: 0, colSpan: 5 }
+				{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
+				{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 4 },
+				{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
+				{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+				{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 1, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound Value"; } },
+				{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
+				{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "10%" },
+				{ headerText: "Unbound 1", key: "Unbound1", unbound: true, dataType: "string", rowIndex: 3, columnIndex: 0, colSpan: 5, formula: function (row) { return "Unbound 1 Value"; } },
+				{ headerText: "Unbound 2", key: "Unbound2", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound 2 Value"; } },
+				{ headerText: "Unbound 3", key: "Unbound3", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound 2 Value"; }, width: "20%" },
+				{ headerText: "Unbound 4", key: "Unbound4", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 0, colSpan: 2, rowSpan: 2, formula: function (row) { return "Unbound 4 Value"; }, width: "50%" },
+				{ headerText: "Unbound 5", key: "Unbound5", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 2, colSpan: 2, formula: function (row) { return "Unbound 5 Value"; } },
+				{ headerText: "Unbound 6", key: "Unbound6", unbound: true, dataType: "string", rowIndex: 6, columnIndex: 2, colSpan: 3, formula: function (row) { return "Unbound 6 Value"; } },
+				{ headerText: "Unbound 7", key: "Unbound7", unbound: true, dataType: "string", rowIndex: 7, columnIndex: 0, colSpan: 5 }
 			]);
 
 			//test pageSize
@@ -1076,7 +1086,7 @@
 			equal($(row.children()[0]).text(), "9", "Value is correct.");
 			equal($(row.children()[1]).text(), "180", "Value is correct.");
 
-			// test the number of rendered page links 
+			// test the number of rendered page links
 			equal($("#grid-mrl").parent().parent().find("ul.ui-iggrid-pagelist").children().length, 2, "There should be 2 page links rendered.");
 
 			// test the records label text
@@ -1095,20 +1105,20 @@
 		test(mrlTestId_3, function () {
 
 			initMRLGrid(sourceData, [
-			{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
-			{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 4 },
-			{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
-			{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
-			{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 1, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound Value"; } },
-			{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
-			{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "10%" },
-			{ headerText: "Unbound 1", key: "Unbound1", unbound: true, dataType: "string", rowIndex: 3, columnIndex: 0, colSpan: 5, formula: function (row) { return "Unbound 1 Value"; } },
-			{ headerText: "Unbound 2", key: "Unbound2", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound 2 Value"; } },
-			{ headerText: "Unbound 3", key: "Unbound3", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound 2 Value"; }, width: "20%" },
-			{ headerText: "Unbound 4", key: "Unbound4", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 0, colSpan: 2, rowSpan: 2, formula: function (row) { return "Unbound 4 Value"; }, width: "50%" },
-			{ headerText: "Unbound 5", key: "Unbound5", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 2, colSpan: 2, formula: function (row) { return "Unbound 5 Value"; } },
-			{ headerText: "Unbound 6", key: "Unbound6", unbound: true, dataType: "string", rowIndex: 6, columnIndex: 2, colSpan: 3, formula: function (row) { return "Unbound 6 Value"; } },
-			{ headerText: "Unbound 7", key: "Unbound7", unbound: true, dataType: "string", rowIndex: 7, columnIndex: 0, colSpan: 5 }
+				{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
+				{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 4 },
+				{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
+				{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+				{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 1, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound Value"; } },
+				{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
+				{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "10%" },
+				{ headerText: "Unbound 1", key: "Unbound1", unbound: true, dataType: "string", rowIndex: 3, columnIndex: 0, colSpan: 5, formula: function (row) { return "Unbound 1 Value"; } },
+				{ headerText: "Unbound 2", key: "Unbound2", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound 2 Value"; } },
+				{ headerText: "Unbound 3", key: "Unbound3", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound 2 Value"; }, width: "20%" },
+				{ headerText: "Unbound 4", key: "Unbound4", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 0, colSpan: 2, rowSpan: 2, formula: function (row) { return "Unbound 4 Value"; }, width: "50%" },
+				{ headerText: "Unbound 5", key: "Unbound5", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 2, colSpan: 2, formula: function (row) { return "Unbound 5 Value"; } },
+				{ headerText: "Unbound 6", key: "Unbound6", unbound: true, dataType: "string", rowIndex: 6, columnIndex: 2, colSpan: 3, formula: function (row) { return "Unbound 6 Value"; } },
+				{ headerText: "Unbound 7", key: "Unbound7", unbound: true, dataType: "string", rowIndex: 7, columnIndex: 0, colSpan: 5 }
 			]);
 
 			var $grid = $("#grid-mrl");
@@ -1140,7 +1150,7 @@
 			equal($(row.children()[0]).text(), "5", "Value is correct.");
 			equal($(row.children()[1]).text(), "100", "Value is correct.");
 
-			// test the number of rendered page links 
+			// test the number of rendered page links
 			equal($("#grid-mrl").parent().parent().find("ul.ui-iggrid-pagelist").children().length, 3, "There should be 3 page links rendered.");
 
 			// test the records label text
@@ -1156,40 +1166,39 @@
 			}
 
 			initMRLGrid(sourceData, [
-			{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
-			{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 4 },
-			{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
-			{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
-			{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 1, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound Value"; } },
-			{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
-			{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "10%" },
-			{ headerText: "Unbound 1", key: "Unbound1", unbound: true, dataType: "string", rowIndex: 3, columnIndex: 0, colSpan: 5, formula: function (row) { return "Unbound 1 Value"; } },
-			{ headerText: "Unbound 2", key: "Unbound2", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound 2 Value"; } },
-			{ headerText: "Unbound 3", key: "Unbound3", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound 2 Value"; }, width: "20%" },
-			{ headerText: "Unbound 4", key: "Unbound4", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 0, colSpan: 2, rowSpan: 2, formula: function (row) { return "Unbound 4 Value"; }, width: "50%" },
-			{ headerText: "Unbound 5", key: "Unbound5", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 2, colSpan: 2, formula: function (row) { return "Unbound 5 Value"; } },
-			{ headerText: "Unbound 6", key: "Unbound6", unbound: true, dataType: "string", rowIndex: 6, columnIndex: 2, colSpan: 3, formula: function (row) { return "Unbound 6 Value"; } },
-			{ headerText: "Unbound 7", key: "Unbound7", unbound: true, dataType: "string", rowIndex: 7, columnIndex: 0, colSpan: 5 }
+				{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
+				{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 4 },
+				{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
+				{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+				{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 1, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound Value"; } },
+				{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
+				{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "10%" },
+				{ headerText: "Unbound 1", key: "Unbound1", unbound: true, dataType: "string", rowIndex: 3, columnIndex: 0, colSpan: 5, formula: function (row) { return "Unbound 1 Value"; } },
+				{ headerText: "Unbound 2", key: "Unbound2", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound 2 Value"; } },
+				{ headerText: "Unbound 3", key: "Unbound3", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound 2 Value"; }, width: "20%" },
+				{ headerText: "Unbound 4", key: "Unbound4", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 0, colSpan: 2, rowSpan: 2, formula: function (row) { return "Unbound 4 Value"; }, width: "50%" },
+				{ headerText: "Unbound 5", key: "Unbound5", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 2, colSpan: 2, formula: function (row) { return "Unbound 5 Value"; } },
+				{ headerText: "Unbound 6", key: "Unbound6", unbound: true, dataType: "string", rowIndex: 6, columnIndex: 2, colSpan: 3, formula: function (row) { return "Unbound 6 Value"; } },
+				{ headerText: "Unbound 7", key: "Unbound7", unbound: true, dataType: "string", rowIndex: 7, columnIndex: 0, colSpan: 5 }
 			]);
 
 			var $grid = $("#grid-mrl");
 			$grid.igGridUpdating("addRow", { "ProductID": 1000, "UnitsInStock": 100, "ProductDescription": "hcupquwaf oh", "UnitPrice": 120, "DateAdded": "2004-06-20T20:18:20.469", InStock: true });
 
-				//check if pageIndex has changed
-				equal($grid.igGridPaging("pageIndex"), 4, "We should be on the last page index where the newly added record is located.");
+			//check if pageIndex has changed
+			equal($grid.igGridPaging("pageIndex"), 4, "We should be on the last page index where the newly added record is located.");
 
-				// test first row text
-				var row = $($("#grid-mrl").igGrid("rowAt", 0));
-				equal(row.children().length, 2, "There should be only 2 cells in the first row");
-				equal($(row.children()[0]).text(), "1000", "Value is correct.");
-				equal($(row.children()[1]).text(), "120", "Value is correct.");
+			// test first row text
+			var row = $($("#grid-mrl").igGrid("rowAt", 0));
+			equal(row.children().length, 2, "There should be only 2 cells in the first row");
+			equal($(row.children()[0]).text(), "1000", "Value is correct.");
+			equal($(row.children()[1]).text(), "120", "Value is correct.");
 
-				// test the number of rendered page links 
-				equal($("#grid-mrl").parent().parent().find("ul.ui-iggrid-pagelist").children().length, 5, "There should be 4 page links rendered.");
+			// test the number of rendered page links
+			equal($("#grid-mrl").parent().parent().find("ul.ui-iggrid-pagelist").children().length, 5, "There should be 4 page links rendered.");
 
-				// test the records label text
-				equal($("#grid-mrl_pager_label").text(), "21 - 21 of 21 records", "The record label is correct");
-			
+			// test the records label text
+			equal($("#grid-mrl_pager_label").text(), "21 - 21 of 21 records", "The record label is correct");
 		});
 		//workitem: 185759: Uncaught TypeError is thrown when an invalid page index is assigned
 		test("Test pageIndex() API with an invalid page index", function () {
@@ -1205,7 +1214,7 @@
 			} catch (e) {
 				equal(e.message, "The specified page index is not valid. Provide a page index that is greater than or equal to 0 and less than the total number of pages.", "Error message should be correct.");
 			}
-		}); 
+		});
 	//QUnit.log = function(result, message)
 	//{
 	//	if (window.console && window.console.log)
@@ -1214,29 +1223,29 @@
 	//	}
 	//}
 	</script>
-    <script type="text/javascript" src="../../testswarm/inject.js"></script>
+	<script type="text/javascript" src="../../testswarm/inject.js"></script>
 </head>
 <body>
-    <div style="float:right;width:400px;overflow:auto;">
-         <h1 id="qunit-header">Test results</h1>
-         <h2 id="qunit-banner"></h2>
-         <h2 id="qunit-userAgent"></h2>
-         <ol id="qunit-tests"></ol>
-    </div>
+	<div style="float:right;width:400px;overflow:auto;">
+		 <h1 id="qunit-header">Test results</h1>
+		 <h2 id="qunit-banner"></h2>
+		 <h2 id="qunit-userAgent"></h2>
+		 <ol id="qunit-tests"></ol>
+	</div>
 
-    <div style="float: left;" id="gridContainer">
-        <table id="northwindGrid1"></table>
-        <div style="height: 10px;">&nbsp;</div>
-	    <table id="northwindGrid2"></table>
-        <div style="height: 10px;">&nbsp;</div>
-        <table id="northwindGrid_Filtering"></table>
-        <div style="height: 10px;">&nbsp;</div>
-        <table id="northwindGrid3"></table>
-        <div style="height: 10px;">&nbsp;</div>
-        <table id="northwindGrid4"></table>
+	<div style="float: left;" id="gridContainer">
+		<table id="northwindGrid1"></table>
+		<div style="height: 10px;">&nbsp;</div>
+		<table id="northwindGrid2"></table>
+		<div style="height: 10px;">&nbsp;</div>
+		<table id="northwindGrid_Filtering"></table>
+		<div style="height: 10px;">&nbsp;</div>
+		<table id="northwindGrid3"></table>
+		<div style="height: 10px;">&nbsp;</div>
+		<table id="northwindGrid4"></table>
 		<div style="height: 10px;">&nbsp;</div>
 		<table id="nonPersistGrid"></table>
-    </div>
+	</div>
 </body>
 </html>
 
