@@ -639,6 +639,8 @@
 				index = this.grid.dataSource.getChildrenByKey(parentId) ?
 					this.grid.dataSource.getChildrenByKey(parentId).length :
 					0;
+				/* PZh: Fixing bug 240924 - Adding several child rows and calling commit changes the order of the newly added rows. */
+				index += this._pendingChildrenCount(parentId);
 				t = this.grid.dataSource
 					.insertRow(key, addObj, index, this.grid.options.autoCommit, parentId);
 				row = this._updateUIForTransaction(t);
@@ -653,6 +655,20 @@
 			} else {
 				this._super(evt, addObj, defVals, suppress, parentId);
 			}
+		},
+		_pendingChildrenCount: function (parentId) {
+			var t = this.grid.pendingTransactions(), count = 0;
+			for (var i = 0; i < t.length; i++) {
+				if (t[i].type === "insertnode" && t[i].parentRowId == parentId) {
+					count++;
+					for (var j = 0; j < t.length; j++) {
+						if (t[j].rowId === t[i].rowId && t[j].type === "deleterow") {
+							count--;
+						}
+					}
+				}
+			}
+			return count;
 		},
 		_startEditForCell: function (evt, suppress, rowId, columnKey, element, focus, isAdding, value) {
 			this.hideAddChildButton();
