@@ -2341,11 +2341,13 @@
 			var $updatingDialog = $("#" + this.grid.id() + "_updating_dialog_container");
 			if ($updatingDialog.data(this.options.dialogWidget)) {
 				$updatingDialog[ this.options.dialogWidget ]("option", {
-					modalDialogCaptionText: this._getLocaleValue("rowEditDialogCaptionLabel"),
-					buttonApplyText: this._getLocaleValue("doneLabel"),
-					buttonApplyTitle: this._getLocaleValue("doneTooltip"),
-					buttonCancelText: this._getLocaleValue("cancelLabel"),
-					buttonCancelTitle: this._getLocaleValue("cancelTooltip")
+					locale: {
+						modalDialogCaptionText: this._getLocaleValue("rowEditDialogCaptionLabel"),
+						buttonApplyText: this._getLocaleValue("doneLabel"),
+						buttonApplyTitle: this._getLocaleValue("doneTooltip"),
+						buttonCancelText: this._getLocaleValue("cancelLabel"),
+						buttonCancelTitle: this._getLocaleValue("cancelTooltip")
+					}
 				});
 			}
 		},
@@ -5463,13 +5465,15 @@
 			container[ this.options.dialogWidget ]({
 				containment: containment,
 				renderFooterButtons: opts.showDoneCancelButtons,
-				modalDialogCaptionText: titleLabel,
 				modalDialogWidth: opts.width,
 				modalDialogHeight: opts.height,
-				buttonApplyText: doneButtonLabel,
-				buttonApplyTitle: doneButtonTitle,
-				buttonCancelText: cancelButtonLabel,
-				buttonCancelTitle: cancelButtonTitle,
+				locale: {
+					modalDialogCaptionText: titleLabel,
+					buttonApplyText: doneButtonLabel,
+					buttonApplyTitle: doneButtonTitle,
+					buttonCancelText: cancelButtonLabel,
+					buttonCancelTitle: cancelButtonTitle
+				},
 				animationDuration: opts.animationDuration,
 				buttonApplyDisabled: true,
 				gridContainer: this.grid._rootContainer(),
