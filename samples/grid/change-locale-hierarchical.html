@@ -30,7 +30,7 @@
 	<!-- //Localization-->
 
 	<!-- Regional -->
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
+	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
 	<!-- //Regional -->
 	<!--JS Debug-->
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
@@ -68,6 +68,8 @@
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.cellmerging.js"></script>
+	
+	<script src="C:/Users/TBelcheva/Desktop/hgData.js"></script>
 	<!-- //JS Debug-->
 	<style type="text/css">
 		body {
@@ -85,50 +87,78 @@
 				var locale = $();
 				$("#grid").igHierarchicalGrid("option", "language", locale);
 			});
+			$("#comboRegional").on("change", function () {
+				$("#grid").igHierarchicalGrid("option", "regional", $(this).val());
+			});
 			var id = "grid_229540", data = [
 				{
+					ID: 1,
 					Name: "Food",
 					Products: [
-						{ Name: "Bread", Quantity: 3 },
-						{ Name: "Pizza", Quantity: 4 }
+						{ ID: 0, Name: "Bread", Price: 33.89, DateOfManifacture: new Date("08/12/2017"), ExpirationDate: new Date("08/18/2017") },
+						{ ID: 1, Name: "Pizza", Price: 4.45, DateOfManifacture: new Date("08/18/2017"), ExpirationDate: new Date("08/20/2017") }
 					]
 				},
 				{
+					ID: 2,
 					Name: "Beverages",
 					Products: [
-						{ Name: "Milk", Quantity: 1, Brands: [
+						{ ID: 2, Name: "Milk", Price: 189.456, DateOfManifacture: new Date("08/14/2017"), ExpirationDate: new Date("08/22/2017"), Brands: [
 							{
 								Name: "Milk0",
 								Name: "Milk1",
 								Name: "Milk2"
 							}
 							] },
-						{ Name: "Fruit punch", Quantity: 4 }
+						{ ID: 3, Name: "Fruit punch", Price: 479, DateOfManifacture: new Date("08/08/2017"), ExpirationDate: new Date("04/24/2018") }
 					]
 				}
 			];
+			addColsCount = 10;
+		// extend source data
+		northwind.results.forEach(function (rec, index) {
+			for (i = 0; i < addColsCount; i++) {
+				rec["col_" + i] = index + i;
+			}
+		});
+		var i = 0;
 			$("#grid").igHierarchicalGrid({
-				width: "500px",
-				dataSource: data, //Array of objects defined above
-				autoGenerateLayouts: true,
-				animationDuration: 0,
-				features: [
-					{ name: "Paging", inherit: true },
-					{ name: "Filtering", inherit: true },
-					{ name: "Hiding", inherit: true }
+				dataSource: data,
+				autoGenerateColumns: false,
+				autoGenerateLayouts: false,
+				primaryKey: "ID",
+				regional: "ja",
+				width: "400px",
+				columns: [
+					{ headerText: "ID", key: "ID", dataType: "number" },
+					{ headerText: "Name", key: "Name", dataType: "string" }
+				],
+				columnLayouts: [
+					{
+						key: "Products",
+						autoGenerateColumns: false,
+						primaryKey: "ID",
+						columns: [
+							{ key: "ID", headerText: "ID", hidden: true, dataType: "number" },
+							{ key: "Name", headerText: "Name", dataType: "string" },
+							{ key: "Price", headerText: "Price", dataType: "number", format: "currency" },
+							{ key: "DateOfManifacture", headerText: "Date Of Manifacture", dataType: "date" }
+						]
+					}
 				]
 			});
 	});
 	</script>
 </head>
 <body>
-	<lable for="comboLocale">Select language: </lable><select id="comboLocale" data-combo-languages="grid">
+	<label for="comboLocale">Select language: </label><select id="comboLocale" data-combo-languages="grid">
 		<option value="en" selected>English</option>
 		<option value="ja">Japanese</option>
 	</select> |
-	<lable for="comboRegional">Select regional setting: </lable><select id="comboRegional">
+	<label for="comboRegional">Select regional setting: </label><select id="comboRegional">
 		<option value="en">English</option>
 		<option value="ja" selected>Japanese</option>
+		<option value="de" selected>German</option>
 	</select>
 	<div class="panel">
 		<table id="grid"></table>

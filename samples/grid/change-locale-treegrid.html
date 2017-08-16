@@ -28,7 +28,7 @@
 	<!--/Localization-->
 
 	<!-- Regional -->
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
+	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
 	<!-- //Regional -->
 	<!--JS Debug-->
 	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
@@ -99,9 +99,9 @@
 				var locale = $(this).val();
 				$("#grid").igTreeGrid("option", "language", locale);
 			});
-			$("#comboLocale").on("change", function () {
-				var locale = this.selectedOptions[0].value;
-				$("#grid").igTreeGrid("option", "language", locale);
+			$("#comboRegional").on("change", function () {
+				var regional = this.selectedOptions[0].value;
+				$("#grid").igTreeGrid("option", "regional", regional);
 			});
 			
 			var generatedData = [];
@@ -121,24 +121,29 @@
 				height: "400px",
 				primaryKey: "employeeID",
 				foreignKey: "PID",
+				regional: "bg",
+				autoCommit: true,
 				columns: [
 					{ headerText: "Employee ID", key: "employeeID", width: "40%", dataType: "number" },
 					{ headerText: "First Name", key: "firstName", width: "20%", dataType: "string" },
 					{ headerText: "Last Name", key: "lastName", width: "20%", dataType: "string" },
-					{ headerText: "Date", key: "Date", width: "20%", dataType: "date" }
+					{ headerText: "Date", key: "Date", width: "20%", dataType: "date", format: "date", format: "dateLong" }
 				],
-				childDataKey: "employees"
+				childDataKey: "employees",
+				features: [
+					{name: "Updating"}
+				]
 			});
 
 		});
 	</script>
 </head>
 <body>
-	<lable for="comboLocale">Select language: </lable><select id="comboLocale" data-combo-languages="grid">
+	<label for="comboLocale">Select language: </label><select id="comboLocale" data-combo-languages="grid">
 		<option value="en" selected>English</option>
 		<option value="ja">Japanese</option>
 	</select> |
-	<lable for="comboRegional">Select regional setting: </lable><select id="comboRegional">
+	<label for="comboRegional">Select regional setting: </label><select id="comboRegional">
 		<option value="en">English</option>
 		<option value="ja" selected>Japanese</option>
 	</select>

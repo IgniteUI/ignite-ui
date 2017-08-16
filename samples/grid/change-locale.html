@@ -24,6 +24,8 @@
 	<!--Localization-->
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-ja.js"></script>
 	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-de.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-bg.js"></script>
 	<!--/Localization-->
 
 	<!-- Regional -->
@@ -107,44 +109,52 @@
 			var i = 0;
 			$("#grid").igGrid({
 					width: "1000px",
-					height: "550px",
+					height: "450px",
+					//regional: "de",
 					autoGenerateColumns: false,
+					regional: "de",
 					columns: [
 						{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
 						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "138px" },
 						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
-						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", regional: "en-US", width: "138px" },
-						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", width: "138px", regional: "en-GB" },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "138px", format: "dateLong" }
+						/*{ headerText: "Col " + i, key: "col_" + (i++), dataType: "number", regional: "ja", format: "currency", width: "138px" },
+						{ headerText: "Col " + i, key: "col_" + (i++), dataType: "number", regional: "bg", format: "currency", width: "138px" },
 						{ headerText: "Col " + i, key: "col_" + (i++), dataType: "number", format: "currency", width: "138px" },
 						{ headerText: "Col " + i, key: "col_" + (i++), dataType: "number", format: "currency", width: "138px" },
 						{ headerText: "Col " + i, key: "col_" + (i++), dataType: "number", format: "currency", width: "138px" },
 						{ headerText: "Col " + i, key: "col_" + (i++), dataType: "number", format: "currency", width: "138px" },
 						{ headerText: "Col " + i, key: "col_" + (i++), dataType: "number", format: "currency", width: "138px" },
 						{ headerText: "Col " + i, key: "col_" + (i++), dataType: "number", format: "currency", width: "138px" },
-						{ headerText: "Col " + i, key: "col_" + (i++), dataType: "number", format: "currency", width: "138px" },
-						{ headerText: "Col " + i, key: "col_" + (i++), dataType: "number", format: "currency", width: "138px" },
-						{ headerText: "Col " + i, key: "col_" + (i++), dataType: "number", format: "currency", width: "138px" },
+						{ headerText: "Col " + i, key: "col_" + (i++), dataType: "number", format: "currency", width: "138px" },*/
 						
 					],
+					autoCommit: true,
 					dataSource: sourceData,
 					dataSourceType: 'json',
 					//primaryKey: "ProductID",
-					rowVirtualization: true,
-					virtualizationMode: "continuous",
+					//rowVirtualization: true,
+					//virtualizationMode: "continuous",
 					responseDataKey: "Products",
+					primaryKey: "ProductID",
 					features: [
-						{ name: "Resizing" },
-						{ name: "Hiding" },
-						{ name: "Summaries" },
-						{ name: "GroupBy" },
+						//{ name: "Resizing" },
+						//{ name: "Hiding" },
+						//{ name: "Summaries" },
+						//{ name: "GroupBy", groupSummaries: true },
 						//{ name: "Paging" },
-						{ name: "ColumnMoving" },
-						{ name: "Sorting", mode: "multi" },
+						//{ name: "ColumnMoving" },
+						//{ name: "Sorting", mode: "multi" },
 						//{ name: "ColumnFixing" },
 						{
-							name: "Filtering",
+							//name: "Filtering",
 							advancedModeEditorsVisible: true,
-							mode: "advanced"
+							mode: "simple",
+							//regional: "de"
+						},
+						{
+							name: "Updating"
 						}
 					]
 				});
@@ -152,13 +162,15 @@
 	</script>
 </head>
 <body>
-	<lable for="comboLocale">Select language: </lable><select id="comboLocale" data-combo-languages="grid">
+	<label for="comboLocale">Select language: </label><select id="comboLocale" data-combo-languages="grid">
 		<option value="en" selected>English</option>
 		<option value="ja">Japanese</option>
 	</select> |
-	<lable for="comboRegional">Select regional setting: </lable><select id="comboRegional">
+	<label for="comboRegional">Select regional setting: </label><select id="comboRegional">
 		<option value="en-US" selected>English</option>
 		<option value="ja">Japanese</option>
+		<option value="de">German</option>
+		<option value="bg">Bulgarian</option>
 	</select>
 	<div class="panel">
 		<table id="grid"></table>
