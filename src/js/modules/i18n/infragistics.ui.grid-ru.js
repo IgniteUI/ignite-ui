@@ -59,7 +59,7 @@
 	};
 
 	$.ig.GridFeatureChooser = $.ig.GridFeatureChooser || {};
-	$.ig.locale.ja.GridFeatureChooser = {
+	$.ig.locale.ru.GridFeatureChooser = {
 		featureChooserTooltip: "Селектор функций"
 	};
 

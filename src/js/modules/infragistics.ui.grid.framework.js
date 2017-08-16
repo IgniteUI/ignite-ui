@@ -2140,7 +2140,7 @@
 					}
 				}
 			}
-			$.Widget.prototype._createWidget.apply(this, arguments);
+			this._superApply(arguments);
 		},
 		/*_init: function () {
 		}, */
