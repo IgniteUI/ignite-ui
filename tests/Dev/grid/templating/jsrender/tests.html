@@ -19,7 +19,7 @@
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-en.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-    <script type="text/javascript" src="../../../../../modules/igniteui/src/js/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+    <script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
@@ -276,7 +276,7 @@
 			});
 
 			asyncTest(testId_22, 3, function () {
-				var filtering = $("#fgf").data("igGridFiltering"),
+				var filteringLocale = $.ig.GridFiltering.locale,
 					diag, data, s, e;
 				// open the filtering dialog
 				$(".ui-iggrid-filterbutton").eq(3).trigger("click");
@@ -284,8 +284,8 @@
 					start();
 					// 1
 					data = {
-						label1: filtering.options.labels.filterDialogConditionLabel1,
-						label2: filtering.options.labels.filterDialogConditionLabel2
+						label1: filteringLocale.filterDialogConditionLabel1,
+						label2: filteringLocale.filterDialogConditionLabel2
 					};
 
 					s = $("#fgf_container_dialog").find(".ui-dialog-content").children().eq(0).html()
@@ -300,8 +300,8 @@
 
 					// 2
 					data = [
-						{ text: filtering.options.labels.filterDialogAllLabel, value: 'all' },
-						{ text: filtering.options.labels.filterDialogAnyLabel, value: 'any' }
+						{ text: filteringLocale.filterDialogAllLabel, value: 'all' },
+						{ text: filteringLocale.filterDialogAnyLabel, value: 'any' }
 					];
 					s = $("#fgf_container_dialog").find(".ui-iggrid-filterdialogaddconditionlist").children("select").html().replace(/"/g, "'");
 					e = "";
@@ -312,12 +312,12 @@
 
 					// 3
 					data = [];
-					data.push({ condition: "equals", text: filtering.options.labels.equals });
-					data.push({ condition: "doesNotEqual", text: filtering.options.labels.doesNotEqual });
-					data.push({ condition: "greaterThan", text: filtering.options.labels.greaterThan });
-					data.push({ condition: "lessThan", text: filtering.options.labels.lessThan });
-					data.push({ condition: "greaterThanOrEqualTo", text: filtering.options.labels.greaterThanOrEqualTo });
-					data.push({ condition: "lessThanOrEqualTo", text: filtering.options.labels.lessThanOrEqualTo });
+					data.push({ condition: "equals", text: filteringLocale.equalsLabel });
+					data.push({ condition: "doesNotEqual", text: filteringLocale.doesNotEqualLabel });
+					data.push({ condition: "greaterThan", text: filteringLocale.greaterThanLabel });
+					data.push({ condition: "lessThan", text: filteringLocale.lessThanLabel });
+					data.push({ condition: "greaterThanOrEqualTo", text: filteringLocale.greaterThanOrEqualToLabel });
+					data.push({ condition: "lessThanOrEqualTo", text: filteringLocale.lessThanOrEqualToLabel });
 
 					s = $("#fgf_container_dialog").find(".ui-iggrid-filtertable").find("tr:first").children("td").eq(1).find("select").html().replace(/"/g, "'");
 					e = "";

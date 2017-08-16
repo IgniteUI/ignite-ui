@@ -1477,11 +1477,13 @@
 			this.grid.options.columns.forEach(function (column) {
 				self._renderDropDown(column.key);
 			});
-			this._clearAllRows();
-			this.calculateSummaries();
+			if (!this._isSummariesRowsHidden) {
+				this._clearAllRows();
+				this.calculateSummaries();
+			}
 		},
 		_changeRegional: function () {
-			var cols = this.grid._getAllFormattedColumns(), ds = this._dataSummaries();
+			var cols = this.grid._getAllFormattedColumns();
 			cols.forEach(function (col) {
 				this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
 			}, this);
@@ -1594,6 +1596,13 @@
 					} else {
 						this._clearFooterIcons();
 					}
+				}
+				break;
+			case "resultTemplate":
+				if (o.resultTemplate !== value) {
+					o.resultTemplate = value;
+					this._clearAllRows();
+					this.calculateSummaries();
 				}
 				break;
 			case "columnSettings":
@@ -1730,14 +1739,14 @@
 								iconClass: this.css.featureChooserIconClass,
 								iconClassOff: this.css.featureChooserIconClass,
 								/*secondaryIconClass: this.css.featureChooserIconClass, */
-								isSelected: true,
+								isSelected: !this._isSummariesRowsHidden,
 								method: $.proxy(this._togglefromfc, this),
 								updateOnClickAll: true,
 								order: 1, // order in group
 								groupName: "toggle",
 								groupOrder: 1,
 								type: "toggle",
-								state: "hide"
+								state: (this._isSummariesRowsHidden ? "show" : "hide")
 							}
 							);
 						/*fc._setSelectedState("Summaries", columnKey, false, false); */

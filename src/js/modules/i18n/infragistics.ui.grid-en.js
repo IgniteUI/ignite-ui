@@ -367,17 +367,15 @@
 			excelNavigationNotSupportedWithCurrentEditMode: "Excel Navigation requires a different configuration. editMode should be set to 'cell' or 'row'.",
 			initialFixingNotApplied: 'Initial fixing could not be applied for column with key: {0}. Reason: {1}', // {0} is placeholder for columnKey, {1} error message
 			setOptionGridWidthException: 'Incorrect value for option grid width. When there are fixed columns width of the visible area of unfixed column(s) should be greater that or equal to value of minimalVisibleAreaWidth.',
-			internalErrors: {
-				none: 'Your grid configuration is successful!',
-				notValidIdentifier: 'The specified column key is not valid. Provide a column key that matches the key of one of the defined grid columns.',
-				fixingRefused: 'Fixing this column is not currently supported. Unfix another visible column or use the showColumn() method on any hidden unfixed column first.',
-				fixingRefusedMinVisibleAreaWidth: 'This column cannot be fixed. Its width exceeds the available space for fixing a column in the grid.',
-				alreadyHidden: 'Fixing/Unfixing this column is currently not possible. The showColumn() method should be used on the column first.',
-				alreadyUnfixed: 'This column is already unfixed.',
-				alreadyFixed: 'This column is already fixed.',
-				unfixingRefused: 'Unfixing this column is currently not possible. The showColumn() method should be used on any hidden fixed column first.',
-				targetNotFound: 'Target column with key {key} could not be found. Verify the key used for the search and adjust it if necessary.'
-			}
+			noneError: 'Your grid configuration is successful!',
+			notValidIdentifierError: 'The specified column key is not valid. Provide a column key that matches the key of one of the defined grid columns.',
+			fixingRefusedError: 'Fixing this column is not currently supported. Unfix another visible column or use the showColumn() method on any hidden unfixed column first.',
+			fixingRefusedMinVisibleAreaWidthError: 'This column cannot be fixed. Its width exceeds the available space for fixing a column in the grid.',
+			alreadyHiddenError: 'Fixing/Unfixing this column is currently not possible. The showColumn() method should be used on the column first.',
+			alreadyUnfixedError: 'This column is already unfixed.',
+			alreadyFixedError: 'This column is already fixed.',
+			unfixingRefusedError: 'Unfixing this column is currently not possible. The showColumn() method should be used on any hidden fixed column first.',
+			targetNotFoundError: 'Target column with key {key} could not be found. Verify the key used for the search and adjust it if necessary.'
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};

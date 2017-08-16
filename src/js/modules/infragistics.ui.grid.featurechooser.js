@@ -292,6 +292,7 @@
 				.each(function () {
 					self._changeLocaleForElement($(this));
 				});
+			this._renderFCForAllColumns();
 		},
 		_registerWidget: $.noop,
 		_unregisterWidget: $.noop,
@@ -661,7 +662,7 @@
 				/* K.D. July 15, 2015 Bug #201576 Adding role and title to the feature chooser button. */
 				$button.wrap("<a id='" + buttonId + "' role='button' tabindex='" + self.grid.options.tabIndex +
 					"' data-fc-button='" + columnKey + "' href='#' title='" +
-					this._getLocaleValue("featureChooserTooltip") + "' " + 
+					this._getLocaleValue("featureChooserTooltip") + "' " +
 					"data-localeattr='title' data-localeid='featureChooserTooltip'" +
 					"></a>");
 				/* M.H. 22 March 2012 Fix for bug #105757 */
@@ -915,23 +916,22 @@
 				$dropDownList = $("#" + this._id("featurechooser_dd_list", columnKey)),
 				$item = $("#" + this._id("featurechooser_dd_li_" + columnKey, featureName));
 
-			if ($dropDown.length === 0) {
-				data = this.data[ columnKey ];
-				if (data) {
-					$.each(data, function (i, dataItem) {
-						if (dataItem.name === featureName) {
-							index = i;
-							return false;
-						}
-					});
-					if (index > -1) {
-						data.splice(index, 1);
-						if (data.length === 0) {
-							this._removeFC(columnKey);
-						}
+			data = this.data[ columnKey ];
+			if (data) {
+				$.each(data, function (i, dataItem) {
+					if (dataItem.name === featureName) {
+						index = i;
+						return false;
+					}
+				});
+				if (index > -1) {
+					data.splice(index, 1);
+					if (data.length === 0) {
+						this._removeFC(columnKey);
 					}
 				}
-			} else if ($item.length > 0) {
+			}
+			if ($dropDown.length !== 0 && $item.length > 0) {
 				$item.remove();
 				if ($dropDownList.find("li:not([ data-fc-separator ])").length === 0) {
 					this._removeFC(columnKey);

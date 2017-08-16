@@ -2140,7 +2140,7 @@
 					}
 				}
 			}
-			$.Widget.prototype._createWidget.apply(this, arguments);
+			this._superApply(arguments);
 		},
 		/*_init: function () {
 		}, */
@@ -2168,6 +2168,7 @@
 		_setOptionsForFeatures: function (options) {
 			// options hash
 			var i, f, features = this.options.features, featureInstance, fc;
+
 			// change language for features
 			for (i = 0; i < features.length; i++) {
 				f = this.options.features[ i ];
@@ -2178,6 +2179,7 @@
 					}
 				}
 			}
+
 			// change language for feature chooser
 			fc = this.element.data("igGridFeatureChooser");
 			if (fc) {
@@ -2208,7 +2210,7 @@
 				if (!endIndex) {
 					return [];
 				}
-				dataView = dataView.slice(this._startRowIndex, endIndex + 1)
+				dataView = dataView.slice(this._startRowIndex, endIndex + 1);
 			}
 			dataView = dataView.filter(function (record) {
 				return !record.__gbRecord && !record.__gbSummaryRecord;
@@ -2229,7 +2231,7 @@
 			});
 		},
 		_changeLanguage: function (language) {
-			this.options["language"] = language;
+			this.options.language = language;
 			this._setOptionsForFeatures({
 				"language": language
 			});
@@ -5929,8 +5931,7 @@
 			var id = this.id(), $vCont, evnts, $vDsplCntnr,
 				/* touchstart,
 				touchend, */
-				grid,
-				newW,
+				grid, newW, funcOnScroll,
 				percWidthStr = $.ig.util.isWebKit ? "width=100%" : "",
 				totalWidth,
 				scrollContainerInner,
@@ -6002,16 +6003,6 @@
 				.addClass(this.css.gridScrollDivClass)
 				.addClass(this.css.gridVirtualScrollDivClass)
 				.append(this.element[ 0 ]);
-			/* I.I. bug fix for 105701, 105703. When virtualization is continuous
-			and grid is hierarchical, this line causes header misplacements. */
-			/* I.I. bug fix for 110664 */
-			/* M.H. 21 May 2012 Fix for bug #112167 - renderColgroup will call
-			visibleColumns which sets incorrect number of visible columns at init */
-			/*
-			if (this.options.virtualization === true && this.options.virtualizationMode === "fixed") {
-				this._renderColgroup(this.element[0], false, false, this.options.autofitLastColumn);
-			}
-			*/
 			grid = this;
 			totalWidth = this._calculateContainerWidth(false);
 			if (this.options.width !== null) {
@@ -6107,23 +6098,6 @@
 					grid._isMouseOverVirtualTable = false;
 				}
 			});
-			/*
-			touchstart = function (event) {
-				this._oldPageY = event.touches[0].pageY;
-				event.stopPropagation();
-				event.preventDefault();
-			};
-			touchend = function (event) {
-				// compare pageY and pageX with the old ones
-				if (event.changedTouches[0].pageY - this._oldPageY > 0) {
-					grid._onVirtualVerticalScroll(event, Math.abs(event.changedTouches[0].pageY - this._oldPageY), 'up');
-				} else if (event.changedTouches[0].pageY - this._oldPageY < 0) {
-					grid._onVirtualVerticalScroll(event, Math.abs(event.changedTouches[0].pageY - this._oldPageY), 'down');
-				}
-			};
-			$('#' + id + '_displayContainer').parent()[0].addEventListener("touchstart", $.proxy(touchstart, this), false);
-			$('#' + id + '_displayContainer').parent()[0].addEventListener("touchend", $.proxy(touchend, this), false);
-			*/
 			/* Refactor to keep in one place */
 			/* M.H. 6 Nov 2013 Fix for bug #156713: Scrolling with the mouse wheel resultsin looping
 			through a subset of the rows when using continuous virtualization in Chrome, Firefox, and Safari */
@@ -6243,8 +6217,8 @@
 			$(document).bind(this._documentEvents);
 			/* bind scroll event handlers */
 			if (this.options.virtualization === true || this.options.rowVirtualization === true) {
-				this._scrollContainer().bind({
-					scroll: function (event) {
+				if ($.ig.util.isIE) {
+					funcOnScroll = function (event) {
 						if (grid._scrollTimoutId) {
 							clearTimeout(grid._scrollTimoutId);
 						}
@@ -6253,7 +6227,16 @@
 							/* bugs #70681  and bug #72116 */
 							grid._virtualScrollMouseDown = false;
 						}, 0);
-					},
+					};
+				} else {
+					funcOnScroll = function (event) {
+						grid._onVirtualVerticalScroll(event);
+						/* bugs #70681  and bug #72116 */
+						grid._virtualScrollMouseDown = false;
+					};
+				}
+				this._scrollContainer().bind({
+					scroll: funcOnScroll,
 					mousedown: function () {
 						// this is necessary because of one special case. When we scroll just once, we want to move by 1 row always (in chrome and FF)
 						// but when we scroll continuously, we don"t want the scrollbar to jump (Refer to bugs #70681  and bug #72116
@@ -8462,6 +8445,7 @@
 			}
 			this.element.children("colgroup").remove();
 			this._renderColgroup(this.element[ 0 ], false, false, initial);
+			this._fireInternalEvent("_colgroupsRerendered");
 		},
 		_detachColumn: function (col) {
 			var position, cols, headerCells, isMultiColumnGrid = this._isMultiColumnGrid;
@@ -9078,7 +9062,7 @@
 			/* M.H. 27 Aug 2012 Fix for bug #119756 */
 			var column = this.columnByKey(key),
 				grid = this,
-				$table, hasTemplate, $tds;
+				$table, hasTemplate, $tds, temp;
 			/* M.H. 5 Sep 2012 Fix for bug #120516 */
 			if (!column || !this._columnVisible(column)) {
 				return;
@@ -10429,9 +10413,10 @@
 			if (!columns || !columns.length) {
 				return [];
 			}
-			var rowsContainer = fixed ? $("#" + this.id() + "_fixed") : this.element,
+			var id = this.id(),
+				rowsContainer = fixed ? $("#" + id + "_fixed") : this.element,
 				$parentDiv, col, cell, w, clientRect, $trs,
-				i, index, $firstRowCells, $table, $measureDiv, html, $thead, $tfoot;
+				i, $firstRowCells, $table, $measureDiv, html, $thead, $tfoot;
 			$parentDiv = rowsContainer.closest("div");
 			html = $parentDiv.html();
 			$measureDiv = $("<div></div>")
@@ -10463,17 +10448,12 @@
 			/* M.H. 17 June 2015 Fix for bug 201194: When the grid has height the
 			autosizing of the columns does not take into account the header text. */
 			if (this.options.showHeader) {
-				$thead = fixed ? this.fixedHeadersTable() : this.headersTable();
+				$thead = (fixed ? this.fixedHeadersTable() : this.headersTable())
+							.find(">thead");
 				/* in case of fixedHeaders is false*/
 				$table.find(">thead").remove();
-				$trs = $thead.find(">thead")
-						.find(">tr[data-header-row],>tr[data-mch-level]");
-				if ($trs.length) {
-					html = "";
-					$trs.each(function (ind, tr) {
-						html += tr.outerHTML;
-					});
-					$("<thead>" + html + "</thead>").appendTo($table);
+				if ($thead.length) {
+					$("<thead>" + $thead.html() + "</thead>").appendTo($table);
 					$trs = $table.find(">thead>tr");
 					/* M.H. 6 Mar 2017 Fix for bug 233505: Auto-sizing of the columns doesn't take into account the header text size if there are hidden columns on Safari */
 					$trs.children("th,td").css("width", "");
@@ -10516,8 +10496,12 @@
 			}
 			for (i = 0; i < columns.length; i++) {
 				col = columns[ i ].column;
-				index = columns[ i ].visibleIndex;
-				cell = $firstRowCells[ index ];
+				cell = $firstRowCells
+					.filter("[aria-describedby='" + id + "_" + col.key + "']")
+					.first()[ 0 ];
+				if (!cell) {
+					continue;
+				}
 				clientRect = cell.getBoundingClientRect();
 				w = clientRect.width;
 				/* in IE(probably in FF) the width could be returned in floating pixels - we need to get ceil value */
@@ -10749,7 +10733,7 @@
 			});
 		},
 		_renderVirtualRecordsFixedInternal: function (isFixed) {
-			var i, j, row, c, headerText, vheaderNode, trs,
+			var i, j, row, c, headerText, vheaderNode, trs, k, htmlRow, indexCell = -1,
 				iRow, tr, ds = this.dataSource, data = this._getDataView(), key = this.options.primaryKey,
 				vd = this._getVirtualDom(isFixed), col,
 				delimiter = "__delimiter__",
@@ -10784,6 +10768,9 @@
 			throws an error when Tabbing goes outside of the loaded chunk */
 			if (!noVirtualDom || (noVirtualDom && this._startRowIndex > 0)) {
 				if (this._virtualColumnCount) {
+					if (vd && vd[ 0 ]) {
+						indexCell = $(vd[ 0 ].row).children("th,td[data-skip]").length;
+					}
 					for (i = 0; i < this._virtualRowCount &&
 						i < this._totalRowCount &&
 						this._startRowIndex + i < data.length; i++) {
@@ -10797,11 +10784,20 @@
 						/* fix for data-id */
 						iRow = this._startRowIndex + i;
 						tr = vd[ i ].row;
-						tr.innerHTML = row
+						htmlRow = "";
+
+						// fix issues with row selectors and data skip columns
+						if (indexCell > 0) {
+							for (k = 0; k < indexCell; k++) {
+								htmlRow += tr.cells[ k ].outerHTML;
+							}
+						}
+						htmlRow += row
 										.split(delimiter)
 										.slice(1, -1)
 										.slice(this._startColIndex, this._startColIndex + this._virtualColumnCount)
 										.join("");
+						tr.innerHTML = htmlRow;
 						/* H.A. fix bug #232098 - Alternate row background color is applied to the first row when virtualizationMode is "fixed"*/
 						tr.className = (this.options.alternateRowStyles && (iRow % 2) ?
 							"ui-iggrid-virtualrow ui-ig-altrecord" : "ui-iggrid-virtualrow");
@@ -11966,6 +11962,7 @@
 			type = (type === "date" || type === "number") ? type : "";
 			if (format || ((auto === true || auto === "dateandnumber") && type) || (auto && auto === type)) {
 				col.formatted = true;
+
 				// K.D. August 21st, 2012 Bug #119317 The checkBox is not rendered when column template is used in the grid.
 				// L.A. 17 October 2012 - Fixing bug #123215 The group rows of a grouped checkbox column are too large
 				return $.ig.formatter(

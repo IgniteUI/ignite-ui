@@ -9,7 +9,7 @@
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
-	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
 	
@@ -29,6 +29,7 @@
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
@@ -945,7 +946,8 @@
 				// test default label for filterSummaryInPagerTemplate
 				checkFilteringFooter("1 of 8 matching records");
 				// test all of the placeholders in the template - when the option is set and after that goes to another page then the template is updated(there is no need of destroying and re-creating the treegrid)
-				treegrid.igTreeGridFiltering("option", "filterSummaryInPagerTemplate", "Filtering: ${currentPageMatches} - ${totalMatches} | Paging: ${startRecord} - ${endRecord} of ${recordCount}");
+				treegrid.igTreeGridFiltering("option", "locale",
+					{ "filterSummaryInPagerTemplate": "Filtering: ${currentPageMatches} - ${totalMatches} | Paging: ${startRecord} - ${endRecord} of ${recordCount}"});
 				// go to first page
 				treegrid.igTreeGridPaging("pageIndex", 0);
 				// test all placeholders

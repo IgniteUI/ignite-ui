@@ -19,13 +19,15 @@
 	<script type="text/javascript" src="../../../../bower_components/jquery-ui/jquery-ui.js"></script>
 	<script type="text/javascript" src="../../../../bower_components/qunit/qunit/qunit.js"></script>
 
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/regional/infragistics.ui.regional-nl.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/regional/infragistics.ui.regional-fr.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/regional/infragistics.ui.regional-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/regional/infragistics.ui.regional-nl.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/regional/infragistics.ui.regional-fr.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/regional/infragistics.ui.regional-en.js"></script>
+
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-	<script type="text/javascript" src="../../../../modules/igniteui/src/js/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-en.js"></script>
 
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
@@ -787,8 +789,10 @@
 						textCancelButton = 'Cancel1',
 						headerCells, $footerRows;
 
-					$('#grid1').igGridSummaries('option', 'dialogButtonOKText', textOKButton);
-					$('#grid1').igGridSummaries('option', 'dialogButtonCancelText', textCancelButton);
+					$('#grid1').igGridSummaries('option', 'locale', {
+						'dialogButtonOKText': textOKButton,
+						'dialogButtonCancelText': textCancelButton
+					});
 
 					$.each(columns, function (ind, col) {
 						var columnKey = col.key,
@@ -1358,6 +1362,7 @@
 						stop();
 						$.ig.setRegionalDefault('fr');
 						$("#grid4").igGrid({
+							regional: 'fr',
 							columns: [
 								{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
 								{ headerText: "Product Name", key: "Name", dataType: "string", width: "150px" },
@@ -1410,6 +1415,7 @@
 						stop();
 						$.ig.setRegionalDefault('nl');
 						$("#grid4").igGrid({
+							regional: 'nl',
 							columns: [
 								{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
 								{ headerText: "Product Name", key: "Name", dataType: "string", width: "150px" },

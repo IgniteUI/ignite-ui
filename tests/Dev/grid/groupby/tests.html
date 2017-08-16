@@ -25,13 +25,13 @@
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.tree-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-	<script type="text/javascript" src="../../../../modules/igniteui/src/js/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
 
 	<!--JS Debug-->
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
-	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widgets.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.notifier.js"></script>
@@ -173,12 +173,15 @@
 			// test options of group-by modal dialog
 			$("#grid").igGridGroupBy("option", {
 				modalDialogGroupByOnClick: false,
-				modalDialogCaptionText: "Title",
 				modalDialogAnimationDuration: 0,
 				modalDialogWidth: 300,
 				modalDialogHeight: 300,
-				modalDialogButtonApplyText: "Test Apply",
-				modalDialogButtonCancelText: "Test Cancel"
+				locale: {
+					modalDialogCaptionText: "Title",
+					modalDialogButtonApplyText: "Test Apply",
+					modalDialogButtonCancelText: "Test Cancel"
+				}
+				
 			});
 			openGroupByDialog();
 			$dlg = $("#grid_groupby_modalDialog");
@@ -224,6 +227,40 @@
 			testGroupedRow($trs.eq(1), true);
 			ok($trs.length === 199,
 				"Test GroupBy expansion states after dataBind() is called");
+		});
+		/* Test bug 239804: Autosizing is not working when there is an intially grouped column*/
+		test("Test autosizing column with initially grouped column", function () {
+			var $grid, $tr, tdIdWidth, tdUnitsInStockWidth;
+			createGrid({
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "*" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "string", width: "*" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool" }
+				],
+				features: [
+					{
+						name: "GroupBy",
+						columnSettings: [
+							{
+								columnKey: "ProductID",
+								isGroupBy: true,
+								groupLabelFormatter: function (val) {
+									return val + " --";
+								}
+							}
+						]
+					}
+				]
+			});
+			$grid = $("#grid");
+			$tr = $grid.find(">tbody>tr:not([data-grouprow])").first();
+			tdIdWidth = $tr.find(">td[aria-describedby='grid_ProductID']").outerWidth();
+			tdUnitsInStockWidth = $tr.find(">td[aria-describedby='grid_UnitsInStock']").outerWidth();
+			ok(tdIdWidth >= 25 && tdIdWidth <= 35, "Test width of <td> for column ProductID - it should be between 25 and 30px");
+			ok(tdUnitsInStockWidth >= 135 && tdUnitsInStockWidth <= 145, "Test width of <td> for column UnitsInStock - it should be between 135 and 140px");
 		});
 		test("Test regroup columns from group by area", function () {
 			var $li0, $li1, dim, top, $trs, diff, $lItems,
@@ -330,11 +367,13 @@
 					groupByLabelWidth: 99,
 					groupByAreaVisibility: 'hidden',
 					initialExpand: false,
-					expandTooltip: "expand me",
-					collapseTooltip: "collapse me",
-					removeButtonTooltip: "remove me",
 					groupedRowTextTemplate: "${key}: ${val} kkur (${count})",
-					emptyGroupByAreaContent: "Djami"
+					locale: {
+						emptyGroupByAreaContent: "Djami",
+						expandTooltip: "expand me",
+						collapseTooltip: "collapse me",
+						removeButtonTooltip: "remove me"
+					}
 				}
 			],
 			rendered: function () {

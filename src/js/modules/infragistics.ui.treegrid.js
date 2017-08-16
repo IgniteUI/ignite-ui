@@ -1583,10 +1583,12 @@
 			if (expanded) {
 				/* we should hide next rows */
 				$ufRow.add($fRow)
-					.find("[data-expand-button]")
 					.attr({
 						"data-populated": "1",
 						"aria-expanded": false,
+					})
+					.find("[data-expand-button]")
+					.attr({
 						"title": this._getLocaleValue("expandTooltip"),
 						"data-localeid": "expandTooltip",
 						"data-localeattr": "title"
@@ -1594,9 +1596,9 @@
 					.removeClass(this.css.expandCellExpanded).addClass(this.css.expandCellCollapsed);
 			} else {
 				$ufRow.add($fRow)
+					.attr("aria-expanded", true)
 					.find("[data-expand-button]")
 					.attr({
-						"aria-expanded": true,
 						"title": this._getLocaleValue("collapseTooltip"),
 						"data-localeid": "collapseTooltip",
 						"data-localeattr": "title"

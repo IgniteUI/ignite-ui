@@ -23,15 +23,17 @@
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-en.js"></script>
-    <script type="text/javascript" src="../../../../modules/igniteui/src/js/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
+    <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
     <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
-    
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.util.jquerydeferred.js"></script>
+	
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.notifier.js"></script>
 	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
-	<script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
     <script type="text/javascript" src="../../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
@@ -380,7 +382,9 @@
 								name: 'Paging',
 								pageSize: 20,
 								visiblePageCount: 3,
-								pagerRecordsLabelTemplate: "Showing ${startRecord} - ${endRecord} - ${recordCount} records",
+								locale: {
+									pagerRecordsLabelTemplate: "Showing ${startRecord} - ${endRecord} - ${recordCount} records",
+								},
 								type: "local"
 							}
 						]
@@ -532,10 +536,12 @@
 		    $grid.igGridPaging("option", "pageSize", 10);
 			equal($grid.igGridPaging("option", "pageSize"), 10, "The page size should be 10");
 
-			$grid.igGridPaging("option", "nextPageLabelText", "Next Page");
-			$grid.igGridPaging("option", "prevPageLabelText", "Previous Page");
-			$grid.igGridPaging("option", "firstPageLabelText", "First Page");
-			$grid.igGridPaging("option", "lastPageLabelText", "Last Page");
+			$grid.igGridPaging("option", "locale", {
+				"nextPageLabelText": "Next Page",
+				"prevPageLabelText": "Previous Page",
+				"firstPageLabelText": "First Page",
+				"lastPageLabelText": "Last Page"
+			});
 
 			var pager = $grid.data("igGridPaging")._pager();
 			equal(pager.find('.ui-iggrid-nextpagelabel').text(), "Next Page", "Next page label should say 'Next Page'");

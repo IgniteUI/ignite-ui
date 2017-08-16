@@ -1634,6 +1634,7 @@
 			/* feature chooser data */
 			this._fcData = {};
 			/* flag for feature chooser whether summary columns are analyzed */
+			this._isInitFC = false;
 			/*	Object of custom developer defined conditions */
 			this._dsTransformedCustomConditions = null;
 			if (this.options.filterDropDownAnimations === "none") {
@@ -1759,6 +1760,7 @@
 			block.remove();
 			dialog.remove();
 			rootContainer.unbind("keydown.focusChecker");
+			this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
 			this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
 			this.grid.element.unbind("iggridvirtualhorizontalscroll", this._virtualHorizontalScrollHandler);
 			this.grid.element.unbind("iggridresizingcolumnresized", this._columnResizedHandler);
@@ -2011,6 +2013,7 @@
 				showAdvancedButton = (o.mode === "advanced" && o.advancedModeEditorsVisible === true),
 				isAdvanced = (o.mode !== "simple" && o.advancedModeEditorsVisible === false);
 
+			this._isInitFC = true;
 			/* if renderFC is disabled or column key is not found return */
 			if (o.renderFC === false) {
 				return;
@@ -2137,7 +2140,6 @@
 			if (sender.target.id !== this.grid.element[ 0 ].id) {
 				return;
 			}
-			this._initFC();
 			/* 1. find the correct THEAD */
 			thead = this.grid.container().find("thead");
 
@@ -2376,6 +2378,11 @@
 			}
 
 			return result;
+		},
+		_headerCellRendered: function () {
+			if (this._isInitFC !== true) {
+				this._initFC();
+			}
 		},
 		_dataBound: function () {
 			// go through date editors and change offsets based on bound values
@@ -3450,9 +3457,9 @@
 							};
 							/*	M.W.H. Fix for bug 203332: When you select the custom condition its text is not displayed in the editor. */
 							if (!this._getLabelTextByCondition(keyCond)) {
-								this.locale = this.locale || {};
-								this.locale[ curCond + "Label" ] = curCond.labelText;
-								this.locale[ curCond + "NullText" ] = curCond.labelText;
+								this.options.locale = this.options.locale || {};
+								this.options.locale[ keyCond + "Label" ] = curCond.labelText;
+								this.options.locale[ keyCond + "NullText" ] = curCond.labelText;
 							}
 							this._dsTransformedCustomConditions[ keyCond ] = newCond;
 			}
@@ -5218,9 +5225,9 @@
 		_editorValueForCondition: function (filterCondition, editor) {
 			var date = new Date(), custConds = this._dsTransformedCustomConditions;
 			if (filterCondition === "true") {
-				editor.value(this.options.labels[ "true" ]);
+				editor.value(this._getLocaleValue("trueLabel"));
 			} else if (filterCondition === "false") {
-				editor.value(this.options.labels[ "false" ]);
+				editor.value(this._getLocaleValue("falseLabel"));
 			} else if (filterCondition === "today") {
 				editor.value(new Date());
 			} else if (filterCondition === "yesterday") {
@@ -5357,6 +5364,13 @@
 				this.grid.dataSource.settings.filtering.filterExprUrlKey = this.options.filterExprUrlKey;
 			}
 			this.grid.dataSource.settings.filtering.caseSensitive = this.options.caseSensitive;
+
+			if (this._headerCellRenderedHandler !== null && this._headerCellRenderedHandler !== undefined) {
+				this.grid.element.unbind("iggridheadercellrendered", this._headerCellRenderedHandler);
+			}
+			this._headerCellRenderedHandler = $.proxy(this._headerCellRendered, this);
+			this.grid.element.bind("iggridheadercellrendered", this._headerCellRenderedHandler);
+
 			if (this._headerRenderedHandler !== null && this._headerRenderedHandler !== undefined) {
 				this.grid.element.unbind("iggridheaderrendered", this._headerRenderedHandler);
 			}

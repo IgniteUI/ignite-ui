@@ -1,4 +1,4 @@
-IgniteUI build
+IgniteUI build [![Build Status](https://travis-ci.org/IgniteUI/ignite-ui.svg?branch=master)](http://tfs3.infragistics.local:8080/tfs/Engineering/_apis/public/build/definitions/2508f8d3-2521-4f39-81ee-23a6a75581bf/1395/badge) 
 ==================================================
 
 How to get started?

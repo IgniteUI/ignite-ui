@@ -367,17 +367,15 @@
 			excelNavigationNotSupportedWithCurrentEditMode: "El modo de navegación Excel solo se admite en los modos de edición de celda o de edición de fila. Para evitar este error, desactive excelNavigationMode o establezca editMode en celda o fila.",
 			initialFixingNotApplied: 'No se ha podido aplicar la acción de fijado inicial en la columna con clave: {0}. Motivo: {1}', // {0} is placeholder for columnKey, {1} error message
 			setOptionGridWidthException: 'Valor incorrecto para la anchura de la cuadrícula de opciones. Cuando hay columnas fijas, la anchura del área visible de las columnas que no están fijas debería ser más grande o igual al valor de minimalVisibleAreaWidth.',
-			internalErrors: {
-				none: 'No hay error',
-				notValidIdentifier: 'No existe ninguna columna con el identificador especificado',
-				fixingRefused: 'La acción de fijar se deniega porque SOLO hay una columna suelta visible',
-				fixingRefusedMinVisibleAreaWidth: 'No se permite fijar una columna debido al ancho mínimo del área visible de columnas sueltas',
-				alreadyHidden: 'Está intentando fijar/soltar una columna oculta',
-				alreadyUnfixed: 'La columna que está intentando soltar ya está suelta',
-				alreadyFixed: 'La columna que está intentando fijar ya está fijada',
-				unfixingRefused: 'La acción de soltar se deniega porque solo hay una columna fijada visible y hay al menos una columna fijada oculta.',
-				targetNotFound: 'No se ha encontrado la columna con la clave {key}. Compruebe la clave que ha utilizado para la búsqueda y ajústela si es necesario.'
-			}
+			noneError: 'No hay error',
+			notValidIdentifierError: 'No existe ninguna columna con el identificador especificado',
+			fixingRefusedError: 'La acción de fijar se deniega porque SOLO hay una columna suelta visible',
+			fixingRefusedMinVisibleAreaWidthError: 'No se permite fijar una columna debido al ancho mínimo del área visible de columnas sueltas',
+			alreadyHiddenError: 'Está intentando fijar/soltar una columna oculta',
+			alreadyUnfixedError: 'La columna que está intentando soltar ya está suelta',
+			alreadyFixedError: 'La columna que está intentando fijar ya está fijada',
+			unfixingRefusedError: 'La acción de soltar se deniega porque solo hay una columna fijada visible y hay al menos una columna fijada oculta.',
+			targetNotFoundError: 'No se ha encontrado la columna con la clave {key}. Compruebe la clave que ha utilizado para la búsqueda y ajústela si es necesario.'
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};

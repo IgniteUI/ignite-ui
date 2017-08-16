@@ -1447,12 +1447,12 @@
 			}
 			$header.attr({
 				"title": sortDir.startsWith("asc") ?
-					this._getLocaleValue("sortedColumnTooltip")
+					this._getLocaleValue("sortedColumnTooltipFormat")
 						.replace("${direction}", this._getLocaleValue("ascending")) :
-					this._getLocaleValue("sortedColumnTooltip")
+					this._getLocaleValue("sortedColumnTooltipFormat")
 						.replace("${direction}", this._getLocaleValue("descending")),
 				"aria-sort": sortDir,
-				"data-localeid": "sortedColumnTooltip"
+				"data-localeid": "sortedColumnTooltipFormat"
 			});
 		},
 		sortColumn: function (index, direction, header) {
