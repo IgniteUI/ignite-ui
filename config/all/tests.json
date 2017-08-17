@@ -1,8 +1,7 @@
 {
 	"config": [
-		"<%= config.devTests%>",
-		"<%= config.excelTestsDir %>/infragistics.excel.unitTests.qunit*.html",
-		"!<%= config.excelTestsDir %>/infragistics.excel.unitTests.qunit3.html",
-		"!<%= config.devTestsDir%>/olap/**/*test*.htm*"
+		"<%= config.devTestsDir %>/grid/**/*test*.htm*",
+		"<%= config.devTestsDir %>/knockout/grid/**/*test*.htm*",
+		"<%= config.devTestsDir %>/treegrid/**/*test*.htm*"
 	]
 }

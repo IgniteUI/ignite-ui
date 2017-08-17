@@ -89,7 +89,7 @@
 			} else {
 				if (ko.isWriteableObservable(ds[ rowId ][ colId ])) {
 					ds[ rowId ][ colId ](val);
-				} else{
+				} else {
 					ds[ rowId ][ colId ] = val;
 				}
 			}
@@ -283,7 +283,6 @@
 			paramType="string" path - a string that lists the expanded records' keys in the format "pk:value", separted via the specified pathSeparator, for example: "ID:0/ID:1"
 			paramType="object" keyspath - a string that lists the parent layouts hierarchy, for example: "Layout1/Layout2"
 			*/
-			// search the data. the data source must be indexed to speed up this access.
 			var data = this.kods, paths = path.split("/"),
 				kp = keyspath.split("/"), k, i, tmp, j, cd = null,
 				ckey = this.settings.primaryKey, ckeyval = "",

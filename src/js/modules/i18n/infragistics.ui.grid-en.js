@@ -328,8 +328,16 @@ if (!$.ig.Grid) {
 		}
 	});
 
+	$.ig.CellMerging = $.ig.CellMerging || {};
+
+	$.extend($.ig.CellMerging, {
+		locale: {
+			mergeStrategyNotAFunction: "The mergeStrategy specified is not recognized as a valid pre-defined value or a function with this name is not found."
+		}
+	});
+
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
-	
+
 	$.extend($.ig.ColumnMoving, {
 		locale: {
 			movingDialogButtonApplyText: 'Apply',
@@ -352,7 +360,7 @@ if (!$.ig.Grid) {
 	});
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
-	
+
 	$.extend($.ig.ColumnFixing, {
 		locale: {
 			headerFixButtonText: 'Fix this column',
@@ -413,10 +421,10 @@ if (!$.ig.Grid) {
 
 	$.extend($.ig.igGridMultiColumnHeaders, {
 		locale: {
-		    multiColumnHeadersNotSupportedWithColumnVirtualization: 'Multi-column headers require a different configuration. columnVirtualization should be disabled.',
-		    atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'You should have at least one column shown when you expand or collapse a multi-column header.',
-		    collapsedColumnIconTooltip: "Expand",
-            expandedColumnIconTooltip: "Collapse"
+			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Multi-column headers require a different configuration. columnVirtualization should be disabled.',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'You should have at least one column shown when you expand or collapse a multi-column header.',
+			collapsedColumnIconTooltip: "Expand",
+			expandedColumnIconTooltip: "Collapse"
 		}
 	});
 
