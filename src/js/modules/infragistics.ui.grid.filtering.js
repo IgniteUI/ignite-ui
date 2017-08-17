@@ -1810,7 +1810,7 @@
 				editors = this._editors, cols = this.grid.options.columns;
 			if (editors) {
 				for (i = 0; i < editors.length; i++) {
-					if (cs[ i ].allowFiltering !== false) {
+					if (cs[ i ] && cs[ i ].allowFiltering !== false) {
 						if (editors[ i ].value() === null) {
 							editors[ i ].value(null);
 						}

@@ -1128,7 +1128,6 @@
 			/* the groupby feature if enabled */
 			this._groupBy = null;
 			/* stores info about the dropdown buttons */
-			/* stores info about the dropdown buttons */
 			this._ddButtons = {
 				first: {
 					text: this._getLocaleValue("dropDownMoveFirstText"),

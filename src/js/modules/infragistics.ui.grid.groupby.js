@@ -2226,11 +2226,11 @@
 				.appendTo($content);
 
 			htmlLayouts = "<div style='float: left;'>" +
-				self._getLocaleValue("modalDialogDropDownLabel") + "</div>" +
+				this._getLocaleValue("modalDialogDropDownLabel") + "</div>" +
 				"<div class='" + css.dialogLayoutsDD + "'>" +
 				"	<div id='" + this.grid.id() + "_groupby_modalDialog_layoutsDDField' class='" +
 				css.dialogLayoutsDDField + "'>" +
-				self._getLocaleValue("modalDialogRootLevelHierarchicalGrid") + "</div>" +
+				this._getLocaleValue("modalDialogRootLevelHierarchicalGrid") + "</div>" +
 				"	<span id='" + this.grid.id() +
 				"_groupby_modalDialog_layoutsDDButton' style='float:right;'>^</span>" +
 				"	<div style='clear: both;'></div>" +
@@ -2241,7 +2241,7 @@
 			$buttonDD = this.grid.container()
 				.find("#" + this.grid.id() + "_groupby_modalDialog_layoutsDDButton");
 			$buttonDD.wrap("<a href='#' title='" +
-			self._getLocaleValue("modalDialogDropDownButtonCaption") + " '></a>");
+			this._getLocaleValue("modalDialogDropDownButtonCaption") + " '></a>");
 			cancelFunc = function (e) { e.preventDefault(); e.stopPropagation(); };
 
 			$buttonDD.closest("div").bind({

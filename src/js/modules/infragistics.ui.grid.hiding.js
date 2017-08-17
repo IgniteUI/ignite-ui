@@ -878,11 +878,9 @@
 				});
 				$.ui.igWidget.prototype.changeLocale.call(this, $dialog);
 				$buttonReset = $("#" + this.grid.id() + "_hiding_modalDialog_reset_button");
-				if ($buttonReset.length) {
-					$buttonReset.igButton("option",
-											"labelText",
-											this._getLocaleValue("columnChooserResetButtonLabel"));
-				}
+				$buttonReset.igButton("option",
+					"labelText",
+					this._getLocaleValue("columnChooserResetButtonLabel"));
 			}
 		},
 		_changeLocaleForFeatureChooser: function() {
