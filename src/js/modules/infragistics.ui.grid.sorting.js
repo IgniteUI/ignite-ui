@@ -1831,7 +1831,7 @@
 				}
 			}
 		},
-		sortMultiple: function (expressions) {
+		sortMultiple: function () {
 			/* Sorts the data in grid columns and updates the UI.\
 			```
 				$(".selector").%%WidgetName%%("sortMultiple");
