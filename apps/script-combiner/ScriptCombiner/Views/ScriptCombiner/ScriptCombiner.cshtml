@@ -27,7 +27,7 @@
         @*<input type="submit" id="submitForm" style="display: none;" />*@
         string selected, propName;
         Dictionary<string, string> dictionary;
-
+        Dictionary<string, ThemeElement[]> themes;
 
         <div class="pageHeader">
             <h2 class="pageTitle" id="downloadCustomBuild">@(Model.IsMobile ? Strings.TitleForMobile : Strings.TitleForDesktop)</h2>
@@ -112,11 +112,11 @@
                         <select id="theme" name="theme">
                             @{
                             propName = Model.Theme;
-                            dictionary = Model.Themes;
-                            foreach (string key in dictionary.Keys)
+                            themes = Model.Themes;
+                            foreach (string key in themes.Keys)
                             {
                             selected = key.Equals(propName) ? "selected=\"selected\"" : "";
-                            <option value="@key" @selected>@dictionary[key]</option>
+                            <option value="@key" @selected>@key</option>
                             }
                             }
                         </select>

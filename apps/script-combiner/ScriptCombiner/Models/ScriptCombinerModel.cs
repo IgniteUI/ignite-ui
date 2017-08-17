@@ -27,6 +27,7 @@ namespace Infragistics.ScriptCombiner.Models
 		private Dictionary<string, string> _groupsMap;
 		private Dictionary<string, string> _descriptions;
 		private string _userTheme;
+		private ThemeElement[] _userThemeContent;
 		private string _pathResources;
 		private string _pathTemp;
 		private string _pathCache;
@@ -70,32 +71,47 @@ namespace Infragistics.ScriptCombiner.Models
 		#region InitTheme
 		internal void InitTheme()
 		{
-			this.Themes = new Dictionary<string, string>();
+			this.Themes = new Dictionary<string, ThemeElement[]>();
 			bool mobile = this.IsMobile;
 			this.Theme = mobile ? "ios6" : "infragistics";
 			if (mobile)
 			{
-				this.Themes.Add(this.Theme, "iOS 6");
-				this.Themes.Add("ios", "iOS");
-				this.Themes.Add("android_holodark", "Android Holo Dark");
-				this.Themes.Add("android_hololight", "Android Holo Light");
-				this.Themes.Add("android_hololightdark", "Android Holo Light Dark");
-				this.Themes.Add("windowsphone_dark", "Windows Phone Dark");
-				this.Themes.Add("windowsphone_light", "Windows Phone Light");
+				this.Themes.Add(this.Theme, new ThemeElement[] { new ThemeFolder("iOS 6") });
+				this.Themes.Add("ios", new ThemeElement[] { new ThemeFolder("iOS") });
+				this.Themes.Add("android_holodark", new ThemeElement[] { new ThemeFolder("Android Holo Dark") });
+				this.Themes.Add("android_hololight", new ThemeElement[] { new ThemeFolder("Android Holo Light") });
+				this.Themes.Add("android_hololightdark", new ThemeElement[] { new ThemeFolder("Android Holo Light Dark") });
+				this.Themes.Add("windowsphone_dark", new ThemeElement[] { new ThemeFolder("Windows Phone Dark") });
+				this.Themes.Add("windowsphone_light", new ThemeElement[] { new ThemeFolder("Windows Phone Light") });
 			}
 			else
 			{
-				this.Themes.Add(this.Theme, "infragistics");
-                this.Themes.Add("infragistics2012", "infragistics2012");
-                this.Themes.Add("bootstrap", "bootstrap");
-                this.Themes.Add("bootstrap4", "bootstrap4");
-                this.Themes.Add("flatly", "flatly");
-				this.Themes.Add("ios", "ios");
-                this.Themes.Add("metro", "metro");
-                this.Themes.Add("superhero", "superhero");
-                this.Themes.Add("yeti", "yeti");
-            }
-            this.Themes.Add("none", "[None]");
+				this.Themes.Add(this.Theme, new ThemeElement[] { new ThemeFolder("infragistics") });
+				this.Themes.Add("infragistics2012", new ThemeElement[] { new ThemeFolder("infragistics2012") });
+				this.Themes.Add("bootstrap3", new ThemeElement[] {
+					new ThemeFile("bootstrap3/infragistics.theme.css"),
+					new ThemeFile("bootstrap3/infragistics.theme.less"),
+					new ThemeFile("bootstrap3/variables.less"),
+					new ThemeFolder("bootstrap3/_shared-styles"),
+					new ThemeFolder("bootstrap3/images")
+				});
+				this.Themes.Add("bootstrap4", new ThemeElement[] { new ThemeFolder("bootstrap4") });
+				this.Themes.Add("flatly", new ThemeElement[] {
+					new ThemeFolder("bootstrap3/flatly"),
+					new ThemeFolder("bootstrap3/_shared-styles")
+				});
+				this.Themes.Add("ios", new ThemeElement[] { new ThemeFolder("ios") });
+				this.Themes.Add("metro", new ThemeElement[] { new ThemeFolder("metro") });
+				this.Themes.Add("superhero", new ThemeElement[] {
+					new ThemeFolder("bootstrap3/superhero"),
+					new ThemeFolder("bootstrap3/_shared-styles")
+				});
+				this.Themes.Add("yeti", new ThemeElement[] {
+					new ThemeFolder("bootstrap3/yeti"),
+					new ThemeFolder("bootstrap3/_shared-styles")
+				});
+			}
+			this.Themes.Add("none", new ThemeElement[] { });
 		}
 		#endregion
 
@@ -122,13 +138,15 @@ namespace Infragistics.ScriptCombiner.Models
 
 		public Dictionary<string, string> Locales { get; set; }
 
-		public Dictionary<string, string> Themes { get; set; }
+		public Dictionary<string, ThemeElement[]> Themes { get; set; }
 
 		public ProductVersion CurrentTrialVersion { get; set; }
 
 		public string UserValue { get; set; }
 
 		public string Theme { get; set; }
+
+		public ThemeElement[] ThemeContent { get; set; }
 
 		public string UserVersion { get; set; }
 
@@ -216,6 +234,7 @@ namespace Infragistics.ScriptCombiner.Models
 				{
 					if (props[0].Length > 1 && this.Themes.ContainsKey(props[0]))
 						this.Theme = props[0];
+						this.ThemeContent = this.Themes[props[0]];
 					if (this.Locales.ContainsKey(props[1]))
 						this.Locale = props[1];
 					this.IsTrial = props[2].Equals("t");
@@ -314,6 +333,7 @@ namespace Infragistics.ScriptCombiner.Models
 			int iStart;
 			int iEnd;
 			this._userTheme = this.Theme;
+			this._userThemeContent = this.ThemeContent;
 			this._groupsMap = new Dictionary<string, string>();
 			if (!ModelUtils.InitGroupsMap(loader, this, this._groupsMap))
 				return null;
@@ -579,7 +599,7 @@ namespace Infragistics.ScriptCombiner.Models
 			// ensure "temp/images" directory and all its child files/directories
 			FileUtils.CopyFiles(System.IO.Path.Combine(this._pathResources, "css", "structure", "images"), path, "images");
 			// write theme files
-			FileUtils.EnsureThemeFiles(this._userTheme, this._pathTemp, this._pathResources);
+			FileUtils.EnsureThemeFiles(this._userTheme, this._userThemeContent, this._pathTemp, this._pathResources);
 		}
 		#endregion
 
