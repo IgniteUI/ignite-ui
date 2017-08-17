@@ -692,6 +692,14 @@
 		destroy: function () {
 			this.options.provider.destroy();
 			this._superApply(arguments);
+		},
+		_setLanguage: function (lang) {
+			var editor = this.options.provider.editor;
+			editor.option("language", lang);
+		},
+		_setRegional: function (regional) {
+			var editor = this.options.provider.editor;
+			editor.option("regional", regional);
 		}
 	});
 	$.extend($.ui.igEditorFilter, { version: "<build_number>" });

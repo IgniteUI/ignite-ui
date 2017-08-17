@@ -2315,9 +2315,22 @@
 			this._superApply(arguments);
 			return this;
 		},
+		_changeRegional: function () {
+			 var regional = this.grid.options.regional, key;
+			 if (this._editors) {
+				/*update editors regional. If the column's have specific regional set the grid global regional setting should not affect them.*/
+				for (key in this._editors) {
+					if (this._editors.hasOwnProperty(key) &&
+					this._editors[ key ].data("igEditorFilter") &&
+					!this.grid.columnByKey(key).regional) {
+						this._editors[ key ].data("igEditorFilter")._setRegional(regional);
+					}
+				}
+			}
+		},
 		/* //change locale */
 		changeLocale: function () {
-			var self = this, gridId = this.grid.id(), $elements = $();
+			var self = this, gridId = this.grid.id(), $elements = $(), key;
 			$elements = $elements.add(this.grid.fixedHeadersTable()
 											.children("thead")
 											.children("tr[data-add-row='true']"));
@@ -2332,6 +2345,14 @@
 			});
 			if ($("#" + gridId + "_updating_dialog_container").length) {
 				this._changeLocaleUpdatingDialog();
+			}
+			if (this._editors) {
+				/*update editors locale*/
+				for (key in this._editors) {
+					if (this._editors.hasOwnProperty(key) && this._editors[ key ].data("igEditorFilter")) {
+						this._editors[ key ].data("igEditorFilter")._setLanguage(this.grid.options.language);
+					}
+				}
 			}
 		},
 		_registerWidget: $.noop,
@@ -3592,17 +3613,18 @@
 				colSetting = this._getColSettingsForCol(columnKey),
 				column = this.grid.columnByKey(columnKey),
 				provider = colSetting ? colSetting.editorProvider : null,
-				editorOptions,
+				editorOptions = colSetting ? colSetting.editorOptions || {} : {},
 				validatorOptions,
 				required,
 				editorMargins,
 				wrapper,
 				elem,
-				format = column.format;
+				format = column.format,
+				regional = column.regional || this.grid.options.regional,
+				lang = this.grid.options.language;
 			/* editor margins are only needed if the editor will reside in the cell */
 			editorMargins = !element ? this._getEditorMargins(cell) : null;
 			if (colSetting) {
-				editorOptions = colSetting.editorOptions || {};
 				validatorOptions = editorOptions.validatorOptions;
 				required = colSetting.required;
 				if (!validatorOptions && (colSetting.validation || required)) {
@@ -3645,11 +3667,13 @@
 			if (!provider) {
 				provider = this._getProviderForKey(column, colSetting);
 			}
+			editorOptions.language = lang;
+			editorOptions.regional = regional;
 			/* the editor element id is of the type <grid_id>_editorfor_<colKey> */
 			elem = provider.createEditor(
 				this._editorCallbacks,
 				columnKey,
-				colSetting ? colSetting.editorOptions || null : null,
+				editorOptions ? editorOptions || null : null,
 				this._getNextTabIndex(),
 				format,
 				element,
