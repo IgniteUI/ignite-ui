@@ -1658,7 +1658,7 @@
 			this._initFC();
 		},
 		_changeLocaleForFilterDialog: function () {
-			var $filterDialog = this._getFilterDialog();
+			var $filterDialog = this._getFilterDialog(), rows, $row, condEditor, exprEditor, self = this;
 			$.ui.igWidget.prototype.changeLocale.call(this, $filterDialog);
 			$filterDialog[ this.options.dialogWidget ]("option", {
 				locale: {
@@ -1670,12 +1670,22 @@
 			$filterDialog
 				.find("[data-af-clear-all-button]")
 				.igButton("option", "labelText", this._getLocaleValue("filterDialogClearAllLabel"));
+
+			//change locale for editors
+			rows = $filterDialog.find("[data-af-row]");
+			rows.each(function () {
+				$row = $(this);
+				condEditor = self._getDialogColSelByRow($row);
+				exprEditor = self._getDialogExprSelByRow($row);
+				condEditor.data("igTextEditor").option("language", self.grid.options.language);
+				exprEditor.igGridFilterEditor("option", "language", self.grid.options.language);
+			});
 		},
 		changeLocale: function () {
 			var self = this,
 				$container = this.grid._rootContainer(),
 				$summaryContainer = $container.find("[data-filter-summary-template]"),
-				$filterDialog = this._getFilterDialog();
+				$filterDialog = this._getFilterDialog(), i;
 			this._setNullTextsInFilteringEditors();
 			this._changeLocaleForFeatureChooser();
 			$container
@@ -1688,11 +1698,28 @@
 			if ($filterDialog.length) {
 				this._changeLocaleForFilterDialog();
 			}
+			if (this._editors && this._editors.length > 0) {
+				for ( i = 0; i < this._editors.length; i++) {
+					this._editors[ i ].element
+						.igGridFilterEditor("option", "language", this.grid.options.language);
+				}
+			}
 			if ($summaryContainer.length) {
 				this._changeLocaleForElement($summaryContainer);
 				$summaryContainer.text(this._getLocaleValue("filterSummaryTemplate")
 										.replace("${matches}",
 												$summaryContainer.attr("data-filter-summary-template")));
+			}
+		},
+		_changeRegional: function() {
+			var regional = this.grid.options.regional, colKey, i;
+			if (this._editors && this._editors.length > 0) {
+				for ( i = 0; i < this._editors.length; i++) {
+					colKey = this._editors[ i ].element.data("colKey");
+					if (!this.grid.columnByKey(colKey).regional) {
+						this._editors[ i ].element.igGridFilterEditor("option", "regional", regional);
+					}
+				}
 			}
 		},
 		_registerWidget: $.noop,
@@ -2519,6 +2546,8 @@
 			/* M.H. 29 Oct 2012 Fix for bug #120642 */
 			options = {
 				width: w,
+				language: this.grid.options.language,
+				regional: this.grid.columnByKey(colKey).regional || this.grid.options.regional,
 				preventSubmitOnEnter: true,
 				suppressNotifications: true,
 				readOnly: isReadOnly,
@@ -4264,6 +4293,7 @@
 				cnd = this._getDialogCondSelByRow(filterRow);
 				/* column selector */
 				this._getDialogColSelByRow(filterRow).igTextEditor({
+					language: this.grid.options.language,
 					preventSubmitOnEnter: true,
 					listItems: colKeys,
 					disabled: shouldDisable,
@@ -4377,6 +4407,8 @@
 		_populateFilterDialogInput: function (input, type, defaultValue, col, condition) {
 			var edtrT = this._getEditorNameByColType(type),
 				options = {
+					language: this.grid.options.language,
+					regional: col.regional || this.grid.options.regional,
 					preventSubmitOnEnter: true,
 					suppressNotifications: true,
 					tabIndex: this._getNextTabIndex(),
