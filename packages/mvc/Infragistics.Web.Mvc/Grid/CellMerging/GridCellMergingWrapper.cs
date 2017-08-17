@@ -5,14 +5,14 @@ using System.Collections.Generic;
 
 namespace Infragistics.Web.Mvc
 {
-    #region GridCellMergingWrapper
-    /// <summary>
-    /// wrapper around the grid row selectors object
-    /// </summary>
-    public class GridCellMergingWrapper
-    {
-        #region Members
-        private GridCellMerging m = new GridCellMerging();
+	#region GridCellMergingWrapper
+	/// <summary>
+	/// wrapper around the grid row selectors object
+	/// </summary>
+	public class GridCellMergingWrapper
+	{
+		#region Members
+		private GridCellMerging m = new GridCellMerging();
 		#endregion //Members
 
 		#region Chained Methods
@@ -35,6 +35,28 @@ namespace Infragistics.Web.Mvc
 		public GridCellMergingWrapper MergeOn(CellMergingMergeOn? mergeOn)
 		{
 			m.MergeOn = mergeOn;
+			return this;
+		}
+
+		/// <summary>
+		/// <see cref="GridCellMerging.MergeStrategy"/>
+		/// </summary>
+		/// <param name="mergeStrategy"></param>
+		/// <returns></returns>
+		public GridCellMergingWrapper MergeStrategy(CellMergingMergeStrategy? mergeStrategy)
+		{
+			m.MergeStrategy = mergeStrategy;
+			return this;
+		}
+		
+		/// <summary>
+		/// <see cref="GridCellMerging.MergeStrategyFunction"/>
+		/// </summary>
+		/// <param name="func"></param>
+		/// <returns></returns>
+		public GridCellMergingWrapper MergeStrategyFunction(string func)
+		{
+			m.MergeStrategyFunction = func;
 			return this;
 		}
 
@@ -73,32 +95,32 @@ namespace Infragistics.Web.Mvc
 			m.AddClientEvent(eventName, eventHandler);
 			return this;
 		}
-        #endregion // Chained Methods
+		#endregion // Chained Methods
 
-        #region Reference to GridCellMerging
-        /// <summary>
-        /// <see cref="GridCellMerging"/>
-        /// </summary>
-        public GridCellMerging CellMerging
-        {
-            get
-            {
-                return this.m;
-            }
-        }
-        #endregion // Reference to GridCellMerging
+		#region Reference to GridCellMerging
+		/// <summary>
+		/// <see cref="GridCellMerging"/>
+		/// </summary>
+		public GridCellMerging CellMerging
+		{
+			get
+			{
+				return this.m;
+			}
+		}
+		#endregion // Reference to GridCellMerging
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="inherit"></param>
-        /// <returns></returns>
-        public GridCellMergingWrapper Inherit(bool? inherit)
-        {
-            m.Inherit = inherit;
-            return this;
-        }
+		/// <summary>
+		/// 
+		/// </summary>
+		/// <param name="inherit"></param>
+		/// <returns></returns>
+		public GridCellMergingWrapper Inherit(bool? inherit)
+		{
+			m.Inherit = inherit;
+			return this;
+		}
 
-    }
-    #endregion //GridCellMergingWrapper
+	}
+	#endregion //GridCellMergingWrapper
 }

@@ -489,6 +489,23 @@ namespace Infragistics.Web.Mvc
 	}
 	#endregion
 
+	#region CellMergingMergeStrategy
+	/// <summary>
+	/// Predefined merging strategies
+	/// </summary>
+	public enum CellMergingMergeStrategy
+	{
+		/// <summary>
+		/// Duplicate values in the column will be merged together.
+		/// </summary>
+		Duplicate,
+		/// <summary>
+		/// Merging will be applied for each subsequent null value after a non-null value.
+		/// </summary>
+		Null
+	}
+	#endregion
+
 	#region VirtualizationMode
 	/// <summary>
 	/// virtualization mode of the grid

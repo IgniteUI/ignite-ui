@@ -42,6 +42,29 @@ namespace Infragistics.Web.Mvc
 			this.s.MergeOn = mergeOn;
 			return this;
 		}
+
+		/// <summary>
+		/// <see cref="CellMergingColumnSetting.MergeStrategy"/>
+		/// </summary>
+		/// <param name="mergeStrategy"></param>
+		/// <returns></returns>
+		public CellMergingColumnSettingWrapper MergeStrategy(CellMergingMergeStrategy? mergeStrategy)
+		{
+			this.s.MergeStrategy = mergeStrategy;
+			return this;
+		}
+
+		/// <summary>
+		/// <see cref="CellMergingColumnSetting.MergeStrategyFunction"/>
+		/// </summary>
+		/// <param name="func"></param>
+		/// <returns></returns>
+		public CellMergingColumnSettingWrapper MergeStrategyFunction(string func)
+		{
+			this.s.MergeStrategyFunction = func;
+			return this;
+		}
+
 		/// <summary>
 		/// <see cref="ColumnSetting.ColumnKey"/>
 		/// </summary>
@@ -52,6 +75,7 @@ namespace Infragistics.Web.Mvc
 			this.s.ColumnKey = key;
 			return this;
 		}
+
 		/// <summary>
 		/// <see cref="ColumnSetting.ColumnIndex"/>
 		/// </summary>

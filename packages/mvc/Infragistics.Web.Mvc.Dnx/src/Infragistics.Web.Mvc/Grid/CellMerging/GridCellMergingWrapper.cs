@@ -39,6 +39,28 @@ namespace Infragistics.Web.Mvc
 		}
 
 		/// <summary>
+		/// <see cref="GridCellMerging.MergeStrategy"/>
+		/// </summary>
+		/// <param name="mergeStrategy"></param>
+		/// <returns></returns>
+		public GridCellMergingWrapper MergeStrategy(CellMergingMergeStrategy? mergeStrategy)
+		{
+			m.MergeStrategy = mergeStrategy;
+			return this;
+		}
+
+		/// <summary>
+		/// <see cref="GridCellMerging.MergeStrategyFunction"/>
+		/// </summary>
+		/// <param name="func"></param>
+		/// <returns></returns>
+		public GridCellMergingWrapper MergeStrategyFunction(string func)
+		{
+			m.MergeStrategyFunction = func;
+			return this;
+		}
+
+		/// <summary>
 		/// sorting column settings 
 		/// </summary>
 		/// <param name="builder"></param>

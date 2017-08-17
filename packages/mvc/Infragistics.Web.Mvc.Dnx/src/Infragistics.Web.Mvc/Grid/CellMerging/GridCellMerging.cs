@@ -73,6 +73,35 @@ namespace Infragistics.Web.Mvc
 		}
 
 		/// <summary>
+		/// Specifies predefined rules merging is based on.
+		/// </summary>
+		public CellMergingMergeStrategy? MergeStrategy
+		{
+			get
+			{
+				CellMergingMergeStrategy result;
+				if (Enum.TryParse<CellMergingMergeStrategy>(GetString("mergeStrategy"), out result))
+				{
+					return result;
+				}
+				return null;
+			}
+			set
+			{
+				SetString("mergeStrategy", value == null ? null : value.ToString().ToLower());
+			}
+		}
+
+		/// <summary>
+		/// Gets or sets the name of a custom function merging should be based on.
+		/// </summary>
+		public string MergeStrategyFunction
+		{
+			get { return GetString("mergeStrategy"); }
+			set { SetString("mergeStrategy", value); }
+		}
+
+		/// <summary>
 		/// list of column settings 
 		/// </summary>
 		[HtmlAttributeNotBound]
