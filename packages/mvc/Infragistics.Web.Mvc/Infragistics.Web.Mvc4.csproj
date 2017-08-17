@@ -626,6 +626,8 @@
     <Compile Include="Editors\EditorLocaleOptions.cs" />
     <Compile Include="Editors\EditorLocaleOptionsWrapper.cs" />
     <Compile Include="Framework\BrushJsonModel.cs" />
+    <Compile Include="Framework\Locale.cs" />
+    <Compile Include="Framework\LocalizationBaseModel.cs" />
     <Compile Include="Grid\BaseGridWrapper.cs" />
     <Compile Include="Grid\ColumnMoving\BaseGridColumnMovingWrapper.cs" />
     <Compile Include="Grid\Filtering\BaseGridFilteringWrapper.cs" />
@@ -638,6 +640,7 @@
     <Compile Include="Grid\Filtering\FilteringCustomConditions.cs" />
     <Compile Include="Grid\Filtering\FilteringCustomConditionsWrapper.cs" />
     <Compile Include="Grid\Filtering\FilteringCustomConditionWrapper.cs" />
+    <Compile Include="Grid\Filtering\FilteringLocale.cs" />
     <Compile Include="Grid\GridWrapper.cs" />
     <Compile Include="Grid\HierarchicalGridClientEvents.cs" />
     <Compile Include="Grid\AppendRowsOnDemand\GridAppendRowsOnDemand.cs" />

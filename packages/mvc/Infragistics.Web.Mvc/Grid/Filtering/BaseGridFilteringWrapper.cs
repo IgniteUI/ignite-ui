@@ -50,11 +50,11 @@ namespace Infragistics.Web.Mvc
             /// </summary>
             /// <param name="builder"></param>
             /// <returns></returns>
-            public TOut Labels(Action<Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabelsBuilder<Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabels>> builder)
+            public TOut Locale(Action<Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLocaleBuilder<Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale>> builder)
             {
-                var b = new Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabelsBuilder<Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabels>();
+                var b = new Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLocaleBuilder<Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale>();
                 builder(b);
-                this.f.Labels = b.Labels;
+                this.f.Locale = b.Locale;
                 return this as TOut; 
             }
 

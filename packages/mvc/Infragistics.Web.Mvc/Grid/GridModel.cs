@@ -16,6 +16,7 @@ using System.Web.Script.Serialization;
 using System.ComponentModel.DataAnnotations;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
+using Infragistics.Web.Mvc.Framework;
 #endregion //usings
 
 namespace Infragistics.Web.Mvc
@@ -25,7 +26,7 @@ namespace Infragistics.Web.Mvc
 	/// model class describing all options of the grid, including data binding logic, etc. 
 	/// </summary>
 	[Serializable]
-	public class GridModel : ModelWidgetBase, IGridModel
+    public class GridModel : LocalizationBaseModel, IGridModel
 	{
 		#region Constants
 		/// <summary>
@@ -119,6 +120,33 @@ namespace Infragistics.Web.Mvc
 			get { return GetString("height"); }
 			set { SetString("height", value); }
 		}
+        /// <summary>
+        /// Gets/sets Language the grid 
+        /// <see cref="IGridModel.Language"/>
+        /// </summary>
+        public string Language
+        {
+            get { return GetString("language"); }
+            set { SetString("language", value); }
+        }
+        /// <summary>
+        /// Gets/sets the Regional of the grid 
+        /// <see cref="IGridModel.Regional"/>
+        /// </summary>
+        public string Regional
+        {
+            get { return GetString("regional"); }
+            set { SetString("regional", value); }
+        }
+        /// <summary>
+        /// Gets/sets the Locale of the grid 
+        /// <see cref="IGridModel.Locale"/>
+        /// </summary>
+        //public Locale Locale
+        //{
+        //    get { return GetValue<Locale>("locale"); }
+        //    set { SetValue<Locale>("locale", value); }
+        //}
 		/// <summary>
 		/// Sets the average row height for rows (through CSS)
 		/// <see cref="IGridModel.AvgRowHeight"/>

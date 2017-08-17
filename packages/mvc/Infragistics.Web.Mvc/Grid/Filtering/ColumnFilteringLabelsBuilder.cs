@@ -10,13 +10,13 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
     /// helper class to allow usage of Lambda expressions in order to build the Labels collection in the MVC View
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    public class ColumnFilteringLabelsBuilder<T>
+    public class ColumnFilteringLocaleBuilder<T>
     {
         #region Labels
         /// <summary>
         /// list of ColumnFilterSetting objects 
         /// </summary>
-        public ColumnFilteringLabels Labels
+        public FilteringLocale Locale
         {
             get
             {
@@ -30,7 +30,7 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="advancedButtonLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> AdvancedButtonLabel(string advancedButtonLabel)
+        public ColumnFilteringLocaleBuilder<T> AdvancedButtonLabel(string advancedButtonLabel)
         {
             this.settings.AdvancedButtonLabel = advancedButtonLabel;
             return this;
@@ -40,9 +40,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="after"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> After(string after)
+        public ColumnFilteringLocaleBuilder<T> AfterLabel(string after)
         {
-            this.settings.After = after;
+            this.settings.AfterLabel = after;
             return this;
         }
         /// <summary>
@@ -50,9 +50,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="before"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> Before(string before)
+        public ColumnFilteringLocaleBuilder<T> Before(string before)
         {
-            this.settings.Before = before;
+            this.settings.BeforeLabel = before;
             return this;
         }
         /// <summary>
@@ -60,9 +60,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="clear"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> Clear(string clear)
+        public ColumnFilteringLocaleBuilder<T> Clear(string clear)
         {
-            this.settings.Clear = clear;
+            this.settings.ClearLabel = clear;
             return this;
         }
         /// <summary>
@@ -70,9 +70,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="contains"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> Contains(string contains)
+        public ColumnFilteringLocaleBuilder<T> Contains(string contains)
         {
-            this.settings.Contains = contains;
+            this.settings.ContainsLabel = contains;
             return this;
         }
         /// <summary>
@@ -80,9 +80,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="doesNotContain"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> DoesNotContain(string doesNotContain)
+        public ColumnFilteringLocaleBuilder<T> DoesNotContain(string doesNotContain)
         {
-            this.settings.DoesNotContain = doesNotContain;
+            this.settings.DoesNotContainsLabel = doesNotContain;
             return this;
         }
         /// <summary>
@@ -90,9 +90,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="doesNotEqual"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> DoesNotEqual(string doesNotEqual)
+        public ColumnFilteringLocaleBuilder<T> DoesNotEqual(string doesNotEqual)
         {
-            this.settings.DoesNotEqual = doesNotEqual;
+            this.settings.DoesNotEqualLabel = doesNotEqual;
             return this;
         }
         /// <summary>
@@ -100,9 +100,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="empty"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> Empty(string empty)
+        public ColumnFilteringLocaleBuilder<T> Empty(string empty)
         {
-            this.settings.Empty = empty;
+            this.settings.EmptyLabel = empty;
             return this;
         }
         /// <summary>
@@ -110,9 +110,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="endsWith"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> EndsWith(string endsWith)
+        public ColumnFilteringLocaleBuilder<T> EndsWith(string endsWith)
         {
-            this.settings.EndsWith = endsWith;
+            this.settings.EndsWithLabel = endsWith;
             return this;
         }
         /// <summary>
@@ -120,9 +120,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="equals"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> Equals(string equals)
+        public ColumnFilteringLocaleBuilder<T> Equals(string equals)
         {
-            this.settings.Equals = equals;
+            this.settings.EqualsLabel = equals;
             return this;
         }
         /// <summary>
@@ -130,9 +130,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="falseLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> False(string falseLabel)
+        public ColumnFilteringLocaleBuilder<T> False(string falseLabel)
         {
-            this.settings.False = falseLabel;
+            this.settings.EqualsLabel = falseLabel;
             return this;
         }
         /// <summary>
@@ -140,7 +140,7 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="falseLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> FalseLabel(string falseLabel)
+        public ColumnFilteringLocaleBuilder<T> FalseLabel(string falseLabel)
         {
             this.settings.FalseLabel = falseLabel;
             return this;
@@ -150,7 +150,7 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="filterDialogAddLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> FilterDialogAddLabel(string filterDialogAddLabel)
+        public ColumnFilteringLocaleBuilder<T> FilterDialogAddLabel(string filterDialogAddLabel)
         {
             this.settings.FilterDialogAddLabel = filterDialogAddLabel;
             return this;
@@ -160,7 +160,7 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="filterDialogAllLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> FilterDialogAllLabel(string filterDialogAllLabel)
+        public ColumnFilteringLocaleBuilder<T> FilterDialogAllLabel(string filterDialogAllLabel)
         {
             this.settings.FilterDialogAllLabel = filterDialogAllLabel;
             return this;
@@ -170,7 +170,7 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="filterDialogAnyLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> FilterDialogAnyLabel(string filterDialogAnyLabel)
+        public ColumnFilteringLocaleBuilder<T> FilterDialogAnyLabel(string filterDialogAnyLabel)
         {
             this.settings.FilterDialogAnyLabel = filterDialogAnyLabel;
             return this;
@@ -180,9 +180,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="filterDialogCancelLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> FilterDialogCancelLabel(string filterDialogCancelLabel)
+        public ColumnFilteringLocaleBuilder<T> FilterDialogCancelLabel(string filterDialogCancelLabel)
         {
-            this.settings.FilterDialogCancelLabel = filterDialogCancelLabel;
+            this.settings. = filterDialogCancelLabel;
             return this;
         }
         /// <summary>
@@ -190,9 +190,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="filterDialogCaptionLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> FilterDialogCaptionLabel(string filterDialogCaptionLabel)
+        public ColumnFilteringLocaleBuilder<T> FilterDialogCaptionLabel(string filterDialogCaptionLabel)
         {
-            this.settings.FilterDialogCaptionLabel = filterDialogCaptionLabel;
+            this.settings. = filterDialogCaptionLabel;
             return this;
         }
         /// <summary>
@@ -200,9 +200,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="filterDialogClearAllLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> FilterDialogClearAllLabel(string filterDialogClearAllLabel)
+        public ColumnFilteringLocaleBuilder<T> FilterDialogClearAllLabel(string filterDialogClearAllLabel)
         {
-            this.settings.FilterDialogClearAllLabel = filterDialogClearAllLabel;
+            this.settings. = filterDialogClearAllLabel;
             return this;
         }
         /// <summary>
@@ -210,9 +210,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="filterDialogConditionLabel1"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> FilterDialogConditionLabel1(string filterDialogConditionLabel1)
+        public ColumnFilteringLocaleBuilder<T> FilterDialogConditionLabel1(string filterDialogConditionLabel1)
         {
-            this.settings.FilterDialogConditionLabel1 = filterDialogConditionLabel1;
+            this.settings. = filterDialogConditionLabel1;
             return this;
         }
         /// <summary>
@@ -220,7 +220,7 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="filterDialogConditionLabel2"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> FilterDialogConditionLabel2(string filterDialogConditionLabel2)
+        public ColumnFilteringLocaleBuilder<T> FilterDialogConditionLabel2(string filterDialogConditionLabel2)
         {
             this.settings.FilterDialogConditionLabel2 = filterDialogConditionLabel2;
             return this;
@@ -230,9 +230,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="filterDialogErrorLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> FilterDialogErrorLabel(string filterDialogErrorLabel)
+        public ColumnFilteringLocaleBuilder<T> FilterDialogErrorLabel(string filterDialogErrorLabel)
         {
-            this.settings.FilterDialogErrorLabel = filterDialogErrorLabel;
+            this.settings. = filterDialogErrorLabel;
             return this;
         }
         /// <summary>
@@ -240,9 +240,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="filterDialogOkLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> FilterDialogOkLabel(string filterDialogOkLabel)
+        public ColumnFilteringLocaleBuilder<T> FilterDialogOkLabel(string filterDialogOkLabel)
         {
-            this.settings.FilterDialogOkLabel = filterDialogOkLabel;
+            this.settings. = filterDialogOkLabel;
             return this;
         }
         /// <summary>
@@ -250,7 +250,7 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="filterSummaryTitleLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> FilterSummaryTitleLabel(string filterSummaryTitleLabel)
+        public ColumnFilteringLocaleBuilder<T> FilterSummaryTitleLabel(string filterSummaryTitleLabel)
         {
             this.settings.FilterSummaryTitleLabel = filterSummaryTitleLabel;
             return this;
@@ -260,9 +260,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="greaterThan"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> GreaterThan(string greaterThan)
+        public ColumnFilteringLocaleBuilder<T> GreaterThan(string greaterThan)
         {
-            this.settings.GreaterThan = greaterThan;
+            this.settings. = greaterThan;
             return this;
         }
         /// <summary>
@@ -270,9 +270,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="greaterThanOrEqualTo"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> GreaterThanOrEqualTo(string greaterThanOrEqualTo)
+        public ColumnFilteringLocaleBuilder<T> GreaterThanOrEqualTo(string greaterThanOrEqualTo)
         {
-            this.settings.GreaterThanOrEqualTo = greaterThanOrEqualTo;
+            this.settings. = greaterThanOrEqualTo;
             return this;
         }
         /// <summary>
@@ -280,9 +280,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="lastMonth"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> LastMonth(string lastMonth)
+        public ColumnFilteringLocaleBuilder<T> LastMonth(string lastMonth)
         {
-            this.settings.LastMonth = lastMonth;
+            this.settings. = lastMonth;
             return this;
         }
         /// <summary>
@@ -290,9 +290,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="lastYear"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> LastYear(string lastYear)
+        public ColumnFilteringLocaleBuilder<T> LastYear(string lastYear)
         {
-            this.settings.LastYear = lastYear;
+            this.settings. = lastYear;
             return this;
         }
         /// <summary>
@@ -300,9 +300,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="lessThan"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> LessThan(string lessThan)
+        public ColumnFilteringLocaleBuilder<T> LessThan(string lessThan)
         {
-            this.settings.LessThan = lessThan;
+            this.settings. = lessThan;
             return this;
         }
         /// <summary>
@@ -310,9 +310,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="lessThanOrEqualTo"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> LessThanOrEqualTo(string lessThanOrEqualTo)
+        public ColumnFilteringLocaleBuilder<T> LessThanOrEqualTo(string lessThanOrEqualTo)
         {
-            this.settings.LessThanOrEqualTo = lessThanOrEqualTo;
+            this.settings. = lessThanOrEqualTo;
             return this;
         }
         /// <summary>
@@ -320,9 +320,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="nextMonth"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> NextMonth(string nextMonth)
+        public ColumnFilteringLocaleBuilder<T> NextMonth(string nextMonth)
         {
-            this.settings.NextMonth = nextMonth;
+            this.settings. = nextMonth;
             return this;
         }
         /// <summary>
@@ -330,9 +330,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="nextYear"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> NextYear(string nextYear)
+        public ColumnFilteringLocaleBuilder<T> NextYear(string nextYear)
         {
-            this.settings.NextYear = nextYear;
+            this.settings. = nextYear;
             return this;
         }
         /// <summary>
@@ -340,9 +340,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="noFilter"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> NoFilter(string noFilter)
+        public ColumnFilteringLocaleBuilder<T> NoFilter(string noFilter)
         {
-            this.settings.NoFilter = noFilter;
+            this.settings. = noFilter;
             return this;
         }
         /// <summary>
@@ -350,9 +350,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="notEmpty"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> NotEmpty(string notEmpty)
+        public ColumnFilteringLocaleBuilder<T> NotEmpty(string notEmpty)
         {
-            this.settings.NotEmpty = notEmpty;
+            this.settings. = notEmpty;
             return this;
         }
         /// <summary>
@@ -360,9 +360,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="notNull"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> NotNull(string notNull)
+        public ColumnFilteringLocaleBuilder<T> NotNull(string notNull)
         {
-            this.settings.NotNull = notNull;
+            this.settings. = notNull;
             return this;
         }
         /// <summary>
@@ -370,9 +370,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="notOn"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> NotOn(string notOn)
+        public ColumnFilteringLocaleBuilder<T> NotOn(string notOn)
         {
-            this.settings.NotOn = notOn;
+            this.settings. = notOn;
             return this;
         }
         /// <summary>
@@ -380,9 +380,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="nullLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> NullLabel(string nullLabel)
+        public ColumnFilteringLocaleBuilder<T> NullLabel(string nullLabel)
         {
-            this.settings.NullLabel = nullLabel;
+            this.settings. = nullLabel;
             return this;
         }
         /// <summary>
@@ -390,9 +390,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="on"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> On(string on)
+        public ColumnFilteringLocaleBuilder<T> On(string on)
         {
-            this.settings.On = on;
+            this.settings. = on;
             return this;
         }
         /// <summary>
@@ -400,9 +400,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="thisMonth"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> ThisMonth(string thisMonth)
+        public ColumnFilteringLocaleBuilder<T> ThisMonth(string thisMonth)
         {
-            this.settings.ThisMonth = thisMonth;
+            this.settings. = thisMonth;
             return this;
         }
         /// <summary>
@@ -410,9 +410,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="thisYear"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> ThisYear(string thisYear)
+        public ColumnFilteringLocaleBuilder<T> ThisYear(string thisYear)
         {
-            this.settings.ThisYear = thisYear;
+            this.settings. = thisYear;
             return this;
         }
         /// <summary>
@@ -420,9 +420,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="today"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> Today(string today)
+        public ColumnFilteringLocaleBuilder<T> Today(string today)
         {
-            this.settings.Today = today;
+            this.settings. = today;
             return this;
         }
 		/// <summary>
@@ -430,9 +430,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
 		/// </summary>
 		/// <param name="trueLabel"></param>
 		/// <returns></returns>
-		public ColumnFilteringLabelsBuilder<T> True(string trueLabel)
+		public ColumnFilteringLocaleBuilder<T> True(string trueLabel)
         {
-            this.settings.True = trueLabel;
+            this.settings. = trueLabel;
             return this;
         }
         /// <summary>
@@ -440,9 +440,9 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="trueLabel"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> TrueLabel(string trueLabel)
+        public ColumnFilteringLocaleBuilder<T> TrueLabel(string trueLabel)
         {
-            this.settings.TrueLabel = trueLabel;
+            this.settings. = trueLabel;
             return this;
         }
         /// <summary>
@@ -450,7 +450,7 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
         /// </summary>
         /// <param name="yesterday"></param>
         /// <returns></returns>
-        public ColumnFilteringLabelsBuilder<T> Yesterday(string yesterday)
+        public ColumnFilteringLocaleBuilder<T> Yesterday(string yesterday)
         {
             this.settings.Yesterday = yesterday;
             return this;
@@ -459,7 +459,7 @@ namespace Infragistics.Web.Mvc.Grid.Filtering
 
 
         #region Members
-        private ColumnFilteringLabels settings = new ColumnFilteringLabels();
+        private FilteringLocale settings = new FilteringLocale();
         #endregion
 
     }

@@ -65,20 +65,19 @@ namespace Infragistics.Web.Mvc
         /// <summary>
         /// a list of column settings that define custom filtering options per column 
         /// </summary>
+        public Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale Locale
+        {
+            get { return GetValue<Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale>("locale"); }
+            set { SetValue<Infragistics.Web.Mvc.Grid.Filtering.FilteringLocale>("locale", value); }
+        }
+        /// <summary>
+        /// a list of column settings that define custom filtering options per column 
+        /// </summary>
         public List<ColumnFilteringSetting> ColumnSettings 
         {
             get { return GetIEnumerable<List<ColumnFilteringSetting>>("columnSettings"); }
             set { SetIEnumerable("columnSettings", value); }
         }
-        /// <summary>
-        /// A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns.
-        /// </summary>
-        public Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabels Labels
-        {
-            get { return GetValue<Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabels>("labels"); }
-            set { SetValue<Infragistics.Web.Mvc.Grid.Filtering.ColumnFilteringLabels>("labels", value); }
-        }
-
         /// <summary>
         /// url key for the filter feature to encode in the request
         /// </summary>
