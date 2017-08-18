@@ -10,10 +10,11 @@
  *	jquery-1.9.1.js
  *	jquery.ui.core.js
  *	jquery.ui.widget.js
+ *	infragistics.util.js
+ *	infragistics.ui.widget.js
+ *	infragistics.dataSource.js
  *	infragistics.ui.grid.framework.js
  *	infragistics.ui.shared.js
- *	infragistics.dataSource.js
- *	infragistics.util.js
  */
 
 (function (factory) {
@@ -41,7 +42,8 @@
 		in subsequent cells. Usually used after sorting for making groups of values more distinguishable for the end-user.
 	*/
 	"use strict";
-	$.widget("ui.igGridCellMerging", {
+	$.widget("ui.igGridCellMerging", $.ui.igWidget, {
+		localeWidgetName: "CellMerging",
 		css: {
 			/* Classes applied to the top cell of a visually merged group */
 			mergedCellsTop: "ui-iggrid-mergedcellstop",
@@ -333,7 +335,7 @@
 		_setOption: function (opt) {
 			switch (opt) {
 				case "mergeType":
-					throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", opt));
+					throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", opt));
 				case "mergeOn":
 				case "mergeStrategy":
 				case "columnSettings":
@@ -354,7 +356,7 @@
 			*/
 			this._unmergeColumns();
 			this._unregisterEvents();
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		mergeColumn: function (column, raiseEvents) {
@@ -463,7 +465,7 @@
 								columnModel.fn = $.proxy(window[ colSetting.mergeStrategy ], this);
 								break;
 							}
-							throw new Error($.ig.igGridCellMerging.locale.mergeStrategyNotAFunction);
+							throw new Error(this._getLocaleValue("mergeStrategyNotAFunction"));
 					}
 				}
 			}

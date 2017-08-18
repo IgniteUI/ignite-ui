@@ -10,59 +10,63 @@
 /*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define(["jquery"], factory);
+		define( [], factory );
 	} else {
-		factory(jQuery);
+		factory();
 	}
 }
-(function ($) {
+(function () {
 	$.ig = $.ig || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.ja = $.ig.locale.ja || {};
 
-	if (!$.ig.Grid) {
-		$.ig.Grid = {};
+	$.ig.Grid = $.ig.Grid || {};
+	$.ig.locale.ja.Grid = {
+		noSuchWidget: "{featureName} は認識されませんでした。その機能が存在し、スペルミスがないことを確認してください。",
+		autoGenerateColumnsNoRecords: "autoGenerateColumns は有効ですが、データ ソースにレコードがありません。列を決定するには、レコードを持つデータ ソースを読み込んでください。",
+		optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
+		optionChangeNotScrollingGrid: "{optionName} を初期化後に編集できません。グリッドが初めにスクロールしないため、完全に再描画する必要があります。このオプションを初期化で設定してください。",
+		widthChangeFromPixelsToPercentagesNotSupported: "グリッドの width オプションをピクセルからパーセンテージへ動的に変更できません。",
+		widthChangeFromPercentagesToPixelsNotSupported: "グリッドの width オプションをパーセンテージからピクセルへ動的に変更できません。",
+		noPrimaryKeyDefined: "グリッドに primaryKey が定義されていません。GridEditing などの機能を使用するには、primaryKey を構成してください。",
+		indexOutOfRange: "指定した行インデックスが範囲外です。{0} および {max} の間の行インデックスを提供してください。",
+		noSuchColumnDefined: "指定した列キーは有効ではありません。定義されたグリッド列のキーと一致する列キーを提供してください。",
+		columnIndexOutOfRange: "指定した列インデックスが範囲外です。{0} および {max} の間の列インデックスを入力してください。",
+		recordNotFound: "ID {id} のレコードがデータ ビューで見つかりませんでした。検索で ID が使用されることを確認し、必要に応じて変更してください。",
+		columnNotFound: "キー {key} の列が見つかりませんでした。検索でキーが使用されることを確認し、必要に応じて変更してください。",
+		colPrefix: "列 ",
+		columnVirtualizationRequiresWidth: "仮想化および columnVirtualization にグリッドの幅または列の幅を設定してください。グリッドの幅、defaultColumnWidth、または各列の幅に値を入力してください。",
+		virtualizationRequiresHeight: "仮想化のグリッドの高さを設定してください。グリッドの高さに値を入力してください。",
+		colVirtualizationDenied: "columnVirtualization に異なる virtualizationMode 設定を使用してください。virtualizationMode は 'fixed' に設定してください。",
+		noColumnsButAutoGenerateTrue: "autoGenerateColumns は無効で、グリッドに列が定義されていません。autoGenerateColumns を有効にするか、手動的に列を指定してください。",
+		templatingEnabledButNoTemplate: "jQueryTemplating の有効化は、テンプレートを定義してください。テンプレートは rowTemplate オプションで設定してください。",
+		movingNotAllowedOrIncompatible: "指定した列は移動できません。列が存在し、その終了位置が列のレイアウトを崩さないかを確認してください。",
+		allColumnsHiddenOnInitialization: "すべての列を初期化で非表示にすることはできません。少なくとも 1 列は表示するよう設定してしてください。",
+		virtualizationNotSupportedWithAutoSizeCols: "仮想化には '*' 以外の列幅を設定してください。列幅をピクセル単位の数値で設定してください。",
+		columnVirtualizationNotSupportedWithPercentageWidth: "仮想化には '*' 以外の列幅を設定してください。列幅をピクセル単位の数値で設定してください。",
+		mixedWidthsNotSupported: "すべての列の幅は同じ方法で設定します。すべての列幅をパーセンテージまたはピクセル数で設定します。",
+		multiRowLayoutColumnError: "{key1} のキーを持つ列を複数行レイアウトに追加できません。レイアウトの指定した位置に {key2} のキーを持つ列は配置されています。",
+		multiRowLayoutNotComplete: "複数行レイアウトは完了ではありません。列定義は、空スペースを持つレイアウトを作成するため、正しく描画できません。",
+		multiRowLayoutMixedWidths: "混合幅 (パーセンテージおよびピクセル単位) は複数行レイアウトでサポートされていません。すべての列幅をピクセル単位またはパーセンテージで定義してください。 ",
+		scrollableGridAreaNotVisible: "固定ヘッダーおよび固定フッター領域は利用可能なグリッドの高さより大きくなります。スクロール可能な領域が表示されていません。グリッドの高さをより大きく設定してください。"
+	};
 
-		$.extend($.ig.Grid, {
+	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
+	$.ig.locale.ja.HierarchicalGrid = {
+		noPrimaryKey: "igHierarchicalGrid に primaryKey を定義してください。グリッドの primaryKey オプションを構成してください。",
+		expandTooltip: "行の展開",
+		collapseTooltip: "行の縮小"
+	};
 
-			locale: {
-				noSuchWidget: "{featureName} は認識されませんでした。その機能が存在し、スペルミスがないことを確認してください。",
-				autoGenerateColumnsNoRecords: "autoGenerateColumns は有効ですが、データ ソースにレコードがありません。列を決定するには、レコードを持つデータ ソースを読み込んでください。",
-				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
-				optionChangeNotScrollingGrid: "{optionName} を初期化後に編集できません。グリッドが初めにスクロールしないため、完全に再描画する必要があります。このオプションを初期化で設定してください。",
-				widthChangeFromPixelsToPercentagesNotSupported: "グリッドの width オプションをピクセルからパーセンテージへ動的に変更できません。",
-				widthChangeFromPercentagesToPixelsNotSupported: "グリッドの width オプションをパーセンテージからピクセルへ動的に変更できません。",
-				noPrimaryKeyDefined: "グリッドに primaryKey が定義されていません。GridEditing などの機能を使用するには、primaryKey を構成してください。",
-				indexOutOfRange: "指定した行インデックスが範囲外です。{0} および {max} の間の行インデックスを提供してください。",
-				noSuchColumnDefined: "指定した列キーは有効ではありません。定義されたグリッド列のキーと一致する列キーを提供してください。",
-				columnIndexOutOfRange: "指定した列インデックスが範囲外です。{0} および {max} の間の列インデックスを入力してください。",
-				recordNotFound: "ID {id} のレコードがデータ ビューで見つかりませんでした。検索で ID が使用されることを確認し、必要に応じて変更してください。",
-				columnNotFound: "キー {key} の列が見つかりませんでした。検索でキーが使用されることを確認し、必要に応じて変更してください。",
-				colPrefix: "列 ",
-				columnVirtualizationRequiresWidth: "仮想化および columnVirtualization にグリッドの幅または列の幅を設定してください。グリッドの幅、defaultColumnWidth、または各列の幅に値を入力してください。",
-				virtualizationRequiresHeight: "仮想化のグリッドの高さを設定してください。グリッドの高さに値を入力してください。",
-				colVirtualizationDenied: "columnVirtualization に異なる virtualizationMode 設定を使用してください。virtualizationMode は 'fixed' に設定してください。",
-				noColumnsButAutoGenerateTrue: "autoGenerateColumns は無効で、グリッドに列が定義されていません。autoGenerateColumns を有効にするか、手動的に列を指定してください。",
-				noPrimaryKey: "igHierarchicalGrid に primaryKey を定義してください。グリッドの primaryKey オプションを構成してください。",
-				templatingEnabledButNoTemplate: "jQueryTemplating の有効化は、テンプレートを定義してください。テンプレートは rowTemplate オプションで設定してください。",
-				expandTooltip: "行の展開",
-				collapseTooltip: "行の縮小",
-				featureChooserTooltip: "機能セレクター",
-				movingNotAllowedOrIncompatible: "指定した列は移動できません。列が存在し、その終了位置が列のレイアウトを崩さないかを確認してください。",
-				allColumnsHiddenOnInitialization: "すべての列を初期化で非表示にすることはできません。少なくとも 1 列は表示するよう設定してしてください。",
-				virtualizationNotSupportedWithAutoSizeCols: "仮想化には '*' 以外の列幅を設定してください。列幅をピクセル単位の数値で設定してください。",
-				columnVirtualizationNotSupportedWithPercentageWidth: "仮想化には '*' 以外の列幅を設定してください。列幅をピクセル単位の数値で設定してください。",
-				mixedWidthsNotSupported: "すべての列の幅は同じ方法で設定します。すべての列幅をパーセンテージまたはピクセル数で設定します。",
-				multiRowLayoutColumnError: "{key1} のキーを持つ列を複数行レイアウトに追加できません。レイアウトの指定した位置に {key2} のキーを持つ列は配置されています。",
-				multiRowLayoutNotComplete: "複数行レイアウトは完了ではありません。列定義は、空スペースを持つレイアウトを作成するため、正しく描画できません。",
-				multiRowLayoutMixedWidths: "混合幅 (パーセンテージおよびピクセル単位) は複数行レイアウトでサポートされていません。すべての列幅をピクセル単位またはパーセンテージで定義してください。 ",
-				scrollableGridAreaNotVisible: "固定ヘッダーおよび固定フッター領域は利用可能なグリッドの高さより大きくなります。スクロール可能な領域が表示されていません。グリッドの高さをより大きく設定してください。"
-			}
-		});
+		$.ig.GridFeatureChooser = $.ig.GridFeatureChooser || {};
+		$.ig.locale.ja.GridFeatureChooser = {
+			featureChooserTooltip: "機能セレクター"
+		};
 
 		$.ig.GridFiltering = $.ig.GridFiltering || {};
 
-		$.extend($.ig.GridFiltering, {
-
-			locale: {
+		$.ig.locale.ja.GridFiltering = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				startsWithNullText: "～で始まる",
 				endsWithNullText: "～で終わる",
 				containsNullText: "～を含む",
@@ -132,14 +136,12 @@
 				conditionListLengthCannotBeZero: "columnSettings の conditionList 配列が空です。conditionList に適切な配列を使用してください。",
 				conditionNotValidForColumnType: "条件 '{0}' は現在の構成に有効ではありません。{1} 列タイプに適切な条件で置き換えてください。",
 				defaultConditionContainsInvalidCondition: "'{0}' 列の defaultExpression に無効な条件が含まれています。{0} 列タイプに適切な条件で置き換えてください。"
-			}
-		});
+		};
 
 		$.ig.GridGroupBy = $.ig.GridGroupBy || {};
 
-		$.extend($.ig.GridGroupBy, {
-
-			locale: {
+		$.ig.locale.ja.GridGroupBy = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				emptyGroupByAreaContent: "グループ化するには、列をここへドラッグするか、{0}します。",
 				emptyGroupByAreaContentSelectColumns: "列を選択",
 				emptyGroupByAreaContentSelectColumnsCaption: "列を選択",
@@ -160,13 +162,12 @@
 				fixedVirualizationNotSupported: 'GroupBy に他の仮想化設定を使用してください。virtualizationMode は "continuous" に設定してください。',
 				summaryRowTitle: 'グループ化された集計行',
 				summaryIconTitle: "{0}: {1} の集計"
-			}
-		});
+		};
 
 		$.ig.GridHiding = $.ig.GridHiding || {};
 
-		$.extend($.ig.GridHiding, {
-			locale: {
+		$.ig.locale.ja.GridHiding = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				columnChooserDisplayText: "列の選択",
 				hiddenColumnIndicatorTooltipText: "非表示列",
 				columnHideText: "非表示",
@@ -181,23 +182,20 @@
 				columnChooserResetButtonLabel: "リセット",
 				columnChooserButtonApplyText: '適用',
 				columnChooserButtonCancelText: 'キャンセル'
-			}
-		});
+		};
 
 		$.ig.GridResizing = $.ig.GridResizing || {};
 
-		$.extend($.ig.GridResizing, {
-			locale: {
+		$.ig.locale.ja.GridResizing = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				noSuchVisibleColumn: "指定したキーの表示列はありません。showColumn() メソッドは、サイズ変更する前の列に使用してください。",
 				resizingAndFixedVirtualizationNotSupported: "列のサイズ変更に異なる仮想化設定が必要です。rowVirtualization を使用し、virtualizationMode を continuous に設定してください。 "
-			}
-		});
+		};
 
 		$.ig.GridPaging = $.ig.GridPaging || {};
 
-		$.extend($.ig.GridPaging, {
-
-			locale: {
+		$.ig.locale.ja.GridPaging = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				pageSizeDropDownLabel: "表示: ",
 				pageSizeDropDownTrailingLabel: "レコード",
 				//pageSizeDropDownTemplate: "${dropdown} レコードの表示",
@@ -218,22 +216,19 @@
 				pageTooltipFormat: "ページ ${index}",
 				pagerRecordsLabelTemplate: "${startRecord} - ${endRecord} / ${recordCount} レコード",
 				invalidPageIndex: "指定したページ インデックスが無効です。0 以上およびページ総数未満のページ インデックスを使用してください。"
-			}
-		});
+		};
 
-		$.ig.GridSelection = $.ig.GridSelection || {};
+	$.ig.GridSelection = $.ig.GridSelection || {};
 
-		$.extend($.ig.GridSelection, {
-			locale: {
-				persistenceImpossible: "選択の永続化に異なる構成を使用してください。グリッドの primaryKey オプションを構成してください。"
-			}
-		});
+	$.ig.locale.ja.GridSelection = {
+			optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
+			persistenceImpossible: "選択の永続化に異なる構成を使用してください。グリッドの primaryKey オプションを構成してください。"
+	};
 
 		$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
 
-		$.extend($.ig.GridRowSelectors, {
-
-			locale: {
+		$.ig.locale.ja.GridRowSelectors = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				selectionNotLoaded: "igGridSelection は初期化されていません。選択をグリッドで有効にしてください。",
 				columnVirtualizationEnabled: "RowSelectors に異なる仮想化設定を使用してください。rowVirtualization を使用、または virtualizationMode を continuous に設定してください。",
 				selectedRecordsText: "${checked} レコードを選択しました。",
@@ -241,14 +236,12 @@
 				selectAllText: "${totalRecordsCount} レコードをすべて選択",
 				deselectAllText: "${totalRecordsCount} レコードをすべて選択解除",
 				requireSelectionWithCheckboxes: "チェックボックスが有効な場合、選択動作が必要です。"
-			}
-		});
+		};
 
 		$.ig.GridSorting = $.ig.GridSorting || {};
 
-		$.extend($.ig.GridSorting, {
-
-			locale: {
+		$.ig.locale.ja.GridSorting = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				sortedColumnTooltipFormat: '${direction}で並べ替え済み',
 				unsortedColumnTooltip: '列の並べ替え',
 				ascending: '昇順',
@@ -266,13 +259,12 @@
 				featureChooserSortAsc: '昇順',
 				featureChooserSortDesc: '降順'
 				//modalDialogButtonSlideCaption: "クリックして並べ替えた列の表示状態を切り替える"
-			}
-		});
+		};
 
 		$.ig.GridSummaries = $.ig.GridSummaries || {};
 
-		$.extend($.ig.GridSummaries, {
-			locale: {
+		$.ig.locale.ja.GridSummaries = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				featureChooserText: "集計非表示",
 				featureChooserTextHide: "集計の表示",
 				dialogButtonOKText: 'OK',
@@ -287,13 +279,12 @@
 				defaultSummaryRowDisplayLabelCustom: 'カスタム',
 				calculateSummaryColumnKeyNotSpecified: "列キーがありません。集計の計算に列キーを指定してください。",
 				featureChooserNotReferenced: "FeatureChooser への参照がありません。プロジェクトに infragistics.ui.grid.featurechooser.js を含めるか、結合スクリプト ファイルのいずれかを使用してください。"
-			}
-		});
+		};
 
 		$.ig.GridUpdating = $.ig.GridUpdating || {};
 
-		$.extend($.ig.GridUpdating, {
-			locale: {
+		$.ig.locale.ja.GridUpdating = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				doneLabel: 'OK',
 				doneTooltip: '編集を終了して更新します',
 				cancelLabel: 'キャンセル',
@@ -317,30 +308,28 @@
 				hiddenColumnValidationException: '非表示の列および有効にした検証の行を編集できません。行編集の前に showColumn() メソッドを使用するか列の検証を無効にしてください。',
 				dataDirtyException: 'グリッドに保留中のトランザクションがあるため、データの描画に影響する可能性があります。igGrid の autoCommit オプションを有効にするか、dataDirty イベントで false を返す処理をしてください。このイベントの処理中にオプションで commit() メソッドを呼び出すこともできます。',
 				recordOrPropertyNotFoundException: '指定したレコードまたはプロパティが見つかりませんでした。検索の条件を確認して必要に応じて調整してください。',
-				rowEditDialogCaptionLabel: '行データの編集',
-				excelNavigationNotSupportedWithCurrentEditMode: "ExcelNavigation に異なる構成を使用してください。editMode は cell または row に設定してください。",
-				columnNotFound: "指定した列キーが表示列コレクションで見つからないか、指定したインデックスが範囲外です。",
-				rowOrColumnSpecifiedOutOfView: "行または列が表示範囲外のため、指定した行または列の編集を開始できません。行または列がその他のページにあるか、その他の仮想化フレームにあります。",
-				editingInProgress: "行またはセルは現在編集中です。他の更新プロシージャは、現在の編集が終了するまで開始できません。",
-				undefinedCellValue: 'undefined はセルの値に設定できません。',
-				addChildTooltip: '子行の追加',
-				multiRowGridNotSupportedWithCurrentEditMode: "グリッドで複数行レイアウトが有効の場合、ダイアログ編集モードのみサポートされます。",
-				virtualizationNotSupportedWithoutAutoCommit: "autoCommit が false に設定される場合、更新および仮想化の有効化はサポートされません。グリッドの autoCommit オプションを true に設定してください。"
-			}
-		});
+			rowEditDialogCaptionLabel: '行データの編集',
+			excelNavigationNotSupportedWithCurrentEditMode: "ExcelNavigation に異なる構成を使用してください。editMode は cell または row に設定してください。",
+			columnNotFound: "指定した列キーが表示列コレクションで見つからないか、指定したインデックスが範囲外です。",
+			rowOrColumnSpecifiedOutOfView: "行または列が表示範囲外のため、指定した行または列の編集を開始できません。行または列がその他のページにあるか、その他の仮想化フレームにあります。",
+			editingInProgress: "行またはセルは現在編集中です。他の更新プロシージャは、現在の編集が終了するまで開始できません。",
+			undefinedCellValue: 'undefined はセルの値に設定できません。',
+			addChildTooltip: '子行の追加',
+			multiRowGridNotSupportedWithCurrentEditMode: "グリッドで複数行レイアウトが有効の場合、ダイアログ編集モードのみサポートされます。",
+			virtualizationNotSupportedWithoutAutoCommit: "autoCommit が false に設定される場合、更新および仮想化の有効化はサポートされません。グリッドの autoCommit オプションを true に設定してください。"
+		};
 
 		$.ig.CellMerging = $.ig.CellMerging || {};
 
-		$.extend($.ig.CellMerging, {
-			locale: {
-				mergeStrategyNotAFunction: "The mergeStrategy specified is not recognized as a valid pre-defined value or a function with this name is not found."
-			}
-		});
+		$.ig.locale.ja.CellMerging = {
+			optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
+			mergeStrategyNotAFunction: "The mergeStrategy specified is not recognized as a valid pre-defined value or a function with this name is not found."
+		};
 
 		$.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
-		$.extend($.ig.ColumnMoving, {
-			locale: {
+		$.ig.locale.ja.ColumnMoving = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				movingDialogButtonApplyText: '適用',
 				movingDialogButtonCancelText: 'キャンセル',
 				movingDialogCaptionButtonDesc: '下へ移動',
@@ -357,13 +346,12 @@
 				movingToolTipMove: '移動',
 				featureChooserSubmenuText: '移動',
 				columnVirtualizationEnabled: "列移動に異なる仮想化設定が必要です。rowVirtualization を使用、または virtualizationMode を 'continuous' に設定してください。"
-			}
-		});
+		};
 
 		$.ig.ColumnFixing = $.ig.ColumnFixing || {};
 
-		$.extend($.ig.ColumnFixing, {
-			locale: {
+		$.ig.locale.ja.ColumnFixing = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				headerFixButtonText: 'この列を固定',
 				headerUnfixButtonText: 'この列の固定解除',
 				featureChooserTextFixedColumn: '列の固定',
@@ -383,52 +371,65 @@
 				excelNavigationNotSupportedWithCurrentEditMode: "ExcelNavigation に異なる構成を使用してください。editMode は cell または row に設定してください。",
 				initialFixingNotApplied: '初期化の固定設定を {0} キーの列に適用できませんでした。理由: {1}', // {0} is placeholder for columnKey, {1} error message
 				setOptionGridWidthException: 'グリッドの幅の値が無効です。固定列がある場合、固定されていない列の表示可能な領域の幅を minimalVisibleAreaWidth の値以上に設定する必要があります。',
-				internalErrors: {
-					none: 'グリッドが正しく構成されました。',
-					notValidIdentifier: '指定した列キーは有効ではありません。定義済みグリッド列のいずれかのキーと一致する列キーを使用してください。',
-					fixingRefused: 'この列の固定は現在サポートされていません。他の表示列の固定解除または非表示の固定解除列で最初に showColumn() メソッドを使用してください。 ',
-					fixingRefusedMinVisibleAreaWidth: 'この列は固定できません。グリッドの幅が列を固定するための利用可能なスペースを超えています。',
-					alreadyHidden: 'この列の固定または固定解除は現在できません。showColumn() メソッドは、最初に列に使用してください。',
-					alreadyUnfixed: 'この列はすでに固定解除されています。',
-					alreadyFixed: 'この列はすでに固定されています。',
-					unfixingRefused: '現在この列の固定解除はできません。showColumn() メソッドは、最初に非表示の固定列に使用してください。',
-					targetNotFound: 'キー {key} のあるターゲット列がありません。検索でキーが使用されることを確認し、必要に応じて変更してください。'
-				}
-			}
-		});
+				noneError: 'グリッドが正しく構成されました。',
+				notValidIdentifierError: '指定した列キーは有効ではありません。定義済みグリッド列のいずれかのキーと一致する列キーを使用してください。',
+				fixingRefusedError: 'この列の固定は現在サポートされていません。他の表示列の固定解除または非表示の固定解除列で最初に showColumn() メソッドを使用してください。 ',
+				fixingRefusedMinVisibleAreaWidthError: 'この列は固定できません。グリッドの幅が列を固定するための利用可能なスペースを超えています。',
+				alreadyHiddenError: 'この列の固定または固定解除は現在できません。showColumn() メソッドは、最初に列に使用してください。',
+				alreadyUnfixedError: 'この列はすでに固定解除されています。',
+				alreadyFixedError: 'この列はすでに固定されています。',
+				unfixingRefusedError: '現在この列の固定解除はできません。showColumn() メソッドは、最初に非表示の固定列に使用してください。',
+				targetNotFoundError: 'キー {key} のあるターゲット列がありません。検索でキーが使用されることを確認し、必要に応じて変更してください。'
+		};
 
-		$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
+	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
-		$.extend($.ig.GridAppendRowsOnDemand, {
-			locale: {
+	$.ig.locale.ja.GridAppendRowsOnDemand = {
+				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				loadMoreDataButtonText: 'その他のデータを読み込む',
 				appendRowsOnDemandRequiresHeight: 'AppendRowsOnDemand に他の構成を使用してください。グリッドの高さを設定してください。',
 				groupByNotSupported: 'AppendRowsOnDemand に他の構成を使用してください。GroupBy を無効にしてください。',
 				pagingNotSupported: 'AppendRowsOnDemand に他の構成を使用してください。ページングを無効にしてください。',
 				cellMergingNotSupported: 'AppendRowsOnDemand に他の構成を使用してください。CellMerging を無効にしてください。',
 				virtualizationNotSupported: 'AppendRowsOnDemand に他の構成を使用してください。仮想化を無効にしてください。'
-			}
-		});
+		};
 
 
-		$.ig.igGridResponsive = $.ig.igGridResponsive || {};
+	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
-		$.extend($.ig.igGridResponsive, {
-			locale: {
-				fixedVirualizationNotSupported: 'レスポンシブ機能の仮想化設定で virtualizationMode を continuous に設定してください。'
-			}
-		});
+	$.ig.locale.ja.igGridResponsive = {
+			optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
+			fixedVirualizationNotSupported: 'レスポンシブ機能の仮想化設定で virtualizationMode を continuous に設定してください。'
+	};
 
-		$.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
+	$.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
-		$.extend($.ig.igGridMultiColumnHeaders, {
-			locale: {
-				multiColumnHeadersNotSupportedWithColumnVirtualization: '複数列ヘッダーの構成で columnVirtualization を無効にしてください。',
-				atLeastOneColumnShouldBeShownWhenCollapseOrExpand: '複数列ヘッダーを展開/縮小するときに 1 列以上表示されている必要があります。',
-				collapsedColumnIconTooltip: "展開",
-				expandedColumnIconTooltip: "縮小"
-			}
-		});
+	$.ig.locale.ja.igGridMultiColumnHeaders = {
+			optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
+			multiColumnHeadersNotSupportedWithColumnVirtualization: '複数列ヘッダーの構成で columnVirtualization を無効にしてください。',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: '複数列ヘッダーを展開/縮小するときに 1 列以上表示されている必要があります。',
+			collapsedColumnIconTooltip: "展開",
+			expandedColumnIconTooltip: "縮小"
+	};
 
-	}
+	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.ja.Grid;
+	$.ig.GridFeatureChooser.locale = $.ig.GridFeatureChooser.locale || $.ig.locale.ja.GridFeatureChooser;
+	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.ja.GridFiltering;
+	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.ja.GridGroupBy;
+	$.ig.GridHiding.locale = $.ig.GridHiding.locale || $.ig.locale.ja.GridHiding;
+	$.ig.GridResizing.locale = $.ig.GridResizing.locale || $.ig.locale.ja.GridResizing;
+	$.ig.GridPaging.locale = $.ig.GridPaging.locale || $.ig.locale.ja.GridPaging;
+	$.ig.GridSelection.locale = $.ig.GridSelection.locale || $.ig.locale.ja.GridSelection;
+	$.ig.GridRowSelectors.locale = $.ig.GridRowSelectors.locale || $.ig.locale.ja.GridRowSelectors;
+	$.ig.GridSorting.locale = $.ig.GridSorting.locale || $.ig.locale.ja.GridSorting;
+	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale.ja.GridSummaries;
+	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale.ja.GridUpdating;
+	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale.ja.ColumnMoving;
+	$.ig.CellMerging.locale = $.ig.CellMerging.locale || $.ig.locale.ja.CellMerging;
+	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale.ja.ColumnFixing;
+	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale.ja.GridAppendRowsOnDemand;
+	$.ig.igGridResponsive.locale = $.ig.igGridResponsive.locale || $.ig.locale.ja.igGridResponsive;
+	$.ig.igGridMultiColumnHeaders.locale = $.ig.igGridMultiColumnHeaders.locale || $.ig.locale.ja.igGridMultiColumnHeaders;
+	$.ig.HierarchicalGrid.locale = $.ig.HierarchicalGrid.locale || $.ig.locale.ja.HierarchicalGrid;
+	return $.ig.locale.ja;
 }));// REMOVE_FROM_COMBINED_FILES

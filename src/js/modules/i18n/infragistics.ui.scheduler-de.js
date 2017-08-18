@@ -7,6 +7,7 @@
 *
 */
 
+/*global define */
 (function (factory) {
     if (typeof define === "function" && define.amd) {
         define(["jquery"], factory);
@@ -15,11 +16,13 @@
     }
 }
 (function ($) {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.Scheduler = $.ig.Scheduler || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.de = $.ig.locale.de || {};
 
-    if (!$.ig.SchedulerLocale) {
-        $.ig.SchedulerLocale = {
-        	locale: {
+    $.ig.locale.de.Scheduler = {
         		tag: "de-DE", // DO NOT TRANSLATE
         		agenda: "Terminübersicht",
         		month: "Monat",
@@ -50,7 +53,8 @@
                 appointmentDialogResourceLabel: "Ressource",
                 invalidIntervalErrorMessage: "Das von Ihnen eingegebene Ende liegt vor dem Beginn.",
                 dialogCloseButtonText: "Schließen"
-        	}
-        };
-    }
+     }
+ 
+    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.de.Scheduler;
+	return $.ig.locale.de.Scheduler;
 }));// REMOVE_FROM_COMBINED_FILES

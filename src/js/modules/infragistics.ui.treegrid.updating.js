@@ -63,26 +63,6 @@
 			```
 			*/
 			enableAddChild: true,
-			/* type="string" Specifies the add child tooltip text.
-			```
-				//Initialize
-				$(".selector").%%ParentWidgetName%%({
-					features:	[
-						{
-							name:	"Updating",
-							addChildTooltip: "add child"
-						}
-					]
-				});
-
-				//Get
-				var	childTooltip	=	$(".selector").%%WidgetName%%("option",	"addChildTooltip");
-
-				//Set
-				$(".selector").%%WidgetName%%("option",	"addChildTooltip",	"Add	a	row	here");
-			```
-			*/
-			addChildTooltip: null,
 			/* type="string" Specifies the label of the add child button in touch environment.
 			```
 				//Initialize
@@ -107,6 +87,14 @@
 		css: {
 			/* Classes applied to the container of Done and Cancel editing buttons. Default value is "ui-iggrid-addrowicon ui-icon ui-icon-circle-plus" */
 			addChildIcon: "ui-iggrid-addrowicon ui-icon ui-icon-circle-plus"
+		},
+		changeLocale:function() {
+			this._superApply(arguments);
+			var gridId = this.grid.id();
+			if (this._renderTouchUI && this.options.enableAddChild) {
+				this._changeLocaleForElement($("#" + gridId + "_updating_add_child_touch"));
+			}
+			this._changeLocaleForElement($("#" + gridId + "_updating_add_child_hover"));
 		},
 		_startAddChildFor: function (rowId, raiseEvents) {
 			var self = this, row = this.grid.rowById(rowId);
@@ -162,8 +150,7 @@
 				ubodySelector = "#" + this.grid.id() + ">tbody",
 				fbodySelector = "#" + this.grid.id() + "_fixed>tbody",
 				pe = window.navigator.msPointerEnabled || window.navigator.pointerEnabled,
-				addChildTitle = this.options.addChildTooltip ?
-					this.options.addChildTooltip : $.ig.GridUpdating.locale.addChildTooltip;
+				addChildTitle = this._getLocaleValue("addChildTooltip");
 			if ($(addChildSelector).length) {
 				return;
 			}
@@ -174,7 +161,9 @@
 			addChildButton.attr({
 				id: addChildSelector.substring(1),
 				unselectable: "on",
-				title: addChildTitle
+				title: addChildTitle,
+				"data-localeid": "addChildTooltip",
+				"data-localeattr": "title"
 			});
 			addChildButton.hide();
 			$("<span></span>")
@@ -360,8 +349,9 @@
 					.attr({
 						unselectable: "on",
 						tabIndex: this._getNextTabIndex() + 1,
-						title: this.options.addChildTooltip !== null ?
-							this.options.addChildTooltip : $.ig.GridUpdating.locale.addChildTooltip
+						title: this._getLocaleValue("addChildTooltip"),
+						"data-localeid": "addChildTooltip",
+						"data-localeattr": "title"
 					});
 				addChildButton.prependTo(buttonContainer);
 				/* P.Zh. 1 Mar 2016 Fix for bug #214751: [Mobile] When adding a child row "Done" and
@@ -380,10 +370,11 @@
 					.appendTo(addChildButton);
 				$("<span />")
 					.css("display", "inline-block")
-					.attr("unselectable", "on")
-					.html(this.options.addChildButtonLabel !== null ?
-						this.options.addChildButtonLabel
-						: $.ig.GridUpdating.locale.addChildTooltip)
+					.attr({
+						"unselectable": "on",
+						"data-localeid": "addChildButtonLabel"
+					})
+					.html(this._getLocaleValue("addChildButtonLabel"))
 					.appendTo(addChildButton);
 				this.grid.container().on({
 					"mouseenter.donecancel": this._buttonHandlers.mouseEnter,
@@ -531,7 +522,7 @@
 				i = settings ? settings.length : 0,
 				defVals = {}, key, val, rec = this.grid.findRecordByKey(parentId);
 			if (rec === null) {
-				throw new Error($.ig.Grid.locale.recordNotFound.replace("{id}", parentId));
+				throw new Error(this._getLocaleValue("recordNotFound").replace("{id}", parentId));
 			}
 			while (i-- > 0) {
 				key = settings[ i ].columnKey;
@@ -552,7 +543,7 @@
 			*/
 			var rec = this.grid.findRecordByKey(parentId);
 			if (rec === null) {
-				throw new Error($.ig.Grid.locale.recordNotFound.replace("{id}", parentId));
+				throw new Error(this._getLocaleValue("recordNotFound").replace("{id}", parentId));
 			}
 			this._startAddChildFor(parentId, raiseEvents);
 		},
@@ -733,7 +724,7 @@
 		},
 		_setOption: function (key, value) {
 			var button;
-			$.Widget.prototype._setOption.apply(this, arguments);
+			this._super(key, value);
 			switch (key) {
 				case "enableAddChild":
 					if (value === true) {
