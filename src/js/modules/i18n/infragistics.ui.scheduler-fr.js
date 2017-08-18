@@ -7,14 +7,15 @@
 *
 */
 
+/*global define */
 (function (factory) {
     if (typeof define === "function" && define.amd) {
-        define( ["jquery"], factory );
+        define( [], factory );
     } else {
-        factory(jQuery);
+        factory();
     }
 }
-(function ($) {
+(function () {
  	$ = $ || {};
     $.ig = $.ig || {};
 	$.ig.Scheduler = $.ig.Scheduler || {};
@@ -56,4 +57,4 @@
  
     $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.fr.Scheduler;
 	return $.ig.locale.fr.Scheduler;
-}));// REMOVE_FROM_COMBINED_FILfr
+}));// REMOVE_FROM_COMBINED_FILES

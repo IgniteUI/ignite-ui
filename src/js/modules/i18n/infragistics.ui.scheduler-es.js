@@ -7,7 +7,15 @@
 *
 */
 
-(function ($) {
+/*global define */
+(function (factory) {
+    if (typeof define === "function" && define.amd) {
+        define( [], factory );
+    } else {
+        factory();
+    }
+}
+(function () {
  	$ = $ || {};
     $.ig = $.ig || {};
 	$.ig.Scheduler = $.ig.Scheduler || {};
@@ -49,4 +57,4 @@
  
     $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.es.Scheduler;
 	return $.ig.locale.es.Scheduler;
-})(jQuery);
+}));// REMOVE_FROM_COMBINED_FILES

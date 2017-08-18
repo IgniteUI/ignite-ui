@@ -84,5 +84,5 @@
 	$.ig.locale.ja.TreeGridAppendRowsOnDemand = $.extend({}, $.ig.locale.ja.GridAppendRowsOnDemand);
 	$.ig.locale.ja.TreeigGridResponsive = $.extend({}, $.ig.locale.ja.igGridResponsive);
 	$.ig.locale.ja.TreeigGridMultiColumnHeaders = $.extend({}, $.ig.locale.ja.igGridMultiColumnHeaders);
-
+	return $.ig.locale.ja;
 }));// REMOVE_FROM_COMBINED_FILES

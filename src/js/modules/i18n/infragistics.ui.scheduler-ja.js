@@ -7,14 +7,15 @@
 *
 */
 
+/*global define */
 (function (factory) {
     if (typeof define === "function" && define.amd) {
-        define( ["jquery"], factory );
+        define( [], factory );
     } else {
-        factory(jQuery);
+        factory();
     }
 }
-(function ($) {
+(function () {
  	$ = $ || {};
     $.ig = $.ig || {};
 	$.ig.Scheduler = $.ig.Scheduler || {};
@@ -56,4 +57,4 @@
  
     $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.ja.Scheduler;
 	return $.ig.locale.ja.Scheduler;
-}));// REMOVE_jaOM_COMBINED_FILES
+}));// REMOVE_FROM_COMBINED_FILES
