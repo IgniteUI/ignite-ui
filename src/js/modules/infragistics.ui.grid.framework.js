@@ -88,6 +88,8 @@
 			modifiedRecord: "ui-iggrid-modifiedrecord",
 			/* class appplied to the grid element when RTL is enabled */
 			rtl: "ui-iggrid-rtl",
+			/* class applied to the element, that wraps the igScroll scrollbars on touch environment */
+			gridScrollbarsWrapper: "iggrid-scrollbars-wrapper",
 			/* class appplied to the hidden DIV container used for measurement of width of auto resizable columns*/
 			"gridMeasurementContainerClass": "ui-iggrid-measurement-container"
 		},
@@ -5835,19 +5837,25 @@
 				scrollbarsWrapper, vericalScrollContainer;
 			/* S.K. Fix for bug 232801: Dynamic native scrollbars on Mac OS are not displaying with virtualiztion. That's why display the igScroll's */
 			if ($.ig.util.getScrollWidth() === 0) {
+				scrollbarsWrapper = div.parent().find("." + this.css.gridScrollbarsWrapper);
+				if (scrollbarsWrapper.length) {
+					scrollbarsWrapper.remove();
+				}
+
 				/* We wrap the scrollbars in a div to keep their position relative to the igGrid scroll container */
-				scrollbarsWrapper = $("<div style='position:relative;'/>").appendTo(div.parent());
+				div.parent().css("position", "relative");
+				scrollbarsWrapper = $("<div/>").appendTo(div.parent());
+				scrollbarsWrapper.addClass(this.css.gridScrollbarsWrapper)
+					.css("position", "absolute")
+					.css("height", div.height() + "px")
+					.css("width", div.width() + "px")
+					.css("top", "0px")
+					.css("right", "0px");
 				div.igScroll("refresh");
 				div.igScroll("option", "scrollWidth", this._calculateContainerWidth());
 				div.igScroll("option", "scrollbarHParent", scrollbarsWrapper);
 				div.igScroll("option", "scrollbarVParent", scrollbarsWrapper);
 				div.igScroll("option", "scrollbarType", "custom");
-
-				vericalScrollContainer = $(".igscroll-vcontainer", this.container());
-				vericalScrollContainer
-					.css("top", (-div.height()) + "px")
-					.css("left", div.width() - vericalScrollContainer.width() + "px")
-					.css("pointerEvents", "none");
 			}
 		},
 		/* S.K. 5 Jan 2017 - Fix for bug 227168: Scroll position is not persistent when deleting/adding row */
