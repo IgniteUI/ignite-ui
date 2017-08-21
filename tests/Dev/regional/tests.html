@@ -86,7 +86,7 @@
 		var generatedData = [];
 			var limit = 10;
 			for (var i = 0; i < limit; i++) {
-				generatedData.push({ "employeeID": i, "PID": -1, "Date": new Date(), "firstName": "Andrew" + i, "lastName": "Fuller" + i, "reportsTo": "0" });
+				generatedData.push({ "employeeID": i, "PID": -1, "Date": new Date("08/21/2017"), "firstName": "Andrew" + i, "lastName": "Fuller" + i, "reportsTo": "0" });
 				for (var j = 2; j < limit / 2; j++) {
 					generatedData.push({ "employeeID": i * 1000 + (limit + i + j), "PID": i, "Date": new Date("08/16/2017"), "firstName": "Andrew" + i + (i !== 99 ? '' : '<br /> new line'), "lastName": "Fuller" + i, "reportsTo": i })
 				}
@@ -486,9 +486,9 @@
 				createTreeGrid({
 					regional: "de"
 				});
-				ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "18.08.2017");
+				ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "21.08.2017");
 				$("#tgrid").igTreeGrid("option", "regional", "bg");
-				ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "18.08.2017 г.");
+				ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "21.08.2017 г.");
 			});
 			/*test("Test igTreeGrid regional option after adding child row", 4, function(){
 				createTreeGrid({
