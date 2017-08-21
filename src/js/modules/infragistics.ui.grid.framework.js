@@ -2171,12 +2171,10 @@
 
 			// change language for features
 			for (i = 0; i < features.length; i++) {
-				f = this.options.features[ i ];
+				f = features[ i ];
 				if (f && f.name) {
 					featureInstance = this.element.data( "igGrid" + f.name );
-					if (featureInstance) {
-						featureInstance._setOptions(options);
-					}
+					featureInstance._setOptions(options);
 				}
 			}
 
@@ -2187,13 +2185,11 @@
 			}
 		},
 		_getAllFormattedColumns: function () {
-			var cols = [];
-			this.options.columns.forEach(function (col) {
+			return this.options.columns.filter(function (col) {
 				if (col.formatted) {
-					cols.push(col);
+					return col;
 				}
 			});
-			return cols;
 		},
 		_getRenderedDataRecords: function (dataView) {
 			dataView = dataView || this._getDataView() || [];

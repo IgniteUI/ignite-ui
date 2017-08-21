@@ -7,14 +7,15 @@
 *
 */
 
+/*global define */
 (function (factory) {
     if (typeof define === "function" && define.amd) {
-        define( ["jquery"], factory );
+        define( [], factory );
     } else {
-        factory(jQuery);
+        factory();
     }
 }
-(function ($) {
+(function () {
  	$ = $ || {};
     $.ig = $.ig || {};
 	$.ig.Scheduler = $.ig.Scheduler || {};

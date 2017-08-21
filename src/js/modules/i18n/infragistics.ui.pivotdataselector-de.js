@@ -7,15 +7,15 @@
 *
 */
 
-/*global define, jQuery */
+/*global define */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [], factory );
 	} else {
-		factory(jQuery);
+		factory();
 	}
 }
-(function ($) {
+(function () {
  	$ = $ || {};
     $.ig = $.ig || {};
 	$.ig.PivotDataSelector = $.ig.PivotDataSelector || {};
@@ -39,4 +39,4 @@
  
     $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.de.PivotDataSelector;
 	return $.ig.locale.de.PivotDataSelector;
-}));// REMOVE_FROM_COMBINED_FILde
+}));// REMOVE_FROM_COMBINED_FILES

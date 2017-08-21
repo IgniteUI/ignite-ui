@@ -1461,7 +1461,7 @@
 		/* change locale */
 		changeLocale: function () {
 			var fc = this.grid.element.data("igGridFeatureChooser"), self = this,
-				$container = this.grid._rootContainer();
+				$container = this.grid._rootContainer(), cols;
 			if (fc && this.renderInFeatureChooser) {
 				this._fcData = {};
 				fc._removeFeature("Summaries");
@@ -1478,8 +1478,12 @@
 				self._renderDropDown(column.key);
 			});
 			if (!this._isSummariesRowsHidden) {
-				this._clearAllRows();
-				this.calculateSummaries();
+				// if the summary rows are visible re-render them based on their current state with updated labels
+				cols = this.grid.options.columns;
+				cols.forEach(function (col) {
+					this._updateDataLabels(col.key);
+						this._renderFooterColumnInfo(col.key, this.summariesFor(col.key));
+				}, this);
 			}
 		},
 		_changeRegional: function () {
@@ -3679,6 +3683,21 @@
 			}
 
 			return res;
+		},
+		_updateDataLabels: function(columnKey) {
+			var d = this._data[ columnKey ],
+				dLength = d.length,
+				dsm = this.defaultSummaryMethods,
+				dsmLength = dsm.length,
+				i, j;
+
+			for (i = 0; i < dLength; i++) {
+				for (j = 0; j < dsmLength; j++) {
+					if (dsm[ j ].type === d[ i ].type) {
+						d[ i ].rowDisplayLabel = dsm[ j ].rowDisplayLabel;
+					}
+				}
+			}
 		},
 		_renderFooterColumnInfo: function (columnKey, data) {
 			/* render data for the column with specified columnKey */

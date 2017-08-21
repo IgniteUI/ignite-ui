@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+	<meta charset="UTF-8">
 	<link type="text/css" href="../../../modules/igniteui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
 	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
 	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
@@ -485,9 +486,9 @@
 				createTreeGrid({
 					regional: "de"
 				});
-				ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "16.08.2017");
+				ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "18.08.2017");
 				$("#tgrid").igTreeGrid("option", "regional", "bg");
-				ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "16.08.2017 г.");
+				ok($("#tgrid").igTreeGrid("getCellText", 0, "Date") == "18.08.2017 г.");
 			});
 			/*test("Test igTreeGrid regional option after adding child row", 4, function(){
 				createTreeGrid({

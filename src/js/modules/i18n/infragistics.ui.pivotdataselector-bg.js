@@ -7,15 +7,15 @@
 *
 */
 
-/*global bgfine, jQuery */
+/*global define */
 (function (factory) {
-	if (typeof bgfine === "function" && bgfine.amd) {
-		bgfine( ["jquery"], factory );
+	if (typeof define === "function" && define.amd) {
+		define( [], factory );
 	} else {
-		factory(jQuery);
+		factory();
 	}
 }
-(function ($) {
+(function () {
  	$ = $ || {};
     $.ig = $.ig || {};
 	$.ig.PivotDataSelector = $.ig.PivotDataSelector || {};
@@ -32,7 +32,7 @@
                 columns: "Колони",
                 measures: "Мерки",
                 filters: "Филтри",
-                bgferUpdate: "Отложи актуализацията",
+                deferUpdate: "Отложи актуализацията",
                 updateLayout: "Актуализирай оформлението",
                 selectAll: "Избери всичко"
      }
