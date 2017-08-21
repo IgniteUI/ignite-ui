@@ -5848,6 +5848,7 @@
 				scrollbarsWrapper.addClass(this.css.gridScrollbarsWrapper)
 					.css("position", "absolute")
 					.css("height", div.height() + "px")
+					.css("width", div.width() + "px")
 					.css("top", "0px")
 					.css("right", "0px");
 				div.igScroll("refresh");
