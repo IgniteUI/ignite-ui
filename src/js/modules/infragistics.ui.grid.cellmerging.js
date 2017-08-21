@@ -437,10 +437,10 @@
 		/* private methods */
 		_createModel: function () {
 			var cols = this.grid.options.columns, key,
-				colSetting, columnModel,
+				colSetting, columnModel, i,
 				mergingModel = this._mergingModel = {},
 				sortedColumns = this._getSortedColumns();
-			for (var i = 0; i < cols.length; i++) {
+			for (i = 0; i < cols.length; i++) {
 				key = cols[ i ].key;
 				columnModel = mergingModel[ key ] = {};
 				colSetting = this._columnSettings[ key ];
@@ -513,6 +513,19 @@
 				this.grid.options.rowVirtualization ||
 				this.grid.options.columnVirtualization;
 		},
+		_hasGroupedColumns: function () {
+			var groupBy = this.grid.element.data("igGridGroupBy");
+			return groupBy && groupBy.options && groupBy.options.groupedColumns &&
+				groupBy.options.groupedColumns.length > 0;
+		},
+		_addDummyGroupElements: function (dv, elements) {
+			var i;
+			for (i = 0; i < dv.length; i++) {
+				if (dv[ i ].__gbRecord) {
+					elements.splice(i, 0, $());
+				}
+			}
+		},
 		/* predefined merge strategy funcs */
 		_mergeDuplicate: function (prevRec, curRec, columnKey) {
 			if ($.type(prevRec[ columnKey ]) === "string" &&
@@ -552,6 +565,9 @@
 				tbody = this.grid.element.children("tbody");
 			}
 			cells = tbody.find("tr>td[aria-describedby=\'" + cellAria + "\']:not([gbsummarycell])");
+			if (this._hasGroupedColumns()) {
+				this._addDummyGroupElements(dv, cells);
+			}
 			i = sri > 0 ? sri - 1 : 0;
 			prevCell = this.options.mergeType === "visual" ?
 				(i - sri < 0 ? $() : cells.eq(i - sri)) : cells.eq(0);
