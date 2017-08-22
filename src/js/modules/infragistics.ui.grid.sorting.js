@@ -1565,6 +1565,7 @@
 				noCancel = this._trigger(this.events.columnSorting, null,
 					{ columnKey: colKey, direction: newDir, owner: this, newExpressions: sortingNewExprs });
 			}
+			this.grid._fireInternalEvent("_sortedColumnsChanging", sortingNewExprs);
 			if (noCancel) {
 				/* M.H. 14 Apr 2015 Fix for bug 192560: When sorting is disabled hiding and showing a column applies the sorting style*/
 				s.currentSortDirection = curNewExpr.dir.startsWith("asc") ? "ascending" : "descending";
@@ -1688,6 +1689,7 @@
 				});
 				/* A.T. 13 April 2011 fix for bug #72284*/
 				this.grid.element.trigger("iggriduisoftdirty", { owner: this });
+				this.grid._fireInternalEvent("_sortedColumnsChanging", expr);
 				/* M.H. 18 July 2012 Fix for bug #105514*/
 				if (this._isResetClick === true) {
 					// M.H. 19 July 2012 Fix for bug #105514*/
@@ -1777,6 +1779,7 @@
 			}
 			if (noCancel) {
 				this.grid.element.trigger("iggriduisoftdirty", { owner: this });
+				this.grid._fireInternalEvent("_sortedColumnsChanging", expr);
 				$th.removeClass(this.css.sortableColumnHeaderFocus)
 					.removeClass(this.css.sortableColumnHeaderActive);
 				this._saveSortingExpressions();
@@ -3320,7 +3323,7 @@
 				/* M.H. 10 Apr 2014 Fix for bug #169650: Missing headers in Sorting dialog after clicking reset button in multiple sorting dialog */
 				/*jscs:disable*/
 				if (j === expr.length && cs.userSet_currentSortDirection !== "undefined" &&
-					cs.userSet_currentSortDirection !== undefined) {
+					cs.userSet_currentSortDirection !== undefined && cs.userSet_currentSortDirection !== null) {
 					/*jscs:enable*/
 					return true;
 				}
@@ -3371,7 +3374,8 @@
 								if (self._checkSortingAllowed(cs[ i ].columnKey) !== false &&
 									/*jscs:disable*/
 										cs[ i ].userSet_currentSortDirection !== "undefined" &&
-										cs[ i ].userSet_currentSortDirection !== undefined) {
+										cs[ i ].userSet_currentSortDirection !== undefined &&
+										cs[ i ].userSet_currentSortDirection !== null) {
 									self._tempExpr.push({
 										fieldName: cs[ i ].columnKey,
 										isSorting: true,
@@ -3485,15 +3489,6 @@
 				 only when
 				 1. There aren't set sorting expressions
 				 2. It is called for the first time we are sorting(after injectGrid is called)*/
-				if (this._restoreSorting === undefined || this._restoreSorting) {
-					/* we should delete current sort direction because we do not need to use it for persistence
-					 in clearUI it is used and is called appliedSortStyles */
-					$.each(this.options.columnSettings, function (i, setting) {
-						/*jscs:disable*/
-						delete setting.userSet_currentSortDirection;
-						/*jscs:enable*/
-					});
-				}
 				/* preseerve only data sorting expressions that are of data boundable columns(unbound <> TRUE) */
 				se = this._getDataColumnSortingExpressions(this.grid.dataSource.settings.sorting.expressions);
 				/* if (this.element.closest(".ui-iggrid-root").data("igGrid")) { */
