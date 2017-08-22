@@ -319,6 +319,13 @@
 			virtualizationNotSupportedWithoutAutoCommit: "autoCommit が false に設定される場合、更新および仮想化の有効化はサポートされません。グリッドの autoCommit オプションを true に設定してください。"
 		};
 
+		$.ig.CellMerging = $.ig.CellMerging || {};
+
+		$.ig.locale.ja.CellMerging = {
+			optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
+			mergeStrategyNotAFunction: "The mergeStrategy specified is not recognized as a valid pre-defined value or a function with this name is not found."
+		};
+
 		$.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
 		$.ig.locale.ja.ColumnMoving = {
@@ -418,6 +425,7 @@
 	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale.ja.GridSummaries;
 	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale.ja.GridUpdating;
 	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale.ja.ColumnMoving;
+	$.ig.CellMerging.locale = $.ig.CellMerging.locale || $.ig.locale.ja.CellMerging;
 	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale.ja.ColumnFixing;
 	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale.ja.GridAppendRowsOnDemand;
 	$.ig.igGridResponsive.locale = $.ig.igGridResponsive.locale || $.ig.locale.ja.igGridResponsive;

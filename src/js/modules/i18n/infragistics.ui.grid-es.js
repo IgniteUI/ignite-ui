@@ -322,6 +322,13 @@
 			virtualizationNotSupportedWithoutAutoCommit: "No se admite habilitar la actualización ni la visualización mientras autoCommit esté establecido como falso. Active la opción autoCommit de la cuadrícula."
 	};
 
+	$.ig.CellMerging = $.ig.CellMerging || {};
+
+	$.ig.locale.es.CellMerging = {
+		optionChangeNotSupported: "{optionName} no se puede editar tras la inicialización. Su valor debe establecerse durante la inicialización.",
+		mergeStrategyNotAFunction: "The mergeStrategy specified is not recognized as a valid pre-defined value or a function with this name is not found."
+	};
+
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
 	$.ig.locale.es.ColumnMoving = {
@@ -419,6 +426,7 @@
 	$.ig.GridSorting.locale = $.ig.GridSorting.locale || $.ig.locale.es.GridSorting;
 	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale.es.GridSummaries;
 	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale.es.GridUpdating;
+	$.ig.CellMerging.locale = $.ig.CellMerging.locale || $.ig.locale.es.CellMerging;
 	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale.es.ColumnMoving;
 	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale.es.ColumnFixing;
 	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale.es.GridAppendRowsOnDemand;

@@ -322,6 +322,13 @@
 			virtualizationNotSupportedWithoutAutoCommit: "Пока деактивирована опция autoCommit, включение обновления и виртуализации не поддерживается. Активируйте опцию сетки autoCommit."
 	};
 
+	$.ig.CellMerging = $.ig.CellMerging || {};
+
+	$.ig.locale.ru.CellMerging = {
+		optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
+		mergeStrategyNotAFunction: "The mergeStrategy specified is not recognized as a valid pre-defined value or a function with this name is not found."
+	};
+
     $.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
     $.ig.locale.ru.ColumnMoving = {
@@ -419,6 +426,7 @@
 	$.ig.GridSorting.locale = $.ig.GridSorting.locale || $.ig.locale.ru.GridSorting;
 	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale.ru.GridSummaries;
 	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale.ru.GridUpdating;
+	$.ig.CellMerging.locale = $.ig.CellMerging.locale || $.ig.locale.ru.CellMerging;
 	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale.ru.ColumnMoving;
 	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale.ru.ColumnFixing;
 	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale.ru.GridAppendRowsOnDemand;
