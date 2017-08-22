@@ -322,6 +322,13 @@
 			virtualizationNotSupportedWithoutAutoCommit: "Die Aktivierung von Aktualisierung und Virtualisierung wird nicht unterstützt, wenn autoCommit auf Falsch festgelegt ist. Bitte aktivieren Sie die Option autoCommit des Rasters."
 	};
 
+	$.ig.CellMerging = $.ig.CellMerging || {};
+
+	$.ig.locale.de.CellMerging = {
+		optionChangeNotSupported: "{optionName} kann nach der Initialisierung nicht bearbeitet werden. Ihr Wert sollte während der Initialisierung festgelegt werden.",
+		mergeStrategyNotAFunction: "The mergeStrategy specified is not recognized as a valid pre-defined value or a function with this name is not found."
+	};
+
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
 
 	$.ig.locale.de.ColumnMoving = {
@@ -419,6 +426,7 @@
 	$.ig.GridSorting.locale = $.ig.GridSorting.locale || $.ig.locale.de.GridSorting;
 	$.ig.GridSummaries.locale = $.ig.GridSummaries.locale || $.ig.locale.de.GridSummaries;
 	$.ig.GridUpdating.locale = $.ig.GridUpdating.locale || $.ig.locale.de.GridUpdating;
+	$.ig.CellMerging.locale = $.ig.CellMerging.locale || $.ig.locale.de.CellMerging;
 	$.ig.ColumnMoving.locale = $.ig.ColumnMoving.locale || $.ig.locale.de.ColumnMoving;
 	$.ig.ColumnFixing.locale = $.ig.ColumnFixing.locale || $.ig.locale.de.ColumnFixing;
 	$.ig.GridAppendRowsOnDemand.locale = $.ig.GridAppendRowsOnDemand.locale || $.ig.locale.de.GridAppendRowsOnDemand;
