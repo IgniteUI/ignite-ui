@@ -446,13 +446,12 @@
 			this.element.attr("role", "treegrid");
 		},
 		_changeLanguage: function (language) {
-			var self = this, i, f, features = this.options.features, featureInstance,
-				$container = this.container();
+			var self = this, i, f, features = this.options.features, featureInstance;
 			this.options.language = language;
 			for (i = 0; i < features.length; i++) {
-				f = this.options.features[i];
+				f = this.options.features[ i ];
 				if (f && f.name) {
-					featureInstance = this.element.data("igTreeGrid" + f.name) || 
+					featureInstance = this.element.data("igTreeGrid" + f.name) ||
 										this.element.data("igGrid" + f.name);
 					if (featureInstance) {
 						featureInstance._setOptions({
@@ -1585,7 +1584,7 @@
 				$ufRow.add($fRow)
 					.attr({
 						"data-populated": "1",
-						"aria-expanded": false,
+						"aria-expanded": false
 					})
 					.find("[data-expand-button]")
 					.attr({
