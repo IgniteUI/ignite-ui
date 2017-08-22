@@ -37,7 +37,8 @@
 (function ($) {
 
 	"use strict";
-	$.widget("ui.igGridResponsive", {
+	$.widget("ui.igGridResponsive", $.ui.igWidget, {
+		localeWidgetName: "igGridResponsive",
 		options: {
 			/* type="array" A list of column settings that specifies how columns will react based on the environment the grid is run on.
 			```
@@ -652,11 +653,15 @@
 			/* stores if grid is rendered / should be rendered vertically */
 			this._vr = null;
 		},
+		/* change locale */
+		_registerWidget: $.noop,
+		_unregisterWidget: $.noop,
+		/* //change locale */
 		_setOption: function (key, value) {
 			switch (key) {
 				case "propertiesColumnWidth":
 				case "valuesColumnWidth":
-					throw new Error($.ig.Grid.locale.optionChangeNotSupported.replace("{optionName}", key));
+					throw new Error(this._getLocaleValue("optionChangeNotSupported").replace("{optionName}", key));
 				case "responsiveModes":
 					this._modes = value;
 					this._modes = this._initializeModeRecognizers(this._modes);
@@ -704,7 +709,7 @@
 			this.grid._renderColgroup = this._originalRenderColgroup;
 			this.grid._renderCell = this._originalRenderCell;
 			this.grid.renderNewRow = this._originalRenderNewRow;
-			$.Widget.prototype.destroy.call(this);
+			this._superApply(arguments);
 			return this;
 		},
 		getCurrentResponsiveMode: function () {
@@ -1495,7 +1500,7 @@
 				gridOptions.columnVirtualization === true) &&
 				gridOptions.virtualizationMode === "fixed") {
 				/* igGridResponsive is not supported with fixed virtualization */
-				throw new Error($.ig.igGridResponsive.locale.fixedVirualizationNotSupported);
+				throw new Error(this._getLocaleValue("fixedVirualizationNotSupported"));
 			}
 		}
 	});

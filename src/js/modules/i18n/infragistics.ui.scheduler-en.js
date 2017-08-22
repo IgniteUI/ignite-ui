@@ -7,19 +7,22 @@
 *
 */
 
+/*global define */
 (function (factory) {
     if (typeof define === "function" && define.amd) {
-        define( ["jquery"], factory );
+        define( [], factory );
     } else {
-        factory(jQuery);
+        factory();
     }
 }
-(function ($) {
+(function () {
+ 	$ = $ || {};
     $.ig = $.ig || {};
+	$.ig.Scheduler = $.ig.Scheduler || {};
+	$.ig.locale = $.ig.locale || {};
+	$.ig.locale.en = $.ig.locale.en || {};
 
-    if (!$.ig.SchedulerLocale) {
-    	$.ig.SchedulerLocale = {
-    		locale: {
+    $.ig.locale.en.Scheduler = {
 				tag: "en-US", // DO NOT TRANSLATE
 		        agenda: "Agenda",
                 month: "Month",
@@ -50,7 +53,8 @@
 		        appointmentDialogResourceLabel: "Resource",
 		        invalidIntervalErrorMessage: "The end date you entered occurs before the start date.",
 		        dialogCloseButtonText: "Close"
-		    }
-	    };
-    }
+     }
+ 
+    $.ig.Scheduler.locale = $.ig.Scheduler.locale || $.ig.locale.en.Scheduler;
+	return $.ig.locale.en.Scheduler;
 }));// REMOVE_FROM_COMBINED_FILES
